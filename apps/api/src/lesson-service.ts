@@ -29,7 +29,7 @@ import {
 } from './course-catalog.js';
 
 const json = (v: unknown) => v as Prisma.InputJsonValue;
-async function version(content: PlayablePackage) {
+export async function version(content: PlayablePackage) {
   const m = content.manifest;
   const where = { packageId_version: { packageId: m.id, version: m.version } };
   const existing = await db.contentVersion.findUnique({ where });

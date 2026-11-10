@@ -18,6 +18,7 @@ import {
   lessonScene,
   reviewSkills,
 } from '@langplot/shared';
+import { registerTrialRoutes } from './trial.js';
 import { registerAccountRoutes } from './admin-routes.js';
 import { app } from './app.js';
 import { db } from './db.js';
@@ -30,6 +31,7 @@ import { courses, readyLessons, courseDetails, readCourseHistory } from './cours
 const json = (value: unknown) => value as Prisma.InputJsonValue;
 export function registerCoreRoutes() {
   registerAccountRoutes();
+  registerTrialRoutes();
   registerLessonRoutes();
   app.get('/api/catalog', async (req, res) => {
     const history = await readCourseHistory([...readyLessons.values()], req.user?.id);

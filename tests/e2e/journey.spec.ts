@@ -13,11 +13,10 @@ test('ученик выбирает курс, активирует подпис�
   page.on('pageerror', (e) => errors.push(e.message));
   try {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Ещё одна глава');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Последняя');
     await page.screenshot({ path: info.outputPath('cover.png') });
-    await page.getByRole('link', { name: 'Выбрать язык', exact: true }).click();
+    await page.getByRole('link', { name: 'Войти', exact: true }).click();
     await page.getByRole('button', { name: 'Создать аккаунт' }).click();
-    await page.getByLabel('Имя', { exact: true }).fill('Ученик CRM');
     await page.getByLabel('Электронная почта').fill(email);
     await page.getByLabel('Пароль', { exact: false }).fill(password);
     await page.getByRole('button', { name: 'Зарегистрироваться' }).click();

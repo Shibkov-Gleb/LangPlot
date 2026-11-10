@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { SceneCTA } from '@/components/scene-cta';
 import {
   ArrowUpRight,
   ArrowRight,
@@ -67,25 +68,18 @@ export default function HomePage() {
           <div className="hero-shade" />
           <div className="hero-content wrap">
             <div className="eyebrow">
-              <span className="live-dot" /> НОВЫЙ СПОСОБ ПРОЖИТЬ ЯЗЫК
+              <span className="live-dot" /> Английский · A2
             </div>
             <h1>
-              Ещё одна глава.
+              Последняя
               <br />
-              Ещё ближе
-              <br />к <span>свободе речи.</span>
+              <span>перекличка.</span>
             </h1>
             <p>
-              Истории, из которых не хочется выходить.
-              <br className="desktop-only" /> Изучайте язык через диалоги и ваши решения.
+              Вечерний рейс окончен. Оуэн называет имя — и с последнего ряда пустого автобуса кто-то
+              отвечает.
             </p>
-            <Link className="button primary" href="/login">
-              Выбрать язык <ArrowUpRight size={21} />
-            </Link>
-            <div className="hero-note">
-              <span>EN / DE</span>
-              <i /> Открыт английский A2
-            </div>
+            <SceneCTA />
           </div>
           <div className="hero-caption">
             <span className="tiny-line" /> У КАЖДОГО ЯЗЫКА СВОЯ ИСТОРИЯ
@@ -94,151 +88,37 @@ export default function HomePage() {
             Листайте, чтобы познакомиться <ArrowDown size={17} />
           </a>
         </section>
-        <div className="promise-strip">
-          <div className="wrap">
-            <span>
-              <Headphones size={17} /> Слушайте живые диалоги
-            </span>
-            <span>
-              <GitBranch size={17} /> Меняйте ход истории
-            </span>
-            <span>
-              <MessagesSquare size={17} /> Находите свои слова
-            </span>
-            <span>
-              <Sparkles size={17} /> Учитесь в своём ритме
-            </span>
-          </div>
-        </div>
-        <section id="how" className="section wrap mechanics">
-          <div className="section-heading" data-reveal>
-            <div>
-              <div className="eyebrow muted">01 / ЯЗЫК СТАНОВИТСЯ ПРИКЛЮЧЕНИЕМ</div>
-              <h2>
-                Не просто запомнить.
-                <br />
-                <span className="soft">Почувствовать смысл.</span>
-              </h2>
-            </div>
-            <p>
-              Когда важно понять собеседника,
-              <br />
-              слова перестают быть списком.
-              <br />
-              Они становятся частью вашей истории.
-            </p>
-          </div>
-          <div className="mechanic-grid">
-            <article className="feature-story" data-reveal>
-              <Image
-                src="/images/german-world.webp"
-                alt="Уютная улица университетского города с освещённой книжной лавкой"
-                fill
-                sizes="(max-width: 768px) 100vw, 55vw"
-              />
-              <div className="feature-overlay" />
-              <div className="card-topline">
-                <span className="tag">ПОГРУЖЕНИЕ</span>
-                <span>01</span>
-              </div>
-              <div className="feature-copy">
-                <Headphones size={25} />
-                <h3>
-                  Сначала — любопытство.
-                  <br />
-                  Потом — понимание.
-                </h3>
-                <p>
-                  Слушайте персонажей, замечайте детали
-                  <br />и открывайте язык в контексте.
-                </p>
-              </div>
-            </article>
-            <article className="feature-choice" data-reveal>
-              <div className="card-topline">
-                <span className="tag">ВАШ ВЫБОР</span>
-                <span>02</span>
-              </div>
-              <div className="branch-visual" aria-hidden="true">
-                <span />
-                <div>
-                  <i />
-                  <i className="active" />
-                  <i />
+        <section id="how" className="story-benefits wrap">
+          <h2>Что ждёт в первом уроке</h2>
+          <div className="story-cards">
+            {[
+              [
+                'ticket',
+                'Кому достанется билет?',
+                'Оставьте билет у себя или отдайте Оуэну. От решения зависит, что спросит Мэй.',
+                '/assets/last-row/ticket.webp',
+              ],
+              [
+                'mae',
+                'Сообщение от Мэй',
+                'Ответьте Мэй по-английски во встроенном телефоне. История переписки сохранится в журнале.',
+                '/assets/first-act/mae.webp',
+              ],
+              [
+                'study',
+                'Слова из поездки',
+                'После урока откроются слова о транспорте и разбор Present Simple и Present Continuous с примерами из диалога.',
+                '/assets/last-row/cabin.webp',
+              ],
+            ].map(([key, title, description, image]) => (
+              <article key={key}>
+                <div className="story-frame">
+                  <Image src={image!} alt="" fill sizes="(max-width:700px) 100vw, 33vw" />
                 </div>
-              </div>
-              <h3>У слов есть последствия.</h3>
-              <p>
-                Решения меняют отношения и направление истории. Хочется узнать, что будет дальше.
-              </p>
-              <div className="choice-preview">
-                <span>
-                  <span className="keycap">A</span> Задать вопрос
-                </span>
-                <span className="selected">
-                  <span className="keycap">B</span> Продолжить разговор <Check size={15} />
-                </span>
-              </div>
-            </article>
-            <article className="feature-phone" data-reveal>
-              <div className="card-topline">
-                <span className="tag">ПЕРЕПИСКА</span>
-                <span>03</span>
-              </div>
-              <div className="phone-concept" aria-hidden="true">
-                <div className="phone-speaker" />
-                <span className="phone-time">
-                  09:41 <MessagesSquare size={13} />
-                </span>
-                <div className="concept-avatar">
-                  L<span />
-                </div>
-                <span className="concept-name">Ваш собеседник</span>
-                <div className="bubble incoming">Как бы вы начали разговор?</div>
-                <div className="bubble outgoing">Своими словами.</div>
-                <div className="typing-dots">
-                  <i />
-                  <i />
-                  <i />
-                </div>
-              </div>
-              <div className="phone-feature-copy">
-                <h3>
-                  Найдите
-                  <br />
-                  свои слова.
-                </h3>
-                <p>
-                  Пишите персонажам
-                  <br />
-                  во встроенном телефоне.
-                  <br />
-                  Разговор продолжает историю.
-                </p>
-              </div>
-            </article>
-            <article className="feature-personal" data-reveal>
-              <div className="card-topline">
-                <span className="tag">ВАШ ТЕМП</span>
-                <span>04</span>
-              </div>
-              <Sparkles className="feature-icon" size={32} />
-              <h3>
-                История общая.
-                <br />
-                Путь — только ваш.
-              </h3>
-              <p>
-                Сложные темы будут возвращаться в новых ситуациях. Знакомые — оставлять больше места
-                для следующего открытия.
-              </p>
-              <div className="skill-tags">
-                <span>Лексика</span>
-                <span>Аудирование</span>
-                <span>Грамматика</span>
-                <span>Письмо</span>
-              </div>
-            </article>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
           </div>
         </section>
         <section id="worlds" className="section worlds-section">

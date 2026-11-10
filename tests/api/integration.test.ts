@@ -55,6 +55,8 @@ beforeAll(async () => {
   process.env.DATABASE_URL = url.toString();
   process.env.LOCAL_DEMO_MODE = 'true';
   process.env.NODE_ENV = 'test';
+  process.env.WEB_ORIGIN = 'http://localhost:3000';
+  process.env.UI_VARIANT = 'original';
   execFileSync(
     process.execPath,
     [
@@ -296,6 +298,86 @@ describe.sequential('PostgreSQL API integration', () => {
     expect(await db.firstPayment.count({ where: { userId: ids[0] } })).toBe(1);
     await db.user.deleteMany({ where: { id: { in: ids } } });
   }, 30000);
+  it('restores guest choices, claims once, and preserves an advanced personal save', async () => {
+    const credentials = { email: 'sample@example.test', password: randomUUID() };
+    async function sample() {
+      const visit = await request('/visit', 'POST', { source: 'sample-check' }, '');
+      const browser = visit.headers.get('set-cookie')!.split(';')[0]!;
+      let scene = (await request('/trial/open', 'POST', {}, browser)).data;
+      while (scene.scene !== 'grammar') {
+        const accepted = await request(
+          '/trial/actions',
+          'POST',
+          { requestId: randomUUID(), revision: scene.revision, choiceId: scene.view.choices[0].id },
+          browser,
+        );
+        expect(accepted.status).toBe(200);
+        scene = accepted.data;
+      }
+      const input = { revision: scene.revision, choiceId: 'option-1', requestId: randomUUID() };
+      const wrong = await request('/trial/actions', 'POST', input, browser);
+      expect(wrong.data.feedback).toBeTruthy();
+      expect((await request('/trial/actions', 'POST', input, browser)).data.revision).toBe(
+        wrong.data.revision,
+      );
+      expect((await request('/trial/open', 'POST', {}, browser)).data.revision).toBe(
+        wrong.data.revision,
+      );
+      const right = await request(
+        '/trial/actions',
+        'POST',
+        { revision: wrong.data.revision, choiceId: 'option-2', requestId: randomUUID() },
+        browser,
+      );
+      expect(right.data.scene).toBe('grammar-read');
+      expect(
+        (
+          await request(
+            '/trial/actions',
+            'POST',
+            { revision: right.data.revision, choiceId: 'next', requestId: randomUUID() },
+            browser,
+          )
+        ).status,
+      ).toBe(409);
+      return browser;
+    }
+    async function enter(route: string, browser: string) {
+      const r = await fetch(base + '/session/' + route, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Cookie: browser,
+          'X-LangPlot-Continue': 'first-scene',
+        },
+        body: JSON.stringify(credentials),
+      });
+      expect(r.status).toBe(200);
+      return r.headers.get('set-cookie')!.split(';')[0]!;
+    }
+    const first = await sample();
+    const auth = await enter('register', first);
+    const play = (await request('/lessons/last-row/plays', 'POST', {}, auth)).data.play;
+    expect(play.state.sceneId).toBe('grammar-read');
+    const u = await db.user.findUniqueOrThrow({ where: { email: credentials.email } });
+    expect(await db.learningAttempt.count({ where: { userId: u.id } })).toBe(2);
+    await enter('login', first);
+    expect((await request('/plays/' + play.id, 'GET', undefined, auth)).data.play.revision).toBe(
+      play.revision,
+    );
+    const next = await request(
+      '/plays/' + play.id + '/actions',
+      'POST',
+      { revision: play.revision, requestId: randomUUID(), choiceId: play.view.choices[0].id },
+      auth,
+    );
+    expect(next.data.play.state.sceneId).toBe('ticket-choice');
+    await enter('login', await sample());
+    const restored = (await request('/plays/' + play.id, 'GET', undefined, auth)).data.play;
+    expect(restored.state.sceneId).toBe('ticket-choice');
+    expect(restored.revision).toBe(next.data.play.revision);
+    expect(await db.learningAttempt.count({ where: { userId: u.id } })).toBe(2);
+  }, 45000);
   it('saves settings and language across database reconnection', async () => {
     expect(
       (await request('/profile/selection', 'PUT', { language: 'de', level: 'B2' })).status,

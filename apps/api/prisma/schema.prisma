@@ -82,6 +82,7 @@ model ContentVersion {
   status    String @default("draft")
   data      Json
   createdAt DateTime @default(now())
+  trials    Trial[]
   plays     Playthrough[]
   @@unique([packageId, version])
 }
@@ -177,6 +178,7 @@ model ProductVisit {
   userId String? @unique
   user User? @relation(fields:[userId],references:[id],onDelete:Cascade)
   excluded Boolean @default(false)
+  trial Trial?
   guestDays GuestActivity[]
   @@index([firstAt,variant,source])
 }
@@ -202,4 +204,26 @@ model ContactExport {
   authorId String
   createdAt DateTime @default(now())
   rows Int
+}
+
+model Trial {
+  visitId String @id
+  visit ProductVisit @relation(fields:[visitId],references:[id],onDelete:Cascade)
+  versionId String
+  version ContentVersion @relation(fields:[versionId],references:[id])
+  revision Int @default(0)
+  state Json
+  claimedBy String?
+  steps TrialStep[]
+}
+model TrialStep {
+  visitId String
+  trial Trial @relation(fields:[visitId],references:[visitId],onDelete:Cascade)
+  requestId String
+  revision Int
+  origin String
+  choice String
+  createdAt DateTime @default(now())
+  @@id([visitId,requestId])
+  @@unique([visitId,revision])
 }

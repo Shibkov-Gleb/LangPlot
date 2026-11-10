@@ -19,6 +19,7 @@ declare global {
     }
   }
 }
+import { claimTrial } from './trial.js';
 import { attributeAccount } from './visits.js';
 const cookieName =
   config.UI_VARIANT === 'original' ? 'langplot_session' : 'langplot_session_first_scene';
@@ -104,6 +105,7 @@ export function profile(user: User) {
   };
 }
 async function issueSession(req: Request, res: Response, tx: Prisma.TransactionClient, user: User) {
+  if (req.headers['x-langplot-continue'] === 'first-scene') await claimTrial(tx, req, user);
   const previous = req.cookies?.[cookieName];
   if (typeof previous === 'string')
     await tx.session.deleteMany({ where: { tokenHash: tokenHash(previous) } });

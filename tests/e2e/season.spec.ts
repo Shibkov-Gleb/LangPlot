@@ -38,7 +38,10 @@ async function setup(context: BrowserContext, baseURL: string) {
   });
   await context.addCookies([
     {
-      name: 'langplot_session',
+      name:
+        process.env.UI_VARIANT === 'first-scene'
+          ? 'langplot_session_first_scene'
+          : 'langplot_session',
       value: token,
       domain: new URL(baseURL).hostname,
       path: '/api',

@@ -11,6 +11,7 @@ import { api, body, errorText } from '@/lib/api';
 import { studyReturnPath } from '@/lib/course-paths';
 function destination() {
   const query = new URLSearchParams(window.location.search);
+  if (query.get('sample') === '1') return '/play/last-row';
   return (
     studyReturnPath(query.get('next')) ??
     (query.get('lesson') === 'last-row' ? '/play/last-row' : '/dashboard')
@@ -31,6 +32,7 @@ export default function LoginPage() {
       setReady(true);
       return;
     }
+    if (new URLSearchParams(location.search).get('sample') === '1') setMode('register');
     let live = true;
     api('/session', SessionResponse)
       .then((session) => {
@@ -58,11 +60,18 @@ export default function LoginPage() {
           ? credentials
           : {
               ...credentials,
-              name: fields.get('name'),
+              ...(mode === 'owner' ? { name: fields.get('name') } : {}),
               ...(mode === 'owner' ? { token: invite } : {}),
             };
       await trackVisit();
-      await api('/session/' + mode, ProfileResponse, { method: 'POST', body: body(input) });
+      await api('/session/' + mode, ProfileResponse, {
+        method: 'POST',
+        headers:
+          new URLSearchParams(location.search).get('sample') === '1'
+            ? { 'X-LangPlot-Continue': 'first-scene' }
+            : {},
+        body: body(input),
+      });
       const target = destination(),
         course = target.match(/^\/courses\/(en|de)\/(a1|a2|b1|b2|c1|c2)$/);
       const language = course?.[1] ?? new URLSearchParams(window.location.search).get('language');
@@ -116,7 +125,7 @@ export default function LoginPage() {
                 : 'Войдите, чтобы продолжить свою историю.'}
           </p>
           <form onSubmit={submit}>
-            {register && (
+            {mode === 'owner' && (
               <label className="field">
                 Имя
                 <input name="name" autoComplete="nickname" maxLength={60} required />

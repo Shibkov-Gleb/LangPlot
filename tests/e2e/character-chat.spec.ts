@@ -157,6 +157,52 @@ test('сообщения приходят отдельными пузырями,
     await f.close();
   }
 });
+test('переписка находится в центре отдельного этапа перед завершением урока', async ({
+  page,
+  context,
+  baseURL,
+}, info) => {
+  const f = await fixture(context, baseURL!);
+  try {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/play/last-row');
+    await expect(page.getByRole('heading', { name: 'Продолжите разговор' })).toBeVisible();
+    await expect(
+      page.getByText('Прочитайте сообщение и ответьте по-английски в телефоне ниже.'),
+    ).toBeVisible();
+    const phone = page.locator('.lr-messenger-stage .lr-phone');
+    await expect(phone).toBeVisible();
+    const phoneBox = (await phone.boundingBox())!;
+    const stageBox = (await page.locator('.lr-stage').boundingBox())!;
+    expect(
+      Math.abs(phoneBox.x + phoneBox.width / 2 - stageBox.x - stageBox.width / 2),
+    ).toBeLessThan(3);
+    await expect(page.getByRole('button', { name: 'Завершить урок', exact: true })).toBeDisabled();
+    await page.getByText('Слова и грамматика для ответа', { exact: true }).click();
+    await expect(page.locator('.lr-phone-practice')).toContainText('passenger');
+    await expect(page.locator('.lr-phone-practice')).toContainText('Present Simple');
+    await page.getByText('Слова и грамматика для ответа', { exact: true }).click();
+    await page.screenshot({ path: info.outputPath('phone-stage.png'), fullPage: true });
+    await page.getByRole('textbox', { name: 'Сообщение Мэй' }).fill('My ticket says 6:10 PM.');
+    await page.getByRole('button', { name: 'Отправить сообщение' }).click();
+    await expect(page.getByRole('button', { name: 'Завершить урок', exact: true })).toBeEnabled();
+    await page.getByRole('button', { name: 'Завершить урок', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Конец смены' })).toBeVisible();
+    await expect(page.locator('.lr-phone')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Перечитать переписку', exact: true }).click();
+    await expect(page.getByRole('dialog')).toContainText('My ticket says 6:10 PM.');
+    await expect(page.getByRole('textbox')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Конец смены' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+  } finally {
+    await f.close();
+  }
+});
+
 test('DeepSeek отвечает в игровом телефоне и сохраняет контекст и отдельные сообщения', async ({
   page,
   context,

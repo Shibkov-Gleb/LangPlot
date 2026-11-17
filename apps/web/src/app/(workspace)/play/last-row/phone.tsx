@@ -1,13 +1,21 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { CheckCheck, Clock3, LoaderCircle, Radio, Send, Signal } from 'lucide-react';
-import { ChatResponse, MessagesResponse, OkResponse, type Exchange } from '@langplot/shared';
+import { BookOpen, CheckCheck, Clock3, LoaderCircle, Send, Signal } from 'lucide-react';
+import {
+  ChatResponse,
+  MessagesResponse,
+  OkResponse,
+  type Exchange,
+  type ChatPractice,
+} from '@langplot/shared';
 import { api, body, errorText } from '@/lib/api';
 interface Props {
   playId: string;
   readOnly: boolean;
   onReady: (ready: boolean) => void;
   contact?: { name: string; role: string; context: string };
+  practice?: ChatPractice;
+  language?: 'en' | 'de';
 }
 const replyLines = (message: Exchange) =>
   message.replies.length ? message.replies : message.reply ? [message.reply] : [];
@@ -17,7 +25,7 @@ const failureText: Record<string, string> = {
   INTERRUPTED: 'Ответ прервался. Можно отправить сообщение повторно.',
   CANCELLED: 'Ожидание остановлено.',
 };
-export function MaePhone({ playId, readOnly, onReady, contact }: Props) {
+export function MaePhone({ playId, readOnly, onReady, contact, practice, language = 'en' }: Props) {
   const name = contact?.name ?? 'Мэй';
   const [opening, setOpening] = useState('');
   const [messages, setMessages] = useState<Exchange[]>([]);
@@ -47,8 +55,8 @@ export function MaePhone({ playId, readOnly, onReady, contact }: Props) {
   }, [playId, reload]);
   useEffect(() => () => request.current?.abort(), [playId]);
   useEffect(() => {
-    onReady(messages.some((m) => m.status === 'completed'));
-  }, [messages, onReady]);
+    onReady(!typing && messages.some((m) => m.status === 'completed'));
+  }, [messages, onReady, typing]);
   useEffect(() => {
     if (!pending || busy) return;
     const controller = new AbortController();
@@ -180,9 +188,7 @@ export function MaePhone({ playId, readOnly, onReady, contact }: Props) {
         <Signal size={13} />
       </div>
       <header>
-        <span className="lr-avatar">
-          <Radio size={23} />
-        </span>
+        <span className="lr-avatar">{name[0]}</span>
         <div>
           <strong>{contact?.name ?? 'Мэй Роу'}</strong>
           <small>{contact?.role ?? 'Диспетчерская'}</small>
@@ -196,14 +202,14 @@ export function MaePhone({ playId, readOnly, onReady, contact }: Props) {
         aria-label={contact ? 'Переписка — ' + name : 'Переписка с Мэй'}
       >
         {opening && (
-          <p className="lr-bubble incoming" lang="en">
+          <p className="lr-bubble incoming" lang={language}>
             {opening}
           </p>
         )}
         {!opening && !error && <LoaderCircle size={18} className="spin" />}
         {messages.map((m) => (
           <div key={m.id}>
-            <p className="lr-bubble outgoing" lang="en">
+            <p className="lr-bubble outgoing" lang={language}>
               <span>{m.text}</span>
               <span className="lr-message-meta">
                 <time dateTime={m.createdAt}>
@@ -222,7 +228,7 @@ export function MaePhone({ playId, readOnly, onReady, contact }: Props) {
             {replyLines(m)
               .slice(0, revealing?.id === m.id ? revealing.count : undefined)
               .map((line, i) => (
-                <p className="lr-bubble incoming" key={i} lang="en">
+                <p className="lr-bubble incoming" key={i} lang={language}>
                   {line}
                 </p>
               ))}
@@ -253,6 +259,28 @@ export function MaePhone({ playId, readOnly, onReady, contact }: Props) {
       )}
       {!readOnly && (
         <>
+          {practice && (
+            <details className="lr-phone-practice">
+              <summary>
+                <BookOpen size={14} /> Слова и грамматика для ответа
+              </summary>
+              <p>Попробуйте использовать знакомые выражения. Отвечать можно своими словами.</p>
+              <dl>
+                {practice.vocabulary.slice(0, 8).map((word) => (
+                  <div key={word.skillId}>
+                    <dt lang={language}>{word.word}</dt>
+                    <dd>{word.meaning}</dd>
+                  </div>
+                ))}
+              </dl>
+              {practice.grammar.map((rule) => (
+                <div className="lr-phone-rule" key={rule.skillId}>
+                  <strong>{rule.title}</strong>
+                  {rule.example && <p lang={language}>{rule.example}</p>}
+                </div>
+              ))}
+            </details>
+          )}
           {pending && (
             <button className="lr-stop-reply" type="button" onClick={() => void cancel()}>
               Остановить ожидание
@@ -268,8 +296,8 @@ export function MaePhone({ playId, readOnly, onReady, contact }: Props) {
               ref={input}
               rows={1}
               aria-label={contact ? 'Сообщение — ' + name : 'Сообщение Мэй'}
-              lang="en"
-              placeholder="Написать сообщение…"
+              lang={language}
+              placeholder={language === 'de' ? 'Ответить по-немецки…' : 'Ответить по-английски…'}
               maxLength={2000}
               value={text}
               onChange={(e) => setText(e.target.value)}

@@ -92,6 +92,7 @@ function Player({
     [phoneReady, setPhoneReady] = useState(false);
   const [translatedScene, setTranslatedScene] = useState<string | null>(null);
   const [hoveredChoice, setHoveredChoice] = useState<string | null>(null);
+  const [chatHistoryFor, setChatHistoryFor] = useState<string | null>(null);
   const sceneKey = play ? `${play.id}:${play.state.sceneId}` : '';
   const translationOpen = translatedScene === sceneKey;
   const lock = useRef(false),
@@ -385,35 +386,45 @@ function Player({
                   </span>
                 </div>
               </div>
-            ) : layout === 'phone' || layout === 'end' ? (
-              <div className="lr-finale">
-                <div className="lr-finale-copy">
-                  <div className="lr-location">
-                    {layout === 'end' ? <Check size={17} /> : <Radio size={17} />}{' '}
-                    {layout === 'end' ? 'Урок завершён' : (view.contact?.role ?? 'Диспетчерская')}
-                  </div>
-                  <h1>
-                    {view.postReview
-                      ? 'Журнал сверен'
-                      : layout === 'end'
-                        ? (view.presentation?.finishTitle ?? 'Конец смены')
-                        : 'На связи ' + contactName}
-                  </h1>
+            ) : layout === 'phone' ? (
+              <section className="lr-messenger-stage" aria-label="Переписка с персонажем">
+                <header>
+                  <span className="lr-location">
+                    <MessageCircle size={16} /> На связи {contactName}
+                  </span>
+                  <h1>Продолжите разговор</h1>
                   <p>
-                    {layout === 'end'
-                      ? view.text
-                      : view.contact
-                        ? view.contact.context
-                        : gotTicket
-                          ? 'Мэй видела билет в вашей руке. Его можно развернуть перед ответом.'
-                          : 'Мэй видела, как вы передали билет Оуэну. Он ждёт под красной варежкой.'}
+                    Прочитайте сообщение и ответьте{' '}
+                    {play.language === 'de' ? 'по-немецки' : 'по-английски'} в телефоне ниже.
                   </p>
-                  {classic && gotTicket && (
-                    <button className="lr-subtle" onClick={() => setPanel('ticket')}>
-                      <Ticket size={16} /> Посмотреть билет
-                    </button>
-                  )}
-                  {layout === 'phone' ? (
+                  <p className="lr-messenger-topic">
+                    {view.contact?.context ??
+                      (gotTicket
+                        ? 'Посмотрите время на билете и расскажите Мэй, что вы видите.'
+                        : 'Расскажите Мэй, кому вы передали билет.')}
+                  </p>
+                </header>
+                <MaePhone
+                  key={play.id}
+                  playId={play.id}
+                  readOnly={false}
+                  onReady={setPhoneReady}
+                  contact={view.contact}
+                  practice={view.phonePractice}
+                  language={play.language}
+                />
+                <footer>
+                  <p role="status">
+                    {phoneReady
+                      ? 'Можете продолжить переписку или завершить урок.'
+                      : 'Отправьте сообщение и дождитесь ответа, чтобы завершить урок.'}
+                  </p>
+                  <div>
+                    {classic && gotTicket && (
+                      <button className="lr-subtle" onClick={() => setPanel('ticket')}>
+                        <Ticket size={16} /> Посмотреть билет
+                      </button>
+                    )}
                     <button
                       className="lr-primary"
                       disabled={!phoneReady || busy}
@@ -421,7 +432,27 @@ function Player({
                     >
                       Завершить урок <Check size={16} />
                     </button>
-                  ) : guest ? (
+                  </div>
+                </footer>
+              </section>
+            ) : layout === 'end' ? (
+              <div className="lr-finale">
+                <div className="lr-finale-copy">
+                  <div className="lr-location">
+                    <Check size={17} /> Урок завершён
+                  </div>
+                  <h1>
+                    {view.postReview
+                      ? 'Журнал сверен'
+                      : (view.presentation?.finishTitle ?? 'Конец смены')}
+                  </h1>
+                  <p>{view.text}</p>
+                  {classic && gotTicket && (
+                    <button className="lr-subtle" onClick={() => setPanel('ticket')}>
+                      <Ticket size={16} /> Посмотреть билет
+                    </button>
+                  )}
+                  {guest ? (
                     <div className="lr-guest-finish">
                       <p>Создайте аккаунт, чтобы сохранить этот рейс и перейти ко второму уроку.</p>
                       <Link className="lr-primary" href="/login?guest=complete">
@@ -463,16 +494,12 @@ function Player({
                       </Link>
                     </>
                   )}
+                  {!view.postReview && (
+                    <button className="lr-subtle" onClick={() => setChatHistoryFor(play.id)}>
+                      <MessageCircle size={16} /> Перечитать переписку
+                    </button>
+                  )}
                 </div>
-                {!view.postReview && (
-                  <MaePhone
-                    key={play.id}
-                    playId={play.id}
-                    readOnly={layout === 'end'}
-                    onReady={setPhoneReady}
-                    contact={view.contact}
-                  />
-                )}
               </div>
             ) : (
               <div className={'lr-card ' + (layout === 'reading' ? 'lr-reading' : '')}>
@@ -639,6 +666,21 @@ function Player({
           <PaperTicket />
         </Dialog>
       )}
+      {play && layout === 'end' && chatHistoryFor === play.id && (
+        <Dialog
+          title={'Переписка — ' + contactName}
+          className="lr-chat-history"
+          onClose={() => setChatHistoryFor(null)}
+        >
+          <MaePhone
+            playId={play.id}
+            readOnly
+            onReady={setPhoneReady}
+            contact={view?.contact}
+            language={play.language}
+          />
+        </Dialog>
+      )}
       {panel === 'journal' && play && (
         <Dialog title="Журнал" onClose={() => setPanel(null)}>
           <div className="lr-log">
@@ -658,7 +700,8 @@ function Player({
                 className="lr-log-link"
                 onClick={() => {
                   setPanel(null);
-                  requestAnimationFrame(() => document.getElementById('mae-phone')?.focus());
+                  if (layout === 'end') setChatHistoryFor(play.id);
+                  else requestAnimationFrame(() => document.getElementById('mae-phone')?.focus());
                 }}
               >
                 <MessageCircle size={16} />{' '}

@@ -587,6 +587,165 @@ html[data-reduced-motion='true'] .lr-last-seat .lr-shade::after {
   max-width: 390px;
   margin: 0 auto;
 }
+.lr-stage.layout-phone {
+  height: auto;
+  min-height: calc(100svh - 141px);
+  max-height: none;
+  align-items: center;
+}
+.layout-phone .lr-shade {
+  background: radial-gradient(ellipse at center, #102a26e8, #071216ed 75%);
+}
+.lr-messenger-stage {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  padding: 58px 24px 28px;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+.lr-messenger-stage > header {
+  text-align: center;
+  max-width: 530px;
+}
+.lr-messenger-stage .lr-location {
+  justify-content: center;
+}
+.lr-messenger-stage h1 {
+  font:
+    400 clamp(28px, 3.2vw, 42px)/1.15 Georgia,
+    serif;
+  letter-spacing: -0.02em;
+  margin: 12px 0;
+}
+.lr-messenger-stage > header > p {
+  color: #d5e0d6;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.lr-messenger-stage > header > .lr-messenger-topic {
+  color: #a6bcb1;
+  font-size: 12px;
+  margin-top: 7px;
+}
+.lr-messenger-stage .lr-phone {
+  max-width: 470px;
+  box-shadow:
+    0 18px 70px #0008,
+    0 0 0 4px #9bbba10c;
+}
+.lr-messenger-stage .lr-thread {
+  min-height: 190px;
+  max-height: min(36svh, 360px);
+}
+.lr-messenger-stage .lr-phone textarea {
+  font-size: 16px;
+  scroll-margin-block: 80px;
+}
+.lr-messenger-stage .lr-phone form button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.lr-messenger-stage > footer {
+  text-align: center;
+  width: 100%;
+}
+.lr-messenger-stage > footer > p {
+  color: #a8bfb2;
+  font-size: 12px;
+}
+.lr-messenger-stage > footer > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.lr-messenger-stage .lr-primary {
+  min-height: 44px;
+}
+.lr-phone-practice {
+  border-top: 1px solid #35483f;
+  padding: 11px 14px;
+}
+.lr-phone-practice > summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: #dbd2b7;
+}
+.lr-phone-practice > summary svg {
+  display: inline;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.lr-phone-practice > p {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #b4c4b8;
+}
+.lr-phone-practice dl {
+  margin: 12px 0;
+  font-size: 12px;
+  display: grid;
+  gap: 6px;
+}
+.lr-phone-practice dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+}
+.lr-phone-practice dt {
+  color: #f1ddb1;
+}
+.lr-phone-practice dd {
+  margin: 0;
+  color: #b6c4b9;
+}
+.lr-phone-rule {
+  font-size: 12px;
+  margin-top: 12px;
+}
+.lr-phone-rule p {
+  color: #c9d6c7;
+  margin-top: 5px;
+}
+.layout-end .lr-finale {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
+  text-align: center;
+}
+.layout-end .lr-finale-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lr-chat-history {
+  width: min(540px, calc(100vw - 24px));
+}
+.lr-chat-history .lr-thread {
+  max-height: 55svh;
+}
+@media (max-width: 760px) {
+  .lr-stage.layout-phone {
+    min-height: calc(100svh - 111px);
+  }
+  .lr-messenger-stage {
+    padding: 57px 13px 20px;
+    gap: 17px;
+  }
+  .lr-messenger-stage > header > p {
+    font-size: 13px;
+  }
+  .lr-messenger-stage .lr-thread {
+    min-height: 155px;
+    max-height: 33svh;
+  }
+  .lr-messenger-stage > footer > p {
+    font-size: 11px;
+  }
+}
 .lr-phone-status {
   justify-content: space-between;
   padding: 13px 19px 6px;

@@ -2,7 +2,7 @@ import { MyCoursesResponse, type CourseLesson } from '@langplot/shared';
 import { db } from './db.js';
 import { courses, readyLessons, readCourseHistory, courseDetails } from './course-catalog.js';
 
-export async function myCourses(userId: string): Promise<MyCoursesResponse> {
+export async function myCourses(userId: string, staff = false): Promise<MyCoursesResponse> {
   const [enrollments, history] = await Promise.all([
     db.courseEnrollment.findMany({ where: { userId }, orderBy: { createdAt: 'desc' } }),
     readCourseHistory([...readyLessons.values()], userId),
@@ -21,17 +21,23 @@ export async function myCourses(userId: string): Promise<MyCoursesResponse> {
         .sort((a, b) => b.run.updatedAt.getTime() - a.run.updatedAt.getTime());
       // History also covers a guest lesson just claimed by a newly created account.
       if (!enrollment && !runs.length) return [];
-      const rows = courseDetails(course, history).lessons.filter((row) => row.slug);
+      const rows = courseDetails(course, history, staff).lessons.filter((row) => row.slug);
       if (!rows.length) return [];
-      const completedLessons = rows.filter((row) => row.theoryOpen).length;
+      const completedLessons = rows.filter((row) => row.completed).length;
       const last = runs[0];
       const routeRun = runs.find((x) => x.lesson.route);
       const route = routeRun?.lesson.route ?? (last?.run.flags['story.route-f'] ? 'F' : 'D');
-      const next = rows.find((row) => !row.theoryOpen);
+      const next = rows.find((row) => !row.completed && !row.locked);
       const candidate: CourseLesson | undefined =
-        next?.routeLessons?.find((l) => l.route === route) ?? next;
+        next?.routeLessons?.find((l) => l.route === route && !l.locked) ??
+        next?.routeLessons?.find((l) => !l.locked) ??
+        next;
+      const lastRow = rows.find((row) => row.number === last?.lesson.number);
+      const lastLocked =
+        lastRow?.routeLessons?.find((row) => row.slug === last?.lesson.slug)?.locked ??
+        lastRow?.locked;
       const continuation =
-        last && !last.run.finished
+        last && !last.run.finished && !lastLocked
           ? {
               slug: last.lesson.slug,
               title: last.lesson.content.manifest.title,

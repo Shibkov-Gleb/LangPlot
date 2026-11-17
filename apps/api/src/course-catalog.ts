@@ -213,7 +213,32 @@ export async function inheritedFlags(lesson: ReadyLesson, userId: string) {
     ...(lesson.content.schemaVersion === 4 ? lesson.content.lesson.initialFlags : {}),
   };
 }
-export function courseDetails(course: Course, history: Map<string, LessonHistory>): CourseResponse {
+export function lessonAvailability(lesson: ReadyLesson, completed: Set<string>, staff = false) {
+  if (staff) return { locked: false };
+  for (const entry of lesson.course.sections
+    .flatMap((section) => section.lessons)
+    .filter((entry) => entry.number < lesson.number)
+    .sort((a, b) => a.number - b.number)) {
+    const variants =
+      'slug' in entry
+        ? (entry.routes?.filter((route) => !lesson.route || route.route === lesson.route) ?? [
+            { slug: entry.slug },
+          ])
+        : [];
+    if (!variants.some((variant) => completed.has(getLesson(variant.slug).content.manifest.id)))
+      return { locked: true, lockReason: 'Сначала завершите урок ' + entry.number + '.' };
+  }
+  return { locked: false };
+}
+
+export function courseDetails(
+  course: Course,
+  history: Map<string, LessonHistory>,
+  staff = false,
+): CourseResponse {
+  const completedPackages = new Set(
+    [...history.entries()].filter(([, entry]) => entry.completed).map(([id]) => id),
+  );
   return {
     language: course.language,
     level: course.level,
@@ -227,13 +252,17 @@ export function courseDetails(course: Course, history: Map<string, LessonHistory
             slug: null,
             status: 'planned',
             theoryOpen: false,
+            completed: false,
+            locked: true,
             replayFrom: null,
           };
         const lesson = getLesson(entry.slug),
           progress = history.get(lesson.content.manifest.id);
+        const access = lessonAvailability(lesson, completedPackages, staff);
         const routeLessons = entry.routes?.map((v) => {
           const l = getLesson(v.slug),
             p = history.get(l.content.manifest.id);
+          const access = lessonAvailability(l, completedPackages, staff);
           return {
             number: entry.number,
             title: l.content.manifest.title,
@@ -245,7 +274,9 @@ export function courseDetails(course: Course, history: Map<string, LessonHistory
                 ? ('finished' as const)
                 : ('active' as const)
               : ('ready' as const),
-            theoryOpen: !!p?.completed,
+            ...access,
+            completed: !!p?.completed,
+            theoryOpen: !access.locked || !!p?.completed,
             replayFrom: p?.latest?.finished ? p.latest.id : null,
           };
         });
@@ -256,12 +287,16 @@ export function courseDetails(course: Course, history: Map<string, LessonHistory
           topics: lessonStudy(entry.slug).topics,
           section: section.title,
           status: progress?.latest ? (progress.latest.finished ? 'finished' : 'active') : 'ready',
-          theoryOpen: !!progress?.completed,
+          ...access,
+          completed: !!progress?.completed,
+          theoryOpen: !access.locked || !!progress?.completed,
           replayFrom: progress?.latest?.finished ? progress.latest.id : null,
           ...(routeLessons
             ? {
                 routeLessons,
                 theoryOpen: routeLessons.some((l) => l.theoryOpen),
+                completed: routeLessons.some((l) => l.completed),
+                locked: routeLessons.every((l) => l.locked),
                 status: routeLessons.some((l) => l.status === 'active')
                   ? 'active'
                   : routeLessons.some((l) => l.status === 'finished')

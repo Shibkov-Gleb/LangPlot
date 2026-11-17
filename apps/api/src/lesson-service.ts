@@ -11,6 +11,7 @@ import {
   TheoryResponse,
   theoryNotes,
   reviewSkills,
+  isStaff,
 } from '@langplot/shared';
 import { app } from './app.js';
 import { db } from './db.js';
@@ -27,7 +28,10 @@ import {
   readyLessons,
   inheritedFlags,
   lessonStudy,
+  lessonAvailability,
 } from './course-catalog.js';
+import { assertLessonAccess, completedPackages, lessonAccess } from './lesson-access.js';
+import { independentExample } from './language-support.js';
 
 const json = (v: unknown) => v as Prisma.InputJsonValue;
 async function version(content: PlayablePackage) {
@@ -81,7 +85,7 @@ async function newRun(
 }
 export function registerLessonRoutes() {
   app.post('/api/plays/:id/review', requireUser, async (req, res) => {
-    const prev = await ownedPlay(String(req.params.id), req.user!.id);
+    const prev = await ownedPlay(String(req.params.id), req.user!.id, req.user!.role);
     const lesson = [...readyLessons.values()].find(
       (l) => l.content.manifest.id === prev.contentVersion.packageId,
     );
@@ -122,7 +126,13 @@ export function registerLessonRoutes() {
     const course = getCourse(String(req.params.language), String(req.params.level));
     const lessons = [...readyLessons.values()].filter((l) => l.course === course);
     res.json(
-      CourseResponse.parse(courseDetails(course, await readCourseHistory(lessons, req.user!.id))),
+      CourseResponse.parse(
+        courseDetails(
+          course,
+          await readCourseHistory(lessons, req.user!.id),
+          isStaff(req.user!.role),
+        ),
+      ),
     );
   });
   app.get('/api/materials', requireUser, async (req, res) => {
@@ -137,22 +147,35 @@ export function registerLessonRoutes() {
       }),
     );
   });
-  app.get('/api/lessons/:slug/theory', requireUser, async (req, res) => {
+  app.get('/api/lessons/:slug/theory', requireLessonPlayer, async (req, res) => {
     const lesson = getLesson(String(req.params.slug));
     const histories = await readCourseHistory([lesson], req.user!.id);
-    const completed = histories.get(lesson.content.manifest.id)?.completed;
-    if (!completed)
-      throw new ApiError(403, 'THEORY_LOCKED', 'Теория откроется после завершения урока.');
+    const history = histories.get(lesson.content.manifest.id);
+    const access = await lessonAccess(lesson, req.user!.id, req.user!.role);
+    if (!history?.completed && access.locked)
+      throw new ApiError(403, 'LESSON_LOCKED', access.lockReason!);
+    const content = history?.completed?.content ?? history?.latest?.content ?? lesson.content;
     res.json(
       TheoryResponse.parse({
-        ...materialInfo(lesson, completed.content),
-        notes: theoryNotes(completed.content),
+        ...materialInfo(lesson, content),
+        completed: !!history?.completed,
+        ...access,
+        notes: theoryNotes(content).map((note) =>
+          history?.completed
+            ? note
+            : {
+                ...note,
+                example:
+                  note.kind === 'word' ? independentExample(note.title, note.meaning) : undefined,
+              },
+        ),
         ...lessonStudy(lesson.slug),
       }),
     );
   });
   app.post('/api/lessons/:slug/plays', requireLessonPlayer, async (req, res) => {
     const lesson = getLesson(String(req.params.slug));
+    await assertLessonAccess(lesson, req.user!.id, req.user!.role);
     const latest = await db.playthrough.findFirst({
       where: { userId: req.user!.id, contentVersion: { packageId: lesson.content.manifest.id } },
       orderBy: [{ createdAt: 'desc' }, { runNumber: 'desc' }],
@@ -168,6 +191,7 @@ export function registerLessonRoutes() {
   });
   app.get('/api/lessons/:slug/runs', requireLessonPlayer, async (req, res) => {
     const lesson = getLesson(String(req.params.slug));
+    await assertLessonAccess(lesson, req.user!.id, req.user!.role);
     const plays = await db.playthrough.findMany({
       where: { userId: req.user!.id, contentVersion: { packageId: lesson.content.manifest.id } },
       orderBy: [{ createdAt: 'desc' }],
@@ -200,6 +224,16 @@ export function registerLessonRoutes() {
         l.number === lesson.number + 1 &&
         (!l.route || l.route === route),
     );
+    const completed =
+      next && !isStaff(req.user!.role)
+        ? await completedPackages(
+            req.user!.id,
+            [...readyLessons.values()]
+              .filter((l) => l.course === lesson.course)
+              .map((l) => l.content.manifest.id),
+          )
+        : new Set<string>();
+    const nextOpen = next && !lessonAvailability(next, completed, isStaff(req.user!.role)).locked;
     res.json(
       RunList.parse({
         runs,
@@ -208,13 +242,15 @@ export function registerLessonRoutes() {
           level,
           title,
           number: lesson.number,
-          nextLesson: next ? { slug: next.slug, title: next.content.manifest.title } : undefined,
+          nextLesson: nextOpen
+            ? { slug: next.slug, title: next.content.manifest.title }
+            : undefined,
         },
       }),
     );
   });
   app.post('/api/plays/:id/replay', requireUser, async (req, res) => {
-    const prev = await ownedPlay(String(req.params.id), req.user!.id);
+    const prev = await ownedPlay(String(req.params.id), req.user!.id, req.user!.role);
     const lesson = [...readyLessons.values()].find(
       (l) => l.content.manifest.id === prev.contentVersion.packageId,
     );

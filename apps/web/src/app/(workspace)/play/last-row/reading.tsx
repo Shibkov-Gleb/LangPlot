@@ -1,47 +1,45 @@
 'use client';
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { BookOpen, Clock3, Ticket, X } from 'lucide-react';
 import type { LessonNote, LessonView } from '@langplot/shared';
-import { lastRowTicket } from '@langplot/shared';
+import { lastRowTicket, annotatedSegments } from '@langplot/shared';
 
 export function RichLine({
   view,
   onNote,
 }: {
   view: LessonView;
-  onNote: (n: LessonNote, el: HTMLButtonElement) => void;
+  onNote: (n: LessonNote, el: HTMLButtonElement, related?: LessonNote[]) => void;
 }) {
-  const matches = view.marks
-    .flatMap((mark) => {
-      const n = view.notes.find((x) => x.key === mark.note);
-      if (!n) return [];
-      const result: { index: number; span: string; note: LessonNote }[] = [];
-      let at = view.text.indexOf(mark.text);
-      while (at !== -1) {
-        result.push({ index: at, span: mark.text, note: n });
-        at = view.text.indexOf(mark.text, at + mark.text.length);
-      }
-      return result;
-    })
-    .sort((a, b) => a.index - b.index || b.span.length - a.span.length);
-  const pieces: React.ReactNode[] = [];
-  let cursor = 0;
-  for (const m of matches) {
-    if (m.index < cursor) continue;
-    pieces.push(view.text.slice(cursor, m.index));
-    pieces.push(
-      <button
-        className={'lr-mark ' + (m.note.kind === 'grammar' ? 'is-rule' : '')}
-        key={m.index}
-        aria-haspopup="dialog"
-        onClick={(e) => onNote(m.note, e.currentTarget)}
-      >
-        {m.span}
-      </button>,
+  const pieces = annotatedSegments(view).map(({ start, text, notes }) => {
+    if (!notes.length || !text.trim()) return text;
+    // Inline buttons have their own text layout: edge spaces inside a button
+    // collapse visually, even though textContent still contains them.
+    const leading = text.match(/^\s+/)?.[0] ?? '';
+    const trailing = text.match(/\s+$/)?.[0] ?? '';
+    const grammar = notes.some((n) => n.kind === 'grammar');
+    const word = notes.some((n) => n.kind === 'word');
+    return (
+      <Fragment key={start}>
+        {leading}
+        <button
+          className={'lr-mark' + (grammar ? ' is-rule' : '') + (grammar && word ? ' is-both' : '')}
+          aria-haspopup="dialog"
+          title={
+            grammar && word
+              ? 'Перевод слова и грамматика'
+              : grammar
+                ? 'Пояснение грамматики'
+                : 'Перевод слова'
+          }
+          onClick={(e) => onNote(notes[0]!, e.currentTarget, notes.slice(1))}
+        >
+          {text.slice(leading.length, text.length - trailing.length)}
+        </button>
+        {trailing}
+      </Fragment>
     );
-    cursor = m.index + m.span.length;
-  }
-  pieces.push(view.text.slice(cursor));
+  });
   return (
     <>
       {pieces.map((piece, i) => (
@@ -63,16 +61,34 @@ export function RichLine({
     </>
   );
 }
-export function NoteCard({ note, close }: { note: LessonNote; close: () => void }) {
+export function NoteCard({
+  note,
+  related = [],
+  close,
+}: {
+  note: LessonNote;
+  related?: LessonNote[];
+  close: () => void;
+}) {
   const dismiss = useRef<HTMLButtonElement>(null);
+  const [selected, setSelected] = useState(note.key);
   useEffect(() => {
+    setSelected(note.key);
     dismiss.current?.focus();
   }, [note]);
+  const notes = [note, ...related];
+  const active = notes.find((n) => n.key === selected) ?? note;
   return (
     <div
       className="lr-note"
       role="dialog"
-      aria-label={note.kind === 'grammar' ? 'Пояснение грамматики' : 'Перевод слова'}
+      aria-label={
+        related.length
+          ? 'Подсказки к фразе'
+          : note.kind === 'grammar'
+            ? 'Пояснение грамматики'
+            : 'Перевод слова'
+      }
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
           e.preventDefault();
@@ -82,20 +98,81 @@ export function NoteCard({ note, close }: { note: LessonNote; close: () => void 
     >
       <div className="lr-note-head">
         <span>
-          <BookOpen size={15} /> {note.kind === 'grammar' ? 'Грамматика' : 'Перевод'}
+          <BookOpen size={15} /> {active.kind === 'grammar' ? 'Грамматика' : 'Перевод'}
         </span>
         <button ref={dismiss} onClick={close} aria-label="Закрыть подсказку">
           <X size={16} />
         </button>
       </div>
-      <strong lang="en">{note.title}</strong>
-      <p>{note.meaning}</p>
-      {note.example && (
+      {related.length > 0 && (
+        <div className="lr-note-switch" aria-label="Тип подсказки">
+          {notes.map((n) => (
+            <button
+              key={n.key}
+              aria-pressed={active.key === n.key}
+              onClick={() => setSelected(n.key)}
+            >
+              {n.kind === 'grammar' ? 'Грамматика' : 'Лексика'}
+            </button>
+          ))}
+        </div>
+      )}
+      <strong lang={active.kind === 'grammar' ? 'ru' : 'en'}>{active.title}</strong>
+      <p>{active.meaning}</p>
+      {active.example && (
         <p className="lr-example" lang="en">
-          {note.example}
+          {active.example}
         </p>
       )}
     </div>
+  );
+}
+export function LessonRecap({ summary }: { summary: NonNullable<LessonView['studySummary']> }) {
+  return (
+    <section className="lr-recap" aria-label="Что изучили в уроке">
+      <h2>Что изучили в уроке</h2>
+      <dl>
+        {!!summary.topics?.vocabulary.length && (
+          <div>
+            <dt>Тема</dt>
+            <dd>{summary.topics.vocabulary.join(' · ')}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Грамматика</dt>
+          <dd>
+            {summary.grammar.map((rule) => rule.title).join(' · ') ||
+              'Повторение знакомых конструкций'}
+          </dd>
+        </div>
+        <div>
+          <dt>Слов и выражений</dt>
+          <dd className="lr-recap-count">{summary.wordCount}</dd>
+        </div>
+      </dl>
+      {summary.vocabulary.length > 0 && (
+        <details>
+          <summary>
+            Лексика урока{' '}
+            <span lang="en">
+              {summary.vocabulary
+                .slice(0, 5)
+                .map((word) => word.word)
+                .join(' · ')}
+              {summary.vocabulary.length > 5 ? '…' : ''}
+            </span>
+          </summary>
+          <dl className="lr-recap-words">
+            {summary.vocabulary.map((word) => (
+              <div key={word.key}>
+                <dt lang="en">{word.word}</dt>
+                <dd>{word.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      )}
+    </section>
   );
 }
 export function PaperTicket() {

@@ -23,6 +23,7 @@ async function setup(context: BrowserContext, baseURL: string) {
       email: randomBytes(12).toString('hex') + '@playwright.invalid',
       passwordHash: 'fixture',
       name: 'Полный сезон',
+      role: 'ADMIN',
       language: 'en',
       level: 'A2',
       sound: false,
@@ -198,7 +199,10 @@ test('plays every remaining chapter and both investigation routes', async ({
         row.number === 16,
       );
       await page.getByRole('link', { name: 'Теория урока', exact: true }).click();
-      await expect(page.locator('.theory-entry')).toHaveCount(load(row.slug).lesson.notes.length);
+      await page.getByRole('tab', { name: /Лексика/ }).click();
+      await expect(page.locator('.theory-entry')).toHaveCount(
+        load(row.slug).lesson.notes.filter((n) => n.kind === 'word').length,
+      );
       console.log('Пройден', row.slug);
     }
     await page.goto('/courses/en/a2');

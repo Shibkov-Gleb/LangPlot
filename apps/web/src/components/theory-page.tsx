@@ -1,13 +1,15 @@
 'use client';
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Languages } from 'lucide-react';
 import { TheoryResponse, languageNames } from '@langplot/shared';
 import { coursePath } from '@/lib/course-paths';
 import { useStudyResource } from '@/lib/use-study-resource';
 import { GrammarArticle } from './grammar-article';
 import { StudyTopicList } from './study-topics';
-export function TheoryPage({ slug }: { slug: string }) {
+export function TheoryPage({ slug, onBack }: { slug: string; onBack?: () => void }) {
+  const [tab, setTab] = useState<'grammar' | 'vocabulary'>('grammar');
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const {
     data: lesson,
     error,
@@ -15,62 +17,108 @@ export function TheoryPage({ slug }: { slug: string }) {
     reload,
   } = useStudyResource('/lessons/' + encodeURIComponent(slug) + '/theory', TheoryResponse);
   useEffect(() => {
-    const anchor = window.location.hash.slice(1);
-    if (lesson && (anchor === 'grammar' || anchor === 'vocabulary'))
-      document.getElementById(anchor)?.scrollIntoView({ behavior: 'instant' });
-  }, [lesson]);
+    const sync = () => setTab(window.location.hash === '#vocabulary' ? 'vocabulary' : 'grammar');
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, [slug]);
+  function select(next: 'grammar' | 'vocabulary') {
+    setTab(next);
+    if (!onBack) window.history.replaceState(null, '', '#' + next);
+  }
   return (
     <article className="study-page theory-page">
-      <Link className="study-back" href="/dashboard/materials">
-        <ArrowLeft size={16} /> Все материалы
-      </Link>
+      {!onBack && (
+        <Link
+          className="study-back"
+          href={lesson ? coursePath(lesson.language, lesson.level) : '/dashboard'}
+        >
+          <ArrowLeft size={16} /> {lesson ? 'К урокам курса' : 'Мои курсы'}
+        </Link>
+      )}
       {error ? (
         <div className="study-state">
           <BookOpen size={30} />
           <h1>Теория урока</h1>
           <p role="alert">{error}</p>
-          {errorCode === 'THEORY_LOCKED' ? (
-            <Link href={'/play/' + encodeURIComponent(slug)} className="button primary">
-              Открыть урок <ArrowRight size={15} />
-            </Link>
-          ) : (
+          {errorCode !== 'LESSON_LOCKED' && (
             <button className="button secondary" onClick={reload}>
               Повторить
             </button>
           )}
-          <Link href="/dashboard">
-            К моим курсам <ArrowRight size={15} />
-          </Link>
+          {onBack ? (
+            <button className="button secondary" onClick={onBack}>
+              Вернуться к уроку
+            </button>
+          ) : (
+            <Link href="/dashboard">
+              К моим курсам <ArrowRight size={15} />
+            </Link>
+          )}
         </div>
       ) : !lesson ? (
         <p role="status">Открываем теорию…</p>
       ) : (
         <>
           <header className="theory-heading">
-            <Link className="study-kicker" href={coursePath(lesson.language, lesson.level)}>
+            <span className="study-kicker">
               {languageNames[lesson.language]} · {lesson.level} <span>/ {lesson.title}</span>
-            </Link>
+            </span>
             <h1>{lesson.lessonTitle}</h1>
-            <p>Теория урока {String(lesson.number).padStart(2, '0')}</p>
+            <p>
+              Теория урока {lesson.number}
+              {!lesson.completed && ' · Можно изучить до начала занятия'}
+            </p>
             <StudyTopicList topics={lesson.topics} />
           </header>
-          <nav className="theory-nav" aria-label="Разделы теории">
-            <a href="#vocabulary">
-              <Languages size={16} /> Лексика{' '}
-              <b>{lesson.notes.filter((n) => n.kind === 'word').length}</b>
-            </a>
-            <a href="#grammar">
-              <BookOpen size={16} /> Грамматика{' '}
-              <b>{lesson.notes.filter((n) => n.kind === 'grammar').length}</b>
-            </a>
+          <nav className="theory-nav" role="tablist" aria-label="Разделы теории">
+            {(['grammar', 'vocabulary'] as const).map((name, i) => (
+              <button
+                key={name}
+                ref={(el) => {
+                  tabs.current[i] = el;
+                }}
+                id={'tab-' + name}
+                role="tab"
+                aria-selected={tab === name}
+                aria-controls={name}
+                tabIndex={tab === name ? 0 : -1}
+                onClick={() => select(name)}
+                onKeyDown={(e) => {
+                  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+                  e.preventDefault();
+                  const index = e.key === 'Home' ? 0 : e.key === 'End' ? 1 : 1 - i;
+                  select(index === 0 ? 'grammar' : 'vocabulary');
+                  tabs.current[index]?.focus();
+                }}
+              >
+                {name === 'grammar' ? <BookOpen size={16} /> : <Languages size={16} />}
+                {name === 'grammar' ? 'Грамматика' : 'Лексика'}
+                <b>
+                  {
+                    lesson.notes.filter((n) => n.kind === (name === 'grammar' ? 'grammar' : 'word'))
+                      .length
+                  }
+                </b>
+              </button>
+            ))}
           </nav>
-          {(['word', 'grammar'] as const).map((kind) => {
+          <section
+            hidden
+            role="tabpanel"
+            id={tab === 'grammar' ? 'vocabulary' : 'grammar'}
+            aria-labelledby={'tab-' + (tab === 'grammar' ? 'vocabulary' : 'grammar')}
+          />
+          {([tab === 'grammar' ? 'grammar' : 'word'] as const).map((kind) => {
             const grammar = kind === 'grammar',
               notes = lesson.notes.filter((n) => n.kind === kind);
             return (
               <section
                 className={'theory-section' + (grammar ? ' theory-grammar' : '')}
                 id={grammar ? 'grammar' : 'vocabulary'}
+                role="tabpanel"
+                aria-labelledby={'tab-' + (grammar ? 'grammar' : 'vocabulary')}
+                tabIndex={0}
                 key={kind}
               >
                 <h2>{grammar ? 'Грамматика' : 'Лексика'}</h2>
@@ -104,9 +152,26 @@ export function TheoryPage({ slug }: { slug: string }) {
               </section>
             );
           })}
-          <Link className="study-back" href={coursePath(lesson.language, lesson.level)}>
-            <ArrowLeft size={16} /> К урокам курса
-          </Link>
+          <div className="theory-footer">
+            {onBack ? (
+              <button className="button primary" onClick={onBack}>
+                Вернуться к уроку <ArrowRight size={16} />
+              </button>
+            ) : lesson.locked ? (
+              <p className="theory-access-note">
+                Материалы пройденного урока сохранены. Чтобы вернуться к игре: {lesson.lockReason}
+              </p>
+            ) : (
+              <Link className="button primary" href={'/play/' + encodeURIComponent(slug)}>
+                {lesson.completed ? 'Вернуться в урок' : 'Перейти к уроку'} <ArrowRight size={16} />
+              </Link>
+            )}
+            {!onBack && (
+              <Link className="study-back" href="/dashboard/materials">
+                <BookOpen size={16} /> Все материалы
+              </Link>
+            )}
+          </div>
         </>
       )}
     </article>

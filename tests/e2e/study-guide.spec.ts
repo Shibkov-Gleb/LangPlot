@@ -62,7 +62,8 @@ test('shows lesson topics and all grammar articles, including previously complet
       );
       expect(lesson.topics!.vocabulary).toEqual(guide.lessons[lesson.slug!]!.vocabulary);
     }
-    expect((await context.request.get('/api/lessons/last-row/theory')).status()).toBe(403);
+    expect((await context.request.get('/api/lessons/last-row/theory')).status()).toBe(200);
+    expect((await context.request.get('/api/lessons/letter-l/theory')).status()).toBe(403);
 
     await page.goto('/courses/en/a2');
     await expect(page.getByRole('heading', { name: 'Уроки курса' })).toBeVisible();

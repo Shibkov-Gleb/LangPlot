@@ -26,6 +26,14 @@ test('с главной можно пройти полный первый уро
     await page.screenshot({ path: info.outputPath('entry.png') });
     await guestLink.focus();
     await page.keyboard.press('Enter');
+    await page.getByRole('button', { name: /Теория урока/ }).click();
+    await expect(page.getByRole('tab', { name: /Грамматика/ })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await page.getByRole('tab', { name: /Лексика/ }).click();
+    await expect(page.locator('#vocabulary dt')).toHaveCount(23);
+    await page.getByRole('button', { name: 'Вернуться к уроку' }).click();
     await btn('Войти в историю').click();
     const token = (await context.cookies()).find((c) => c.name === 'langplot_session')!.value;
     guestId = (

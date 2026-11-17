@@ -472,6 +472,8 @@ describe.sequential('PostgreSQL API integration', () => {
       request(path, method, input, token);
     expect((await as(guest, '/profile')).status).toBe(401);
     expect((await as(guest, '/session')).data.user).toBeNull();
+    expect((await as(guest, '/lessons/last-row/theory')).status).toBe(200);
+    expect((await as(guest, '/lessons/letter-l/theory')).status).toBe(403);
     expect((await as(guest, '/lessons/another-lesson/plays', 'POST', {})).status).toBe(403);
     expect((await as(guest, '/guest/start', 'POST', {})).headers.get('set-cookie')).toBeNull();
     const play = (await as(guest, '/lessons/last-row/plays', 'POST', {})).data.play;
@@ -522,7 +524,9 @@ describe.sequential('PostgreSQL API integration', () => {
     expect(course.lessons[0]).toMatchObject({
       slug: 'last-row',
       status: 'ready',
-      theoryOpen: false,
+      theoryOpen: true,
+      completed: false,
+      locked: false,
       replayFrom: null,
     });
     expect(course.lessons[30]?.routeLessons).toHaveLength(2);
@@ -531,7 +535,7 @@ describe.sequential('PostgreSQL API integration', () => {
     expect((await request('/courses/fr/a2')).status).toBe(404);
     expect((await request('/lessons/unknown/theory')).status).toBe(404);
     expect((await request('/materials')).data.lessons).toEqual([]);
-    expect((await request('/lessons/last-row/theory')).data.error.code).toBe('THEORY_LOCKED');
+    expect((await request('/lessons/last-row/theory')).data.completed).toBe(false);
     expect((await request('/materials', 'GET', undefined, '')).status).toBe(401);
     expect(await db.playthrough.count()).toBe(count);
   });
@@ -583,6 +587,9 @@ describe.sequential('PostgreSQL API integration', () => {
       progress: 1,
     });
     const { readyLessons } = await import('../../apps/api/src/course-catalog.js');
+    // Build a sparse legacy history as an administrator; a learner cannot skip
+    // chapters to create these saves now. The progress count must still dedupe.
+    await db.user.update({ where: { id: reg.data.user.id }, data: { role: 'ADMIN' } });
     for (const lesson of [...readyLessons.values()].filter((l) => l.number === 31)) {
       play = (await call('/lessons/' + lesson.slug + '/plays', 'POST', {})).data.play;
       await db.playthrough.update({
@@ -590,6 +597,7 @@ describe.sequential('PostgreSQL API integration', () => {
         data: { state: { ...play.state, sceneId: 'end' } },
       });
     }
+    await db.user.update({ where: { id: reg.data.user.id }, data: { role: 'USER' } });
     const summary = (await call('/my-courses')).data.courses;
     expect(summary).toHaveLength(1);
     expect(summary[0]).toMatchObject({ completedLessons: 2, totalLessons: 90, progress: 2 });
@@ -597,6 +605,121 @@ describe.sequential('PostgreSQL API integration', () => {
     // Legacy/direct lesson entry and claimed guest runs remain discoverable too.
     await db.courseEnrollment.deleteMany({ where: { userId: reg.data.user.id } });
     expect((await call('/my-courses')).data.courses[0].completedLessons).toBe(2);
+  });
+  it('opens theory before study and enforces sequential prerequisites on every play route with a staff bypass', async () => {
+    const { readyLessons, lessonAvailability } =
+      await import('../../apps/api/src/course-catalog.js');
+    const actor = await db.user.create({
+      data: { email: 'sequential@example.test', name: 'Порядок', passwordHash: 'fixture' },
+    });
+    const token = randomBytes(32).toString('hex');
+    await db.session.create({
+      data: {
+        userId: actor.id,
+        tokenHash: createHash('sha256').update(token).digest('hex'),
+        expiresAt: new Date(Date.now() + 3600000),
+      },
+    });
+    const call = (path: string, method = 'GET', data?: unknown) =>
+      request(path, method, data, 'langplot_session=' + token);
+    const all = [...readyLessons.values()];
+    const first = all.find((l) => l.number === 1)!;
+    const second = all.find((l) => l.number === 2)!;
+    const third = all.find((l) => l.number === 3)!;
+    async function seed(slug: string, finished: boolean) {
+      const c = readyLessons.get(slug)!.content;
+      const v = await db.contentVersion.upsert({
+        where: { packageId_version: { packageId: c.manifest.id, version: c.manifest.version } },
+        update: {},
+        create: {
+          packageId: c.manifest.id,
+          version: c.manifest.version,
+          language: 'en',
+          level: 'A2',
+          data: JSON.parse(JSON.stringify(c)),
+        },
+      });
+      return db.playthrough.create({
+        data: {
+          userId: actor.id,
+          contentVersionId: v.id,
+          language: 'en',
+          state: {
+            ...initialState(c),
+            ...(finished ? { sceneId: c.scenes.find((s) => s.terminal)!.id } : {}),
+          },
+        },
+      });
+    }
+    const before = await db.playthrough.count({ where: { userId: actor.id } });
+    const theory = TheoryResponse.parse((await call('/lessons/last-row/theory')).data);
+    expect(theory.completed).toBe(false);
+    expect(theory.grammarGuides[0]?.sections.length).toBeGreaterThan(0);
+    expect(theory.notes.filter((n) => n.kind === 'word')).toHaveLength(23);
+    expect(await db.playthrough.count({ where: { userId: actor.id } })).toBe(before);
+    const course = CourseResponse.parse((await call('/courses/en/a2')).data);
+    expect(course.lessons[0]).toMatchObject({ completed: false, locked: false, theoryOpen: true });
+    expect(course.lessons.slice(1).every((l) => l.locked && !l.theoryOpen)).toBe(true);
+    for (const slug of [second.slug, third.slug]) {
+      expect((await call('/lessons/' + slug + '/theory')).data.error.code).toBe('LESSON_LOCKED');
+      expect((await call('/lessons/' + slug + '/plays', 'POST', {})).status).toBe(403);
+    }
+    const future = await seed(third.slug, false); // Legacy save must not bypass the new rule.
+    const protectedCalls: [string, string, unknown?][] = [
+      ['/plays/' + future.id, 'GET'],
+      [
+        '/plays/' + future.id + '/actions',
+        'POST',
+        { requestId: randomUUID(), revision: 0, choiceId: 'start' },
+      ],
+      ['/plays/' + future.id + '/messages', 'GET'],
+      ['/plays/' + future.id + '/messages', 'POST', { requestId: randomUUID(), text: 'Hi.' }],
+      ['/plays/' + future.id + '/messages/' + randomUUID() + '/cancel', 'POST', {}],
+      ['/plays/' + future.id + '/replay', 'POST', {}],
+      ['/plays/' + future.id + '/review', 'POST', {}],
+      ['/lessons/' + third.slug + '/runs', 'GET'],
+    ];
+    for (const [path, method, data] of protectedCalls)
+      expect((await call(path, method, data)).data.error.code, path).toBe('LESSON_LOCKED');
+    // Completing the immediately previous chapter cannot hide an earlier gap.
+    await seed(second.slug, true);
+    expect((await call('/lessons/' + third.slug + '/plays', 'POST', {})).status).toBe(403);
+    expect((await call('/lessons/' + second.slug + '/theory')).status).toBe(200); // Previously earned materials stay readable.
+    expect((await call('/lessons/' + second.slug + '/theory')).data.locked).toBe(true);
+    await seed(first.slug, true);
+    expect((await call('/lessons/' + third.slug + '/theory')).status).toBe(200);
+    expect((await call('/lessons/' + third.slug + '/plays', 'POST', {})).data.play.id).toBe(
+      future.id,
+    );
+    const final = all.find((l) => l.number === 90)!;
+    expect((await call('/lessons/' + final.slug + '/plays', 'POST', {})).status).toBe(403);
+    for (const role of ['ADMIN'] as const) {
+      await db.user.update({ where: { id: actor.id }, data: { role } });
+      expect((await call('/lessons/' + final.slug + '/theory')).status).toBe(200);
+      expect((await call('/lessons/' + final.slug + '/plays', 'POST', {})).status).toBe(200);
+      expect(
+        CourseResponse.parse((await call('/courses/en/a2')).data).lessons.every(
+          (l) => !l.locked && l.theoryOpen,
+        ),
+      ).toBe(true);
+    }
+    // There is exactly one SUPERADMIN; use the real test owner's session.
+    expect(
+      CourseResponse.parse((await request('/courses/en/a2')).data).lessons.every(
+        (l) => !l.locked && l.theoryOpen,
+      ),
+    ).toBe(true);
+    await db.user.update({ where: { id: actor.id }, data: { role: 'SUBSCRIBER' } });
+    expect((await call('/lessons/' + final.slug + '/plays', 'POST', {})).status).toBe(403);
+    // Same-number branches have their own sequential path; a D31 completion
+    // unlocks D32, not F32. A common chapter accepts either completed variant.
+    const completed = new Set(all.filter((l) => l.number <= 30).map((l) => l.content.manifest.id));
+    completed.add(readyLessons.get('episode-31d')!.content.manifest.id);
+    expect(lessonAvailability(readyLessons.get('episode-32d')!, completed).locked).toBe(false);
+    expect(lessonAvailability(readyLessons.get('episode-32f')!, completed).locked).toBe(true);
+    for (const l of all.filter((l) => l.number >= 32 && l.number <= 45 && l.route === 'D'))
+      completed.add(l.content.manifest.id);
+    expect(lessonAvailability(readyLessons.get('episode-46')!, completed).locked).toBe(false);
   });
   it('loads chat memory only from owned, earlier completed chapters on the pinned route', async () => {
     const { readyLessons } = await import('../../apps/api/src/course-catalog.js');
@@ -679,9 +802,10 @@ describe.sequential('PostgreSQL API integration', () => {
     const first = play.id;
     expect((await request('/courses/en/a2')).data.lessons[0]).toMatchObject({
       status: 'active',
-      theoryOpen: false,
+      theoryOpen: true,
+      completed: false,
     });
-    expect((await request('/lessons/last-row/theory')).status).toBe(403);
+    expect((await request('/lessons/last-row/theory')).status).toBe(200);
     async function act(choiceId: string, requestId = randomUUID()) {
       const input = { requestId, revision: play.revision, choiceId };
       const res = await request('/plays/' + play.id + '/actions', 'POST', input);
@@ -756,6 +880,12 @@ describe.sequential('PostgreSQL API integration', () => {
       );
       await act('finish');
       expect(play.state.sceneId).toBe('end');
+      expect(play.view.studySummary).toMatchObject({
+        wordCount: 23,
+        grammar: [{ key: 'g04', title: 'Present Simple и Present Continuous' }],
+        topics: { vocabulary: ['Общественный транспорт и маршрут'] },
+      });
+      expect(play.view.studySummary.vocabulary).toHaveLength(23);
       expect((await request(messages())).data.messages).toHaveLength(1);
       if (branch === 'keep') {
         const old = play.id;
@@ -825,7 +955,7 @@ describe.sequential('PostgreSQL API integration', () => {
     });
     expect((await request('/materials', 'GET', undefined, readerCookie)).data.lessons).toEqual([]);
     expect((await request('/lessons/last-row/theory', 'GET', undefined, readerCookie)).status).toBe(
-      403,
+      200,
     );
     const archived = structuredClone(lessonPackage);
     archived.manifest.version = '1.0.0';
@@ -918,7 +1048,7 @@ describe.sequential('PostgreSQL API integration', () => {
   });
   it('keeps routes, ending permissions and post-season reviews bound to owned attempts', async () => {
     const actor = await db.user.create({
-      data: { email: 'season@example.test', passwordHash: 'fixture', name: 'Сезон' },
+      data: { email: 'season@example.test', passwordHash: 'fixture', name: 'Сезон', role: 'ADMIN' },
     });
     const token = randomBytes(32).toString('hex'),
       ownedCookie = 'langplot_session=' + token;

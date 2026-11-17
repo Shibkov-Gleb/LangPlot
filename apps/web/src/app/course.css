@@ -411,16 +411,60 @@
   gap: 0.75rem;
   flex-wrap: wrap;
 }
-.theory-nav a {
+.theory-nav button {
   display: flex;
   align-items: center;
   gap: 0.55rem;
   padding: 0.6rem 0.9rem;
   border: 1px solid #41574e;
   border-radius: 6px;
-  background: #192923;
-  color: #c3ebd3;
+  background: #14201e;
+  color: #a6b9b4;
   font-size: 0.83rem;
+}
+.theory-nav button[aria-selected='true'] {
+  background: #243e32;
+  border-color: #8db79e;
+  color: #dcf3e3;
+}
+.theory-nav button:hover {
+  border-color: #a0c8af;
+}
+.theory-footer {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lesson-theory {
+  padding: 10px 13px;
+  border: 1px solid #405f52;
+  border-radius: 7px;
+  background: #13271f;
+}
+.lesson-theory:hover {
+  background: #213b30;
+}
+.locked-lesson,
+.locked-route {
+  background: #101a1a;
+}
+.locked-lesson .lesson-info h3,
+.locked-route h4 {
+  color: #9eacae;
+}
+.locked-lesson .lesson-status,
+.lesson-locked {
+  color: #94a6a8;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.lesson-actions .lesson-locked {
+  max-width: 220px;
+  text-align: center;
+}
+.lesson-locked svg {
+  flex-shrink: 0;
 }
 .theory-nav b {
   font-variant-numeric: tabular-nums;

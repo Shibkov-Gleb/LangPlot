@@ -13,6 +13,7 @@ import {
   Selection,
   languageNames,
   catalogLevels,
+  isStaff,
   transition,
   lessonTransition,
   lessonScene,
@@ -54,7 +55,7 @@ export function registerCoreRoutes() {
                     slug: first.slug,
                     title: first.title,
                     started: first.status !== 'ready',
-                    completed: first.theoryOpen,
+                    completed: first.completed,
                   }
                 : undefined,
             };
@@ -64,7 +65,7 @@ export function registerCoreRoutes() {
     );
   });
   app.get('/api/my-courses', requireUser, async (req, res) => {
-    res.json(await myCourses(req.user!.id));
+    res.json(await myCourses(req.user!.id, isStaff(req.user!.role)));
   });
   app.post('/api/my-courses', requireUser, async (req, res) => {
     const selection = Selection.parse(req.body);
@@ -108,13 +109,15 @@ export function registerCoreRoutes() {
   });
   app.get('/api/plays/:id', requireLessonPlayer, async (req, res) => {
     res.json(
-      PlayResponse.parse({ play: playDto(await ownedPlay(String(req.params.id), req.user!.id)) }),
+      PlayResponse.parse({
+        play: playDto(await ownedPlay(String(req.params.id), req.user!.id, req.user!.role)),
+      }),
     );
   });
   app.post('/api/plays/:id/actions', requireLessonPlayer, async (req, res) => {
     const input = ActionInput.parse(req.body);
     const id = String(req.params.id);
-    const current = await ownedPlay(id, req.user!.id);
+    const current = await ownedPlay(id, req.user!.id, req.user!.role);
     const replay = await db.playEvent.findUnique({
       where: { playthroughId_requestId: { playthroughId: id, requestId: input.requestId } },
     });

@@ -167,6 +167,9 @@ test('plays chapters 2–15 with their own contacts, theory and saved decisions'
         const response = await pending;
         expect(response.status(), row.slug + ' / ' + scene.id).toBe(200);
         play = (await response.json()).play;
+        // A synthetic learner can click fourteen chapters faster than the
+        // server's per-IP request budget. Keep the real protection enabled.
+        await page.waitForTimeout(300);
         if (row.number === 2 && scene.id === 'grammar') {
           const mark = page.locator('.lr-speech button').first();
           if (await mark.count()) {
@@ -199,7 +202,13 @@ test('plays chapters 2–15 with their own contacts, theory and saved decisions'
         page.getByRole('heading', { name: content.lesson.presentation.finishTitle }),
       ).toBeVisible();
       await page.getByRole('link', { name: 'Теория урока', exact: true }).click();
-      await expect(page.locator('.theory-entry')).toHaveCount(content.lesson.notes.length);
+      await expect(page.locator('.grammar-article')).toHaveCount(
+        content.lesson.notes.filter((n) => n.kind === 'grammar').length,
+      );
+      await page.getByRole('tab', { name: /Лексика/ }).click();
+      await expect(page.locator('.theory-entry')).toHaveCount(
+        content.lesson.notes.filter((n) => n.kind === 'word').length,
+      );
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
       ).toBe(true);

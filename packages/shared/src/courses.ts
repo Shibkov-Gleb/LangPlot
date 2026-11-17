@@ -13,6 +13,9 @@ const courseLesson = z.object({
   variants: z.array(z.string()).optional(),
   status: z.enum(['planned', 'ready', 'active', 'finished']),
   theoryOpen: z.boolean(),
+  completed: z.boolean(),
+  locked: z.boolean(),
+  lockReason: z.string().optional(),
   replayFrom: z.string().nullable(),
   topics: StudyTopics.optional(),
 });
@@ -48,6 +51,9 @@ const materialLesson = courseIdentity.extend({
 export const MaterialsResponse = z.object({ lessons: z.array(materialLesson) });
 export type MaterialsResponse = z.infer<typeof MaterialsResponse>;
 export const TheoryResponse = materialLesson.extend({
+  completed: z.boolean(),
+  locked: z.boolean(),
+  lockReason: z.string().optional(),
   notes: z.array(LessonNote),
   topics: StudyTopics.optional(),
   grammarGuides: z.array(GrammarGuide).default([]),

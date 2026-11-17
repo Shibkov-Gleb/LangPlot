@@ -62,7 +62,16 @@ test('Последний ряд: обе ветки, сохранение, под
     ]);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/dashboard/materials/last-row');
-    await expect(page.getByRole('main').getByRole('alert')).toContainText('после завершения урока');
+    await expect(page.getByRole('tab', { name: /Грамматика/ })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(page.getByRole('tabpanel')).toContainText('Present Simple');
+    await page.getByRole('tab', { name: /Грамматика/ }).focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('tab', { name: /Лексика/ })).toBeFocused();
+    await expect(page.locator('#vocabulary dt')).toHaveCount(23);
+    await expect(page.locator('#grammar')).toBeHidden();
     await page.getByRole('link', { name: 'Все материалы' }).click();
     await expect(
       page.getByRole('heading', { name: 'Первый урок откроет вашу коллекцию' }),
@@ -71,7 +80,11 @@ test('Последний ряд: обе ветки, сохранение, под
     await page.getByRole('button', { name: 'Начать учиться' }).click();
     await expect(page).toHaveURL(/\/courses\/en\/a2$/);
     await expect(page.locator('.course-lessons > li')).toHaveCount(90);
-    await expect(page.getByText('Теория после прохождения', { exact: true })).toHaveCount(105);
+    await expect(page.getByRole('link', { name: 'Теория урока', exact: true })).toHaveCount(1);
+    await expect(
+      page.locator('.course-lessons > li').nth(1).getByRole('link', { name: 'Начать урок' }),
+    ).toHaveCount(0);
+    await expect(page.locator('.locked-lesson')).toHaveCount(89);
     await page.locator('.course-section').last().locator('summary').click();
     await expect(page.getByRole('heading', { name: 'Никто не подсказывал' })).toBeVisible();
     await page
@@ -93,6 +106,12 @@ test('Последний ряд: обе ветки, сохранение, под
       await page.keyboard.press('Enter');
       await expect(page.locator('.lr-speech')).toContainText('Last stop. Is this yours?');
       if (branch === 'keep') {
+        await page.locator('.lr-speech .is-rule').first().click();
+        await expect(page.getByRole('dialog', { name: 'Пояснение грамматики' })).toContainText(
+          'Present Simple',
+        );
+        await page.keyboard.press('Escape');
+        await expect(page.locator('.lr-speech')).toHaveText('Last stop. Is this yours?');
         await button('Last stop').click();
         await expect(page.getByRole('dialog', { name: 'Перевод слова' })).toContainText(
           'конечная остановка',
@@ -111,6 +130,28 @@ test('Последний ряд: обе ветки, сохранение, под
         if (i === 0) {
           await page.keyboard.press('ArrowRight');
           await expect(page.locator('.lr-speech')).toContainText('Mine are in my bag');
+          if (branch === 'keep') {
+            const wordBox = await button('Mine').boundingBox();
+            const grammarBox = await page
+              .locator('.lr-speech .is-rule:not(.is-both)')
+              .first()
+              .boundingBox();
+            expect(wordBox).not.toBeNull();
+            expect(grammarBox).not.toBeNull();
+            if (Math.abs(wordBox!.y - grammarBox!.y) < 2)
+              expect(grammarBox!.x - wordBox!.x - wordBox!.width).toBeGreaterThan(2);
+            await button('Mine').click();
+            const hints = page.getByRole('dialog', { name: 'Подсказки к фразе' });
+            await expect(hints).toContainText('мои');
+            await hints.getByRole('button', { name: 'Грамматика', exact: true }).click();
+            await expect(hints).toContainText('Present Simple');
+            await page.screenshot({
+              path: info.outputPath('grammar-in-dialogue.png'),
+              animations: 'disabled',
+            });
+            await page.keyboard.press('Escape');
+            await expect(button('Mine')).toBeFocused();
+          }
         } else await next();
       }
       await expect(page.locator('.lr-options')).toBeVisible();
@@ -168,15 +209,29 @@ test('Последний ряд: обе ветки, сохранение, под
       if (mobile && branch === 'give') await capture(page, info, '06-mae-mobile');
       await button('Завершить урок').click();
       await expect(page.getByRole('heading', { name: 'Конец смены' })).toBeVisible();
+      await expect(page.getByRole('region', { name: 'Что изучили в уроке' })).toContainText(
+        'Present Simple и Present Continuous',
+      );
+      await expect(page.locator('.lr-recap-count')).toHaveText('23');
+      await page.screenshot({
+        path: info.outputPath('lesson-recap.png'),
+        animations: 'disabled',
+        fullPage: true,
+      });
+      await page.locator('.lr-recap summary').click();
+      await expect(page.locator('.lr-recap-words dt')).toHaveCount(23);
+      await expect(page.getByRole('heading', { name: 'Что изучили в уроке' })).toBeVisible();
+      await page.locator('.lr-recap summary').click();
       if (branch === 'keep') {
         await page.getByRole('link', { name: 'Теория урока', exact: true }).click();
         await expect(page.getByRole('heading', { name: 'Последний ряд' })).toBeVisible();
-        await expect(page.locator('#vocabulary dt')).toHaveCount(23);
         await expect(
           page
             .locator('#grammar')
             .getByRole('article', { name: /Present Simple и Present Continuous/ }),
         ).toHaveCount(1);
+        await page.getByRole('tab', { name: /Лексика/ }).click();
+        await expect(page.locator('#vocabulary dt')).toHaveCount(23);
         await expect(page.locator('#vocabulary')).toContainText('glove');
         await expect(page.locator('#vocabulary')).toContainText(
           "Then I'll put it under this glove.",
@@ -189,7 +244,7 @@ test('Последний ряд: обе ветки, сохранение, под
             path: info.outputPath('lesson-theory.png'),
             animations: 'disabled',
           });
-        await page.getByRole('link', { name: /Грамматика 1/ }).click();
+        await page.getByRole('tab', { name: /Грамматика 1/ }).click();
         await expect(page.locator('#grammar')).toBeInViewport();
         await expect(page.locator('#grammar')).toContainText('Today I am taking the bus.');
         await page.reload();
@@ -198,7 +253,7 @@ test('Последний ряд: обе ветки, сохранение, под
         await page.getByRole('link', { name: 'Все материалы' }).click();
         await page.getByRole('link', { name: /Последний ряд/ }).click();
         await page.getByRole('link', { name: 'К урокам курса' }).click();
-        await expect(page.getByRole('link', { name: 'Теория урока' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Теория урока' }).first()).toBeVisible();
         if (desktop || mobile)
           await page.screenshot({
             path: info.outputPath('course-overview.png'),
@@ -211,15 +266,18 @@ test('Последний ряд: обе ветки, сохранение, под
         await expect(page.getByRole('heading', { name: 'Последний ряд' })).toBeVisible();
         await button('Журнал').click();
         await page.getByRole('dialog').getByRole('link', { name: 'Теория урока' }).click();
+        await page.getByRole('tab', { name: /Лексика/ }).click();
         await expect(page.locator('#vocabulary dt')).toHaveCount(23);
         await page.getByRole('link', { name: 'К урокам курса' }).click();
-        await expect(page.getByRole('link', { name: 'Теория урока' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'Теория урока' }).first()).toBeVisible();
         await page.getByRole('link', { name: 'Продолжить', exact: true }).click();
       }
     }
     await button('Журнал').click();
     await page.getByRole('button', { name: /Рейс 01/ }).click();
+    await button('Перечитать переписку').click();
     await expect(chat).toContainText('My ticket says 6:10 PM.');
+    await page.keyboard.press('Escape');
     await expect(button('К текущему прохождению')).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),

@@ -28,11 +28,12 @@ import {
 } from '@langplot/shared';
 import { Brand } from '@/components/brand';
 import { Dialog } from '@/components/dialog';
+import { TheoryPage } from '@/components/theory-page';
 import { useProfile } from '@/components/workspace';
 import { api, body, ClientError, errorText } from '@/lib/api';
 import { coursePath, theoryPath } from '@/lib/course-paths';
 import { MaePhone } from './phone';
-import { RichLine, NoteCard, PaperTicket } from './reading';
+import { RichLine, NoteCard, PaperTicket, LessonRecap } from './reading';
 import { useSceneSound } from './sound';
 import { useVoiceover } from './voiceover';
 
@@ -87,15 +88,17 @@ function Player({
     [course, setCourse] = useState<ReturnType<typeof RunList.parse>['course']>(),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false);
-  const [panel, setPanel] = useState<'journal' | 'ticket' | null>(null),
+  const [panel, setPanel] = useState<'journal' | 'ticket' | 'theory' | null>(null),
     [note, setNote] = useState<LessonNote | null>(null),
     [phoneReady, setPhoneReady] = useState(false);
   const [translatedScene, setTranslatedScene] = useState<string | null>(null);
+  const [relatedNotes, setRelatedNotes] = useState<LessonNote[]>([]);
   const [hoveredChoice, setHoveredChoice] = useState<string | null>(null);
   const [chatHistoryFor, setChatHistoryFor] = useState<string | null>(null);
   const sceneKey = play ? `${play.id}:${play.state.sceneId}` : '';
   const translationOpen = translatedScene === sceneKey;
   const lock = useRef(false),
+    loadRequest = useRef(0),
     opener = useRef<HTMLButtonElement | null>(null),
     retry = useRef<{
       playId: string;
@@ -124,22 +127,28 @@ function Player({
     [slug],
   );
   const openLatest = useCallback(async () => {
+    const request = ++loadRequest.current;
     setError('');
     try {
       const res = await api('/lessons/' + encodeURIComponent(slug) + '/plays', PlayResponse, {
         method: 'POST',
         body: '{}',
       });
+      if (request !== loadRequest.current) return;
+      await refreshRuns();
+      if (request !== loadRequest.current) return;
       setPlay(res.play);
       setPanel(null);
       setNote(null);
-      await refreshRuns();
     } catch (e) {
-      setError(errorText(e));
+      if (request === loadRequest.current) setError(errorText(e));
     }
   }, [refreshRuns, slug]);
   useEffect(() => {
     void openLatest();
+    return () => {
+      loadRequest.current++;
+    };
   }, [openLatest]);
   async function changeSound() {
     arm();
@@ -236,8 +245,9 @@ function Player({
       lock.current = false;
     }
   }
-  function showNote(n: LessonNote, el: HTMLButtonElement) {
+  function showNote(n: LessonNote, el: HTMLButtonElement, related: LessonNote[] = []) {
     opener.current = el;
+    setRelatedNotes(related);
     setNote(n);
   }
   function closeNote() {
@@ -290,7 +300,7 @@ function Player({
     classic ? label : (chapterPhaseNames[id] ?? label);
   const contactName = view?.contact?.name ?? 'Мэй';
   const back = guest ? '/' : course ? coursePath(course.language, course.level) : '/dashboard';
-  const theoryOpen = !guest && (layout === 'end' || runs.some((r) => r.finished));
+  const theoryOpen = !guest;
   const showJournal = () => {
     setPanel('journal');
     void refreshRuns().catch((e) => setError(errorText(e)));
@@ -373,6 +383,23 @@ function Player({
                   )}
                 </h1>
                 <p>{view.text}</p>
+                {guest ? (
+                  <button className="lr-theory-preview" onClick={() => setPanel('theory')}>
+                    <BookOpen size={18} />
+                    <span>
+                      Теория урока<small>Грамматика и лексика · можно изучить заранее</small>
+                    </span>
+                    <ArrowRight size={16} />
+                  </button>
+                ) : (
+                  <Link className="lr-theory-preview" href={theoryPath(slug)}>
+                    <BookOpen size={18} />
+                    <span>
+                      Теория урока<small>Грамматика и лексика · можно изучить заранее</small>
+                    </span>
+                    <ArrowRight size={16} />
+                  </Link>
+                )}
                 <div className="lr-intro-cta">
                   <button
                     className="lr-primary"
@@ -447,6 +474,7 @@ function Player({
                       : (view.presentation?.finishTitle ?? 'Конец смены')}
                   </h1>
                   <p>{view.text}</p>
+                  {view.studySummary && <LessonRecap summary={view.studySummary} />}
                   {classic && gotTicket && (
                     <button className="lr-subtle" onClick={() => setPanel('ticket')}>
                       <Ticket size={16} /> Посмотреть билет
@@ -561,6 +589,24 @@ function Player({
                 >
                   <RichLine view={view} onNote={showNote} />
                 </p>
+                {layout === 'line' && (
+                  <div className="lr-hint-tools">
+                    <span className="lr-mark-legend">
+                      <span>Лексика</span>
+                      <span>Грамматика</span>
+                    </span>
+                    {view.grammarPreview?.map((rule) => (
+                      <button
+                        className="lr-rule-preview"
+                        key={rule.key}
+                        aria-haspopup="dialog"
+                        onClick={(e) => showNote(rule, e.currentTarget)}
+                      >
+                        <BookOpen size={14} /> {rule.title}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {view.translation && (
                   <div className="lr-translation">
                     <button
@@ -579,7 +625,7 @@ function Player({
                     )}
                   </div>
                 )}
-                {note && <NoteCard note={note} close={closeNote} />}
+                {note && <NoteCard note={note} related={relatedNotes} close={closeNote} />}
                 {play.state.feedback && (
                   <div className="lr-feedback" role="status">
                     <Radio size={15} />
@@ -664,6 +710,11 @@ function Player({
       {panel === 'ticket' && (
         <Dialog title="Билет Льва" onClose={() => setPanel(null)}>
           <PaperTicket />
+        </Dialog>
+      )}
+      {panel === 'theory' && guest && (
+        <Dialog title="Теория урока" className="lr-theory-dialog" onClose={() => setPanel(null)}>
+          <TheoryPage slug={slug} onBack={() => setPanel(null)} />
         </Dialog>
       )}
       {play && layout === 'end' && chatHistoryFor === play.id && (

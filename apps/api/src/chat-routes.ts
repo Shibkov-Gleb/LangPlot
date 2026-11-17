@@ -53,7 +53,7 @@ export async function recoverChats() {
 }
 export function registerChatRoutes() {
   app.get('/api/plays/:id/messages', requireLessonPlayer, async (req, res) => {
-    const play = await ownedPlay(String(req.params.id), req.user!.id);
+    const play = await ownedPlay(String(req.params.id), req.user!.id, req.user!.role);
     const content = ContentPackage.parse(play.contentVersion.data);
     const opening =
       content.schemaVersion !== 1 ? phoneOpening(content, GameState.parse(play.state)) : undefined;
@@ -68,7 +68,7 @@ export function registerChatRoutes() {
   });
   app.post('/api/plays/:id/messages', requireLessonPlayer, async (req, res) => {
     const input = ChatInput.parse(req.body);
-    const play = await ownedPlay(String(req.params.id), req.user!.id);
+    const play = await ownedPlay(String(req.params.id), req.user!.id, req.user!.role);
     const bound = ContentPackage.parse(play.contentVersion.data);
     const identity = { playthroughId: play.id, requestId: input.requestId };
     const claimed = await db.$transaction(async (tx) => {
@@ -224,7 +224,7 @@ export function registerChatRoutes() {
     if (!res.destroyed) res.json(ChatResponse.parse({ exchange: exchangeDto(saved) }));
   });
   app.post('/api/plays/:id/messages/:requestId/cancel', requireLessonPlayer, async (req, res) => {
-    const play = await ownedPlay(String(req.params.id), req.user!.id);
+    const play = await ownedPlay(String(req.params.id), req.user!.id, req.user!.role);
     const exchange = await db.chatExchange.findUnique({
       where: {
         playthroughId_requestId: {

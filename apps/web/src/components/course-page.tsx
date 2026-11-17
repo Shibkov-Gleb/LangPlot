@@ -54,7 +54,11 @@ export function CoursePage({ language, level }: { language: string; level: strin
   function actions(l: CourseLesson) {
     return l.slug ? (
       <div className="lesson-actions">
-        {l.replayFrom ? (
+        {l.locked ? (
+          <span className="lesson-locked">
+            <LockKeyhole size={15} /> {l.lockReason ?? 'После предыдущего урока'}
+          </span>
+        ) : l.replayFrom ? (
           <button
             className="button primary"
             onClick={() => void replay(l)}
@@ -74,7 +78,7 @@ export function CoursePage({ language, level }: { language: string; level: strin
           </Link>
         ) : (
           <span className="lesson-locked">
-            <LockKeyhole size={13} /> Теория после прохождения
+            <BookOpen size={13} /> Теория откроется вместе с уроком
           </span>
         )}
       </div>
@@ -86,8 +90,8 @@ export function CoursePage({ language, level }: { language: string; level: strin
     if (!sections.has(title)) sections.set(title, []);
     sections.get(title)!.push(lesson);
   });
-  const available = course?.lessons.filter((l) => l.slug).length ?? 0;
-  const finished = course?.lessons.filter((l) => l.theoryOpen).length ?? 0;
+  const available = course?.lessons.filter((l) => l.slug && !l.locked).length ?? 0;
+  const finished = course?.lessons.filter((l) => l.completed).length ?? 0;
   return (
     <div className="study-page">
       <Link className="study-back" href="/dashboard">
@@ -171,7 +175,13 @@ export function CoursePage({ language, level }: { language: string; level: strin
                       <li
                         value={l.number}
                         key={l.number}
-                        className={l.slug ? 'available-lesson' : 'planned-lesson'}
+                        className={
+                          !l.slug
+                            ? 'planned-lesson'
+                            : l.locked
+                              ? 'locked-lesson'
+                              : 'available-lesson'
+                        }
                       >
                         <span className="lesson-num">{String(l.number).padStart(2, '0')}</span>
                         <div className="lesson-info">
@@ -193,12 +203,17 @@ export function CoursePage({ language, level }: { language: string; level: strin
                               <>
                                 <Clock3 size={13} /> Готовится
                               </>
+                            ) : l.locked ? (
+                              <>
+                                <LockKeyhole size={13} />{' '}
+                                {l.completed ? 'Пройден · доступ по порядку' : 'Пока закрыт'}
+                              </>
                             ) : l.status === 'finished' ? (
                               <>
                                 <Check size={14} /> Пройден
                               </>
                             ) : l.status === 'active' ? (
-                              l.theoryOpen ? (
+                              l.completed ? (
                                 'Повторное прохождение'
                               ) : (
                                 'В процессе'
@@ -211,7 +226,10 @@ export function CoursePage({ language, level }: { language: string; level: strin
                         {l.routeLessons ? (
                           <div className="course-route-lessons">
                             {l.routeLessons.map((route) => (
-                              <div className="course-route" key={route.slug}>
+                              <div
+                                className={'course-route' + (route.locked ? ' locked-route' : '')}
+                                key={route.slug}
+                              >
                                 <div>
                                   <span>
                                     {route.route === 'D' ? 'Депо с Оуэном' : 'Семьи с Нэлл'}

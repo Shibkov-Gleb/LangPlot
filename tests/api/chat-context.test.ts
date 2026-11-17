@@ -15,6 +15,8 @@ describe('Character context', () => {
     };
     const context = characterContext(content, state);
     expect(context.level).toBe('A2');
+    expect(context.knownFacts.join(' ')).toContain('23-летний');
+    expect(context.knownFacts.join(' ')).toContain('мастерской');
     expect(context.character?.id).toBe('mae');
     expect(context.opening).toContain('What time');
     expect(context.knownFacts.join(' ')).toContain('Read the first name');

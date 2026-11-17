@@ -7,6 +7,7 @@ import {
   type GameState,
 } from '@langplot/shared';
 import type { ChatContext, StoryEpisode } from '@langplot/agents';
+import { storyBackground } from './story-atlas.js';
 
 export function observedStory(content: ContentPackage, state: GameState): string[] {
   if (content.schemaVersion === 1) return [];
@@ -195,6 +196,9 @@ export function characterContext(
     knownFacts: [
       'The current conversation starts with: ' + opening,
       ...(character?.knownFacts ?? []),
+      ...(content.manifest.id.startsWith('langplot.en.a2.')
+        ? storyBackground.map((fact) => 'Established prologue background: ' + fact)
+        : []),
       ...ownLines,
     ].slice(0, 24),
   };

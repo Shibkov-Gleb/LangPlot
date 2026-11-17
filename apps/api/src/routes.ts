@@ -29,11 +29,13 @@ import { ownedPlay, playDto } from './play-service.js';
 import { recordLessonAttempt, registerLessonRoutes } from './lesson-service.js';
 import { courses, readyLessons, courseDetails, readCourseHistory } from './course-catalog.js';
 import { myCourses } from './my-courses.js';
+import { registerStoryRoutes } from './story-service.js';
 
 const json = (value: unknown) => value as Prisma.InputJsonValue;
 export function registerCoreRoutes() {
   registerAccountRoutes();
   registerLessonRoutes();
+  registerStoryRoutes();
   app.get('/api/catalog', async (req, res) => {
     const history = await readCourseHistory([...readyLessons.values()], req.user?.id);
     res.json(

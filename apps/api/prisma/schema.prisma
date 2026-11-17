@@ -61,6 +61,7 @@ model User {
   sessions       Session[]
   playthroughs   Playthrough[]
   courses        CourseEnrollment[]
+  onboarding     CourseOnboarding[]
   skills         SkillState[]
   attempts       LearningAttempt[]
   jobs           StudioJob[]
@@ -71,6 +72,16 @@ model CourseEnrollment {
   language  String
   level     String
   createdAt DateTime @default(now())
+  @@id([userId, language, level])
+}
+model CourseOnboarding {
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  language String
+  level String
+  page Int @default(0)
+  revision Int @default(0)
+  completedAt DateTime?
   @@id([userId, language, level])
 }
 model Session {

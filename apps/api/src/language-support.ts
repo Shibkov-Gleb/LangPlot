@@ -15,6 +15,13 @@ const languageSupport = LanguageSupport.parse(
   ),
 );
 export const supportLesson = languageSupportIndex(languageSupport);
+const storyLines = new Map(
+  languageSupport.lines.map((line) => [line.packageId + '\0' + line.sceneId, line]),
+);
+export function translateStoryLine(packageId: string, sceneId: string, source: string) {
+  const line = storyLines.get(packageId + '\0' + sceneId);
+  return line?.source === source ? line.translation : undefined;
+}
 export const supportGrammar = grammarAnnotationsIndex(
   GrammarAnnotations.parse(
     JSON.parse(

@@ -65,6 +65,23 @@ export async function mergeGuest(tx: Prisma.TransactionClient, guest: User, acco
     });
   }
   await tx.learningAttempt.updateMany({ where: { userId: guest.id }, data: { userId: accountId } });
+  for (const progress of await tx.courseOnboarding.findMany({ where: { userId: guest.id } })) {
+    const key = { userId: accountId, language: progress.language, level: progress.level };
+    const existing = await tx.courseOnboarding.findUnique({
+      where: { userId_language_level: key },
+    });
+    await tx.courseOnboarding.upsert({
+      where: { userId_language_level: key },
+      create: { ...key, page: progress.page, completedAt: progress.completedAt },
+      update: {
+        ...(!existing?.completedAt ? { page: Math.max(existing?.page ?? 0, progress.page) } : {}),
+        ...(!existing?.completedAt && progress.completedAt
+          ? { completedAt: progress.completedAt, page: progress.page }
+          : {}),
+        revision: { increment: 1 },
+      },
+    });
+  }
   for (const {
     language,
     skillId,

@@ -3,6 +3,7 @@ import { LessonView } from './lesson-view';
 export const Language = z.enum(['en', 'de']);
 export const Level = z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
 export const levels = Level.options;
+export const catalogLevels = ['A1', 'A2', 'B1'] as const;
 export const languageNames = { en: 'Английский', de: 'Немецкий' } as const;
 export const levelDescriptions = {
   A1: 'Первые слова',

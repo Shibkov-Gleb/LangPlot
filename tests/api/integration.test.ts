@@ -535,6 +535,69 @@ describe.sequential('PostgreSQL API integration', () => {
     expect((await request('/materials', 'GET', undefined, '')).status).toBe(401);
     expect(await db.playthrough.count()).toBe(count);
   });
+  it('keeps explicit course choices and counts completed chapters once across replays and routes', async () => {
+    const reg = await request(
+      '/session/register',
+      'POST',
+      {
+        name: 'Курсы',
+        email: 'my-courses@example.test',
+        password: 'Ab12!x',
+      },
+      '',
+    );
+    const student = reg.headers.get('set-cookie')!.split(';')[0]!;
+    const call = (path: string, method = 'GET', data?: unknown) =>
+      request(path, method, data, student);
+    expect((await request('/my-courses', 'GET', undefined, '')).status).toBe(401);
+    expect((await call('/my-courses')).data.courses).toEqual([]);
+    expect(
+      (await call('/catalog')).data.worlds.every(
+        (world: { levels: { level: string }[] }) =>
+          world.levels.map((x) => x.level).join(',') === 'A1,A2,B1',
+      ),
+    ).toBe(true);
+    expect((await call('/my-courses', 'POST', { language: 'de', level: 'A2' })).status).toBe(409);
+    expect((await call('/my-courses', 'POST', { language: 'en', level: 'B2' })).status).toBe(409);
+    const added = await Promise.all(
+      [1, 2].map(() => call('/my-courses', 'POST', { language: 'en', level: 'A2' })),
+    );
+    expect(added.map((x) => x.status)).toEqual([200, 200]);
+    expect(await db.courseEnrollment.count({ where: { userId: reg.data.user.id } })).toBe(1);
+    expect((await call('/my-courses')).data.courses[0]).toMatchObject({
+      completedLessons: 0,
+      totalLessons: 90,
+      progress: 0,
+      continueLesson: { slug: 'last-row', started: false },
+    });
+    let play = (await call('/lessons/last-row/plays', 'POST', {})).data.play;
+    expect((await call('/my-courses')).data.courses[0].continueLesson.started).toBe(true);
+    await db.playthrough.update({
+      where: { id: play.id },
+      data: { state: { ...play.state, sceneId: 'end' } },
+    });
+    await call('/plays/' + play.id + '/replay', 'POST', {});
+    expect((await call('/my-courses')).data.courses[0]).toMatchObject({
+      completedLessons: 1,
+      totalLessons: 90,
+      progress: 1,
+    });
+    const { readyLessons } = await import('../../apps/api/src/course-catalog.js');
+    for (const lesson of [...readyLessons.values()].filter((l) => l.number === 31)) {
+      play = (await call('/lessons/' + lesson.slug + '/plays', 'POST', {})).data.play;
+      await db.playthrough.update({
+        where: { id: play.id },
+        data: { state: { ...play.state, sceneId: 'end' } },
+      });
+    }
+    const summary = (await call('/my-courses')).data.courses;
+    expect(summary).toHaveLength(1);
+    expect(summary[0]).toMatchObject({ completedLessons: 2, totalLessons: 90, progress: 2 });
+    expect((await call('/session')).data.user).toMatchObject({ language: 'en', level: 'A2' });
+    // Legacy/direct lesson entry and claimed guest runs remain discoverable too.
+    await db.courseEnrollment.deleteMany({ where: { userId: reg.data.user.id } });
+    expect((await call('/my-courses')).data.courses[0].completedLessons).toBe(2);
+  });
   it('keeps the ticket, retries, due reviews and Mae messages bound to one run', async () => {
     const start = await request('/lessons/last-row/plays', 'POST', {});
     expect(start.status).toBe(200);

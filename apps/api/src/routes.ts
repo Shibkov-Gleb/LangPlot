@@ -12,7 +12,7 @@ import {
   ProgressResponse,
   Selection,
   languageNames,
-  levels,
+  catalogLevels,
   transition,
   lessonTransition,
   lessonScene,
@@ -27,6 +27,7 @@ import { profile, requireUser } from './session.js';
 import { ownedPlay, playDto } from './play-service.js';
 import { recordLessonAttempt, registerLessonRoutes } from './lesson-service.js';
 import { courses, readyLessons, courseDetails, readCourseHistory } from './course-catalog.js';
+import { myCourses } from './my-courses.js';
 
 const json = (value: unknown) => value as Prisma.InputJsonValue;
 export function registerCoreRoutes() {
@@ -39,7 +40,7 @@ export function registerCoreRoutes() {
         worlds: Language.options.map((language) => ({
           language,
           name: languageNames[language],
-          levels: levels.map((level) => {
+          levels: catalogLevels.map((level) => {
             const course = courses.find((c) => c.language === language && c.level === level);
             if (!course) return { level, status: 'preparing' };
             const { lessons } = courseDetails(course, history);
@@ -62,6 +63,29 @@ export function registerCoreRoutes() {
       }),
     );
   });
+  app.get('/api/my-courses', requireUser, async (req, res) => {
+    res.json(await myCourses(req.user!.id));
+  });
+  app.post('/api/my-courses', requireUser, async (req, res) => {
+    const selection = Selection.parse(req.body);
+    const course = courses.find(
+      (c) => c.language === selection.language && c.level === selection.level,
+    );
+    if (
+      !course ||
+      !catalogLevels.some((level) => level === selection.level) ||
+      ![...readyLessons.values()].some((l) => l.course === course)
+    )
+      throw new ApiError(409, 'COURSE_NOT_AVAILABLE', 'Этот курс ещё в разработке.');
+    const user = await db.$transaction(async (tx) => {
+      await tx.courseEnrollment.createMany({
+        data: { userId: req.user!.id, ...selection },
+        skipDuplicates: true,
+      });
+      return tx.user.update({ where: { id: req.user!.id }, data: selection });
+    });
+    res.json(ProfileResponse.parse({ user: profile(user) }));
+  });
   app.patch('/api/profile', requireUser, async (req, res) => {
     const settings = ProfileSettings.parse(req.body);
     const user = await db.user.update({ where: { id: req.user!.id }, data: settings });
@@ -69,7 +93,17 @@ export function registerCoreRoutes() {
   });
   app.put('/api/profile/selection', requireUser, async (req, res) => {
     const data = Selection.parse(req.body);
-    const user = await db.user.update({ where: { id: req.user!.id }, data });
+    const available = [...readyLessons.values()].some(
+      (l) => l.course.language === data.language && l.course.level === data.level,
+    );
+    const user = await db.$transaction(async (tx) => {
+      if (available)
+        await tx.courseEnrollment.createMany({
+          data: { userId: req.user!.id, ...data },
+          skipDuplicates: true,
+        });
+      return tx.user.update({ where: { id: req.user!.id }, data });
+    });
     res.json(ProfileResponse.parse({ user: profile(user) }));
   });
   app.get('/api/plays/:id', requireLessonPlayer, async (req, res) => {

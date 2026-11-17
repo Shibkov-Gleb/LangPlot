@@ -60,9 +60,18 @@ model User {
   excludedFromAnalytics Boolean @default(false)
   sessions       Session[]
   playthroughs   Playthrough[]
+  courses        CourseEnrollment[]
   skills         SkillState[]
   attempts       LearningAttempt[]
   jobs           StudioJob[]
+}
+model CourseEnrollment {
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  language  String
+  level     String
+  createdAt DateTime @default(now())
+  @@id([userId, language, level])
 }
 model Session {
   id        String @id @default(uuid())

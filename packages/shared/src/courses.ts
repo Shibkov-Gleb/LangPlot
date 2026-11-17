@@ -22,6 +22,24 @@ export const CourseLesson = courseLesson.extend({
 export type CourseLesson = z.infer<typeof CourseLesson>;
 export const CourseResponse = courseIdentity.extend({ lessons: z.array(CourseLesson) });
 export type CourseResponse = z.infer<typeof CourseResponse>;
+export const MyCoursesResponse = z.object({
+  courses: z.array(
+    courseIdentity.extend({
+      completedLessons: z.number().int().nonnegative(),
+      totalLessons: z.number().int().positive(),
+      progress: z.number().int().min(0).max(100),
+      continueLesson: z
+        .object({
+          slug: z.string(),
+          title: z.string(),
+          number: z.number().int().positive(),
+          started: z.boolean(),
+        })
+        .nullable(),
+    }),
+  ),
+});
+export type MyCoursesResponse = z.infer<typeof MyCoursesResponse>;
 const materialLesson = courseIdentity.extend({
   slug: z.string(),
   number: z.number().int().positive(),

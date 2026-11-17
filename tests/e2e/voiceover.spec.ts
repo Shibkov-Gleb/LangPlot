@@ -26,6 +26,7 @@ test('озвучка играет локально, повторяется, вы
   });
   try {
     await page.goto('/guest/last-row');
+    await page.getByRole('button', { name: 'Пропустить вступление' }).click();
     const response = page.waitForResponse(
       (r) => r.url().includes('/assets/voices/') && [200, 206].includes(r.status()),
     );

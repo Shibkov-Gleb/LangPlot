@@ -23,12 +23,16 @@ import {
   PlayResponse,
   ProfileResponse,
   RunList,
+  PrologueResponse,
   type Play,
   type LessonNote,
 } from '@langplot/shared';
 import { Brand } from '@/components/brand';
 import { Dialog } from '@/components/dialog';
 import { TheoryPage } from '@/components/theory-page';
+import { StoryJournal } from '@/components/story-journal';
+import { StoryPrologue } from '@/components/story-prologue';
+import { StoryTabs } from '@/components/story-tabs';
 import { useProfile } from '@/components/workspace';
 import { api, body, ClientError, errorText } from '@/lib/api';
 import { coursePath, theoryPath } from '@/lib/course-paths';
@@ -95,6 +99,11 @@ function Player({
   const [relatedNotes, setRelatedNotes] = useState<LessonNote[]>([]);
   const [hoveredChoice, setHoveredChoice] = useState<string | null>(null);
   const [chatHistoryFor, setChatHistoryFor] = useState<string | null>(null);
+  const [screen, setScreen] = useState('lesson');
+  const [prologue, setPrologue] = useState<ReturnType<typeof PrologueResponse.parse> | null>(null);
+  const [prologueBusy, setPrologueBusy] = useState(false);
+  const [prologueError, setPrologueError] = useState('');
+  const prologueLock = useRef(false);
   const sceneKey = play ? `${play.id}:${play.state.sceneId}` : '';
   const translationOpen = translatedScene === sceneKey;
   const lock = useRef(false),
@@ -106,8 +115,18 @@ function Player({
       choiceId: string;
       requestId: string;
     } | null>(null);
-  const armSound = useSceneSound(sound, play?.state.sceneId, play?.view?.ambience, play?.view?.cue);
-  const { armVoice, replay: repeatSpeech, speechError } = useVoiceover(sound, play?.view?.speech);
+  const sceneSound = sound && screen === 'lesson' && !prologue?.required;
+  const armSound = useSceneSound(
+    sceneSound,
+    play?.state.sceneId,
+    play?.view?.ambience,
+    play?.view?.cue,
+  );
+  const {
+    armVoice,
+    replay: repeatSpeech,
+    speechError,
+  } = useVoiceover(sceneSound, play?.view?.speech);
   const arm = useCallback(() => {
     armSound();
     armVoice();
@@ -136,7 +155,12 @@ function Player({
       });
       if (request !== loadRequest.current) return;
       await refreshRuns();
+      const intro =
+        slug === 'last-row'
+          ? await api('/plays/' + res.play.id + '/prologue', PrologueResponse)
+          : null;
       if (request !== loadRequest.current) return;
+      setPrologue(intro);
       setPlay(res.play);
       setPanel(null);
       setNote(null);
@@ -156,6 +180,32 @@ function Player({
       await toggleSound();
     } catch (e) {
       setError(errorText(e));
+    }
+  }
+  async function changePrologue(page: number, completed: boolean) {
+    if (!play || !prologue || prologueLock.current) return;
+    prologueLock.current = true;
+    setPrologueBusy(true);
+    setPrologueError('');
+    try {
+      const result = await api('/plays/' + play.id + '/prologue', PrologueResponse, {
+        method: 'PATCH',
+        body: body({ page, completed, revision: prologue.progress.revision }),
+      });
+      setPrologue(result);
+      if (!result.required) window.scrollTo({ top: 0, behavior: 'instant' });
+    } catch (e) {
+      setPrologueError(errorText(e));
+      if (e instanceof ClientError && e.code === 'PROLOGUE_CONFLICT') {
+        try {
+          setPrologue(await api('/plays/' + play.id + '/prologue', PrologueResponse));
+        } catch (error) {
+          setPrologueError(errorText(error));
+        }
+      }
+    } finally {
+      prologueLock.current = false;
+      setPrologueBusy(false);
     }
   }
   const choose = useCallback(
@@ -263,6 +313,9 @@ function Player({
       const el = e.target as HTMLElement;
       if (
         !view ||
+        e.defaultPrevented ||
+        screen !== 'lesson' ||
+        prologue?.required ||
         panel ||
         note ||
         busy ||
@@ -291,7 +344,7 @@ function Player({
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [canAdvance, view, panel, note, busy, choose]);
+  }, [canAdvance, view, panel, note, busy, choose, screen, prologue?.required]);
   const phaseIndex = view ? phases.findIndex((p) => p[0] === view.phase) : -1;
   const historical = !!play && runs.length > 0 && runs[0]?.id !== play.id;
   const gotTicket = play?.state.flags.kept;
@@ -340,372 +393,408 @@ function Player({
           </button>
         </div>
       </header>
-      {!view || !play ? (
-        <div className="lr-loading">
-          {error || 'Открываем урок…'}
-          {error && <button onClick={() => void openLatest()}>Попробовать снова</button>}
+      {play && (
+        <div className="lr-story-nav">
+          <StoryTabs
+            label="Разделы урока"
+            value={screen}
+            onChange={setScreen}
+            items={[
+              { id: 'lesson', label: 'Урок' },
+              { id: 'story', label: 'Сюжет' },
+            ]}
+          />
         </div>
-      ) : (
-        <>
-          <section
-            className={'lr-stage layout-' + layout + (view.dimLights ? ' lr-last-seat' : '')}
-            aria-label="Сцена урока"
-            style={{ backgroundImage: 'url("' + view.backdrop + '")' }}
-          >
-            <div className="lr-shade" />
-            {view.portrait && (
-              <img
-                className="lr-portrait"
-                src={view.portrait}
-                alt={view.speaker ?? 'Оуэн Керр'}
-                key={view.portrait}
-              />
-            )}
-            <div className="lr-topline">
-              <span>
-                <i /> {course?.title.toUpperCase()}
-              </span>
-              <span>{course && 'УРОК ' + two(course.number)}</span>
-            </div>
-            {layout === 'arrival' ? (
-              <div className="lr-intro">
-                <div className="lr-location">
-                  <MapPin size={14} /> {view.presentation?.location ?? 'Олдер-Свитч'} <i />{' '}
-                  {view.presentation?.time ?? 'Пятница, вечер'}
-                </div>
-                <h1>
-                  {slug === 'last-row' ? (
-                    <>
-                      Последний <em>ряд</em>
-                    </>
-                  ) : (
-                    view.title
-                  )}
-                </h1>
-                <p>{view.text}</p>
-                {guest ? (
-                  <button className="lr-theory-preview" onClick={() => setPanel('theory')}>
-                    <BookOpen size={18} />
-                    <span>
-                      Теория урока<small>Грамматика и лексика · можно изучить заранее</small>
-                    </span>
-                    <ArrowRight size={16} />
-                  </button>
-                ) : (
-                  <Link className="lr-theory-preview" href={theoryPath(slug)}>
-                    <BookOpen size={18} />
-                    <span>
-                      Теория урока<small>Грамматика и лексика · можно изучить заранее</small>
-                    </span>
-                    <ArrowRight size={16} />
-                  </Link>
-                )}
-                <div className="lr-intro-cta">
-                  <button
-                    className="lr-primary"
-                    disabled={busy}
-                    onClick={() => void choose(view.choices[0]!.id)}
-                  >
-                    Войти в историю <ArrowRight size={19} />
-                  </button>
-                  <span>
-                    <Clock3 size={14} /> {view.presentation?.duration ?? '11–13 минут'}
-                  </span>
-                </div>
-              </div>
-            ) : layout === 'phone' ? (
-              <section className="lr-messenger-stage" aria-label="Переписка с персонажем">
-                <header>
-                  <span className="lr-location">
-                    <MessageCircle size={16} /> На связи {contactName}
-                  </span>
-                  <h1>Продолжите разговор</h1>
-                  <p>
-                    Прочитайте сообщение и ответьте{' '}
-                    {play.language === 'de' ? 'по-немецки' : 'по-английски'} в телефоне ниже.
-                  </p>
-                  <p className="lr-messenger-topic">
-                    {view.contact?.context ??
-                      (gotTicket
-                        ? 'Посмотрите время на билете и расскажите Мэй, что вы видите.'
-                        : 'Расскажите Мэй, кому вы передали билет.')}
-                  </p>
-                </header>
-                <MaePhone
-                  key={play.id}
-                  playId={play.id}
-                  readOnly={false}
-                  onReady={setPhoneReady}
-                  contact={view.contact}
-                  practice={view.phonePractice}
-                  language={play.language}
+      )}
+      <div
+        className="lr-lesson-panel"
+        hidden={screen !== 'lesson'}
+        role="tabpanel"
+        aria-label="Урок"
+      >
+        {!view || !play ? (
+          <div className="lr-loading">
+            {error || 'Открываем урок…'}
+            {error && <button onClick={() => void openLatest()}>Попробовать снова</button>}
+          </div>
+        ) : prologue?.required ? (
+          <StoryPrologue
+            data={prologue}
+            busy={prologueBusy}
+            error={prologueError}
+            onChange={(page, completed) => void changePrologue(page, completed)}
+          />
+        ) : (
+          <>
+            <section
+              className={'lr-stage layout-' + layout + (view.dimLights ? ' lr-last-seat' : '')}
+              aria-label="Сцена урока"
+              style={{ backgroundImage: 'url("' + view.backdrop + '")' }}
+            >
+              <div className="lr-shade" />
+              {view.portrait && (
+                <img
+                  className="lr-portrait"
+                  src={view.portrait}
+                  alt={view.speaker ?? 'Оуэн Керр'}
+                  key={view.portrait}
                 />
-                <footer>
-                  <p role="status">
-                    {phoneReady
-                      ? 'Можете продолжить переписку или завершить урок.'
-                      : 'Отправьте сообщение и дождитесь ответа, чтобы завершить урок.'}
-                  </p>
-                  <div>
+              )}
+              <div className="lr-topline">
+                <span>
+                  <i /> {course?.title.toUpperCase()}
+                </span>
+                <span>{course && 'УРОК ' + two(course.number)}</span>
+              </div>
+              {layout === 'arrival' ? (
+                <div className="lr-intro">
+                  <div className="lr-location">
+                    <MapPin size={14} /> {view.presentation?.location ?? 'Олдер-Свитч'} <i />{' '}
+                    {view.presentation?.time ?? 'Пятница, вечер'}
+                  </div>
+                  <h1>
+                    {slug === 'last-row' ? (
+                      <>
+                        Последний <em>ряд</em>
+                      </>
+                    ) : (
+                      view.title
+                    )}
+                  </h1>
+                  <p>{view.text}</p>
+                  {guest ? (
+                    <button className="lr-theory-preview" onClick={() => setPanel('theory')}>
+                      <BookOpen size={18} />
+                      <span>
+                        Теория урока<small>Грамматика и лексика · можно изучить заранее</small>
+                      </span>
+                      <ArrowRight size={16} />
+                    </button>
+                  ) : (
+                    <Link className="lr-theory-preview" href={theoryPath(slug)}>
+                      <BookOpen size={18} />
+                      <span>
+                        Теория урока<small>Грамматика и лексика · можно изучить заранее</small>
+                      </span>
+                      <ArrowRight size={16} />
+                    </Link>
+                  )}
+                  <div className="lr-intro-cta">
+                    <button
+                      className="lr-primary"
+                      disabled={busy}
+                      onClick={() => void choose(view.choices[0]!.id)}
+                    >
+                      Войти в историю <ArrowRight size={19} />
+                    </button>
+                    <span>
+                      <Clock3 size={14} /> {view.presentation?.duration ?? '11–13 минут'}
+                    </span>
+                  </div>
+                </div>
+              ) : layout === 'phone' ? (
+                <section className="lr-messenger-stage" aria-label="Переписка с персонажем">
+                  <header>
+                    <span className="lr-location">
+                      <MessageCircle size={16} /> На связи {contactName}
+                    </span>
+                    <h1>Продолжите разговор</h1>
+                    <p>
+                      Прочитайте сообщение и ответьте{' '}
+                      {play.language === 'de' ? 'по-немецки' : 'по-английски'} в телефоне ниже.
+                    </p>
+                    <p className="lr-messenger-topic">
+                      {view.contact?.context ??
+                        (gotTicket
+                          ? 'Посмотрите время на билете и расскажите Мэй, что вы видите.'
+                          : 'Расскажите Мэй, кому вы передали билет.')}
+                    </p>
+                  </header>
+                  <MaePhone
+                    key={play.id}
+                    playId={play.id}
+                    readOnly={false}
+                    onReady={setPhoneReady}
+                    contact={view.contact}
+                    practice={view.phonePractice}
+                    language={play.language}
+                  />
+                  <footer>
+                    <p role="status">
+                      {phoneReady
+                        ? 'Можете продолжить переписку или завершить урок.'
+                        : 'Отправьте сообщение и дождитесь ответа, чтобы завершить урок.'}
+                    </p>
+                    <div>
+                      {classic && gotTicket && (
+                        <button className="lr-subtle" onClick={() => setPanel('ticket')}>
+                          <Ticket size={16} /> Посмотреть билет
+                        </button>
+                      )}
+                      <button
+                        className="lr-primary"
+                        disabled={!phoneReady || busy}
+                        onClick={() => void choose('finish')}
+                      >
+                        Завершить урок <Check size={16} />
+                      </button>
+                    </div>
+                  </footer>
+                </section>
+              ) : layout === 'end' ? (
+                <div className="lr-finale">
+                  <div className="lr-finale-copy">
+                    <div className="lr-location">
+                      <Check size={17} /> Урок завершён
+                    </div>
+                    <h1>
+                      {view.postReview
+                        ? 'Журнал сверен'
+                        : (view.presentation?.finishTitle ?? 'Конец смены')}
+                    </h1>
+                    <p>{view.text}</p>
+                    {view.studySummary && <LessonRecap summary={view.studySummary} />}
                     {classic && gotTicket && (
                       <button className="lr-subtle" onClick={() => setPanel('ticket')}>
                         <Ticket size={16} /> Посмотреть билет
                       </button>
                     )}
+                    {guest ? (
+                      <div className="lr-guest-finish">
+                        <p>
+                          Создайте аккаунт, чтобы сохранить этот рейс и перейти ко второму уроку.
+                        </p>
+                        <Link className="lr-primary" href="/login?guest=complete">
+                          Сохранить урок и зарегистрироваться <ArrowRight size={16} />
+                        </Link>
+                        <Link className="lr-subtle" href="/login?guest=complete&mode=login">
+                          Уже есть аккаунт? Войти
+                        </Link>
+                      </div>
+                    ) : (
+                      <>
+                        {course?.nextLesson && (
+                          <Link className="lr-primary" href={'/play/' + course.nextLesson.slug}>
+                            Следующий урок <ArrowRight size={16} />
+                          </Link>
+                        )}
+                        {course?.number === 90 && (
+                          <button
+                            className="lr-subtle"
+                            disabled={busy}
+                            onClick={() => void replay(true)}
+                          >
+                            <NotebookText size={16} /> Повторить ошибки из журнала
+                          </button>
+                        )}
+                        <button
+                          className="lr-primary"
+                          disabled={busy}
+                          onClick={() => (historical ? void openLatest() : void replay())}
+                        >
+                          {historical ? 'К текущему прохождению' : 'Пройти ещё раз'}{' '}
+                          <RotateCcw size={16} />
+                        </button>
+                        <Link className="lr-subtle" href={theoryPath(slug)}>
+                          <BookOpen size={15} /> Теория урока
+                        </Link>
+                        <Link className="lr-subtle" href={back}>
+                          <ArrowLeft size={15} /> К урокам курса
+                        </Link>
+                      </>
+                    )}
+                    {!view.postReview && (
+                      <button className="lr-subtle" onClick={() => setChatHistoryFor(play.id)}>
+                        <MessageCircle size={16} /> Перечитать переписку
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className={'lr-card ' + (layout === 'reading' ? 'lr-reading' : '')}>
+                  <div className="lr-card-label">
+                    {layout === 'reading' ? (
+                      <BookOpen size={16} />
+                    ) : layout === 'task' ? (
+                      <Hourglass size={16} />
+                    ) : layout === 'choice' ? (
+                      <Ticket size={16} />
+                    ) : (
+                      <span className="lr-speak-icon" />
+                    )}
+                    <span>
+                      {layout === 'reading'
+                        ? classic
+                          ? 'Плакат Оуэна'
+                          : 'Документ'
+                        : layout === 'choice'
+                          ? classic
+                            ? 'Судьба билета'
+                            : 'Решение Льва'
+                          : layout === 'task'
+                            ? view.phase === 'grammar'
+                              ? 'Реплика Льва · Грамматика'
+                              : view.taskNumber
+                                ? 'Реплика Льва · Лексика'
+                                : 'Журнал · Повторение'
+                            : (view.speaker ?? 'Олдер-Свитч')}
+                    </span>
+                    {((classic && view.phase === 'dialogue') ||
+                      layout === 'reading' ||
+                      view.taskNumber) && (
+                      <small>
+                        {two(view.taskNumber ?? view.step)} / {two(view.taskTotal ?? view.steps)}
+                      </small>
+                    )}
+                  </div>
+                  {view.speech && (
                     <button
-                      className="lr-primary"
-                      disabled={!phoneReady || busy}
-                      onClick={() => void choose('finish')}
+                      className="lr-subtle lr-repeat"
+                      onClick={repeatSpeech}
+                      disabled={!sound}
+                      title={
+                        sound ? 'Прослушать реплику ещё раз' : 'Включите звук в верхней панели'
+                      }
                     >
-                      Завершить урок <Check size={16} />
-                    </button>
-                  </div>
-                </footer>
-              </section>
-            ) : layout === 'end' ? (
-              <div className="lr-finale">
-                <div className="lr-finale-copy">
-                  <div className="lr-location">
-                    <Check size={17} /> Урок завершён
-                  </div>
-                  <h1>
-                    {view.postReview
-                      ? 'Журнал сверен'
-                      : (view.presentation?.finishTitle ?? 'Конец смены')}
-                  </h1>
-                  <p>{view.text}</p>
-                  {view.studySummary && <LessonRecap summary={view.studySummary} />}
-                  {classic && gotTicket && (
-                    <button className="lr-subtle" onClick={() => setPanel('ticket')}>
-                      <Ticket size={16} /> Посмотреть билет
+                      <Volume2 size={15} /> Повторить реплику
                     </button>
                   )}
-                  {guest ? (
-                    <div className="lr-guest-finish">
-                      <p>Создайте аккаунт, чтобы сохранить этот рейс и перейти ко второму уроку.</p>
-                      <Link className="lr-primary" href="/login?guest=complete">
-                        Сохранить урок и зарегистрироваться <ArrowRight size={16} />
-                      </Link>
-                      <Link className="lr-subtle" href="/login?guest=complete&mode=login">
-                        Уже есть аккаунт? Войти
-                      </Link>
+                  {speechError && (
+                    <p className="lr-caption" role="status">
+                      {speechError}
+                    </p>
+                  )}
+                  {view.caption && <p className="lr-caption">{view.caption}</p>}
+                  <p
+                    className="lr-speech"
+                    lang={layout === 'choice' ? 'ru' : 'en'}
+                    aria-live="polite"
+                  >
+                    <RichLine view={view} onNote={showNote} />
+                  </p>
+                  {layout === 'line' && (
+                    <div className="lr-hint-tools">
+                      <span className="lr-mark-legend">
+                        <span>Лексика</span>
+                        <span>Грамматика</span>
+                      </span>
+                      {view.grammarPreview?.map((rule) => (
+                        <button
+                          className="lr-rule-preview"
+                          key={rule.key}
+                          aria-haspopup="dialog"
+                          onClick={(e) => showNote(rule, e.currentTarget)}
+                        >
+                          <BookOpen size={14} /> {rule.title}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {view.translation && (
+                    <div className="lr-translation">
+                      <button
+                        className="lr-subtle"
+                        aria-expanded={translationOpen}
+                        aria-controls="lr-sentence-translation"
+                        onClick={() => setTranslatedScene(translationOpen ? null : sceneKey)}
+                      >
+                        <Languages size={15} />{' '}
+                        {translationOpen ? 'Скрыть перевод' : 'Перевести реплику'}
+                      </button>
+                      {translationOpen && (
+                        <p id="lr-sentence-translation" lang="ru">
+                          {view.translation}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                  {note && <NoteCard note={note} related={relatedNotes} close={closeNote} />}
+                  {play.state.feedback && (
+                    <div className="lr-feedback" role="status">
+                      <Radio size={15} />
+                      <span>
+                        <strong>Подсказка</strong> {play.state.feedback}
+                      </span>
+                    </div>
+                  )}
+                  {layout === 'task' || layout === 'choice' ? (
+                    <div className={'lr-options ' + (layout === 'choice' ? 'ticket-options' : '')}>
+                      {view.choices.map((c, i) => (
+                        <button
+                          key={`${play.id}:${play.state.sceneId}:${c.id}`}
+                          className={hoveredChoice === `${sceneKey}:${c.id}` ? 'is-hovered' : ''}
+                          aria-keyshortcuts={String(i + 1)}
+                          disabled={busy}
+                          onPointerMove={(event) => {
+                            if (event.pointerType === 'mouse' && !busy)
+                              setHoveredChoice(`${sceneKey}:${c.id}`);
+                          }}
+                          onPointerLeave={() => setHoveredChoice(null)}
+                          onClick={() => void choose(c.id)}
+                        >
+                          <small>{two(i + 1)}</small>
+                          <span lang="en">{c.label}</span>
+                          {layout === 'choice' && <ArrowRight size={16} />}
+                        </button>
+                      ))}
                     </div>
                   ) : (
-                    <>
-                      {course?.nextLesson && (
-                        <Link className="lr-primary" href={'/play/' + course.nextLesson.slug}>
-                          Следующий урок <ArrowRight size={16} />
-                        </Link>
-                      )}
-                      {course?.number === 90 && (
-                        <button
-                          className="lr-subtle"
-                          disabled={busy}
-                          onClick={() => void replay(true)}
-                        >
-                          <NotebookText size={16} /> Повторить ошибки из журнала
+                    <div className="lr-forward">
+                      <span>
+                        {view.marks.length > 0 ? (
+                          <>
+                            <BookOpen size={13} /> Коснитесь подчёркнутой фразы
+                          </>
+                        ) : null}
+                      </span>
+                      {view.artifact === 'ticket' && (
+                        <button className="lr-subtle" onClick={() => setPanel('ticket')}>
+                          <Ticket size={15} /> Билет
                         </button>
                       )}
                       <button
-                        className="lr-primary"
+                        className="lr-next"
+                        aria-keyshortcuts="ArrowRight"
                         disabled={busy}
-                        onClick={() => (historical ? void openLatest() : void replay())}
+                        onClick={() => void choose(view.choices[0]!.id)}
                       >
-                        {historical ? 'К текущему прохождению' : 'Пройти ещё раз'}{' '}
-                        <RotateCcw size={16} />
+                        Дальше <ArrowRight size={16} />
                       </button>
-                      <Link className="lr-subtle" href={theoryPath(slug)}>
-                        <BookOpen size={15} /> Теория урока
-                      </Link>
-                      <Link className="lr-subtle" href={back}>
-                        <ArrowLeft size={15} /> К урокам курса
-                      </Link>
-                    </>
-                  )}
-                  {!view.postReview && (
-                    <button className="lr-subtle" onClick={() => setChatHistoryFor(play.id)}>
-                      <MessageCircle size={16} /> Перечитать переписку
-                    </button>
+                    </div>
                   )}
                 </div>
-              </div>
-            ) : (
-              <div className={'lr-card ' + (layout === 'reading' ? 'lr-reading' : '')}>
-                <div className="lr-card-label">
-                  {layout === 'reading' ? (
-                    <BookOpen size={16} />
-                  ) : layout === 'task' ? (
-                    <Hourglass size={16} />
-                  ) : layout === 'choice' ? (
-                    <Ticket size={16} />
-                  ) : (
-                    <span className="lr-speak-icon" />
-                  )}
-                  <span>
-                    {layout === 'reading'
-                      ? classic
-                        ? 'Плакат Оуэна'
-                        : 'Документ'
-                      : layout === 'choice'
-                        ? classic
-                          ? 'Судьба билета'
-                          : 'Решение Льва'
-                        : layout === 'task'
-                          ? view.phase === 'grammar'
-                            ? 'Реплика Льва · Грамматика'
-                            : view.taskNumber
-                              ? 'Реплика Льва · Лексика'
-                              : 'Журнал · Повторение'
-                          : (view.speaker ?? 'Олдер-Свитч')}
-                  </span>
-                  {((classic && view.phase === 'dialogue') ||
-                    layout === 'reading' ||
-                    view.taskNumber) && (
-                    <small>
-                      {two(view.taskNumber ?? view.step)} / {two(view.taskTotal ?? view.steps)}
-                    </small>
-                  )}
+              )}
+              {error && (
+                <div className="lr-error lr-stage-error" role="alert">
+                  {error} <button onClick={() => void openLatest()}>Обновить</button>
                 </div>
-                {view.speech && (
-                  <button
-                    className="lr-subtle lr-repeat"
-                    onClick={repeatSpeech}
-                    disabled={!sound}
-                    title={sound ? 'Прослушать реплику ещё раз' : 'Включите звук в верхней панели'}
-                  >
-                    <Volume2 size={15} /> Повторить реплику
-                  </button>
-                )}
-                {speechError && (
-                  <p className="lr-caption" role="status">
-                    {speechError}
-                  </p>
-                )}
-                {view.caption && <p className="lr-caption">{view.caption}</p>}
-                <p
-                  className="lr-speech"
-                  lang={layout === 'choice' ? 'ru' : 'en'}
-                  aria-live="polite"
-                >
-                  <RichLine view={view} onNote={showNote} />
-                </p>
-                {layout === 'line' && (
-                  <div className="lr-hint-tools">
-                    <span className="lr-mark-legend">
-                      <span>Лексика</span>
-                      <span>Грамматика</span>
-                    </span>
-                    {view.grammarPreview?.map((rule) => (
-                      <button
-                        className="lr-rule-preview"
-                        key={rule.key}
-                        aria-haspopup="dialog"
-                        onClick={(e) => showNote(rule, e.currentTarget)}
-                      >
-                        <BookOpen size={14} /> {rule.title}
-                      </button>
-                    ))}
-                  </div>
-                )}
-                {view.translation && (
-                  <div className="lr-translation">
-                    <button
-                      className="lr-subtle"
-                      aria-expanded={translationOpen}
-                      aria-controls="lr-sentence-translation"
-                      onClick={() => setTranslatedScene(translationOpen ? null : sceneKey)}
-                    >
-                      <Languages size={15} />{' '}
-                      {translationOpen ? 'Скрыть перевод' : 'Перевести реплику'}
-                    </button>
-                    {translationOpen && (
-                      <p id="lr-sentence-translation" lang="ru">
-                        {view.translation}
-                      </p>
-                    )}
-                  </div>
-                )}
-                {note && <NoteCard note={note} related={relatedNotes} close={closeNote} />}
-                {play.state.feedback && (
-                  <div className="lr-feedback" role="status">
-                    <Radio size={15} />
-                    <span>
-                      <strong>Подсказка</strong> {play.state.feedback}
-                    </span>
-                  </div>
-                )}
-                {layout === 'task' || layout === 'choice' ? (
-                  <div className={'lr-options ' + (layout === 'choice' ? 'ticket-options' : '')}>
-                    {view.choices.map((c, i) => (
-                      <button
-                        key={`${play.id}:${play.state.sceneId}:${c.id}`}
-                        className={hoveredChoice === `${sceneKey}:${c.id}` ? 'is-hovered' : ''}
-                        aria-keyshortcuts={String(i + 1)}
-                        disabled={busy}
-                        onPointerMove={(event) => {
-                          if (event.pointerType === 'mouse' && !busy)
-                            setHoveredChoice(`${sceneKey}:${c.id}`);
-                        }}
-                        onPointerLeave={() => setHoveredChoice(null)}
-                        onClick={() => void choose(c.id)}
-                      >
-                        <small>{two(i + 1)}</small>
-                        <span lang="en">{c.label}</span>
-                        {layout === 'choice' && <ArrowRight size={16} />}
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="lr-forward">
-                    <span>
-                      {view.marks.length > 0 ? (
-                        <>
-                          <BookOpen size={13} /> Коснитесь подчёркнутой фразы
-                        </>
-                      ) : null}
-                    </span>
-                    {view.artifact === 'ticket' && (
-                      <button className="lr-subtle" onClick={() => setPanel('ticket')}>
-                        <Ticket size={15} /> Билет
-                      </button>
-                    )}
-                    <button
-                      className="lr-next"
-                      aria-keyshortcuts="ArrowRight"
-                      disabled={busy}
-                      onClick={() => void choose(view.choices[0]!.id)}
-                    >
-                      Дальше <ArrowRight size={16} />
-                    </button>
-                  </div>
-                )}
+              )}
+            </section>
+            <footer className="lr-journey">
+              <span>
+                <span className="lr-progress-light" />{' '}
+                {layout === 'end'
+                  ? 'Пройдено'
+                  : phaseLabel(view.phase, phases[phaseIndex]?.[1] ?? '')}
+              </span>
+              <div aria-label="Ход урока">
+                {phases.map(([id, label], i) => (
+                  <i
+                    className={i <= phaseIndex || layout === 'end' ? 'on' : ''}
+                    title={phaseLabel(id, label)}
+                    key={id}
+                  />
+                ))}
               </div>
-            )}
-            {error && (
-              <div className="lr-error lr-stage-error" role="alert">
-                {error} <button onClick={() => void openLatest()}>Обновить</button>
-              </div>
-            )}
-          </section>
-          <footer className="lr-journey">
-            <span>
-              <span className="lr-progress-light" />{' '}
-              {layout === 'end'
-                ? 'Пройдено'
-                : phaseLabel(view.phase, phases[phaseIndex]?.[1] ?? '')}
-            </span>
-            <div aria-label="Ход урока">
-              {phases.map(([id, label], i) => (
-                <i
-                  className={i <= phaseIndex || layout === 'end' ? 'on' : ''}
-                  title={phaseLabel(id, label)}
-                  key={id}
-                />
-              ))}
-            </div>
-            <small>Прохождение {two(play.runNumber)}</small>
-          </footer>
-        </>
+              <small>Прохождение {two(play.runNumber)}</small>
+            </footer>
+          </>
+        )}
+      </div>
+      {screen === 'story' && play && (
+        <div className="lr-story-panel" role="tabpanel" aria-label="Сюжет">
+          <StoryJournal endpoint={'/plays/' + play.id + '/story'} />
+        </div>
       )}
       {panel === 'ticket' && (
         <Dialog title="Билет Льва" onClose={() => setPanel(null)}>

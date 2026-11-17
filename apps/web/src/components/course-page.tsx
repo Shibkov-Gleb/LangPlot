@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -18,6 +18,8 @@ import { api, errorText } from '@/lib/api';
 import { useStudyResource } from '@/lib/use-study-resource';
 import { theoryPath } from '@/lib/course-paths';
 import { StudyTopicList } from './study-topics';
+import { StoryTabs } from './story-tabs';
+import { StoryJournal } from './story-journal';
 
 export function CoursePage({ language, level }: { language: string; level: string }) {
   const {
@@ -29,6 +31,19 @@ export function CoursePage({ language, level }: { language: string; level: strin
     CourseResponse,
   );
   const router = useRouter();
+  const [tab, setTab] = useState('lessons');
+  useEffect(() => {
+    setTab(
+      new URLSearchParams(window.location.search).get('tab') === 'story' ? 'story' : 'lessons',
+    );
+  }, []);
+  function changeTab(next: string) {
+    setTab(next);
+    const url = new URL(window.location.href);
+    if (next === 'story') url.searchParams.set('tab', 'story');
+    else url.searchParams.delete('tab');
+    window.history.replaceState(window.history.state, '', url.pathname + url.search);
+  }
   const [replaying, setReplaying] = useState<string | null>(null);
   const [replayError, setReplayError] = useState('');
   const lock = useRef(false);
@@ -136,7 +151,20 @@ export function CoursePage({ language, level }: { language: string; level: strin
               )}
             </div>
           </header>
-          {course.lessons.length === 0 ? (
+          {course.language === 'en' && course.level === 'A2' && (
+            <StoryTabs
+              label="Разделы курса"
+              items={[
+                { id: 'lessons', label: 'Уроки' },
+                { id: 'story', label: 'Сюжет' },
+              ]}
+              value={tab}
+              onChange={changeTab}
+            />
+          )}
+          {tab === 'story' && course.language === 'en' && course.level === 'A2' ? (
+            <StoryJournal endpoint="/courses/en/A2/story" />
+          ) : course.lessons.length === 0 ? (
             <div className="study-state">
               <BookOpen size={30} />
               <h2>В разработке</h2>

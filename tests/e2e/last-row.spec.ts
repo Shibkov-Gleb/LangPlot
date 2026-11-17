@@ -99,6 +99,7 @@ test('Последний ряд: обе ветки, сохранение, под
     const option = (s: string) => page.locator('.lr-options button').filter({ hasText: s }).click();
     const chat = page.getByRole('log', { name: 'Переписка с Мэй' });
     const reply = "Thanks, Lev. I'll check the station log.";
+    await button('Пропустить вступление').click();
     for (const branch of ['keep', 'give']) {
       await expect(page.getByRole('heading', { name: 'Последний ряд' })).toBeVisible();
       if (desktop && branch === 'keep') await capture(page, info, '01-arrival');

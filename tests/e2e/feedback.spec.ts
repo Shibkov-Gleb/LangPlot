@@ -50,6 +50,7 @@ test('ранний доступ: пробелы, мобильный бренд, 
     await page.reload();
     await page.getByRole('link', { name: 'К занятиям' }).click();
     await page.goto('/play/last-row');
+    await button('Пропустить вступление').click();
     await button('Войти в историю').click();
     await expect(page.locator('.lr-speech')).toHaveText('Last stop. Is this yours?');
     await button('Перевести реплику').focus();

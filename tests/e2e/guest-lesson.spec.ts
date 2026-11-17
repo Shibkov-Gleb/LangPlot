@@ -26,6 +26,13 @@ test('с главной можно пройти полный первый уро
     await page.screenshot({ path: info.outputPath('entry.png') });
     await guestLink.focus();
     await page.keyboard.press('Enter');
+    await expect(page.getByRole('heading', { name: 'Неделя у дяди' })).toBeVisible();
+    await page.getByRole('button', { name: 'Далее', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Илья и его мастерская' })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Илья и его мастерская' })).toBeVisible();
+    await page.getByRole('button', { name: 'Далее', exact: true }).click();
+    await page.getByRole('button', { name: 'К первому уроку', exact: true }).click();
     await page.getByRole('button', { name: /Теория урока/ }).click();
     await expect(page.getByRole('tab', { name: /Грамматика/ })).toHaveAttribute(
       'aria-selected',

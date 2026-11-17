@@ -1,5 +1,18 @@
 import { z } from 'zod';
 import { ChatPractice } from './chat-practice';
+import { StudyTopics } from './study-guide';
+
+export const GrammarRange = z.object({
+  start: z.number().int().nonnegative(),
+  end: z.number().int().positive(),
+  note: z.string(),
+});
+export const LessonSummary = z.object({
+  topics: StudyTopics.optional(),
+  grammar: z.array(z.object({ key: z.string(), title: z.string() })),
+  vocabulary: z.array(z.object({ key: z.string(), word: z.string(), meaning: z.string() })),
+  wordCount: z.number().int().nonnegative(),
+});
 
 export const LessonPhase = z.enum([
   'arrival',
@@ -52,6 +65,9 @@ export const LessonView = z.object({
   portrait: z.string().optional(),
   notes: z.array(LessonNote),
   marks: z.array(Mark),
+  grammarMarks: z.array(GrammarRange).optional(),
+  grammarPreview: z.array(LessonNote).optional(),
+  studySummary: LessonSummary.optional(),
   choices: z.array(z.object({ id: z.string(), label: z.string() })),
   step: z.number(),
   steps: z.number(),

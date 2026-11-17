@@ -302,10 +302,10 @@ function Player({
           <span className="lr-divider" />
           <Link
             href={back}
-            aria-label={guest ? 'На главную' : course ? 'К урокам курса' : 'Мои миры'}
+            aria-label={guest ? 'На главную' : course ? 'К урокам курса' : 'Мои курсы'}
           >
             <ArrowLeft size={15} />
-            <span>{guest ? 'На главную' : course ? 'К курсу' : 'Мои миры'}</span>
+            <span>{guest ? 'На главную' : course ? 'К курсу' : 'Мои курсы'}</span>
           </Link>
         </div>
         <div className="lr-bar-right">

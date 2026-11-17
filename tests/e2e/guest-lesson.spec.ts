@@ -97,6 +97,9 @@ test('с главной можно пройти полный первый уро
     expect(saved.exchanges).toHaveLength(1);
     expect(saved.state).toMatchObject({ sceneId: 'end', flags: { kept: true } });
     expect(await db.learningAttempt.count({ where: { userId: saved.userId } })).toBeGreaterThan(6);
+    await page.goto('/dashboard');
+    await expect(page.getByRole('heading', { name: 'Мои курсы', exact: true })).toBeVisible();
+    await expect(page.locator('.my-course-progress')).toContainText('1 из 90');
   } finally {
     if (guestId)
       await db.user.deleteMany({

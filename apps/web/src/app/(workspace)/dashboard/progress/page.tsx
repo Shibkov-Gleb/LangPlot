@@ -69,7 +69,7 @@ export default function ProgressPage() {
             словарный запас и рекомендации для практики.
           </p>
           <Link className="button secondary" href="/dashboard">
-            К языковым мирам <ArrowUpRight size={18} />
+            К моим курсам <ArrowUpRight size={18} />
           </Link>
         </div>
       )}

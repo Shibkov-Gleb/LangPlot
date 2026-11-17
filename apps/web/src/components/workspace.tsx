@@ -11,6 +11,7 @@ import {
   LogOut,
   LoaderCircle,
   ArrowUpRight,
+  ChevronRight,
 } from 'lucide-react';
 import { OkResponse, Profile, SessionResponse, isStaff, roleNames } from '@langplot/shared';
 import { api, errorText } from '@/lib/api';
@@ -26,7 +27,7 @@ export function useProfile() {
   return value;
 }
 const nav = [
-  { href: '/dashboard', text: 'Мои миры', icon: Compass },
+  { href: '/dashboard', text: 'Мои курсы', icon: Compass },
   { href: '/dashboard/progress', text: 'Прогресс', icon: ChartNoAxesCombined },
   { href: '/dashboard/materials', text: 'Материалы', icon: BookOpen },
   { href: '/dashboard/settings', text: 'Настройки', icon: Settings2 },
@@ -38,11 +39,12 @@ export function Workspace({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const lessonPlayer = /^\/play\/[a-z][a-z0-9-]*$/.test(pathname);
   const gamePlayer = pathname === '/play' || lessonPlayer;
-  const activeNav = pathname.startsWith('/courses/')
-    ? '/dashboard'
-    : pathname.startsWith('/dashboard/materials/')
-      ? '/dashboard/materials'
-      : pathname;
+  const activeNav =
+    pathname === '/courses' || pathname.startsWith('/courses/')
+      ? '/dashboard'
+      : pathname.startsWith('/dashboard/materials/')
+        ? '/dashboard/materials'
+        : pathname;
   const router = useRouter();
   const load = useCallback(async () => {
     setError('');
@@ -153,7 +155,12 @@ export function Workspace({ children }: { children: React.ReactNode }) {
                   : gamePlayer
                     ? 'Игровое пространство'
                     : 'Личный кабинет'}{' '}
-              <span>/ {nav.find((x) => x.href === activeNav)?.text ?? 'LangPlot'}</span>
+              <span>
+                /{' '}
+                {pathname === '/courses'
+                  ? 'Все курсы'
+                  : (nav.find((x) => x.href === activeNav)?.text ?? 'LangPlot')}
+              </span>
             </span>
             <div className="workspace-account">
               {isStaff(user.role) && (
@@ -161,11 +168,19 @@ export function Workspace({ children }: { children: React.ReactNode }) {
                   <UsersRound size={17} />
                 </Link>
               )}
-              <Link href="/dashboard/settings" className="account-role">
-                {roleNames[user.role]}
+              <Link
+                href="/dashboard/settings"
+                className="workspace-profile-link"
+                aria-label="Открыть профиль"
+                title="Профиль и настройки"
+              >
+                <span className="avatar">{user.name[0]?.toUpperCase()}</span>
+                <span className="account-copy">
+                  <span className="account-name">{user.name}</span>
+                  <span className="account-role">{roleNames[user.role]}</span>
+                </span>
+                <ChevronRight size={16} />
               </Link>
-              <span className="avatar">{user.name[0]?.toUpperCase()}</span>
-              <span className="account-name">{user.name}</span>
               <button aria-label="Выйти" title="Выйти" onClick={logout} disabled={logoutPending}>
                 <LogOut size={17} />
               </button>
@@ -183,7 +198,7 @@ export function Workspace({ children }: { children: React.ReactNode }) {
                 <h1>Доступ ограничен</h1>
                 <p>Раздел доступен администраторам.</p>
                 <Link className="button secondary" href="/dashboard">
-                  Мои миры
+                  Мои курсы
                 </Link>
               </section>
             ) : (

@@ -34,7 +34,11 @@ test('ранний доступ: пробелы, мобильный бренд, 
     await expect(page.getByLabel('Пароль')).toHaveAttribute('minlength', '6');
     await page.getByLabel('Пароль').fill('Ab12!x');
     await button('Зарегистрироваться').click();
-    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page).toHaveURL(/\/courses$/);
+    await page.getByRole('button', { name: 'Начать учиться' }).click();
+    await expect(page).toHaveURL(/\/courses\/en\/a2$/);
+    await page.getByRole('link', { name: 'Мои курсы', exact: true }).last().click();
+    await expect(page.getByRole('heading', { name: 'Мои курсы', exact: true })).toBeVisible();
     await expect(page.locator('.brand:visible')).toHaveCount(1);
     await page.screenshot({ path: info.outputPath('dashboard.png'), fullPage: true });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(

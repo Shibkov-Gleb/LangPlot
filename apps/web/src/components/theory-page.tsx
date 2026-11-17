@@ -39,7 +39,7 @@ export function TheoryPage({ slug }: { slug: string }) {
             </button>
           )}
           <Link href="/dashboard">
-            К моим мирам <ArrowRight size={15} />
+            К моим курсам <ArrowRight size={15} />
           </Link>
         </div>
       ) : !lesson ? (

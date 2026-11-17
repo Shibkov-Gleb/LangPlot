@@ -3,178 +3,139 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Check, Layers3, ChevronRight } from 'lucide-react';
-import { CatalogResponse, ProfileResponse, levels, languageNames } from '@langplot/shared';
-import { useProfile } from '@/components/workspace';
+import { ArrowRight, BookOpen, Check, Plus } from 'lucide-react';
+import { MyCoursesResponse, languageNames } from '@langplot/shared';
+import { LanguageFlag } from '@/components/language-flag';
+import { api, errorText } from '@/lib/api';
 import { coursePath } from '@/lib/course-paths';
-import { api, body, errorText } from '@/lib/api';
+
 export default function Dashboard() {
-  const { user, setUser } = useProfile();
   const router = useRouter();
-  const [busy, setBusy] = useState(false);
+  const [data, setData] = useState<MyCoursesResponse>();
   const [error, setError] = useState('');
-  const [catalog, setCatalog] = useState<ReturnType<typeof CatalogResponse.parse>>();
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let live = true;
-    api('/catalog', CatalogResponse)
-      .then((c) => {
-        if (live) setCatalog(c);
+    setError('');
+    api('/my-courses', MyCoursesResponse)
+      .then((result) => {
+        if (!live) return;
+        if (!result.courses.length) router.replace('/courses');
+        else setData(result);
       })
-      .catch((e) => {
-        if (live) setError(errorText(e));
+      .catch((error) => {
+        if (live) setError(errorText(error));
       });
     return () => {
       live = false;
     };
-  }, []);
-  const activeWorld = catalog?.worlds.find((world) => world.language === user.language);
-  const courseFor = (level: typeof user.level) =>
-    activeWorld?.levels.find((course) => course.level === level);
-  const available = (level: typeof user.level) => courseFor(level)?.status === 'available';
-  const selectedCourse = courseFor(user.level);
-  async function select(language: 'en' | 'de', level = user.level, openCourse = false) {
-    setBusy(true);
-    setError('');
-    try {
-      const result = await api('/profile/selection', ProfileResponse, {
-        method: 'PUT',
-        body: body({ language, level }),
-      });
-      setUser(result.user);
-      if (openCourse) router.push(coursePath(language, level));
-    } catch (e) {
-      setError(errorText(e));
-    } finally {
-      setBusy(false);
-    }
-  }
+  }, [router, attempt]);
   return (
-    <>
-      <div className="page-title">
+    <div className="my-courses-page">
+      <div className="page-title my-courses-heading">
         <div>
-          <div className="eyebrow muted">НОВАЯ ГЛАВА ЖДЁТ ВАС</div>
-          <h1>
-            Ваши языковые миры<span>.</span>
-          </h1>
-          <p>Выберите язык и уровень, чтобы открыть историю.</p>
+          <h1>Мои курсы</h1>
+          <p>Продолжайте занятия или добавьте новый курс.</p>
         </div>
-        <span className="outlined-icon">
-          <CompassIcon />
-        </span>
+        <Link className="button secondary" href="/courses">
+          <Plus size={17} /> Все курсы
+        </Link>
       </div>
-      {error && (
-        <p className="error-box" role="alert">
-          {error}
-        </p>
-      )}
-      <section aria-labelledby="world-title">
-        <div className="section-label">
-          <h2 id="world-title">
-            <span>Выберите свой мир</span>
-          </h2>
-          <span>2 направления</span>
+      {error ? (
+        <div className="study-state">
+          <p role="alert">{error}</p>
+          <button className="button secondary" onClick={() => setAttempt((value) => value + 1)}>
+            Повторить
+          </button>
         </div>
-        <div className="dashboard-worlds">
-          {(['en', 'de'] as const).map((language) => (
-            <button
-              key={language}
-              onClick={() => select(language, language === 'en' ? 'A2' : user.level)}
-              disabled={busy}
-              aria-pressed={user.language === language}
-              className={`dashboard-world ${language === 'de' ? 'in-development' : 'world-live'} ${user.language === language ? 'selected' : ''}`}
-            >
-              <Image
-                src={
-                  language === 'en' ? '/assets/last-row/arrival.webp' : '/images/german-world.webp'
-                }
-                alt=""
-                fill
-                loading="eager"
-                sizes="(max-width: 768px) 100vw, 40vw"
-              />
-              <div className="world-overlay" />
-              <div className="dashboard-world-top">
-                <span className="world-code">{language.toUpperCase()}</span>
-                <span className="selection-circle">
-                  {user.language === language && <Check size={13} />}
-                </span>
-              </div>
-              <div className="dashboard-world-bottom">
-                <div>
-                  <h3>{languageNames[language]}</h3>
-                  <p>{language === 'en' ? 'Последняя перекличка' : 'Готовим первые главы'}</p>
+      ) : !data ? (
+        <p role="status">Открываем ваши курсы…</p>
+      ) : (
+        <div className="my-courses-list">
+          {data.courses.map((course, index) => {
+            const next = course.continueLesson;
+            const finished = course.completedLessons === course.totalLessons;
+            const path = coursePath(course.language, course.level);
+            return (
+              <article className="my-course-card" key={course.language + course.level}>
+                <div className="my-course-art">
+                  <Image
+                    src={
+                      course.language === 'en'
+                        ? '/assets/last-row/arrival.webp'
+                        : '/images/german-world.webp'
+                    }
+                    alt=""
+                    fill
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    sizes="(max-width: 650px) 100vw, 40vw"
+                  />
+                  <span className="my-course-language">
+                    <LanguageFlag language={course.language} /> {languageNames[course.language]}{' '}
+                    <b>{course.level}</b>
+                  </span>
                 </div>
-                <span className="tag">
-                  {catalog?.worlds
-                    .find((w) => w.language === language)
-                    ?.levels.filter((l) => l.status === 'available')
-                    .map((l) => l.level)
-                    .map((level) => level + ' · Доступен')
-                    .join(' · ') || 'В разработке'}
-                </span>
-              </div>
-            </button>
-          ))}
+                <div className="my-course-copy">
+                  <span className="my-course-status">
+                    {finished ? (
+                      <>
+                        <Check size={14} /> Курс пройден
+                      </>
+                    ) : course.completedLessons || next?.started ? (
+                      'В процессе'
+                    ) : (
+                      'Новый курс'
+                    )}
+                  </span>
+                  <h2>
+                    <Link href={path}>{course.title}</Link>
+                  </h2>
+                  <div className="my-course-progress">
+                    <div>
+                      <span>
+                        Пройдено{' '}
+                        <strong>
+                          {course.completedLessons} из {course.totalLessons}
+                        </strong>{' '}
+                        уроков
+                      </span>
+                      <b>{course.progress}%</b>
+                    </div>
+                    <progress
+                      value={course.completedLessons}
+                      max={course.totalLessons}
+                      aria-label={'Прогресс курса «' + course.title + '»'}
+                    />
+                  </div>
+                  {next && (
+                    <p className="my-course-next">
+                      {next.started ? 'Продолжить' : 'Далее'}: урок {next.number} · {next.title}
+                    </p>
+                  )}
+                  <div className="my-course-actions">
+                    <Link className="button primary" href={next ? '/play/' + next.slug : path}>
+                      {next
+                        ? next.started
+                          ? 'Продолжить урок'
+                          : course.completedLessons
+                            ? 'Следующий урок'
+                            : 'Начать первый урок'
+                        : 'Открыть курс'}{' '}
+                      <ArrowRight size={17} />
+                    </Link>
+                    <Link
+                      className="my-course-lessons"
+                      href={finished ? '/dashboard/materials' : path}
+                    >
+                      <BookOpen size={16} /> {finished ? 'Мои материалы' : 'Все уроки'}
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
-      </section>
-      <section className="level-section" aria-labelledby="level-title">
-        <div className="section-label">
-          <h2 id="level-title">
-            <span>Найдите свою точку старта</span>
-          </h2>
-          <span>Выбор можно изменить</span>
-        </div>
-        <div className="levels">
-          {levels.map((level) => (
-            <button
-              key={level}
-              aria-pressed={user.level === level}
-              disabled={busy}
-              onClick={() => select(user.language, level, available(level))}
-              className={[
-                available(level) ? 'level-live' : 'in-development',
-                user.level === level ? 'selected' : '',
-              ].join(' ')}
-            >
-              <span>{level}</span>
-              <small>{available(level) ? 'Доступен' : 'В разработке'}</small>
-              {user.level === level && <Check size={13} />}
-            </button>
-          ))}
-        </div>
-      </section>
-      <section
-        className={
-          selectedCourse?.status === 'available' ? 'selected-part' : 'selected-part in-development'
-        }
-      >
-        <div className="part-icon">
-          <Layers3 size={27} />
-        </div>
-        <div>
-          <span className="eyebrow muted">
-            {languageNames[user.language]} · {user.level}
-          </span>
-          <h3>{selectedCourse?.course?.title ?? 'В разработке'}</h3>
-          <p>
-            {selectedCourse?.status === 'available'
-              ? 'Все уроки курса, ваши прохождения и открытая теория.'
-              : 'Учебные главы для этого уровня готовятся.'}
-          </p>
-        </div>
-        {selectedCourse?.status === 'available' && (
-          <Link className="button primary" href={coursePath(user.language, user.level)}>
-            Открыть курс <ChevronRight size={17} />
-          </Link>
-        )}
-      </section>
-      <div className="saved-caption" role="status">
-        <Check size={13} />
-        {busy ? 'Сохраняем выбор…' : 'Выбор сохранён в вашем профиле'}
-      </div>
-    </>
+      )}
+    </div>
   );
-}
-function CompassIcon() {
-  return <Layers3 size={27} />;
 }

@@ -91,7 +91,7 @@ export function CoursePage({ language, level }: { language: string; level: strin
   return (
     <div className="study-page">
       <Link className="study-back" href="/dashboard">
-        <ArrowLeft size={16} /> Мои миры
+        <ArrowLeft size={16} /> Мои курсы
       </Link>
       {error ? (
         <div className="study-state">

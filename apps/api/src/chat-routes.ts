@@ -17,6 +17,7 @@ import { ApiError } from './errors.js';
 import { ownedPlay } from './play-service.js';
 import { requireLessonPlayer } from './guest-lesson.js';
 import { characterContext } from './chat-context.js';
+import { storyMemory } from './chat-memory.js';
 
 const controllers = new Map<string, { attempt: number; controller: AbortController }>();
 const key = process.env.DEEPSEEK_API_KEY || process.env.DEEPSEEK_API;
@@ -114,7 +115,8 @@ export function registerChatRoutes() {
     controllers.set(exchange.id, { attempt, controller });
     const signal = AbortSignal.any([
       controller.signal,
-      AbortSignal.timeout(config.CHAT_PROVIDER === 'deepseek' ? 30000 : 8000),
+      // Finish with a readable retry state before the same-origin proxy's 30s timeout.
+      AbortSignal.timeout(config.CHAT_PROVIDER === 'deepseek' ? 24000 : 8000),
     ]);
     const onClose = () => {
       if (!res.writableEnded) controller.abort();
@@ -128,7 +130,22 @@ export function registerChatRoutes() {
       });
       const result = await chain.invoke(
         {
-          ...characterContext(bound, claimed.state),
+          ...characterContext(
+            bound,
+            claimed.state,
+            await storyMemory(
+              play.userId,
+              bound.manifest.id,
+              claimed.state,
+              play.createdAt,
+              input.text +
+                ' ' +
+                history
+                  .slice(0, 2)
+                  .map((m) => m.text)
+                  .join(' '),
+            ),
+          ),
           history: history.reverse().map((m) => ({ text: m.text, reply: m.reply! })),
           text: input.text,
           retry: attempt > 1,

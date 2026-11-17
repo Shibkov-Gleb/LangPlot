@@ -1,6 +1,11 @@
 import { RunnableLambda } from '@langchain/core/runnables';
 import { setTimeout as delay } from 'node:timers/promises';
-import { ChatResult } from '@langplot/shared';
+import { ChatResult, type ChatPractice } from '@langplot/shared';
+export interface StoryEpisode {
+  number: number;
+  title: string;
+  events: string[];
+}
 export interface ChatContext {
   language: 'en' | 'de';
   scene: { id: string; text: string };
@@ -13,6 +18,8 @@ export interface ChatContext {
   opening?: string;
   topic?: string;
   referenceReply?: string;
+  story?: { current: { title: string; events: string[] }; previous: StoryEpisode[] };
+  practice?: ChatPractice;
 }
 export interface ChatProvider {
   readonly name: string;
@@ -51,7 +58,21 @@ export function createCharacterChat(provider: ChatProvider) {
   return RunnableLambda.from<ChatContext, ChatContext>((input) => ({
     ...input,
     scene: { id: input.scene.id, text: input.scene.text.slice(0, 2000) },
-    knownFacts: input.knownFacts.slice(0, 20),
+    knownFacts: input.knownFacts.slice(0, 24).map((f) => f.slice(0, 1000)),
+    story: input.story
+      ? {
+          current: {
+            title: input.story.current.title,
+            events: input.story.current.events.slice(-32).map((e) => e.slice(0, 900)),
+          },
+          previous: input.story.previous
+            .slice(0, 12)
+            .map((episode) => ({
+              ...episode,
+              events: episode.events.slice(0, 8).map((e) => e.slice(0, 700)),
+            })),
+        }
+      : undefined,
     history: input.history
       .slice(-10)
       .map((m) => ({ text: m.text.slice(0, 1000), reply: m.reply.slice(0, 1000) })),

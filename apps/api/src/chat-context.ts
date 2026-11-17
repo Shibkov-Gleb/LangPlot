@@ -1,9 +1,145 @@
-import { lessonContact, phoneOpening, type ContentPackage, type GameState } from '@langplot/shared';
-import type { ChatContext } from '@langplot/agents';
+import {
+  lessonContact,
+  lessonChatPractice,
+  phoneOpening,
+  type ContentPackage,
+  type GameState,
+} from '@langplot/shared';
+import type { ChatContext, StoryEpisode } from '@langplot/agents';
+
+export function observedStory(content: ContentPackage, state: GameState): string[] {
+  if (content.schemaVersion === 1) return [];
+  return state.visited.flatMap((id) => {
+    const scene = content.scenes.find((s) => s.id === id);
+    if (!scene || !['arrival', 'line', 'reading', 'choice', 'end'].includes(scene.layout))
+      return [];
+    if (scene.layout === 'arrival') {
+      const setting =
+        content.schemaVersion === 4
+          ? content.lesson.settingVariants.find(
+              (v) => (state.flags[v.when.flag] ?? false) === v.when.equals,
+            )
+          : undefined;
+      return ['Setting: ' + (setting?.arrivalText ?? scene.text)];
+    }
+    const speaker = content.characters.find((c) => c.id === scene.speakerId);
+    if (scene.layout === 'choice') {
+      const chosen = scene.choices.filter(
+        (choice) =>
+          state.choices.includes(choice.id) &&
+          Object.entries(choice.setFlags).every(([key, value]) => state.flags[key] === value),
+      );
+      return [
+        'Decision context: ' + scene.text,
+        ...(chosen.length === 1 ? ['The learner chose: ' + chosen[0]!.label] : []),
+      ];
+    }
+    return [
+      (speaker
+        ? `${speaker.name} (${speaker.id}): `
+        : scene.layout === 'reading'
+          ? 'Read document: '
+          : 'Decision context: ') + scene.text,
+    ];
+  });
+}
+
+export function selectStoryMemory(episodes: StoryEpisode[], query: string): StoryEpisode[] {
+  const stop = new Set([
+    'the',
+    'and',
+    'that',
+    'this',
+    'what',
+    'was',
+    'were',
+    'have',
+    'with',
+    'about',
+    'you',
+    'your',
+    'can',
+    'tell',
+    'мне',
+    'что',
+    'как',
+    'это',
+  ]);
+  const transliteration: Record<string, string> = {
+    а: 'a',
+    б: 'b',
+    в: 'v',
+    г: 'g',
+    д: 'd',
+    е: 'e',
+    ё: 'e',
+    ж: 'zh',
+    з: 'z',
+    и: 'i',
+    й: 'y',
+    к: 'k',
+    л: 'l',
+    м: 'm',
+    н: 'n',
+    о: 'o',
+    п: 'p',
+    р: 'r',
+    с: 's',
+    т: 't',
+    у: 'u',
+    ф: 'f',
+    х: 'h',
+    ц: 'ts',
+    ч: 'ch',
+    ш: 'sh',
+    щ: 'sh',
+    ъ: '',
+    ы: 'y',
+    ь: '',
+    э: 'e',
+    ю: 'yu',
+    я: 'ya',
+  };
+  const searchable =
+    query.toLowerCase() +
+    ' ' +
+    query.toLowerCase().replace(/[а-яё]/g, (letter) => transliteration[letter] ?? letter);
+  const tokens = [...new Set(searchable.match(/[\p{L}\p{N}]{3,}/gu) ?? [])].filter(
+    (t) => !stop.has(t),
+  );
+  const score = (text: string) =>
+    tokens.reduce((n, token) => n + (text.toLowerCase().includes(token) ? token.length : 0), 0);
+  const ranked = episodes
+    .map((episode) => ({ episode, score: score(episode.title + ' ' + episode.events.join(' ')) }))
+    .sort((a, b) => b.score - a.score || b.episode.number - a.episode.number);
+  const selected = new Set([
+    ...episodes.slice(0, 1),
+    ...episodes.slice(-4),
+    ...ranked
+      .filter((x) => x.score > 0)
+      .slice(0, 7)
+      .map((x) => x.episode),
+  ]);
+  return [...selected]
+    .sort((a, b) => a.number - b.number)
+    .map((episode) => {
+      const events =
+        episode.events.length <= 8
+          ? episode.events
+          : episode.events
+              .map((text, i) => ({ text, i, score: score(text) }))
+              .sort((a, b) => b.score - a.score || b.i - a.i)
+              .slice(0, 8)
+              .sort((a, b) => a.i - b.i)
+              .map((e) => e.text);
+      return { ...episode, events };
+    });
+}
 
 export function characterContext(
   content: ContentPackage,
   state: GameState,
+  previous: StoryEpisode[] = [],
 ): Omit<ChatContext, 'text' | 'retry' | 'history'> {
   const scene = content.scenes.find((s) => s.id === state.sceneId)!;
   if (content.schemaVersion === 1)
@@ -40,11 +176,15 @@ export function characterContext(
     topic,
     opening,
     referenceReply,
+    story: {
+      current: { title: content.manifest.title, events: observedStory(content, state) },
+      previous,
+    },
+    practice: lessonChatPractice(content),
     knownFacts: [
       'The current conversation starts with: ' + opening,
-      'An authored reply for this situation: ' + referenceReply,
       ...(character?.knownFacts ?? []),
       ...ownLines,
-    ].slice(0, 20),
+    ].slice(0, 24),
   };
 }

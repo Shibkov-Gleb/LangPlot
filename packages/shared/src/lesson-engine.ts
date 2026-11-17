@@ -2,6 +2,7 @@ import { transition } from './engine';
 import type { PlayablePackage } from './content';
 import type { GameState } from './contracts';
 import type { LessonView } from './lesson-view';
+import { lessonChatPractice } from './chat-practice';
 
 export const reviewDays = [1, 3, 7, 14, 30];
 export const decisionFlag = (content: PlayablePackage) =>
@@ -186,6 +187,7 @@ export function lessonView(content: PlayablePackage, state: GameState): LessonVi
     taskTotal: scene.exercise?.total,
     artifact: scene.artifact,
     phoneAvailable: phoneOpening(content, state) !== undefined,
+    phonePractice: scene.layout === 'phone' ? lessonChatPractice(content) : undefined,
     caption: scene.caption,
     ...(content.schemaVersion !== 2
       ? {

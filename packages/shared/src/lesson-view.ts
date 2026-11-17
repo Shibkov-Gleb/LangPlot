@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ChatPractice } from './chat-practice';
 
 export const LessonPhase = z.enum([
   'arrival',
@@ -58,6 +59,7 @@ export const LessonView = z.object({
   taskTotal: z.number().optional(),
   artifact: z.enum(['ticket', 'poster']).optional(),
   phoneAvailable: z.boolean(),
+  phonePractice: ChatPractice.optional(),
   postReview: z.boolean().optional(),
   caption: z.string().optional(),
   contact: z.object({ name: z.string(), role: z.string(), context: z.string() }).optional(),

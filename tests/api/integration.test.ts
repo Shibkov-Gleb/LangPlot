@@ -598,6 +598,80 @@ describe.sequential('PostgreSQL API integration', () => {
     await db.courseEnrollment.deleteMany({ where: { userId: reg.data.user.id } });
     expect((await call('/my-courses')).data.courses[0].completedLessons).toBe(2);
   });
+  it('loads chat memory only from owned, earlier completed chapters on the pinned route', async () => {
+    const { readyLessons } = await import('../../apps/api/src/course-catalog.js');
+    const { storyMemory } = await import('../../apps/api/src/chat-memory.js');
+    const all = [...readyLessons.values()];
+    const actor = await db.user.create({
+      data: { email: 'memory@example.test', excludedFromAnalytics: true },
+    });
+    const foreign = await db.user.create({
+      data: { email: 'foreign-memory@example.test', excludedFromAnalytics: true },
+    });
+    let sequence = 0;
+    const save = async (
+      number: number,
+      marker: string,
+      date: string,
+      userId = actor.id,
+      route?: 'D' | 'F',
+    ) => {
+      const lesson = all.find((l) => l.number === number && (!route || l.route === route))!;
+      const content = structuredClone(lesson.content);
+      content.manifest.version = '77.0.' + ++sequence;
+      const lines = content.scenes.filter((scene) => scene.layout === 'line');
+      lines[0]!.text = marker;
+      lines[1]!.text = 'HIDDEN_LINE';
+      content.characters[0]!.knownFacts.push('PRIVATE_OTHER_CHARACTER');
+      const version = await db.contentVersion.create({
+        data: {
+          packageId: content.manifest.id,
+          version: content.manifest.version,
+          language: 'en',
+          level: 'A2',
+          data: JSON.parse(JSON.stringify(content)),
+        },
+      });
+      await db.playthrough.create({
+        data: {
+          userId,
+          contentVersionId: version.id,
+          language: 'en',
+          createdAt: new Date(date),
+          updatedAt: new Date(date),
+          state: {
+            ...initialState(content),
+            sceneId: content.scenes.find((s) => s.terminal)!.id,
+            visited: [lines[0]!.id, content.scenes.find((s) => s.terminal)!.id],
+          },
+        },
+      });
+    };
+    await save(1, 'KNOWN_PINNED_VERSION', '2026-01-01');
+    await save(1, 'OTHER_ACCOUNT', '2026-01-02', foreign.id);
+    await save(1, 'AFTER_RUN_STARTED', '2026-01-25');
+    await save(61, 'FUTURE_CHAPTER', '2026-01-03');
+    await save(31, 'UNCHOSEN_BRANCH', '2026-01-03', actor.id, 'F');
+    const current = all.find((l) => l.number === 60)!;
+    const memory = await storyMemory(
+      actor.id,
+      current.content.manifest.id,
+      initialState(current.content),
+      new Date('2026-01-20'),
+      'Dot Kerr',
+    );
+    const serialized = JSON.stringify(memory);
+    expect(serialized).toContain('KNOWN_PINNED_VERSION');
+    for (const secret of [
+      'OTHER_ACCOUNT',
+      'AFTER_RUN_STARTED',
+      'FUTURE_CHAPTER',
+      'UNCHOSEN_BRANCH',
+      'HIDDEN_LINE',
+      'PRIVATE_OTHER_CHARACTER',
+    ])
+      expect(serialized).not.toContain(secret);
+  });
   it('keeps the ticket, retries, due reviews and Mae messages bound to one run', async () => {
     const start = await request('/lessons/last-row/plays', 'POST', {});
     expect(start.status).toBe(200);

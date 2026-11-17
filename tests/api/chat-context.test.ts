@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import source from '../../content/lessons/last-row.json';
 import { ContentPackageV2 } from '../../packages/shared/src/content';
 import { initialState } from '../../packages/shared/src/engine';
-import { characterContext } from '../../apps/api/src/chat-context';
+import { characterContext, selectStoryMemory } from '../../apps/api/src/chat-context';
 describe('Character context', () => {
   it('uses the course level, correct contact and selected ticket opening', () => {
     const content = ContentPackageV2.parse(source);
@@ -18,6 +18,9 @@ describe('Character context', () => {
     expect(context.opening).toContain('What time');
     expect(context.knownFacts.join(' ')).toContain('Read the first name');
     expect(context.knownFacts.join(' ')).not.toContain('Last stop. Is this yours?');
+    expect(context.story?.current.events.join(' ')).toContain('Last stop. Is this yours?');
+    expect(context.practice?.vocabulary.map((word) => word.word)).toContain('passenger');
+    expect(context.practice?.grammar[0]?.skillId).toBe('g04');
     expect(characterContext(content, { ...state, flags: { kept: false } }).opening).toContain(
       'Did you give',
     );
@@ -36,5 +39,22 @@ describe('Character context', () => {
     });
     expect(context.knownFacts.join(' ')).not.toContain('private fact');
     expect(context.knownFacts.join(' ')).not.toContain('later secret');
+    expect(context.story?.current.events.join(' ')).not.toContain('later secret');
+    expect(context.story?.current.events.join(' ')).not.toContain('private fact');
+  });
+  it('retrieves older relevant memories and the recent story, including Russian name queries', () => {
+    const episodes = Array.from({ length: 30 }, (_, i) => ({
+      number: i + 1,
+      title: 'Chapter ' + (i + 1),
+      events: [
+        i === 7
+          ? 'Dot Kerr is mentioned in an already read document.'
+          : 'An unrelated later conversation.',
+      ],
+    }));
+    const result = selectStoryMemory(episodes, 'Помнишь Дот Керр?');
+    expect(result.map((x) => x.number)).toContain(8);
+    expect(result.map((x) => x.number)).toEqual(expect.arrayContaining([1, 27, 28, 29, 30]));
+    expect(result.length).toBeLessThanOrEqual(12);
   });
 });

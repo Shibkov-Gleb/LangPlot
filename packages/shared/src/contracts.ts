@@ -35,7 +35,7 @@ export const Email = z.string().trim().toLowerCase().email().max(254);
 export const LoginInput = z.object({ email: Email, password: z.string().min(1).max(128) }).strict();
 export const RegisterInput = LoginInput.extend({
   name: ProfileSettings.shape.name,
-  password: z.string().min(10).max(128),
+  password: z.string().min(6).max(128),
 }).strict();
 export const OwnerInput = RegisterInput.extend({
   token: z.string().regex(/^[a-f0-9]{64}$/),

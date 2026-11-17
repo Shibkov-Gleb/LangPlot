@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Brand } from '@/components/brand';
 import { RevealController } from '@/components/reveal';
+import { LandingAccountLink } from '@/components/landing-account-link';
 
 const faqs = [
   [
@@ -48,9 +49,7 @@ export default function HomePage() {
           <a href="#worlds">Языковые миры</a>
           <a href="#faq">Вопросы</a>
         </nav>
-        <Link href="/login?mode=login" className="nav-login">
-          Войти <ArrowUpRight size={17} />
-        </Link>
+        <LandingAccountLink />
       </header>
       <main id="main">
         <section className="hero">
@@ -70,10 +69,8 @@ export default function HomePage() {
               <span className="live-dot" /> НОВЫЙ СПОСОБ ПРОЖИТЬ ЯЗЫК
             </div>
             <h1>
-              Ещё одна глава.
-              <br />
-              Ещё ближе
-              <br />к <span>свободе речи.</span>
+              Ещё одна глава. <br />
+              Ещё ближе <br />к <span>свободе речи.</span>
             </h1>
             <p>
               Истории, из которых не хочется выходить.
@@ -113,18 +110,15 @@ export default function HomePage() {
         <section id="how" className="section wrap mechanics">
           <div className="section-heading" data-reveal>
             <div>
-              <div className="eyebrow muted">01 / ЯЗЫК СТАНОВИТСЯ ПРИКЛЮЧЕНИЕМ</div>
+              <div className="eyebrow muted">ЯЗЫК СТАНОВИТСЯ ПРИКЛЮЧЕНИЕМ</div>
               <h2>
-                Не просто запомнить.
-                <br />
+                Не просто запомнить. <br />
                 <span className="soft">Почувствовать смысл.</span>
               </h2>
             </div>
             <p>
-              Когда важно понять собеседника,
-              <br />
-              слова перестают быть списком.
-              <br />
+              Когда важно понять собеседника, <br />
+              слова перестают быть списком. <br />
               Они становятся частью вашей истории.
             </p>
           </div>
@@ -139,25 +133,21 @@ export default function HomePage() {
               <div className="feature-overlay" />
               <div className="card-topline">
                 <span className="tag">ПОГРУЖЕНИЕ</span>
-                <span>01</span>
               </div>
               <div className="feature-copy">
                 <Headphones size={25} />
                 <h3>
-                  Сначала — любопытство.
-                  <br />
+                  Сначала — любопытство. <br />
                   Потом — понимание.
                 </h3>
                 <p>
-                  Слушайте персонажей, замечайте детали
-                  <br />и открывайте язык в контексте.
+                  Слушайте персонажей, замечайте детали <br />и открывайте язык в контексте.
                 </p>
               </div>
             </article>
             <article className="feature-choice" data-reveal>
               <div className="card-topline">
                 <span className="tag">ВАШ ВЫБОР</span>
-                <span>02</span>
               </div>
               <div className="branch-visual" aria-hidden="true">
                 <span />
@@ -183,7 +173,6 @@ export default function HomePage() {
             <article className="feature-phone" data-reveal>
               <div className="card-topline">
                 <span className="tag">ПЕРЕПИСКА</span>
-                <span>03</span>
               </div>
               <div className="phone-concept" aria-hidden="true">
                 <div className="phone-speaker" />
@@ -204,15 +193,12 @@ export default function HomePage() {
               </div>
               <div className="phone-feature-copy">
                 <h3>
-                  Найдите
-                  <br />
+                  Найдите <br />
                   свои слова.
                 </h3>
                 <p>
-                  Пишите персонажам
-                  <br />
-                  во встроенном телефоне.
-                  <br />
+                  Пишите персонажам <br />
+                  во встроенном телефоне. <br />
                   Разговор продолжает историю.
                 </p>
               </div>
@@ -220,12 +206,10 @@ export default function HomePage() {
             <article className="feature-personal" data-reveal>
               <div className="card-topline">
                 <span className="tag">ВАШ ТЕМП</span>
-                <span>04</span>
               </div>
               <Sparkles className="feature-icon" size={32} />
               <h3>
-                История общая.
-                <br />
+                История общая. <br />
                 Путь — только ваш.
               </h3>
               <p>
@@ -245,18 +229,15 @@ export default function HomePage() {
           <div className="wrap">
             <div className="section-heading" data-reveal>
               <div>
-                <div className="eyebrow muted">02 / ВЫБЕРИТЕ СВОЙ МИР</div>
+                <div className="eyebrow muted">ВЫБЕРИТЕ СВОЙ МИР</div>
                 <h2>
-                  Новый язык.
-                  <br />
+                  Новый язык. <br />
                   <span className="soft">Другая вселенная.</span>
                 </h2>
               </div>
               <p>
-                От первых слов до тонких смыслов.
-                <br />
-                Каждый уровень — новая часть пути.
-                <br />
+                От первых слов до тонких смыслов. <br />
+                Каждый уровень — новая часть пути. <br />
                 <span className="small muted-text">
                   Первый курс — «Последняя перекличка», английский A2.
                 </span>
@@ -345,10 +326,9 @@ export default function HomePage() {
             <span className="orbit-dot" />
           </div>
           <div>
-            <div className="eyebrow muted">03 / УЧЁБА, КОТОРАЯ РЯДОМ</div>
+            <div className="eyebrow muted">УЧЁБА, КОТОРАЯ РЯДОМ</div>
             <h2>
-              Продолжение истории.
-              <br />
+              Продолжение истории. <br />
               <span className="soft">Продолжение вас.</span>
             </h2>
             <p className="section-intro">
@@ -358,8 +338,7 @@ export default function HomePage() {
             <div className="learning-note">
               <BookOpen size={21} />
               <p>
-                Важное останется под рукой.
-                <br />
+                Важное останется под рукой. <br />
                 <span>Лексика, правила и заметки — в личной коллекции материалов.</span>
               </p>
             </div>
@@ -369,8 +348,7 @@ export default function HomePage() {
           <div data-reveal>
             <div className="eyebrow muted">ЕЩЁ НЕМНОГО О ПРОЕКТЕ</div>
             <h2>
-              Перед первой
-              <br />
+              Перед первой <br />
               <span className="soft">главой.</span>
             </h2>
             <p className="muted-text">Всё начинается с любопытства.</p>
@@ -391,8 +369,7 @@ export default function HomePage() {
           <Globe2 size={30} />
           <div className="eyebrow">ВАША ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
           <h2>
-            А что, если следующая глава
-            <br />
+            А что, если следующая глава <br />
             будет на другом языке?
           </h2>
           <Link className="button primary" href="/login">

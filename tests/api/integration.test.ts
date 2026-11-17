@@ -117,7 +117,10 @@ describe.sequential('PostgreSQL API integration', () => {
     expect((await request('/session')).data.user.role).toBe('SUPERADMIN');
   });
   it('enforces roles on every entry point and immediately applies grants and revocations', async () => {
-    const reg = { name: 'Ученик', email: 'Learner@example.test', password: randomUUID() };
+    const reg = { name: 'Ученик', email: 'Learner@example.test', password: 'Ab12!x' };
+    expect(
+      (await request('/session/register', 'POST', { ...reg, password: '12345' }, '')).status,
+    ).toBe(400);
     expect(
       (await request('/session/register', 'POST', { ...reg, role: 'SUPERADMIN' }, '')).status,
     ).toBe(400);

@@ -70,7 +70,7 @@ export default function Dashboard() {
       <section aria-labelledby="world-title">
         <div className="section-label">
           <h2 id="world-title">
-            01 <span>Выберите свой мир</span>
+            <span>Выберите свой мир</span>
           </h2>
           <span>2 направления</span>
         </div>
@@ -120,7 +120,7 @@ export default function Dashboard() {
       <section className="level-section" aria-labelledby="level-title">
         <div className="section-label">
           <h2 id="level-title">
-            02 <span>Найдите свою точку старта</span>
+            <span>Найдите свою точку старта</span>
           </h2>
           <span>Выбор можно изменить</span>
         </div>

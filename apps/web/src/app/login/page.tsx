@@ -165,11 +165,11 @@ export default function LoginPage() {
                     name="password"
                     type="password"
                     autoComplete={register ? 'new-password' : 'current-password'}
-                    minLength={register ? 10 : 1}
+                    minLength={register ? 6 : 1}
                     maxLength={128}
                     required
                   />
-                  {register && <small>От 10 символов</small>}
+                  {register && <small>От 6 символов</small>}
                 </label>
                 {error && (
                   <p role="alert" className="error-box">

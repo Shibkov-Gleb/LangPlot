@@ -142,6 +142,9 @@ export function Workspace({ children }: { children: React.ReactNode }) {
         </aside>
         <div className="workspace-main">
           <header className="workspace-header">
+            <div className="workspace-mobile-brand">
+              <Brand />
+            </div>
             <span className="breadcrumb">
               {pathname.startsWith('/admin')
                 ? 'Администрирование'

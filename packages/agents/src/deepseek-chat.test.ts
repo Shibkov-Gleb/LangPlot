@@ -133,6 +133,44 @@ describe('DeepSeek character messenger', () => {
       'MODEL_RATE_LIMITED',
     );
   });
+  it('never presents an unchanged draft that its reviewer rejected', async () => {
+    const draft = { messages: ['I found a secret map.'], intent: 'message', factsUsed: [] };
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValueOnce(response(draft))
+        .mockResolvedValueOnce(response({ allowed: false, replacement: draft })),
+    );
+    expect((await new DeepSeekChatProvider('key').respond(context)).reply).not.toContain(
+      'secret map',
+    );
+  });
+  it('does not fail a reviewed repair because of unused textual source annotations', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValueOnce(
+          response({ messages: ['I found a map.'], intent: 'message', factsUsed: [] }),
+        )
+        .mockResolvedValueOnce(
+          response({
+            allowed: false,
+            replacement: {
+              messages: ['Tea sounds nice after a long evening.'],
+              intent: 'message',
+              factsUsed: ['The learner said they want tea.'],
+            },
+          }),
+        ),
+    );
+    const result = await new DeepSeekChatProvider('key').respond({
+      ...context,
+      text: 'I want tea.',
+    });
+    expect(result.messages).toEqual(['Tea sounds nice after a long evening.']);
+  });
   it('passes observed story and actual lesson practice and permits a friendly detour', async () => {
     const fetch = vi
       .fn()

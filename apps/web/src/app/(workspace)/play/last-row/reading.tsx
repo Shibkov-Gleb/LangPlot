@@ -2,6 +2,7 @@
 import { Fragment, useEffect, useRef } from 'react';
 import { BookOpen, Clock3, Ticket, X } from 'lucide-react';
 import type { LessonNote, LessonView } from '@langplot/shared';
+import { lastRowTicket } from '@langplot/shared';
 
 export function RichLine({
   view,
@@ -101,19 +102,19 @@ export function PaperTicket() {
   return (
     <div className="lr-paper" aria-label="Билет Льва">
       <div className="lr-paper-head">
-        <Ticket size={17} /> ALDER SWITCH TRANSIT
+        <Ticket size={17} /> {lastRowTicket.issuer}
       </div>
-      <div className="lr-paper-place">Alder Switch</div>
-      <div className="lr-paper-caption">PASSENGER TICKET</div>
+      <div className="lr-paper-place">{lastRowTicket.stop}</div>
+      <div className="lr-paper-caption">{lastRowTicket.label}</div>
       <div className="lr-paper-values">
         <span>
           ARRIVAL
           <strong>
-            <Clock3 size={14} /> 6:10 PM
+            <Clock3 size={14} /> {lastRowTicket.arrival}
           </strong>
         </span>
         <span>
-          FARE<strong>$4.00</strong>
+          FARE<strong>{lastRowTicket.fare}</strong>
         </span>
       </div>
     </div>

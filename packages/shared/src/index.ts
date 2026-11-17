@@ -7,6 +7,7 @@ export * from './courses';
 export * from './study-guide';
 export * from './language-support';
 export * from './chat-practice';
+export * from './artifacts';
 
 export * from './crm';
 

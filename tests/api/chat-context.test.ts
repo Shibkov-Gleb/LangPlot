@@ -6,6 +6,7 @@ import { characterContext, selectStoryMemory } from '../../apps/api/src/chat-con
 describe('Character context', () => {
   it('uses the course level, correct contact and selected ticket opening', () => {
     const content = ContentPackageV2.parse(source);
+    content.scenes.find((scene) => scene.id === 'line-1')!.caption = 'A visible gesture from Owen.';
     const state = {
       ...initialState(content),
       sceneId: 'phone',
@@ -19,6 +20,7 @@ describe('Character context', () => {
     expect(context.knownFacts.join(' ')).toContain('Read the first name');
     expect(context.knownFacts.join(' ')).not.toContain('Last stop. Is this yours?');
     expect(context.story?.current.events.join(' ')).toContain('Last stop. Is this yours?');
+    expect(context.story?.current.events.join(' ')).toContain('A visible gesture from Owen.');
     expect(context.practice?.vocabulary.map((word) => word.word)).toContain('passenger');
     expect(context.practice?.grammar[0]?.skillId).toBe('g04');
     expect(characterContext(content, { ...state, flags: { kept: false } }).opening).toContain(

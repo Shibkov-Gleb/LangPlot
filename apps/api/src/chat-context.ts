@@ -1,5 +1,6 @@
 import {
   lessonContact,
+  lastRowTicket,
   lessonChatPractice,
   phoneOpening,
   type ContentPackage,
@@ -9,7 +10,7 @@ import type { ChatContext, StoryEpisode } from '@langplot/agents';
 
 export function observedStory(content: ContentPackage, state: GameState): string[] {
   if (content.schemaVersion === 1) return [];
-  return state.visited.flatMap((id) => {
+  const events = state.visited.flatMap((id) => {
     const scene = content.scenes.find((s) => s.id === id);
     if (!scene || !['arrival', 'line', 'reading', 'choice', 'end'].includes(scene.layout))
       return [];
@@ -23,6 +24,10 @@ export function observedStory(content: ContentPackage, state: GameState): string
       return ['Setting: ' + (setting?.arrivalText ?? scene.text)];
     }
     const speaker = content.characters.find((c) => c.id === scene.speakerId);
+    const visibleText =
+      (scene.caption && scene.layout !== 'end'
+        ? '[Visible scene context: ' + scene.caption + '] '
+        : '') + scene.text;
     if (scene.layout === 'choice') {
       const chosen = scene.choices.filter(
         (choice) =>
@@ -30,7 +35,7 @@ export function observedStory(content: ContentPackage, state: GameState): string
           Object.entries(choice.setFlags).every(([key, value]) => state.flags[key] === value),
       );
       return [
-        'Decision context: ' + scene.text,
+        'Decision context: ' + visibleText,
         ...(chosen.length === 1 ? ['The learner chose: ' + chosen[0]!.label] : []),
       ];
     }
@@ -39,9 +44,15 @@ export function observedStory(content: ContentPackage, state: GameState): string
         ? `${speaker.name} (${speaker.id}): `
         : scene.layout === 'reading'
           ? 'Read document: '
-          : 'Decision context: ') + scene.text,
+          : 'Chapter outcome: ') + visibleText,
     ];
   });
+  if (content.manifest.id === 'langplot.en.a2.last-row' && state.flags.kept) {
+    events.push(
+      `Visible ticket: ${lastRowTicket.issuer}; ${lastRowTicket.stop}; ${lastRowTicket.label}; ARRIVAL ${lastRowTicket.arrival}; FARE ${lastRowTicket.fare}. These are all printed fields; there is no passenger name. The first name in Mae's radio instruction belongs to the roll call, not the ticket.`,
+    );
+  }
+  return events;
 }
 
 export function selectStoryMemory(episodes: StoryEpisode[], query: string): StoryEpisode[] {

@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { BookOpen, Clock3, Ticket, X } from 'lucide-react';
 import type { LessonNote, LessonView } from '@langplot/shared';
 
@@ -43,19 +43,22 @@ export function RichLine({
   pieces.push(view.text.slice(cursor));
   return (
     <>
-      {pieces.map((p, i) =>
-        typeof p === 'string' && p.includes('____') ? (
-          <span key={i}>
-            {p.split('____')[0]}
-            <span className="lr-gap" aria-label="Пропуск">
-              …
-            </span>
-            {p.split('____')[1]}
-          </span>
-        ) : (
-          p
-        ),
-      )}
+      {pieces.map((piece, i) => (
+        <Fragment key={`piece:${i}`}>
+          {typeof piece === 'string' && piece.includes('____')
+            ? piece.split('____').map((text, part) => (
+                <Fragment key={part}>
+                  {part > 0 && (
+                    <span className="lr-gap" aria-label="Пропуск">
+                      …
+                    </span>
+                  )}
+                  {text}
+                </Fragment>
+              ))
+            : piece}
+        </Fragment>
+      ))}
     </>
   );
 }

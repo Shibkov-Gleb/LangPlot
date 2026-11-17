@@ -1,0 +1,87 @@
+import { test, expect } from '@playwright/test';
+import { PrismaClient } from '../../apps/api/node_modules/@prisma/client';
+import { randomUUID } from 'node:crypto';
+
+test.use({ hasTouch: true });
+test('ранний доступ: пробелы, мобильный бренд, вход, перевод и смена вопроса', async ({
+  page,
+}, info) => {
+  test.setTimeout(150000);
+  process.loadEnvFile('.env');
+  const db = new PrismaClient();
+  const email = randomUUID() + '@playwright.invalid';
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error' && /same key|hydration|did not match/i.test(message.text()))
+      errors.push(message.text());
+  });
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  const next = () => button('Дальше').click();
+  const option = (name: string) =>
+    page.locator('.lr-options button').filter({ hasText: name }).click();
+  try {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(page.getByRole('link', { name: 'Войти', exact: true })).toBeVisible();
+    await expect(page.locator('.section-heading > p').first()).toHaveText(/списком\.\s+Они/);
+    await expect(page.locator('#worlds .section-heading > p')).toHaveText(/смыслов\.\s+Каждый/);
+    await expect(page.locator('.card-topline')).not.toContainText(['01', '02', '03', '04']);
+    await page.getByRole('link', { name: 'Выбрать язык', exact: true }).click();
+    await button('Создать аккаунт').click();
+    await page.getByLabel('Имя', { exact: true }).fill('Ученик');
+    await page.getByLabel('Электронная почта').fill(email);
+    await expect(page.getByLabel('Пароль')).toHaveAttribute('minlength', '6');
+    await page.getByLabel('Пароль').fill('Ab12!x');
+    await button('Зарегистрироваться').click();
+    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page.locator('.brand:visible')).toHaveCount(1);
+    await page.screenshot({ path: info.outputPath('dashboard.png'), fullPage: true });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    await page.locator('.brand:visible').click();
+    await expect(page.getByRole('link', { name: 'К занятиям' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Войти', exact: true })).toHaveCount(0);
+    await page.reload();
+    await page.getByRole('link', { name: 'К занятиям' }).click();
+    await page.goto('/play/last-row');
+    await button('Войти в историю').click();
+    await expect(page.locator('.lr-speech')).toHaveText('Last stop. Is this yours?');
+    await button('Перевести реплику').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#lr-sentence-translation')).toHaveText(/Это твоё/);
+    await next();
+    await expect(page.locator('#lr-sentence-translation')).toHaveCount(0);
+    await expect(button('Перевести реплику')).toHaveAttribute('aria-expanded', 'false');
+    await page.reload();
+    await expect(page.locator('.lr-speech')).toHaveText('No. Mine are in my bag.');
+    for (let i = 0; i < 8; i++) await next();
+    await expect(page.locator('.lr-options')).toBeVisible();
+    await expect(button('Перевести реплику')).toHaveCount(0);
+    await option('am taking');
+    await next();
+    await option("I'll keep my ticket.");
+    for (let i = 0; i < 5; i++) await next();
+    const previous = await page.locator('.lr-speech').textContent();
+    await option('passenger');
+    await expect(page.locator('.lr-speech')).not.toHaveText(previous!);
+    await expect(page.locator('.lr-options button:focus')).toHaveCount(0);
+    const colors = await page
+      .locator('.lr-options button')
+      .evaluateAll((buttons) => buttons.map((b) => getComputedStyle(b).backgroundColor));
+    expect(new Set(colors).size).toBe(1);
+    await expect(page.locator('.lr-options button.is-hovered')).toHaveCount(0);
+    await page.screenshot({ path: info.outputPath('practice.png'), fullPage: true });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    await page.goto('/dashboard');
+    await button('Выйти').click();
+    await expect(page.getByRole('link', { name: 'Войти', exact: true })).toBeVisible();
+    expect(errors).toEqual([]);
+  } finally {
+    await db.user.deleteMany({ where: { email } });
+    await db.$disconnect();
+  }
+});

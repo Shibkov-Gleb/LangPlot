@@ -2,6 +2,7 @@ import { ContentPackage, GameState, lessonView } from '@langplot/shared';
 import { db } from './db.js';
 import { ApiError } from './errors.js';
 import { sceneSpeech } from './voiceover.js';
+import { supportLesson } from './language-support.js';
 export async function ownedPlay(id: string, userId: string) {
   const play = await db.playthrough.findFirst({
     where: { id, userId },
@@ -23,7 +24,18 @@ export function playDto(play: Awaited<ReturnType<typeof ownedPlay>>) {
     ...(c.schemaVersion !== 1
       ? {
           view: {
-            ...lessonView(c, state),
+            ...supportLesson(c.manifest.id, state.sceneId, lessonView(c, state), [
+              ...c.scenes.flatMap((scene) =>
+                scene.exercise
+                  ? scene.choices
+                      .filter((choice) => choice.id === scene.exercise!.correct)
+                      .map((choice) => choice.label)
+                  : [],
+              ),
+              ...(c.schemaVersion === 4
+                ? c.lesson.reviewTemplates.map((template) => template.answer)
+                : []),
+            ]),
             speech: sceneSpeech(
               c.manifest.language,
               c.manifest.level,

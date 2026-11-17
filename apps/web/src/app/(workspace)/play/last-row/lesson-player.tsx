@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Clock3,
   Hourglass,
+  Languages,
   MapPin,
   MessageCircle,
   NotebookText,
@@ -89,6 +90,10 @@ function Player({
   const [panel, setPanel] = useState<'journal' | 'ticket' | null>(null),
     [note, setNote] = useState<LessonNote | null>(null),
     [phoneReady, setPhoneReady] = useState(false);
+  const [translatedScene, setTranslatedScene] = useState<string | null>(null);
+  const [hoveredChoice, setHoveredChoice] = useState<string | null>(null);
+  const sceneKey = play ? `${play.id}:${play.state.sceneId}` : '';
+  const translationOpen = translatedScene === sceneKey;
   const lock = useRef(false),
     opener = useRef<HTMLButtonElement | null>(null),
     retry = useRef<{
@@ -150,6 +155,7 @@ function Player({
       setBusy(true);
       setError('');
       setNote(null);
+      setHoveredChoice(null);
       arm();
       const prior = retry.current;
       const input =
@@ -528,6 +534,24 @@ function Player({
                 >
                   <RichLine view={view} onNote={showNote} />
                 </p>
+                {view.translation && (
+                  <div className="lr-translation">
+                    <button
+                      className="lr-subtle"
+                      aria-expanded={translationOpen}
+                      aria-controls="lr-sentence-translation"
+                      onClick={() => setTranslatedScene(translationOpen ? null : sceneKey)}
+                    >
+                      <Languages size={15} />{' '}
+                      {translationOpen ? 'Скрыть перевод' : 'Перевести реплику'}
+                    </button>
+                    {translationOpen && (
+                      <p id="lr-sentence-translation" lang="ru">
+                        {view.translation}
+                      </p>
+                    )}
+                  </div>
+                )}
                 {note && <NoteCard note={note} close={closeNote} />}
                 {play.state.feedback && (
                   <div className="lr-feedback" role="status">
@@ -541,9 +565,15 @@ function Player({
                   <div className={'lr-options ' + (layout === 'choice' ? 'ticket-options' : '')}>
                     {view.choices.map((c, i) => (
                       <button
-                        key={c.id}
+                        key={`${play.id}:${play.state.sceneId}:${c.id}`}
+                        className={hoveredChoice === `${sceneKey}:${c.id}` ? 'is-hovered' : ''}
                         aria-keyshortcuts={String(i + 1)}
                         disabled={busy}
+                        onPointerMove={(event) => {
+                          if (event.pointerType === 'mouse' && !busy)
+                            setHoveredChoice(`${sceneKey}:${c.id}`);
+                        }}
+                        onPointerLeave={() => setHoveredChoice(null)}
                         onClick={() => void choose(c.id)}
                       >
                         <small>{two(i + 1)}</small>

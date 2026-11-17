@@ -5,6 +5,7 @@ export * from './lesson-view';
 export * from './lesson-engine';
 export * from './courses';
 export * from './study-guide';
+export * from './language-support';
 
 export * from './crm';
 

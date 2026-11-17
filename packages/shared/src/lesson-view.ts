@@ -38,11 +38,15 @@ export const LessonView = z.object({
   phase: LessonPhase,
   layout: SceneLayout,
   text: z.string(),
+  translation: z.string().optional(),
   speaker: z.string().optional(),
   backdrop: z.string(),
   ambience: z.string().optional(),
   cue: z.string().optional(),
-  speech: z.string().regex(/^\/assets\/voices\/en-a2\/[a-f0-9]{24}\.mp3$/).optional(),
+  speech: z
+    .string()
+    .regex(/^\/assets\/voices\/en-a2\/[a-f0-9]{24}\.mp3$/)
+    .optional(),
   dimLights: z.boolean().optional(),
   portrait: z.string().optional(),
   notes: z.array(LessonNote),

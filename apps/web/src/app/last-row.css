@@ -219,7 +219,7 @@
 .lr-finale h1 {
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 400;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.03em;
   line-height: 0.98;
   margin: 21px 0;
   color: #fff8e9;
@@ -336,6 +336,17 @@
   text-underline-offset: 0.15em;
   text-decoration-thickness: 1px;
 }
+.lr-translation {
+  margin: 0 0 16px;
+}
+.lr-translation > p {
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 2px solid #a58a61;
+  color: #dce3d9;
+  line-height: 1.65;
+  font-size: 15px;
+}
 .lr-mark.is-rule {
   text-decoration-style: solid;
 }
@@ -384,9 +395,11 @@
   background: #26312e;
   color: #f7f3e6;
 }
-.lr-options button:hover {
-  background: #394236;
-  border-color: var(--gold);
+@media (hover: hover) and (pointer: fine) {
+  .lr-options button.is-hovered {
+    background: #394236;
+    border-color: var(--gold);
+  }
 }
 .lr-options small {
   font-size: 10px;

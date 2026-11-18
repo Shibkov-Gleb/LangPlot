@@ -7,8 +7,7 @@ export function Brand({ compact = false }: { compact?: boolean }) {
       aria-label="LangPlot — на главную"
     >
       <span className="brand-mark" aria-hidden="true">
-        <i />
-        <i />
+        <img src="/assets/brand/parrot.svg" alt="" width={36} height={34} />
       </span>
       <span>
         lang<span className="brand-light">plot</span>

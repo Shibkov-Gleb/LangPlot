@@ -16,6 +16,7 @@ import {
   isStaff,
   transition,
   lessonTransition,
+  lessonActionChoice,
   lessonScene,
   reviewSkills,
 } from '@langplot/shared';
@@ -147,7 +148,7 @@ export function registerCoreRoutes() {
         let kind = 'choice';
         if (content.schemaVersion !== 1) {
           const scene = lessonScene(content, state.sceneId);
-          const choice = scene?.choices.find((c) => c.id === input.choiceId);
+          const choice = lessonActionChoice(content, state, input.choiceId);
           if (!scene || !choice)
             throw new ApiError(400, 'INVALID_CHOICE', 'Этот выбор недоступен в текущей сцене.');
           const hasExchange =
@@ -184,7 +185,7 @@ export function registerCoreRoutes() {
           } catch {
             throw new ApiError(400, 'INVALID_CHOICE', 'Этот выбор недоступен в текущей сцене.');
           }
-          if (scene.exercise) {
+          if (scene.exercise && !state.exerciseResult) {
             kind = scene.exercise.review ? 'review' : 'exercise';
             await recordLessonAttempt(
               tx,
@@ -227,7 +228,9 @@ export function registerCoreRoutes() {
             toScene: nextState.sceneId,
             terminal: content.scenes.some((s) => s.id === nextState.sceneId && s.terminal),
             correct:
-              content.schemaVersion !== 1 && lessonScene(content, state.sceneId)?.exercise
+              content.schemaVersion !== 1 &&
+              !state.exerciseResult &&
+              lessonScene(content, state.sceneId)?.exercise
                 ? lessonScene(content, state.sceneId)!.exercise!.correct === input.choiceId
                 : null,
             input: json(input),

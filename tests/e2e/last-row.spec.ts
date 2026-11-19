@@ -158,7 +158,10 @@ test('Последний ряд: обе ветки, сохранение, под
       await expect(page.locator('.lr-options')).toBeVisible();
       await page.keyboard.press('1');
       await expect(page.getByRole('status')).toContainText("We're on the bus right now");
-      await page.keyboard.press('2');
+      await expect(page.locator('.lr-options .is-incorrect')).toContainText('take');
+      await expect(page.locator('.lr-options .is-correct')).toContainText('am taking');
+      await expect(page.locator('.lr-options .is-correct')).toBeDisabled();
+      await button('Продолжить').click();
       await button('am taking').click();
       await expect(page.getByRole('dialog', { name: 'Пояснение грамматики' })).toContainText(
         'Present Continuous',

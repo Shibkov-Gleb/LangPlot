@@ -5,6 +5,7 @@ import type { LessonView } from './lesson-view';
 import { lessonChatPractice } from './chat-practice';
 
 export const reviewDays = [1, 3, 7, 14, 30];
+export const exerciseContinueChoiceId = 'continue-exercise';
 export const decisionFlag = (content: PlayablePackage) =>
   content.schemaVersion === 2 ? content.lesson.ticketFlag : content.lesson.decisionFlag;
 export function lessonContact(content: PlayablePackage, state: GameState) {
@@ -71,6 +72,18 @@ export function reviewSkills(content: PlayablePackage) {
     ? content.lesson.reviewTemplates.map((t) => t.skill)
     : content.scenes.flatMap((s) => (s.exercise?.review ? [s.exercise.skill] : []));
 }
+export function lessonActionChoice(content: PlayablePackage, state: GameState, choiceId: string) {
+  const scene = lessonScene(content, state.sceneId);
+  if (!state.exerciseResult) return scene?.choices.find((choice) => choice.id === choiceId);
+  if (
+    !scene?.exercise ||
+    state.exerciseResult.sceneId !== scene.id ||
+    choiceId !== exerciseContinueChoiceId
+  )
+    return undefined;
+  const correct = scene.choices.find((choice) => choice.id === scene.exercise!.correct);
+  return correct ? { ...correct, id: exerciseContinueChoiceId, label: 'Продолжить' } : undefined;
+}
 function resolveBranches(content: PlayablePackage, state: GameState) {
   let next = state;
   const visited = new Set<string>();
@@ -94,8 +107,10 @@ export function lessonTransition(
   hasExchange: boolean,
 ) {
   const scene = lessonScene(content, state.sceneId);
+  const choice = lessonActionChoice(content, state, choiceId);
   if (
     !scene ||
+    !choice ||
     scene.layout === 'gate' ||
     scene.layout === 'branch' ||
     (scene.layout === 'phone' && !hasExchange)
@@ -104,10 +119,25 @@ export function lessonTransition(
   const playable = content.scenes.includes(scene)
     ? content
     : { ...content, scenes: [...content.scenes, scene] };
-  const next = resolveBranches(content, transition(playable, state, choiceId));
-  if (scene.exercise && choiceId !== scene.exercise.correct) {
-    return { ...state, feedback: scene.exercise.feedback };
+  const continuing = !!state.exerciseResult;
+  let next = resolveBranches(
+    content,
+    transition(playable, state, continuing ? scene.exercise!.correct : choiceId),
+  );
+  if (scene.exercise && !continuing && choiceId !== scene.exercise.correct) {
+    return {
+      ...state,
+      choices: [...state.choices, choiceId],
+      feedback: scene.exercise.feedback,
+      exerciseResult: {
+        sceneId: scene.id,
+        selectedChoiceId: choiceId,
+        correctChoiceId: scene.exercise.correct,
+      },
+    };
   }
+  // Continuing acknowledges the explanation; it is not another learner answer.
+  if (continuing) next = { ...next, choices: state.choices };
   if (next.sceneId === content.lesson.gate) {
     const queue =
       state.reviewQueue ??

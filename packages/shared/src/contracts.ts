@@ -91,6 +91,9 @@ export const GameState = z.object({
   journal: z.array(z.string()),
   choices: z.array(z.string()),
   feedback: z.string().optional(),
+  exerciseResult: z
+    .object({ sceneId: z.string(), selectedChoiceId: z.string(), correctChoiceId: z.string() })
+    .optional(),
   reviewQueue: z.array(z.string()).optional(),
 });
 export type GameState = z.infer<typeof GameState>;

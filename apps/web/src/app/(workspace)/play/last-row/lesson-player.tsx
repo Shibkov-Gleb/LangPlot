@@ -18,11 +18,13 @@ import {
   Ticket,
   Volume2,
   VolumeX,
+  X,
 } from 'lucide-react';
 import {
   PlayResponse,
   ProfileResponse,
   RunList,
+  exerciseContinueChoiceId,
   PrologueResponse,
   type Play,
   type LessonNote,
@@ -104,6 +106,7 @@ function Player({
   const [prologueBusy, setPrologueBusy] = useState(false);
   const [prologueError, setPrologueError] = useState('');
   const prologueLock = useRef(false);
+  const exerciseContinueButton = useRef<HTMLButtonElement>(null);
   const sceneKey = play ? `${play.id}:${play.state.sceneId}` : '';
   const translationOpen = translatedScene === sceneKey;
   const lock = useRef(false),
@@ -210,7 +213,12 @@ function Player({
   }
   const choose = useCallback(
     async (choiceId: string) => {
-      if (!play || lock.current) return;
+      if (
+        !play ||
+        lock.current ||
+        (play.state.exerciseResult && choiceId !== exerciseContinueChoiceId)
+      )
+        return;
       lock.current = true;
       setBusy(true);
       setError('');
@@ -306,6 +314,14 @@ function Player({
   }
   const view = play?.view,
     layout = view?.layout;
+  const exerciseResult =
+    play?.state.exerciseResult?.sceneId === play?.state.sceneId
+      ? play?.state.exerciseResult
+      : undefined;
+  useEffect(() => {
+    if (exerciseResult && screen === 'lesson')
+      exerciseContinueButton.current?.focus({ preventScroll: true });
+  }, [exerciseResult, screen]);
   const canAdvance =
     view?.choices.length === 1 && !['task', 'choice', 'phone'].includes(layout ?? '');
   useEffect(() => {
@@ -319,6 +335,7 @@ function Player({
         panel ||
         note ||
         busy ||
+        exerciseResult ||
         e.repeat ||
         e.altKey ||
         e.ctrlKey ||
@@ -344,7 +361,7 @@ function Player({
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [canAdvance, view, panel, note, busy, choose, screen, prologue?.required]);
+  }, [canAdvance, view, panel, note, busy, choose, screen, prologue?.required, exerciseResult]);
   const phaseIndex = view ? phases.findIndex((p) => p[0] === view.phase) : -1;
   const historical = !!play && runs.length > 0 && runs[0]?.id !== play.id;
   const gotTicket = play?.state.flags.kept;
@@ -710,10 +727,17 @@ function Player({
                   )}
                   {note && <NoteCard note={note} related={relatedNotes} close={closeNote} />}
                   {play.state.feedback && (
-                    <div className="lr-feedback" role="status">
-                      <Radio size={15} />
+                    <div
+                      className={'lr-feedback' + (exerciseResult ? ' is-incorrect' : '')}
+                      id="lr-answer-feedback"
+                      role="status"
+                    >
+                      {exerciseResult ? <X size={15} /> : <Radio size={15} />}
                       <span>
-                        <strong>Подсказка</strong> {play.state.feedback}
+                        <strong>{exerciseResult ? 'Неверный ответ' : 'Подсказка'}</strong>{' '}
+                        {play.state.feedback
+                          .replace(/\btry again\b/gi, 'compare the answers')
+                          .replace(/попробуйте ещ[её] раз/gi, 'сравните варианты')}
                       </span>
                     </div>
                   )}
@@ -722,9 +746,16 @@ function Player({
                       {view.choices.map((c, i) => (
                         <button
                           key={`${play.id}:${play.state.sceneId}:${c.id}`}
-                          className={hoveredChoice === `${sceneKey}:${c.id}` ? 'is-hovered' : ''}
-                          aria-keyshortcuts={String(i + 1)}
-                          disabled={busy}
+                          className={[
+                            hoveredChoice === `${sceneKey}:${c.id}` ? 'is-hovered' : '',
+                            exerciseResult?.selectedChoiceId === c.id ? 'is-incorrect' : '',
+                            exerciseResult?.correctChoiceId === c.id ? 'is-correct' : '',
+                          ]
+                            .filter(Boolean)
+                            .join(' ')}
+                          aria-keyshortcuts={exerciseResult ? undefined : String(i + 1)}
+                          aria-describedby={exerciseResult ? 'lr-answer-feedback' : undefined}
+                          disabled={busy || !!exerciseResult}
                           onPointerMove={(event) => {
                             if (event.pointerType === 'mouse' && !busy)
                               setHoveredChoice(`${sceneKey}:${c.id}`);
@@ -734,9 +765,31 @@ function Player({
                         >
                           <small>{two(i + 1)}</small>
                           <span lang="en">{c.label}</span>
+                          {exerciseResult?.selectedChoiceId === c.id && (
+                            <span className="lr-answer-label">
+                              <X size={15} aria-hidden="true" /> Неверно
+                            </span>
+                          )}
+                          {exerciseResult?.correctChoiceId === c.id && (
+                            <span className="lr-answer-label">
+                              <Check size={15} aria-hidden="true" /> Верный ответ
+                            </span>
+                          )}
                           {layout === 'choice' && <ArrowRight size={16} />}
                         </button>
                       ))}
+                      {exerciseResult && (
+                        <div className="lr-answer-continue">
+                          <button
+                            ref={exerciseContinueButton}
+                            className="lr-next"
+                            disabled={busy}
+                            onClick={() => void choose(exerciseContinueChoiceId)}
+                          >
+                            Продолжить <ArrowRight size={16} />
+                          </button>
+                        </div>
+                      )}
                     </div>
                   ) : (
                     <div className="lr-forward">

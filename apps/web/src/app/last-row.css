@@ -583,6 +583,48 @@
   color: #c2ad8b;
   font-variant-numeric: tabular-nums;
 }
+.lr-options button.is-incorrect {
+  flex-wrap: wrap;
+  max-width: 100%;
+  background: #43272b;
+  border-color: #e38a8a;
+  color: #ffe0dd;
+}
+.lr-options button.is-correct {
+  flex-wrap: wrap;
+  max-width: 100%;
+  background: #183b30;
+  border-color: #70c8a6;
+  color: #d2f5e3;
+}
+.lr-options button.is-incorrect:disabled,
+.lr-options button.is-correct:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.lr-options button.is-incorrect small,
+.lr-options button.is-correct small {
+  color: inherit;
+}
+.lr-answer-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  margin-left: auto;
+}
+.lr-answer-label svg {
+  flex-shrink: 0;
+}
+.lr-answer-continue {
+  display: flex;
+  flex-basis: 100%;
+  padding-top: 8px;
+}
+.lr-feedback.is-incorrect {
+  border-color: #e38a8a;
+  color: #ffe0dd;
+}
 .ticket-options {
   flex-direction: column;
 }

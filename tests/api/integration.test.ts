@@ -833,7 +833,7 @@ describe.sequential('PostgreSQL API integration', () => {
           where: { sourceId: 'lesson:' + play.id + ':' + attempt.requestId },
         }),
       ).toBe(1);
-      await act('option-2');
+      await act('continue-exercise');
       await act('next');
       await act(branch);
       expect((await request('/plays/' + play.id)).data.play.state.flags.kept).toBe(

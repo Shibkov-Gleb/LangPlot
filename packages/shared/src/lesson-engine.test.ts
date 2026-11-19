@@ -31,7 +31,7 @@ describe('Последний ряд', () => {
     step('option-1');
     expect(state.sceneId).toBe('grammar');
     expect(state.feedback).toContain('right now');
-    step('option-2');
+    step('continue-exercise');
     expect(lessonView(c, state).notes[0]?.kind).toBe('grammar');
     step('next');
     step(choice);
@@ -46,7 +46,7 @@ describe('Последний ряд', () => {
     expect(state.sceneId).toBe('review-g04');
     step('option-2');
     expect(state.sceneId).toBe('review-g04');
-    step('option-1');
+    step('continue-exercise');
     expect(state.sceneId).toBe('review-1');
     step('option-2');
     expect(state.sceneId).toBe('phone');

@@ -97,6 +97,8 @@ test('с главной можно пройти полный первый уро
     await page.getByLabel('Электронная почта').fill(email);
     await page.getByLabel('Пароль').fill(randomUUID());
     await btn('Зарегистрироваться').click();
+    await page.getByRole('dialog', { name: 'Семь дней — ваша история' })
+      .getByRole('button', { name: /Начать учиться/ }).click();
     await expect(page).toHaveURL(/\/courses\/en\/a2$/);
     await expect(
       page.locator('.course-lessons > li').first().getByRole('link', { name: 'Теория урока' }),

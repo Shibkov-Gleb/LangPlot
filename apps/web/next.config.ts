@@ -9,6 +9,7 @@ const config: NextConfig = {
   transpilePackages: ['@langplot/shared'],
   async rewrites() {
     return [
+      { source: '/legal', destination: '/legal.html' },
       {
         source: '/api/:path*',
         destination: `${process.env.API_ORIGIN || 'http://127.0.0.1:4000'}/api/:path*`,

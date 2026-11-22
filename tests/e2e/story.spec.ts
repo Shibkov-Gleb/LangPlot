@@ -19,6 +19,7 @@ test('предыстория сохраняется, журнал обновля
     data: { name: 'Сюжет QA', email, password: 'Ab12!x' },
   });
   expect(registered.ok()).toBe(true);
+  await page.request.post('/api/billing/welcome', { data: {} });
   const actor = (await registered.json()).user;
   const button = (name: string) => page.getByRole('button', { name, exact: true });
   const outerTab = (name: string) => page.getByRole('tab', { name, exact: true });

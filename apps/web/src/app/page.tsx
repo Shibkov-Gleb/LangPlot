@@ -48,6 +48,7 @@ export default function HomePage() {
           <a href="#how">Как это работает</a>
           <a href="#worlds">Языковые миры</a>
           <a href="#faq">Вопросы</a>
+          <Link href="/subscription">Подписка</Link>
         </nav>
         <LandingAccountLink />
       </header>
@@ -382,6 +383,7 @@ export default function HomePage() {
         <Brand />
         <span>Языки. Истории. Вы.</span>
         <span>© {new Date().getFullYear()} LangPlot</span>
+        <Link href="/subscription">Подписка и стоимость</Link>
         <a href="#main" aria-label="В начало страницы">
           <ArrowUpRight size={20} />
         </a>

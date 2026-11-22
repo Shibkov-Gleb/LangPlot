@@ -19,6 +19,7 @@ test('ошибка показывает оба ответа, переживае�
       data: { name: 'Практика QA', email, password: 'Ab12!x' },
     });
     expect(signup.ok()).toBe(true);
+    await page.request.post('/api/billing/welcome', { data: {} });
     const userId = (await signup.json()).user.id;
     const response = await context.request.post('/api/lessons/last-row/plays', { data: {} });
     expect(response.ok()).toBe(true);

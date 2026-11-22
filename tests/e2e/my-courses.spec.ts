@@ -17,6 +17,7 @@ test('мои курсы: выбор сохраняется, повторы не 
         })
       ).ok(),
     ).toBe(true);
+    await page.request.post('/api/billing/welcome', { data: {} });
     await page.goto('/dashboard');
     await expect(page).toHaveURL(/\/courses$/);
     await expect(page.locator('.catalog-levels button')).toHaveCount(3);

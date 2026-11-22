@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useState } from 'react';
 import { Save, Volume2, Captions, Waves, UserRound } from 'lucide-react';
 import { ProfileResponse, ProfileSettings, roleNames, isStaff } from '@langplot/shared';
@@ -30,23 +31,6 @@ export default function SettingsPage() {
       });
       setUser(result.user);
       setMessage('Настройки сохранены.');
-    } catch (e) {
-      setError(errorText(e));
-    } finally {
-      setPending(false);
-    }
-  }
-  async function subscribe() {
-    setPending(true);
-    setMessage('');
-    setError('');
-    try {
-      const result = await api('/subscription/test', ProfileResponse, {
-        method: 'POST',
-        body: '{}',
-      });
-      setUser(result.user);
-      setMessage('Тестовая подписка активирована.');
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -134,27 +118,10 @@ export default function SettingsPage() {
         </section>
         <section className="panel subscription-panel">
           <h2>Подписка</h2>
-          <strong>{roleNames[user.role]}</strong>
-          {isStaff(user.role) ? (
-            <p>Вам доступны все учебные функции.</p>
-          ) : (
-            <>
-              <p>
-                Английский A2 доступен всем ученикам. Тестовая подписка бесплатна, платёжные данные
-                не требуются.
-              </p>
-              {!user.subscribed && (
-                <button
-                  type="button"
-                  className="button secondary"
-                  disabled={pending}
-                  onClick={subscribe}
-                >
-                  Активировать тестовую подписку
-                </button>
-              )}
-            </>
-          )}
+          <p>Период доступа, способ оплаты, продление и возвраты собраны на отдельной странице.</p>
+          <Link className="button secondary" href="/dashboard/subscription">
+            Управлять подпиской
+          </Link>
         </section>
         {error && (
           <p className="error-box" role="alert">

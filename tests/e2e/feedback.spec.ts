@@ -34,6 +34,8 @@ test('ранний доступ: пробелы, мобильный бренд, 
     await expect(page.getByLabel('Пароль')).toHaveAttribute('minlength', '6');
     await page.getByLabel('Пароль').fill('Ab12!x');
     await button('Зарегистрироваться').click();
+    await page.getByRole('dialog', { name: 'Семь дней — ваша история' })
+      .getByRole('button', { name: /Начать учиться/ }).click();
     await expect(page).toHaveURL(/\/courses$/);
     await page.getByRole('button', { name: 'Начать учиться' }).click();
     await expect(page).toHaveURL(/\/courses\/en\/a2$/);

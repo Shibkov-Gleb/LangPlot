@@ -201,7 +201,7 @@ describe.sequential('PostgreSQL API integration', () => {
     expect((await request('/admin/users/' + id + '/role', 'PATCH', { admin: false })).status).toBe(
       200,
     );
-    expect((await call('/profile')).data.user.role).toBe('SUBSCRIBER');
+    expect((await call('/profile')).data.user.role).toBe('USER');
     expect((await call('/admin/users/' + id)).status).toBe(403);
     expect((await call('/studio/jobs')).status).toBe(403);
     expect((await call('/session', 'DELETE', {})).status).toBe(200);

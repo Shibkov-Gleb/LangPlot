@@ -36,7 +36,13 @@ export default function LoginPage() {
     const query = new URLSearchParams(window.location.search);
     const finished = query.get('guest') === 'complete';
     setAfterLesson(finished);
-    setMode(query.get('mode') === 'login' ? 'login' : finished ? 'register' : 'choose');
+    setMode(
+      query.get('mode') === 'login'
+        ? 'login'
+        : query.get('mode') === 'register' || finished
+          ? 'register'
+          : 'choose',
+    );
     let live = true;
     api('/session', SessionResponse)
       .then((session) => {

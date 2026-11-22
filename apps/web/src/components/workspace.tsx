@@ -12,11 +12,13 @@ import {
   LoaderCircle,
   ArrowUpRight,
   ChevronRight,
+  CreditCard,
 } from 'lucide-react';
 import { OkResponse, Profile, SessionResponse, isStaff, roleNames } from '@langplot/shared';
 import { api, errorText } from '@/lib/api';
 import { studyReturnPath } from '@/lib/course-paths';
 import { Brand } from './brand';
+import { BillingShell, BillingGate, BillingBadge } from './billing-shell';
 const Context = createContext<{
   user: Profile;
   setUser: (user: Profile) => void;
@@ -31,6 +33,7 @@ const nav = [
   { href: '/dashboard/progress', text: 'Прогресс', icon: ChartNoAxesCombined },
   { href: '/dashboard/materials', text: 'Материалы', icon: BookOpen },
   { href: '/dashboard/settings', text: 'Настройки', icon: Settings2 },
+  { href: '/dashboard/subscription', text: 'Подписка', icon: CreditCard },
 ];
 export function Workspace({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<Profile | null>(null);
@@ -110,6 +113,7 @@ export function Workspace({ children }: { children: React.ReactNode }) {
     );
   return (
     <Context.Provider value={{ user, setUser }}>
+      <BillingShell user={user}>
       <div
         className={`workspace ${gamePlayer ? 'workspace-game' : ''} ${lessonPlayer ? 'workspace-lesson' : ''}`}
       >
@@ -135,6 +139,11 @@ export function Workspace({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           <div className="sidebar-bottom">
+            {isStaff(user.role) && (
+              <Link href="/admin/billing" className="studio-link">
+                <CreditCard size={18} /> Подписки и операции
+              </Link>
+            )}
             {isStaff(user.role) && (
               <Link href="/admin" className="studio-link" title="Администрирование">
                 <UsersRound size={18} /> Администрирование <ArrowUpRight size={14} />
@@ -177,7 +186,9 @@ export function Workspace({ children }: { children: React.ReactNode }) {
                 <span className="avatar">{user.name[0]?.toUpperCase()}</span>
                 <span className="account-copy">
                   <span className="account-name">{user.name}</span>
-                  <span className="account-role">{roleNames[user.role]}</span>
+                  <span className="account-role">
+                    {isStaff(user.role) ? roleNames[user.role] : <BillingBadge />}
+                  </span>
                 </span>
                 <ChevronRight size={16} />
               </Link>
@@ -202,11 +213,12 @@ export function Workspace({ children }: { children: React.ReactNode }) {
                 </Link>
               </section>
             ) : (
-              children
+              <BillingGate>{children}</BillingGate>
             )}
           </main>
         </div>
       </div>
+      </BillingShell>
     </Context.Provider>
   );
 }

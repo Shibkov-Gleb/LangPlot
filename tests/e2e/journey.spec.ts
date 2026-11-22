@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { PrismaClient } from '../../apps/api/node_modules/@prisma/client';
 import { randomUUID } from 'node:crypto';
-test('ученик выбирает курс, активирует подписку и работает с CRM только после назначения', async ({
+test('ученик выбирает курс, управляет пробным доступом и работает с CRM только после назначения', async ({
   page,
 }, info) => {
   test.setTimeout(110000);
@@ -21,6 +21,8 @@ test('ученик выбирает курс, активирует подпис�
     await page.getByLabel('Электронная почта').fill(email);
     await page.getByLabel('Пароль', { exact: false }).fill(password);
     await page.getByRole('button', { name: 'Зарегистрироваться' }).click();
+    await page.getByRole('dialog', { name: 'Семь дней — ваша история' })
+      .getByRole('button', { name: /Начать учиться/ }).click();
     await expect(page).toHaveURL(/\/courses$/);
     await expect(page.getByRole('heading', { name: 'С какой истории начнём?' })).toBeVisible();
     await expect(page.getByRole('img', { name: 'Флаг Великобритании' })).toBeVisible();
@@ -41,10 +43,10 @@ test('ученик выбирает курс, активирует подпис�
     await page.getByRole('link', { name: 'Открыть профиль' }).focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/dashboard\/settings$/);
-    await page.getByRole('button', { name: 'Активировать тестовую подписку' }).click();
-    await expect(page.getByRole('status')).toContainText('активирована');
+    await page.getByRole('link', { name: 'Управлять подпиской' }).click();
+    await expect(page.locator('.billing-status-card')).toContainText('Сейчас для вас бесплатно');
     await page.reload();
-    await expect(page.locator('.subscription-panel strong')).toHaveText('С подпиской');
+    await expect(page.locator('.billing-price')).toContainText('499');
     for (const path of ['/admin', '/studio']) {
       await page.goto(path);
       await expect(page.getByRole('heading', { name: 'Доступ ограничен' })).toBeVisible();

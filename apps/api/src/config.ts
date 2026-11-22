@@ -5,6 +5,7 @@ const schema = z.object({
   DATABASE_URL: z.string().url(),
   UI_VARIANT: z.enum(['original', 'first-scene']).default('original'),
   PAYMENTS_ENABLED: z.enum(['true', 'false']).default('false'),
+  BILLING_MODE: z.enum(['stub', 'disabled']).default('stub'),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   HOST: z.enum(['127.0.0.1', '0.0.0.0', '::']).default('127.0.0.1'),
   TRUST_PROXY: z.coerce.number().int().nonnegative().default(0),

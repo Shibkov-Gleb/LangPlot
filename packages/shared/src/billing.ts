@@ -1,0 +1,99 @@
+import { z } from 'zod';
+import { LEGAL_VERSION } from './legal';
+export const BILLING_DAY = 86_400_000;
+export const TRIAL_HOURS = 168;
+export const PERIOD_HOURS = 720;
+export const PRICE_KOPEKS = 49_900;
+export const billingDate = (value: string | Date) =>
+  new Intl.DateTimeFormat('ru-RU', {
+    timeZone: 'Europe/Moscow',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(value)) + ' МСК';
+export const rubles = (kopeks: number) =>
+  new Intl.NumberFormat('ru-RU', {
+    style: 'currency',
+    currency: 'RUB',
+    maximumFractionDigits: kopeks % 100 ? 2 : 0,
+  }).format(kopeks / 100);
+export function unusedAmount(amount: number, start: Date, end: Date, at: Date) {
+  const duration = end.getTime() - start.getTime();
+  if (duration <= 0) throw Error('INVALID_BILLING_PERIOD');
+  return Math.round(
+    (amount * Math.max(0, Math.min(duration, end.getTime() - at.getTime()))) / duration,
+  );
+}
+const date = z.string().datetime();
+export const BillingPlan = z.object({
+  id: z.string(),
+  amount: z.number().int(),
+  hours: z.number().int(),
+  currency: z.literal('RUB'),
+});
+export const BillingOrder = z.object({
+  id: z.string(),
+  status: z.enum(['PENDING', 'SUCCEEDED', 'FAILED', 'CANCELLED']),
+  kind: z.enum(['PURCHASE', 'RENEWAL']),
+  amount: z.number().int(),
+  createdAt: date,
+  paidAt: date.nullable(),
+  start: date.nullable(),
+  end: date.nullable(),
+  autoRenew: z.boolean(),
+  simulated: z.boolean(),
+  receiptStatus: z.string(),
+  failure: z.string().nullable(),
+});
+export const BillingRefund = z.object({
+  id: z.string(),
+  orderId: z.string(),
+  amount: z.number().int(),
+  reason: z.string(),
+  status: z.enum(['REQUESTED', 'SUCCEEDED', 'FAILED', 'REJECTED']),
+  requestedAt: date,
+  dueAt: date,
+  processedAt: date.nullable(),
+});
+export const BillingResponse = z.object({
+  mode: z.enum(['stub', 'disabled']),
+  plan: BillingPlan,
+  state: z.enum(['STAFF', 'LEGACY', 'TRIAL', 'ACTIVE', 'EXPIRED', 'TERMINATED']),
+  access: z.boolean(),
+  trialStartedAt: date.nullable(),
+  trialEndsAt: date.nullable(),
+  accessUntil: date.nullable(),
+  welcomeSeen: z.boolean(),
+  autoRenew: z.boolean(),
+  nextPaymentAt: date.nullable(),
+  card: z
+    .object({ id: z.string(), brand: z.string(), last4: z.string(), simulated: z.boolean() })
+    .nullable(),
+  orders: z.array(BillingOrder),
+  refunds: z.array(BillingRefund),
+  notices: z.array(
+    z.object({ id: z.string(), kind: z.string(), text: z.string(), createdAt: date }),
+  ),
+});
+export type Billing = z.infer<typeof BillingResponse>;
+export const BillingRequest = z.object({ requestId: z.string().uuid() }).strict();
+export const CheckoutInput = BillingRequest.extend({
+  planId: z.string(),
+  legalVersion: z.literal(LEGAL_VERSION),
+  accepted: z.literal(true),
+  autoRenew: z.boolean(),
+  recurringConsent: z.boolean(),
+  email: z.string().email().max(254),
+}).strict();
+export const StubOutcome = z.object({ outcome: z.enum(['success', 'failure', 'cancel']) }).strict();
+export const CardInput = BillingRequest.extend({
+  accepted: z.literal(true),
+  legalVersion: z.literal(LEGAL_VERSION),
+}).strict();
+export const RefundInput = BillingRequest.extend({
+  orderId: z.string(),
+  reason: z.enum(['duplicate', 'unauthorized', 'service_issue']),
+  comment: z.string().trim().min(5).max(1500),
+}).strict();

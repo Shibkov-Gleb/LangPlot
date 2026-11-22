@@ -23,6 +23,7 @@ declare global {
 }
 import { guestPrefix, isLessonGuest, lockGuest, mergeGuest } from './guest-lesson.js';
 import { attributeAccount, ensureVisit } from './visits.js';
+import { initializeTrial } from './billing-service.js';
 const cookieName =
   config.UI_VARIANT === 'original' ? 'langplot_session' : 'langplot_session_first_scene';
 export const tokenHash = (token: string) => createHash('sha256').update(token).digest('hex');
@@ -181,6 +182,7 @@ export async function createAccount(req: Request, res: Response, owner = false) 
             data: { ...data, demoKey: null, createdAt: new Date() },
           })
         : await tx.user.create({ data });
+      await initializeTrial(tx, user.id, user.createdAt);
       await attributeAccount(tx, req, user, true);
       const setCookie = await issueSession(req, res, tx, user);
       return () => setCookie().json(ProfileResponse.parse({ user: profile(user) }));

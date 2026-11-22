@@ -163,7 +163,8 @@ describe.sequential('PostgreSQL API integration', () => {
       call('/subscription/test', 'POST', {}),
       call('/subscription/test', 'POST', {}),
     ]);
-    expect(subscriptions.map((r) => r.data.user.role)).toEqual(['SUBSCRIBER', 'SUBSCRIBER']);
+    expect(subscriptions.map((r) => r.status)).toEqual([410,410]);
+    expect((await call('/billing')).data.state).toBe('TRIAL');
     expect((await call('/courses/en/a2')).status).toBe(200);
     expect((await call('/studio/jobs')).status).toBe(403);
     expect((await request('/admin/users/' + id + '/role', 'PATCH', { admin: true })).status).toBe(

@@ -60,14 +60,7 @@ async function findContact(id: string) {
 }
 export function registerAccountRoutes() {
   app.post('/api/subscription/test', requireUser, async (req, res) => {
-    const user = await db.$transaction(async (tx) => {
-      await tx.user.updateMany({
-        where: { id: req.user!.id, role: 'USER' },
-        data: { role: 'SUBSCRIBER', subscribedAt: new Date() },
-      });
-      return tx.user.findUniqueOrThrow({ where: { id: req.user!.id } });
-    });
-    res.json(ProfileResponse.parse({ user: profile(user) }));
+    throw new ApiError(410, 'BILLING_REPLACED', 'Управление подпиской доступно в разделе «Подписка».');
   });
   app.use('/api/admin', requireUser, requireStaff);
   reportRoutes();

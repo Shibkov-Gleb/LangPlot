@@ -33,6 +33,12 @@ model CrmEvent {
   @@index([userId, createdAt])
 }
 model User {
+  billing BillingAccount?
+  billingOrders BillingOrder[]
+  billingCards BillingCard[]
+  billingConsents BillingConsent[]
+  billingRefunds BillingRefund[]
+  billingNotices BillingNotice[]
   email String? @unique
   passwordHash String?
   role AccountRole @default(USER)
@@ -222,4 +228,110 @@ model ContactExport {
   authorId String
   createdAt DateTime @default(now())
   rows Int
+}
+
+model BillingPlan {
+  id String @id
+  amount Int
+  hours Int
+  offeredAt DateTime @default(now())
+  active Boolean @default(true)
+}
+model BillingAccount {
+  userId String @id
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  legacyFree Boolean @default(false)
+  trialStartedAt DateTime?
+  trialEndsAt DateTime?
+  welcomeSeenAt DateTime?
+  accessUntil DateTime?
+  terminatedAt DateTime?
+  autoRenew Boolean @default(false)
+  nextPaymentAt DateTime?
+  cardId String?
+  planId String?
+  consentId String?
+  revision Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([autoRenew,nextPaymentAt])
+}
+model BillingCard {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  provider String @default("stub")
+  token String @unique
+  brand String @default("Демо-карта")
+  last4 String @default("4242")
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+}
+model BillingOrder {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  requestId String
+  kind String @default("PURCHASE")
+  provider String @default("stub")
+  status String @default("PENDING")
+  amount Int
+  hours Int
+  planId String
+  legalVersion String
+  consentText String
+  email String
+  autoRenew Boolean
+  cardId String?
+  accountRevision Int
+  renewalFor DateTime?
+  createdAt DateTime @default(now())
+  paidAt DateTime?
+  periodStart DateTime?
+  periodEnd DateTime?
+  providerPaymentId String? @unique
+  receiptStatus String @default("SIMULATED")
+  failure String?
+  refunds BillingRefund[]
+  @@unique([userId,requestId])
+  @@unique([userId,renewalFor])
+  @@index([status,createdAt])
+}
+model BillingConsent {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  kind String
+  requestId String
+  legalVersion String
+  text String
+  createdAt DateTime @default(now())
+  @@unique([userId,requestId])
+}
+model BillingRefund {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  orderId String
+  order BillingOrder @relation(fields:[orderId], references:[id])
+  requestId String
+  amount Int
+  reason String
+  status String @default("REQUESTED")
+  requestedAt DateTime @default(now())
+  dueAt DateTime
+  processedAt DateTime?
+  calculation Json
+  actorId String?
+  @@unique([userId,requestId])
+  @@index([status,dueAt])
+}
+model BillingNotice {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  key String @unique
+  kind String
+  text String
+  createdAt DateTime @default(now())
 }

@@ -4,7 +4,9 @@ import { db } from './db.js';
 import { registerCoreRoutes } from './routes.js';
 import { recoverChats, registerChatRoutes } from './chat-routes.js';
 import { recoverJobs, registerStudioRoutes } from './studio-routes.js';
+import { startBillingWorker } from './billing-service.js';
 await db.$connect();
+const stopBillingWorker = startBillingWorker();
 if (config.UI_VARIANT === 'original') {
   await recoverChats();
   await recoverJobs();
@@ -23,6 +25,7 @@ let stopping = false;
 function shutdown() {
   if (stopping) return;
   stopping = true;
+  stopBillingWorker();
   const deadline = setTimeout(() => {
     server.closeAllConnections();
     void db.$disconnect().finally(() => process.exit(1));

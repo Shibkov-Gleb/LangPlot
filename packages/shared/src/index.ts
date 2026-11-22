@@ -1,4 +1,5 @@
 export * from './contracts';
+export * from './billing';
 export * from './content';
 export * from './engine';
 export * from './lesson-view';
@@ -15,3 +16,4 @@ export * from './story-timeline';
 export * from './crm';
 
 export * from './reports';
+export * from './legal';

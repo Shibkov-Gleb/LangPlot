@@ -31,9 +31,11 @@ import { recordLessonAttempt, registerLessonRoutes } from './lesson-service.js';
 import { courses, readyLessons, courseDetails, readCourseHistory } from './course-catalog.js';
 import { myCourses } from './my-courses.js';
 import { registerStoryRoutes } from './story-service.js';
+import { registerBillingRoutes } from './billing-routes.js';
 
 const json = (value: unknown) => value as Prisma.InputJsonValue;
 export function registerCoreRoutes() {
+  registerBillingRoutes();
   registerAccountRoutes();
   registerLessonRoutes();
   registerStoryRoutes();

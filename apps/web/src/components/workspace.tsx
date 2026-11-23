@@ -19,6 +19,7 @@ import { api, errorText } from '@/lib/api';
 import { studyReturnPath } from '@/lib/course-paths';
 import { Brand } from './brand';
 import { BillingShell, BillingGate, BillingBadge } from './billing-shell';
+import { applyMotionPreference } from '@/lib/preferences';
 const Context = createContext<{
   user: Profile;
   setUser: (user: Profile) => void;
@@ -74,10 +75,7 @@ export function Workspace({ children }: { children: React.ReactNode }) {
     void load();
   }, [load]);
   useEffect(() => {
-    document.documentElement.dataset.reducedMotion = String(user?.reducedMotion ?? false);
-    return () => {
-      delete document.documentElement.dataset.reducedMotion;
-    };
+    if (user) applyMotionPreference(user.reducedMotion);
   }, [user?.reducedMotion]);
   async function logout() {
     setLogoutPending(true);

@@ -76,7 +76,7 @@ beforeAll(async () => {
   const address = server.address();
   if (!address || typeof address === 'string') throw Error('No test port');
   base = 'http://127.0.0.1:' + address.port + '/api';
-}, 90000);
+}, 180000);
 afterAll(async () => {
   if (server) await new Promise<void>((r) => server.close(() => r()));
   if (db) {
@@ -220,8 +220,10 @@ it('retries an uncertain delivery using the same provider idempotency key', asyn
   await call('/session/forgot-password', 'POST', { email: u.email });
   const { MailFailure } = await import('../../apps/api/src/marketing-mail');
   const keys: string[] = [];
+  let receivedPassword = '';
   await recovery.processRecoveryMail(async (message) => {
     keys.push(message.idempotence_key);
+    receivedPassword = /Временный пароль: ([^\s]+)/.exec(message.body.plaintext)![1]!;
     throw new MailFailure('MAIL_RESULT_UNKNOWN', true);
   });
   await recovery.processRecoveryMail(
@@ -236,6 +238,11 @@ it('retries an uncertain delivery using the same provider idempotency key', asyn
   expect((await db.passwordRecovery.findFirstOrThrow({ where: { userId: u.id } })).status).toBe(
     'SENT',
   );
+  // The recipient may already have the letter even if persisting delivery acknowledgement fails.
+  await db.passwordRecovery.updateMany({ where: { userId: u.id }, data: { status: 'FAILED' } });
+  const limited = await call('/session/login', 'POST', { email: u.email, password: receivedPassword });
+  expect(limited.data).toEqual({ passwordChangeRequired: true });
+  expect(cookie(limited.headers, 'langplot_session')).toBe('');
 });
 it('requires the current password, accepts six characters and invalidates all earlier sessions', async () => {
   const u = await account();

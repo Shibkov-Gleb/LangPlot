@@ -99,7 +99,7 @@ export async function temporaryPasswordLogin(userId: string, password: string, r
       usedAt: null,
       verifiedAt: null,
       expiresAt: { gt: new Date() },
-      status: { in: ['PENDING', 'PROCESSING', 'SENT'] },
+      status: { in: ['PENDING', 'PROCESSING', 'SENT', 'FAILED'] },
     },
     orderBy: { createdAt: 'desc' },
   });
@@ -111,7 +111,7 @@ export async function temporaryPasswordLogin(userId: string, password: string, r
       usedAt: null,
       verifiedAt: null,
       expiresAt: { gt: new Date() },
-      status: { in: ['PENDING', 'PROCESSING', 'SENT'] },
+      status: { in: ['PENDING', 'PROCESSING', 'SENT', 'FAILED'] },
     },
     data: { verifiedAt: new Date(), sessionHash: digest(token), encryptedPassword: null },
   });
@@ -234,7 +234,7 @@ export async function changePassword(req: Request, res: Response) {
 type Sender = typeof sendGoMessage;
 export async function processRecoveryMail(sender: Sender = sendGoMessage, now = new Date()) {
   await db.passwordRecovery.updateMany({
-    where: { expiresAt: { lte: now }, status: { in: ['PENDING', 'PROCESSING', 'SENT'] } },
+    where: { expiresAt: { lte: now }, status: { in: ['PENDING', 'PROCESSING', 'SENT', 'FAILED'] } },
     data: { status: 'EXPIRED', encryptedPassword: null, sessionHash: null, passwordHash: '' },
   });
   await db.passwordRecovery.deleteMany({

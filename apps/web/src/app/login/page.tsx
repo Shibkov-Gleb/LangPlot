@@ -9,6 +9,7 @@ import { trackVisit } from '@/components/visit';
 import { Brand } from '@/components/brand';
 import { api, body, errorText } from '@/lib/api';
 import { studyReturnPath } from '@/lib/course-paths';
+import { LoginResponse } from '@langplot/shared';
 function destination() {
   const query = new URLSearchParams(window.location.search);
   if (query.get('guest') === 'complete') return '/courses/en/a2';
@@ -74,7 +75,13 @@ export default function LoginPage() {
               ...(mode === 'owner' ? { token: invite } : {}),
             };
       await trackVisit();
-      await api('/session/' + mode, ProfileResponse, { method: 'POST', body: body(input) });
+      const result = await api('/session/' + mode, LoginResponse, {
+        method: 'POST', body: body(input),
+      });
+      if ('passwordChangeRequired' in result) {
+        router.replace('/reset-password');
+        return;
+      }
       const target = destination(),
         course = target.match(/^\/courses\/(en|de)\/(a1|a2|b1|b2|c1|c2)$/);
       const language = course?.[1] ?? new URLSearchParams(window.location.search).get('language');
@@ -155,6 +162,10 @@ export default function LoginPage() {
                       : 'Войдите, чтобы продолжить свою историю.'}
               </p>
               <form onSubmit={submit}>
+                {mode === 'login' && typeof window !== 'undefined' &&
+                  new URLSearchParams(window.location.search).get('reset') === 'done' && (
+                    <p className="success-box" role="status">Пароль обновлён. Войдите с новым паролем.</p>
+                  )}
                 {register && (
                   <label className="field">
                     Имя
@@ -177,6 +188,9 @@ export default function LoginPage() {
                   />
                   {register && <small>От 6 символов</small>}
                 </label>
+                {mode === 'login' && (
+                  <Link className="auth-forgot-link" href="/forgot-password">Забыли пароль?</Link>
+                )}
                 {error && (
                   <p role="alert" className="error-box">
                     {error}

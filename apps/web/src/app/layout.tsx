@@ -1,4 +1,5 @@
 import { VisitTracker } from '@/components/visit';
+import { PreferencesController } from '@/components/preferences-controller';
 import type { Metadata } from 'next';
 import '@fontsource-variable/manrope';
 import './globals.css';
@@ -11,6 +12,7 @@ import './accounts.css';
 import './my-courses.css';
 import './story.css';
 import './billing.css';
+import './learner.css';
 
 export const metadata: Metadata = {
   title: { default: 'LangPlot — у каждого языка своя история', template: '%s · LangPlot' },
@@ -22,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" data-scroll-behavior="smooth">
       <body>
+        <PreferencesController />
         <VisitTracker />
         <a className="skip-link" href="#main">
           К содержимому

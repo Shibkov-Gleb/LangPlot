@@ -1,10 +1,11 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Save, Volume2, Captions, Waves, UserRound } from 'lucide-react';
+import { Save, Volume2, Waves, UserRound } from 'lucide-react';
 import { ProfileResponse, ProfileSettings, roleNames, isStaff } from '@langplot/shared';
 import { useProfile } from '@/components/workspace';
 import { api, body, errorText } from '@/lib/api';
+import { AccountSecurity } from '@/components/account-security';
 export default function SettingsPage() {
   const { user, setUser } = useProfile();
   const [values, setValues] = useState(
@@ -41,11 +42,10 @@ export default function SettingsPage() {
     <>
       <div className="page-title">
         <div>
-          <div className="eyebrow muted">ВАШЕ ПРОСТРАНСТВО</div>
           <h1>
             Настройки<span>.</span>
           </h1>
-          <p>Сделайте LangPlot удобным для себя.</p>
+          <p>Имя, звук и анимация. Настройки сохраняются в вашем аккаунте.</p>
         </div>
       </div>
       <form className="settings-form" onSubmit={save}>
@@ -65,39 +65,20 @@ export default function SettingsPage() {
               autoComplete="nickname"
             />
           </label>
-          <label className="field">
-            Родной язык
-            <select
-              value={values.nativeLanguage}
-              onChange={(e) =>
-                setValues({ ...values, nativeLanguage: e.target.value as 'ru' | 'en' | 'de' })
-              }
-            >
-              <option value="ru">Русский</option>
-              <option value="en">Английский</option>
-              <option value="de">Немецкий</option>
-            </select>
-          </label>
         </section>
         <section className="panel">
           <h2>Игровое пространство</h2>
           {[
             {
               key: 'sound' as const,
-              label: 'Звук',
-              note: 'Звуковые эффекты в игре.',
+              label: 'Звук и озвучка',
+              note: 'Голоса персонажей, атмосфера и звуковые эффекты в уроках.',
               icon: Volume2,
-            },
-            {
-              key: 'subtitles' as const,
-              label: 'Субтитры',
-              note: 'Показывать текст реплик в игровом экране.',
-              icon: Captions,
             },
             {
               key: 'reducedMotion' as const,
               label: 'Меньше анимации',
-              note: 'Убрать движение и плавные переходы в кабинете.',
+              note: 'Отключить декоративное движение и плавную прокрутку на всём сайте. Системная настройка устройства тоже учитывается.',
               icon: Waves,
             },
           ].map(({ key, label, note, icon: Icon }) => (
@@ -138,6 +119,7 @@ export default function SettingsPage() {
           {pending ? 'Сохраняем…' : 'Сохранить настройки'}
         </button>
       </form>
+      <AccountSecurity />
     </>
   );
 }

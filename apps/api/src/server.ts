@@ -5,8 +5,10 @@ import { registerCoreRoutes } from './routes.js';
 import { recoverChats, registerChatRoutes } from './chat-routes.js';
 import { recoverJobs, registerStudioRoutes } from './studio-routes.js';
 import { startBillingWorker } from './billing-service.js';
+import { startRecoveryMailWorker } from './password-recovery.js';
 await db.$connect();
 const stopBillingWorker = startBillingWorker();
+const stopRecoveryWorker = startRecoveryMailWorker();
 if (config.UI_VARIANT === 'original') {
   await recoverChats();
   await recoverJobs();
@@ -26,6 +28,7 @@ function shutdown() {
   if (stopping) return;
   stopping = true;
   stopBillingWorker();
+  stopRecoveryWorker();
   const deadline = setTimeout(() => {
     server.closeAllConnections();
     void db.$disconnect().finally(() => process.exit(1));

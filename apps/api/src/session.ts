@@ -1,4 +1,4 @@
-import { createHash, randomBytes, randomUUID, scrypt, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import type { Request, Response, NextFunction } from 'express';
 import { Prisma, type User } from '@prisma/client';
 import {
@@ -24,6 +24,8 @@ declare global {
 import { guestPrefix, isLessonGuest, lockGuest, mergeGuest } from './guest-lesson.js';
 import { attributeAccount, ensureVisit } from './visits.js';
 import { initializeTrial } from './billing-service.js';
+import { passwordDigest, verifyPassword } from './password-crypto.js';
+import { temporaryPasswordLogin, clearRecoveryCookie } from './password-recovery.js';
 const cookieName =
   config.UI_VARIANT === 'original' ? 'langplot_session' : 'langplot_session_first_scene';
 export const tokenHash = (token: string) => createHash('sha256').update(token).digest('hex');
@@ -33,17 +35,6 @@ const cookieOptions = {
   secure: config.WEB_ORIGIN.startsWith('https:'),
   path: '/api',
 };
-function derive(password: string, salt: string): Promise<Buffer> {
-  return new Promise((resolve, reject) =>
-    scrypt(password, salt, 64, { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 }, (error, key) =>
-      error ? reject(error) : resolve(key),
-    ),
-  );
-}
-async function passwordDigest(password: string) {
-  const salt = randomBytes(16).toString('hex');
-  return ['s1', salt, (await derive(password, salt)).toString('hex')].join(':');
-}
 export async function session(req: Request, _res: Response, next: NextFunction) {
   const token: unknown = req.cookies?.[cookieName];
   if (typeof token === 'string' && /^[a-f0-9]{64}$/.test(token)) {
@@ -197,10 +188,11 @@ export async function createAccount(req: Request, res: Response, owner = false) 
 export async function login(req: Request, res: Response) {
   const { email, password } = LoginInput.parse(req.body);
   const user = await db.user.findUnique({ where: { email } });
-  const [, salt, digest] = user?.passwordHash?.split(':') ?? [];
-  const actual = await derive(password, salt ?? 'langplot-invalid-account');
-  if (!user || !digest || !timingSafeEqual(actual, Buffer.from(digest, 'hex')))
+  if (!(await verifyPassword(password, user?.passwordHash))) {
+    if (user && await temporaryPasswordLogin(user.id, password, res)) return;
     throw new ApiError(401, 'INVALID_CREDENTIALS', 'Неверный адрес или пароль.');
+  }
+  if (!user) throw new ApiError(401, 'INVALID_CREDENTIALS', 'Неверный адрес или пароль.');
   const send = await db.$transaction(async (tx) => {
     const current = await tx.user.update({
       where: { id: user.id },
@@ -214,6 +206,7 @@ export async function login(req: Request, res: Response) {
   send();
 }
 export async function logout(req: Request, res: Response) {
+  clearRecoveryCookie(res);
   const token = req.cookies?.[cookieName];
   if (typeof token === 'string')
     await db.session.deleteMany({ where: { tokenHash: tokenHash(token) } });

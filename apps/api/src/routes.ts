@@ -32,6 +32,8 @@ import { courses, readyLessons, courseDetails, readCourseHistory } from './cours
 import { myCourses } from './my-courses.js';
 import { registerStoryRoutes } from './story-service.js';
 import { registerBillingRoutes } from './billing-routes.js';
+import { DashboardFilter } from '@langplot/shared';
+import { learnerProgress } from './learner-progress.js';
 
 const json = (value: unknown) => value as Prisma.InputJsonValue;
 export function registerCoreRoutes() {
@@ -283,5 +285,8 @@ export function registerCoreRoutes() {
         ).size,
       }),
     );
+  });
+  app.get('/api/progress/dashboard', requireUser, async (req, res) => {
+    res.json(await learnerProgress(req.user!, DashboardFilter.parse(req.query)));
   });
 }

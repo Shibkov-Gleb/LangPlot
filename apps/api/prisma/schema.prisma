@@ -33,6 +33,7 @@ model CrmEvent {
   @@index([userId, createdAt])
 }
 model User {
+  passwordRecoveries PasswordRecovery[]
   billing BillingAccount?
   billingOrders BillingOrder[]
   billingCards BillingCard[]
@@ -334,4 +335,26 @@ model BillingNotice {
   kind String
   text String
   createdAt DateTime @default(now())
+}
+
+model PasswordRecovery {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  passwordHash String
+  encryptedPassword String?
+  status String @default("PENDING")
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  verifiedAt DateTime?
+  usedAt DateTime?
+  sessionHash String? @unique
+  attempts Int @default(0)
+  nextAttemptAt DateTime @default(now())
+  leaseUntil DateTime?
+  sentAt DateTime?
+  providerJobId String?
+  errorCode String?
+  @@index([userId,createdAt])
+  @@index([status,nextAttemptAt])
 }

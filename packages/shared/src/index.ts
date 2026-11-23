@@ -1,5 +1,6 @@
 export * from './contracts';
 export * from './billing';
+export * from './learner-dashboard';
 export * from './content';
 export * from './engine';
 export * from './lesson-view';

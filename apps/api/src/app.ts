@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { ProfileResponse, SessionResponse } from '@langplot/shared';
 import { config, localMode } from './config.js';
+import { requestPasswordRecovery, recoveryAvailable, recoverySessionStatus, finishPasswordRecovery, changePassword } from './password-recovery.js';
 import { db } from './db.js';
 import { ApiError, errorHandler } from './errors.js';
 import {
@@ -77,6 +78,12 @@ app.post('/api/guest/start', startGuest);
 app.post('/api/session/register', authLimit, (req, res) => createAccount(req, res));
 app.post('/api/session/owner', authLimit, (req, res) => createAccount(req, res, true));
 app.post('/api/session/login', authLimit, login);
+const recoveryLimit = rateLimit({ windowMs: 15 * 60000, limit: 8, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: { code: 'RECOVERY_RATE_LIMITED', message: 'Слишком много запросов. Попробуйте через 15 минут.' } } });
+app.get('/api/session/recovery', (_req, res) => res.json({ available: recoveryAvailable() }));
+app.post('/api/session/forgot-password', recoveryLimit, requestPasswordRecovery);
+app.get('/api/session/reset-password', recoverySessionStatus);
+app.post('/api/session/reset-password', authLimit, finishPasswordRecovery);
+app.post('/api/profile/password', requireUser, authLimit, changePassword);
 app.delete('/api/session', logout);
 app.get('/api/session', (req, res) =>
   res.json(SessionResponse.parse({ user: req.user ? profile(req.user) : null, localMode })),

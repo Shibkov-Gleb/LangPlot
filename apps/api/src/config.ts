@@ -6,6 +6,7 @@ const schema = z.object({
   UI_VARIANT: z.enum(['original', 'first-scene']).default('original'),
   PAYMENTS_ENABLED: z.enum(['true', 'false']).default('false'),
   BILLING_MODE: z.enum(['stub', 'disabled']).default('stub'),
+  PASSWORD_RECOVERY_ENABLED: z.enum(['true', 'false']).default('true'),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   HOST: z.enum(['127.0.0.1', '0.0.0.0', '::']).default('127.0.0.1'),
   TRUST_PROXY: z.coerce.number().int().nonnegative().default(0),
@@ -41,6 +42,22 @@ const schema = z.object({
   COURSE_PROVIDER: z.enum(['local', 'none']).default('local'),
   TTS_PROVIDER: z.enum(['none', 'gemini']).default('none'),
   STORAGE_PROVIDER: z.literal('local').default('local'),
+  MAIL_PROVIDER: z.enum(['none', 'unisender-go']).default('none'),
+  MARKETING_ENABLED: z.enum(['true', 'false']).default('false'),
+  UNISENDER_GO_API_KEY: z.string().optional(),
+  MAIL_FROM_EMAIL: z.string().email().default('news@langplot.ru'),
+  MAIL_FROM_NAME: z.string().trim().min(1).max(100).default('LangPlot'),
+  MAIL_REPLY_TO_EMAIL: z.string().email().default('langplot@mail.ru'),
+  MAIL_PUBLIC_ORIGIN: z
+    .string()
+    .url()
+    .refine((value) => {
+      const url = new URL(value);
+      return ['http:', 'https:'].includes(url.protocol) && url.href === url.origin + '/';
+    })
+    .transform((value) => new URL(value).origin)
+    .default('https://langplot.ru'),
+  SUPPORT_EMAIL_ENABLED: z.enum(['true', 'false']).default('true'),
 });
 export function readConfig(env: NodeJS.ProcessEnv) {
   const parsed = schema.safeParse(env);

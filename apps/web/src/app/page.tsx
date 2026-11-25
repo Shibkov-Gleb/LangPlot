@@ -15,6 +15,7 @@ import {
 import { Brand } from '@/components/brand';
 import { RevealController } from '@/components/reveal';
 import { LandingAccountLink } from '@/components/landing-account-link';
+import { SiteFooter } from '@/components/site-footer';
 
 const faqs = [
   [
@@ -379,15 +380,7 @@ export default function HomePage() {
           <p>Начните с английского A2.</p>
         </section>
       </main>
-      <footer className="wrap footer">
-        <Brand />
-        <span>Языки. Истории. Вы.</span>
-        <span>© {new Date().getFullYear()} LangPlot</span>
-        <Link href="/subscription">Подписка и стоимость</Link>
-        <a href="#main" aria-label="В начало страницы">
-          <ArrowUpRight size={20} />
-        </a>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

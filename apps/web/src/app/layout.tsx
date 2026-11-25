@@ -13,6 +13,7 @@ import './my-courses.css';
 import './story.css';
 import './billing.css';
 import './learner.css';
+import './commerce.css';
 
 export const metadata: Metadata = {
   title: { default: 'LangPlot — у каждого языка своя история', template: '%s · LangPlot' },

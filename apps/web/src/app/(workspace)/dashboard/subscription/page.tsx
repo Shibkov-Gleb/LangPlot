@@ -308,6 +308,9 @@ export default function SubscriptionPage() {
                   .
                 </span>
               </label>
+              <Link className="billing-purchase-link" href="/purchase" target="_blank" rel="noreferrer">
+                Состав доступа, порядок оплаты и возврата
+              </Link>
               {auto && (
                 <label className="billing-consent">
                   <input

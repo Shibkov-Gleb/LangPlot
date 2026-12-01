@@ -10,7 +10,7 @@
     "dev": "node --env-file=.env node_modules/concurrently/dist/bin/concurrently.js -k -n api,web -c cyan,magenta \"pnpm --filter @langplot/api dev\" \"pnpm --filter @langplot/web dev\"",
     "preview": "node --env-file=.env node_modules/concurrently/dist/bin/concurrently.js -k -n api,web \"pnpm --filter @langplot/api start\" \"pnpm --filter @langplot/web start\"",
     "build": "pnpm --filter @langplot/api build && pnpm --filter @langplot/web build",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm --filter \"@langplot/*\" -r typecheck",
     "test": "vitest run",
     "test:api": "vitest run --config vitest.api.config.ts",
     "test:e2e": "playwright test",

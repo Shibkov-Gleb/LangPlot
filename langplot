@@ -15,6 +15,9 @@ LangPlot — управление сервером (Linux, Docker Compose v2, Gi
   ./langplot status           — состояние контейнеров и последней операции
   ./langplot logs             — последние журналы
   ./langplot owner            — создать первоначальное приглашение владельца
+  ./langplot purge-users      — показать план удаления всех пользовательских данных
+  ./langplot purge-users --confirm ИМЯ_ПРОЕКТА — очистить данные, предварительно создав копию
+                             --no-backup — не создавать новую копию (старые сохраняются)
 LANGPLOT_ENV_FILE выбирает другой файл окружения; существующий .env.production поддерживается.
 HELP
   exit 0

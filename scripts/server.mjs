@@ -21,6 +21,7 @@ import {
   secretText,
 } from './server/runtime.mjs';
 import { backup, unpack, appFiles, removeWorkspace } from './server/archive.mjs';
+import { purgeOptions, purgeUsers, assertPurgeFinished } from './server/purge-users.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const command = process.argv[2] || 'status';
@@ -290,6 +291,7 @@ try {
         'logs',
         'owner',
         'stop',
+        'purge-users',
       ].includes(command)
     )
       throw Error('Неизвестная команда. Выполните ./langplot help.');
@@ -301,6 +303,14 @@ try {
     await mkdir(config.stateDir, { recursive: true, mode: 0o700 });
     stateFile = path.join(config.stateDir, 'state.json');
     if (await exists(stateFile)) state = JSON.parse(await readFile(stateFile, 'utf8'));
+    assertPurgeFinished(state, command);
+    if (command === 'purge-users')
+      await purgeUsers({
+        config, state, options: purgeOptions(process.argv.slice(3)),
+        identity, currentTag, stopWriters, start, stage, save,
+        onBegin: () => { tracking = true; },
+        openSite: () => maintenance(config, false),
+      });
     if (command === 'deploy') await deploy();
     if (command === 'backup') {
       await identity();
@@ -341,7 +351,10 @@ try {
             state.operation.stage +
             (state.operation.failedAt ? ' · ошибка' : ''),
         );
-      if (state.operation?.backup) console.log('Последний архив: ' + state.operation.backup);
+      if (state.operation?.backup || state.userPurge?.backup)
+        console.log('Последний архив: ' + (state.operation?.backup || state.userPurge.backup));
+      if (state.userPurge?.pending)
+        console.log('Очистка пользователей не завершена. Продолжение: ./langplot purge-users --confirm ' + config.project + (state.userPurge.noBackup ? ' --no-backup' : ''));
     }
   }
 } catch (error) {
@@ -350,7 +363,15 @@ try {
     await save().catch(() => {});
   }
   console.error(config ? secretText(error.message, config) : error.message);
-  if (state.mode === 'maintenance' || state.mode === 'transfer')
+  if (state.userPurge?.pending)
+    console.error(
+      'Очистка не завершена; сайт остаётся в обслуживании. Повторите ./langplot purge-users --confirm ' +
+      config.project + (state.userPurge.noBackup ? ' --no-backup' : '') +
+      '. Часть данных уже могла быть удалена. Диагностика: ./langplot status и ./langplot logs.',
+    );
+  else if (command === 'purge-users' && tracking && state.userPurge?.verifiedAt && state.mode === 'maintenance')
+    console.error('Очистка данных завершена, но сайт ещё закрыт. Проверьте ./langplot status и ./langplot logs; для запуска используйте ./langplot resume.');
+  else if (state.mode === 'maintenance' || state.mode === 'transfer')
     console.error(
       'Запись остаётся закрытой. Данные и резервные копии сохранены. Диагностика: ./langplot status и ./langplot logs.',
     );

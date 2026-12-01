@@ -1,0 +1,1093 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-036",
+    "version": "1.0.0",
+    "title": "Стул у поворота",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 36"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "marta",
+      "name": "Марта",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-fcdcb7c2c008b7ac57d26859",
+      "path": "assets/voices/en-a1/fcdcb7c2c008b7ac57d26859.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "road",
+      "path": "assets/story/journey.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-a55c5f2c694ce87834002515",
+      "path": "assets/voices/en-a1/a55c5f2c694ce87834002515.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1561358d337a0fe36bd1c944",
+      "path": "assets/voices/en-a1/1561358d337a0fe36bd1c944.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1422971c467a4c4f5228c3ee",
+      "path": "assets/voices/en-a1/1422971c467a4c4f5228c3ee.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-321dfe04eba7785d1d644323",
+      "path": "assets/voices/en-a1/321dfe04eba7785d1d644323.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g18",
+      "description": "Первое упоминание"
+    },
+    {
+      "id": "a1.v16.11",
+      "description": "map"
+    },
+    {
+      "id": "a1.v16.12",
+      "description": "road"
+    },
+    {
+      "id": "a1.v16.13",
+      "description": "left"
+    },
+    {
+      "id": "a1.v16.14",
+      "description": "right"
+    },
+    {
+      "id": "a1.v16.15",
+      "description": "straight ahead"
+    },
+    {
+      "id": "a1.v16.16",
+      "description": "near"
+    },
+    {
+      "id": "a1.v16.01",
+      "description": "bus"
+    },
+    {
+      "id": "a1.v16.02",
+      "description": "train"
+    },
+    {
+      "id": "a1.v16.03",
+      "description": "tram"
+    },
+    {
+      "id": "a1.v16.04",
+      "description": "underground / subway (AmE)"
+    },
+    {
+      "id": "a1.v16.05",
+      "description": "car"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Рейс поворачивает обратно к городу. Справа появляется столб, а возле него жёлтый стул. Илья узнаёт сколотый угол и смотрит на схему дороги, не на горную открытку Марты. Автобус проходит поворот без остановки. О направлении можно спросить, даже не зная названия предмета.",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "previous-known",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Назовите своё имя по буквам. Партнёр записывает; затем сравните запись и исправьте одну букву, если нужно."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Right. Near the road.",
+      "resourceId": "road",
+      "marks": [
+        {
+          "text": "road",
+          "note": "a1.v16.12"
+        },
+        {
+          "text": "Right",
+          "note": "a1.v16.14"
+        },
+        {
+          "text": "Near",
+          "note": "a1.v16.16"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-fcdcb7c2c008b7ac57d26859"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. Right.",
+      "resourceId": "road",
+      "marks": [
+        {
+          "text": "Right",
+          "note": "a1.v16.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-a55c5f2c694ce87834002515"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Right?",
+      "resourceId": "road",
+      "marks": [
+        {
+          "text": "Right",
+          "note": "a1.v16.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-1561358d337a0fe36bd1c944"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "The road. Straight ahead.",
+      "resourceId": "road",
+      "marks": [
+        {
+          "text": "road",
+          "note": "a1.v16.12"
+        },
+        {
+          "text": "Straight ahead",
+          "note": "a1.v16.15"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-1422971c467a4c4f5228c3ee",
+      "caption": "Назовите своё имя по буквам. Партнёр записывает; затем сравните запись и исправьте одну букву, если нужно."
+    },
+    {
+      "id": "previous-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья возвращает билет под фотографию лицевой стороной вверх.",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-0",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья оставляет билет в конверте, сохранив видимый край.",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-1",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-choice-0",
+          "label": "Продолжить",
+          "target": "previous-0",
+          "condition": {
+            "flag": "a1.decision.35",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-choice-1",
+          "label": "Продолжить",
+          "target": "previous-1",
+          "condition": {
+            "flag": "a1.decision.35",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-known-0",
+          "label": "Продолжить",
+          "target": "previous-choice",
+          "condition": {
+            "flag": "known.a1.decision.35",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-known-1",
+          "label": "Продолжить",
+          "target": "line-1",
+          "condition": {
+            "flag": "known.a1.decision.35",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "He is ____ driver.",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "an",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "two",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "a",
+          "target": "words",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Первое упоминание»",
+      "objectiveIds": [
+        "a1.g18"
+      ],
+      "exercise": {
+        "skill": "a1.g18",
+        "correct": "answer-2",
+        "feedback": "A/an ставится перед одним исчисляемым предметом.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "map\nroad\nleft\nright\nstraight ahead\nnear",
+      "resourceId": "road",
+      "marks": [
+        {
+          "text": "map",
+          "note": "a1.v16.11"
+        },
+        {
+          "text": "road",
+          "note": "a1.v16.12"
+        },
+        {
+          "text": "left",
+          "note": "a1.v16.13"
+        },
+        {
+          "text": "right",
+          "note": "a1.v16.14"
+        },
+        {
+          "text": "straight ahead",
+          "note": "a1.v16.15"
+        },
+        {
+          "text": "near",
+          "note": "a1.v16.16"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "left",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "right",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "map",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: карта города",
+      "objectiveIds": [
+        "a1.v16.11"
+      ],
+      "exercise": {
+        "skill": "a1.v16.11",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "straight ahead",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "road",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "right",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: дорога; улица",
+      "objectiveIds": [
+        "a1.v16.12"
+      ],
+      "exercise": {
+        "skill": "a1.v16.12",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "left",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "straight ahead",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "near",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: налево; слева",
+      "objectiveIds": [
+        "a1.v16.13"
+      ],
+      "exercise": {
+        "skill": "a1.v16.13",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "near",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "far",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "right",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: направо; справа",
+      "objectiveIds": [
+        "a1.v16.14"
+      ],
+      "exercise": {
+        "skill": "a1.v16.14",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "walk (v)",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "straight ahead",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "far",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: прямо (по маршруту)",
+      "objectiveIds": [
+        "a1.v16.15"
+      ],
+      "exercise": {
+        "skill": "a1.v16.15",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "near",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "walk (v)",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "drive / go by vehicle",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: близко; близкий",
+      "objectiveIds": [
+        "a1.v16.16"
+      ],
+      "exercise": {
+        "skill": "a1.v16.16",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 6,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "tram",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "underground / subway (AmE)",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "bus",
+          "target": "word-8",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: автобус",
+      "objectiveIds": [
+        "a1.v16.01"
+      ],
+      "exercise": {
+        "skill": "a1.v16.01",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "car",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "train",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "underground / subway (AmE)",
+          "target": "word-8",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: поезд",
+      "objectiveIds": [
+        "a1.v16.02"
+      ],
+      "exercise": {
+        "skill": "a1.v16.02",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "tram",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "car",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "taxi",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: трамвай",
+      "objectiveIds": [
+        "a1.v16.03"
+      ],
+      "exercise": {
+        "skill": "a1.v16.03",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-10",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "taxi",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "bicycle",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "underground / subway (AmE)",
+          "target": "word-11",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: метро",
+      "objectiveIds": [
+        "a1.v16.04"
+      ],
+      "exercise": {
+        "skill": "a1.v16.04",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 10,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-11",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "plane",
+          "target": "word-11",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "car",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "bicycle",
+          "target": "word-11",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: автомобиль",
+      "objectiveIds": [
+        "a1.v16.05"
+      ],
+      "exercise": {
+        "skill": "a1.v16.05",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 11,
+        "total": 11
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Покажите на схеме, где герой увидел знакомый предмет: справа или слева от дороги.",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Right. Near the road.",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. Right.",
+      "resourceId": "road",
+      "marks": [
+        {
+          "text": "Right",
+          "note": "a1.v16.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-a55c5f2c694ce87834002515"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Of course.",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-321dfe04eba7785d1d644323"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "Right?",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.36": true
+          },
+          "journalEntry": "Марта отмечает пальцем правую сторону карты."
+        },
+        {
+          "id": "choose-b",
+          "label": "The map, please.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.36": false
+          },
+          "journalEntry": "Илья рассматривает поворот на схеме, фотография остаётся рядом."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Чуть выше дороги за окном снова мелькает жёлтое.",
+      "resourceId": "road",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g18",
+        "kind": "grammar",
+        "title": "Первое упоминание",
+        "meaning": "A/an ставится перед одним исчисляемым предметом. Выбор зависит от звука следующего слова: a bag, an apple.",
+        "example": "He is a driver."
+      },
+      {
+        "key": "a1.v16.11",
+        "kind": "word",
+        "title": "map",
+        "meaning": "карта города"
+      },
+      {
+        "key": "a1.v16.12",
+        "kind": "word",
+        "title": "road",
+        "meaning": "дорога; улица"
+      },
+      {
+        "key": "a1.v16.13",
+        "kind": "word",
+        "title": "left",
+        "meaning": "налево; слева"
+      },
+      {
+        "key": "a1.v16.14",
+        "kind": "word",
+        "title": "right",
+        "meaning": "направо; справа"
+      },
+      {
+        "key": "a1.v16.15",
+        "kind": "word",
+        "title": "straight ahead",
+        "meaning": "прямо (по маршруту)"
+      },
+      {
+        "key": "a1.v16.16",
+        "kind": "word",
+        "title": "near",
+        "meaning": "близко; близкий"
+      },
+      {
+        "key": "a1.v16.01",
+        "kind": "word",
+        "title": "bus",
+        "meaning": "автобус"
+      },
+      {
+        "key": "a1.v16.02",
+        "kind": "word",
+        "title": "train",
+        "meaning": "поезд"
+      },
+      {
+        "key": "a1.v16.03",
+        "kind": "word",
+        "title": "tram",
+        "meaning": "трамвай"
+      },
+      {
+        "key": "a1.v16.04",
+        "kind": "word",
+        "title": "underground / subway (AmE)",
+        "meaning": "метро"
+      },
+      {
+        "key": "a1.v16.05",
+        "kind": "word",
+        "title": "car",
+        "meaning": "автомобиль"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.36",
+    "carryFlags": [
+      "a1.decision.35"
+    ],
+    "contact": "marta",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Марта. Тихий обмен на ходу; описывает видимое направление. Учебная цель: Покажите на схеме, где герой увидел знакомый предмет: справа или слева от дороги.",
+    "reply": "Thank you.",
+    "openings": [
+      "Left or right?",
+      "Near the road?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Горная дорога на обратном пути",
+      "time": "Июнь 2006 · первый ознакомительный рейс",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

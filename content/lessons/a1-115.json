@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-115",
+    "version": "1.0.0",
+    "title": "Поездка не ночью",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 115"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "marta",
+      "name": "Марта",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-26c1c38fc18186f06ee39eec",
+      "path": "assets/voices/en-a1/26c1c38fc18186f06ee39eec.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "depot",
+      "path": "assets/season/depot.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-48f162fe2d521de5a411fdf2",
+      "path": "assets/voices/en-a1/48f162fe2d521de5a411fdf2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f16dff9cc1012c0a719805c7",
+      "path": "assets/voices/en-a1/f16dff9cc1012c0a719805c7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-61a36f91d3be68a59d68cc10",
+      "path": "assets/voices/en-a1/61a36f91d3be68a59d68cc10.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1ce469d6b9647d4fdc348c0d",
+      "path": "assets/voices/en-a1/1ce469d6b9647d4fdc348c0d.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-72b8672a6adf7af1e1f2aa28",
+      "path": "assets/voices/en-a1/72b8672a6adf7af1e1f2aa28.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g09",
+      "description": "Present Simple"
+    },
+    {
+      "id": "a1.v07.06",
+      "description": "afternoon"
+    },
+    {
+      "id": "a1.v07.07",
+      "description": "evening"
+    },
+    {
+      "id": "a1.v07.08",
+      "description": "night"
+    },
+    {
+      "id": "a1.v07.09",
+      "description": "today"
+    },
+    {
+      "id": "a1.v07.10",
+      "description": "tomorrow"
+    },
+    {
+      "id": "a1.v28.29",
+      "description": "nothing"
+    },
+    {
+      "id": "a1.v28.30",
+      "description": "Who is that?"
+    },
+    {
+      "id": "a1.v28.31",
+      "description": "Where do you live?"
+    },
+    {
+      "id": "a1.v28.32",
+      "description": "This is not my bag."
+    },
+    {
+      "id": "a1.v28.33",
+      "description": "I don't have a car."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Луису требуется машина до обеда, поэтому совместная поездка с Мартой переносится. Илья спокойно принимает перемену: раньше любое изменение чужого плана казалось ему собственной ошибкой. Марта проводит ладонью по красной нитке на ручке сумки и предлагает встретиться после своей работы.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Повторите предложение с not. Сделайте отрицание слышимым, чтобы действие не изменилось по смыслу."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Good. I am at home this evening.",
+      "resourceId": "depot",
+      "marks": [
+        {
+          "text": "evening",
+          "note": "a1.v07.07"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-26c1c38fc18186f06ee39eec"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. Not tonight.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-48f162fe2d521de5a411fdf2"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Today?",
+      "resourceId": "depot",
+      "marks": [
+        {
+          "text": "Today",
+          "note": "a1.v07.09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-f16dff9cc1012c0a719805c7"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Not this morning. This afternoon.",
+      "resourceId": "depot",
+      "marks": [
+        {
+          "text": "afternoon",
+          "note": "a1.v07.06"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-61a36f91d3be68a59d68cc10",
+      "caption": "Повторите предложение с not. Сделайте отрицание слышимым, чтобы действие не изменилось по смыслу."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "He ____ here every day.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "working",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "works",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "work",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Present Simple»",
+      "objectiveIds": [
+        "a1.g09"
+      ],
+      "exercise": {
+        "skill": "a1.g09",
+        "correct": "answer-1",
+        "feedback": "Для обычного действия используй основную форму; с he/she/it добавь -s.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "afternoon\nevening\nnight\ntoday\ntomorrow",
+      "resourceId": "depot",
+      "marks": [
+        {
+          "text": "afternoon",
+          "note": "a1.v07.06"
+        },
+        {
+          "text": "evening",
+          "note": "a1.v07.07"
+        },
+        {
+          "text": "night",
+          "note": "a1.v07.08"
+        },
+        {
+          "text": "today",
+          "note": "a1.v07.09"
+        },
+        {
+          "text": "tomorrow",
+          "note": "a1.v07.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "today",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "afternoon",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "night",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: время после полудня",
+      "objectiveIds": [
+        "a1.v07.06"
+      ],
+      "exercise": {
+        "skill": "a1.v07.06",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "evening",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "today",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "tomorrow",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: вечер",
+      "objectiveIds": [
+        "a1.v07.07"
+      ],
+      "exercise": {
+        "skill": "a1.v07.07",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "tomorrow",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "yesterday",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "night",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: ночь",
+      "objectiveIds": [
+        "a1.v07.08"
+      ],
+      "exercise": {
+        "skill": "a1.v07.08",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "now",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "today",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "yesterday",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: сегодня",
+      "objectiveIds": [
+        "a1.v07.09"
+      ],
+      "exercise": {
+        "skill": "a1.v07.09",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "tomorrow",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "now",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "later",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: завтра",
+      "objectiveIds": [
+        "a1.v07.10"
+      ],
+      "exercise": {
+        "skill": "a1.v07.10",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Where do you live?",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "This is not my bag.",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "nothing",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: ничего",
+      "objectiveIds": [
+        "a1.v28.29"
+      ],
+      "exercise": {
+        "skill": "a1.v28.29",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I don't have a car.",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "Who is that?",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "This is not my bag.",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Кто это?",
+      "objectiveIds": [
+        "a1.v28.30"
+      ],
+      "exercise": {
+        "skill": "a1.v28.30",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Where do you live?",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I don't have a car.",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I",
+          "target": "word-8",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Где ты живёшь?",
+      "objectiveIds": [
+        "a1.v28.31"
+      ],
+      "exercise": {
+        "skill": "a1.v28.31",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "you (singular, informal)",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "This is not my bag.",
+          "target": "word-10",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Это не моя сумка.",
+      "objectiveIds": [
+        "a1.v28.32"
+      ],
+      "exercise": {
+        "skill": "a1.v28.32",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-10",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "he",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I don't have a car.",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "you (singular, informal)",
+          "target": "word-10",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: У меня нет машины.",
+      "objectiveIds": [
+        "a1.v28.33"
+      ],
+      "exercise": {
+        "skill": "a1.v28.33",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 10,
+        "total": 10
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Выберите часть дня для встречи и назовите её.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "This afternoon, please. I work this morning.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "See you here.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-1ce469d6b9647d4fdc348c0d"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Of course. Tomorrow afternoon.",
+      "resourceId": "depot",
+      "marks": [
+        {
+          "text": "afternoon",
+          "note": "a1.v07.06"
+        },
+        {
+          "text": "Tomorrow",
+          "note": "a1.v07.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-72b8672a6adf7af1e1f2aa28"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "This afternoon is good.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.115": true
+          },
+          "journalEntry": "Они сохраняют встречу после работы; в 116 Илья ждёт во дворе."
+        },
+        {
+          "id": "choose-b",
+          "label": "Tomorrow, please.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.115": false
+          },
+          "journalEntry": "Поездку откладывают на день; в 116 встречаются в том же дворе после работы."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "В назначенный день Илья проверяет только то, что действительно нужно в дорогу.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g09",
+        "kind": "grammar",
+        "title": "Present Simple",
+        "meaning": "Для обычного действия используй основную форму; с he/she/it добавь -s. В вопросе do/does, в отрицании don’t/doesn’t; после does глагол без -s.",
+        "example": "He works here every day."
+      },
+      {
+        "key": "a1.v07.06",
+        "kind": "word",
+        "title": "afternoon",
+        "meaning": "время после полудня"
+      },
+      {
+        "key": "a1.v07.07",
+        "kind": "word",
+        "title": "evening",
+        "meaning": "вечер"
+      },
+      {
+        "key": "a1.v07.08",
+        "kind": "word",
+        "title": "night",
+        "meaning": "ночь"
+      },
+      {
+        "key": "a1.v07.09",
+        "kind": "word",
+        "title": "today",
+        "meaning": "сегодня"
+      },
+      {
+        "key": "a1.v07.10",
+        "kind": "word",
+        "title": "tomorrow",
+        "meaning": "завтра"
+      },
+      {
+        "key": "a1.v28.29",
+        "kind": "word",
+        "title": "nothing",
+        "meaning": "ничего"
+      },
+      {
+        "key": "a1.v28.30",
+        "kind": "word",
+        "title": "Who is that?",
+        "meaning": "Кто это?"
+      },
+      {
+        "key": "a1.v28.31",
+        "kind": "word",
+        "title": "Where do you live?",
+        "meaning": "Где ты живёшь?"
+      },
+      {
+        "key": "a1.v28.32",
+        "kind": "word",
+        "title": "This is not my bag.",
+        "meaning": "Это не моя сумка."
+      },
+      {
+        "key": "a1.v28.33",
+        "kind": "word",
+        "title": "I don't have a car.",
+        "meaning": "У меня нет машины."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.115",
+    "carryFlags": [
+      "a1.decision.114"
+    ],
+    "contact": "marta",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Марта, лично. Знает, когда сможет уйти с почты. Учебная цель: Выберите часть дня для встречи и назовите её.",
+    "reply": "Thank you.",
+    "openings": [
+      "Are you here this afternoon?",
+      "Tomorrow is good for me."
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Двор депо",
+      "time": "Тот же день",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

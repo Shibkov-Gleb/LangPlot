@@ -1,0 +1,1065 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-150",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Кто именно сказал",
+    "status": "draft",
+    "description": "Кабинет отражений · урок 150"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "reflections",
+      "path": "assets/spanish/reflections.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-65c7ebaeb1f93ef47c3cf933",
+      "path": "assets/voices/es-a2/65c7ebaeb1f93ef47c3cf933.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c440b88eecc13970512d14f2",
+      "path": "assets/voices/es-a2/c440b88eecc13970512d14f2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3d75d773e139e440cd3e3dcd",
+      "path": "assets/voices/es-a2/3d75d773e139e440cd3e3dcd.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1424449f86f2fd950f1c0cd0",
+      "path": "assets/voices/es-a2/1424449f86f2fd950f1c0cd0.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9c8b5028c691ea1491f2fa6a",
+      "path": "assets/voices/es-a2/9c8b5028c691ea1491f2fa6a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e51654a18c7269ef14caaf02",
+      "path": "assets/voices/es-a2/e51654a18c7269ef14caaf02.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1c7ed03447c149fec935e314",
+      "path": "assets/voices/es-a2/1c7ed03447c149fec935e314.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7b23053acfcea31d86c231aa",
+      "path": "assets/voices/es-a2/7b23053acfcea31d86c231aa.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1b9089ffb72d72e132f8a682",
+      "path": "assets/voices/es-a2/1b9089ffb72d72e132f8a682.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-21b42a300c80b051b53960e6",
+      "path": "assets/voices/es-a2/21b42a300c80b051b53960e6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-0c56bd95403258185fb4300c",
+      "path": "assets/voices/es-a2/0c56bd95403258185fb4300c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ab3502e8be22dd4dbb13370d",
+      "path": "assets/voices/es-a2/ab3502e8be22dd4dbb13370d.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a5a3b7b46869d62a0baa028c",
+      "path": "assets/voices/es-a2/a5a3b7b46869d62a0baa028c.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g36",
+      "description": "Следите за родом, числом и понятным адресатом местоимения. Y превращается в e перед звуком i: padre e hijo, но agua y hielo. O → u перед звуком o: siete u ocho. Сначала называйте предмет, затем заменяйте местоимением; порядок событий поддерживайте связками."
+    },
+    {
+      "id": "es.a2.v39.10",
+      "description": "реклама"
+    },
+    {
+      "id": "es.a2.v39.11",
+      "description": "интервью"
+    },
+    {
+      "id": "es.a2.v39.12",
+      "description": "журналист / журналистка"
+    },
+    {
+      "id": "es.a2.v39.13",
+      "description": "информация"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "В итоговом тексте Никита заменяет местоимение именем и отделяет факт от слов свидетеля. Инес просит прочитать обе версии вслух. Более длинная строка оказывается понятнее и честнее.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-149",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-149",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-149",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-149",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero señalar cada fuente.».",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero escuchar la versión de Lucía.».",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ella dijo que la caja era pequeña.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-65c7ebaeb1f93ef47c3cf933"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Ella quién?",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-c440b88eecc13970512d14f2"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Lucía dijo que la caja era pequeña.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-3d75d773e139e440cd3e3dcd"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ahora sí.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-1424449f86f2fd950f1c0cd0"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Lucía dijo… / La cámara muestra…",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-9c8b5028c691ea1491f2fa6a",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la publicidad",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "la publicidad",
+          "note": "es.a2.v39.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-e51654a18c7269ef14caaf02",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «реклама»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-correct",
+          "label": "la publicidad",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "la noticia",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "el titular",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v39.10"
+      ],
+      "exercise": {
+        "skill": "es.a2.v39.10",
+        "correct": "word-task-0-correct",
+        "feedback": "la publicidad — реклама. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la entrevista",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "la entrevista",
+          "note": "es.a2.v39.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-1c7ed03447c149fec935e314",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «интервью»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-correct",
+          "label": "la entrevista",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "la noticia",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "el titular",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v39.11"
+      ],
+      "exercise": {
+        "skill": "es.a2.v39.11",
+        "correct": "word-task-1-correct",
+        "feedback": "la entrevista — интервью. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el periodista / la periodista",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "el periodista / la periodista",
+          "note": "es.a2.v39.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-7b23053acfcea31d86c231aa",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «журналист / журналистка»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-correct",
+          "label": "el periodista / la periodista",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "la noticia",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "el titular",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v39.12"
+      ],
+      "exercise": {
+        "skill": "es.a2.v39.12",
+        "correct": "word-task-2-correct",
+        "feedback": "el periodista / la periodista — журналист / журналистка. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la información",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "la información",
+          "note": "es.a2.v39.13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-1b9089ffb72d72e132f8a682",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «информация»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-correct",
+          "label": "la información",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "la noticia",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "el titular",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v39.13"
+      ],
+      "exercise": {
+        "skill": "es.a2.v39.13",
+        "correct": "word-task-3-correct",
+        "feedback": "la información — информация. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Семь или восемь",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "Семь или восемь",
+          "note": "es.a2.g36"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "siete o ocho",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "siete u ocho",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "siete y ocho o",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a2.g36"
+      ],
+      "exercise": {
+        "skill": "es.a2.g36",
+        "correct": "grammar-correct",
+        "feedback": "siete u ocho. O меняется на u перед начальным звуком o.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hay siete u ocho cajas.",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "Hay siete u ocho cajas.",
+          "note": "es.a2.g36"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-21b42a300c80b051b53960e6",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Inés e Isabel tienen los papeles.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-0c56bd95403258185fb4300c",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Что исправляет новая версия?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Неясного автора высказывания и смешение показания с наблюдением.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Escribo el nombre.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a2.choice-150": true
+          },
+          "journalEntry": "Слова Лусии не приписаны Инес."
+        },
+        {
+          "id": "decision-1",
+          "label": "Separo el hecho y la declaración.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a2.choice-150": false
+          },
+          "journalEntry": "Проверка обеих строк становится независимой."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-ab3502e8be22dd4dbb13370d"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Слова Лусии не приписаны Инес.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Más claro.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-a5a3b7b46869d62a0baa028c"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Проверка обеих строк становится независимой.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g36",
+        "kind": "grammar",
+        "title": "Согласование и связность: y/e, o/u, порядок",
+        "meaning": "Следите за родом, числом и понятным адресатом местоимения. Y превращается в e перед звуком i: padre e hijo, но agua y hielo. O → u перед звуком o: siete u ocho. Сначала называйте предмет, затем заменяйте местоимением; порядок событий поддерживайте связками.",
+        "example": "Hay siete u ocho cajas."
+      },
+      {
+        "key": "es.a2.v39.10",
+        "kind": "word",
+        "title": "la publicidad",
+        "meaning": "реклама"
+      },
+      {
+        "key": "es.a2.v39.11",
+        "kind": "word",
+        "title": "la entrevista",
+        "meaning": "интервью"
+      },
+      {
+        "key": "es.a2.v39.12",
+        "kind": "word",
+        "title": "el periodista / la periodista",
+        "meaning": "журналист / журналистка"
+      },
+      {
+        "key": "es.a2.v39.13",
+        "kind": "word",
+        "title": "la información",
+        "meaning": "информация"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-150",
+    "openings": [
+      "¿Qué sabemos ahora?",
+      "¿Qué sabemos ahora?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Кто именно сказал. Запись: Lucía dijo… / La cámara muestra…. Подтверждённый ответ: Неясного автора высказывания и смешение показания с наблюдением.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. Comparemos los datos de la escena.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "es.a2.choice-112",
+      "es.a2.choice-113",
+      "es.a2.choice-114",
+      "es.a2.choice-115",
+      "es.a2.choice-116",
+      "es.a2.choice-117",
+      "es.a2.choice-118",
+      "es.a2.choice-119",
+      "es.a2.choice-120",
+      "es.a2.choice-121",
+      "es.a2.choice-122",
+      "es.a2.choice-123",
+      "es.a2.choice-124",
+      "es.a2.choice-125",
+      "es.a2.choice-126",
+      "es.a2.choice-127",
+      "es.a2.choice-128",
+      "es.a2.choice-129",
+      "es.a2.choice-130",
+      "es.a2.choice-131",
+      "es.a2.choice-132",
+      "es.a2.choice-133",
+      "es.a2.choice-134",
+      "es.a2.choice-135",
+      "es.a2.choice-136",
+      "es.a2.choice-137",
+      "es.a2.choice-138",
+      "es.a2.choice-139",
+      "es.a2.choice-140",
+      "es.a2.choice-141",
+      "es.a2.choice-142",
+      "es.a2.choice-143",
+      "es.a2.choice-144",
+      "es.a2.choice-145",
+      "es.a2.choice-146",
+      "es.a2.choice-147",
+      "es.a2.choice-148",
+      "es.a2.choice-149",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "story.route-f"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 150 завершён"
+    }
+  }
+}

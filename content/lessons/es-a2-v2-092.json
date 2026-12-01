@@ -1,0 +1,2496 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-092",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Час после заката",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 92"
+  },
+  "entrySceneId": "u118-arrival",
+  "resources": [
+    {
+      "id": "setting-118",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-3113517f0558b93cf6b100e4",
+      "path": "assets/voices/es-a2-gemini/48b782d9444f81a4d4af5f0b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-c6942167b90b8e04e2d67d67",
+      "path": "assets/voices/es-a2-gemini/9cc192efa13f7e8e88e2b43c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d6c067ff86bbcca8bfadc77d",
+      "path": "assets/voices/es-a2-gemini/edcc7d6fff197cb801137295.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g14",
+      "description": "Acabar de + infinitivo: недавнее событие"
+    },
+    {
+      "id": "es.a2.v31.01",
+      "description": "el calendario"
+    },
+    {
+      "id": "es.a2.v31.02",
+      "description": "la agenda"
+    },
+    {
+      "id": "es.a2.v31.03",
+      "description": "la duración"
+    },
+    {
+      "id": "es.a2.v31.04",
+      "description": "el plazo"
+    },
+    {
+      "id": "es.a2.v31.05",
+      "description": "el momento"
+    },
+    {
+      "id": "es.a2.v31.06",
+      "description": "el principio"
+    },
+    {
+      "id": "es.a2.v31.07",
+      "description": "el final"
+    },
+    {
+      "id": "es.a2.v31.08",
+      "description": "la vez"
+    },
+    {
+      "id": "es.a2.v31.09",
+      "description": "la próxima semana"
+    },
+    {
+      "id": "es.a2.g14-qc421be3d",
+      "description": "Acabar de + infinitivo: недавнее событие"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u118-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Следующий закат Никита встречает в безопасной комнате. Согласованный час отдыха проходит между управляемыми сценами: никаких тайных поручений и отменённых решений. После пробела Инес показывает начало и конец записи. Совпадение повторяется: исчезает именно предшествующий час.",
+      "resourceId": "setting-118",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u118-next-arrival",
+          "label": "Далее",
+          "target": "u118-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u118-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-118",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u118-memory-known-0",
+          "label": "Продолжить",
+          "target": "u118-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-117",
+            "equals": true
+          }
+        },
+        {
+          "id": "u118-memory-known-1",
+          "label": "Продолжить",
+          "target": "u118-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-117",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u118-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-118",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u118-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u118-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-117",
+            "equals": true
+          }
+        },
+        {
+          "id": "u118-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u118-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-117",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u118-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Le envío el informe.».",
+      "resourceId": "setting-118",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u118-next-memory-a",
+          "label": "Далее",
+          "target": "u118-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u118-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero terminar la revisión primero.».",
+      "resourceId": "setting-118",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u118-next-memory-b",
+          "label": "Далее",
+          "target": "u118-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u118-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-118",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u118-next-memory-neutral",
+          "label": "Далее",
+          "target": "u118-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u118-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Registro: una hora anterior al anochecer",
+      "resourceId": "setting-118",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u118-next-artifact",
+          "label": "Далее",
+          "target": "practice-118-es-a2-v31-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-3113517f0558b93cf6b100e4"
+    },
+    {
+      "id": "u118-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "На закате исчезает предшествующий час эпизодической памяти.",
+      "resourceId": "setting-118",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u118-next-meaning-check",
+          "label": "Далее",
+          "target": "u118-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u118-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-118",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u118-decision-0",
+          "label": "Quiero comprobar las dos horas.",
+          "target": "u118-answer-0",
+          "setFlags": {
+            "es.a2.choice-118": true
+          },
+          "journalEntry": "Продолжительность подтверждается отметками."
+        },
+        {
+          "id": "u118-decision-1",
+          "label": "Quiero revisar mis decisiones.",
+          "target": "u118-answer-1",
+          "setFlags": {
+            "es.a2.choice-118": false
+          },
+          "journalEntry": "Никаких решений за игрока не добавлено."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u118-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aquí están.",
+      "resourceId": "setting-118",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u118-next-answer-0",
+          "label": "Далее",
+          "target": "u118-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-c6942167b90b8e04e2d67d67"
+    },
+    {
+      "id": "u118-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Продолжительность подтверждается отметками.",
+      "resourceId": "setting-118",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u118-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u118-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No cambiamos el plan.",
+      "resourceId": "setting-118",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u118-next-answer-1",
+          "label": "Далее",
+          "target": "u118-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-d6c067ff86bbcca8bfadc77d"
+    },
+    {
+      "id": "u118-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Никаких решений за игрока не добавлено.",
+      "resourceId": "setting-118",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u118-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u118-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Acaba de ponerse el sol. Ya está oscuro aquí dentro.",
+      "speakerId": "ines",
+      "resourceId": "setting-118",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u118-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Otra hora? Miro el calendario y no entiendo nada.",
+      "speakerId": "nikita",
+      "resourceId": "setting-118",
+      "marks": [
+        {
+          "text": "calendario",
+          "note": "es.a2.v31.01"
+        }
+      ],
+      "introduces": [
+        "es.a2.v31.01"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u118-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí. Estuvimos aquí, en esta sala, todo el rato.",
+      "speakerId": "ines",
+      "resourceId": "setting-118",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u118-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Acabo de leer la nota. Dice que la duración del descanso es de una hora.",
+      "speakerId": "nikita",
+      "resourceId": "setting-118",
+      "marks": [
+        {
+          "text": "duración",
+          "note": "es.a2.v31.03"
+        },
+        {
+          "text": "Acabo de leer",
+          "note": "es.a2.g14"
+        }
+      ],
+      "introduces": [
+        "es.a2.v31.03",
+        "es.a2.g14"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u118-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Una hora tranquila, sin tareas. Y el plazo para salir era justo después.",
+      "speakerId": "ines",
+      "resourceId": "setting-118",
+      "marks": [
+        {
+          "text": "plazo",
+          "note": "es.a2.v31.04"
+        }
+      ],
+      "introduces": [
+        "es.a2.v31.04"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u118-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "En mi agenda apunté el momento exacto. Lo compruebo con el pulgar.",
+      "speakerId": "nikita",
+      "resourceId": "setting-118",
+      "marks": [
+        {
+          "text": "agenda",
+          "note": "es.a2.v31.02"
+        },
+        {
+          "text": "momento",
+          "note": "es.a2.v31.05"
+        }
+      ],
+      "introduces": [
+        "es.a2.v31.02",
+        "es.a2.v31.05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u118-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mira la grabación. Te enseño el principio y el final.",
+      "speakerId": "ines",
+      "resourceId": "setting-118",
+      "marks": [
+        {
+          "text": "principio",
+          "note": "es.a2.v31.06"
+        },
+        {
+          "text": "final",
+          "note": "es.a2.v31.07"
+        }
+      ],
+      "introduces": [
+        "es.a2.v31.06",
+        "es.a2.v31.07"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u118-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Otra vez lo mismo: falta la hora anterior al anochecer.",
+      "speakerId": "nikita",
+      "resourceId": "setting-118",
+      "marks": [
+        {
+          "text": "vez",
+          "note": "es.a2.v31.08"
+        }
+      ],
+      "introduces": [
+        "es.a2.v31.08"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u118-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La próxima semana volveremos a mirar. Pero ahora dime qué ves.",
+      "speakerId": "ines",
+      "resourceId": "setting-118",
+      "marks": [
+        {
+          "text": "próxima semana",
+          "note": "es.a2.v31.09"
+        }
+      ],
+      "introduces": [
+        "es.a2.v31.09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u118-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Veo que el principio está bien y el final también. Solo desaparece ese momento.",
+      "speakerId": "nikita",
+      "resourceId": "setting-118",
+      "marks": [
+        {
+          "text": "momento",
+          "note": "es.a2.v31.05"
+        },
+        {
+          "text": "principio",
+          "note": "es.a2.v31.06"
+        },
+        {
+          "text": "final",
+          "note": "es.a2.v31.07"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u118-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces no es la primera vez. Ya pasó ayer.",
+      "speakerId": "ines",
+      "resourceId": "setting-118",
+      "marks": [
+        {
+          "text": "vez",
+          "note": "es.a2.v31.08"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u118-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Acabo de llegar a la misma conclusión.",
+      "speakerId": "nikita",
+      "resourceId": "setting-118",
+      "marks": [
+        {
+          "text": "Acabo de llegar",
+          "note": "es.a2.g14"
+        }
+      ],
+      "introduces": [
+        "es.a2.g14"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u118-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y qué hacemos con el plazo de mañana?",
+      "speakerId": "ines",
+      "resourceId": "setting-118",
+      "marks": [
+        {
+          "text": "plazo",
+          "note": "es.a2.v31.04"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u118-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Nada todavía. Primero entendamos la duración.",
+      "speakerId": "nikita",
+      "resourceId": "setting-118",
+      "marks": [
+        {
+          "text": "duración",
+          "note": "es.a2.v31.03"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u118-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Otra hora? Miro el ____ y no entiendo nada.",
+      "resourceId": "setting-118",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.01"
+      ],
+      "support": {
+        "model": "¿Otra hora? Miro el calendario y no entiendo nada.",
+        "translation": "Опять час? Смотрю на календарь и ничего не понимаю.",
+        "explanation": "календарь"
+      },
+      "id": "practice-118-es-a2-v31-01-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v31.01",
+        "correct": "option-0",
+        "feedback": "календарь",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "plazo",
+          "target": "practice-118-es-a2-v31-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Otra hora? Miro el ____ y no entiendo nada.",
+      "resourceId": "setting-118",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.01"
+      ],
+      "support": {
+        "model": "¿Otra hora? Miro el calendario y no entiendo nada.",
+        "translation": "Опять час? Смотрю на календарь и ничего не понимаю.",
+        "explanation": "календарь"
+      },
+      "id": "practice-118-es-a2-v31-01-recall",
+      "caption": "Восстановите выражение: «календарь»",
+      "exercise": {
+        "skill": "es.a2.v31.01",
+        "correct": "option-0",
+        "feedback": "календарь",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v31.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "plazo",
+          "target": "practice-118-es-a2-v31-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-01-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Acabo de leer la nota. Dice que la ____ del descanso es de una hora.",
+      "resourceId": "setting-118",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.03"
+      ],
+      "support": {
+        "model": "Acabo de leer la nota. Dice que la duración del descanso es de una hora.",
+        "translation": "Я только что прочитал записку. Там сказано, что продолжительность отдыха — один час.",
+        "explanation": "продолжительность"
+      },
+      "id": "practice-118-es-a2-v31-03-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v31.03",
+        "correct": "option-0",
+        "feedback": "продолжительность",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "plazo",
+          "target": "practice-118-es-a2-v31-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Acabo de leer la nota. Dice que la ____ del descanso es de una hora.",
+      "resourceId": "setting-118",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.03"
+      ],
+      "support": {
+        "model": "Acabo de leer la nota. Dice que la duración del descanso es de una hora.",
+        "translation": "Я только что прочитал записку. Там сказано, что продолжительность отдыха — один час.",
+        "explanation": "продолжительность"
+      },
+      "id": "practice-118-es-a2-v31-03-recall",
+      "caption": "Восстановите выражение: «продолжительность»",
+      "exercise": {
+        "skill": "es.a2.v31.03",
+        "correct": "option-0",
+        "feedback": "продолжительность",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v31.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "plazo",
+          "target": "practice-118-es-a2-v31-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Una hora tranquila, sin tareas. Y el ____ para salir era justo después.",
+      "resourceId": "setting-118",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.04"
+      ],
+      "support": {
+        "model": "Una hora tranquila, sin tareas. Y el plazo para salir era justo después.",
+        "translation": "Спокойный час, без заданий. А срок выхода был как раз после.",
+        "explanation": "срок"
+      },
+      "id": "practice-118-es-a2-v31-04-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v31.04",
+        "correct": "option-0",
+        "feedback": "срок",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "plazo",
+          "target": "practice-118-es-a2-v31-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-04-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Una hora tranquila, sin tareas. Y el ____ para salir era justo después.",
+      "resourceId": "setting-118",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.04"
+      ],
+      "support": {
+        "model": "Una hora tranquila, sin tareas. Y el plazo para salir era justo después.",
+        "translation": "Спокойный час, без заданий. А срок выхода был как раз после.",
+        "explanation": "срок"
+      },
+      "id": "practice-118-es-a2-v31-04-recall",
+      "caption": "Восстановите выражение: «срок»",
+      "exercise": {
+        "skill": "es.a2.v31.04",
+        "correct": "option-0",
+        "feedback": "срок",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v31.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "plazo",
+          "target": "practice-118-es-a2-v31-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "En mi ____ apunté el momento exacto. Lo compruebo con el pulgar.",
+      "resourceId": "setting-118",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.02"
+      ],
+      "support": {
+        "model": "En mi agenda apunté el momento exacto. Lo compruebo con el pulgar.",
+        "translation": "В своём ежедневнике я записал точный момент. Проверяю большим пальцем.",
+        "explanation": "ежедневник; повестка"
+      },
+      "id": "practice-118-es-a2-v31-02-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v31.02",
+        "correct": "option-0",
+        "feedback": "ежедневник; повестка",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "agenda",
+          "target": "practice-118-es-a2-v31-05-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "En mi ____ apunté el momento exacto. Lo compruebo con el pulgar.",
+      "resourceId": "setting-118",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.02"
+      ],
+      "support": {
+        "model": "En mi agenda apunté el momento exacto. Lo compruebo con el pulgar.",
+        "translation": "В своём ежедневнике я записал точный момент. Проверяю большим пальцем.",
+        "explanation": "ежедневник; повестка"
+      },
+      "id": "practice-118-es-a2-v31-02-recall",
+      "caption": "Восстановите выражение: «ежедневник; повестка»",
+      "exercise": {
+        "skill": "es.a2.v31.02",
+        "correct": "option-0",
+        "feedback": "ежедневник; повестка",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v31.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "agenda",
+          "target": "practice-118-es-a2-v31-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "En mi agenda apunté el ____ exacto. Lo compruebo con el pulgar.",
+      "resourceId": "setting-118",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.05"
+      ],
+      "support": {
+        "model": "En mi agenda apunté el momento exacto. Lo compruebo con el pulgar.",
+        "translation": "В своём ежедневнике я записал точный момент. Проверяю большим пальцем.",
+        "explanation": "момент"
+      },
+      "id": "practice-118-es-a2-v31-05-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v31.05",
+        "correct": "option-0",
+        "feedback": "момент",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "momento",
+          "target": "practice-118-es-a2-v31-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-05-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "En mi agenda apunté el ____ exacto. Lo compruebo con el pulgar.",
+      "resourceId": "setting-118",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.05"
+      ],
+      "support": {
+        "model": "En mi agenda apunté el momento exacto. Lo compruebo con el pulgar.",
+        "translation": "В своём ежедневнике я записал точный момент. Проверяю большим пальцем.",
+        "explanation": "момент"
+      },
+      "id": "practice-118-es-a2-v31-05-recall",
+      "caption": "Восстановите выражение: «момент»",
+      "exercise": {
+        "skill": "es.a2.v31.05",
+        "correct": "option-0",
+        "feedback": "момент",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v31.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "momento",
+          "target": "practice-118-es-a2-v31-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mira la grabación. Te enseño el ____ y el final.",
+      "resourceId": "setting-118",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.06"
+      ],
+      "support": {
+        "model": "Mira la grabación. Te enseño el principio y el final.",
+        "translation": "Посмотри запись. Покажу тебе начало и конец.",
+        "explanation": "начало"
+      },
+      "id": "practice-118-es-a2-v31-06-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v31.06",
+        "correct": "option-0",
+        "feedback": "начало",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "principio",
+          "target": "practice-118-es-a2-v31-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-06-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mira la grabación. Te enseño el ____ y el final.",
+      "resourceId": "setting-118",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.06"
+      ],
+      "support": {
+        "model": "Mira la grabación. Te enseño el principio y el final.",
+        "translation": "Посмотри запись. Покажу тебе начало и конец.",
+        "explanation": "начало"
+      },
+      "id": "practice-118-es-a2-v31-06-recall",
+      "caption": "Восстановите выражение: «начало»",
+      "exercise": {
+        "skill": "es.a2.v31.06",
+        "correct": "option-0",
+        "feedback": "начало",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v31.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "principio",
+          "target": "practice-118-es-a2-v31-07-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mira la grabación. Te enseño el principio y el ____.",
+      "resourceId": "setting-118",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.07"
+      ],
+      "support": {
+        "model": "Mira la grabación. Te enseño el principio y el final.",
+        "translation": "Посмотри запись. Покажу тебе начало и конец.",
+        "explanation": "конец"
+      },
+      "id": "practice-118-es-a2-v31-07-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v31.07",
+        "correct": "option-0",
+        "feedback": "конец",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "final",
+          "target": "practice-118-es-a2-v31-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mira la grabación. Te enseño el principio y el ____.",
+      "resourceId": "setting-118",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.07"
+      ],
+      "support": {
+        "model": "Mira la grabación. Te enseño el principio y el final.",
+        "translation": "Посмотри запись. Покажу тебе начало и конец.",
+        "explanation": "конец"
+      },
+      "id": "practice-118-es-a2-v31-07-recall",
+      "caption": "Восстановите выражение: «конец»",
+      "exercise": {
+        "skill": "es.a2.v31.07",
+        "correct": "option-0",
+        "feedback": "конец",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v31.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "final",
+          "target": "practice-118-es-a2-v31-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-07-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Otra ____ lo mismo: falta la hora anterior al anochecer.",
+      "resourceId": "setting-118",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.08"
+      ],
+      "support": {
+        "model": "Otra vez lo mismo: falta la hora anterior al anochecer.",
+        "translation": "Снова то же самое: не хватает часа перед закатом.",
+        "explanation": "раз"
+      },
+      "id": "practice-118-es-a2-v31-08-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v31.08",
+        "correct": "option-0",
+        "feedback": "раз",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "vez",
+          "target": "practice-118-es-a2-v31-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Otra ____ lo mismo: falta la hora anterior al anochecer.",
+      "resourceId": "setting-118",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.08"
+      ],
+      "support": {
+        "model": "Otra vez lo mismo: falta la hora anterior al anochecer.",
+        "translation": "Снова то же самое: не хватает часа перед закатом.",
+        "explanation": "раз"
+      },
+      "id": "practice-118-es-a2-v31-08-recall",
+      "caption": "Восстановите выражение: «раз»",
+      "exercise": {
+        "skill": "es.a2.v31.08",
+        "correct": "option-0",
+        "feedback": "раз",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v31.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "vez",
+          "target": "practice-118-es-a2-v31-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "La ____ volveremos a mirar. Pero ahora dime qué ves.",
+      "resourceId": "setting-118",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.09"
+      ],
+      "support": {
+        "model": "La próxima semana volveremos a mirar. Pero ahora dime qué ves.",
+        "translation": "На следующей неделе снова посмотрим. Но сейчас скажи, что ты видишь.",
+        "explanation": "следующая неделя"
+      },
+      "id": "practice-118-es-a2-v31-09-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v31.09",
+        "correct": "option-0",
+        "feedback": "следующая неделя",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "próxima semana",
+          "target": "practice-118-es-a2-g14-qc421be3d-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-09-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "La ____ volveremos a mirar. Pero ahora dime qué ves.",
+      "resourceId": "setting-118",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v31.09"
+      ],
+      "support": {
+        "model": "La próxima semana volveremos a mirar. Pero ahora dime qué ves.",
+        "translation": "На следующей неделе снова посмотрим. Но сейчас скажи, что ты видишь.",
+        "explanation": "следующая неделя"
+      },
+      "id": "practice-118-es-a2-v31-09-recall",
+      "caption": "Восстановите выражение: «следующая неделя»",
+      "exercise": {
+        "skill": "es.a2.v31.09",
+        "correct": "option-0",
+        "feedback": "следующая неделя",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v31.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "próxima semana",
+          "target": "practice-118-es-a2-g14-qc421be3d-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "duración",
+          "target": "practice-118-es-a2-v31-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "calendario",
+          "target": "practice-118-es-a2-v31-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "practice-118-es-a2-g14-qc421be3d-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Acabo de recibir tu mensaje.",
+      "caption": "Acabar de + infinitivo в настоящем обозначает только что завершённое действие: acabo/acabas/acaba/acabamos/acabáis/acaban de llegar. Это не «заканчивать делать» в каждом контексте. Второе действие остаётся инфинитивом.",
+      "resourceId": "setting-118",
+      "marks": [
+        {
+          "text": "Acabo de recibir tu mensaje.",
+          "note": "es.a2.g14"
+        }
+      ],
+      "introduces": [
+        "es.a2.g14-qc421be3d",
+        "es.a2.g14"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-118-es-a2-v31-01-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Я только что пришёл",
+      "resourceId": "setting-118",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g14-qc421be3d"
+      ],
+      "support": {
+        "model": "Acabo de recibir tu mensaje.",
+        "translation": "Я только что получил твое сообщение.",
+        "explanation": "Acabar de + infinitivo в настоящем обозначает только что завершённое действие: acabo/acabas/acaba/acabamos/acabáis/acaban de llegar. Это не «заканчивать делать» в каждом контексте. Второе действие остаётся инфинитивом."
+      },
+      "id": "practice-118-es-a2-g14-qc421be3d-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g14-qc421be3d",
+        "correct": "option-0",
+        "feedback": "Acabar de + infinitivo в настоящем обозначает только что завершённое действие: acabo/acabas/acaba/acabamos/acabáis/acaban de llegar. Это не «заканчивать делать» в каждом контексте. Второе действие остаётся инфинитивом.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g14-qc421be3d"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "Acabo de llego",
+          "target": "practice-118-es-a2-g14-qc421be3d-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "Acabo llegar",
+          "target": "practice-118-es-a2-g14-qc421be3d-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Acabo de llegar",
+          "target": "u118-meaning-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-118",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Инес письменное подтверждение, что исчезает именно час перед закатом, чтобы добавить его в ежедневник.",
+      "resourceId": "setting-118",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-118",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g14",
+        "kind": "grammar",
+        "title": "Acabar de + infinitivo: недавнее событие",
+        "meaning": "Acabar de + infinitivo в настоящем обозначает только что завершённое действие: acabo/acabas/acaba/acabamos/acabáis/acaban de llegar. Это не «заканчивать делать» в каждом контексте. Второе действие остаётся инфинитивом.",
+        "example": "Acabo de recibir tu mensaje."
+      },
+      {
+        "key": "es.a2.v31.01",
+        "kind": "word",
+        "title": "el calendario",
+        "meaning": "календарь",
+        "example": "¿Otra hora? Miro el calendario y no entiendo nada."
+      },
+      {
+        "key": "es.a2.v31.02",
+        "kind": "word",
+        "title": "la agenda",
+        "meaning": "ежедневник; повестка",
+        "example": "En mi agenda apunté el momento exacto. Lo compruebo con el pulgar."
+      },
+      {
+        "key": "es.a2.v31.03",
+        "kind": "word",
+        "title": "la duración",
+        "meaning": "продолжительность",
+        "example": "Acabo de leer la nota. Dice que la duración del descanso es de una hora."
+      },
+      {
+        "key": "es.a2.v31.04",
+        "kind": "word",
+        "title": "el plazo",
+        "meaning": "срок",
+        "example": "Una hora tranquila, sin tareas. Y el plazo para salir era justo después."
+      },
+      {
+        "key": "es.a2.v31.05",
+        "kind": "word",
+        "title": "el momento",
+        "meaning": "момент",
+        "example": "En mi agenda apunté el momento exacto. Lo compruebo con el pulgar."
+      },
+      {
+        "key": "es.a2.v31.06",
+        "kind": "word",
+        "title": "el principio",
+        "meaning": "начало",
+        "example": "Mira la grabación. Te enseño el principio y el final."
+      },
+      {
+        "key": "es.a2.v31.07",
+        "kind": "word",
+        "title": "el final",
+        "meaning": "конец",
+        "example": "Mira la grabación. Te enseño el principio y el final."
+      },
+      {
+        "key": "es.a2.v31.08",
+        "kind": "word",
+        "title": "la vez",
+        "meaning": "раз",
+        "example": "Otra vez lo mismo: falta la hora anterior al anochecer."
+      },
+      {
+        "key": "es.a2.v31.09",
+        "kind": "word",
+        "title": "la próxima semana",
+        "meaning": "следующая неделя",
+        "example": "La próxima semana volveremos a mirar. Pero ahora dime qué ves."
+      },
+      {
+        "key": "es.a2.g14-qc421be3d",
+        "kind": "grammar",
+        "title": "Acabar de + infinitivo: недавнее событие",
+        "meaning": "Acabar de + infinitivo в настоящем обозначает только что завершённое действие: acabo/acabas/acaba/acabamos/acabáis/acaban de llegar. Это не «заканчивать делать» в каждом контексте. Второе действие остаётся инфинитивом.",
+        "example": "Acabo de recibir tu mensaje."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-118",
+    "openings": [
+      "¿Puedes escribirme en un mensaje que falta la hora anterior al anochecer?",
+      "¿Puedes escribirme en un mensaje que falta la hora anterior al anochecer?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Час после заката. Запись: Registro: una hora anterior al anochecer. Подтверждённый ответ: На закате исчезает предшествующий час эпизодической памяти.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Инес письменное подтверждение, что исчезает именно час перед закатом, чтобы добавить его в ежедневник.",
+    "reply": "Claro. Te lo mando ahora.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "es.a2.choice-112",
+      "es.a2.choice-113",
+      "es.a2.choice-114",
+      "es.a2.choice-115",
+      "es.a2.choice-116",
+      "es.a2.choice-117",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-118",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v31.01",
+        "prompt": "¿Otra hora? Miro el ____ y no entiendo nada.",
+        "answer": "calendario",
+        "wrong": [
+          "plazo",
+          "duración"
+        ],
+        "feedback": "календарь",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v31.03",
+        "prompt": "Acabo de leer la nota. Dice que la ____ del descanso es de una hora.",
+        "answer": "duración",
+        "wrong": [
+          "plazo",
+          "calendario"
+        ],
+        "feedback": "продолжительность",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v31.04",
+        "prompt": "Una hora tranquila, sin tareas. Y el ____ para salir era justo después.",
+        "answer": "plazo",
+        "wrong": [
+          "calendario",
+          "duración"
+        ],
+        "feedback": "срок",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v31.02",
+        "prompt": "En mi ____ apunté el momento exacto. Lo compruebo con el pulgar.",
+        "answer": "agenda",
+        "wrong": [
+          "calendario",
+          "duración"
+        ],
+        "feedback": "ежедневник; повестка",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v31.05",
+        "prompt": "En mi agenda apunté el ____ exacto. Lo compruebo con el pulgar.",
+        "answer": "momento",
+        "wrong": [
+          "duración",
+          "calendario"
+        ],
+        "feedback": "момент",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v31.06",
+        "prompt": "Mira la grabación. Te enseño el ____ y el final.",
+        "answer": "principio",
+        "wrong": [
+          "calendario",
+          "duración"
+        ],
+        "feedback": "начало",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v31.07",
+        "prompt": "Mira la grabación. Te enseño el principio y el ____.",
+        "answer": "final",
+        "wrong": [
+          "calendario",
+          "duración"
+        ],
+        "feedback": "конец",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v31.08",
+        "prompt": "Otra ____ lo mismo: falta la hora anterior al anochecer.",
+        "answer": "vez",
+        "wrong": [
+          "duración",
+          "calendario"
+        ],
+        "feedback": "раз",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v31.09",
+        "prompt": "La ____ volveremos a mirar. Pero ahora dime qué ves.",
+        "answer": "próxima semana",
+        "wrong": [
+          "duración",
+          "calendario"
+        ],
+        "feedback": "следующая неделя",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g14-qc421be3d",
+        "prompt": "Я только что пришёл\n____",
+        "answer": "Acabo de llegar",
+        "wrong": [
+          "Acabo de llego",
+          "Acabo llegar"
+        ],
+        "feedback": "Acabar de + infinitivo в настоящем обозначает только что завершённое действие: acabo/acabas/acaba/acabamos/acabáis/acaban de llegar. Это не «заканчивать делать» в каждом контексте. Второе действие остаётся инфинитивом.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 92 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g14",
+        "title": "Acabar de + infinitivo: только что завершённое действие",
+        "overview": "Конструкция acabar de + infinitivo в настоящем времени обозначает действие, которое завершилось буквально только что, непосредственно перед моментом речи. Спрягается только acabar, смысловой глагол остаётся в инфинитиве. Это не «заканчивать делать что-то» в общем смысле; для этого существует acabar + герундий или просто terminar.",
+        "sections": [
+          {
+            "title": "Значение: «только что» и его границы",
+            "paragraphs": [
+              "Acabar de + infinitivo переводится как «только что сделать что-то»: Acabo de llegar — «я только что пришёл». Действие уже завершено, но пауза между ним и моментом речи очень короткая.",
+              "Важно не путать с acabar + герундий (acabar haciendo — «в конце концов сделать») и с acabar + существительное (acabar el trabajo — «закончить работу»). В acabar de + infinitivo частица de обязательна.",
+              "В прошедшем времени (acababa de llegar, acabé de llegar) конструкция тоже возможна и означает «только что» относительно прошлого момента, но на A2 основной является форма настоящего времени."
+            ],
+            "examples": [
+              {
+                "en": "Acabo de recibir tu mensaje.",
+                "ru": "Я только что получил твоё сообщение.",
+                "explanation": "Действие завершилось мгновение назад; acabar спрягается, recibir — инфинитив."
+              },
+              {
+                "en": "Mateo acaba de salir.",
+                "ru": "Матео только что вышел.",
+                "explanation": "Третье лицо единственного числа: acaba de + salir."
+              },
+              {
+                "en": "Acabamos de terminar la reunión.",
+                "ru": "Мы только что закончили собрание.",
+                "explanation": "Nosotros: acabamos de + инфинитив."
+              },
+              {
+                "en": "Acaban de abrir la tienda.",
+                "ru": "Магазин только что открылся.",
+                "explanation": "Ellos/ustedes: acaban de + инфинитив."
+              },
+              {
+                "en": "Acabo de terminar el informe.",
+                "ru": "Я только что закончил отчёт.",
+                "explanation": "Здесь acabar de + terminar — «только что закончил»; не путать с acabar el informe."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Конструкция",
+                "Значение",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "acabar de + inf.",
+                  "только что сделать",
+                  "Acabo de llamar."
+                ],
+                [
+                  "acabar + gerundio",
+                  "в конце концов сделать",
+                  "Acabé aceptando."
+                ],
+                [
+                  "acabar + sustantivo",
+                  "закончить объект",
+                  "Acabé el trabajo."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Образование: спряжение acabar и место инфинитива",
+            "paragraphs": [
+              "Спрягается только acabar в presente de indicativo; смысловой глагол всегда в инфинитиве и стоит после de. Полная парадигма приведена в таблице.",
+              "Отрицание ставится перед acabar: No acabo de entenderlo — «я всё никак не пойму». Это отдельное значение: отрицание часто выражает не «не только что», а «никак не могу завершить/понять».",
+              "Вопрос: ¿Acabas de llegar? — «Ты только что пришёл?». Порядок слов обычный для вопроса."
+            ],
+            "examples": [
+              {
+                "en": "¿Acabas de llegar?",
+                "ru": "Ты только что пришёл?",
+                "explanation": "Вопрос с acabar в tú."
+              },
+              {
+                "en": "No acabo de entender esta frase.",
+                "ru": "Я никак не пойму эту фразу.",
+                "explanation": "Отрицание acabar de + inf. часто значит «никак не»."
+              },
+              {
+                "en": "Acabáis de ver la película, ¿verdad?",
+                "ru": "Вы только что посмотрели фильм, верно?",
+                "explanation": "Vosotros: acabáis de + инфинитив."
+              },
+              {
+                "en": "Acabo de enviar el correo.",
+                "ru": "Я только что отправил письмо.",
+                "explanation": "Инфинитив enviar после de, не enviado и не envío."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Лицо",
+                "acabar de + infinitivo"
+              ],
+              "rows": [
+                [
+                  "yo",
+                  "acabo de llegar"
+                ],
+                [
+                  "tú",
+                  "acabas de llegar"
+                ],
+                [
+                  "él/ella/usted",
+                  "acaba de llegar"
+                ],
+                [
+                  "nosotros/as",
+                  "acabamos de llegar"
+                ],
+                [
+                  "vosotros/as",
+                  "acabáis de llegar"
+                ],
+                [
+                  "ellos/ellas/ustedes",
+                  "acaban de llegar"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Ограничения и типичные ошибки",
+            "paragraphs": [
+              "Частица de обязательна: acabo llegar неверно, нужно acabo de llegar. Инфинитив не спрягается: acabo de llego неверно.",
+              "Нельзя вставлять между acabar и de другие слова: правильный порядок acabo de llegar.",
+              "Конструкция описывает недавнее завершённое действие, а не намерение. Для «собираюсь сделать» используется ir a + infinitivo: Voy a llamar.",
+              "В Латинской Америке и Испании форма одинакова; в разговорной речи в Испании можно услышать усиление justo: Acabo justo de llegar, но это факультативно."
+            ],
+            "examples": [
+              {
+                "en": "Acabo de llamar a mi madre.",
+                "ru": "Я только что позвонил маме.",
+                "explanation": "Правильный порядок: acabo + de + инфинитив."
+              },
+              {
+                "en": "Voy a llamar a mi madre.",
+                "ru": "Я собираюсь позвонить маме.",
+                "explanation": "Намерение передаётся через ir a, а не acabar de."
+              },
+              {
+                "en": "Acabamos de ver esa película.",
+                "ru": "Мы только что посмотрели этот фильм.",
+                "explanation": "Nosotros: acabamos de + ver."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Ошибка",
+                "Правильно",
+                "Почему"
+              ],
+              "rows": [
+                [
+                  "Acabo llegar.",
+                  "Acabo de llegar.",
+                  "Пропущена частица de."
+                ],
+                [
+                  "Acabo de llego.",
+                  "Acabo de llegar.",
+                  "После de нужен инфинитив."
+                ],
+                [
+                  "Acabo de llamar mañana.",
+                  "Voy a llamar mañana.",
+                  "Acabar de — прошедшее только что, не будущее."
+                ]
+              ]
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Acabo llegar.",
+            "right": "Acabo de llegar.",
+            "explanation": "Между acabar и инфинитивом обязательна частица de."
+          },
+          {
+            "wrong": "Acabo de llego.",
+            "right": "Acabo de llegar.",
+            "explanation": "Смысловой глагол после de стоит в инфинитиве, а не в личной форме."
+          },
+          {
+            "wrong": "Acabo de llamar mañana.",
+            "right": "Voy a llamar mañana.",
+            "explanation": "Acabar de обозначает только что завершённое действие, а не будущее намерение."
+          }
+        ],
+        "recap": [
+          "Acabar de + infinitivo = «только что сделать».",
+          "Спрягается только acabar: acabo, acabas, acaba, acabamos, acabáis, acaban.",
+          "Частица de обязательна, смысловой глагол — в инфинитиве.",
+          "Не путать с acabar + герундий и acabar + существительное.",
+          "Отрицание no acabo de + inf. часто значит «никак не»."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "¿Puedes escribirme en un mensaje que falta la hora anterior al anochecer?",
+        "translation": "Можешь написать мне в сообщении, что не хватает часа перед закатом?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-092-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Инес письменное подтверждение, что исчезает именно час перед закатом, чтобы добавить его в ежедневник.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, por favor. Lo apunto en la agenda.",
+              "translation": "Да, пожалуйста. Запишу это в ежедневник.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Claro. Te lo mando ahora.",
+                  "translation": "Конечно. Сейчас отправлю."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Necesito el mensaje para mi agenda. ¿Lo escribes?",
+              "translation": "Мне нужно сообщение для ежедневника. Напишешь?",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Hecho. Ya lo tienes.",
+                  "translation": "Сделано. Уже у тебя."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias. Hasta luego.",
+              "translation": "Спасибо. До встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias. Hasta luego.",
+                  "translation": "Спасибо. До встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Можешь написать мне в сообщении, что не хватает часа перед закатом?",
+        "Можешь написать мне в сообщении, что не хватает часа перед закатом?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, por favor. Lo apunto en la agenda.",
+          "translation": "Да, пожалуйста. Запишу это в ежедневник."
+        },
+        {
+          "text": "Necesito el mensaje para mi agenda. ¿Lo escribes?",
+          "translation": "Мне нужно сообщение для ежедневника. Напишешь?"
+        }
+      ],
+      "patterns": [
+        "Sí, por favor. Lo apunto en la agenda.",
+        "Necesito el mensaje para mi agenda. ¿Lo escribes?",
+        "Acaba de ponerse el sol. Ya está oscuro aquí dentro.",
+        "¿Otra hora? Miro el calendario y no entiendo nada.",
+        "Sí. Estuvimos aquí, en esta sala, todo el rato.",
+        "Acabo de leer la nota. Dice que la duración del descanso es de una hora.",
+        "Una hora tranquila, sin tareas. Y el plazo para salir era justo después.",
+        "En mi agenda apunté el momento exacto. Lo compruebo con el pulgar.",
+        "Mira la grabación. Te enseño el principio y el final.",
+        "Otra vez lo mismo: falta la hora anterior al anochecer.",
+        "La próxima semana volveremos a mirar. Pero ahora dime qué ves.",
+        "Veo que el principio está bien y el final también. Solo desaparece ese momento.",
+        "Entonces no es la primera vez. Ya pasó ayer.",
+        "Acabo de llegar a la misma conclusión.",
+        "¿Y qué hacemos con el plazo de mañana?",
+        "Nada todavía. Primero entendamos la duración."
+      ]
+    }
+  }
+}

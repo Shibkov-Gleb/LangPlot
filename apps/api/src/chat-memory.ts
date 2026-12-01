@@ -1,7 +1,8 @@
-import { ContentPackage, GameState } from '@langplot/shared';
+import { ContentPackage, GameState, lessonContact } from '@langplot/shared';
 import { db } from './db.js';
 import { readyLessons } from './course-catalog.js';
 import { observedStory, selectStoryMemory } from './chat-context.js';
+import {editionForPackage} from './course-editions.js';
 
 export async function storyMemory(
   userId: string,
@@ -13,6 +14,8 @@ export async function storyMemory(
   const current = [...readyLessons.values()].find((l) => l.content.manifest.id === packageId);
   if (!current) return [];
   const route = current.route ?? (state.flags['story.route-f'] ? 'F' : 'D');
+  const limitedKnowledge = !!editionForPackage(packageId)?.limitedKnowledge;
+  const contact = lessonContact(current.content,state)?.id;
   const previous = [...readyLessons.values()].filter(
     (l) =>
       l.course === current.course && l.number < current.number && (!l.route || l.route === route),
@@ -44,7 +47,9 @@ export async function storyMemory(
         {
           number: lesson.number,
           title: content.manifest.title,
-          events: observedStory(content, saved),
+          events: limitedKnowledge
+            ? content.scenes.filter(s=>s.layout==='line'&&s.speakerId===contact&&saved.visited.includes(s.id)).map(s=>'Own observed line: '+s.text)
+            : observedStory(content, saved),
         },
       ];
     })

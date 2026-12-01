@@ -1,0 +1,3097 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-101",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Вещь перед камерой",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 101"
+  },
+  "entrySceneId": "u129-arrival",
+  "resources": [
+    {
+      "id": "setting-129",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "setting-130",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-006933ef6ea8129caca7c9ea",
+      "path": "assets/voices/es-a2-gemini/3c7c3d2d1c9837c5a49c360d.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-63873bf7d6a2897b3956f490",
+      "path": "assets/voices/es-a2-gemini/4976fc8021fa8bb1aa3dfe80.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mateo",
+      "path": "assets/spanish-v2/portrait-mateo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-712b0dbc67082e6df17b1672",
+      "path": "assets/voices/es-a2-gemini/2745e78dcbd419c508180483.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-97a48e51fc5d0cdb8efef859",
+      "path": "assets/voices/es-a2-gemini/4533a213a555378d53517522.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g16",
+      "description": "Местоимения при imperativo, infinitivo и gerundio"
+    },
+    {
+      "id": "es.a2.v34.01",
+      "description": "la parte"
+    },
+    {
+      "id": "es.a2.v34.02",
+      "description": "el lado"
+    },
+    {
+      "id": "es.a2.v34.03",
+      "description": "el fondo"
+    },
+    {
+      "id": "es.a2.v34.04",
+      "description": "el borde"
+    },
+    {
+      "id": "es.a2.v34.05",
+      "description": "la esquina de la mesa"
+    },
+    {
+      "id": "es.a2.v34.06",
+      "description": "la superficie"
+    },
+    {
+      "id": "es.a2.v34.07",
+      "description": "el espacio"
+    },
+    {
+      "id": "es.a2.v34.08",
+      "description": "el centro de la habitación"
+    },
+    {
+      "id": "es.a2.v34.09",
+      "description": "delante"
+    },
+    {
+      "id": "es.a2.g16-q2349070b",
+      "description": "Местоимения при imperativo, infinitivo и gerundio"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u129-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Каждый предмет снимают до передачи. Никита уже умеет коротко назвать направление движения и адресата. Инес проверяет, чтобы фотография не отрывалась от номера: красивый крупный план бесполезен без связи с описью.",
+      "resourceId": "setting-129",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u129-next-arrival",
+          "label": "Далее",
+          "target": "u129-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u129-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-129",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u129-memory-known-0",
+          "label": "Продолжить",
+          "target": "u129-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-128",
+            "equals": true
+          }
+        },
+        {
+          "id": "u129-memory-known-1",
+          "label": "Продолжить",
+          "target": "u129-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-128",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u129-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-129",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u129-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u129-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-128",
+            "equals": true
+          }
+        },
+        {
+          "id": "u129-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u129-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-128",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u129-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Espero tu revisión.».",
+      "resourceId": "setting-129",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u129-next-memory-a",
+          "label": "Далее",
+          "target": "u129-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u129-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Preparo la lista.».",
+      "resourceId": "setting-129",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u129-next-memory-b",
+          "label": "Далее",
+          "target": "u129-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u129-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-129",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u129-next-memory-neutral",
+          "label": "Далее",
+          "target": "u129-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u129-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Objeto + número",
+      "resourceId": "setting-129",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u129-next-artifact",
+          "label": "Далее",
+          "target": "practice-129-es-a2-v34-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-006933ef6ea8129caca7c9ea"
+    },
+    {
+      "id": "u129-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Видимая связь конкретного предмета с его номером и положением.",
+      "resourceId": "setting-129",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u129-next-meaning-check",
+          "label": "Далее",
+          "target": "u129-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u129-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-129",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u129-decision-0",
+          "label": "La dejo junto al número.",
+          "target": "u129-answer-0",
+          "setFlags": {
+            "es.a2.choice-129": true
+          },
+          "journalEntry": "Изображение можно связать с записью."
+        },
+        {
+          "id": "u129-decision-1",
+          "label": "Quiero otra foto del conjunto.",
+          "target": "u129-answer-1",
+          "setFlags": {
+            "es.a2.choice-129": false
+          },
+          "journalEntry": "Контекст положения сохраняется."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u129-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto.",
+      "resourceId": "setting-129",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u129-next-answer-0",
+          "label": "Далее",
+          "target": "u129-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-63873bf7d6a2897b3956f490"
+    },
+    {
+      "id": "u129-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Изображение можно связать с записью.",
+      "resourceId": "setting-129",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u129-next-consequence-0",
+          "label": "Далее",
+          "target": "u130-arrival",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u129-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sin mover las etiquetas.",
+      "resourceId": "setting-129",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u129-next-answer-1",
+          "label": "Далее",
+          "target": "u129-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-712b0dbc67082e6df17b1672"
+    },
+    {
+      "id": "u129-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Контекст положения сохраняется.",
+      "resourceId": "setting-129",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u129-next-consequence-1",
+          "label": "Далее",
+          "target": "u130-arrival",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u129-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ponla junto al número, en la parte de arriba de la hoja.",
+      "speakerId": "ines",
+      "resourceId": "setting-129",
+      "marks": [
+        {
+          "text": "la parte",
+          "note": "es.a2.v34.01"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.01"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u129-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес указывает, куда положить предмет.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u129-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿La muevo un poco hacia el lado derecho?",
+      "speakerId": "nikita",
+      "resourceId": "setting-129",
+      "marks": [
+        {
+          "text": "el lado",
+          "note": "es.a2.v34.02"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.02"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u129-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита уточняет направление.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u129-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, pero no la acerques al borde; deja un poco de espacio.",
+      "speakerId": "ines",
+      "resourceId": "setting-129",
+      "marks": [
+        {
+          "text": "borde",
+          "note": "es.a2.v34.04"
+        },
+        {
+          "text": "espacio",
+          "note": "es.a2.v34.07"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.04",
+        "es.a2.v34.07"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u129-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес предупреждает о крае.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u129-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vale. ¿Así está bien? La superficie de la mesa es grande.",
+      "speakerId": "nikita",
+      "resourceId": "setting-129",
+      "marks": [
+        {
+          "text": "La superficie",
+          "note": "es.a2.v34.06"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.06"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u129-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита проверяет.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u129-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mejor un poco más al centro de la habitación, no, espera...",
+      "speakerId": "ines",
+      "resourceId": "setting-129",
+      "marks": [
+        {
+          "text": "centro de la habitación",
+          "note": "es.a2.v34.08"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.08"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u129-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес сомневается.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u129-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Déjala ahí, en el fondo de la imagen se verá el número.",
+      "speakerId": "ines",
+      "resourceId": "setting-129",
+      "marks": [
+        {
+          "text": "el fondo",
+          "note": "es.a2.v34.03"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.03"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u129-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес решает оставить.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u129-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y la esquina de la mesa? ¿La incluimos en la foto?",
+      "speakerId": "nikita",
+      "resourceId": "setting-129",
+      "marks": [
+        {
+          "text": "la esquina de la mesa",
+          "note": "es.a2.v34.05"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u129-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита спрашивает про угол.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u129-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, pero el objeto debe quedar delante, no detrás.",
+      "speakerId": "ines",
+      "resourceId": "setting-129",
+      "marks": [
+        {
+          "text": "delante",
+          "note": "es.a2.v34.09"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u129-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес уточняет расположение.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u129-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entendido. Lo pongo delante y un poco a la izquierda.",
+      "speakerId": "nikita",
+      "resourceId": "setting-129",
+      "marks": [
+        {
+          "text": "delante",
+          "note": "es.a2.v34.09"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u129-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита выполняет.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u129-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto. Ahora la parte de abajo del número no se ve; súbela un poco.",
+      "speakerId": "ines",
+      "resourceId": "setting-129",
+      "marks": [
+        {
+          "text": "la parte",
+          "note": "es.a2.v34.01"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u129-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес корректирует.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u129-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ya está. ¿Quieres que lo mire desde otro lado?",
+      "speakerId": "nikita",
+      "resourceId": "setting-129",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u129-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита предлагает.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u129-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No hace falta. Así la relación entre el objeto y el número es clara.",
+      "speakerId": "ines",
+      "resourceId": "setting-129",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u129-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес подтверждает.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u130-arrival",
+      "layout": "reading",
+      "phase": "arrival",
+      "text": "В телефоне открыты два уже знакомых материала. Сегодня не нужно искать новую тайну: нужно проверить, что Никита действительно помнит и что может показать другому человеку. Материалы этой сверки: «Ни одной лишней вещи» и «Вещь перед камерой». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "setting-130",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u130-next-arrival",
+          "label": "Далее",
+          "target": "u130-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u130-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-130",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u130-memory-known-0",
+          "label": "Продолжить",
+          "target": "u130-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-129",
+            "equals": true
+          }
+        },
+        {
+          "id": "u130-memory-known-1",
+          "label": "Продолжить",
+          "target": "u130-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-129",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u130-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-130",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u130-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u130-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-129",
+            "equals": true
+          }
+        },
+        {
+          "id": "u130-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u130-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-129",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u130-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «La dejo junto al número.».",
+      "resourceId": "setting-130",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u130-next-memory-a",
+          "label": "Далее",
+          "target": "u130-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u130-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero otra foto del conjunto.».",
+      "resourceId": "setting-130",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u130-next-memory-b",
+          "label": "Далее",
+          "target": "u130-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u130-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-130",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u130-next-memory-neutral",
+          "label": "Далее",
+          "target": "u130-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u130-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Objeto personal: llavero / Objeto + número",
+      "resourceId": "setting-130",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u130-next-artifact",
+          "label": "Далее",
+          "target": "u130-meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-97a48e51fc5d0cdb8efef859"
+    },
+    {
+      "id": "u130-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Опись должна точно отличать коллекцию от личных вещей. Затем: Видимая связь конкретного предмета с его номером и положением.",
+      "resourceId": "setting-130",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u130-next-meaning-check",
+          "label": "Далее",
+          "target": "u130-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u130-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-130",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u130-decision-0",
+          "label": "Primero voy a revisar este documento.",
+          "target": "u130-answer-0",
+          "setFlags": {
+            "es.a2.choice-130": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "u130-decision-1",
+          "label": "Primero quiero escuchar otra vez.",
+          "target": "u130-answer-1",
+          "setFlags": {
+            "es.a2.choice-130": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u130-answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "setting-130",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u130-next-answer-0",
+          "label": "Далее",
+          "target": "u130-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u130-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "setting-130",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u130-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u130-answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "setting-130",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u130-next-answer-1",
+          "label": "Далее",
+          "target": "u130-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u130-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "setting-130",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u130-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u130-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Este no es ningún tesoro, es solo un llavero.",
+      "speakerId": "mateo",
+      "resourceId": "setting-130",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u130-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео показывает личную вещь.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u130-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ya lo sé. Pero tenemos que revisar la lista otra vez.",
+      "speakerId": "ines",
+      "resourceId": "setting-130",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u130-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес напоминает о повторе.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u130-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Y una barca para mí, ¿te acuerdas?",
+      "speakerId": "mateo",
+      "resourceId": "setting-130",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u130-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео возвращается к старому.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u130-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, pero ahora mira la parte de arriba de la hoja.",
+      "speakerId": "ines",
+      "resourceId": "setting-130",
+      "marks": [
+        {
+          "text": "la parte",
+          "note": "es.a2.v34.01"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.01"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u130-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес направляет внимание.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u130-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vale, aquí está el número. ¿Pongo el llavero al lado?",
+      "speakerId": "mateo",
+      "resourceId": "setting-130",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u130-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео спрашивает.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u130-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ponla junto al número, como en la otra foto.",
+      "speakerId": "ines",
+      "resourceId": "setting-130",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u130-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес даёт команду.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u130-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ya está. ¿Lo dejo en el borde o más al centro?",
+      "speakerId": "nikita",
+      "resourceId": "setting-130",
+      "marks": [
+        {
+          "text": "el borde",
+          "note": "es.a2.v34.04"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.04"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u130-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита уточняет.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u130-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "En el borde no; un poco hacia el fondo, para que se vea bien.",
+      "speakerId": "ines",
+      "resourceId": "setting-130",
+      "marks": [
+        {
+          "text": "el fondo",
+          "note": "es.a2.v34.03"
+        },
+        {
+          "text": "el borde",
+          "note": "es.a2.v34.04"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.03"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u130-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес корректирует.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u130-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y el lado izquierdo? Ahí hay más espacio.",
+      "speakerId": "mateo",
+      "resourceId": "setting-130",
+      "marks": [
+        {
+          "text": "el lado",
+          "note": "es.a2.v34.02"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.02"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u130-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео предлагает.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u130-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, muévelo un poco a la izquierda, pero sin tapar el número.",
+      "speakerId": "ines",
+      "resourceId": "setting-130",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u130-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес соглашается с уточнением.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u130-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Así está bien. La superficie de la mesa se ve limpia.",
+      "speakerId": "nikita",
+      "resourceId": "setting-130",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u130-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита проверяет.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u130-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto. Ahora la relación entre el objeto y el número es clara.",
+      "speakerId": "ines",
+      "resourceId": "setting-130",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u130-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес завершает проверку.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Ponla junto al número, en ____ de arriba de la hoja.",
+      "resourceId": "setting-129",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.01"
+      ],
+      "support": {
+        "model": "Ponla junto al número, en la parte de arriba de la hoja.",
+        "translation": "Положи её рядом с номером, в верхней части листа.",
+        "explanation": "часть"
+      },
+      "id": "practice-129-es-a2-v34-01-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.01",
+        "correct": "option-0",
+        "feedback": "часть",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "borde",
+          "target": "practice-129-es-a2-v34-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Ponla junto al número, en ____ de arriba de la hoja.",
+      "resourceId": "setting-129",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.01"
+      ],
+      "support": {
+        "model": "Ponla junto al número, en la parte de arriba de la hoja.",
+        "translation": "Положи её рядом с номером, в верхней части листа.",
+        "explanation": "часть"
+      },
+      "id": "practice-129-es-a2-v34-01-recall",
+      "caption": "Восстановите выражение: «часть»",
+      "exercise": {
+        "skill": "es.a2.v34.01",
+        "correct": "option-0",
+        "feedback": "часть",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "borde",
+          "target": "practice-129-es-a2-v34-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿La muevo un poco hacia ____ derecho?",
+      "resourceId": "setting-129",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.02"
+      ],
+      "support": {
+        "model": "¿La muevo un poco hacia el lado derecho?",
+        "translation": "Мне немного подвинуть её в правую сторону?",
+        "explanation": "сторона"
+      },
+      "id": "practice-129-es-a2-v34-02-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.02",
+        "correct": "option-0",
+        "feedback": "сторона",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "borde",
+          "target": "practice-129-es-a2-v34-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿La muevo un poco hacia ____ derecho?",
+      "resourceId": "setting-129",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.02"
+      ],
+      "support": {
+        "model": "¿La muevo un poco hacia el lado derecho?",
+        "translation": "Мне немного подвинуть её в правую сторону?",
+        "explanation": "сторона"
+      },
+      "id": "practice-129-es-a2-v34-02-recall",
+      "caption": "Восстановите выражение: «сторона»",
+      "exercise": {
+        "skill": "es.a2.v34.02",
+        "correct": "option-0",
+        "feedback": "сторона",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "borde",
+          "target": "practice-129-es-a2-v34-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero no la acerques al ____; deja un poco de espacio.",
+      "resourceId": "setting-129",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.04"
+      ],
+      "support": {
+        "model": "Sí, pero no la acerques al borde; deja un poco de espacio.",
+        "translation": "Да, но не придвигай к краю; оставь немного места.",
+        "explanation": "край"
+      },
+      "id": "practice-129-es-a2-v34-04-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.04",
+        "correct": "option-0",
+        "feedback": "край",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "borde",
+          "target": "practice-129-es-a2-v34-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-04-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero no la acerques al ____; deja un poco de espacio.",
+      "resourceId": "setting-129",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.04"
+      ],
+      "support": {
+        "model": "Sí, pero no la acerques al borde; deja un poco de espacio.",
+        "translation": "Да, но не придвигай к краю; оставь немного места.",
+        "explanation": "край"
+      },
+      "id": "practice-129-es-a2-v34-04-recall",
+      "caption": "Восстановите выражение: «край»",
+      "exercise": {
+        "skill": "es.a2.v34.04",
+        "correct": "option-0",
+        "feedback": "край",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "borde",
+          "target": "practice-129-es-a2-v34-07-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero no la acerques al borde; deja un poco de ____.",
+      "resourceId": "setting-129",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.07"
+      ],
+      "support": {
+        "model": "Sí, pero no la acerques al borde; deja un poco de espacio.",
+        "translation": "Да, но не придвигай к краю; оставь немного места.",
+        "explanation": "пространство; место"
+      },
+      "id": "practice-129-es-a2-v34-07-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.07",
+        "correct": "option-0",
+        "feedback": "пространство; место",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "espacio",
+          "target": "practice-129-es-a2-v34-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-07-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero no la acerques al borde; deja un poco de ____.",
+      "resourceId": "setting-129",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.07"
+      ],
+      "support": {
+        "model": "Sí, pero no la acerques al borde; deja un poco de espacio.",
+        "translation": "Да, но не придвигай к краю; оставь немного места.",
+        "explanation": "пространство; место"
+      },
+      "id": "practice-129-es-a2-v34-07-recall",
+      "caption": "Восстановите выражение: «пространство; место»",
+      "exercise": {
+        "skill": "es.a2.v34.07",
+        "correct": "option-0",
+        "feedback": "пространство; место",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "espacio",
+          "target": "practice-129-es-a2-v34-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Vale. ¿Así está bien? ____ de la mesa es grande.",
+      "resourceId": "setting-129",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.06"
+      ],
+      "support": {
+        "model": "Vale. ¿Así está bien? La superficie de la mesa es grande.",
+        "translation": "Хорошо. Так нормально? Поверхность стола большая.",
+        "explanation": "поверхность"
+      },
+      "id": "practice-129-es-a2-v34-06-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.06",
+        "correct": "option-0",
+        "feedback": "поверхность",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "La superficie",
+          "target": "practice-129-es-a2-v34-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-06-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Vale. ¿Así está bien? ____ de la mesa es grande.",
+      "resourceId": "setting-129",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.06"
+      ],
+      "support": {
+        "model": "Vale. ¿Así está bien? La superficie de la mesa es grande.",
+        "translation": "Хорошо. Так нормально? Поверхность стола большая.",
+        "explanation": "поверхность"
+      },
+      "id": "practice-129-es-a2-v34-06-recall",
+      "caption": "Восстановите выражение: «поверхность»",
+      "exercise": {
+        "skill": "es.a2.v34.06",
+        "correct": "option-0",
+        "feedback": "поверхность",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "La superficie",
+          "target": "practice-129-es-a2-v34-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mejor un poco más al ____, no, espera...",
+      "resourceId": "setting-129",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.08"
+      ],
+      "support": {
+        "model": "Mejor un poco más al centro de la habitación, no, espera...",
+        "translation": "Лучше немного ближе к середине комнаты, нет, подожди...",
+        "explanation": "середина комнаты"
+      },
+      "id": "practice-129-es-a2-v34-08-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.08",
+        "correct": "option-0",
+        "feedback": "середина комнаты",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "centro de la habitación",
+          "target": "practice-129-es-a2-v34-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mejor un poco más al ____, no, espera...",
+      "resourceId": "setting-129",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.08"
+      ],
+      "support": {
+        "model": "Mejor un poco más al centro de la habitación, no, espera...",
+        "translation": "Лучше немного ближе к середине комнаты, нет, подожди...",
+        "explanation": "середина комнаты"
+      },
+      "id": "practice-129-es-a2-v34-08-recall",
+      "caption": "Восстановите выражение: «середина комнаты»",
+      "exercise": {
+        "skill": "es.a2.v34.08",
+        "correct": "option-0",
+        "feedback": "середина комнаты",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "centro de la habitación",
+          "target": "practice-129-es-a2-v34-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Déjala ahí, en ____ de la imagen se verá el número.",
+      "resourceId": "setting-129",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.03"
+      ],
+      "support": {
+        "model": "Déjala ahí, en el fondo de la imagen se verá el número.",
+        "translation": "Оставь её там, на дальнем плане будет виден номер.",
+        "explanation": "дно; дальняя часть"
+      },
+      "id": "practice-129-es-a2-v34-03-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.03",
+        "correct": "option-0",
+        "feedback": "дно; дальняя часть",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "el fondo",
+          "target": "practice-129-es-a2-v34-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Déjala ahí, en ____ de la imagen se verá el número.",
+      "resourceId": "setting-129",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.03"
+      ],
+      "support": {
+        "model": "Déjala ahí, en el fondo de la imagen se verá el número.",
+        "translation": "Оставь её там, на дальнем плане будет виден номер.",
+        "explanation": "дно; дальняя часть"
+      },
+      "id": "practice-129-es-a2-v34-03-recall",
+      "caption": "Восстановите выражение: «дно; дальняя часть»",
+      "exercise": {
+        "skill": "es.a2.v34.03",
+        "correct": "option-0",
+        "feedback": "дно; дальняя часть",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "el fondo",
+          "target": "practice-129-es-a2-v34-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y ____? ¿La incluimos en la foto?",
+      "resourceId": "setting-129",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.05"
+      ],
+      "support": {
+        "model": "¿Y la esquina de la mesa? ¿La incluimos en la foto?",
+        "translation": "А угол стола? Включаем его в фотографию?",
+        "explanation": "угол стола"
+      },
+      "id": "practice-129-es-a2-v34-05-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.05",
+        "correct": "option-0",
+        "feedback": "угол стола",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "la esquina de la mesa",
+          "target": "practice-129-es-a2-v34-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-05-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y ____? ¿La incluimos en la foto?",
+      "resourceId": "setting-129",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.05"
+      ],
+      "support": {
+        "model": "¿Y la esquina de la mesa? ¿La incluimos en la foto?",
+        "translation": "А угол стола? Включаем его в фотографию?",
+        "explanation": "угол стола"
+      },
+      "id": "practice-129-es-a2-v34-05-recall",
+      "caption": "Восстановите выражение: «угол стола»",
+      "exercise": {
+        "skill": "es.a2.v34.05",
+        "correct": "option-0",
+        "feedback": "угол стола",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "la esquina de la mesa",
+          "target": "practice-129-es-a2-v34-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero el objeto debe quedar ____, no detrás.",
+      "resourceId": "setting-129",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.09"
+      ],
+      "support": {
+        "model": "Sí, pero el objeto debe quedar delante, no detrás.",
+        "translation": "Да, но предмет должен быть впереди, не позади.",
+        "explanation": "впереди"
+      },
+      "id": "practice-129-es-a2-v34-09-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.09",
+        "correct": "option-0",
+        "feedback": "впереди",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "delante",
+          "target": "practice-129-es-a2-g16-q2349070b-example",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero el objeto debe quedar ____, no detrás.",
+      "resourceId": "setting-129",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.09"
+      ],
+      "support": {
+        "model": "Sí, pero el objeto debe quedar delante, no detrás.",
+        "translation": "Да, но предмет должен быть впереди, не позади.",
+        "explanation": "впереди"
+      },
+      "id": "practice-129-es-a2-v34-09-recall",
+      "caption": "Восстановите выражение: «впереди»",
+      "exercise": {
+        "skill": "es.a2.v34.09",
+        "correct": "option-0",
+        "feedback": "впереди",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "delante",
+          "target": "practice-129-es-a2-g16-q2349070b-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "el lado",
+          "target": "practice-129-es-a2-v34-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la parte",
+          "target": "practice-129-es-a2-v34-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "practice-129-es-a2-g16-q2349070b-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Quiero verlo.",
+      "caption": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение.",
+      "resourceId": "setting-129",
+      "marks": [
+        {
+          "text": "Quiero verlo.",
+          "note": "es.a2.g16"
+        }
+      ],
+      "introduces": [
+        "es.a2.g16-q2349070b",
+        "es.a2.g16"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-129-es-a2-v34-01-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Утвердительная команда «посмотри на это»",
+      "resourceId": "setting-129",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g16-q2349070b"
+      ],
+      "support": {
+        "model": "Quiero verlo.",
+        "translation": "Я хочу его увидеть.",
+        "explanation": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение."
+      },
+      "id": "practice-129-es-a2-g16-q2349070b-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g16-q2349070b",
+        "correct": "option-1",
+        "feedback": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g16-q2349070b"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "mira lo",
+          "target": "practice-129-es-a2-g16-q2349070b-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "míralo",
+          "target": "u129-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "lo mira",
+          "target": "practice-129-es-a2-g16-q2349070b-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-130",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Инес письменное подтверждение того, что брелок стоит рядом с номером и номер не закрыт.",
+      "resourceId": "setting-130",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-130",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g16",
+        "kind": "grammar",
+        "title": "Местоимения при imperativo, infinitivo и gerundio",
+        "meaning": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение.",
+        "example": "Quiero verlo."
+      },
+      {
+        "key": "es.a2.v34.01",
+        "kind": "word",
+        "title": "la parte",
+        "meaning": "часть",
+        "example": "Sí, pero ahora mira la parte de arriba de la hoja."
+      },
+      {
+        "key": "es.a2.v34.02",
+        "kind": "word",
+        "title": "el lado",
+        "meaning": "сторона",
+        "example": "¿Y el lado izquierdo? Ahí hay más espacio."
+      },
+      {
+        "key": "es.a2.v34.03",
+        "kind": "word",
+        "title": "el fondo",
+        "meaning": "дно; дальняя часть",
+        "example": "En el borde no; un poco hacia el fondo, para que se vea bien."
+      },
+      {
+        "key": "es.a2.v34.04",
+        "kind": "word",
+        "title": "el borde",
+        "meaning": "край",
+        "example": "Ya está. ¿Lo dejo en el borde o más al centro?"
+      },
+      {
+        "key": "es.a2.v34.05",
+        "kind": "word",
+        "title": "la esquina de la mesa",
+        "meaning": "угол стола",
+        "example": "¿Y la esquina de la mesa? ¿La incluimos en la foto?"
+      },
+      {
+        "key": "es.a2.v34.06",
+        "kind": "word",
+        "title": "la superficie",
+        "meaning": "поверхность",
+        "example": "Vale. ¿Así está bien? La superficie de la mesa es grande."
+      },
+      {
+        "key": "es.a2.v34.07",
+        "kind": "word",
+        "title": "el espacio",
+        "meaning": "пространство; место",
+        "example": "Sí, pero no la acerques al borde; deja un poco de espacio."
+      },
+      {
+        "key": "es.a2.v34.08",
+        "kind": "word",
+        "title": "el centro de la habitación",
+        "meaning": "середина комнаты",
+        "example": "Mejor un poco más al centro de la habitación, no, espera..."
+      },
+      {
+        "key": "es.a2.v34.09",
+        "kind": "word",
+        "title": "delante",
+        "meaning": "впереди",
+        "example": "Sí, pero el objeto debe quedar delante, no detrás."
+      },
+      {
+        "key": "es.a2.g16-q2349070b",
+        "kind": "grammar",
+        "title": "Местоимения при imperativo, infinitivo и gerundio",
+        "meaning": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение.",
+        "example": "Quiero verlo."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-130",
+    "openings": [
+      "Nikita, ¿puedes escribirme que el llavero está bien puesto?",
+      "Nikita, ¿puedes escribirme que el llavero está bien puesto?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Ни одной лишней вещи». Запись: Objeto personal: llavero / Objeto + número. Подтверждённый ответ: Опись должна точно отличать коллекцию от личных вещей. Затем: Видимая связь конкретного предмета с его номером и положением.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Инес письменное подтверждение того, что брелок стоит рядом с номером и номер не закрыт.",
+    "reply": "Gracias. Así lo tengo por escrito.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "es.a2.choice-112",
+      "es.a2.choice-113",
+      "es.a2.choice-114",
+      "es.a2.choice-115",
+      "es.a2.choice-116",
+      "es.a2.choice-117",
+      "es.a2.choice-118",
+      "es.a2.choice-119",
+      "es.a2.choice-120",
+      "es.a2.choice-121",
+      "es.a2.choice-122",
+      "es.a2.choice-123",
+      "es.a2.choice-124",
+      "es.a2.choice-125",
+      "es.a2.choice-126",
+      "es.a2.choice-127",
+      "es.a2.choice-128",
+      "story.route-f",
+      "es.a2.choice-129"
+    ],
+    "exportFlags": [
+      "es.a2.choice-129",
+      "story.route-f",
+      "es.a2.choice-130"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v34.01",
+        "prompt": "Ponla junto al número, en ____ de arriba de la hoja.",
+        "answer": "la parte",
+        "wrong": [
+          "borde",
+          "el lado"
+        ],
+        "feedback": "часть",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.02",
+        "prompt": "¿La muevo un poco hacia ____ derecho?",
+        "answer": "el lado",
+        "wrong": [
+          "la parte",
+          "borde"
+        ],
+        "feedback": "сторона",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.04",
+        "prompt": "Sí, pero no la acerques al ____; deja un poco de espacio.",
+        "answer": "borde",
+        "wrong": [
+          "la parte",
+          "el lado"
+        ],
+        "feedback": "край",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.07",
+        "prompt": "Sí, pero no la acerques al borde; deja un poco de ____.",
+        "answer": "espacio",
+        "wrong": [
+          "la parte",
+          "el lado"
+        ],
+        "feedback": "пространство; место",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.06",
+        "prompt": "Vale. ¿Así está bien? ____ de la mesa es grande.",
+        "answer": "La superficie",
+        "wrong": [
+          "el lado",
+          "la parte"
+        ],
+        "feedback": "поверхность",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.08",
+        "prompt": "Mejor un poco más al ____, no, espera...",
+        "answer": "centro de la habitación",
+        "wrong": [
+          "el lado",
+          "la parte"
+        ],
+        "feedback": "середина комнаты",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.03",
+        "prompt": "Déjala ahí, en ____ de la imagen se verá el número.",
+        "answer": "el fondo",
+        "wrong": [
+          "la parte",
+          "el lado"
+        ],
+        "feedback": "дно; дальняя часть",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.05",
+        "prompt": "¿Y ____? ¿La incluimos en la foto?",
+        "answer": "la esquina de la mesa",
+        "wrong": [
+          "el lado",
+          "la parte"
+        ],
+        "feedback": "угол стола",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.09",
+        "prompt": "Sí, pero el objeto debe quedar ____, no detrás.",
+        "answer": "delante",
+        "wrong": [
+          "el lado",
+          "la parte"
+        ],
+        "feedback": "впереди",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g16-q2349070b",
+        "prompt": "Утвердительная команда «посмотри на это»\n____",
+        "answer": "míralo",
+        "wrong": [
+          "mira lo",
+          "lo mira"
+        ],
+        "feedback": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 101 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g16",
+        "title": "Местоимения при imperativo, infinitivo и gerundio",
+        "overview": "В испанском местоимение-дополнение может стоять после глагола (присоединённое) или перед ним (отделённое). Выбор зависит от формы глагола: утвердительный imperativo, инфинитив и герундий допускают присоединение; личная форма глагола в настоящем или прошедшем требует отдельного местоимения перед глаголом.",
+        "sections": [
+          {
+            "title": "Три позиции местоимения",
+            "paragraphs": [
+              "При утвердительном imperativo местоимение присоединяется к глаголу: míralo, dame, ábrela. При инфинитиве возможны оба варианта: quiero verlo и lo quiero ver. При герундии тоже оба: estoy leyéndolo и lo estoy leyendo.",
+              "При обычной личной форме (настоящее, прошедшее) местоимение стоит отдельно перед глаголом: Lo veo, Lo vi. Нельзя сказать veolo или víolo.",
+              "Присоединение меняет ударение, поэтому часто появляется графический акцент: mira → míralo, leyendo → leyéndolo, dar → dámelo."
+            ],
+            "examples": [
+              {
+                "en": "Míralo, está en la mesa.",
+                "ru": "Посмотри на него, он на столе.",
+                "explanation": "Утвердительный imperativo: местоимение присоединено, появился акцент."
+              },
+              {
+                "en": "Quiero verlo esta tarde.",
+                "ru": "Я хочу посмотреть его сегодня вечером.",
+                "explanation": "Инфинитив + присоединённое местоимение."
+              },
+              {
+                "en": "Lo quiero ver esta tarde.",
+                "ru": "Я хочу посмотреть его сегодня вечером.",
+                "explanation": "Тот же смысл, но местоимение перед личной формой quiero."
+              },
+              {
+                "en": "Estoy leyéndolo ahora.",
+                "ru": "Я сейчас его читаю.",
+                "explanation": "Герундий + присоединённое местоимение, акцент на leyéndolo."
+              },
+              {
+                "en": "Lo estoy leyendo ahora.",
+                "ru": "Я сейчас его читаю.",
+                "explanation": "Местоимение перед личной формой estoy."
+              },
+              {
+                "en": "Dámelo, por favor.",
+                "ru": "Дай мне это, пожалуйста.",
+                "explanation": "Два местоимения присоединяются к imperativo: da + me + lo."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Форма глагола",
+                "Позиция местоимения",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "imperativo утвердительный",
+                  "присоединено",
+                  "míralo"
+                ],
+                [
+                  "infinitivo",
+                  "присоединено или отдельно",
+                  "verlo / lo ver"
+                ],
+                [
+                  "gerundio",
+                  "присоединено или отдельно",
+                  "leyéndolo / lo leyendo"
+                ],
+                [
+                  "личная форма (presente, pasado)",
+                  "только отдельно",
+                  "lo veo, lo vi"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Акцент и порядок местоимений",
+            "paragraphs": [
+              "При присоединении одного местоимения ударение может сместиться, и тогда ставится графический акцент: mira → míralo, abre → ábrela, leyendo → leyéndolo. Если ударение не меняется, акцент не нужен: da → dame, pon → ponlo.",
+              "При двух местоимениях порядок фиксирован: сначала косвенное (me, te, le, nos, os, les), затем прямое (lo, la, los, las). В присоединённой форме: dámelo, tráemela.",
+              "В Испании к группе обращаются через vosotros: sentaos, miraos. В Латинской Америке — через ustedes: siéntense, mírense."
+            ],
+            "examples": [
+              {
+                "en": "Ábrela despacio.",
+                "ru": "Открой её медленно.",
+                "explanation": "Abre + la = ábrela; акцент сохраняет ударение."
+              },
+              {
+                "en": "Ponlo en la mesa.",
+                "ru": "Положи это на стол.",
+                "explanation": "Pon + lo = ponlo; ударение не меняется, акцент не нужен."
+              },
+              {
+                "en": "Tráemela mañana.",
+                "ru": "Принеси мне её завтра.",
+                "explanation": "Два местоимения: me + la присоединяются к trae."
+              },
+              {
+                "en": "Siéntense, por favor.",
+                "ru": "Садитесь, пожалуйста.",
+                "explanation": "Ustedes + возвратное se: siéntense (Латинская Америка / вежливо)."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Глагол",
+                "+ местоимение",
+                "Результат"
+              ],
+              "rows": [
+                [
+                  "mira",
+                  "lo",
+                  "míralo"
+                ],
+                [
+                  "da",
+                  "me",
+                  "dame"
+                ],
+                [
+                  "abre",
+                  "la",
+                  "ábrela"
+                ],
+                [
+                  "leyendo",
+                  "lo",
+                  "leyéndolo"
+                ],
+                [
+                  "da",
+                  "me + lo",
+                  "dámelo"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Ограничения и контексты",
+            "paragraphs": [
+              "Личная форма глагола сама не принимает местоимение на конец. Нельзя сказать veolo, quierolo, estoylo. Только lo veo, lo quiero, lo estoy.",
+              "При отрицательном imperativo местоимение стоит отдельно перед глаголом: no lo mires. На A2 отрицательный imperativo заменяется вежливой просьбой, но если он встречается, местоимение идёт перед глаголом.",
+              "В разговорной речи Испании при инфинитиве и герундии чаще выбирают присоединённую форму (verlo, leyéndolo), в Латинской Америке — отделённую (lo ver, lo leyendo). Оба варианта нормативны."
+            ],
+            "examples": [
+              {
+                "en": "No lo mires así.",
+                "ru": "Не смотри на него так.",
+                "explanation": "Отрицательный imperativo: местоимение перед глаголом."
+              },
+              {
+                "en": "Quiero comprarlo mañana.",
+                "ru": "Я хочу купить это завтра.",
+                "explanation": "Присоединённая форма при инфинитиве."
+              },
+              {
+                "en": "Lo quiero comprar mañana.",
+                "ru": "Я хочу купить это завтра.",
+                "explanation": "Отделённая форма при инфинитиве; оба варианта верны."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Ошибка",
+                "Правильно",
+                "Почему"
+              ],
+              "rows": [
+                [
+                  "Veolo.",
+                  "Lo veo.",
+                  "Личная форма не принимает местоимение на конец."
+                ],
+                [
+                  "Quierolo.",
+                  "Lo quiero.",
+                  "То же правило для presente."
+                ],
+                [
+                  "Mira lo.",
+                  "Míralo.",
+                  "В утвердительном imperativo местоимение присоединяется."
+                ]
+              ]
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Veolo.",
+            "right": "Lo veo.",
+            "explanation": "При личной форме глагола местоимение стоит отдельно перед глаголом."
+          },
+          {
+            "wrong": "Mira lo.",
+            "right": "Míralo.",
+            "explanation": "В утвердительном imperativo местоимение присоединяется к глаголу и появляется акцент."
+          },
+          {
+            "wrong": "Dalo me.",
+            "right": "Dámelo.",
+            "explanation": "Порядок местоимений фиксирован: сначала косвенное me, затем прямое lo; в imperativo они присоединяются."
+          }
+        ],
+        "recap": [
+          "Утвердительный imperativo: местоимение присоединяется (míralo, dame, ábrela).",
+          "Инфинитив и герундий: присоединённая или отделённая форма (verlo / lo ver; leyéndolo / lo leyendo).",
+          "Личная форма presente/pasado: только отдельное местоимение перед глаголом (lo veo).",
+          "Присоединение может менять ударение — ставится графический акцент.",
+          "При двух местоимениях порядок: косвенное + прямое (dámelo)."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Nikita, ¿puedes escribirme que el llavero está bien puesto?",
+        "translation": "Никита, можешь написать мне, что брелок стоит правильно?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-101-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Инес письменное подтверждение того, что брелок стоит рядом с номером и номер не закрыт.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, claro. El llavero está junto al número y no lo tapa.",
+              "translation": "Да, конечно. Брелок рядом с номером и не закрывает его.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Gracias. Así lo tengo por escrito.",
+                  "translation": "Спасибо. Так у меня есть это письменно."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Vale, lo escribo: el llavero está al lado del número, un poco hacia el fondo.",
+              "translation": "Хорошо, пишу: брелок рядом с номером, немного к дальнему плану.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto, ya está claro.",
+                  "translation": "Отлично, теперь ясно."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, hasta luego.",
+              "translation": "Спасибо, до встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, hasta luego.",
+                  "translation": "Спасибо, до встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Никита, можешь написать мне, что брелок стоит правильно?",
+        "Никита, можешь написать мне, что брелок стоит правильно?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, claro. El llavero está junto al número y no lo tapa.",
+          "translation": "Да, конечно. Брелок рядом с номером и не закрывает его."
+        },
+        {
+          "text": "Vale, lo escribo: el llavero está al lado del número, un poco hacia el fondo.",
+          "translation": "Хорошо, пишу: брелок рядом с номером, немного к дальнему плану."
+        }
+      ],
+      "patterns": [
+        "Sí, claro. El llavero está junto al número y no lo tapa.",
+        "Vale, lo escribo: el llavero está al lado del número, un poco hacia el fondo.",
+        "Ponla junto al número, en la parte de arriba de la hoja.",
+        "¿La muevo un poco hacia el lado derecho?",
+        "Sí, pero no la acerques al borde; deja un poco de espacio.",
+        "Vale. ¿Así está bien? La superficie de la mesa es grande.",
+        "Mejor un poco más al centro de la habitación, no, espera...",
+        "Déjala ahí, en el fondo de la imagen se verá el número.",
+        "¿Y la esquina de la mesa? ¿La incluimos en la foto?",
+        "Sí, pero el objeto debe quedar delante, no detrás.",
+        "Entendido. Lo pongo delante y un poco a la izquierda.",
+        "Perfecto. Ahora la parte de abajo del número no se ve; súbela un poco.",
+        "Ya está. ¿Quieres que lo mire desde otro lado?",
+        "No hace falta. Así la relación entre el objeto y el número es clara.",
+        "Este no es ningún tesoro, es solo un llavero.",
+        "Ya lo sé. Pero tenemos que revisar la lista otra vez.",
+        "Y una barca para mí, ¿te acuerdas?",
+        "Sí, pero ahora mira la parte de arriba de la hoja.",
+        "Vale, aquí está el número. ¿Pongo el llavero al lado?",
+        "Ponla junto al número, como en la otra foto."
+      ]
+    }
+  }
+}

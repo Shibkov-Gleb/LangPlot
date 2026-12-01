@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-111",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Повторение: «Откуда и куда»",
+    "status": "draft",
+    "description": "Золотой груз · урок 111"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "cargo",
+      "path": "assets/spanish/cargo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-16a5538b236c17cd5593f227",
+      "path": "assets/voices/es-a1/16a5538b236c17cd5593f227.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e2045b6260522a1f238293ed",
+      "path": "assets/voices/es-a1/e2045b6260522a1f238293ed.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-19670502e410e0d4390e00ad",
+      "path": "assets/voices/es-a1/19670502e410e0d4390e00ad.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c3d97ea79b096a9085862b03",
+      "path": "assets/voices/es-a1/c3d97ea79b096a9085862b03.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-00334b2d869076a957c52c56",
+      "path": "assets/voices/es-a1/00334b2d869076a957c52c56.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a1822d961b8e5b96b74b82b7",
+      "path": "assets/voices/es-a1/a1822d961b8e5b96b74b82b7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c95e270a05d46f3634a100dc",
+      "path": "assets/voices/es-a1/c95e270a05d46f3634a100dc.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8bb9656047029d924ad53bc7",
+      "path": "assets/voices/es-a1/8bb9656047029d924ad53bc7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4ed3949a73dc482a2770c52e",
+      "path": "assets/voices/es-a1/4ed3949a73dc482a2770c52e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-85810811f5c2eeb64c761eda",
+      "path": "assets/voices/es-a1/85810811f5c2eeb64c761eda.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-88337396252df0f8d372f4be",
+      "path": "assets/voices/es-a1/88337396252df0f8d372f4be.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g24",
+      "description": "Ir — двигаться к другому месту, venir — к месту говорящего или согласованной точке встречи. Voy/vas/va/vamos/vais/van; vengo/vienes/viene/venimos/venís/vienen. A вводит направление, de — откуда. Используем настоящее для текущего маршрута, не конструкцию будущего ir a + infinitivo."
+    },
+    {
+      "id": "es.a1.v21.01",
+      "description": "автобус"
+    },
+    {
+      "id": "es.a1.v21.02",
+      "description": "поезд"
+    },
+    {
+      "id": "es.a1.v21.03",
+      "description": "метро"
+    },
+    {
+      "id": "es.a1.v21.04",
+      "description": "трамвай"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Телефон лежит экраном вниз. Сначала звучат знакомые голоса, затем открывается текст. Никита отмечает не всё подряд, а детали, от которых зависит смысл сообщения. Материалы этой сверки: «Откуда и куда» и «Билет в одну сторону». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-110",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-110",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-110",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-110",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Solo ida.».",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Ida y vuelta.».",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vengo de Sevilla.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-16a5538b236c17cd5593f227"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vamos juntos.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-e2045b6260522a1f238293ed"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Un billete a Cádiz, por favor.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-19670502e410e0d4390e00ad"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yo también.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-c3d97ea79b096a9085862b03"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "De Sevilla / Al puerto / Sevilla → Cádiz",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-00334b2d869076a957c52c56",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el autobús",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "el autobús",
+          "note": "es.a1.v21.01"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-a1822d961b8e5b96b74b82b7",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «автобус»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-correct",
+          "label": "el autobús",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "el tren",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "el metro",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v21.01"
+      ],
+      "exercise": {
+        "skill": "es.a1.v21.01",
+        "correct": "word-task-0-correct",
+        "feedback": "el autobús — автобус. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el tren",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "el tren",
+          "note": "es.a1.v21.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-c95e270a05d46f3634a100dc",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «поезд»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-correct",
+          "label": "el tren",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "el autobús",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "el metro",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v21.02"
+      ],
+      "exercise": {
+        "skill": "es.a1.v21.02",
+        "correct": "word-task-1-correct",
+        "feedback": "el tren — поезд. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el metro",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "el metro",
+          "note": "es.a1.v21.03"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-8bb9656047029d924ad53bc7",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «метро»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-correct",
+          "label": "el metro",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "el autobús",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "el tren",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v21.03"
+      ],
+      "exercise": {
+        "skill": "es.a1.v21.03",
+        "correct": "word-task-2-correct",
+        "feedback": "el metro — метро. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el tranvía",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "el tranvía",
+          "note": "es.a1.v21.04"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-4ed3949a73dc482a2770c52e",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «трамвай»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-correct",
+          "label": "el tranvía",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "el autobús",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "el tren",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v21.04"
+      ],
+      "exercise": {
+        "skill": "es.a1.v21.04",
+        "correct": "word-task-3-correct",
+        "feedback": "el tranvía — трамвай. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Направление к гостинице",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "Направление к гостинице",
+          "note": "es.a1.g24"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "Voy de hotel",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "Voy al hotel",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "Vengo el hotel",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a1.g24"
+      ],
+      "exercise": {
+        "skill": "es.a1.g24",
+        "correct": "grammar-correct",
+        "feedback": "Voy al hotel. Нужны a и el, вместе al. Откуда — отдельная модель: vengo del hotel.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Voy al hotel.",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "Voy al hotel.",
+          "note": "es.a1.g24"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-85810811f5c2eeb64c761eda",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Inés viene de la estación.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-88337396252df0f8d372f4be",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Какой предлог задаёт направление к цели? Затем: Что означает solo ida?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "A; с el получается al. Затем: Поездку только в одну сторону.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Primero, este papel.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a1.choice-111": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "decision-1",
+          "label": "Primero, esta voz.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a1.choice-111": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g24",
+        "kind": "grammar",
+        "title": "Ir/venir с направлением и происхождением",
+        "meaning": "Ir — двигаться к другому месту, venir — к месту говорящего или согласованной точке встречи. Voy/vas/va/vamos/vais/van; vengo/vienes/viene/venimos/venís/vienen. A вводит направление, de — откуда. Используем настоящее для текущего маршрута, не конструкцию будущего ir a + infinitivo.",
+        "example": "Voy al hotel."
+      },
+      {
+        "key": "es.a1.v21.01",
+        "kind": "word",
+        "title": "el autobús",
+        "meaning": "автобус"
+      },
+      {
+        "key": "es.a1.v21.02",
+        "kind": "word",
+        "title": "el tren",
+        "meaning": "поезд"
+      },
+      {
+        "key": "es.a1.v21.03",
+        "kind": "word",
+        "title": "el metro",
+        "meaning": "метро"
+      },
+      {
+        "key": "es.a1.v21.04",
+        "kind": "word",
+        "title": "el tranvía",
+        "meaning": "трамвай"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-111",
+    "openings": [
+      "¿Qué dice la nota?",
+      "¿Qué dice la nota?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Откуда и куда». Запись: De Sevilla / Al puerto / Sevilla → Cádiz. Подтверждённый ответ: A; с el получается al. Затем: Поездку только в одну сторону.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. ¿Otra pregunta?",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "es.a1.choice-6",
+      "es.a1.choice-7",
+      "es.a1.choice-8",
+      "es.a1.choice-9",
+      "es.a1.choice-10",
+      "es.a1.choice-11",
+      "es.a1.choice-12",
+      "es.a1.choice-13",
+      "es.a1.choice-14",
+      "es.a1.choice-15",
+      "es.a1.choice-16",
+      "es.a1.choice-17",
+      "es.a1.choice-18",
+      "es.a1.choice-19",
+      "es.a1.choice-20",
+      "es.a1.choice-21",
+      "es.a1.choice-22",
+      "es.a1.choice-23",
+      "es.a1.choice-24",
+      "es.a1.choice-25",
+      "es.a1.choice-26",
+      "es.a1.choice-27",
+      "es.a1.choice-28",
+      "es.a1.choice-29",
+      "es.a1.choice-30",
+      "es.a1.choice-31",
+      "es.a1.choice-32",
+      "es.a1.choice-33",
+      "es.a1.choice-34",
+      "es.a1.choice-35",
+      "es.a1.choice-36",
+      "es.a1.choice-37",
+      "es.a1.choice-38",
+      "es.a1.choice-39",
+      "es.a1.choice-40",
+      "es.a1.choice-41",
+      "es.a1.choice-42",
+      "es.a1.choice-43",
+      "es.a1.choice-44",
+      "es.a1.choice-45",
+      "es.a1.choice-46",
+      "es.a1.choice-47",
+      "es.a1.choice-48",
+      "es.a1.choice-49",
+      "es.a1.choice-50",
+      "es.a1.choice-51",
+      "es.a1.choice-52",
+      "es.a1.choice-53",
+      "es.a1.choice-54",
+      "es.a1.choice-55",
+      "es.a1.choice-56",
+      "es.a1.choice-57",
+      "es.a1.choice-58",
+      "es.a1.choice-59",
+      "es.a1.choice-60",
+      "es.a1.choice-61",
+      "es.a1.choice-62",
+      "es.a1.choice-63",
+      "es.a1.choice-64",
+      "es.a1.choice-65",
+      "es.a1.choice-66",
+      "es.a1.choice-67",
+      "es.a1.choice-68",
+      "es.a1.choice-69",
+      "es.a1.choice-70",
+      "es.a1.choice-71",
+      "es.a1.choice-72",
+      "es.a1.choice-73",
+      "es.a1.choice-74",
+      "es.a1.choice-75",
+      "es.a1.choice-76",
+      "es.a1.choice-77",
+      "es.a1.choice-78",
+      "es.a1.choice-79",
+      "es.a1.choice-80",
+      "es.a1.choice-81",
+      "es.a1.choice-82",
+      "es.a1.choice-83",
+      "es.a1.choice-84",
+      "es.a1.choice-85",
+      "es.a1.choice-86",
+      "es.a1.choice-87",
+      "es.a1.choice-88",
+      "es.a1.choice-89",
+      "es.a1.choice-90",
+      "es.a1.choice-91",
+      "es.a1.choice-92",
+      "es.a1.choice-93",
+      "es.a1.choice-94",
+      "es.a1.choice-95",
+      "es.a1.choice-96",
+      "es.a1.choice-97",
+      "es.a1.choice-98",
+      "es.a1.choice-99",
+      "es.a1.choice-100",
+      "es.a1.choice-101",
+      "es.a1.choice-102",
+      "es.a1.choice-103",
+      "es.a1.choice-104",
+      "es.a1.choice-105",
+      "es.a1.choice-106",
+      "es.a1.choice-107",
+      "es.a1.choice-108",
+      "es.a1.choice-109",
+      "es.a1.choice-110",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 111 завершён"
+    }
+  }
+}

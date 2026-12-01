@@ -1,0 +1,1142 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.b1.b1-186",
+    "version": "1.0.0",
+    "title": "Машина у верхних ворот",
+    "language": "en",
+    "level": "B1",
+    "status": "draft",
+    "description": "Между остановками · Урок 186"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "ed",
+      "name": "Эд",
+      "knownFacts": []
+    },
+    {
+      "id": "lev",
+      "name": "Лев",
+      "knownFacts": []
+    },
+    {
+      "id": "rosa",
+      "name": "Роза",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-aee186e8e2fd358a2b2f9e32",
+      "path": "assets/voices/en-b1/aee186e8e2fd358a2b2f9e32.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "school",
+      "path": "assets/season/hall.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-cedfd0e140f7b017c0298012",
+      "path": "assets/voices/en-b1/cedfd0e140f7b017c0298012.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c9f72d325349c28b925fc5de",
+      "path": "assets/voices/en-b1/c9f72d325349c28b925fc5de.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7a236e69b496079c9b6959cd",
+      "path": "assets/voices/en-b1/7a236e69b496079c9b6959cd.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-799c5df3d74d49ceeb0dc6fc",
+      "path": "assets/voices/en-b1/799c5df3d74d49ceeb0dc6fc.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3e556720067dff12fd9fb690",
+      "path": "assets/voices/en-b1/3e556720067dff12fd9fb690.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3e338656381c31240e0f64bc",
+      "path": "assets/voices/en-b1/3e338656381c31240e0f64bc.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d28d549941ad49a92d1c711d",
+      "path": "assets/voices/en-b1/d28d549941ad49a92d1c711d.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "b1.g16",
+      "description": "Несбывшееся прошлое"
+    },
+    {
+      "id": "b1.v21.06",
+      "description": "emergency"
+    },
+    {
+      "id": "b1.v21.07",
+      "description": "ambulance"
+    },
+    {
+      "id": "b1.v21.08",
+      "description": "examination"
+    },
+    {
+      "id": "b1.v21.09",
+      "description": "treatment"
+    },
+    {
+      "id": "b1.v20.24",
+      "description": "get enough sleep"
+    },
+    {
+      "id": "b1.v20.25",
+      "description": "I've had a cough for three days."
+    },
+    {
+      "id": "b1.v20.26",
+      "description": "I feel dizzy when I stand up."
+    },
+    {
+      "id": "b1.v20.27",
+      "description": "I try to stay physically active."
+    },
+    {
+      "id": "b1.v20.28",
+      "description": "I need a few days to recover."
+    },
+    {
+      "id": "b1.v19.20",
+      "description": "fully booked"
+    },
+    {
+      "id": "b1.v19.21",
+      "description": "cancel"
+    },
+    {
+      "id": "b1.v19.22",
+      "description": "confirm"
+    },
+    {
+      "id": "b1.v19.23",
+      "description": "extend a stay"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Машина помощи останавливается у верхних ворот, где подъезд ещё открыт. Эд помогает водителю развернуться, затем сам отходит: он помнит собственные провалы и не хочет решать всё в одиночку. Лев передаёт Розе список согласившихся на осмотр. Решения о лечении остаются у медицинских работников.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Прослушайте диалог без текста. Назовите, кто предлагает действие и кто ограничивает его. Проверьте по репликам."
+    },
+    {
+      "id": "line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "I’ll keep the gate clear while you work.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-6",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lev",
+      "voiceId": "voice-aee186e8e2fd358a2b2f9e32"
+    },
+    {
+      "id": "line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "We’ll decide what treatment they need after the examination.",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "examination",
+          "note": "b1.v21.08"
+        },
+        {
+          "text": "treatment",
+          "note": "b1.v21.09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-5",
+          "label": "Далее",
+          "target": "line-6",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "rosa",
+      "voiceId": "voice-cedfd0e140f7b017c0298012"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "And the others?",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "line-5",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ed",
+      "voiceId": "voice-c9f72d325349c28b925fc5de"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No. Some people need an examination here.",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "examination",
+          "note": "b1.v21.08"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "rosa",
+      "voiceId": "voice-7a236e69b496079c9b6959cd"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Is this an emergency for everyone?",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "emergency",
+          "note": "b1.v21.06"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lev",
+      "voiceId": "voice-799c5df3d74d49ceeb0dc6fc"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "The ambulance can turn here.",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "ambulance",
+          "note": "b1.v21.07"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ed",
+      "voiceId": "voice-3e556720067dff12fd9fb690",
+      "caption": "Прослушайте диалог без текста. Назовите, кто предлагает действие и кто ограничивает его. Проверьте по репликам."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "She would have ____ if we had asked.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "help",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "helping",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "helped",
+          "target": "words",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Несбывшееся прошлое»",
+      "objectiveIds": [
+        "b1.g16"
+      ],
+      "exercise": {
+        "skill": "b1.g16",
+        "correct": "answer-2",
+        "feedback": "Знакомство с Third Conditional: if + had + причастие, would have + причастие.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "emergency\nambulance\nexamination\ntreatment",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "emergency",
+          "note": "b1.v21.06"
+        },
+        {
+          "text": "ambulance",
+          "note": "b1.v21.07"
+        },
+        {
+          "text": "examination",
+          "note": "b1.v21.08"
+        },
+        {
+          "text": "treatment",
+          "note": "b1.v21.09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "examination",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "treatment",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "emergency",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: неотложный случай",
+      "objectiveIds": [
+        "b1.v21.06"
+      ],
+      "exercise": {
+        "skill": "b1.v21.06",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 13
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "operation",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "ambulance",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "treatment",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: машина скорой помощи",
+      "objectiveIds": [
+        "b1.v21.07"
+      ],
+      "exercise": {
+        "skill": "b1.v21.07",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 13
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "examination",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "operation",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "prescription",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: медицинский осмотр; обследование",
+      "objectiveIds": [
+        "b1.v21.08"
+      ],
+      "exercise": {
+        "skill": "b1.v21.08",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 13
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "prescription",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "tablet",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "treatment",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: лечение",
+      "objectiveIds": [
+        "b1.v21.09"
+      ],
+      "exercise": {
+        "skill": "b1.v21.09",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 13
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I try to stay physically active.",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "get enough sleep",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I feel dizzy when I stand up.",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: достаточно спать",
+      "objectiveIds": [
+        "b1.v20.24"
+      ],
+      "exercise": {
+        "skill": "b1.v20.24",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 5,
+        "total": 13
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I've had a cough for three days.",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I try to stay physically active.",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I need a few days to recover.",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Я кашляю уже три дня.",
+      "objectiveIds": [
+        "b1.v20.25"
+      ],
+      "exercise": {
+        "skill": "b1.v20.25",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 13
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I need a few days to recover.",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "health",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I feel dizzy when I stand up.",
+          "target": "word-8",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Когда я встаю, у меня кружится голова.",
+      "objectiveIds": [
+        "b1.v20.26"
+      ],
+      "exercise": {
+        "skill": "b1.v20.26",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 13
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "fitness",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I try to stay physically active.",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "health",
+          "target": "word-8",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Я стараюсь сохранять физическую активность.",
+      "objectiveIds": [
+        "b1.v20.27"
+      ],
+      "exercise": {
+        "skill": "b1.v20.27",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 13
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I need a few days to recover.",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "fitness",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "condition (physical)",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Мне нужно несколько дней, чтобы восстановиться.",
+      "objectiveIds": [
+        "b1.v20.28"
+      ],
+      "exercise": {
+        "skill": "b1.v20.28",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 13
+      }
+    },
+    {
+      "id": "word-10",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "confirm",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "extend a stay",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "fully booked",
+          "target": "word-11",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: полностью забронированный",
+      "objectiveIds": [
+        "b1.v19.20"
+      ],
+      "exercise": {
+        "skill": "b1.v19.20",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 10,
+        "total": 13
+      }
+    },
+    {
+      "id": "word-11",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "report a loss",
+          "target": "word-11",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "cancel",
+          "target": "word-12",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "extend a stay",
+          "target": "word-11",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: отменять бронирование",
+      "objectiveIds": [
+        "b1.v19.21"
+      ],
+      "exercise": {
+        "skill": "b1.v19.21",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 11,
+        "total": 13
+      }
+    },
+    {
+      "id": "word-12",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "confirm",
+          "target": "word-13",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "report a loss",
+          "target": "word-12",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I'd like to change my booking.",
+          "target": "word-12",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: подтверждать",
+      "objectiveIds": [
+        "b1.v19.22"
+      ],
+      "exercise": {
+        "skill": "b1.v19.22",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 12,
+        "total": 13
+      }
+    },
+    {
+      "id": "word-13",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I'd like to change my booking.",
+          "target": "word-13",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "The room is different from the description.",
+          "target": "word-13",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "extend a stay",
+          "target": "your-answer",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: продлить пребывание",
+      "objectiveIds": [
+        "b1.v19.23"
+      ],
+      "exercise": {
+        "skill": "b1.v19.23",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 13,
+        "total": 13
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Сообщите, где находится транспорт и что уже решено, не заявляя, что всем нужна госпитализация.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "The ambulance is at the upper gate. Some people can be examined at the school.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Use the open path by the wall.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ed",
+      "voiceId": "voice-3e338656381c31240e0f64bc"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bring only the names of people who agreed.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ed",
+      "voiceId": "voice-d28d549941ad49a92d1c711d"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Лев?",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "I’ll keep people away from the turning space.",
+          "target": "response-0",
+          "setFlags": {
+            "b1.decision.186": true
+          },
+          "journalEntry": "Проезд у верхней школы остаётся свободным."
+        },
+        {
+          "id": "choose-b",
+          "label": "I’ll bring the list to Rose.",
+          "target": "response-1",
+          "setFlags": {
+            "b1.decision.186": false
+          },
+          "journalEntry": "Роза получает актуальный список; частные сведения не выкрикивают во двор."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ed"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "После осмотра несколько человек получают назначения; Джо помогает не перепутать личные пакеты.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "b1.g16",
+        "kind": "grammar",
+        "title": "Несбывшееся прошлое",
+        "meaning": "Знакомство с Third Conditional: if + had + причастие, would have + причастие. Это предположение о прошлом, которое уже нельзя изменить.",
+        "example": "She would have helped if we had asked."
+      },
+      {
+        "key": "b1.v21.06",
+        "kind": "word",
+        "title": "emergency",
+        "meaning": "неотложный случай"
+      },
+      {
+        "key": "b1.v21.07",
+        "kind": "word",
+        "title": "ambulance",
+        "meaning": "машина скорой помощи"
+      },
+      {
+        "key": "b1.v21.08",
+        "kind": "word",
+        "title": "examination",
+        "meaning": "медицинский осмотр; обследование"
+      },
+      {
+        "key": "b1.v21.09",
+        "kind": "word",
+        "title": "treatment",
+        "meaning": "лечение"
+      },
+      {
+        "key": "b1.v20.24",
+        "kind": "word",
+        "title": "get enough sleep",
+        "meaning": "достаточно спать"
+      },
+      {
+        "key": "b1.v20.25",
+        "kind": "word",
+        "title": "I've had a cough for three days.",
+        "meaning": "Я кашляю уже три дня."
+      },
+      {
+        "key": "b1.v20.26",
+        "kind": "word",
+        "title": "I feel dizzy when I stand up.",
+        "meaning": "Когда я встаю, у меня кружится голова."
+      },
+      {
+        "key": "b1.v20.27",
+        "kind": "word",
+        "title": "I try to stay physically active.",
+        "meaning": "Я стараюсь сохранять физическую активность."
+      },
+      {
+        "key": "b1.v20.28",
+        "kind": "word",
+        "title": "I need a few days to recover.",
+        "meaning": "Мне нужно несколько дней, чтобы восстановиться."
+      },
+      {
+        "key": "b1.v19.20",
+        "kind": "word",
+        "title": "fully booked",
+        "meaning": "полностью забронированный"
+      },
+      {
+        "key": "b1.v19.21",
+        "kind": "word",
+        "title": "cancel",
+        "meaning": "отменять бронирование"
+      },
+      {
+        "key": "b1.v19.22",
+        "kind": "word",
+        "title": "confirm",
+        "meaning": "подтверждать"
+      },
+      {
+        "key": "b1.v19.23",
+        "kind": "word",
+        "title": "extend a stay",
+        "meaning": "продлить пребывание"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "b1.decision.186",
+    "carryFlags": [
+      "b1.decision.185",
+      "b1.team",
+      "b1.route",
+      "b1.pact",
+      "b1.ending.r",
+      "b1.ending.e",
+      "b1.ending.s"
+    ],
+    "contact": "ed",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Лев отвечает по известным фактам. Эд. Помогал с проездом; сейчас контролирует себя, но не становится обязательным единственным спасателем. Учебная цель: Сообщите, где находится транспорт и что уже решено, не заявляя, что всем нужна госпитализация.",
+    "reply": "Thank you. I hear you.",
+    "openings": [
+      "Can the ambulance still turn?",
+      "Who has the current list?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Двор верхней школы",
+      "time": "Декабрь 2026 · размещение в верхней школе",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

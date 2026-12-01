@@ -1,0 +1,7 @@
+import{read,write,baseGraph,surface,norm}from'./german-intensive-data.mjs';
+const reports=[];
+for(const level of['a1','a2','b1']){const root='content/editorial/de-'+level+'-v4/',units=read(root+'units.json'),words=read(root+'vocabulary.json'),support=read('content/courses/de-'+level+'-v3-language-support.json'),trs=new Map(support.lines.map(s=>[norm(s.source),s.translation])),notes=read(root+'notes.json'),missing=[],rows=[];
+ for(const unit of units){const p=read('content/lessons/'+unit.slug+'.json');unit.nodes=baseGraph(p,unit.source);}write(root+'units.json',units);
+ for(const w of words){const candidates=[w.example,notes.find(n=>n.key===w.key)?.example].filter(Boolean).map(s=>norm(s.replace(/^[^.!?:]{1,55}:\s*/,''))),all=units.filter(u=>u.route==='D').flatMap(u=>u.nodes.filter(s=>['line','reading'].includes(s.layout)).filter(s=>s.marks?.some(m=>m.note===w.key)||surface(s.text,w.title)).map(s=>({source:u.source,scene:s.id,text:s.text}))),example=candidates.find(s=>trs.has(s));rows.push({key:w.key,title:w.title,example:example??candidates[0],translation:example?trs.get(example):undefined,contexts:all});if(!all.length)missing.push({key:w.key,title:w.title,meaning:w.meaning,example:candidates[0],source:w.source});}
+ write(root+'lexical-context-audit.json',rows);write(root+'missing-contexts.json',missing);reports.push({level,words:words.length,coreFound:rows.filter(r=>r.contexts.length).length,missing:missing.length,translatedExamples:rows.filter(r=>r.translation).length});}
+console.log(reports);

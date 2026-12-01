@@ -1,0 +1,27 @@
+import{read}from'./german-intensive-data.mjs';import{addDialogue}from'./german-intensive-authoring.mjs';
+const root='content/editorial/de-a1-v4/';
+function append(n,lines,route='D'){const data=read(root+'dialogue-additions.json'),k=String(n)+(route==='F'?'b':''),before=data[k]??data[String(n)]??[];const all=[...before];for(const line of lines)if(!all.some(l=>l[1]===line[1]))all.push(line);addDialogue('a1',n,all,{route});}
+append(16,[['emre','Und auf diesem Foto bin ich achtzehn. Hier sind die Fotos, nicht deine Karte.','А на этой фотографии мне восемнадцать. Это фотографии, не твоя карточка.']]);
+append(17,[['lena','Wenn du ein Zimmer mieten möchtest, prüfe zuerst den Vertrag. Nicht nur die Zahl.','Если хочешь снять комнату, сначала проверь договор. Не только число.']]);
+append(23,[['sofia','Dein Teil der Aufgabe ist auf dieser Seite. Mein Teil ist hier.','Твоя часть задания на этой странице. Моя часть здесь.']]);
+append(25,[['sofia','Schreib das Wort in die Mitte des Blatts. Dann lesen wir es zusammen.','Напиши слово посередине листа. Потом прочитаем вместе.']]);
+append(35,[['lena','Also nicht groß gewachsen. Und nicht klein gewachsen.','Значит, не высокого роста. И не маленького роста.'],['artjom','Ja. Ich kann nur sagen: so groß wie du.','Да. Я могу только сказать: такого же роста, как ты.']]);
+append(36,[['artjom','Du kannst mitkommen, Lena. Aber du musst nicht.','Ты можешь пойти со мной, Лена. Но ты не обязана.']]);
+append(43,[['artjom','Ich brauche sofort eine Antwort, nicht erst morgen.','Мне нужен ответ немедленно, а не только завтра.']]);
+append(44,[['artjom','Nach dem Kurs möchte ich zu Mittag essen. Erst danach weiter fragen.','После курса я хочу пообедать. Только потом продолжать задавать вопросы.'],['sofia','Ja. Heute musst du nicht den ganzen Tag warten.','Да. Сегодня тебе не нужно ждать весь день.']]);
+append(54,[['artjom','Die Butter ist noch im Kühlschrank. Soll ich sie holen?','Масло ещё в холодильнике. Мне его принести?'],['emre','Für das Brot morgen. Heute reicht der Reis.','Для хлеба на завтра. Сегодня хватит риса.']]);
+append(59,[['artjom','Dann guten Appetit, Lena. Wir können nach dem Essen reden.','Тогда приятного аппетита, Лена. Мы можем поговорить после еды.']]);
+append(58,[['artjom','Nimm bitte die Karte, Emre. Ich nehme die Rechnung.','Возьми, пожалуйста, карточку, Эмре. Я возьму счёт.']]);
+for(const route of['D','F'])append(73,[['artjom','Auf dem Foto ist das Meer. Aber ich suche nur die Adresse.','На фотографии море. Но я ищу только адрес.'],['artjom','Eine Auskunft über meine eigene Anfrage ist genug. Keine Daten anderer Gäste.','Достаточно справки о моём собственном запросе. Без данных других гостей.']],route);
+append(74,[['artjom','Wir möchten niemanden besuchen und hier nicht übernachten. Wir prüfen nur die Buchung.','Мы не хотим никого навещать и не хотим здесь ночевать. Мы только проверяем бронирование.']]);
+for(const route of['D','F'])append(75,[['artjom','In diesem Büro? Oder nur vor dem Büro? Ich möchte das genau wissen.','В этом кабинете? Или только перед кабинетом? Я хочу знать точно.']],route);
+append(76,[['emre','Zwischen der Tür und mir bleibt Platz. Der Ausgang bleibt frei.','Между дверью и мной остаётся место. Выход остаётся свободным.']]);
+append(76,[['lena','Ich lese laut: Der Ausgang ist frei. Das steht auf dem Plan. Nicht in diesem Formular.','Читаю вслух: выход свободен. Это написано на плане. Не в этой анкете.']],'F');
+append(77,[['artjom','Ich möchte meine Tasche mitnehmen. Dann ist der Ort auf dem Foto nicht mein nächstes Ziel.','Я хочу взять с собой сумку. Тогда место на фотографии не станет моей следующей целью.']],'F');
+append(78,[['artjom','Viel Glück beim Sport. Heute warten wir nur.','Удачи в спорте. Сегодня мы только ждём.']]);
+append(78,[['lena','Emre hat beim Sport oft Glück. Aber hier prüfen wir die Information.','Эмре часто везёт в спорте. Но здесь мы проверяем информацию.']],'F');
+append(79,[['artjom','Am Ende sprechen wir leise. Die anderen Leute möchten den Film hören.','В конце мы говорим тихо. Остальные хотят слушать фильм.']]);
+append(85,[['sofia','Mein Haar ist noch nass. Ich trockne es später.','У меня волосы ещё мокрые. Я высушу их позже.']]);
+append(86,[['mara','Nein, kein Schmerz im Bauch. Ich brauche nur eine Pause.','Нет, никакой боли в животе. Мне нужен только перерыв.']]);
+append(91,[['artjom','Das ist sehr wichtig. Wir zeigen beide Listen, nicht nur eine.','Это очень важно. Покажем оба списка, а не только один.']]);
+append(96,[['depot-clerk','Ich bin beschäftigt. Aber die Tür ist wichtiger als meine Arbeit.','Я занят. Но дверь важнее моей работы.']]);

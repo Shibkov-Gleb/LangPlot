@@ -1,0 +1,872 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-005",
+    "version": "1.0.0",
+    "title": "Не тот чемодан",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 5"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "person-45b19670",
+      "name": "Встречающий",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    },
+    {
+      "id": "person-1945e17b",
+      "name": "Мужчина",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-cd0f4a825cc2aadf0026d6e2",
+      "path": "assets/voices/en-a1/cd0f4a825cc2aadf0026d6e2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "airport",
+      "path": "assets/new-courses/airport.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-cb4b8192ede446a30cc7e0fc",
+      "path": "assets/voices/en-a1/cb4b8192ede446a30cc7e0fc.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a84edab3e3685e4bafea6fb7",
+      "path": "assets/voices/en-a1/a84edab3e3685e4bafea6fb7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ba2fa714f752cb8a6b8ad445",
+      "path": "assets/voices/en-a1/ba2fa714f752cb8a6b8ad445.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e57556bff786eeac0b3ea999",
+      "path": "assets/voices/en-a1/e57556bff786eeac0b3ea999.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g02",
+      "description": "Глагол be"
+    },
+    {
+      "id": "a1.v01.12",
+      "description": "sorry"
+    },
+    {
+      "id": "a1.v01.13",
+      "description": "excuse me"
+    },
+    {
+      "id": "a1.v01.14",
+      "description": "yes"
+    },
+    {
+      "id": "a1.v01.15",
+      "description": "no"
+    },
+    {
+      "id": "a1.v01.05",
+      "description": "good night"
+    },
+    {
+      "id": "a1.v01.06",
+      "description": "goodbye"
+    },
+    {
+      "id": "a1.v01.07",
+      "description": "bye"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Мужчина с табличкой показывает на соседний чемодан. Илья почти кивает из вежливости, но на ручке чужая лента. Он удерживает своё согласие и показывает на вещь у собственных ног. Мужчина не торопит его и убирает руку с чужой ручки.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "previous-known",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Произнесите Sorry с ударением в начале. Сравните спокойное извинение и переспрос."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No. Sorry.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Sorry",
+          "note": "a1.v01.12"
+        },
+        {
+          "text": "No",
+          "note": "a1.v01.15"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-cd0f4a825cc2aadf0026d6e2"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes?",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Yes",
+          "note": "a1.v01.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-1945e17b",
+      "voiceId": "voice-cb4b8192ede446a30cc7e0fc"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Yes",
+          "note": "a1.v01.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-a84edab3e3685e4bafea6fb7"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Somov?",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-1945e17b",
+      "voiceId": "voice-ba2fa714f752cb8a6b8ad445",
+      "caption": "Произнесите Sorry с ударением в начале. Сравните спокойное извинение и переспрос."
+    },
+    {
+      "id": "previous-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья убирает адрес вместе с листком.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-0",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья машет сотруднице и придерживает оба листка.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-1",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-choice-0",
+          "label": "Продолжить",
+          "target": "previous-0",
+          "condition": {
+            "flag": "a1.decision.4",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-choice-1",
+          "label": "Продолжить",
+          "target": "previous-1",
+          "condition": {
+            "flag": "a1.decision.4",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-known-0",
+          "label": "Продолжить",
+          "target": "previous-choice",
+          "condition": {
+            "flag": "known.a1.decision.4",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-known-1",
+          "label": "Продолжить",
+          "target": "line-1",
+          "condition": {
+            "flag": "known.a1.decision.4",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "You ____ here.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "are",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "am",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "is",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Глагол be»",
+      "objectiveIds": [
+        "a1.g02"
+      ],
+      "exercise": {
+        "skill": "a1.g02",
+        "correct": "answer-0",
+        "feedback": "I am; you, we, they are; he, she, it is.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "sorry\nexcuse me\nyes\nno",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "sorry",
+          "note": "a1.v01.12"
+        },
+        {
+          "text": "excuse me",
+          "note": "a1.v01.13"
+        },
+        {
+          "text": "yes",
+          "note": "a1.v01.14"
+        },
+        {
+          "text": "no",
+          "note": "a1.v01.15"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "sorry",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "yes",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "no",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: извините; простите",
+      "objectiveIds": [
+        "a1.v01.12"
+      ],
+      "exercise": {
+        "skill": "a1.v01.12",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 7
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "no",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "OK",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "excuse me",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: извините (обращение)",
+      "objectiveIds": [
+        "a1.v01.13"
+      ],
+      "exercise": {
+        "skill": "a1.v01.13",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 7
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "welcome",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "yes",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "OK",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: да",
+      "objectiveIds": [
+        "a1.v01.14"
+      ],
+      "exercise": {
+        "skill": "a1.v01.14",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 7
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "no",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "welcome",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "of course",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: нет",
+      "objectiveIds": [
+        "a1.v01.15"
+      ],
+      "exercise": {
+        "skill": "a1.v01.15",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 7
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "bye",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "please",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "good night",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: спокойной ночи",
+      "objectiveIds": [
+        "a1.v01.05"
+      ],
+      "exercise": {
+        "skill": "a1.v01.05",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 5,
+        "total": 7
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "thank you",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "goodbye",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "please",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: до свидания",
+      "objectiveIds": [
+        "a1.v01.06"
+      ],
+      "exercise": {
+        "skill": "a1.v01.06",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 7
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "bye",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "thank you",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "thanks a lot",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: пока",
+      "objectiveIds": [
+        "a1.v01.07"
+      ],
+      "exercise": {
+        "skill": "a1.v01.07",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 7
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Откажитесь от чужого чемодана словом no, затем обратитесь к встречающему через excuse me.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "No. Excuse me.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Thank you.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-45b19670",
+      "voiceId": "voice-e57556bff786eeac0b3ea999"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Thank you.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-45b19670",
+      "voiceId": "voice-e57556bff786eeac0b3ea999"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "No. Sorry.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.5": true
+          },
+          "journalEntry": "Мужчина оставляет чужой чемодан; Илья сам поднимает свой."
+        },
+        {
+          "id": "choose-b",
+          "label": "Excuse me. No.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.5": false
+          },
+          "journalEntry": "Мужчина сначала смотрит на Илью, затем на нужную ручку."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-45b19670"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "На выходе встречающий складывает табличку так, чтобы фамилия осталась снаружи.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g02",
+        "kind": "grammar",
+        "title": "Глагол be",
+        "meaning": "I am; you, we, they are; he, she, it is. В разговоре допустимы I’m, you’re, he’s.",
+        "example": "You are here."
+      },
+      {
+        "key": "a1.v01.12",
+        "kind": "word",
+        "title": "sorry",
+        "meaning": "извините; простите"
+      },
+      {
+        "key": "a1.v01.13",
+        "kind": "word",
+        "title": "excuse me",
+        "meaning": "извините (обращение)"
+      },
+      {
+        "key": "a1.v01.14",
+        "kind": "word",
+        "title": "yes",
+        "meaning": "да"
+      },
+      {
+        "key": "a1.v01.15",
+        "kind": "word",
+        "title": "no",
+        "meaning": "нет"
+      },
+      {
+        "key": "a1.v01.05",
+        "kind": "word",
+        "title": "good night",
+        "meaning": "спокойной ночи"
+      },
+      {
+        "key": "a1.v01.06",
+        "kind": "word",
+        "title": "goodbye",
+        "meaning": "до свидания"
+      },
+      {
+        "key": "a1.v01.07",
+        "kind": "word",
+        "title": "bye",
+        "meaning": "пока"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.5",
+    "carryFlags": [
+      "a1.decision.4"
+    ],
+    "contact": "person-45b19670",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Встречающий. Прямой разговор. Знает фамилию по табличке; не требует длинного объяснения. Учебная цель: Откажитесь от чужого чемодана словом no, затем обратитесь к встречающему через excuse me.",
+    "reply": "Thank you.",
+    "openings": [
+      "Somov?",
+      "Somov?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Зал ожидания",
+      "time": "Июнь 2006 · день приезда",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

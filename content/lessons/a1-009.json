@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-009",
+    "version": "1.0.0",
+    "title": "Две строчки",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 9"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "person-b1f70156",
+      "name": "Сотрудница",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-b0fd92979676ba3fc54ecf41",
+      "path": "assets/voices/en-a1/b0fd92979676ba3fc54ecf41.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "depot",
+      "path": "assets/season/depot.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-78f29a108b535a7c7c38e6b1",
+      "path": "assets/voices/en-a1/78f29a108b535a7c7c38e6b1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7fb56af18de1be4ec07674c5",
+      "path": "assets/voices/en-a1/7fb56af18de1be4ec07674c5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-475b4849b77e74d378f876a7",
+      "path": "assets/voices/en-a1/475b4849b77e74d378f876a7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ed4a93985d9ed8dd5c6464d4",
+      "path": "assets/voices/en-a1/ed4a93985d9ed8dd5c6464d4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9d0e9b12054d8a67e71e7073",
+      "path": "assets/voices/en-a1/9d0e9b12054d8a67e71e7073.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g03",
+      "description": "Личные местоимения"
+    },
+    {
+      "id": "a1.v02.01",
+      "description": "name"
+    },
+    {
+      "id": "a1.v02.02",
+      "description": "first name"
+    },
+    {
+      "id": "a1.v02.03",
+      "description": "surname"
+    },
+    {
+      "id": "a1.v02.04",
+      "description": "address"
+    },
+    {
+      "id": "a1.v02.05",
+      "description": "street"
+    },
+    {
+      "id": "a1.v01.16",
+      "description": "OK"
+    },
+    {
+      "id": "a1.v01.17",
+      "description": "welcome"
+    },
+    {
+      "id": "a1.v01.18",
+      "description": "of course"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Хозяйка гостиницы кладёт карточку на закрытый чемодан. Илья пишет фамилию первой, но она показывает подписи полей. Он переставляет буквы сам. Оуэн ждёт у открытой двери микроавтобуса; со стоянки не видно ни одного жёлтого стула, и возвращаться искать их никто не предлагает.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Алфавит: A B C. Названия букв: эй · би · си. Прослушайте и повторите. Найдите эти буквы в строке ABCDEFGHIJKLMNOPQRSTUVWXYZ и назовите их ещё раз. Название буквы не равно её звуку внутри слова."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Somov.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-b0fd92979676ba3fc54ecf41"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Surname?",
+      "resourceId": "depot",
+      "marks": [
+        {
+          "text": "Surname",
+          "note": "a1.v02.03"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-78f29a108b535a7c7c38e6b1"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ilya.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-7fb56af18de1be4ec07674c5"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "First name?",
+      "resourceId": "depot",
+      "marks": [
+        {
+          "text": "name",
+          "note": "a1.v02.01"
+        },
+        {
+          "text": "First name",
+          "note": "a1.v02.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-475b4849b77e74d378f876a7",
+      "caption": "Алфавит: A B C. Названия букв: эй · би · си. Прослушайте и повторите. Найдите эти буквы в строке ABCDEFGHIJKLMNOPQRSTUVWXYZ и назовите их ещё раз. Название буквы не равно её звуку внутри слова."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "Anna and I are here. ____ are here.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "He",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "It",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "We",
+          "target": "words",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Личные местоимения»",
+      "objectiveIds": [
+        "a1.g03"
+      ],
+      "exercise": {
+        "skill": "a1.g03",
+        "correct": "answer-2",
+        "feedback": "I — я, you — ты или вы, he — он, she — она, it — предмет, we — мы, they — они.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "name\nfirst name\nsurname\naddress\nstreet",
+      "resourceId": "depot",
+      "marks": [
+        {
+          "text": "name",
+          "note": "a1.v02.01"
+        },
+        {
+          "text": "first name",
+          "note": "a1.v02.02"
+        },
+        {
+          "text": "surname",
+          "note": "a1.v02.03"
+        },
+        {
+          "text": "address",
+          "note": "a1.v02.04"
+        },
+        {
+          "text": "street",
+          "note": "a1.v02.05"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "surname",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "address",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "name",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: имя; название",
+      "objectiveIds": [
+        "a1.v02.01"
+      ],
+      "exercise": {
+        "skill": "a1.v02.01",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 8
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "street",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "first name",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "address",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: имя (не фамилия)",
+      "objectiveIds": [
+        "a1.v02.02"
+      ],
+      "exercise": {
+        "skill": "a1.v02.02",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 8
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "surname",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "street",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "house number",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: фамилия",
+      "objectiveIds": [
+        "a1.v02.03"
+      ],
+      "exercise": {
+        "skill": "a1.v02.03",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 8
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "house number",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "postcode",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "address",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: адрес",
+      "objectiveIds": [
+        "a1.v02.04"
+      ],
+      "exercise": {
+        "skill": "a1.v02.04",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 8
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "phone number",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "street",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "postcode",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: улица",
+      "objectiveIds": [
+        "a1.v02.05"
+      ],
+      "exercise": {
+        "skill": "a1.v02.05",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 8
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "OK",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "of course",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "How are you?",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: хорошо; ладно",
+      "objectiveIds": [
+        "a1.v01.16"
+      ],
+      "exercise": {
+        "skill": "a1.v01.16",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 8
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "How are you?",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I'm fine, thanks.",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "welcome",
+          "target": "word-8",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: добро пожаловать",
+      "objectiveIds": [
+        "a1.v01.17"
+      ],
+      "exercise": {
+        "skill": "a1.v01.17",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 8
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Nice to meet you.",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "of course",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I'm fine, thanks.",
+          "target": "word-8",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: конечно",
+      "objectiveIds": [
+        "a1.v01.18"
+      ],
+      "exercise": {
+        "skill": "a1.v01.18",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 8
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Представьтесь своими именем и фамилией в двух отдельных ответах.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "First name: Ilya. Surname: Somov.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ilya Somov. Yes.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-ed4a93985d9ed8dd5c6464d4"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Somov. OK.",
+      "resourceId": "depot",
+      "marks": [
+        {
+          "text": "OK",
+          "note": "a1.v01.16"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-9d0e9b12054d8a67e71e7073"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "Ilya. Somov.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.9": true
+          },
+          "journalEntry": "Илья сам проверяет порядок двух строк."
+        },
+        {
+          "id": "choose-b",
+          "label": "Surname: Somov.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.9": false
+          },
+          "journalEntry": "Сотрудница повторяет фамилию, Илья дописывает имя выше."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "В карточке осталось поле для связи; водитель ещё не зовёт пассажиров.",
+      "resourceId": "depot",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g03",
+        "kind": "grammar",
+        "title": "Личные местоимения",
+        "meaning": "I — я, you — ты или вы, he — он, she — она, it — предмет, we — мы, they — они. I всегда с большой буквы.",
+        "example": "Anna and I are here. We are here."
+      },
+      {
+        "key": "a1.v02.01",
+        "kind": "word",
+        "title": "name",
+        "meaning": "имя; название"
+      },
+      {
+        "key": "a1.v02.02",
+        "kind": "word",
+        "title": "first name",
+        "meaning": "имя (не фамилия)"
+      },
+      {
+        "key": "a1.v02.03",
+        "kind": "word",
+        "title": "surname",
+        "meaning": "фамилия"
+      },
+      {
+        "key": "a1.v02.04",
+        "kind": "word",
+        "title": "address",
+        "meaning": "адрес"
+      },
+      {
+        "key": "a1.v02.05",
+        "kind": "word",
+        "title": "street",
+        "meaning": "улица"
+      },
+      {
+        "key": "a1.v01.16",
+        "kind": "word",
+        "title": "OK",
+        "meaning": "хорошо; ладно"
+      },
+      {
+        "key": "a1.v01.17",
+        "kind": "word",
+        "title": "welcome",
+        "meaning": "добро пожаловать"
+      },
+      {
+        "key": "a1.v01.18",
+        "kind": "word",
+        "title": "of course",
+        "meaning": "конечно"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.9",
+    "carryFlags": [
+      "a1.decision.8"
+    ],
+    "contact": "person-b1f70156",
+    "contactRole": "Личный разговор",
+    "phoneContext": "Илья отвечает по известным фактам. Сотрудница. Лицом к лицу; знает только сведения, которые Илья сейчас назвал. Учебная цель: Представьтесь своими именем и фамилией в двух отдельных ответах.",
+    "reply": "Thank you.",
+    "openings": [
+      "First name?",
+      "Surname?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Дорожная стоянка",
+      "time": "Июнь 2006 · день приезда, дорога в горы",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

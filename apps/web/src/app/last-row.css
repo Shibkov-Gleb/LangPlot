@@ -200,7 +200,44 @@
 .lr-intro {
   padding: 0 clamp(24px, 4.2vw, 76px) clamp(42px, 8vh, 100px);
   position: relative;
-  width: min(670px, 60%);
+  width: min(820px, 72%);
+}
+/* Arrival copy grows with its content, including at browser zoom. */
+.lr-stage.layout-arrival {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: stretch;
+  height: auto;
+  min-height: max(640px, calc(100svh - 141px));
+  max-height: none;
+}
+.layout-arrival .lr-topline {
+  position: relative;
+  inset: auto;
+  margin: 31px clamp(24px, 4.2vw, 76px) 0;
+  gap: 20px;
+  align-items: flex-start;
+}
+.layout-arrival .lr-topline > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.layout-arrival .lr-topline > span:last-child,
+.layout-arrival .lr-topline i {
+  flex-shrink: 0;
+}
+.layout-arrival .lr-intro {
+  align-self: end;
+  padding-top: clamp(38px, 6vh, 80px);
+  min-width: 0;
+}
+.layout-arrival .lr-intro h1 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .lr-stage.layout-arrival { min-height: calc(100svh - 111px); }
+  .layout-arrival .lr-topline { margin: 17px 17px 0; gap: 12px; }
+  .layout-arrival .lr-intro { padding-top: clamp(90px, 23vh, 190px); }
 }
 .lr-location {
   gap: 9px;
@@ -226,8 +263,9 @@
   text-shadow: 0 2px 12px #0710124a;
 }
 .lr-intro h1 {
-  font-size: clamp(56px, 7.6vw, 120px);
-  max-width: 8.2em;
+  font-size: clamp(42px, 5.2vw, 80px);
+  max-width: 12em;
+  text-wrap: balance;
 }
 .lr-intro h1 em {
   font-weight: 400;
@@ -371,20 +409,16 @@
   gap: 10px 18px;
   margin: -3px 0 16px;
 }
-.lr-mark-legend {
-  display: inline-flex;
-  gap: 12px;
-  color: #e7cb9b;
-  font-size: 11px;
-}
-.lr-mark-legend span {
-  text-decoration: underline dotted #caa672;
-  text-underline-offset: 4px;
-}
-.lr-mark-legend span + span {
-  color: #9be2d5;
-  text-decoration: underline solid #78cebd;
-}
+.lr-read-more { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; padding: 8px 11px; border: 1px solid #597b70; border-radius: 6px; background: #e7e2cb; color: #19342b; cursor: pointer; }
+.lr-learning-support { margin: 16px 0; padding: 14px 16px; border-left: 3px solid #9be2d5; border-radius: 6px; background: #233b36; color: #eef1e3; font-size: 14px; }
+.lr-learning-support p { margin: 8px 0; }
+.lr-learning-support summary { cursor: pointer; }
+.lr-learning-support small { color: #becfc6; }
+.lr-chat-translate { display: block; padding: 2px 0; margin-top: 6px; border: 0; background: transparent; color: inherit; opacity: .8; text-decoration: underline; cursor: pointer; font-size: 11px; }
+.lr-chat-translation { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid #8fa79760; font-size: 13px; }
+.lr-phone-examples > button { display: block; width: 100%; text-align: left; padding: 9px 12px; margin: 7px 0; border: 1px solid #597b70; border-radius: 7px; background: #273f36; color: #f0eee1; cursor: pointer; }
+.lr-phone-examples > button small { display: block; color: #b7ccc0; margin-top: 3px; }
+.lr-options .lr-choice-translation { font-size: 12px; color: #bacdc1; grid-column: 2; }
 .lr-rule-preview {
   display: inline-flex;
   align-items: center;
@@ -1240,7 +1274,11 @@ html[data-reduced-motion='true'] .lr-last-seat .lr-shade::after {
     padding: 0 12px 5px;
   }
   .lr-bar {
-    height: 58px;
+    min-height: 58px;
+    height: auto;
+    padding-block: 8px;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .lr-bar-left {
     gap: 9px;
@@ -1251,6 +1289,7 @@ html[data-reduced-motion='true'] .lr-last-seat .lr-shade::after {
   }
   .lr-bar-right {
     gap: 3px;
+    margin-left: auto;
   }
   .lr-level {
     font-size: 11px;
@@ -1296,7 +1335,7 @@ html[data-reduced-motion='true'] .lr-last-seat .lr-shade::after {
     padding: 230px 22px 40px;
   }
   .lr-intro h1 {
-    font-size: clamp(52px, 11.7vw, 76px);
+    font-size: clamp(32px, 8vw, 52px);
     margin: 17px 0;
   }
   .lr-intro > p {
@@ -1431,4 +1470,13 @@ html[data-reduced-motion='true'] .lr-page * {
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
+}
+.lr-phone-goal {
+  margin: 0;
+  padding: 12px 18px;
+  color: #d5dabc;
+  background: rgba(185, 198, 158, 0.07);
+  border-bottom: 1px solid rgba(185, 198, 158, 0.2);
+  font-size: 14px;
+  line-height: 1.5;
 }

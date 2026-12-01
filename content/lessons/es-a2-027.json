@@ -1,0 +1,928 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-027",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Повторение: «Подтекающая раковина»",
+    "status": "draft",
+    "description": "Кабинет отражений · урок 27"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "lucia",
+      "name": "Лусия",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "reflections",
+      "path": "assets/spanish/reflections.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-a9dacfc54b827a4786679fcf",
+      "path": "assets/voices/es-a2/a9dacfc54b827a4786679fcf.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d7796696fc7a99ecc9ca8be6",
+      "path": "assets/voices/es-a2/d7796696fc7a99ecc9ca8be6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-42d2d86b8340987164cc7a52",
+      "path": "assets/voices/es-a2/42d2d86b8340987164cc7a52.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9d7f14a559339bac60d57e71",
+      "path": "assets/voices/es-a2/9d7f14a559339bac60d57e71.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b6682f4e2cce8f4f7f21a394",
+      "path": "assets/voices/es-a2/b6682f4e2cce8f4f7f21a394.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d4e8be42b03d914b9e2fb050",
+      "path": "assets/voices/es-a2/d4e8be42b03d914b9e2fb050.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-0a8579ec6b4cee3da9bc9a9a",
+      "path": "assets/voices/es-a2/0a8579ec6b4cee3da9bc9a9a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3ce8c4efcbde893032a20de9",
+      "path": "assets/voices/es-a2/3ce8c4efcbde893032a20de9.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ebdd15a059b2195316c53f35",
+      "path": "assets/voices/es-a2/ebdd15a059b2195316c53f35.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c8d673f00ff6cee71bf16771",
+      "path": "assets/voices/es-a2/c8d673f00ff6cee71bf16771.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-641eb32e8c782e861204d705",
+      "path": "assets/voices/es-a2/641eb32e8c782e861204d705.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g24",
+      "description": "Относительная превосходная степень: el/la/los/las + más/menos + признак + de. Артикль согласуется с предметом; группа сравнения вводится de. Лучший: el mejor, самая большая: la más grande. Не добавляйте más к mejor."
+    },
+    {
+      "id": "es.a2.v07.10",
+      "description": "дамская сумка"
+    },
+    {
+      "id": "es.a2.v07.11",
+      "description": "хлопок"
+    },
+    {
+      "id": "es.a2.v07.12",
+      "description": "шерсть"
+    },
+    {
+      "id": "es.a2.v07.13",
+      "description": "кожа (материал)"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "В телефоне открыты два уже знакомых материала. Сегодня не нужно искать новую тайну: нужно проверить, что Никита действительно помнит и что может показать другому человеку. Материалы этой сверки: «Подтекающая раковина» и «Самый аккуратный шов». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-26",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-26",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-26",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-26",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero la lista de reparaciones.».",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero comparar los tres bordes.».",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Empieza a oler mal.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lucia",
+      "voiceId": "voice-a9dacfc54b827a4786679fcf"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La guardamos.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-d7796696fc7a99ecc9ca8be6"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Este es el borde más limpio.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-42d2d86b8340987164cc7a52"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Cuáles?",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-9d7f14a559339bac60d57e71"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Etiqueta mojada / Tres bordes / Una reparación",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-b6682f4e2cce8f4f7f21a394",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el bolso",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "el bolso",
+          "note": "es.a2.v07.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-d4e8be42b03d914b9e2fb050",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «дамская сумка»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-correct",
+          "label": "el bolso",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "la moda",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "el estilo",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v07.10"
+      ],
+      "exercise": {
+        "skill": "es.a2.v07.10",
+        "correct": "word-task-0-correct",
+        "feedback": "el bolso — дамская сумка. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el algodón",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "el algodón",
+          "note": "es.a2.v07.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-0a8579ec6b4cee3da9bc9a9a",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «хлопок»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-correct",
+          "label": "el algodón",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "la moda",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "el estilo",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v07.11"
+      ],
+      "exercise": {
+        "skill": "es.a2.v07.11",
+        "correct": "word-task-1-correct",
+        "feedback": "el algodón — хлопок. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la lana",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "la lana",
+          "note": "es.a2.v07.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-3ce8c4efcbde893032a20de9",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «шерсть»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-correct",
+          "label": "la lana",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "la moda",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "el estilo",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v07.12"
+      ],
+      "exercise": {
+        "skill": "es.a2.v07.12",
+        "correct": "word-task-2-correct",
+        "feedback": "la lana — шерсть. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el cuero",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "el cuero",
+          "note": "es.a2.v07.13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-ebdd15a059b2195316c53f35",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «кожа (материал)»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-correct",
+          "label": "el cuero",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "la moda",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "el estilo",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v07.13"
+      ],
+      "exercise": {
+        "skill": "es.a2.v07.13",
+        "correct": "word-task-3-correct",
+        "feedback": "el cuero — кожа (материал). Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Самая маленькая",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "Самая маленькая",
+          "note": "es.a2.g24"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-correct",
+          "label": "la más pequeña",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "más pequeña la",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "el más pequeña",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a2.g24"
+      ],
+      "exercise": {
+        "skill": "es.a2.g24",
+        "correct": "grammar-correct",
+        "feedback": "la más pequeña. Caja женского рода; нужен определённый артикль la.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Es la caja más pequeña de la colección.",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "Es la caja más pequeña de la colección.",
+          "note": "es.a2.g24"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-c8d673f00ff6cee71bf16771",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Este es el mejor recibo.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-641eb32e8c782e861204d705",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Какая осторожность нужна при обычной уборке? Затем: Почему новый шов не раскрывает виновника сам по себе?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Не выбросить ещё не проверенную маркировку. Затем: Нужны сведения о ремонте и времени замены.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Primero voy a revisar este documento.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a2.choice-27": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "decision-1",
+          "label": "Primero quiero escuchar otra vez.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a2.choice-27": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g24",
+        "kind": "grammar",
+        "title": "Относительная превосходная степень",
+        "meaning": "Относительная превосходная степень: el/la/los/las + más/menos + признак + de. Артикль согласуется с предметом; группа сравнения вводится de. Лучший: el mejor, самая большая: la más grande. Не добавляйте más к mejor.",
+        "example": "Es la caja más pequeña de la colección."
+      },
+      {
+        "key": "es.a2.v07.10",
+        "kind": "word",
+        "title": "el bolso",
+        "meaning": "дамская сумка"
+      },
+      {
+        "key": "es.a2.v07.11",
+        "kind": "word",
+        "title": "el algodón",
+        "meaning": "хлопок"
+      },
+      {
+        "key": "es.a2.v07.12",
+        "kind": "word",
+        "title": "la lana",
+        "meaning": "шерсть"
+      },
+      {
+        "key": "es.a2.v07.13",
+        "kind": "word",
+        "title": "el cuero",
+        "meaning": "кожа (материал)"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-27",
+    "openings": [
+      "¿Qué sabemos ahora?",
+      "¿Qué sabemos ahora?"
+    ],
+    "contact": "lucia",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Подтекающая раковина». Запись: Etiqueta mojada / Tres bordes / Una reparación. Подтверждённый ответ: Не выбросить ещё не проверенную маркировку. Затем: Нужны сведения о ремонте и времени замены.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. Comparemos los datos de la escena.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "story.route-f"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 27 завершён"
+    }
+  }
+}

@@ -33,11 +33,14 @@ test('ранний доступ: пробелы, мобильный бренд, 
     await page.getByLabel('Электронная почта').fill(email);
     await expect(page.getByLabel('Пароль')).toHaveAttribute('minlength', '6');
     await page.getByLabel('Пароль').fill('Ab12!x');
+    await page.locator('input[name="termsAccepted"]').check();
+    await page.locator('input[name="personalDataConsent"]').check();
     await button('Зарегистрироваться').click();
     await page.getByRole('dialog', { name: 'Семь дней — ваша история' })
       .getByRole('button', { name: /Начать учиться/ }).click();
     await expect(page).toHaveURL(/\/courses$/);
-    await page.getByRole('button', { name: 'Начать учиться' }).click();
+    await page.getByRole('button', { name: 'Подробнее: Английский A2', exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Открыть курс', exact: true }).click();
     await expect(page).toHaveURL(/\/courses\/en\/a2$/);
     await page.getByRole('link', { name: 'Мои курсы', exact: true }).last().click();
     await expect(page.getByRole('heading', { name: 'Мои курсы', exact: true })).toBeVisible();

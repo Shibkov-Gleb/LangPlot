@@ -1,0 +1,920 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-181",
+    "version": "1.0.0",
+    "title": "Сказать, что болит",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 181"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "person-2cf3db1d",
+      "name": "Медик",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-a60191488f16c3d20631700d",
+      "path": "assets/voices/en-a1/a60191488f16c3d20631700d.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "yard",
+      "path": "assets/season/porch.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-efbe147f579de338abf953ae",
+      "path": "assets/voices/en-a1/efbe147f579de338abf953ae.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d4df59a85454fc02f86fae60",
+      "path": "assets/voices/en-a1/d4df59a85454fc02f86fae60.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a1331a4ca31b93af7dddaa3b",
+      "path": "assets/voices/en-a1/a1331a4ca31b93af7dddaa3b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-92c339301156133ead9b85f7",
+      "path": "assets/voices/en-a1/92c339301156133ead9b85f7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-53cb7be2328ebe4c5828882a",
+      "path": "assets/voices/en-a1/53cb7be2328ebe4c5828882a.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g23",
+      "description": "Адресат действия"
+    },
+    {
+      "id": "a1.v21.23",
+      "description": "appointment"
+    },
+    {
+      "id": "a1.v21.24",
+      "description": "My head hurts."
+    },
+    {
+      "id": "a1.v21.25",
+      "description": "I need a doctor."
+    },
+    {
+      "id": "a1.v21.26",
+      "description": "I don't feel well."
+    },
+    {
+      "id": "a1.v21.27",
+      "description": "Please help me."
+    },
+    {
+      "id": "a1.v23.01",
+      "description": "weather"
+    },
+    {
+      "id": "a1.v23.02",
+      "description": "sun"
+    },
+    {
+      "id": "a1.v23.03",
+      "description": "rain"
+    },
+    {
+      "id": "a1.v23.04",
+      "description": "snow"
+    },
+    {
+      "id": "a1.v23.05",
+      "description": "wind"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Дежурный медик подходит к Илье без формальной записи на приём. Илья показывает ногу и описывает головную боль короткими фразами. Его не заставляют говорить быстрее. После обычного осмотра и отдыха он остаётся помогать со связью, пока следующая группа продолжает поиск в лесу.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Послушайте room и good: одинаковые буквы oo могут звучать по-разному. Повторите за образцом; не выводите общее правило по одному слову."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sit here. I am with you.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-2cf3db1d",
+      "voiceId": "voice-a60191488f16c3d20631700d"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes, please. I do not feel well.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-efbe147f579de338abf953ae"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Do you need help?",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-2cf3db1d",
+      "voiceId": "voice-d4df59a85454fc02f86fae60"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "My head hurts.",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "My head hurts",
+          "note": "a1.v21.24"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-a1331a4ca31b93af7dddaa3b",
+      "caption": "Послушайте room и good: одинаковые буквы oo могут звучать по-разному. Повторите за образцом; не выводите общее правило по одному слову."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "Please help ____. (мне)",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "my",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "me",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Адресат действия»",
+      "objectiveIds": [
+        "a1.g23"
+      ],
+      "exercise": {
+        "skill": "a1.g23",
+        "correct": "answer-1",
+        "feedback": "После глагола и предлога нужны me, you, him, her, it, us, them: help me, for her.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "appointment\nMy head hurts.\nI need a doctor.\nI don't feel well.\nPlease help me.",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "appointment",
+          "note": "a1.v21.23"
+        },
+        {
+          "text": "My head hurts.",
+          "note": "a1.v21.24"
+        },
+        {
+          "text": "I need a doctor.",
+          "note": "a1.v21.25"
+        },
+        {
+          "text": "I don't feel well.",
+          "note": "a1.v21.26"
+        },
+        {
+          "text": "Please help me.",
+          "note": "a1.v21.27"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I don't feel well.",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "appointment",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I need a doctor.",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: назначенная встреча; приём",
+      "objectiveIds": [
+        "a1.v21.23"
+      ],
+      "exercise": {
+        "skill": "a1.v21.23",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "My head hurts.",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I don't feel well.",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "Please help me.",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: У меня болит голова.",
+      "objectiveIds": [
+        "a1.v21.24"
+      ],
+      "exercise": {
+        "skill": "a1.v21.24",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Please help me.",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "body",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I need a doctor.",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Мне нужен врач.",
+      "objectiveIds": [
+        "a1.v21.25"
+      ],
+      "exercise": {
+        "skill": "a1.v21.25",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "head",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I don't feel well.",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "body",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Я плохо себя чувствую.",
+      "objectiveIds": [
+        "a1.v21.26"
+      ],
+      "exercise": {
+        "skill": "a1.v21.26",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Please help me.",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "head",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "face",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Пожалуйста, помогите мне.",
+      "objectiveIds": [
+        "a1.v21.27"
+      ],
+      "exercise": {
+        "skill": "a1.v21.27",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "rain",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "snow",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "weather",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: погода",
+      "objectiveIds": [
+        "a1.v23.01"
+      ],
+      "exercise": {
+        "skill": "a1.v23.01",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "wind",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "sun",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "snow",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: солнце",
+      "objectiveIds": [
+        "a1.v23.02"
+      ],
+      "exercise": {
+        "skill": "a1.v23.02",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "rain",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "wind",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "cloud",
+          "target": "word-8",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: дождь",
+      "objectiveIds": [
+        "a1.v23.03"
+      ],
+      "exercise": {
+        "skill": "a1.v23.03",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "cloud",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "warm",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "snow",
+          "target": "word-10",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: снег",
+      "objectiveIds": [
+        "a1.v23.04"
+      ],
+      "exercise": {
+        "skill": "a1.v23.04",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-10",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "cool",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "wind",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "warm",
+          "target": "word-10",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: ветер",
+      "objectiveIds": [
+        "a1.v23.05"
+      ],
+      "exercise": {
+        "skill": "a1.v23.05",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 10,
+        "total": 10
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Попросите помощи и назовите одно ощущение.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Please help me. My head hurts.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Of course. I can wait.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-2cf3db1d",
+      "voiceId": "voice-92c339301156133ead9b85f7"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. Show me.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-2cf3db1d",
+      "voiceId": "voice-53cb7be2328ebe4c5828882a"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "Please speak slowly.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.181": true
+          },
+          "journalEntry": "Медик повторяет вопрос; в 182 Илья спокойно возвращается к общей работе."
+        },
+        {
+          "id": "choose-b",
+          "label": "I can show you.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.181": false
+          },
+          "journalEntry": "Илья показывает больное место; в 182 остаётся на безопасной сидячей задаче."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-2cf3db1d"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Новая задача Ильи связана с людьми, которые пока находятся в разных местах.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g23",
+        "kind": "grammar",
+        "title": "Адресат действия",
+        "meaning": "После глагола и предлога нужны me, you, him, her, it, us, them: help me, for her. Подлежащее I или she здесь не подходит.",
+        "example": "Please help me. (мне)"
+      },
+      {
+        "key": "a1.v21.23",
+        "kind": "word",
+        "title": "appointment",
+        "meaning": "назначенная встреча; приём"
+      },
+      {
+        "key": "a1.v21.24",
+        "kind": "word",
+        "title": "My head hurts.",
+        "meaning": "У меня болит голова."
+      },
+      {
+        "key": "a1.v21.25",
+        "kind": "word",
+        "title": "I need a doctor.",
+        "meaning": "Мне нужен врач."
+      },
+      {
+        "key": "a1.v21.26",
+        "kind": "word",
+        "title": "I don't feel well.",
+        "meaning": "Я плохо себя чувствую."
+      },
+      {
+        "key": "a1.v21.27",
+        "kind": "word",
+        "title": "Please help me.",
+        "meaning": "Пожалуйста, помогите мне."
+      },
+      {
+        "key": "a1.v23.01",
+        "kind": "word",
+        "title": "weather",
+        "meaning": "погода"
+      },
+      {
+        "key": "a1.v23.02",
+        "kind": "word",
+        "title": "sun",
+        "meaning": "солнце"
+      },
+      {
+        "key": "a1.v23.03",
+        "kind": "word",
+        "title": "rain",
+        "meaning": "дождь"
+      },
+      {
+        "key": "a1.v23.04",
+        "kind": "word",
+        "title": "snow",
+        "meaning": "снег"
+      },
+      {
+        "key": "a1.v23.05",
+        "kind": "word",
+        "title": "wind",
+        "meaning": "ветер"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.181",
+    "carryFlags": [
+      "a1.decision.180"
+    ],
+    "contact": "person-2cf3db1d",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Медик, лично. Помогает с усталостью и небольшой проблемой стопы; не объясняет исчезновение диагнозом. Учебная цель: Попросите помощи и назовите одно ощущение.",
+    "reply": "Thank you.",
+    "openings": [
+      "What hurts, Ilya?",
+      "What hurts, Ilya?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Та же точка помощи",
+      "time": "Через несколько минут",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

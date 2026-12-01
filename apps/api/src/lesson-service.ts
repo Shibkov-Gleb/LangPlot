@@ -1,8 +1,10 @@
+// V8 compatibility: existing editions retain their original behavior.
 import { Prisma } from '@prisma/client';
 import {
   PlayablePackage,
   GameState,
   initialState,
+  initialLessonState,
   PlayResponse,
   RunList,
   reviewDays,
@@ -18,20 +20,25 @@ import { db } from './db.js';
 import { ApiError } from './errors.js';
 import { requireLessonPlayer } from './guest-lesson.js';
 import { requireUser } from './session.js';
-import { ownedPlay, playDto } from './play-service.js';
+import { ownedPlay, playDto, assertMutablePlay } from './play-service.js';
 import {
   getLesson,
+  currentLastRow,
   getCourse,
   courseDetails,
   readCourseHistory,
   materialInfo,
   readyLessons,
+  allLessons,
   inheritedFlags,
   lessonStudy,
   lessonAvailability,
+  isCourseFinale,
 } from './course-catalog.js';
+import { withCourseReview } from './course-review.js';
 import { assertLessonAccess, completedPackages, lessonAccess } from './lesson-access.js';
 import { independentExample } from './language-support.js';
+import {germanStoryImport,importFlags} from './story-import.js';
 
 const json = (v: unknown) => v as Prisma.InputJsonValue;
 async function version(content: PlayablePackage) {
@@ -62,7 +69,9 @@ async function newRun(
   const lesson = [...readyLessons.values()].find(
     (l) => l.content.manifest.id === content.manifest.id,
   )!;
-  const flags = await inheritedFlags(lesson, userId);
+  const baseFlags=await inheritedFlags(lesson,userId);
+  const storyImport=reviewState?.storyImport??(!reviewState?await germanStoryImport(lesson,userId,baseFlags):undefined);
+  const flags = {...baseFlags,...importFlags(storyImport)};
   let number = runNumber;
   while (true) {
     const key = { userId, contentVersionId: versionId, runNumber: number };
@@ -70,7 +79,7 @@ async function newRun(
       data: {
         ...key,
         language: content.manifest.language,
-        state: json(reviewState ?? { ...initialState(content), flags }),
+        state: json(reviewState ?? {...initialLessonState(content, flags),...(storyImport?{storyImport}:{})}),
       },
       skipDuplicates: true,
     });
@@ -86,19 +95,25 @@ async function newRun(
 export function registerLessonRoutes() {
   app.post('/api/plays/:id/review', requireUser, async (req, res) => {
     const prev = await ownedPlay(String(req.params.id), req.user!.id, req.user!.role);
+    assertMutablePlay(prev);
     const lesson = [...readyLessons.values()].find(
       (l) => l.content.manifest.id === prev.contentVersion.packageId,
     );
     const bound = PlayablePackage.parse(prev.contentVersion.data),
       s = GameState.parse(prev.state);
     if (
-      lesson?.number !== 90 ||
-      bound.schemaVersion !== 4 ||
+      !lesson ||
+      !isCourseFinale(lesson) ||
+      (bound.schemaVersion !== 4 && bound.schemaVersion !== 5 && (bound.schemaVersion !== 6 && (bound.schemaVersion !== 7 && bound.schemaVersion !== 8))) ||
       !bound.scenes.some((sc) => sc.id === s.sceneId && sc.terminal)
     )
       throw new ApiError(409, 'REVIEW_LOCKED', 'Сверка журнала откроется после финала сезона.');
     const current = await version(lesson.content),
-      c = PlayablePackage.parse(current.data);
+      c = withCourseReview(PlayablePackage.parse(current.data), {
+        ...s.flags,
+        'review.only': true,
+      });
+    if ((c.schemaVersion !== 4 && c.schemaVersion !== 5 && (c.schemaVersion !== 6 && (c.schemaVersion !== 7 && c.schemaVersion !== 8)))) throw new ApiError(409, 'REVIEW_LOCKED', 'Повторение недоступно.');
     const skills = await db.skillState.findMany({
       where: { userId: prev.userId, language: prev.language, skillId: { in: reviewSkills(c) } },
       orderBy: [{ reviewDueAt: 'asc' }, { skillId: 'asc' }],
@@ -136,7 +151,7 @@ export function registerLessonRoutes() {
     );
   });
   app.get('/api/materials', requireUser, async (req, res) => {
-    const lessons = [...readyLessons.values()];
+    const lessons = [...allLessons.values()];
     const histories = await readCourseHistory(lessons, req.user!.id);
     res.json(
       MaterialsResponse.parse({
@@ -148,34 +163,60 @@ export function registerLessonRoutes() {
     );
   });
   app.get('/api/lessons/:slug/theory', requireLessonPlayer, async (req, res) => {
-    const lesson = getLesson(String(req.params.slug));
+    const selected =
+      typeof req.query.playId === 'string'
+        ? await ownedPlay(req.query.playId, req.user!.id, req.user!.role)
+        : undefined;
+    const slug=String(req.params.slug);
+    const lesson=slug==='last-row'&&selected?.contentVersion.packageId===currentLastRow().content.manifest.id?currentLastRow():getLesson(slug);
+    if (selected && selected.contentVersion.packageId !== lesson.content.manifest.id)
+      throw new ApiError(404, 'PLAY_NOT_FOUND', 'Прохождение не относится к этому уроку.');
     const histories = await readCourseHistory([lesson], req.user!.id);
     const history = histories.get(lesson.content.manifest.id);
     const access = await lessonAccess(lesson, req.user!.id, req.user!.role);
     if (!history?.completed && access.locked)
       throw new ApiError(403, 'LESSON_LOCKED', access.lockReason!);
-    const content = history?.completed?.content ?? history?.latest?.content ?? lesson.content;
+    const content = selected
+      ? PlayablePackage.parse(selected.contentVersion.data)
+      : (history?.completed?.content ?? history?.latest?.content ?? lesson.content);
+    const completed = selected
+      ? content.scenes.some((s) => s.terminal && s.id === GameState.parse(selected.state).sceneId)
+      : !!history?.completed;
     res.json(
       TheoryResponse.parse({
         ...materialInfo(lesson, content),
-        completed: !!history?.completed,
+        completed,
         ...access,
         notes: theoryNotes(content).map((note) =>
-          history?.completed
+          completed
             ? note
             : {
                 ...note,
                 example:
-                  note.kind === 'word' ? independentExample(note.title, note.meaning) : undefined,
+                  note.kind === 'word'
+                    ? independentExample(
+                        note.title,
+                        note.meaning,
+                        content.manifest.language,
+                        content.manifest.level,
+                        content.manifest.id,
+                      )
+                    : undefined,
               },
         ),
-        ...lessonStudy(lesson.slug),
+        ...lessonStudy(lesson.slug, content),
       }),
     );
   });
   app.post('/api/lessons/:slug/plays', requireLessonPlayer, async (req, res) => {
-    const lesson = getLesson(String(req.params.slug));
+    const lesson = req.params.slug==='last-row'?currentLastRow():getLesson(String(req.params.slug));
     await assertLessonAccess(lesson, req.user!.id, req.user!.role);
+    if (lesson.archived)
+      throw new ApiError(
+        409,
+        'EDITION_ARCHIVED',
+        'Прежние прохождения доступны в архиве. Начните новую редакцию на странице курса.',
+      );
     const latest = await db.playthrough.findFirst({
       where: { userId: req.user!.id, contentVersion: { packageId: lesson.content.manifest.id } },
       orderBy: [{ createdAt: 'desc' }, { runNumber: 'desc' }],
@@ -190,7 +231,9 @@ export function registerLessonRoutes() {
     res.json(PlayResponse.parse({ play: playDto(play) }));
   });
   app.get('/api/lessons/:slug/runs', requireLessonPlayer, async (req, res) => {
-    const lesson = getLesson(String(req.params.slug));
+    const explicit=typeof req.query.playId==='string'?await ownedPlay(req.query.playId,req.user!.id,req.user!.role):undefined;
+    const lesson = req.params.slug==='last-row'&&explicit?.contentVersion.packageId!=='langplot.en.a2.last-row'?currentLastRow():getLesson(String(req.params.slug));
+    if(explicit&&explicit.contentVersion.packageId!==lesson.content.manifest.id)throw new ApiError(404,'PLAY_NOT_FOUND','Прохождение не относится к этому уроку.');
     await assertLessonAccess(lesson, req.user!.id, req.user!.role);
     const plays = await db.playthrough.findMany({
       where: { userId: req.user!.id, contentVersion: { packageId: lesson.content.manifest.id } },
@@ -206,9 +249,9 @@ export function registerLessonRoutes() {
         finished: c.scenes.some((sc) => sc.id === s.sceneId && sc.terminal),
         decision: s.journal.at(-1) ?? null,
         ticket:
-          c.schemaVersion !== 2 || s.flags[c.lesson.ticketFlag] === undefined
+          (c.schemaVersion !== 2 && !((c.schemaVersion === 7 || c.schemaVersion === 8)&&c.lesson.interaction==='last-row')) || s.flags[c.schemaVersion===2?c.lesson.ticketFlag:c.lesson.decisionFlag] === undefined
             ? null
-            : s.flags[c.lesson.ticketFlag]
+            : s.flags[c.schemaVersion===2?c.lesson.ticketFlag:c.lesson.decisionFlag]
               ? 'lev'
               : 'owen',
       };
@@ -241,7 +284,10 @@ export function registerLessonRoutes() {
           language,
           level,
           title,
+          edition: lesson.course.edition,
+          archived: !!lesson.archived,
           number: lesson.number,
+          finale: isCourseFinale(lesson),
           nextLesson: nextOpen
             ? { slug: next.slug, title: next.content.manifest.title }
             : undefined,
@@ -251,6 +297,7 @@ export function registerLessonRoutes() {
   });
   app.post('/api/plays/:id/replay', requireUser, async (req, res) => {
     const prev = await ownedPlay(String(req.params.id), req.user!.id, req.user!.role);
+    assertMutablePlay(prev);
     const lesson = [...readyLessons.values()].find(
       (l) => l.content.manifest.id === prev.contentVersion.packageId,
     );
@@ -291,7 +338,14 @@ export async function recordLessonAttempt(
   const key = { userId: play.userId, language: play.language, skillId };
   const skill = await tx.skillState.upsert({
     where: { userId_language_skillId: key },
-    create: { ...key, attempts: 1, successes: success ? 1 : 0 },
+    create: {
+      ...key,
+      attempts: 1,
+      successes: success ? 1 : 0,
+      ...(/^(?:a1|b1|(?:de|es)\.(?:a1|a2|b1))\.v\d{2}\.\d{2}$/.test(skillId)
+        ? { reviewDueAt: new Date(now.getTime() + 86400000) }
+        : {}),
+    },
     update: { attempts: { increment: 1 }, successes: { increment: success ? 1 : 0 } },
   });
   if (!success) {

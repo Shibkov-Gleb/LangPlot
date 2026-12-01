@@ -1,3 +1,4 @@
+// V8 compatibility: existing editions retain their original behavior.
 import {
   ContentPackage,
   GameState,
@@ -7,10 +8,11 @@ import {
 } from '@langplot/shared';
 import { db } from './db.js';
 import { ApiError } from './errors.js';
-import { sceneSpeech } from './voiceover.js';
+import { sceneSpeech, editionSpeechKey } from './voiceover.js';
 import { supportLesson, supportGrammar } from './language-support.js';
-import { readyLessons, lessonStudy } from './course-catalog.js';
+import { allLessons, archivedPackageIds, lessonStudy } from './course-catalog.js';
 import { assertPackageAccess } from './lesson-access.js';
+import { withCourseReview } from './course-review.js';
 export async function ownedPlay(id: string, userId: string, role: Role) {
   const play = await db.playthrough.findFirst({
     where: { id, userId },
@@ -23,14 +25,24 @@ export async function ownedPlay(id: string, userId: string, role: Role) {
 export function playDto(play: Awaited<ReturnType<typeof ownedPlay>>) {
   const c = ContentPackage.parse(play.contentVersion.data),
     state = GameState.parse(play.state);
-  const lesson = [...readyLessons.values()].find(
+  const lesson = [...allLessons.values()].find(
     (lesson) => lesson.content.manifest.id === c.manifest.id,
   );
+  const view =
+    c.schemaVersion !== 1 ? lessonView(withCourseReview(c, state.flags), state) : undefined;
+  const speech=c.schemaVersion!==1
+    ?sceneSpeech(c.manifest.language,c.manifest.level,c.scenes.find(scene=>scene.id===state.sceneId),view?.speech?.slice(1),c.schemaVersion >= 7&&c.manifest.language==='en',editionSpeechKey(c.manifest.id,state.sceneId))??view?.speech
+    :undefined;
   return {
     id: play.id,
     language: play.language,
     revision: play.revision,
     runNumber: play.runNumber,
+    archived: !!lesson?.archived,
+    prologueAvailable:
+      !!lesson &&
+      lesson.number === 1 &&
+      (lesson.course.prologue || (lesson.course.language === 'en' && lesson.course.level === 'A2')),
     contentVersion: `${play.contentVersion.packageId}@${play.contentVersion.version}`,
     state,
     ...(c.schemaVersion !== 1
@@ -39,7 +51,7 @@ export function playDto(play: Awaited<ReturnType<typeof ownedPlay>>) {
             ...supportLesson(
               c.manifest.id,
               state.sceneId,
-              supportGrammar(c, state.sceneId, lessonView(c, state)),
+              supportGrammar(c, state.sceneId, view!),
               [
                 ...c.scenes.flatMap((scene) =>
                   scene.exercise
@@ -48,7 +60,7 @@ export function playDto(play: Awaited<ReturnType<typeof ownedPlay>>) {
                         .map((choice) => choice.label)
                     : [],
                 ),
-                ...(c.schemaVersion === 4
+                ...((c.schemaVersion === 4 || c.schemaVersion === 5 || (c.schemaVersion === 6 || (c.schemaVersion === 7 || c.schemaVersion === 8)))
                   ? c.lesson.reviewTemplates.map((template) => template.answer)
                   : []),
               ],
@@ -57,7 +69,7 @@ export function playDto(play: Awaited<ReturnType<typeof ownedPlay>>) {
               c.scenes.some((scene) => scene.id === state.sceneId && scene.terminal) &&
               !state.flags['review.only']
                 ? {
-                    topics: lesson ? lessonStudy(lesson.slug).topics : undefined,
+                    topics: lesson ? lessonStudy(lesson.slug, c).topics : undefined,
                     grammar: lessonChatPractice(c).grammar.map((rule) => ({
                       key: rule.skillId,
                       title: rule.title,
@@ -68,13 +80,18 @@ export function playDto(play: Awaited<ReturnType<typeof ownedPlay>>) {
                     wordCount: c.lesson.notes.filter((note) => note.kind === 'word').length,
                   }
                 : undefined,
-            speech: sceneSpeech(
-              c.manifest.language,
-              c.manifest.level,
-              c.scenes.find((scene) => scene.id === state.sceneId),
-            ),
+            speech,
+            speechPending:(c.schemaVersion===8||c.schemaVersion===7&&c.manifest.language==='en')&&view?.layout==='line'&&!speech,
           },
         }
       : {}),
   };
+}
+export function assertMutablePlay(play: Awaited<ReturnType<typeof ownedPlay>>) {
+  if (archivedPackageIds.has(play.contentVersion.packageId))
+    throw new ApiError(
+      409,
+      'EDITION_ARCHIVED',
+      'Это архив прежней редакции. История и материалы доступны для чтения; новая редакция начинается отдельно.',
+    );
 }

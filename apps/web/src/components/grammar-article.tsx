@@ -1,6 +1,14 @@
 import type { GrammarGuide, LessonNote } from '@langplot/shared';
 
-export function GrammarArticle({ note, guide }: { note: LessonNote; guide?: GrammarGuide }) {
+export function GrammarArticle({
+  note,
+  guide,
+  language = 'en',
+}: {
+  note: LessonNote;
+  guide?: GrammarGuide;
+  language?: string;
+}) {
   const heading = 'grammar-' + note.key;
   return (
     <article className="theory-entry grammar-article" aria-labelledby={heading}>
@@ -9,7 +17,7 @@ export function GrammarArticle({ note, guide }: { note: LessonNote; guide?: Gram
       {note.example && (
         <div className="grammar-lesson-example">
           <span>Пример из урока</span>
-          <p lang="en">{note.example}</p>
+          <p lang={language}>{note.example}</p>
         </div>
       )}
       {guide?.sections.map((section, index) => (
@@ -58,7 +66,7 @@ export function GrammarArticle({ note, guide }: { note: LessonNote; guide?: Gram
             <ul className="grammar-examples">
               {section.examples.map((example, i) => (
                 <li key={i}>
-                  <p lang="en">{example.en}</p>
+                  <p lang={language}>{example.en}</p>
                   <p className="grammar-translation">{example.ru}</p>
                   {example.explanation && (
                     <p className="grammar-explanation">{example.explanation}</p>
@@ -76,11 +84,12 @@ export function GrammarArticle({ note, guide }: { note: LessonNote; guide?: Gram
             {guide.mistakes.map((mistake, i) => (
               <li key={i}>
                 <p>
-                  <span className="grammar-label">Ошибка</span> <s lang="en">{mistake.wrong}</s>
+                  <span className="grammar-label">Ошибка</span>{' '}
+                  <s lang={language}>{mistake.wrong}</s>
                 </p>
                 <p>
                   <span className="grammar-label">Верно</span>{' '}
-                  <strong lang="en">{mistake.right}</strong>
+                  <strong lang={language}>{mistake.right}</strong>
                 </p>
                 <p className="grammar-explanation">{mistake.explanation}</p>
               </li>

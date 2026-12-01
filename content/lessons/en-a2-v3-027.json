@@ -1,0 +1,2308 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-027",
+    "version": "1.1.0",
+    "title": "Не отвечай за меня",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 27"
+  },
+  "entrySceneId": "u29-arrival",
+  "resources": [
+    {
+      "id": "r29-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-29",
+      "path": "assets/season/depot.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-owen-29",
+      "path": "assets/last-row/owen.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ilya-29",
+      "path": "assets/last-row/ilya.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-5fd23977f61447ced12a2f83",
+      "path": "assets/voices/en-a2-gemini/d71a80e4bc4da90b4e222f56.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-977c538dc5b2232961b70f70",
+      "path": "assets/voices/en-a2-gemini/686b2b9b15fcd0a01d3efc33.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-acf3ae44d00da6bae4a53fd3",
+      "path": "assets/voices/en-a2-gemini/51c7838134797d17b762882a.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v08.15",
+      "description": "sandals"
+    },
+    {
+      "id": "v08.16",
+      "description": "slippers"
+    },
+    {
+      "id": "v08.17",
+      "description": "belt"
+    },
+    {
+      "id": "v08.18",
+      "description": "scarf, scarves"
+    },
+    {
+      "id": "v08.19",
+      "description": "gloves"
+    },
+    {
+      "id": "v08.20",
+      "description": "jewellery / jewelry"
+    },
+    {
+      "id": "v08.21",
+      "description": "ring"
+    },
+    {
+      "id": "v08.22",
+      "description": "earring"
+    },
+    {
+      "id": "v08.23",
+      "description": "necklace"
+    },
+    {
+      "id": "v08.25",
+      "description": "size"
+    },
+    {
+      "id": "v08.26",
+      "description": "try something on"
+    },
+    {
+      "id": "v08.27",
+      "description": "get dressed / get undressed"
+    },
+    {
+      "id": "v08.28",
+      "description": "put on / take off"
+    },
+    {
+      "id": "v08.24",
+      "description": "fit"
+    },
+    {
+      "id": "g25",
+      "description": "Герундий и инфинитив после глаголов"
+    },
+    {
+      "id": "g25-qeca87713",
+      "description": "Герундий и инфинитив после глаголов"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u29-arrival",
+      "text": "На скамье одна сухая куртка для промокшей Мэй. Илья велит отдать её Оуэну. Оуэн отказывается: в левом кармане обнаружилась записка «Don't answer for me», написанная им самим.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-29",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u29-next",
+          "label": "Дальше",
+          "target": "u29-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u29-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-29",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u29-choose-a",
+          "label": "Keep the coat for Mae.",
+          "target": "u29-response-0-0",
+          "setFlags": {
+            "e29.a": true,
+            "known.e29.a": true
+          },
+          "journalEntry": "Mae has a dry coat waiting.",
+          "translation": "Оставь пальто Мэй."
+        },
+        {
+          "id": "u29-choose-b",
+          "label": "Let Owen wear it.",
+          "target": "u29-response-1-0",
+          "setFlags": {
+            "e29.a": false,
+            "known.e29.a": true
+          },
+          "journalEntry": "Owen agreed to return the coat.",
+          "translation": "Пусть Оуэн его носит."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u29-document-intro",
+      "text": "Read the hook labels while I put the coats back in order.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-29",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u29-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-29",
+      "voiceId": "voice-5fd23977f61447ced12a2f83"
+    },
+    {
+      "id": "u29-response-0-0",
+      "text": "Put the note in my hand. She can have the warm part.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-29",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u29-next",
+          "label": "Дальше",
+          "target": "u29-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-29",
+      "voiceId": "voice-977c538dc5b2232961b70f70"
+    },
+    {
+      "id": "u29-response-1-0",
+      "text": "One hour. Then I'll put it back by the door.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-29",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u29-next",
+          "label": "Дальше",
+          "target": "u29-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-29",
+      "voiceId": "voice-acf3ae44d00da6bae4a53fd3"
+    },
+    {
+      "id": "u29-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ilya",
+      "text": "One dry coat. Owen, put it on. You are shaking.",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u29-line-1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-29"
+    },
+    {
+      "id": "u29-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Keep it for Mae. We have gloves and a scarf for me.",
+      "resourceId": "background-29",
+      "marks": [
+        {
+          "text": "scarf",
+          "note": "v08.18"
+        },
+        {
+          "text": "gloves",
+          "note": "v08.19"
+        }
+      ],
+      "introduces": [
+        "v08.18",
+        "v08.18",
+        "v08.19",
+        "v08.19"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u29-line-2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29"
+    },
+    {
+      "id": "u29-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Do these fit? What size do you need?",
+      "resourceId": "background-29",
+      "marks": [
+        {
+          "text": "size",
+          "note": "v08.25"
+        },
+        {
+          "text": "fit",
+          "note": "v08.24"
+        }
+      ],
+      "introduces": [
+        "v08.25",
+        "v08.25",
+        "v08.24",
+        "v08.24"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u29-line-3",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u29-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "These are fine. I can take off my wet belt and try something on from that bag.",
+      "resourceId": "background-29",
+      "marks": [
+        {
+          "text": "belt",
+          "note": "v08.17"
+        },
+        {
+          "text": "try something on",
+          "note": "v08.26"
+        },
+        {
+          "text": "take off",
+          "note": "v08.28"
+        }
+      ],
+      "introduces": [
+        "v08.17",
+        "v08.17",
+        "v08.26",
+        "v08.26",
+        "v08.28",
+        "v08.28"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u29-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29"
+    },
+    {
+      "id": "u29-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Sandals and slippers will not help on that road. There are spare socks under them.",
+      "resourceId": "background-29",
+      "marks": [
+        {
+          "text": "Sandals",
+          "note": "v08.15"
+        },
+        {
+          "text": "slippers",
+          "note": "v08.16"
+        }
+      ],
+      "introduces": [
+        "v08.15",
+        "v08.15",
+        "v08.16",
+        "v08.16"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u29-line-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u29-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "The jewelry box is Dot’s. Leave the ring and necklace inside.",
+      "resourceId": "background-29",
+      "marks": [
+        {
+          "text": "jewelry",
+          "note": "v08.20"
+        },
+        {
+          "text": "ring",
+          "note": "v08.21"
+        },
+        {
+          "text": "necklace",
+          "note": "v08.23"
+        }
+      ],
+      "introduces": [
+        "v08.20",
+        "v08.20",
+        "v08.21",
+        "v08.21",
+        "v08.23",
+        "v08.23"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u29-line-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29"
+    },
+    {
+      "id": "u29-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "And this earring? It caught the coat pocket. There is paper too.",
+      "resourceId": "background-29",
+      "marks": [
+        {
+          "text": "earring",
+          "note": "v08.22"
+        }
+      ],
+      "introduces": [
+        "v08.22",
+        "v08.22"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u29-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u29-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Don’t answer for me. Dot asked me to write that when she left school.",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u29-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29"
+    },
+    {
+      "id": "u29-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Why did you need the note?",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u29-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u29-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "I kept answering for her. I was quicker. I thought I was helping.",
+      "resourceId": "background-29",
+      "marks": [
+        {
+          "text": "I kept answering for her",
+          "note": "g25"
+        }
+      ],
+      "introduces": [
+        "g25",
+        "g25-qeca87713"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u29-expanded-main-10",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29"
+    },
+    {
+      "id": "u29-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Is this her coat?",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u29-expanded-main-11",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u29-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Mine. She put the note back on me. It took me twenty years to find it.",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u29-expanded-main-12",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29"
+    },
+    {
+      "id": "u29-expanded-main-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "You can get dressed without someone deciding for you. I will ask before I help.",
+      "resourceId": "background-29",
+      "marks": [
+        {
+          "text": "get dressed",
+          "note": "v08.27"
+        }
+      ],
+      "introduces": [
+        "v08.27",
+        "v08.27"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-29-main-v08-15-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-29-main-v08-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ and slippers will not help on that road. There are spare socks under them.",
+      "speakerId": "lev",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «сандалии». Ищите подходящую форму.",
+      "support": {
+        "model": "Sandals and slippers will not help on that road. There are spare socks under them.",
+        "translation": "Сандалии и тапочки на той дороге не помогут. Под ними запасные носки.",
+        "explanation": "Восстановите выражение «сандалии» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v08.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «сандалии» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "belt",
+          "target": "practice-29-main-v08-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Sandals",
+          "target": "practice-29-main-v08-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "slippers",
+          "target": "practice-29-main-v08-15-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-29-main-v08-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "On a hot summer day at the beach, ____ keep your feet cool.",
+      "speakerId": "lev",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.15"
+      ],
+      "caption": "Учебная ситуация. Совет для жаркого дня у моря: какая обувь подойдёт.",
+      "exercise": {
+        "skill": "v08.15",
+        "correct": "pick-f397c3baa740",
+        "feedback": "В жару на пляже нужна открытая летняя обувь, и sandals подходит по смыслу. Belt — ремень, а coat — пальто: это не обувь, поэтому они не могут сохранять ноги прохладными.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f397c3baa740",
+          "label": "sandals",
+          "target": "practice-29-main-v08-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c2056d3ab059",
+          "label": "belt",
+          "target": "practice-29-main-v08-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-71a7bc516c90",
+          "label": "coat",
+          "target": "practice-29-main-v08-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Открытая летняя обувь для жары.",
+        "solution": {
+          "text": "On a hot summer day at the beach, sandals keep your feet cool.",
+          "translation": "В жаркий летний день на пляже сандалии сохраняют ваши ноги прохладными.",
+          "explanation": "В жару на пляже нужна открытая летняя обувь, и sandals подходит по смыслу. Belt — ремень, а coat — пальто: это не обувь, поэтому они не могут сохранять ноги прохладными."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-v08-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sandals and ____ will not help on that road. There are spare socks under them.",
+      "speakerId": "lev",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «домашние тапочки». Ищите подходящую форму.",
+      "support": {
+        "model": "Sandals and slippers will not help on that road. There are spare socks under them.",
+        "translation": "Сандалии и тапочки на той дороге не помогут. Под ними запасные носки.",
+        "explanation": "Восстановите выражение «домашние тапочки» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v08.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «домашние тапочки» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "slippers",
+          "target": "practice-29-main-v08-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "Sandals",
+          "target": "practice-29-main-v08-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "belt",
+          "target": "practice-29-main-v08-16-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-29-main-v08-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "At home I wear warm ____ on my feet.",
+      "speakerId": "lev",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.16"
+      ],
+      "caption": "Учебная ситуация. Дома прохладно, нужна мягкая домашняя обувь.",
+      "exercise": {
+        "skill": "v08.16",
+        "correct": "pick-3b1882f74c5c",
+        "feedback": "Дома на ноги надевают мягкие тёплые slippers. Sandals — летняя обувь, boots — уличные ботинки, для дома они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-28aafc02b6f4",
+          "label": "boots",
+          "target": "practice-29-main-v08-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3b1882f74c5c",
+          "label": "slippers",
+          "target": "practice-29-main-v08-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2401735c7280",
+          "label": "sandals",
+          "target": "practice-29-main-v08-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Мягкая обувь для дома.",
+        "solution": {
+          "text": "At home I wear warm slippers on my feet.",
+          "translation": "Дома я ношу тёплые домашние тапочки на ногах.",
+          "explanation": "Дома на ноги надевают мягкие тёплые slippers. Sandals — летняя обувь, boots — уличные ботинки, для дома они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-v08-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My trousers are too big, so I need a ____.",
+      "speakerId": "owen",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.17"
+      ],
+      "caption": "Учебная ситуация. Брюки велики, нужна деталь одежды, которая их держит.",
+      "exercise": {
+        "skill": "v08.17",
+        "correct": "pick-4b6e5753f41a",
+        "feedback": "Брюки держит belt — ремень. Scarf — шарф, glove — перчатка, они не держат брюки.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6cd1dd87c398",
+          "label": "scarf",
+          "target": "practice-29-main-v08-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-807130298d10",
+          "label": "glove",
+          "target": "practice-29-main-v08-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4b6e5753f41a",
+          "label": "belt",
+          "target": "practice-29-main-v08-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29",
+      "practice": {
+        "hint": "Деталь одежды на поясе.",
+        "solution": {
+          "text": "My trousers are too big, so I need a belt.",
+          "translation": "Мои брюки слишком велики, поэтому мне нужен ремень.",
+          "explanation": "Брюки держит belt — ремень. Scarf — шарф, glove — перчатка, они не держат брюки."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-v08-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It is cold outside. Please take your ____ and gloves.",
+      "speakerId": "owen",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.18"
+      ],
+      "caption": "Учебная ситуация. На улице холодно, и вы собираетесь выходить.",
+      "exercise": {
+        "skill": "v08.18",
+        "correct": "pick-77a8630307fa",
+        "feedback": "В холодную погоду берут шарф и перчатки. Sandals и slippers — это обувь, она не подходит для улицы в холод.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-77a8630307fa",
+          "label": "scarf",
+          "target": "practice-29-main-v08-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d32fe573421c",
+          "label": "sandals",
+          "target": "practice-29-main-v08-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-41b50b1a8d3d",
+          "label": "slippers",
+          "target": "practice-29-main-v08-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29",
+      "practice": {
+        "hint": "Тёплая вещь, которую носят на шее.",
+        "solution": {
+          "text": "It is cold outside. Please take your scarf and gloves.",
+          "translation": "На улице холодно. Пожалуйста, возьми свой шарф и перчатки.",
+          "explanation": "В холодную погоду берут шарф и перчатки. Sandals и slippers — это обувь, она не подходит для улицы в холод."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-v08-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My hands are cold, so I wear ____ in winter.",
+      "speakerId": "owen",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.19"
+      ],
+      "caption": "Учебная ситуация. Зимой руки мёрзнут.",
+      "exercise": {
+        "skill": "v08.19",
+        "correct": "pick-8c6fca088379",
+        "feedback": "Для рук в холод нужны gloves — перчатки. Sandals — обувь, earrings — серьги, они не согревают руки.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-674ed35a961f",
+          "label": "sandals",
+          "target": "practice-29-main-v08-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-84c7000d9253",
+          "label": "earrings",
+          "target": "practice-29-main-v08-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8c6fca088379",
+          "label": "gloves",
+          "target": "practice-29-main-v08-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29",
+      "practice": {
+        "hint": "Вещь для рук в холод.",
+        "solution": {
+          "text": "My hands are cold, so I wear gloves in winter.",
+          "translation": "Мои руки мёрзнут, поэтому зимой я ношу перчатки.",
+          "explanation": "Для рук в холод нужны gloves — перчатки. Sandals — обувь, earrings — серьги, они не согревают руки."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-v08-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "These earrings are ____, not clothes.",
+      "speakerId": "owen",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.20"
+      ],
+      "caption": "Учебная ситуация. Вы показываете на витрину с украшениями и уточняете, что это не одежда.",
+      "exercise": {
+        "skill": "v08.20",
+        "correct": "pick-df5875d0f2da",
+        "feedback": "Серьги относятся к ювелирным украшениям, поэтому здесь подходит jewelry. Sandals — это обувь, а soup — еда.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d6a5075c30ed",
+          "label": "sandals",
+          "target": "practice-29-main-v08-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-df5875d0f2da",
+          "label": "jewelry",
+          "target": "practice-29-main-v08-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-144e413ea400",
+          "label": "soup",
+          "target": "practice-29-main-v08-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29",
+      "practice": {
+        "hint": "Общее слово для украшений.",
+        "solution": {
+          "text": "These earrings are jewelry, not clothes.",
+          "translation": "Эти серьги — ювелирные украшения, а не одежда.",
+          "explanation": "Серьги относятся к ювелирным украшениям, поэтому здесь подходит jewelry. Sandals — это обувь, а soup — еда."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-v08-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Marta looks at the small box in the shop and says: \"I want to buy this ____ for my sister.\"",
+      "speakerId": "owen",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.21"
+      ],
+      "caption": "Учебная ситуация. Марта выбирает подарок сестре в магазине.",
+      "exercise": {
+        "skill": "v08.21",
+        "correct": "pick-89dd31b63f62",
+        "feedback": "«Ring» — это кольцо, украшение для пальца; оно помещается в маленькую коробочку и подходит как подарок. «Slippers» и «sandals» — это обувь, её не дарят в маленькой коробочке для украшений.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-650d5f91c8da",
+          "label": "sandals",
+          "target": "practice-29-main-v08-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-458b726caec1",
+          "label": "slippers",
+          "target": "practice-29-main-v08-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-89dd31b63f62",
+          "label": "ring",
+          "target": "practice-29-main-v08-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29",
+      "practice": {
+        "hint": "Украшение, которое носят на пальце.",
+        "solution": {
+          "text": "Marta looks at the small box in the shop and says: \"I want to buy this ring for my sister.\"",
+          "translation": "Марта смотрит на маленькую коробочку в магазине и говорит: «Я хочу купить это кольцо для моей сестры».",
+          "explanation": "«Ring» — это кольцо, украшение для пальца; оно помещается в маленькую коробочку и подходит как подарок. «Slippers» и «sandals» — это обувь, её не дарят в маленькой коробочке для украшений."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-v08-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "She has one small ____ in her left ear.",
+      "speakerId": "lev",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.22"
+      ],
+      "caption": "Учебная ситуация. Маленькое украшение в ухе.",
+      "exercise": {
+        "skill": "v08.22",
+        "correct": "pick-d8cb29fa4c09",
+        "feedback": "В ухе носят earring — серьгу. Ring — кольцо для пальца, glove — перчатка для руки.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d8cb29fa4c09",
+          "label": "earring",
+          "target": "practice-29-main-v08-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1d21362b075b",
+          "label": "glove",
+          "target": "practice-29-main-v08-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ccf598d72c57",
+          "label": "ring",
+          "target": "practice-29-main-v08-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Украшение для уха.",
+        "solution": {
+          "text": "She has one small earring in her left ear.",
+          "translation": "У неё в левом ухе одна маленькая серьга.",
+          "explanation": "В ухе носят earring — серьгу. Ring — кольцо для пальца, glove — перчатка для руки."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-v08-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Marta opens the small box and finds a beautiful ____ inside.",
+      "speakerId": "owen",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.23"
+      ],
+      "caption": "Учебная ситуация. Марта открывает маленькую коробочку и видит внутри украшение.",
+      "exercise": {
+        "skill": "v08.23",
+        "correct": "pick-adc09aa39f9a",
+        "feedback": "«Necklace» — это ожерелье, украшение на шею, его можно найти в маленькой коробочке. «Slippers» и «sandals» — это обувь, она не помещается в такую коробочку с украшением.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-adc09aa39f9a",
+          "label": "necklace",
+          "target": "practice-29-main-v08-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7b124378340e",
+          "label": "slippers",
+          "target": "practice-29-main-v08-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-07c44a30ebfd",
+          "label": "sandals",
+          "target": "practice-29-main-v08-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29",
+      "practice": {
+        "hint": "Украшение, которое носят на шее.",
+        "solution": {
+          "text": "Marta opens the small box and finds a beautiful necklace inside.",
+          "translation": "Марта открывает маленькую коробочку и находит внутри красивое ожерелье.",
+          "explanation": "«Necklace» — это ожерелье, украшение на шею, его можно найти в маленькой коробочке. «Slippers» и «sandals» — это обувь, она не помещается в такую коробочку с украшением."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-v08-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "These shoes are too small; do you have a bigger ____?",
+      "speakerId": "lev",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.25"
+      ],
+      "caption": "Учебная ситуация. Обувь мала, продавца спрашивают о другом размере.",
+      "exercise": {
+        "skill": "v08.25",
+        "correct": "pick-0b0621586a6c",
+        "feedback": "Когда обувь мала, спрашивают про другой size — размер. Price — цена, color — цвет, они не решают проблему малой обуви.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e6d91c7a6d7a",
+          "label": "price",
+          "target": "practice-29-main-v08-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0b0621586a6c",
+          "label": "size",
+          "target": "practice-29-main-v08-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0a9abb0574b1",
+          "label": "color",
+          "target": "practice-29-main-v08-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Параметр одежды и обуви.",
+        "solution": {
+          "text": "These shoes are too small; do you have a bigger size?",
+          "translation": "Эти туфли слишком малы; у вас есть размер побольше?",
+          "explanation": "Когда обувь мала, спрашивают про другой size — размер. Price — цена, color — цвет, они не решают проблему малой обуви."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-v08-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "These sandals are nice, but can I ____ before I pay?",
+      "speakerId": "owen",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.26"
+      ],
+      "caption": "Учебная ситуация. В обувном отделе покупатель хочет проверить, как сидит обувь.",
+      "exercise": {
+        "skill": "v08.26",
+        "correct": "pick-c896e87e13fa",
+        "feedback": "Перед покупкой вещь проверяют на себе — try something on. Take off значит «снять», get dressed — «одеться»; ни то, ни другое не подходит к проверке посадки в магазине.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-712663a72dec",
+          "label": "get dressed",
+          "target": "practice-29-main-v08-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-82f9d092ecf2",
+          "label": "take off",
+          "target": "practice-29-main-v08-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c896e87e13fa",
+          "label": "try something on",
+          "target": "practice-29-main-v08-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29",
+      "practice": {
+        "hint": "Проверить вещь на себе перед покупкой.",
+        "solution": {
+          "text": "These sandals are nice, but can I try something on before I pay?",
+          "translation": "Эти сандалии красивые, но можно мне что-нибудь примерить, прежде чем я заплачу?",
+          "explanation": "Перед покупкой вещь проверяют на себе — try something on. Take off значит «снять», get dressed — «одеться»; ни то, ни другое не подходит к проверке посадки в магазине."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-v08-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I get up at seven and ____ before breakfast.",
+      "speakerId": "lev",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.27"
+      ],
+      "caption": "Учебная ситуация. Утренний распорядок: после подъёма и перед завтраком.",
+      "exercise": {
+        "skill": "v08.27",
+        "correct": "pick-6bc6bfcd4187",
+        "feedback": "Утром после подъёма одеваются — get dressed. Take off — снять одежду, try something on — примерить вещь в магазине.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-828a4a78ffe4",
+          "label": "try something on",
+          "target": "practice-29-main-v08-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6bc6bfcd4187",
+          "label": "get dressed",
+          "target": "practice-29-main-v08-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e818c8f9e658",
+          "label": "take off",
+          "target": "practice-29-main-v08-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Надеть на себя одежду.",
+        "solution": {
+          "text": "I get up at seven and get dressed before breakfast.",
+          "translation": "Я встаю в семь и одеваюсь перед завтраком.",
+          "explanation": "Утром после подъёма одеваются — get dressed. Take off — снять одежду, try something on — примерить вещь в магазине."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-v08-28-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It is warm in the room, so I ____ my coat.",
+      "speakerId": "owen",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.28"
+      ],
+      "caption": "Учебная ситуация. В комнате тепло, верхняя одежда больше не нужна.",
+      "exercise": {
+        "skill": "v08.28",
+        "correct": "pick-e55b7a9efaf6",
+        "feedback": "Когда тепло, верхнюю одежду снимают — take off. Put on — надеть, get dressed — одеться, это противоположное действие.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.28"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a352a08a605b",
+          "label": "get dressed",
+          "target": "practice-29-main-v08-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e55b7a9efaf6",
+          "label": "take off",
+          "target": "practice-29-main-v08-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c9bb271097a5",
+          "label": "put on",
+          "target": "practice-29-main-v08-28-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-29",
+      "practice": {
+        "hint": "Снять одежду с себя.",
+        "solution": {
+          "text": "It is warm in the room, so I take off my coat.",
+          "translation": "В комнате тепло, поэтому я снимаю пальто.",
+          "explanation": "Когда тепло, верхнюю одежду снимают — take off. Put on — надеть, get dressed — одеться, это противоположное действие."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-v08-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "These jeans are the right size and they ____ me well.",
+      "speakerId": "lev",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.24"
+      ],
+      "caption": "Учебная ситуация. Джинсы нужного размера, проверяем посадку.",
+      "exercise": {
+        "skill": "v08.24",
+        "correct": "pick-0f31b8aa91c7",
+        "feedback": "О вещи подходящего размера говорят fit — быть впору. Wear — носить, try — пробовать, здесь нужно именно «сидеть по размеру».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-0f31b8aa91c7",
+          "label": "fit",
+          "target": "practice-29-main-g25-qeca87713-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0988035fd2fb",
+          "label": "wear",
+          "target": "practice-29-main-v08-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b9976b4fdcf1",
+          "label": "try",
+          "target": "practice-29-main-v08-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Быть подходящим по размеру.",
+        "solution": {
+          "text": "These jeans are the right size and they fit me well.",
+          "translation": "Эти джинсы нужного размера, и они хорошо сидят на мне.",
+          "explanation": "О вещи подходящего размера говорят fit — быть впору. Wear — носить, try — пробовать, здесь нужно именно «сидеть по размеру»."
+        }
+      }
+    },
+    {
+      "id": "practice-29-main-g25-qeca87713-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I kept ____ for her.",
+      "speakerId": "lev",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g25-qeca87713"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "I kept answering for her. I was quicker. I thought I was helping.",
+        "translation": "Всё время отвечал за неё. Был быстрее. Думал, что помогаю.",
+        "explanation": "После keep используется форма на -ing: keep answering, kept answering. Для другого глагола может понадобиться инфинитив: decide to answer. Модель зависит от первого глагола."
+      },
+      "exercise": {
+        "skill": "g25-qeca87713",
+        "correct": "option-0",
+        "feedback": "После keep используется форма на -ing: keep answering, kept answering. Для другого глагола может понадобиться инфинитив: decide to answer. Модель зависит от первого глагола.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "answering",
+          "target": "practice-29-main-g25-qeca87713-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "answer",
+          "target": "practice-29-main-g25-qeca87713-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "to answering",
+          "target": "practice-29-main-g25-qeca87713-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-29-main-g25-qeca87713-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I enjoy ____ questions in class.",
+      "speakerId": "lev",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g25-qeca87713"
+      ],
+      "caption": "Учебная ситуация. Вы говорите о том, что вам нравится делать на уроке.",
+      "exercise": {
+        "skill": "g25-qeca87713",
+        "correct": "pick-acf2735ad70e",
+        "feedback": "После enjoy нужен герундий (форма с -ing), поэтому answering. Форма answer без -ing и to answering не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g25-qeca87713"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-acf2735ad70e",
+          "label": "answering",
+          "target": "u29-decision",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-728699c9762e",
+          "label": "to answering",
+          "target": "practice-29-main-g25-qeca87713-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9c212d4c40d8",
+          "label": "answer",
+          "target": "practice-29-main-g25-qeca87713-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Посмотрите на слова рядом с пропуском и вспомните правило из объяснения в сцене урока.",
+        "solution": {
+          "text": "I enjoy answering questions in class.",
+          "translation": "Мне нравится отвечать на вопросы на уроке.",
+          "explanation": "После enjoy нужен герундий (форма с -ing), поэтому answering. Форма answer без -ing и to answering не подходят."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Оуэн соглашается с правом Дот отвечать самой; не заставлять его надеть пальто вопреки выбору игрока.",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-29",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v08.15",
+        "kind": "word",
+        "title": "sandals",
+        "meaning": "сандалии"
+      },
+      {
+        "key": "v08.16",
+        "kind": "word",
+        "title": "slippers",
+        "meaning": "домашние тапочки"
+      },
+      {
+        "key": "v08.17",
+        "kind": "word",
+        "title": "belt",
+        "meaning": "ремень"
+      },
+      {
+        "key": "v08.18",
+        "kind": "word",
+        "title": "scarf, scarves",
+        "meaning": "шарф; шарфы"
+      },
+      {
+        "key": "v08.19",
+        "kind": "word",
+        "title": "gloves",
+        "meaning": "перчатки"
+      },
+      {
+        "key": "v08.20",
+        "kind": "word",
+        "title": "jewellery / jewelry",
+        "meaning": "ювелирные украшения"
+      },
+      {
+        "key": "v08.21",
+        "kind": "word",
+        "title": "ring",
+        "meaning": "кольцо"
+      },
+      {
+        "key": "v08.22",
+        "kind": "word",
+        "title": "earring",
+        "meaning": "серьга"
+      },
+      {
+        "key": "v08.23",
+        "kind": "word",
+        "title": "necklace",
+        "meaning": "ожерелье"
+      },
+      {
+        "key": "v08.25",
+        "kind": "word",
+        "title": "size",
+        "meaning": "размер одежды или обуви"
+      },
+      {
+        "key": "v08.26",
+        "kind": "word",
+        "title": "try something on",
+        "meaning": "примерить вещь"
+      },
+      {
+        "key": "v08.27",
+        "kind": "word",
+        "title": "get dressed / get undressed",
+        "meaning": "одеться / раздеться"
+      },
+      {
+        "key": "v08.28",
+        "kind": "word",
+        "title": "put on / take off",
+        "meaning": "надеть / снять одежду"
+      },
+      {
+        "key": "v08.24",
+        "kind": "word",
+        "title": "fit",
+        "meaning": "подходить по размеру"
+      },
+      {
+        "key": "g25",
+        "kind": "grammar",
+        "title": "Герундий и инфинитив после глаголов",
+        "meaning": "Когда два действия идут рядом, форма второго зависит от первого слова или всей конструкции. Enjoy reading и want to read нужно запоминать как разные модели.",
+        "example": "I kept answering for her. I was quicker. I thought I was helping."
+      },
+      {
+        "key": "g25-qeca87713",
+        "kind": "grammar",
+        "title": "Герундий и инфинитив после глаголов",
+        "meaning": "Когда два действия идут рядом, форма второго зависит от первого слова или всей конструкции. Enjoy reading и want to read нужно запоминать как разные модели.",
+        "example": "I kept answering for her. I was quicker. I thought I was helping."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e29.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e29.a"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v08.15",
+        "prompt": "____ and slippers will not help on that road. There are spare socks under them.",
+        "answer": "Sandals",
+        "wrong": [
+          "slippers",
+          "belt"
+        ],
+        "feedback": "Восстановите выражение «сандалии» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.16",
+        "prompt": "Sandals and ____ will not help on that road. There are spare socks under them.",
+        "answer": "slippers",
+        "wrong": [
+          "Sandals",
+          "belt"
+        ],
+        "feedback": "Восстановите выражение «домашние тапочки» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.17",
+        "prompt": "These are fine. I can take off my wet ____ and try something on from that bag.",
+        "answer": "belt",
+        "wrong": [
+          "Sandals",
+          "slippers"
+        ],
+        "feedback": "Восстановите выражение «ремень» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.18",
+        "prompt": "Keep it for Mae. We have gloves and a ____ for me.",
+        "answer": "scarf",
+        "wrong": [
+          "Sandals",
+          "slippers"
+        ],
+        "feedback": "Восстановите выражение «шарф; шарфы» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.19",
+        "prompt": "Keep it for Mae. We have ____ and a scarf for me.",
+        "answer": "gloves",
+        "wrong": [
+          "Sandals",
+          "slippers"
+        ],
+        "feedback": "Восстановите выражение «перчатки» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.20",
+        "prompt": "The ____ box is Dot’s. Leave the ring and necklace inside.",
+        "answer": "jewelry",
+        "wrong": [
+          "Sandals",
+          "slippers"
+        ],
+        "feedback": "Восстановите выражение «ювелирные украшения» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.21",
+        "prompt": "The jewelry box is Dot’s. Leave the ____ and necklace inside.",
+        "answer": "ring",
+        "wrong": [
+          "Sandals",
+          "slippers"
+        ],
+        "feedback": "Восстановите выражение «кольцо» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.22",
+        "prompt": "And this ____? It caught the coat pocket. There is paper too.",
+        "answer": "earring",
+        "wrong": [
+          "Sandals",
+          "slippers"
+        ],
+        "feedback": "Восстановите выражение «серьга» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.23",
+        "prompt": "The jewelry box is Dot’s. Leave the ring and ____ inside.",
+        "answer": "necklace",
+        "wrong": [
+          "Sandals",
+          "slippers"
+        ],
+        "feedback": "Восстановите выражение «ожерелье» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.25",
+        "prompt": "Do these fit? What ____ do you need?",
+        "answer": "size",
+        "wrong": [
+          "Sandals",
+          "slippers"
+        ],
+        "feedback": "Восстановите выражение «размер одежды или обуви» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.26",
+        "prompt": "These are fine. I can take off my wet belt and ____ from that bag.",
+        "answer": "try something on",
+        "wrong": [
+          "Sandals",
+          "slippers"
+        ],
+        "feedback": "Восстановите выражение «примерить вещь» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.27",
+        "prompt": "You can ____ without someone deciding for you. I will ask before I help.",
+        "answer": "get dressed",
+        "wrong": [
+          "Sandals",
+          "slippers"
+        ],
+        "feedback": "Восстановите выражение «одеться / раздеться» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.28",
+        "prompt": "These are fine. I can ____ my wet belt and try something on from that bag.",
+        "answer": "take off",
+        "wrong": [
+          "Sandals",
+          "slippers"
+        ],
+        "feedback": "Восстановите выражение «надеть / снять одежду» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.24",
+        "prompt": "Do these ____? What size do you need?",
+        "answer": "fit",
+        "wrong": [
+          "Sandals",
+          "slippers"
+        ],
+        "feedback": "Восстановите выражение «подходить по размеру» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g25-qeca87713",
+        "prompt": "I kept ____ for her.",
+        "answer": "answering",
+        "wrong": [
+          "answer",
+          "to answering"
+        ],
+        "feedback": "После keep используется форма на -ing: keep answering, kept answering. Для другого глагола может понадобиться инфинитив: decide to answer. Модель зависит от первого глагола.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r29-rain",
+    "contact": "owen",
+    "contactRole": "Депо",
+    "phoneContext": "Оуэн соглашается с правом Дот отвечать самой; не заставлять его надеть пальто вопреки выбору игрока.",
+    "openings": [
+      "I thought being quicker meant being helpful. Dot did not agree.",
+      "I thought being quicker meant being helpful. Dot did not agree."
+    ],
+    "reply": "Thank you. I can choose what to wear myself.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Двор депо",
+      "time": "Суббота, день и вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 29 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g25",
+        "title": "Герундий и инфинитив после глаголов",
+        "overview": "Когда два действия идут рядом, форма второго зависит от первого слова или всей конструкции. Enjoy reading и want to read нужно запоминать как разные модели.",
+        "sections": [
+          {
+            "title": "Какой глагол управляет формой",
+            "paragraphs": [
+              "Герундий — форма V-ing, которая называет действие. Инфинитив в этом блоке — to + V1. Не выбирай между ними только по русскому переводу «читать»."
+            ],
+            "table": {
+              "headers": [
+                "Модель",
+                "Частые слова",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Глагол + V-ing",
+                  "enjoy, finish, avoid, keep",
+                  "Dot enjoyed leaving notes."
+                ],
+                [
+                  "Глагол + to + V1",
+                  "want, decide, hope, plan, agree",
+                  "Nell agreed to share the case."
+                ],
+                [
+                  "Would like + to + V1",
+                  "would like / would love",
+                  "I’d like to read it."
+                ],
+                [
+                  "Возможны обе формы",
+                  "like, love, hate, prefer",
+                  "I like reading. / I like to read."
+                ],
+                [
+                  "Предлог + V-ing",
+                  "after, before, without, about",
+                  "Check it before leaving."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Почему -ing не всегда Continuous",
+            "paragraphs": [
+              "В She enjoys reading слово reading не показывает время. Настоящее время выражено enjoys, а reading называет занятие. В She is reading форма is reading уже целиком является Present Continuous.",
+              "Форма первого глагола может меняться, а модель второго остаётся: enjoy reading, enjoyed reading, will enjoy reading. После decide остаётся to read и в прошлом: decided to read."
+            ],
+            "examples": [
+              {
+                "en": "Dot enjoyed leaving notes in my coat.",
+                "ru": "Дот любила оставлять записки в моём пальто."
+              },
+              {
+                "en": "Mae wants to ask first.",
+                "ru": "Мэй хочет сначала спросить."
+              },
+              {
+                "en": "He left without saying goodbye.",
+                "ru": "Он ушёл, не попрощавшись."
+              },
+              {
+                "en": "We finished checking the list.",
+                "ru": "Мы закончили проверять список."
+              }
+            ]
+          },
+          {
+            "title": "Как запоминать и где осторожнее",
+            "paragraphs": [
+              "Учи небольшую связку вместе с примером: finish checking, decide to call, be interested in reading. После предлога to тоже возможен -ing, если to — часть выражения: look forward to meeting you. Это не тот to, который вводит инфинитив.",
+              "У некоторых глаголов выбор меняет смысл: stop talking — перестать говорить, stop to talk — остановиться, чтобы поговорить. Для A2 достаточно узнавать такие частые пары и не переносить правило одного глагола на все остальные."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "She enjoys to read.",
+            "right": "She enjoys reading.",
+            "explanation": "Enjoy требует -ing."
+          },
+          {
+            "wrong": "He decided calling.",
+            "right": "He decided to call.",
+            "explanation": "Decide сочетается с to + V1."
+          },
+          {
+            "wrong": "Before to leave, call me.",
+            "right": "Before leaving, call me.",
+            "explanation": "После предлога before используется -ing."
+          }
+        ],
+        "recap": [
+          "Найди слово перед вторым действием: глагол или предлог?",
+          "Вспомни модель целиком — enjoy doing или decide to do.",
+          "Не путай самостоятельную -ing-форму с временем be + -ing."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-027-phone",
+      "version": "1.0.0",
+      "goal": "Оуэн соглашается с правом Дот отвечать самой; не заставлять его надеть пальто вопреки выбору игрока.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I can wait for your answer too. Tell me if you want help.",
+              "translation": "Твоего ответа тоже могу подождать. Скажи, если нужна помощь.",
+              "response": [
+                {
+                  "text": "Thank you. I can choose what to wear myself.",
+                  "translation": "Спасибо. Что надеть, могу выбрать сам."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "I thought being quicker meant being helpful. Dot did not agree.",
+        "translation": "Думал, что отвечать быстрее — значит помогать. Дот не соглашалась."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Думал, что отвечать быстрее — значит помогать. Дот не соглашалась.",
+        "Думал, что отвечать быстрее — значит помогать. Дот не соглашалась."
+      ],
+      "replies": [
+        {
+          "text": "I can wait for your answer too. Tell me if you want help.",
+          "translation": "Твоего ответа тоже могу подождать. Скажи, если нужна помощь."
+        }
+      ],
+      "patterns": [
+        "I can wait for your answer too. Tell me if you want help.",
+        "One dry coat. Owen, put it on. You are shaking.",
+        "Keep it for Mae. We have gloves and a scarf for me.",
+        "Do these fit? What size do you need?",
+        "These are fine. I can take off my wet belt and try something on from that bag.",
+        "Sandals and slippers will not help on that road. There are spare socks under them.",
+        "The jewelry box is Dot’s. Leave the ring and necklace inside.",
+        "And this earring? It caught the coat pocket. There is paper too.",
+        "Don’t answer for me. Dot asked me to write that when she left school.",
+        "Why did you need the note?",
+        "I kept answering for her. I was quicker. I thought I was helping.",
+        "Is this her coat?",
+        "Mine. She put the note back on me. It took me twenty years to find it.",
+        "You can get dressed without someone deciding for you. I will ask before I help."
+      ]
+    }
+  }
+}

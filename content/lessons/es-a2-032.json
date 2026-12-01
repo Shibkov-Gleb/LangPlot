@@ -1,0 +1,938 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-032",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Повторение: «Завтрак без аппетита»",
+    "status": "draft",
+    "description": "Кабинет отражений · урок 32"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "reflections",
+      "path": "assets/spanish/reflections.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-7585d797569024d6b9b3a873",
+      "path": "assets/voices/es-a2/7585d797569024d6b9b3a873.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7899c58fe01ffac55666018d",
+      "path": "assets/voices/es-a2/7899c58fe01ffac55666018d.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4fe9d057be44b4223deb4336",
+      "path": "assets/voices/es-a2/4fe9d057be44b4223deb4336.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-fe2a930e0f0abc5b22553cd2",
+      "path": "assets/voices/es-a2/fe2a930e0f0abc5b22553cd2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-6f8872d05514f4ca24305581",
+      "path": "assets/voices/es-a2/6f8872d05514f4ca24305581.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c3262375c76828ed1eaae716",
+      "path": "assets/voices/es-a2/c3262375c76828ed1eaae716.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-eb820893352971810a8c0044",
+      "path": "assets/voices/es-a2/eb820893352971810a8c0044.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-33b580da568f1546f29a7f27",
+      "path": "assets/voices/es-a2/33b580da568f1546f29a7f27.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1a1aac27ebc0159240ea6c52",
+      "path": "assets/voices/es-a2/1a1aac27ebc0159240ea6c52.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4a7fc637dcb958c7b4c2b4f2",
+      "path": "assets/voices/es-a2/4a7fc637dcb958c7b4c2b4f2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a562d76a0a3b5f05570d0569",
+      "path": "assets/voices/es-a2/a562d76a0a3b5f05570d0569.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g26",
+      "description": "Alguno/ninguno перед мужским существительным сокращаются: algún libro, ningún libro. Отрицание после глагола требует no: no tengo ninguno. Otro обычно без un: otra caja. Cada + единственное; todo/toda/todos/todas согласуется: todos los papeles. Alguien/nadie относятся к людям, algo/nada — к вещам или содержанию."
+    },
+    {
+      "id": "es.a2.v08.19",
+      "description": "сладкий"
+    },
+    {
+      "id": "es.a2.v08.20",
+      "description": "солёный"
+    },
+    {
+      "id": "es.a2.v08.21",
+      "description": "иметь аллергию на"
+    },
+    {
+      "id": "es.a2.v08.22",
+      "description": "питаться полезной пищей"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Никита перечитывает короткие записи без фотографий. Некоторые детали вспоминаются слишком уверенно. Изображения открываются только после первого ответа: догадку легче заметить, когда она уже названа. Материалы этой сверки: «Завтрак без аппетита» и «Не все ограничения видны». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-31",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-31",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-31",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-31",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «¿Algo ligero?».",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Está bien.».",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Come algo.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-7585d797569024d6b9b3a873"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Está bien.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-7899c58fe01ffac55666018d"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No quiero nada pesado.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "voiceId": "voice-4fe9d057be44b4223deb4336"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Tenemos fruta.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-fe2a930e0f0abc5b22553cd2"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Pan / Fruta / Algo caliente / Nada pesado / Algo ligero",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-6f8872d05514f4ca24305581",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "dulce",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "dulce",
+          "note": "es.a2.v08.19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-c3262375c76828ed1eaae716",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «сладкий»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "la dieta",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "dulce",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "la alimentación",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v08.19"
+      ],
+      "exercise": {
+        "skill": "es.a2.v08.19",
+        "correct": "word-task-0-correct",
+        "feedback": "dulce — сладкий. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "salado/a",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "salado/a",
+          "note": "es.a2.v08.20"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-eb820893352971810a8c0044",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «солёный»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "la dieta",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "salado/a",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "la alimentación",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v08.20"
+      ],
+      "exercise": {
+        "skill": "es.a2.v08.20",
+        "correct": "word-task-1-correct",
+        "feedback": "salado/a — солёный. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "tener alergia a",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "tener alergia a",
+          "note": "es.a2.v08.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-33b580da568f1546f29a7f27",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «иметь аллергию на»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "la dieta",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "tener alergia a",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "la alimentación",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v08.21"
+      ],
+      "exercise": {
+        "skill": "es.a2.v08.21",
+        "correct": "word-task-2-correct",
+        "feedback": "tener alergia a — иметь аллергию на. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "comer sano",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "comer sano",
+          "note": "es.a2.v08.22"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-1a1aac27ebc0159240ea6c52",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «питаться полезной пищей»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "la dieta",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "comer sano",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "la alimentación",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v08.22"
+      ],
+      "exercise": {
+        "skill": "es.a2.v08.22",
+        "correct": "word-task-3-correct",
+        "feedback": "comer sano — питаться полезной пищей. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Ещё одна коробка",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "Ещё одна коробка",
+          "note": "es.a2.g26"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "otro caja",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "una otra caja",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "otra caja",
+          "target": "model-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a2.g26"
+      ],
+      "exercise": {
+        "skill": "es.a2.g26",
+        "correct": "grammar-correct",
+        "feedback": "otra caja. Перед otra здесь не нужно una, род остаётся женским.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No tengo ningún recibo.",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "No tengo ningún recibo.",
+          "note": "es.a2.g26"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-4a7fc637dcb958c7b4c2b4f2",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Cada caja tiene una etiqueta.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-a562d76a0a3b5f05570d0569",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Что помогает избежать бессмысленной ссоры? Затем: Что обозначает nada в первой реплике?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Пауза и еда, а не новая улика. Затем: Отсутствие желаемой тяжёлой еды, не отказ от всякой помощи.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Primero voy a revisar este documento.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a2.choice-32": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "decision-1",
+          "label": "Primero quiero escuchar otra vez.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a2.choice-32": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g26",
+        "kind": "grammar",
+        "title": "Alguno/ninguno/otro/cada/todo и отрицание",
+        "meaning": "Alguno/ninguno перед мужским существительным сокращаются: algún libro, ningún libro. Отрицание после глагола требует no: no tengo ninguno. Otro обычно без un: otra caja. Cada + единственное; todo/toda/todos/todas согласуется: todos los papeles. Alguien/nadie относятся к людям, algo/nada — к вещам или содержанию.",
+        "example": "No tengo ningún recibo."
+      },
+      {
+        "key": "es.a2.v08.19",
+        "kind": "word",
+        "title": "dulce",
+        "meaning": "сладкий"
+      },
+      {
+        "key": "es.a2.v08.20",
+        "kind": "word",
+        "title": "salado/a",
+        "meaning": "солёный"
+      },
+      {
+        "key": "es.a2.v08.21",
+        "kind": "word",
+        "title": "tener alergia a",
+        "meaning": "иметь аллергию на"
+      },
+      {
+        "key": "es.a2.v08.22",
+        "kind": "word",
+        "title": "comer sano",
+        "meaning": "питаться полезной пищей"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-32",
+    "openings": [
+      "¿Qué sabemos ahora?",
+      "¿Qué sabemos ahora?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Завтрак без аппетита». Запись: Pan / Fruta / Algo caliente / Nada pesado / Algo ligero. Подтверждённый ответ: Пауза и еда, а не новая улика. Затем: Отсутствие желаемой тяжёлой еды, не отказ от всякой помощи.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. Comparemos los datos de la escena.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "story.route-f"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 32 завершён"
+    }
+  }
+}

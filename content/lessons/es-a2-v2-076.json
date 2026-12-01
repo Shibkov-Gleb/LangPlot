@@ -1,0 +1,2629 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-076",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Когда выключили камеру",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 76"
+  },
+  "entrySceneId": "u98-arrival",
+  "resources": [
+    {
+      "id": "setting-98",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-8beebb06c5199509a786745e",
+      "path": "assets/voices/es-a2-gemini/24e9242b273edbf84985f094.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-3cb63f9a90e5c039dea62780",
+      "path": "assets/voices/es-a2-gemini/569fe3690a9048885a206141.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mateo",
+      "path": "assets/spanish-v2/portrait-mateo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-d8fda779c0ffa9bf46b7cca5",
+      "path": "assets/voices/es-a2-gemini/9ea287356d9cf94a1ecf56eb.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-99b4e42e16198b404ab1eaae",
+      "path": "assets/voices/es-a2-gemini/ca7d640f47df9d7c78ee8b0a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-48600419b0dcb11d56df9014",
+      "path": "assets/voices/es-a2-gemini/71f7577e0f542614b7601bde.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7f66786a53302537df9ece6f",
+      "path": "assets/voices/es-a2-gemini/734c91e92bde8a9162a9d67f.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g10",
+      "description": "Indefinido и imperfecto в простом рассказе"
+    },
+    {
+      "id": "es.a2.v25.19",
+      "description": "leer una novela"
+    },
+    {
+      "id": "es.a2.v25.20",
+      "description": "ver una serie"
+    },
+    {
+      "id": "es.a2.v25.21",
+      "description": "escuchar la radio"
+    },
+    {
+      "id": "es.a2.v25.22",
+      "description": "tratar de"
+    },
+    {
+      "id": "es.a2.v25.23",
+      "description": "La película trata de una familia."
+    },
+    {
+      "id": "es.a2.v25.24",
+      "description": "Me gustó mucho el final."
+    },
+    {
+      "id": "es.a2.v25.25",
+      "description": "La vi el fin de semana."
+    },
+    {
+      "id": "es.a2.v25.26",
+      "description": "Te la recomiendo."
+    },
+    {
+      "id": "es.a2.g10-q6eefc972",
+      "description": "Indefinido и imperfecto в простом рассказе"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u98-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Запись обрывается до подхода к причалу. Никита хотел бы получить полное оправдание одной кнопкой, но камера не видит дальше. Инес записывает границу источника рядом с полезной частью.",
+      "resourceId": "setting-98",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u98-next-arrival",
+          "label": "Далее",
+          "target": "u98-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u98-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-98",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u98-memory-known-0",
+          "label": "Продолжить",
+          "target": "u98-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-97",
+            "equals": true
+          }
+        },
+        {
+          "id": "u98-memory-known-1",
+          "label": "Продолжить",
+          "target": "u98-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-97",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u98-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-98",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u98-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u98-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-97",
+            "equals": true
+          }
+        },
+        {
+          "id": "u98-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u98-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-97",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u98-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «¿A ti?».",
+      "resourceId": "setting-98",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u98-next-memory-a",
+          "label": "Далее",
+          "target": "u98-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u98-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero repetir la instrucción.».",
+      "resourceId": "setting-98",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u98-next-memory-b",
+          "label": "Далее",
+          "target": "u98-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u98-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-98",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u98-next-memory-neutral",
+          "label": "Далее",
+          "target": "u98-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u98-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Fin de grabación / Tramo sin imagen",
+      "resourceId": "setting-98",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u98-next-artifact",
+          "label": "Далее",
+          "target": "practice-98-es-a2-v25-19-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-8beebb06c5199509a786745e"
+    },
+    {
+      "id": "u98-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Оставшуюся часть пути и содержимое пережитого Никитой часа.",
+      "resourceId": "setting-98",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u98-next-meaning-check",
+          "label": "Далее",
+          "target": "u98-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u98-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-98",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u98-decision-0",
+          "label": "No inventamos el final.",
+          "target": "u98-answer-0",
+          "setFlags": {
+            "es.a2.choice-98": true
+          },
+          "journalEntry": "Источник не становится всеведущим."
+        },
+        {
+          "id": "u98-decision-1",
+          "label": "Buscamos otra prueba.",
+          "target": "u98-answer-1",
+          "setFlags": {
+            "es.a2.choice-98": false
+          },
+          "journalEntry": "Его слова проверят отдельно."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u98-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien.",
+      "resourceId": "setting-98",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u98-next-answer-0",
+          "label": "Далее",
+          "target": "u98-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-3cb63f9a90e5c039dea62780"
+    },
+    {
+      "id": "u98-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Источник не становится всеведущим.",
+      "resourceId": "setting-98",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u98-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u98-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hay un testigo en el muelle.",
+      "resourceId": "setting-98",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u98-next-answer-1",
+          "label": "Далее",
+          "target": "u98-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-d8fda779c0ffa9bf46b7cca5"
+    },
+    {
+      "id": "u98-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Его слова проверят отдельно.",
+      "resourceId": "setting-98",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u98-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u98-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La cámara grababa cuando se cortó la luz.",
+      "speakerId": "mateo",
+      "resourceId": "setting-98",
+      "marks": [
+        {
+          "text": "grababa",
+          "note": "es.a2.g10"
+        }
+      ],
+      "introduces": [
+        "es.a2.g10"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-99b4e42e16198b404ab1eaae"
+    },
+    {
+      "id": "u98-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Después no hay imagen?",
+      "speakerId": "nikita",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita",
+      "voiceId": "voice-48600419b0dcb11d56df9014"
+    },
+    {
+      "id": "u98-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No. La grabación termina ahí.",
+      "speakerId": "mateo",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u98-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces no inventamos el final.",
+      "speakerId": "ines",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-7f66786a53302537df9ece6f"
+    },
+    {
+      "id": "u98-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Pero necesitamos saber qué pasó en el muelle.",
+      "speakerId": "nikita",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u98-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La cámara no llega más lejos. Solo tenemos esto.",
+      "speakerId": "mateo",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u98-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mientras esperaba, pensaba en lo que falta.",
+      "speakerId": "ines",
+      "resourceId": "setting-98",
+      "marks": [
+        {
+          "text": "esperaba",
+          "note": "es.a2.g10"
+        },
+        {
+          "text": "pensaba",
+          "note": "es.a2.g10"
+        }
+      ],
+      "introduces": [
+        "es.a2.g10",
+        "es.a2.g10"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u98-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y qué hacemos con la parte que no se ve?",
+      "speakerId": "nikita",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u98-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No podemos completarla. Solo podemos describir lo que hay.",
+      "speakerId": "mateo",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u98-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Anoche, para distraerme, traté de leer una novela, pero no podía concentrarme.",
+      "speakerId": "ines",
+      "resourceId": "setting-98",
+      "marks": [
+        {
+          "text": "leer una novela",
+          "note": "es.a2.v25.19"
+        },
+        {
+          "text": "podía",
+          "note": "es.a2.g10"
+        }
+      ],
+      "introduces": [
+        "es.a2.v25.19",
+        "es.a2.g10"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u98-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yo vi una serie sobre un caso parecido, pero no ayuda.",
+      "speakerId": "nikita",
+      "resourceId": "setting-98",
+      "marks": [
+        {
+          "text": "vi una serie",
+          "note": "es.a2.v25.20"
+        }
+      ],
+      "introduces": [
+        "es.a2.v25.20"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u98-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "A veces escucho la radio mientras trabajo; hoy ni eso me calmó.",
+      "speakerId": "mateo",
+      "resourceId": "setting-98",
+      "marks": [
+        {
+          "text": "escucho la radio",
+          "note": "es.a2.v25.21"
+        }
+      ],
+      "introduces": [
+        "es.a2.v25.21"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u98-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La película trata de una familia que busca la verdad, pero aquí la verdad está cortada.",
+      "speakerId": "ines",
+      "resourceId": "setting-98",
+      "marks": [
+        {
+          "text": "trata de",
+          "note": "es.a2.v25.22"
+        },
+        {
+          "text": "La película trata de una familia",
+          "note": "es.a2.v25.23"
+        }
+      ],
+      "introduces": [
+        "es.a2.v25.22",
+        "es.a2.v25.23"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u98-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Me gustó mucho el final de esa serie, pero no es real.",
+      "speakerId": "nikita",
+      "resourceId": "setting-98",
+      "marks": [
+        {
+          "text": "Me gustó mucho el final",
+          "note": "es.a2.v25.24"
+        }
+      ],
+      "introduces": [
+        "es.a2.v25.24"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u98-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La vi el fin de semana y pensé en nuestro caso.",
+      "speakerId": "ines",
+      "resourceId": "setting-98",
+      "marks": [
+        {
+          "text": "La vi el fin de semana",
+          "note": "es.a2.v25.25"
+        }
+      ],
+      "introduces": [
+        "es.a2.v25.25"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-15",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u98-expanded-15",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No es una película. Es una grabación. Y termina aquí.",
+      "speakerId": "mateo",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-16",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u98-expanded-16",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Te la recomiendo, Nikita, si quieres distraerte, pero no para el caso.",
+      "speakerId": "ines",
+      "resourceId": "setting-98",
+      "marks": [
+        {
+          "text": "Te la recomiendo",
+          "note": "es.a2.v25.26"
+        }
+      ],
+      "introduces": [
+        "es.a2.v25.26"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-17",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u98-expanded-17",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces, ¿qué parte del camino y de la hora de Mateo no vemos?",
+      "speakerId": "nikita",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-expanded-18",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u98-expanded-18",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Exacto. Eso es lo que falta.",
+      "speakerId": "mateo",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u98-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Anoche, para distraerme, traté de ____, pero no podía concentrarme.",
+      "resourceId": "setting-98",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.19"
+      ],
+      "support": {
+        "model": "Anoche, para distraerme, traté de leer una novela, pero no podía concentrarme.",
+        "translation": "Вчера вечером, чтобы отвлечься, я попыталась читать роман, но не могла сосредоточиться.",
+        "explanation": "читать роман"
+      },
+      "id": "practice-98-es-a2-v25-19-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v25.19",
+        "correct": "option-0",
+        "feedback": "читать роман",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-19-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "escucho la radio",
+          "target": "practice-98-es-a2-v25-19-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-20-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Anoche, para distraerme, traté de ____, pero no podía concentrarme.",
+      "resourceId": "setting-98",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.19"
+      ],
+      "support": {
+        "model": "Anoche, para distraerme, traté de leer una novela, pero no podía concentrarme.",
+        "translation": "Вчера вечером, чтобы отвлечься, я попыталась читать роман, но не могла сосредоточиться.",
+        "explanation": "читать роман"
+      },
+      "id": "practice-98-es-a2-v25-19-recall",
+      "caption": "Восстановите выражение: «читать роман»",
+      "exercise": {
+        "skill": "es.a2.v25.19",
+        "correct": "option-0",
+        "feedback": "читать роман",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v25.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "escucho la radio",
+          "target": "practice-98-es-a2-v25-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yo ____ sobre un caso parecido, pero no ayuda.",
+      "resourceId": "setting-98",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.20"
+      ],
+      "support": {
+        "model": "Yo vi una serie sobre un caso parecido, pero no ayuda.",
+        "translation": "Я смотрел сериал о похожем деле, но это не помогает.",
+        "explanation": "смотреть сериал"
+      },
+      "id": "practice-98-es-a2-v25-20-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v25.20",
+        "correct": "option-0",
+        "feedback": "смотреть сериал",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-21-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-20-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "escucho la radio",
+          "target": "practice-98-es-a2-v25-20-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yo ____ sobre un caso parecido, pero no ayuda.",
+      "resourceId": "setting-98",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.20"
+      ],
+      "support": {
+        "model": "Yo vi una serie sobre un caso parecido, pero no ayuda.",
+        "translation": "Я смотрел сериал о похожем деле, но это не помогает.",
+        "explanation": "смотреть сериал"
+      },
+      "id": "practice-98-es-a2-v25-20-recall",
+      "caption": "Восстановите выражение: «смотреть сериал»",
+      "exercise": {
+        "skill": "es.a2.v25.20",
+        "correct": "option-0",
+        "feedback": "смотреть сериал",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v25.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "escucho la radio",
+          "target": "practice-98-es-a2-v25-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "A veces ____ mientras trabajo; hoy ni eso me calmó.",
+      "resourceId": "setting-98",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.21"
+      ],
+      "support": {
+        "model": "A veces escucho la radio mientras trabajo; hoy ni eso me calmó.",
+        "translation": "Иногда я слушаю радио, пока работаю; сегодня даже это меня не успокоило.",
+        "explanation": "слушать радио"
+      },
+      "id": "practice-98-es-a2-v25-21-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v25.21",
+        "correct": "option-0",
+        "feedback": "слушать радио",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-21-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "escucho la radio",
+          "target": "practice-98-es-a2-v25-22-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-21-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "A veces ____ mientras trabajo; hoy ni eso me calmó.",
+      "resourceId": "setting-98",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.21"
+      ],
+      "support": {
+        "model": "A veces escucho la radio mientras trabajo; hoy ni eso me calmó.",
+        "translation": "Иногда я слушаю радио, пока работаю; сегодня даже это меня не успокоило.",
+        "explanation": "слушать радио"
+      },
+      "id": "practice-98-es-a2-v25-21-recall",
+      "caption": "Восстановите выражение: «слушать радио»",
+      "exercise": {
+        "skill": "es.a2.v25.21",
+        "correct": "option-0",
+        "feedback": "слушать радио",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v25.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "escucho la radio",
+          "target": "practice-98-es-a2-v25-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "La película ____ una familia que busca la verdad, pero aquí la verdad está cortada.",
+      "resourceId": "setting-98",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.22"
+      ],
+      "support": {
+        "model": "La película trata de una familia que busca la verdad, pero aquí la verdad está cortada.",
+        "translation": "Фильм о семье, которая ищет правду, но здесь правда обрывается.",
+        "explanation": "быть о чём-либо (о произведении)"
+      },
+      "id": "practice-98-es-a2-v25-22-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v25.22",
+        "correct": "option-0",
+        "feedback": "быть о чём-либо (о произведении)",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-22-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "trata de",
+          "target": "practice-98-es-a2-v25-23-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-22-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "La película ____ una familia que busca la verdad, pero aquí la verdad está cortada.",
+      "resourceId": "setting-98",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.22"
+      ],
+      "support": {
+        "model": "La película trata de una familia que busca la verdad, pero aquí la verdad está cortada.",
+        "translation": "Фильм о семье, которая ищет правду, но здесь правда обрывается.",
+        "explanation": "быть о чём-либо (о произведении)"
+      },
+      "id": "practice-98-es-a2-v25-22-recall",
+      "caption": "Восстановите выражение: «быть о чём-либо (о произведении)»",
+      "exercise": {
+        "skill": "es.a2.v25.22",
+        "correct": "option-0",
+        "feedback": "быть о чём-либо (о произведении)",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v25.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "trata de",
+          "target": "practice-98-es-a2-v25-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ que busca la verdad, pero aquí la verdad está cortada.",
+      "resourceId": "setting-98",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.23"
+      ],
+      "support": {
+        "model": "La película trata de una familia que busca la verdad, pero aquí la verdad está cortada.",
+        "translation": "Фильм о семье, которая ищет правду, но здесь правда обрывается.",
+        "explanation": "Фильм о семье."
+      },
+      "id": "practice-98-es-a2-v25-23-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v25.23",
+        "correct": "option-0",
+        "feedback": "Фильм о семье.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "La película trata de una familia",
+          "target": "practice-98-es-a2-v25-24-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-23-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-23-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ que busca la verdad, pero aquí la verdad está cortada.",
+      "resourceId": "setting-98",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.23"
+      ],
+      "support": {
+        "model": "La película trata de una familia que busca la verdad, pero aquí la verdad está cortada.",
+        "translation": "Фильм о семье, которая ищет правду, но здесь правда обрывается.",
+        "explanation": "Фильм о семье."
+      },
+      "id": "practice-98-es-a2-v25-23-recall",
+      "caption": "Восстановите выражение: «Фильм о семье.»",
+      "exercise": {
+        "skill": "es.a2.v25.23",
+        "correct": "option-0",
+        "feedback": "Фильм о семье.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v25.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "La película trata de una familia",
+          "target": "practice-98-es-a2-v25-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ de esa serie, pero no es real.",
+      "resourceId": "setting-98",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.24"
+      ],
+      "support": {
+        "model": "Me gustó mucho el final de esa serie, pero no es real.",
+        "translation": "Мне очень понравилась концовка того сериала, но это не реально.",
+        "explanation": "Мне очень понравилась концовка."
+      },
+      "id": "practice-98-es-a2-v25-24-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v25.24",
+        "correct": "option-0",
+        "feedback": "Мне очень понравилась концовка.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-24-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-24-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Me gustó mucho el final",
+          "target": "practice-98-es-a2-v25-25-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ de esa serie, pero no es real.",
+      "resourceId": "setting-98",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.24"
+      ],
+      "support": {
+        "model": "Me gustó mucho el final de esa serie, pero no es real.",
+        "translation": "Мне очень понравилась концовка того сериала, но это не реально.",
+        "explanation": "Мне очень понравилась концовка."
+      },
+      "id": "practice-98-es-a2-v25-24-recall",
+      "caption": "Восстановите выражение: «Мне очень понравилась концовка.»",
+      "exercise": {
+        "skill": "es.a2.v25.24",
+        "correct": "option-0",
+        "feedback": "Мне очень понравилась концовка.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v25.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "Me gustó mucho el final",
+          "target": "practice-98-es-a2-v25-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ y pensé en nuestro caso.",
+      "resourceId": "setting-98",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.25"
+      ],
+      "support": {
+        "model": "La vi el fin de semana y pensé en nuestro caso.",
+        "translation": "Я посмотрела её на выходных и подумала о нашем деле.",
+        "explanation": "Я посмотрел её на выходных."
+      },
+      "id": "practice-98-es-a2-v25-25-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v25.25",
+        "correct": "option-0",
+        "feedback": "Я посмотрел её на выходных.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "La vi el fin de semana",
+          "target": "practice-98-es-a2-v25-26-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-25-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-25-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ y pensé en nuestro caso.",
+      "resourceId": "setting-98",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.25"
+      ],
+      "support": {
+        "model": "La vi el fin de semana y pensé en nuestro caso.",
+        "translation": "Я посмотрела её на выходных и подумала о нашем деле.",
+        "explanation": "Я посмотрел её на выходных."
+      },
+      "id": "practice-98-es-a2-v25-25-recall",
+      "caption": "Восстановите выражение: «Я посмотрел её на выходных.»",
+      "exercise": {
+        "skill": "es.a2.v25.25",
+        "correct": "option-0",
+        "feedback": "Я посмотрел её на выходных.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v25.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "La vi el fin de semana",
+          "target": "practice-98-es-a2-v25-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____, Nikita, si quieres distraerte, pero no para el caso.",
+      "resourceId": "setting-98",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.26"
+      ],
+      "support": {
+        "model": "Te la recomiendo, Nikita, si quieres distraerte, pero no para el caso.",
+        "translation": "Я тебе её рекомендую, Никита, если хочешь отвлечься, но не для дела.",
+        "explanation": "Я тебе её рекомендую."
+      },
+      "id": "practice-98-es-a2-v25-26-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v25.26",
+        "correct": "option-0",
+        "feedback": "Я тебе её рекомендую.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-26-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-26-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Te la recomiendo",
+          "target": "practice-98-es-a2-g10-q6eefc972-example",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____, Nikita, si quieres distraerte, pero no para el caso.",
+      "resourceId": "setting-98",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v25.26"
+      ],
+      "support": {
+        "model": "Te la recomiendo, Nikita, si quieres distraerte, pero no para el caso.",
+        "translation": "Я тебе её рекомендую, Никита, если хочешь отвлечься, но не для дела.",
+        "explanation": "Я тебе её рекомендую."
+      },
+      "id": "practice-98-es-a2-v25-26-recall",
+      "caption": "Восстановите выражение: «Я тебе её рекомендую.»",
+      "exercise": {
+        "skill": "es.a2.v25.26",
+        "correct": "option-0",
+        "feedback": "Я тебе её рекомендую.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v25.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "Te la recomiendo",
+          "target": "practice-98-es-a2-g10-q6eefc972-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "leer una novela",
+          "target": "practice-98-es-a2-v25-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "vi una serie",
+          "target": "practice-98-es-a2-v25-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "practice-98-es-a2-g10-q6eefc972-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Esperaba en el muelle cuando llegó Inés.",
+      "caption": "Imperfecto показывает, что происходило или каким был фон; indefinido — событие, продвинувшее рассказ. «Когда пришла Инес, я ждал» включает оба времени. Два последовательных законченных действия могут оба быть в indefinido.",
+      "resourceId": "setting-98",
+      "marks": [
+        {
+          "text": "Esperaba en el muelle cuando llegó Inés.",
+          "note": "es.a2.g10"
+        }
+      ],
+      "introduces": [
+        "es.a2.g10-q6eefc972",
+        "es.a2.g10"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-98-es-a2-v25-19-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Я ждал, когда пришла Инес",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g10-q6eefc972"
+      ],
+      "support": {
+        "model": "Esperaba en el muelle cuando llegó Inés.",
+        "translation": "Я ждал на пирсе, когда Инес пришёл.",
+        "explanation": "Imperfecto показывает, что происходило или каким был фон; indefinido — событие, продвинувшее рассказ. «Когда пришла Инес, я ждал» включает оба времени. Два последовательных законченных действия могут оба быть в indefinido."
+      },
+      "id": "practice-98-es-a2-g10-q6eefc972-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g10-q6eefc972",
+        "correct": "option-1",
+        "feedback": "Imperfecto показывает, что происходило или каким был фон; indefinido — событие, продвинувшее рассказ. «Когда пришла Инес, я ждал» включает оба времени. Два последовательных законченных действия могут оба быть в indefinido.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g10-q6eefc972"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "Esperé cuando llegaba mañana",
+          "target": "practice-98-es-a2-g10-q6eefc972-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Espero cuando llegó ayer",
+          "target": "practice-98-es-a2-g10-q6eefc972-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "Esperaba cuando llegó",
+          "target": "u98-meaning-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Инес письменное подтверждение, что запись обрывается и оставшаяся часть пути не видна.",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-98",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g10",
+        "kind": "grammar",
+        "title": "Indefinido и imperfecto в простом рассказе",
+        "meaning": "Imperfecto показывает, что происходило или каким был фон; indefinido — событие, продвинувшее рассказ. «Когда пришла Инес, я ждал» включает оба времени. Два последовательных законченных действия могут оба быть в indefinido.",
+        "example": "Esperaba en el muelle cuando llegó Inés."
+      },
+      {
+        "key": "es.a2.v25.19",
+        "kind": "word",
+        "title": "leer una novela",
+        "meaning": "читать роман",
+        "example": "Anoche, para distraerme, traté de leer una novela, pero no podía concentrarme."
+      },
+      {
+        "key": "es.a2.v25.20",
+        "kind": "word",
+        "title": "ver una serie",
+        "meaning": "смотреть сериал",
+        "example": "Yo vi una serie sobre un caso parecido, pero no ayuda."
+      },
+      {
+        "key": "es.a2.v25.21",
+        "kind": "word",
+        "title": "escuchar la radio",
+        "meaning": "слушать радио",
+        "example": "A veces escucho la radio mientras trabajo; hoy ni eso me calmó."
+      },
+      {
+        "key": "es.a2.v25.22",
+        "kind": "word",
+        "title": "tratar de",
+        "meaning": "быть о чём-либо (о произведении)",
+        "example": "La película trata de una familia que busca la verdad, pero aquí la verdad está cortada."
+      },
+      {
+        "key": "es.a2.v25.23",
+        "kind": "word",
+        "title": "La película trata de una familia.",
+        "meaning": "Фильм о семье.",
+        "example": "La película trata de una familia que busca la verdad, pero aquí la verdad está cortada."
+      },
+      {
+        "key": "es.a2.v25.24",
+        "kind": "word",
+        "title": "Me gustó mucho el final.",
+        "meaning": "Мне очень понравилась концовка.",
+        "example": "Me gustó mucho el final de esa serie, pero no es real."
+      },
+      {
+        "key": "es.a2.v25.25",
+        "kind": "word",
+        "title": "La vi el fin de semana.",
+        "meaning": "Я посмотрел её на выходных.",
+        "example": "La vi el fin de semana y pensé en nuestro caso."
+      },
+      {
+        "key": "es.a2.v25.26",
+        "kind": "word",
+        "title": "Te la recomiendo.",
+        "meaning": "Я тебе её рекомендую.",
+        "example": "Te la recomiendo, Nikita, si quieres distraerte, pero no para el caso."
+      },
+      {
+        "key": "es.a2.g10-q6eefc972",
+        "kind": "grammar",
+        "title": "Indefinido и imperfecto в простом рассказе",
+        "meaning": "Imperfecto показывает, что происходило или каким был фон; indefinido — событие, продвинувшее рассказ. «Когда пришла Инес, я ждал» включает оба времени. Два последовательных законченных действия могут оба быть в indefinido.",
+        "example": "Esperaba en el muelle cuando llegó Inés."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-98",
+    "openings": [
+      "Nikita, ¿puedes escribirme en un mensaje qué parte de la grabación falta?",
+      "Nikita, ¿puedes escribirme en un mensaje qué parte de la grabación falta?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Когда выключили камеру. Запись: Fin de grabación / Tramo sin imagen. Подтверждённый ответ: Оставшуюся часть пути и содержимое пережитого Никитой часа.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Инес письменное подтверждение, что запись обрывается и оставшаяся часть пути не видна.",
+    "reply": "Gracias. Lo apunto así: la grabación termina y no vemos esa parte.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-98",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v25.19",
+        "prompt": "Anoche, para distraerme, traté de ____, pero no podía concentrarme.",
+        "answer": "leer una novela",
+        "wrong": [
+          "escucho la radio",
+          "vi una serie"
+        ],
+        "feedback": "читать роман",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v25.20",
+        "prompt": "Yo ____ sobre un caso parecido, pero no ayuda.",
+        "answer": "vi una serie",
+        "wrong": [
+          "escucho la radio",
+          "leer una novela"
+        ],
+        "feedback": "смотреть сериал",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v25.21",
+        "prompt": "A veces ____ mientras trabajo; hoy ni eso me calmó.",
+        "answer": "escucho la radio",
+        "wrong": [
+          "vi una serie",
+          "leer una novela"
+        ],
+        "feedback": "слушать радио",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v25.22",
+        "prompt": "La película ____ una familia que busca la verdad, pero aquí la verdad está cortada.",
+        "answer": "trata de",
+        "wrong": [
+          "leer una novela",
+          "vi una serie"
+        ],
+        "feedback": "быть о чём-либо (о произведении)",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v25.23",
+        "prompt": "____ que busca la verdad, pero aquí la verdad está cortada.",
+        "answer": "La película trata de una familia",
+        "wrong": [
+          "leer una novela",
+          "vi una serie"
+        ],
+        "feedback": "Фильм о семье.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v25.24",
+        "prompt": "____ de esa serie, pero no es real.",
+        "answer": "Me gustó mucho el final",
+        "wrong": [
+          "leer una novela",
+          "vi una serie"
+        ],
+        "feedback": "Мне очень понравилась концовка.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v25.25",
+        "prompt": "____ y pensé en nuestro caso.",
+        "answer": "La vi el fin de semana",
+        "wrong": [
+          "vi una serie",
+          "leer una novela"
+        ],
+        "feedback": "Я посмотрел её на выходных.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v25.26",
+        "prompt": "____, Nikita, si quieres distraerte, pero no para el caso.",
+        "answer": "Te la recomiendo",
+        "wrong": [
+          "leer una novela",
+          "vi una serie"
+        ],
+        "feedback": "Я тебе её рекомендую.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g10-q6eefc972",
+        "prompt": "Я ждал, когда пришла Инес\n____",
+        "answer": "Esperaba cuando llegó",
+        "wrong": [
+          "Esperé cuando llegaba mañana",
+          "Espero cuando llegó ayer"
+        ],
+        "feedback": "Imperfecto показывает, что происходило или каким был фон; indefinido — событие, продвинувшее рассказ. «Когда пришла Инес, я ждал» включает оба времени. Два последовательных законченных действия могут оба быть в indefinido.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 76 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g10",
+        "title": "Indefinido и imperfecto в простом рассказе",
+        "overview": "В повествовании о прошлом испанский язык противопоставляет pretérito indefinido (законченное событие, шаг сюжета) и pretérito imperfecto (фон, описание, привычка, процесс). На уровне A2 нужно научиться распределять эти два времени в коротком рассказе: imperfecto «рисует», indefinido «двигает» действие.",
+        "sections": [
+          {
+            "title": "Контраст: фон против события",
+            "paragraphs": [
+              "Imperfecto отвечает на вопрос «что происходило / каким было?»: Esperaba en el muelle. Indefinido отвечает на вопрос «что случилось?»: Llegó Inés. Вместе они образуют типичную рамку: Esperaba en el muelle cuando llegó Inés — «Я ждал на пристани, когда пришла Инес».",
+              "Фон может включать погоду, время, место, состояние героя: Era tarde, llovía y no había nadie. События, продвигающие рассказ, идут в indefinido: Entré, dejé la caja y salí.",
+              "Два последовательных законченных действия оба стоят в indefinido: Me levanté, me vestí y salí. Imperfecto здесь был бы ошибкой, если нет фона или привычки."
+            ],
+            "examples": [
+              {
+                "en": "Esperaba en el muelle cuando llegó Inés.",
+                "ru": "Я ждал на пристани, когда пришла Инес.",
+                "explanation": "Imperfecto esperaba — процесс-фон; indefinido llegó — событие."
+              },
+              {
+                "en": "Entré, dejé la caja y salí.",
+                "ru": "Я вошёл, оставил коробку и вышел.",
+                "explanation": "Три последовательных законченных действия — все в indefinido."
+              },
+              {
+                "en": "Era tarde y llovía.",
+                "ru": "Было поздно, и шёл дождь.",
+                "explanation": "Описание обстановки — imperfecto era, llovía."
+              },
+              {
+                "en": "De repente, alguien llamó a la puerta.",
+                "ru": "Вдруг кто-то постучал в дверь.",
+                "explanation": "Внезапное событие — indefinido llamó; de repente сигнализирует событие."
+              },
+              {
+                "en": "Mientras leía, el teléfono sonó.",
+                "ru": "Пока я читал, зазвонил телефон.",
+                "explanation": "Mientras + imperfecto (leía) — фон; sonó — событие."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Функция",
+                "Время",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Описание обстановки",
+                  "imperfecto",
+                  "Hacía frío."
+                ],
+                [
+                  "Привычка в прошлом",
+                  "imperfecto",
+                  "Siempre desayunaba allí."
+                ],
+                [
+                  "Процесс-фон",
+                  "imperfecto",
+                  "Leía tranquilamente."
+                ],
+                [
+                  "Однократное событие",
+                  "indefinido",
+                  "Entró en la sala."
+                ],
+                [
+                  "Последовательность событий",
+                  "indefinido",
+                  "Se levantó, pagó y salió."
+                ],
+                [
+                  "Событие на фоне",
+                  "imperfecto + indefinido",
+                  "Dormía cuando sonó el despertador."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Образование indefinido: правильные глаголы",
+            "paragraphs": [
+              "Правильный indefinido: -ar → -é, -aste, -ó, -amos, -asteis, -aron (hablé, hablaste, habló, hablamos, hablasteis, hablaron). -er и -ir → -í, -iste, -ió, -imos, -isteis, -ieron (comí, comiste, comió, comimos, comisteis, comieron; viví, viviste, vivió, vivimos, vivisteis, vivieron).",
+              "Ударение важно: hablo (настоящее) — habló (indefinido 3-е лицо). В 1-м лице мн. ч. -ar и -ir совпадают с настоящим временем (hablamos, vivimos), различаются по контексту.",
+              "Vosotros в Испании: hablasteis, comisteis, vivisteis. В Латинской Америке вместо vosotros — ustedes с формой 3-го лица мн. ч.: hablaron, comieron, vivieron.",
+              "Отрицание: no + глагол: No entré. Вопрос: ¿Entraste? / ¿Cuándo llegó?"
+            ],
+            "examples": [
+              {
+                "en": "Ayer hablé con mi vecina.",
+                "ru": "Вчера я поговорил с соседкой.",
+                "explanation": "1-е лицо ед. ч. -ar: hablé, с ударением на é."
+              },
+              {
+                "en": "Comimos en casa.",
+                "ru": "Мы поели дома.",
+                "explanation": "1-е лицо мн. ч. -er: comimos, совпадает с настоящим, но контекст ayer/уже указывает на прошлое."
+              },
+              {
+                "en": "Vosotros llegasteis tarde.",
+                "ru": "Вы (Испания, мн. ч.) пришли поздно.",
+                "explanation": "Форма vosotros: llegasteis."
+              },
+              {
+                "en": "Ustedes vivieron aquí muchos años.",
+                "ru": "Вы (мн. ч.) жили здесь много лет.",
+                "explanation": "Ustedes + форма 3-го лица мн. ч.: vivieron."
+              },
+              {
+                "en": "No entré en la tienda.",
+                "ru": "Я не вошёл в магазин.",
+                "explanation": "Отрицание no перед indefinido."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Лицо",
+                "hablar",
+                "comer",
+                "vivir"
+              ],
+              "rows": [
+                [
+                  "yo",
+                  "hablé",
+                  "comí",
+                  "viví"
+                ],
+                [
+                  "tú",
+                  "hablaste",
+                  "comiste",
+                  "viviste"
+                ],
+                [
+                  "él / ella / usted",
+                  "habló",
+                  "comió",
+                  "vivió"
+                ],
+                [
+                  "nosotros / nosotras",
+                  "hablamos",
+                  "comimos",
+                  "vivimos"
+                ],
+                [
+                  "vosotros / vosotras (Испания)",
+                  "hablasteis",
+                  "comisteis",
+                  "vivisteis"
+                ],
+                [
+                  "ellos / ellas / ustedes",
+                  "hablaron",
+                  "comieron",
+                  "vivieron"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Неправильные indefinido: ser, ir, tener, estar, hacer",
+            "paragraphs": [
+              "Ряд частотных глаголов имеет неправильные основы без ударения на окончании: tener → tuv-, estar → estuv-, poder → pud-, poner → pus-, saber → sup-, hacer → hic-/hiz-, querer → quis-, venir → vin-, decir → dij-, traer → traj-. Окончания у них: -e, -iste, -o, -imos, -isteis, -ieron.",
+              "Ser и ir полностью совпадают: fui, fuiste, fue, fuimos, fuisteis, fueron. Различаются по смыслу: Fui al mercado (ir) / Fui muy feliz allí (ser).",
+              "Hacer в 3-м лице ед. ч. пишется hizo (z перед o), остальные формы с h ic-: hice, hiciste, hizo, hicimos, hicisteis, hicieron. Dar: di, diste, dio, dimos, disteis, dieron.",
+              "Обратите внимание: неправильные формы не получают ударения на окончании (кроме -í в 1-м лице мн. ч. нет). Сравните: hablé (ударное окончание) — tuve (основа tuv-)."
+            ],
+            "examples": [
+              {
+                "en": "Fui al mercado y compré fruta.",
+                "ru": "Я сходил на рынок и купил фрукты.",
+                "explanation": "fui от ir; compré — правильный -ar."
+              },
+              {
+                "en": "Tuvimos que esperar.",
+                "ru": "Нам пришлось ждать.",
+                "explanation": "tener → tuvimos, неправильная основа."
+              },
+              {
+                "en": "Ella hizo la cena.",
+                "ru": "Она приготовила ужин.",
+                "explanation": "hacer → hizo, 3-е лицо ед. ч. с z."
+              },
+              {
+                "en": "¿Dónde estuviste ayer?",
+                "ru": "Где ты был вчера?",
+                "explanation": "estar → estuviste, вопрос об ограниченном пребывании."
+              },
+              {
+                "en": "Dijeron la verdad.",
+                "ru": "Они сказали правду.",
+                "explanation": "decir → dijeron, основа dij-."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Инфинитив",
+                "yo",
+                "tú",
+                "él/ella/usted",
+                "nosotros",
+                "vosotros (Испания)",
+                "ellos/ustedes"
+              ],
+              "rows": [
+                [
+                  "ser / ir",
+                  "fui",
+                  "fuiste",
+                  "fue",
+                  "fuimos",
+                  "fuisteis",
+                  "fueron"
+                ],
+                [
+                  "tener",
+                  "tuve",
+                  "tuviste",
+                  "tuvo",
+                  "tuvimos",
+                  "tuvisteis",
+                  "tuvieron"
+                ],
+                [
+                  "estar",
+                  "estuve",
+                  "estuviste",
+                  "estuvo",
+                  "estuvimos",
+                  "estuvisteis",
+                  "estuvieron"
+                ],
+                [
+                  "hacer",
+                  "hice",
+                  "hiciste",
+                  "hizo",
+                  "hicimos",
+                  "hicisteis",
+                  "hicieron"
+                ],
+                [
+                  "decir",
+                  "dije",
+                  "dijiste",
+                  "dijo",
+                  "dijimos",
+                  "dijisteis",
+                  "dijeron"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Как строить короткий рассказ",
+            "paragraphs": [
+              "Сначала задайте фон в imperfecto (время, место, погода, состояние), затем добавьте события в indefinido. Связки помогают: de repente, entonces, luego, después, al final — обычно вводят indefinido; mientras, cuando (в значении фона), antes, siempre — imperfecto.",
+              "Осторожно с cuando: Cuando era niño, jugaba en la calle (оба imperfecto — привычка). Cuando llegó, yo dormía (llegó — событие, dormía — фон). Выбор зависит от роли действия, а не от самого слова cuando.",
+              "На A2 достаточно коротких цепочек из 3–5 фраз. Главное — не ставить все глаголы в одно время механически: рассказ становится плоским или неверным по смыслу."
+            ],
+            "examples": [
+              {
+                "en": "Era domingo. Hacía sol. De repente, vi a Marta.",
+                "ru": "Было воскресенье. Светило солнце. Вдруг я увидел Марту.",
+                "explanation": "Фон (era, hacía) в imperfecto, событие (vi) в indefinido."
+              },
+              {
+                "en": "Mientras cenábamos, alguien llamó.",
+                "ru": "Пока мы ужинали, кто-то позвонил.",
+                "explanation": "Mientras + imperfecto (cenábamos), событие llamó."
+              },
+              {
+                "en": "Primero entré, luego dejé la caja y al final salí.",
+                "ru": "Сначала я вошёл, потом оставил коробку и в конце вышел.",
+                "explanation": "Цепочка событий с luego/al final — indefinido."
+              },
+              {
+                "en": "Cuando era niño, vivía cerca del mar.",
+                "ru": "В детстве я жил near моря.",
+                "explanation": "Оба imperfecto: период детства и состояние."
+              },
+              {
+                "en": "Ayer estuve en casa todo el día.",
+                "ru": "Вчера я был дома весь день.",
+                "explanation": "Ограниченный период — indefinido estuve."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Связка",
+                "Типичное время",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "de repente",
+                  "indefinido",
+                  "De repente, se apagó la luz."
+                ],
+                [
+                  "entonces / luego",
+                  "indefinido",
+                  "Luego salimos."
+                ],
+                [
+                  "mientras",
+                  "imperfecto (фон)",
+                  "Mientras leía, entró."
+                ],
+                [
+                  "cuando + фон",
+                  "imperfecto",
+                  "Cuando era niño, jugaba."
+                ],
+                [
+                  "cuando + событие",
+                  "indefinido",
+                  "Cuando llegó, dormía."
+                ],
+                [
+                  "siempre / antes",
+                  "imperfecto",
+                  "Siempre desayunaba allí."
+                ]
+              ]
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Cuando llegó Inés, esperé en el muelle.",
+            "right": "Cuando llegó Inés, esperaba en el muelle.",
+            "explanation": "Ожидание — процесс-фон, поэтому imperfecto esperaba; indefinido esperé означал бы законченное действие «я подождал»."
+          },
+          {
+            "wrong": "Entraba, dejaba la caja y salía.",
+            "right": "Entré, dejé la caja y salí.",
+            "explanation": "Последовательные законченные события требуют indefinido; imperfecto превратил бы их в привычку или фон."
+          },
+          {
+            "wrong": "Ayer estaba en casa todo el día.",
+            "right": "Ayer estuve en casa todo el día.",
+            "explanation": "Ограниченный период «весь день вчера» — indefinido estuve; estaba звучало бы как фон без границы."
+          }
+        ],
+        "recap": [
+          "Imperfecto — фон, описание, привычка; indefinido — событие, шаг сюжета.",
+          "Правильные indefinido: hablé/hablaste/habló…; comí/comiste/comió…; viví/viviste/vivió….",
+          "Неправильные основы: tuv-, estuv-, hic-/hiz-, dij-, fui (ser/ir).",
+          "Vosotros (hablasteis) — Испания; ustedes (hablaron) — Латинская Америка и вежливая форма.",
+          "Связки de repente, luego → indefinido; mientras, antes → imperfecto.",
+          "Два последовательных законченных действия — оба в indefinido."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Nikita, ¿puedes escribirme en un mensaje qué parte de la grabación falta?",
+        "translation": "Никита, можешь написать мне в сообщении, какой части записи не хватает?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-076-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Инес письменное подтверждение, что запись обрывается и оставшаяся часть пути не видна.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Falta la parte del camino y la hora de Mateo. La grabación termina cuando se cortó la luz.",
+              "translation": "Не хватает части пути и часа Матео. Запись заканчивается, когда отключился свет.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Gracias. Lo apunto así: la grabación termina y no vemos esa parte.",
+                  "translation": "Спасибо. Записываю так: запись заканчивается, и мы не видим эту часть."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "No vemos el final del camino ni lo que pasó después. Solo tenemos la grabación hasta el corte.",
+              "translation": "Мы не видим конец пути и то, что было потом. У нас есть только запись до обрыва.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto. Así queda claro que no inventamos el final.",
+                  "translation": "Отлично. Так ясно, что мы не выдумываем концовку."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, Nikita.",
+              "translation": "Спасибо, Никита.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, Nikita.",
+                  "translation": "Спасибо, Никита."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Никита, можешь написать мне в сообщении, какой части записи не хватает?",
+        "Никита, можешь написать мне в сообщении, какой части записи не хватает?"
+      ],
+      "replies": [
+        {
+          "text": "Falta la parte del camino y la hora de Mateo. La grabación termina cuando se cortó la luz.",
+          "translation": "Не хватает части пути и часа Матео. Запись заканчивается, когда отключился свет."
+        },
+        {
+          "text": "No vemos el final del camino ni lo que pasó después. Solo tenemos la grabación hasta el corte.",
+          "translation": "Мы не видим конец пути и то, что было потом. У нас есть только запись до обрыва."
+        }
+      ],
+      "patterns": [
+        "Falta la parte del camino y la hora de Mateo. La grabación termina cuando se cortó la luz.",
+        "No vemos el final del camino ni lo que pasó después. Solo tenemos la grabación hasta el corte.",
+        "La cámara grababa cuando se cortó la luz.",
+        "¿Después no hay imagen?",
+        "No. La grabación termina ahí.",
+        "Entonces no inventamos el final.",
+        "Pero necesitamos saber qué pasó en el muelle.",
+        "La cámara no llega más lejos. Solo tenemos esto.",
+        "Mientras esperaba, pensaba en lo que falta.",
+        "¿Y qué hacemos con la parte que no se ve?",
+        "No podemos completarla. Solo podemos describir lo que hay.",
+        "Anoche, para distraerme, traté de leer una novela, pero no podía concentrarme.",
+        "Yo vi una serie sobre un caso parecido, pero no ayuda.",
+        "A veces escucho la radio mientras trabajo; hoy ni eso me calmó.",
+        "La película trata de una familia que busca la verdad, pero aquí la verdad está cortada.",
+        "Me gustó mucho el final de esa serie, pero no es real.",
+        "La vi el fin de semana y pensé en nuestro caso.",
+        "No es una película. Es una grabación. Y termina aquí.",
+        "Te la recomiendo, Nikita, si quieres distraerte, pero no para el caso.",
+        "Entonces, ¿qué parte del camino y de la hora de Mateo no vemos?"
+      ]
+    }
+  }
+}

@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.b1.es-b1-017",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "B1",
+    "title": "Повторение: «Человек рядом»",
+    "status": "draft",
+    "description": "Последняя казна · урок 17"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "vidal",
+      "name": "Видаль",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "treasury",
+      "path": "assets/spanish/treasury.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-320105f874365482bce3b2b8",
+      "path": "assets/voices/es-b1/320105f874365482bce3b2b8.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4df164b22aacb5f77d2543e7",
+      "path": "assets/voices/es-b1/4df164b22aacb5f77d2543e7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-45982bd37b33badbd4c3603c",
+      "path": "assets/voices/es-b1/45982bd37b33badbd4c3603c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4a68c4c6b39f85639cae6c67",
+      "path": "assets/voices/es-b1/4a68c4c6b39f85639cae6c67.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-70f3c74836a0832bff746a6d",
+      "path": "assets/voices/es-b1/70f3c74836a0832bff746a6d.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f202e7df2c4c71be8b60efd1",
+      "path": "assets/voices/es-b1/f202e7df2c4c71be8b60efd1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-75d8d0727d0ed5734a3d24e5",
+      "path": "assets/voices/es-b1/75d8d0727d0ed5734a3d24e5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e5b63079b47958c846c7246e",
+      "path": "assets/voices/es-b1/e5b63079b47958c846c7246e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-24c4208535da57bf7b7fdbe7",
+      "path": "assets/voices/es-b1/24c4208535da57bf7b7fdbe7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-91fdbeb903e2631ec2fd54dc",
+      "path": "assets/voices/es-b1/91fdbeb903e2631ec2fd54dc.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-77a17c674abab785a9b40aa1",
+      "path": "assets/voices/es-b1/77a17c674abab785a9b40aa1.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.b1.g11",
+      "description": "Querer/pedir/necesitar + que + subjuntivo выражает желание или просьбу о действии другого человека. Один субъект часто требует инфинитива: quiero salir; разные: quiero que salgas. Pedir передаёт просьбу, не утверждает, что она выполнена."
+    },
+    {
+      "id": "es.b1.v03.20",
+      "description": "поддерживать"
+    },
+    {
+      "id": "es.b1.v03.21",
+      "description": "прощать"
+    },
+    {
+      "id": "es.b1.v03.22",
+      "description": "извиняться"
+    },
+    {
+      "id": "es.b1.v03.23",
+      "description": "воспитывать детей"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Телефон лежит экраном вниз. Сначала звучат знакомые голоса, затем открывается текст. Никита отмечает не всё подряд, а детали, от которых зависит смысл сообщения. Материалы этой сверки: «Человек рядом» и «Марина на фотографии». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-16",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-16",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-16",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-16",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero que hable de lo que hizo.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Prefiero escuchar la historia de Marina.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Necesito que tengas una forma de pedir ayuda.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-320105f874365482bce3b2b8"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces lo hacemos.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-4df164b22aacb5f77d2543e7"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Quiero que entiendas lo que busco.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "vidal",
+      "voiceId": "voice-45982bd37b33badbd4c3603c"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No es tan sencillo.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "vidal",
+      "voiceId": "voice-4a68c4c6b39f85639cae6c67"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Registro de seguridad / Diario personal / Marina Vidal / Recuerdo conservado / Persona fallecida",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-70f3c74836a0832bff746a6d",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "apoyar",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "apoyar",
+          "note": "es.b1.v03.20"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-f202e7df2c4c71be8b60efd1",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «поддерживать»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "la convivencia",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "apoyar",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "la relación de pareja",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v03.20"
+      ],
+      "exercise": {
+        "skill": "es.b1.v03.20",
+        "correct": "word-task-0-correct",
+        "feedback": "apoyar — поддерживать. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "perdonar",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "perdonar",
+          "note": "es.b1.v03.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-75d8d0727d0ed5734a3d24e5",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «прощать»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "la convivencia",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "perdonar",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "la relación de pareja",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v03.21"
+      ],
+      "exercise": {
+        "skill": "es.b1.v03.21",
+        "correct": "word-task-1-correct",
+        "feedback": "perdonar — прощать. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "pedir disculpas",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "pedir disculpas",
+          "note": "es.b1.v03.22"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-e5b63079b47958c846c7246e",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «извиняться»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "la convivencia",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "pedir disculpas",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "la relación de pareja",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v03.22"
+      ],
+      "exercise": {
+        "skill": "es.b1.v03.22",
+        "correct": "word-task-2-correct",
+        "feedback": "pedir disculpas — извиняться. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "educar a los hijos",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "educar a los hijos",
+          "note": "es.b1.v03.23"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-24c4208535da57bf7b7fdbe7",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «воспитывать детей»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "la convivencia",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "educar a los hijos",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "la relación de pareja",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v03.23"
+      ],
+      "exercise": {
+        "skill": "es.b1.v03.23",
+        "correct": "word-task-3-correct",
+        "feedback": "educar a los hijos — воспитывать детей. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Хочу, чтобы ты остался",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Хочу, чтобы ты остался",
+          "note": "es.b1.g11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "Quiero te quedas",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "Quiero que te quedes",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "Quiero que te quedas",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.b1.g11"
+      ],
+      "exercise": {
+        "skill": "es.b1.g11",
+        "correct": "grammar-correct",
+        "feedback": "Quiero que te quedes. У двух действий разные участники, после que нужна форма subjuntivo.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Quiero que Paloma revise la salida.",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Quiero que Paloma revise la salida.",
+          "note": "es.b1.g11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-91fdbeb903e2631ec2fd54dc",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Te pido que me escuches.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-77a17c674abab785a9b40aa1",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Что команда разделяет? Затем: Чего зеркало не обещает?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Сведения для помощи и личные записи, не относящиеся к задаче. Затем: Воскрешения Марины; сохранён только фрагмент её опыта.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Prefiero comprobar primero el documento.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.b1.choice-17": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "decision-1",
+          "label": "Prefiero escuchar antes de leer la transcripción.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.b1.choice-17": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.b1.g11",
+        "kind": "grammar",
+        "title": "Желание и просьба: querer/pedir que",
+        "meaning": "Querer/pedir/necesitar + que + subjuntivo выражает желание или просьбу о действии другого человека. Один субъект часто требует инфинитива: quiero salir; разные: quiero que salgas. Pedir передаёт просьбу, не утверждает, что она выполнена.",
+        "example": "Quiero que Paloma revise la salida."
+      },
+      {
+        "key": "es.b1.v03.20",
+        "kind": "word",
+        "title": "apoyar",
+        "meaning": "поддерживать"
+      },
+      {
+        "key": "es.b1.v03.21",
+        "kind": "word",
+        "title": "perdonar",
+        "meaning": "прощать"
+      },
+      {
+        "key": "es.b1.v03.22",
+        "kind": "word",
+        "title": "pedir disculpas",
+        "meaning": "извиняться"
+      },
+      {
+        "key": "es.b1.v03.23",
+        "kind": "word",
+        "title": "educar a los hijos",
+        "meaning": "воспитывать детей"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.b1.choice-17",
+    "openings": [
+      "¿Qué está confirmado y qué falta comprobar?",
+      "¿Qué está confirmado y qué falta comprobar?"
+    ],
+    "contact": "vidal",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Человек рядом». Запись: Registro de seguridad / Diario personal / Marina Vidal / Recuerdo conservado / Persona fallecida. Подтверждённый ответ: Сведения для помощи и личные записи, не относящиеся к задаче. Затем: Воскрешения Марины; сохранён только фрагмент её опыта.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "De acuerdo. Revisemos lo que está confirmado.",
+    "carryFlags": [
+      "es.b1.choice-1",
+      "es.b1.choice-2",
+      "es.b1.choice-3",
+      "es.b1.choice-4",
+      "es.b1.choice-5",
+      "es.b1.choice-6",
+      "es.b1.choice-7",
+      "es.b1.choice-8",
+      "es.b1.choice-9",
+      "es.b1.choice-10",
+      "es.b1.choice-11",
+      "es.b1.choice-12",
+      "es.b1.choice-13",
+      "es.b1.choice-14",
+      "es.b1.choice-15",
+      "es.b1.choice-16",
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Лима · горы",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 17 завершён"
+    }
+  }
+}

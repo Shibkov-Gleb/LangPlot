@@ -502,3 +502,164 @@
     grid-template-columns: 1fr;
   }
 }
+/* Explicit account and marketing choices share document links and keyboard focus. */
+.legal-choices {
+  border: 0;
+  margin: 18px 0;
+  padding: 0;
+  min-width: 0;
+}
+.legal-choices legend {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.legal-choices label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.legal-choices input[type='checkbox'] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  margin: 3px 0 0;
+  padding: 0;
+  accent-color: var(--mint);
+}
+.legal-choices a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-choices small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.marketing-admin > .panel {
+  margin-top: 20px;
+}
+.marketing-admin textarea {
+  min-height: 220px;
+  resize: vertical;
+}
+.mail-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 18px;
+  background: var(--surface-2);
+  border-radius: 12px;
+  margin-top: 14px;
+}
+.campaign-card {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.campaign-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+.campaign-card p {
+  overflow-wrap: anywhere;
+}
+.support-page {
+  max-width: 980px;
+  display: grid;
+  gap: 28px;
+}
+.support-page > header h1 {
+  margin-bottom: 12px;
+}
+.support-page > header p {
+  max-width: 760px;
+  line-height: 1.65;
+}
+.support-page .panel {
+  padding: 28px;
+}
+.support-form {
+  display: grid;
+  gap: 18px;
+}
+.support-form h2,
+.support-form p {
+  margin: 0;
+}
+.support-form .button {
+  justify-self: start;
+}
+.support-form textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+.support-card {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line, #243239);
+  overflow-wrap: anywhere;
+}
+.support-card h3,
+.support-card p {
+  margin: 0 0 8px;
+}
+.support-card a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.support-filters,
+.support-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+}
+.support-filters > .field {
+  flex: 1;
+  min-width: 180px;
+}
+.support-toolbar {
+  align-items: center;
+}
+.support-toolbar .field {
+  min-width: 180px;
+}
+.support-message {
+  margin: 18px 0;
+}
+.support-message > header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.support-message time,
+.support-message small {
+  opacity: 0.75;
+  font-size: 0.85rem;
+}
+.support-message-staff {
+  border-left: 3px solid #bcebd4;
+}
+.support-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+@media (max-width: 600px) {
+  .support-page .panel {
+    padding: 20px 16px;
+  }
+  .support-form .button,
+  .support-filters .button {
+    width: 100%;
+  }
+  .support-toolbar {
+    align-items: stretch;
+  }
+}

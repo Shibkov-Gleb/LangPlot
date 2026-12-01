@@ -1,0 +1,880 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-038",
+    "version": "1.0.0",
+    "title": "До конца маршрута",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 38"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-15758b322a4a74907523aa87",
+      "path": "assets/voices/en-a1/15758b322a4a74907523aa87.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "stop",
+      "path": "assets/last-row/arrival.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-94d5af3e98143af94a73c677",
+      "path": "assets/voices/en-a1/94d5af3e98143af94a73c677.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-348832e3998a02c26625f0f5",
+      "path": "assets/voices/en-a1/348832e3998a02c26625f0f5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a924c9819e21df5dd04aaaa9",
+      "path": "assets/voices/en-a1/a924c9819e21df5dd04aaaa9.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3b5b58e57c2b587b732ff231",
+      "path": "assets/voices/en-a1/3b5b58e57c2b587b732ff231.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g08",
+      "description": "Простая просьба и запрет"
+    },
+    {
+      "id": "a1.v16.22",
+      "description": "wait"
+    },
+    {
+      "id": "a1.v16.23",
+      "description": "A ticket to Berlin, please."
+    },
+    {
+      "id": "a1.v16.24",
+      "description": "Turn left."
+    },
+    {
+      "id": "a1.v16.25",
+      "description": "I go by bus."
+    },
+    {
+      "id": "a1.v16.26",
+      "description": "How do I get to the hotel?"
+    },
+    {
+      "id": "a1.v28.06",
+      "description": "we"
+    },
+    {
+      "id": "a1.v28.07",
+      "description": "you (plural, informal)"
+    },
+    {
+      "id": "a1.v28.08",
+      "description": "they"
+    },
+    {
+      "id": "a1.v28.09",
+      "description": "you (formal)"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Старший водитель ставит автобус у развилки. Оуэн подходит к Илье. Илья показывает два места на карте и ищет слова, чтобы не остаться здесь по ошибке. Оуэн указывает прямо, на город, затем на гостиницу у конечной. Марта остаётся в автобусе: её почтовый путь тоже ещё не закончился.",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Прочтите I и I’m: название буквы I совпадает со словом «я»; апостроф в I’m отмечает сокращение I am. Скажите обе формы."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. Wait, please.",
+      "resourceId": "stop",
+      "marks": [
+        {
+          "text": "Wait",
+          "note": "a1.v16.22"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "voiceId": "voice-15758b322a4a74907523aa87"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "I go by bus.",
+      "resourceId": "stop",
+      "marks": [
+        {
+          "text": "I go by bus",
+          "note": "a1.v16.25"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-94d5af3e98143af94a73c677"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Straight ahead.",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "voiceId": "voice-348832e3998a02c26625f0f5"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "How do I get to the hotel?",
+      "resourceId": "stop",
+      "marks": [
+        {
+          "text": "How do I get to the hotel",
+          "note": "a1.v16.26"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-a924c9819e21df5dd04aaaa9",
+      "caption": "Прочтите I и I’m: название буквы I совпадает со словом «я»; апостроф в I’m отмечает сокращение I am. Скажите обе формы."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "____ open it. (не открывай)",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Don’t",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "Not",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "No",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Простая просьба и запрет»",
+      "objectiveIds": [
+        "a1.g08"
+      ],
+      "exercise": {
+        "skill": "a1.g08",
+        "correct": "answer-0",
+        "feedback": "Начинай просьбу с основной формы глагола.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "wait\nA ticket to Berlin, please.\nTurn left.\nI go by bus.\nHow do I get to the hotel?",
+      "resourceId": "stop",
+      "marks": [
+        {
+          "text": "wait",
+          "note": "a1.v16.22"
+        },
+        {
+          "text": "A ticket to Berlin, please.",
+          "note": "a1.v16.23"
+        },
+        {
+          "text": "Turn left.",
+          "note": "a1.v16.24"
+        },
+        {
+          "text": "I go by bus.",
+          "note": "a1.v16.25"
+        },
+        {
+          "text": "How do I get to the hotel?",
+          "note": "a1.v16.26"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "wait",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "Turn left.",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I go by bus.",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: ждать",
+      "objectiveIds": [
+        "a1.v16.22"
+      ],
+      "exercise": {
+        "skill": "a1.v16.22",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I go by bus.",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "How do I get to the hotel?",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "A ticket to Berlin, please.",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Билет до Берлина, пожалуйста.",
+      "objectiveIds": [
+        "a1.v16.23"
+      ],
+      "exercise": {
+        "skill": "a1.v16.23",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "bus",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "Turn left.",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "How do I get to the hotel?",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Поверните налево.",
+      "objectiveIds": [
+        "a1.v16.24"
+      ],
+      "exercise": {
+        "skill": "a1.v16.24",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I go by bus.",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "bus",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "train",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Я еду на автобусе.",
+      "objectiveIds": [
+        "a1.v16.25"
+      ],
+      "exercise": {
+        "skill": "a1.v16.25",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "train",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "tram",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "How do I get to the hotel?",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Как пройти или доехать до отеля?",
+      "objectiveIds": [
+        "a1.v16.26"
+      ],
+      "exercise": {
+        "skill": "a1.v16.26",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "you (formal)",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "we",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "they",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: мы",
+      "objectiveIds": [
+        "a1.v28.06"
+      ],
+      "exercise": {
+        "skill": "a1.v28.06",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "you (plural, informal)",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "you (formal)",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "my",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: вы (несколько близких людей)",
+      "objectiveIds": [
+        "a1.v28.07"
+      ],
+      "exercise": {
+        "skill": "a1.v28.07",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "my",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "your (singular, informal)",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "they",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: они",
+      "objectiveIds": [
+        "a1.v28.08"
+      ],
+      "exercise": {
+        "skill": "a1.v28.08",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "his",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "you (formal)",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "your (singular, informal)",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Вы (вежливое обращение)",
+      "objectiveIds": [
+        "a1.v28.09"
+      ],
+      "exercise": {
+        "skill": "a1.v28.09",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 9
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Уточните путь к гостинице готовым вопросом, затем назовите свой транспорт.",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "How do I get to the hotel? I go by bus.",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. Wait, please.",
+      "resourceId": "stop",
+      "marks": [
+        {
+          "text": "Wait",
+          "note": "a1.v16.22"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "voiceId": "voice-15758b322a4a74907523aa87"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Straight ahead. By bus.",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "voiceId": "voice-3b5b58e57c2b587b732ff231"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "I go by bus.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.38": true
+          },
+          "journalEntry": "Илья остаётся на своём месте до конечной."
+        },
+        {
+          "id": "choose-b",
+          "label": "How do I get to the hotel?",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.38": false
+          },
+          "journalEntry": "Оуэн проводит пальцем весь остаток маршрута."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Перед выездом на последний участок водитель пересчитывает пассажиров.",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g08",
+        "kind": "grammar",
+        "title": "Простая просьба и запрет",
+        "meaning": "Начинай просьбу с основной формы глагола. Please смягчает её. Don’t + глагол запрещает действие; let’s предлагает сделать вместе.",
+        "example": "Don’t open it. (не открывай)"
+      },
+      {
+        "key": "a1.v16.22",
+        "kind": "word",
+        "title": "wait",
+        "meaning": "ждать"
+      },
+      {
+        "key": "a1.v16.23",
+        "kind": "word",
+        "title": "A ticket to Berlin, please.",
+        "meaning": "Билет до Берлина, пожалуйста."
+      },
+      {
+        "key": "a1.v16.24",
+        "kind": "word",
+        "title": "Turn left.",
+        "meaning": "Поверните налево."
+      },
+      {
+        "key": "a1.v16.25",
+        "kind": "word",
+        "title": "I go by bus.",
+        "meaning": "Я еду на автобусе."
+      },
+      {
+        "key": "a1.v16.26",
+        "kind": "word",
+        "title": "How do I get to the hotel?",
+        "meaning": "Как пройти или доехать до отеля?"
+      },
+      {
+        "key": "a1.v28.06",
+        "kind": "word",
+        "title": "we",
+        "meaning": "мы"
+      },
+      {
+        "key": "a1.v28.07",
+        "kind": "word",
+        "title": "you (plural, informal)",
+        "meaning": "вы (несколько близких людей)"
+      },
+      {
+        "key": "a1.v28.08",
+        "kind": "word",
+        "title": "they",
+        "meaning": "они"
+      },
+      {
+        "key": "a1.v28.09",
+        "kind": "word",
+        "title": "you (formal)",
+        "meaning": "Вы (вежливое обращение)"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.38",
+    "carryFlags": [
+      "a1.decision.37"
+    ],
+    "contact": "owen",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Оуэн. Прямой разговор только во время стоянки. Учебная цель: Уточните путь к гостинице готовым вопросом, затем назовите свой транспорт.",
+    "reply": "Thank you.",
+    "openings": [
+      "The hotel?",
+      "Your ticket, please."
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Остановка перед городом",
+      "time": "Июнь 2006 · первый ознакомительный рейс",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

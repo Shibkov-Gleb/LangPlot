@@ -1,0 +1,1042 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-125",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Плохой день и плохая связь",
+    "status": "draft",
+    "description": "Золотой груз · урок 125"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "cargo",
+      "path": "assets/spanish/cargo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-96d25196ac2b9c852458768b",
+      "path": "assets/voices/es-a1/96d25196ac2b9c852458768b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-fc7fb7c063e246a894de71ce",
+      "path": "assets/voices/es-a1/fc7fb7c063e246a894de71ce.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a744330f358cedfaf66b60e1",
+      "path": "assets/voices/es-a1/a744330f358cedfaf66b60e1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-288c6b005f684b104c26b28b",
+      "path": "assets/voices/es-a1/288c6b005f684b104c26b28b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9e628d4971514871a62ba17a",
+      "path": "assets/voices/es-a1/9e628d4971514871a62ba17a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f898de299d870ba5a4f1d1e9",
+      "path": "assets/voices/es-a1/f898de299d870ba5a4f1d1e9.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-51d0b1e53c6f8db78cd8d63c",
+      "path": "assets/voices/es-a1/51d0b1e53c6f8db78cd8d63c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-81ba8a3c2ab300c408192ede",
+      "path": "assets/voices/es-a1/81ba8a3c2ab300c408192ede.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d9f2ee0000ebd5b5fe3037f7",
+      "path": "assets/voices/es-a1/d9f2ee0000ebd5b5fe3037f7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-6606203d85f74f19ed914b49",
+      "path": "assets/voices/es-a1/6606203d85f74f19ed914b49.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-512887ecc1433a3c8ee7cde6",
+      "path": "assets/voices/es-a1/512887ecc1433a3c8ee7cde6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-cf88c80f33ac8f3ef766f00a",
+      "path": "assets/voices/es-a1/cf88c80f33ac8f3ef766f00a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f2479622a1f0e4ba6cef0ad1",
+      "path": "assets/voices/es-a1/f2479622a1f0e4ba6cef0ad1.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g29",
+      "description": "Muy усиливает прилагательное или наречие: muy grande, muy bien. Mucho называет количество или усиливает действие: mucho pan, trabajo mucho. Bueno/malo описывают вещь и согласуются; bien/mal описывают действие или состояние в частотных формулах."
+    },
+    {
+      "id": "es.a1.v26.01",
+      "description": "спорт"
+    },
+    {
+      "id": "es.a1.v26.02",
+      "description": "футбол"
+    },
+    {
+      "id": "es.a1.v26.03",
+      "description": "баскетбол"
+    },
+    {
+      "id": "es.a1.v26.04",
+      "description": "теннис"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "У воды Никита говорит, что телефон «плохой», хотя проблема в слабом сигнале. Инес предлагает более точную фразу. Человек, предмет и действие не обязаны получать один перевод русского «плохо».",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-124",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-124",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-124",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-124",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Puedo bajar.».",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Necesito otra prueba.».",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "El teléfono funciona mal.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-96d25196ac2b9c852458768b"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Pero el teléfono es bueno.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-fc7fb7c063e246a894de71ce"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hay poca batería.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-a744330f358cedfaf66b60e1"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-288c6b005f684b104c26b28b"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bueno / Bien / Mal",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-9e628d4971514871a62ba17a",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el deporte",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "el deporte",
+          "note": "es.a1.v26.01"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-f898de299d870ba5a4f1d1e9",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «спорт»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "el baloncesto",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "el deporte",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "el fútbol",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v26.01"
+      ],
+      "exercise": {
+        "skill": "es.a1.v26.01",
+        "correct": "word-task-0-correct",
+        "feedback": "el deporte — спорт. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el fútbol",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "el fútbol",
+          "note": "es.a1.v26.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-51d0b1e53c6f8db78cd8d63c",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «футбол»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "el baloncesto",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "el fútbol",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "el deporte",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v26.02"
+      ],
+      "exercise": {
+        "skill": "es.a1.v26.02",
+        "correct": "word-task-1-correct",
+        "feedback": "el fútbol — футбол. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el baloncesto",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "el baloncesto",
+          "note": "es.a1.v26.03"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-81ba8a3c2ab300c408192ede",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «баскетбол»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "el fútbol",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "el baloncesto",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "el deporte",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v26.03"
+      ],
+      "exercise": {
+        "skill": "es.a1.v26.03",
+        "correct": "word-task-2-correct",
+        "feedback": "el baloncesto — баскетбол. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el tenis",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "el tenis",
+          "note": "es.a1.v26.04"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-d9f2ee0000ebd5b5fe3037f7",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «теннис»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "el fútbol",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "el tenis",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "el deporte",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v26.04"
+      ],
+      "exercise": {
+        "skill": "es.a1.v26.04",
+        "correct": "word-task-3-correct",
+        "feedback": "el tenis — теннис. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Hablas ____",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "Hablas ____",
+          "note": "es.a1.g29"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "mucha bien",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "muy bueno",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "muy bien",
+          "target": "model-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a1.g29"
+      ],
+      "exercise": {
+        "skill": "es.a1.g29",
+        "correct": "grammar-correct",
+        "feedback": "muy bien. Оценка действия — bien. Интенсивность — muy.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "El café es muy bueno.",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "El café es muy bueno.",
+          "note": "es.a1.g29"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-6606203d85f74f19ed914b49",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hablas muy bien. Trabajo mucho.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-512887ecc1433a3c8ee7cde6",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Какая форма описывает действие funcionar?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Наречие mal или bien, а не прилагательное bueno.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Funciona mal.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a1.choice-125": true
+          },
+          "journalEntry": "Фраза не объявляет устройство негодным."
+        },
+        {
+          "id": "decision-1",
+          "label": "Hay poca batería.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a1.choice-125": false
+          },
+          "journalEntry": "Команда подключает запасное питание."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Exacto.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-cf88c80f33ac8f3ef766f00a"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Фраза не объявляет устройство негодным.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-f2479622a1f0e4ba6cef0ad1"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Команда подключает запасное питание.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g29",
+        "kind": "grammar",
+        "title": "Muy/mucho, bien/mal и bueno/malo",
+        "meaning": "Muy усиливает прилагательное или наречие: muy grande, muy bien. Mucho называет количество или усиливает действие: mucho pan, trabajo mucho. Bueno/malo описывают вещь и согласуются; bien/mal описывают действие или состояние в частотных формулах.",
+        "example": "El café es muy bueno."
+      },
+      {
+        "key": "es.a1.v26.01",
+        "kind": "word",
+        "title": "el deporte",
+        "meaning": "спорт"
+      },
+      {
+        "key": "es.a1.v26.02",
+        "kind": "word",
+        "title": "el fútbol",
+        "meaning": "футбол"
+      },
+      {
+        "key": "es.a1.v26.03",
+        "kind": "word",
+        "title": "el baloncesto",
+        "meaning": "баскетбол"
+      },
+      {
+        "key": "es.a1.v26.04",
+        "kind": "word",
+        "title": "el tenis",
+        "meaning": "теннис"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-125",
+    "openings": [
+      "¿Qué dice la nota?",
+      "¿Qué dice la nota?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Плохой день и плохая связь. Запись: Bueno / Bien / Mal. Подтверждённый ответ: Наречие mal или bien, а не прилагательное bueno.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. ¿Otra pregunta?",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "es.a1.choice-6",
+      "es.a1.choice-7",
+      "es.a1.choice-8",
+      "es.a1.choice-9",
+      "es.a1.choice-10",
+      "es.a1.choice-11",
+      "es.a1.choice-12",
+      "es.a1.choice-13",
+      "es.a1.choice-14",
+      "es.a1.choice-15",
+      "es.a1.choice-16",
+      "es.a1.choice-17",
+      "es.a1.choice-18",
+      "es.a1.choice-19",
+      "es.a1.choice-20",
+      "es.a1.choice-21",
+      "es.a1.choice-22",
+      "es.a1.choice-23",
+      "es.a1.choice-24",
+      "es.a1.choice-25",
+      "es.a1.choice-26",
+      "es.a1.choice-27",
+      "es.a1.choice-28",
+      "es.a1.choice-29",
+      "es.a1.choice-30",
+      "es.a1.choice-31",
+      "es.a1.choice-32",
+      "es.a1.choice-33",
+      "es.a1.choice-34",
+      "es.a1.choice-35",
+      "es.a1.choice-36",
+      "es.a1.choice-37",
+      "es.a1.choice-38",
+      "es.a1.choice-39",
+      "es.a1.choice-40",
+      "es.a1.choice-41",
+      "es.a1.choice-42",
+      "es.a1.choice-43",
+      "es.a1.choice-44",
+      "es.a1.choice-45",
+      "es.a1.choice-46",
+      "es.a1.choice-47",
+      "es.a1.choice-48",
+      "es.a1.choice-49",
+      "es.a1.choice-50",
+      "es.a1.choice-51",
+      "es.a1.choice-52",
+      "es.a1.choice-53",
+      "es.a1.choice-54",
+      "es.a1.choice-55",
+      "es.a1.choice-56",
+      "es.a1.choice-57",
+      "es.a1.choice-58",
+      "es.a1.choice-59",
+      "es.a1.choice-60",
+      "es.a1.choice-61",
+      "es.a1.choice-62",
+      "es.a1.choice-63",
+      "es.a1.choice-64",
+      "es.a1.choice-65",
+      "es.a1.choice-66",
+      "es.a1.choice-67",
+      "es.a1.choice-68",
+      "es.a1.choice-69",
+      "es.a1.choice-70",
+      "es.a1.choice-71",
+      "es.a1.choice-72",
+      "es.a1.choice-73",
+      "es.a1.choice-74",
+      "es.a1.choice-75",
+      "es.a1.choice-76",
+      "es.a1.choice-77",
+      "es.a1.choice-78",
+      "es.a1.choice-79",
+      "es.a1.choice-80",
+      "es.a1.choice-81",
+      "es.a1.choice-82",
+      "es.a1.choice-83",
+      "es.a1.choice-84",
+      "es.a1.choice-85",
+      "es.a1.choice-86",
+      "es.a1.choice-87",
+      "es.a1.choice-88",
+      "es.a1.choice-89",
+      "es.a1.choice-90",
+      "es.a1.choice-91",
+      "es.a1.choice-92",
+      "es.a1.choice-93",
+      "es.a1.choice-94",
+      "es.a1.choice-95",
+      "es.a1.choice-96",
+      "es.a1.choice-97",
+      "es.a1.choice-98",
+      "es.a1.choice-99",
+      "es.a1.choice-100",
+      "es.a1.choice-101",
+      "es.a1.choice-102",
+      "es.a1.choice-103",
+      "es.a1.choice-104",
+      "es.a1.choice-105",
+      "es.a1.choice-106",
+      "es.a1.choice-107",
+      "es.a1.choice-108",
+      "es.a1.choice-109",
+      "es.a1.choice-110",
+      "es.a1.choice-111",
+      "es.a1.choice-112",
+      "es.a1.choice-113",
+      "es.a1.choice-114",
+      "es.a1.choice-115",
+      "es.a1.choice-116",
+      "es.a1.choice-117",
+      "es.a1.choice-118",
+      "es.a1.choice-119",
+      "es.a1.choice-120",
+      "es.a1.choice-121",
+      "es.a1.choice-122",
+      "es.a1.choice-123",
+      "es.a1.choice-124",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 125 завершён"
+    }
+  }
+}

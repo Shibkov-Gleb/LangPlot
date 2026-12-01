@@ -1,0 +1,2990 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-v2-079",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Ранний выход",
+    "status": "draft",
+    "description": "Золотой груз · учебная редакция · урок 79"
+  },
+  "entrySceneId": "u116-arrival",
+  "resources": [
+    {
+      "id": "setting-116",
+      "path": "assets/spanish-v2/seville-courtyard.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "setting-117",
+      "path": "assets/spanish-v2/seville-courtyard.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-4b26efe35b7e023cb0a7268d",
+      "path": "assets/voices/es-a1-gemini/74b13d900b0e431d2990b0db.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-person-b3b66a6d8",
+      "path": "assets/spanish-v2/portrait-person-b3b66a6d8.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-f3a48df3333c46b8262b7211",
+      "path": "assets/voices/es-a1-gemini/4cb2d98a2f4b2d3189a8acfb.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-14de7020bff132344fceebbb",
+      "path": "assets/voices/es-a1-gemini/e7932c50b27865b506e6bfb8.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-5d128805a16b2e41e40aca54",
+      "path": "assets/voices/es-a1-gemini/f4af6c66e7e111ceb1a81be5.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "person-b3b66a6d8",
+      "name": "Сотрудница",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g21",
+      "description": "Часы, даты и предлоги времени"
+    },
+    {
+      "id": "es.a1.v22.09",
+      "description": "la maleta"
+    },
+    {
+      "id": "es.a1.v22.10",
+      "description": "la mochila"
+    },
+    {
+      "id": "es.a1.v22.11",
+      "description": "la playa"
+    },
+    {
+      "id": "es.a1.v22.12",
+      "description": "el mar"
+    },
+    {
+      "id": "es.a1.v22.13",
+      "description": "la montaña"
+    },
+    {
+      "id": "es.a1.v22.14",
+      "description": "la foto"
+    },
+    {
+      "id": "es.a1.v22.15",
+      "description": "el desayuno incluido"
+    },
+    {
+      "id": "es.a1.v22.16",
+      "description": "libre"
+    },
+    {
+      "id": "es.a1.g21-qce44e024",
+      "description": "Часы, даты и предлоги времени"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u116-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "На стойке просят назвать время возвращения. Никита смотрит на Инес: впервые нельзя ответить одной датой. Они оставляют телефон и договариваются сообщить, если задержатся, не раскрывая чужие документы всему холлу.",
+      "resourceId": "setting-116",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u116-next-arrival",
+          "label": "Далее",
+          "target": "u116-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u116-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-116",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u116-memory-known-0",
+          "label": "Продолжить",
+          "target": "u116-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-115",
+            "equals": true
+          }
+        },
+        {
+          "id": "u116-memory-known-1",
+          "label": "Продолжить",
+          "target": "u116-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-115",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u116-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-116",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u116-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u116-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-115",
+            "equals": true
+          }
+        },
+        {
+          "id": "u116-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u116-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-115",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u116-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Dos camas.».",
+      "resourceId": "setting-116",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u116-next-memory-a",
+          "label": "Далее",
+          "target": "u116-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u116-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «¿Hay otra habitación?».",
+      "resourceId": "setting-116",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u116-next-memory-b",
+          "label": "Далее",
+          "target": "u116-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u116-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-116",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u116-next-memory-neutral",
+          "label": "Далее",
+          "target": "u116-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u116-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Salida: 6:30",
+      "resourceId": "setting-116",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u116-next-artifact",
+          "label": "Далее",
+          "target": "practice-116-es-a1-v22-09-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-4b26efe35b7e023cb0a7268d"
+    },
+    {
+      "id": "u116-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Время выхода и доступный контакт, не содержание расследования.",
+      "resourceId": "setting-116",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u116-next-meaning-check",
+          "label": "Далее",
+          "target": "u116-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u116-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-116",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u116-decision-0",
+          "label": "A las seis y media.",
+          "target": "u116-answer-0",
+          "setFlags": {
+            "es.a1.choice-116": true
+          },
+          "journalEntry": "У стойки появляется проверяемая отметка.",
+          "translation": "В 6:30."
+        },
+        {
+          "id": "u116-decision-1",
+          "label": "Aquí está mi teléfono.",
+          "target": "u116-answer-1",
+          "setFlags": {
+            "es.a1.choice-116": false
+          },
+          "journalEntry": "Время всё равно подтверждают отдельно.",
+          "translation": "Вот мой телефон."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u116-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien.",
+      "resourceId": "setting-116",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u116-next-answer-0",
+          "label": "Далее",
+          "target": "u116-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b3b66a6d8",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-person-b3b66a6d8",
+      "voiceId": "voice-f3a48df3333c46b8262b7211"
+    },
+    {
+      "id": "u116-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "У стойки появляется проверяемая отметка.",
+      "resourceId": "setting-116",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u116-next-consequence-0",
+          "label": "Далее",
+          "target": "u117-arrival",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u116-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gracias.",
+      "resourceId": "setting-116",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u116-next-answer-1",
+          "label": "Далее",
+          "target": "u116-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b3b66a6d8",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-person-b3b66a6d8",
+      "voiceId": "voice-14de7020bff132344fceebbb"
+    },
+    {
+      "id": "u116-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Время всё равно подтверждают отдельно.",
+      "resourceId": "setting-116",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u116-next-consequence-1",
+          "label": "Далее",
+          "target": "u117-arrival",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u116-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Salimos temprano, ¿verdad?",
+      "speakerId": "nikita",
+      "resourceId": "setting-116",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u116-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Никита уточняет у Инес.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u116-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, pero necesito la hora exacta. ¿A las siete?",
+      "speakerId": "person-b3b66a6d8",
+      "resourceId": "setting-116",
+      "marks": [
+        {
+          "text": "A las",
+          "note": "es.a1.g21"
+        }
+      ],
+      "introduces": [
+        "es.a1.g21"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u116-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Сотрудница на стойке готовит журнал.",
+      "portraitId": "portrait-person-b3b66a6d8"
+    },
+    {
+      "id": "u116-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, a las seis y media. La maleta ya está abajo.",
+      "speakerId": "ines",
+      "resourceId": "setting-116",
+      "marks": [
+        {
+          "text": "maleta",
+          "note": "es.a1.v22.09"
+        },
+        {
+          "text": "a las",
+          "note": "es.a1.g21"
+        }
+      ],
+      "introduces": [
+        "es.a1.v22.09",
+        "es.a1.g21"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u116-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Инес поправляет время и упоминает багаж.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u116-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yo llevo la mochila. ¿Está libre la playa por la mañana?",
+      "speakerId": "nikita",
+      "resourceId": "setting-116",
+      "marks": [
+        {
+          "text": "mochila",
+          "note": "es.a1.v22.10"
+        },
+        {
+          "text": "playa",
+          "note": "es.a1.v22.11"
+        },
+        {
+          "text": "libre",
+          "note": "es.a1.v22.16"
+        },
+        {
+          "text": "por la mañana",
+          "note": "es.a1.g21"
+        }
+      ],
+      "introduces": [
+        "es.a1.v22.10",
+        "es.a1.v22.11",
+        "es.a1.v22.16",
+        "es.a1.g21"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u116-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Никита переводит разговор на планы.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u116-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, la playa está libre. El mar está tranquilo.",
+      "speakerId": "person-b3b66a6d8",
+      "resourceId": "setting-116",
+      "marks": [
+        {
+          "text": "mar",
+          "note": "es.a1.v22.12"
+        },
+        {
+          "text": "playa",
+          "note": "es.a1.v22.11"
+        },
+        {
+          "text": "libre",
+          "note": "es.a1.v22.16"
+        }
+      ],
+      "introduces": [
+        "es.a1.v22.12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u116-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Сотрудница отвечает, не отрываясь от журнала.",
+      "portraitId": "portrait-person-b3b66a6d8"
+    },
+    {
+      "id": "u116-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Y la montaña también. Podemos hacer una foto.",
+      "speakerId": "ines",
+      "resourceId": "setting-116",
+      "marks": [
+        {
+          "text": "montaña",
+          "note": "es.a1.v22.13"
+        },
+        {
+          "text": "foto",
+          "note": "es.a1.v22.14"
+        }
+      ],
+      "introduces": [
+        "es.a1.v22.13",
+        "es.a1.v22.14"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u116-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Инес предлагает сделать снимок.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u116-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Buena idea. ¿El desayuno incluido es a las siete?",
+      "speakerId": "nikita",
+      "resourceId": "setting-116",
+      "marks": [
+        {
+          "text": "desayuno incluido",
+          "note": "es.a1.v22.15"
+        },
+        {
+          "text": "a las",
+          "note": "es.a1.g21"
+        }
+      ],
+      "introduces": [
+        "es.a1.v22.15",
+        "es.a1.g21"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u116-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Никита уточняет про завтрак.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u116-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, el desayuno incluido es a las siete. Aquí está mi teléfono.",
+      "speakerId": "person-b3b66a6d8",
+      "resourceId": "setting-116",
+      "marks": [
+        {
+          "text": "desayuno incluido",
+          "note": "es.a1.v22.15"
+        },
+        {
+          "text": "a las",
+          "note": "es.a1.g21"
+        }
+      ],
+      "introduces": [
+        "es.a1.g21"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u116-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Сотрудница даёт контакт.",
+      "portraitId": "portrait-person-b3b66a6d8"
+    },
+    {
+      "id": "u116-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gracias. Si nos retrasamos, llamamos.",
+      "speakerId": "ines",
+      "resourceId": "setting-116",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u116-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Инес обещает сообщить.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u116-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto. Entonces, salida a las seis y media.",
+      "speakerId": "nikita",
+      "resourceId": "setting-116",
+      "marks": [
+        {
+          "text": "a las",
+          "note": "es.a1.g21"
+        }
+      ],
+      "introduces": [
+        "es.a1.g21"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u116-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Никита подтверждает время.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u117-arrival",
+      "layout": "reading",
+      "phase": "arrival",
+      "text": "В журнале остаётся свободная страница. Никита сначала записывает короткий итог без подсказки, затем отдельно сверяет слова, порядок и источник каждого утверждения. Материалы этой сверки: «Не та остановка» и «Ранний выход». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "setting-117",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u117-next-arrival",
+          "label": "Далее",
+          "target": "u117-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u117-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-117",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u117-memory-known-0",
+          "label": "Продолжить",
+          "target": "u117-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-116",
+            "equals": true
+          }
+        },
+        {
+          "id": "u117-memory-known-1",
+          "label": "Продолжить",
+          "target": "u117-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-116",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u117-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-117",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u117-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u117-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-116",
+            "equals": true
+          }
+        },
+        {
+          "id": "u117-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u117-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-116",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u117-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «A las seis y media.».",
+      "resourceId": "setting-117",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u117-next-memory-a",
+          "label": "Далее",
+          "target": "u117-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u117-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Aquí está mi teléfono.».",
+      "resourceId": "setting-117",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u117-next-memory-b",
+          "label": "Далее",
+          "target": "u117-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u117-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-117",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u117-next-memory-neutral",
+          "label": "Далее",
+          "target": "u117-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u117-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Próxima estación: Cádiz / Salida: 6:30",
+      "resourceId": "setting-117",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u117-next-artifact",
+          "label": "Далее",
+          "target": "u117-meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-5d128805a16b2e41e40aca54"
+    },
+    {
+      "id": "u117-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "На следующей станции, в Кадисе. Затем: Время выхода и доступный контакт, не содержание расследования.",
+      "resourceId": "setting-117",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u117-next-meaning-check",
+          "label": "Далее",
+          "target": "u117-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u117-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-117",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u117-decision-0",
+          "label": "Primero, este papel.",
+          "target": "u117-answer-0",
+          "setFlags": {
+            "es.a1.choice-117": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "u117-decision-1",
+          "label": "Primero, esta voz.",
+          "target": "u117-answer-1",
+          "setFlags": {
+            "es.a1.choice-117": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u117-answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "setting-117",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u117-next-answer-0",
+          "label": "Далее",
+          "target": "u117-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u117-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "setting-117",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u117-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u117-answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "setting-117",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u117-next-answer-1",
+          "label": "Далее",
+          "target": "u117-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u117-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "setting-117",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u117-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u117-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Todavía no es Cádiz. La próxima estación es Cádiz.",
+      "speakerId": "ines",
+      "resourceId": "setting-117",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u117-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Инес смотрит на схему маршрута.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u117-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Espero. Y salimos temprano, a las seis y media.",
+      "speakerId": "nikita",
+      "resourceId": "setting-117",
+      "marks": [
+        {
+          "text": "a las",
+          "note": "es.a1.g21"
+        }
+      ],
+      "introduces": [
+        "es.a1.g21"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u117-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Никита вспоминает время выхода.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u117-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí. Llevamos la maleta y la mochila.",
+      "speakerId": "ines",
+      "resourceId": "setting-117",
+      "marks": [
+        {
+          "text": "maleta",
+          "note": "es.a1.v22.09"
+        },
+        {
+          "text": "mochila",
+          "note": "es.a1.v22.10"
+        }
+      ],
+      "introduces": [
+        "es.a1.v22.09",
+        "es.a1.v22.10"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u117-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Инес перечисляет багаж.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u117-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "En el cuaderno escribo: playa, mar, montaña, foto.",
+      "speakerId": "nikita",
+      "resourceId": "setting-117",
+      "marks": [
+        {
+          "text": "playa",
+          "note": "es.a1.v22.11"
+        },
+        {
+          "text": "mar",
+          "note": "es.a1.v22.12"
+        }
+      ],
+      "introduces": [
+        "es.a1.v22.11",
+        "es.a1.v22.12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u117-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Никита сверяет слова из утреннего разговора.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u117-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien. Y el desayuno incluido estaba a las siete.",
+      "speakerId": "ines",
+      "resourceId": "setting-117",
+      "marks": [
+        {
+          "text": "a las",
+          "note": "es.a1.g21"
+        }
+      ],
+      "introduces": [
+        "es.a1.g21"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u117-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Инес проверяет запись.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u117-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí. Y la mesa del desayuno estaba libre.",
+      "speakerId": "nikita",
+      "resourceId": "setting-117",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u117-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Никита добавляет деталь.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u117-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto. Aquí está mi teléfono, por si acaso.",
+      "speakerId": "ines",
+      "resourceId": "setting-117",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u117-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Инес кладёт телефон на стол.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u117-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gracias. Si nos retrasamos, llamamos.",
+      "speakerId": "nikita",
+      "resourceId": "setting-117",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u117-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Никита повторяет договорённость.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u117-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Y la próxima estación es Cádiz.",
+      "speakerId": "ines",
+      "resourceId": "setting-117",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u117-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "caption": "Инес возвращается к маршруту.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, a las seis y media. La ____ ya está abajo.",
+      "resourceId": "setting-116",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.09"
+      ],
+      "support": {
+        "model": "No, a las seis y media. La maleta ya está abajo.",
+        "translation": "Нет, в половине седьмого. Чемодан уже внизу.",
+        "explanation": "чемодан"
+      },
+      "id": "practice-116-es-a1-v22-09-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v22.09",
+        "correct": "option-0",
+        "feedback": "чемодан",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-10-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "playa",
+          "target": "practice-116-es-a1-v22-09-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, a las seis y media. La ____ ya está abajo.",
+      "resourceId": "setting-116",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.09"
+      ],
+      "support": {
+        "model": "No, a las seis y media. La maleta ya está abajo.",
+        "translation": "Нет, в половине седьмого. Чемодан уже внизу.",
+        "explanation": "чемодан"
+      },
+      "id": "practice-116-es-a1-v22-09-recall",
+      "caption": "Восстановите выражение: «чемодан»",
+      "exercise": {
+        "skill": "es.a1.v22.09",
+        "correct": "option-0",
+        "feedback": "чемодан",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v22.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "playa",
+          "target": "practice-116-es-a1-v22-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yo llevo la ____. ¿Está libre la playa por la mañana?",
+      "resourceId": "setting-116",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.10"
+      ],
+      "support": {
+        "model": "Yo llevo la mochila. ¿Está libre la playa por la mañana?",
+        "translation": "Я несу рюкзак. Утром пляж свободен?",
+        "explanation": "рюкзак"
+      },
+      "id": "practice-116-es-a1-v22-10-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v22.10",
+        "correct": "option-0",
+        "feedback": "рюкзак",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "playa",
+          "target": "practice-116-es-a1-v22-10-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-10-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yo llevo la ____. ¿Está libre la playa por la mañana?",
+      "resourceId": "setting-116",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.10"
+      ],
+      "support": {
+        "model": "Yo llevo la mochila. ¿Está libre la playa por la mañana?",
+        "translation": "Я несу рюкзак. Утром пляж свободен?",
+        "explanation": "рюкзак"
+      },
+      "id": "practice-116-es-a1-v22-10-recall",
+      "caption": "Восстановите выражение: «рюкзак»",
+      "exercise": {
+        "skill": "es.a1.v22.10",
+        "correct": "option-0",
+        "feedback": "рюкзак",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v22.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "playa",
+          "target": "practice-116-es-a1-v22-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yo llevo la mochila. ¿Está libre la ____ por la mañana?",
+      "resourceId": "setting-116",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.11"
+      ],
+      "support": {
+        "model": "Yo llevo la mochila. ¿Está libre la playa por la mañana?",
+        "translation": "Я несу рюкзак. Утром пляж свободен?",
+        "explanation": "пляж"
+      },
+      "id": "practice-116-es-a1-v22-11-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v22.11",
+        "correct": "option-0",
+        "feedback": "пляж",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "playa",
+          "target": "practice-116-es-a1-v22-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-11-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yo llevo la mochila. ¿Está libre la ____ por la mañana?",
+      "resourceId": "setting-116",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.11"
+      ],
+      "support": {
+        "model": "Yo llevo la mochila. ¿Está libre la playa por la mañana?",
+        "translation": "Я несу рюкзак. Утром пляж свободен?",
+        "explanation": "пляж"
+      },
+      "id": "practice-116-es-a1-v22-11-recall",
+      "caption": "Восстановите выражение: «пляж»",
+      "exercise": {
+        "skill": "es.a1.v22.11",
+        "correct": "option-0",
+        "feedback": "пляж",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v22.11"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "playa",
+          "target": "practice-116-es-a1-v22-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yo llevo la mochila. ¿Está ____ la playa por la mañana?",
+      "resourceId": "setting-116",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.16"
+      ],
+      "support": {
+        "model": "Yo llevo la mochila. ¿Está libre la playa por la mañana?",
+        "translation": "Я несу рюкзак. Утром пляж свободен?",
+        "explanation": "свободный; незанятый"
+      },
+      "id": "practice-116-es-a1-v22-16-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v22.16",
+        "correct": "option-0",
+        "feedback": "свободный; незанятый",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "libre",
+          "target": "practice-116-es-a1-v22-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yo llevo la mochila. ¿Está ____ la playa por la mañana?",
+      "resourceId": "setting-116",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.16"
+      ],
+      "support": {
+        "model": "Yo llevo la mochila. ¿Está libre la playa por la mañana?",
+        "translation": "Я несу рюкзак. Утром пляж свободен?",
+        "explanation": "свободный; незанятый"
+      },
+      "id": "practice-116-es-a1-v22-16-recall",
+      "caption": "Восстановите выражение: «свободный; незанятый»",
+      "exercise": {
+        "skill": "es.a1.v22.16",
+        "correct": "option-0",
+        "feedback": "свободный; незанятый",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v22.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "libre",
+          "target": "practice-116-es-a1-v22-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, la playa está libre. El ____ está tranquilo.",
+      "resourceId": "setting-116",
+      "speakerId": "person-b3b66a6d8",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.12"
+      ],
+      "support": {
+        "model": "Sí, la playa está libre. El mar está tranquilo.",
+        "translation": "Да, пляж свободен. Море спокойное.",
+        "explanation": "море"
+      },
+      "id": "practice-116-es-a1-v22-12-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v22.12",
+        "correct": "option-0",
+        "feedback": "море",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "mar",
+          "target": "practice-116-es-a1-v22-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-12-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-person-b3b66a6d8"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, la playa está libre. El ____ está tranquilo.",
+      "resourceId": "setting-116",
+      "speakerId": "person-b3b66a6d8",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.12"
+      ],
+      "support": {
+        "model": "Sí, la playa está libre. El mar está tranquilo.",
+        "translation": "Да, пляж свободен. Море спокойное.",
+        "explanation": "море"
+      },
+      "id": "practice-116-es-a1-v22-12-recall",
+      "caption": "Восстановите выражение: «море»",
+      "exercise": {
+        "skill": "es.a1.v22.12",
+        "correct": "option-0",
+        "feedback": "море",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v22.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "mar",
+          "target": "practice-116-es-a1-v22-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-12-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-person-b3b66a6d8"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y la ____ también. Podemos hacer una foto.",
+      "resourceId": "setting-116",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.13"
+      ],
+      "support": {
+        "model": "Y la montaña también. Podemos hacer una foto.",
+        "translation": "И гора тоже. Мы можем сделать фотографию.",
+        "explanation": "гора; горная местность"
+      },
+      "id": "practice-116-es-a1-v22-13-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v22.13",
+        "correct": "option-0",
+        "feedback": "гора; горная местность",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "montaña",
+          "target": "practice-116-es-a1-v22-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-13-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y la ____ también. Podemos hacer una foto.",
+      "resourceId": "setting-116",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.13"
+      ],
+      "support": {
+        "model": "Y la montaña también. Podemos hacer una foto.",
+        "translation": "И гора тоже. Мы можем сделать фотографию.",
+        "explanation": "гора; горная местность"
+      },
+      "id": "practice-116-es-a1-v22-13-recall",
+      "caption": "Восстановите выражение: «гора; горная местность»",
+      "exercise": {
+        "skill": "es.a1.v22.13",
+        "correct": "option-0",
+        "feedback": "гора; горная местность",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v22.13"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "montaña",
+          "target": "practice-116-es-a1-v22-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y la montaña también. Podemos hacer una ____.",
+      "resourceId": "setting-116",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.14"
+      ],
+      "support": {
+        "model": "Y la montaña también. Podemos hacer una foto.",
+        "translation": "И гора тоже. Мы можем сделать фотографию.",
+        "explanation": "фотография"
+      },
+      "id": "practice-116-es-a1-v22-14-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v22.14",
+        "correct": "option-0",
+        "feedback": "фотография",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "foto",
+          "target": "practice-116-es-a1-v22-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-14-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y la montaña también. Podemos hacer una ____.",
+      "resourceId": "setting-116",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.14"
+      ],
+      "support": {
+        "model": "Y la montaña también. Podemos hacer una foto.",
+        "translation": "И гора тоже. Мы можем сделать фотографию.",
+        "explanation": "фотография"
+      },
+      "id": "practice-116-es-a1-v22-14-recall",
+      "caption": "Восстановите выражение: «фотография»",
+      "exercise": {
+        "skill": "es.a1.v22.14",
+        "correct": "option-0",
+        "feedback": "фотография",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v22.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "foto",
+          "target": "practice-116-es-a1-v22-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Buena idea. ¿El ____ es a las siete?",
+      "resourceId": "setting-116",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.15"
+      ],
+      "support": {
+        "model": "Buena idea. ¿El desayuno incluido es a las siete?",
+        "translation": "Хорошая идея. Включённый завтрак в семь?",
+        "explanation": "включённый завтрак"
+      },
+      "id": "practice-116-es-a1-v22-15-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v22.15",
+        "correct": "option-0",
+        "feedback": "включённый завтрак",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "desayuno incluido",
+          "target": "practice-116-es-a1-g21-qce44e024-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Buena idea. ¿El ____ es a las siete?",
+      "resourceId": "setting-116",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v22.15"
+      ],
+      "support": {
+        "model": "Buena idea. ¿El desayuno incluido es a las siete?",
+        "translation": "Хорошая идея. Включённый завтрак в семь?",
+        "explanation": "включённый завтрак"
+      },
+      "id": "practice-116-es-a1-v22-15-recall",
+      "caption": "Восстановите выражение: «включённый завтрак»",
+      "exercise": {
+        "skill": "es.a1.v22.15",
+        "correct": "option-0",
+        "feedback": "включённый завтрак",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v22.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "desayuno incluido",
+          "target": "practice-116-es-a1-g21-qce44e024-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "mochila",
+          "target": "practice-116-es-a1-v22-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "maleta",
+          "target": "practice-116-es-a1-v22-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "practice-116-es-a1-g21-qce44e024-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Son las ocho y media.",
+      "caption": "Время: es la una, son las dos; y cuarto, y media, menos cuarto. «В час» — a la una, «в два» — a las dos. El lunes — в понедельник; los lunes — по понедельникам. Дата: el tres de mayo; месяцы и дни пишутся со строчной буквы. En mayo, por la mañana.",
+      "resourceId": "setting-116",
+      "marks": [
+        {
+          "text": "Son las ocho y media.",
+          "note": "es.a1.g21"
+        }
+      ],
+      "introduces": [
+        "es.a1.g21-qce44e024",
+        "es.a1.g21"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-116-es-a1-v22-09-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Сейчас час",
+      "resourceId": "setting-116",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.g21-qce44e024"
+      ],
+      "support": {
+        "model": "Son las ocho y media.",
+        "translation": "Сейчас 8:30.",
+        "explanation": "Время: es la una, son las dos; y cuarto, y media, menos cuarto. «В час» — a la una, «в два» — a las dos. El lunes — в понедельник; los lunes — по понедельникам. Дата: el tres de mayo; месяцы и дни пишутся со строчной буквы. En mayo, por la mañana."
+      },
+      "id": "practice-116-es-a1-g21-qce44e024-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a1.g21-qce44e024",
+        "correct": "option-2",
+        "feedback": "Время: es la una, son las dos; y cuarto, y media, menos cuarto. «В час» — a la una, «в два» — a las dos. El lunes — в понедельник; los lunes — по понедельникам. Дата: el tres de mayo; месяцы и дни пишутся со строчной буквы. En mayo, por la mañana.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.g21-qce44e024"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "Es las una",
+          "target": "practice-116-es-a1-g21-qce44e024-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "Son la una",
+          "target": "practice-116-es-a1-g21-qce44e024-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "Es la una",
+          "target": "u116-meaning-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-117",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Инес письменное подтверждение времени выхода (6:30) и того, что следующая станция — Кадис.",
+      "resourceId": "setting-117",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-117",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g21",
+        "kind": "grammar",
+        "title": "Часы, даты и предлоги времени",
+        "meaning": "Время: es la una, son las dos; y cuarto, y media, menos cuarto. «В час» — a la una, «в два» — a las dos. El lunes — в понедельник; los lunes — по понедельникам. Дата: el tres de mayo; месяцы и дни пишутся со строчной буквы. En mayo, por la mañana.",
+        "example": "Son las ocho y media."
+      },
+      {
+        "key": "es.a1.v22.09",
+        "kind": "word",
+        "title": "la maleta",
+        "meaning": "чемодан",
+        "example": "Sí. Llevamos la maleta y la mochila."
+      },
+      {
+        "key": "es.a1.v22.10",
+        "kind": "word",
+        "title": "la mochila",
+        "meaning": "рюкзак",
+        "example": "Sí. Llevamos la maleta y la mochila."
+      },
+      {
+        "key": "es.a1.v22.11",
+        "kind": "word",
+        "title": "la playa",
+        "meaning": "пляж",
+        "example": "En el cuaderno escribo: playa, mar, montaña, foto."
+      },
+      {
+        "key": "es.a1.v22.12",
+        "kind": "word",
+        "title": "el mar",
+        "meaning": "море",
+        "example": "En el cuaderno escribo: playa, mar, montaña, foto."
+      },
+      {
+        "key": "es.a1.v22.13",
+        "kind": "word",
+        "title": "la montaña",
+        "meaning": "гора; горная местность",
+        "example": "Y la montaña también. Podemos hacer una foto."
+      },
+      {
+        "key": "es.a1.v22.14",
+        "kind": "word",
+        "title": "la foto",
+        "meaning": "фотография",
+        "example": "Y la montaña también. Podemos hacer una foto."
+      },
+      {
+        "key": "es.a1.v22.15",
+        "kind": "word",
+        "title": "el desayuno incluido",
+        "meaning": "включённый завтрак",
+        "example": "Buena idea. ¿El desayuno incluido es a las siete?"
+      },
+      {
+        "key": "es.a1.v22.16",
+        "kind": "word",
+        "title": "libre",
+        "meaning": "свободный; незанятый",
+        "example": "Yo llevo la mochila. ¿Está libre la playa por la mañana?"
+      },
+      {
+        "key": "es.a1.g21-qce44e024",
+        "kind": "grammar",
+        "title": "Часы, даты и предлоги времени",
+        "meaning": "Время: es la una, son las dos; y cuarto, y media, menos cuarto. «В час» — a la una, «в два» — a las dos. El lunes — в понедельник; los lunes — по понедельникам. Дата: el tres de mayo; месяцы и дни пишутся со строчной буквы. En mayo, por la mañana.",
+        "example": "Son las ocho y media."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-117",
+    "openings": [
+      "Nikita, ¿puedes escribir aquí la hora de salida y la próxima estación?",
+      "Nikita, ¿puedes escribir aquí la hora de salida y la próxima estación?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Не та остановка». Запись: Próxima estación: Cádiz / Salida: 6:30. Подтверждённый ответ: На следующей станции, в Кадисе. Затем: Время выхода и доступный контакт, не содержание расследования.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Инес письменное подтверждение времени выхода (6:30) и того, что следующая станция — Кадис.",
+    "reply": "Gracias. Confirmado.",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "es.a1.choice-6",
+      "es.a1.choice-7",
+      "es.a1.choice-8",
+      "es.a1.choice-9",
+      "es.a1.choice-10",
+      "es.a1.choice-11",
+      "es.a1.choice-12",
+      "es.a1.choice-13",
+      "es.a1.choice-14",
+      "es.a1.choice-15",
+      "es.a1.choice-16",
+      "es.a1.choice-17",
+      "es.a1.choice-18",
+      "es.a1.choice-19",
+      "es.a1.choice-20",
+      "es.a1.choice-21",
+      "es.a1.choice-22",
+      "es.a1.choice-23",
+      "es.a1.choice-24",
+      "es.a1.choice-25",
+      "es.a1.choice-26",
+      "es.a1.choice-27",
+      "es.a1.choice-28",
+      "es.a1.choice-29",
+      "es.a1.choice-30",
+      "es.a1.choice-31",
+      "es.a1.choice-32",
+      "es.a1.choice-33",
+      "es.a1.choice-34",
+      "es.a1.choice-35",
+      "es.a1.choice-36",
+      "es.a1.choice-37",
+      "es.a1.choice-38",
+      "es.a1.choice-39",
+      "es.a1.choice-40",
+      "es.a1.choice-41",
+      "es.a1.choice-42",
+      "es.a1.choice-43",
+      "es.a1.choice-44",
+      "es.a1.choice-45",
+      "es.a1.choice-46",
+      "es.a1.choice-47",
+      "es.a1.choice-48",
+      "es.a1.choice-49",
+      "es.a1.choice-50",
+      "es.a1.choice-51",
+      "es.a1.choice-52",
+      "es.a1.choice-53",
+      "es.a1.choice-54",
+      "es.a1.choice-55",
+      "es.a1.choice-56",
+      "es.a1.choice-57",
+      "es.a1.choice-58",
+      "es.a1.choice-59",
+      "es.a1.choice-60",
+      "es.a1.choice-61",
+      "es.a1.choice-62",
+      "es.a1.choice-63",
+      "es.a1.choice-64",
+      "es.a1.choice-65",
+      "es.a1.choice-66",
+      "es.a1.choice-67",
+      "es.a1.choice-68",
+      "es.a1.choice-69",
+      "es.a1.choice-70",
+      "es.a1.choice-71",
+      "es.a1.choice-72",
+      "es.a1.choice-73",
+      "es.a1.choice-74",
+      "es.a1.choice-75",
+      "es.a1.choice-76",
+      "es.a1.choice-77",
+      "es.a1.choice-78",
+      "es.a1.choice-79",
+      "es.a1.choice-80",
+      "es.a1.choice-81",
+      "es.a1.choice-82",
+      "es.a1.choice-83",
+      "es.a1.choice-84",
+      "es.a1.choice-85",
+      "es.a1.choice-86",
+      "es.a1.choice-87",
+      "es.a1.choice-88",
+      "es.a1.choice-89",
+      "es.a1.choice-90",
+      "es.a1.choice-91",
+      "es.a1.choice-92",
+      "es.a1.choice-93",
+      "es.a1.choice-94",
+      "es.a1.choice-95",
+      "es.a1.choice-96",
+      "es.a1.choice-97",
+      "es.a1.choice-98",
+      "es.a1.choice-99",
+      "es.a1.choice-100",
+      "es.a1.choice-101",
+      "es.a1.choice-102",
+      "es.a1.choice-103",
+      "es.a1.choice-104",
+      "es.a1.choice-105",
+      "es.a1.choice-106",
+      "es.a1.choice-107",
+      "es.a1.choice-108",
+      "es.a1.choice-109",
+      "es.a1.choice-110",
+      "es.a1.choice-111",
+      "es.a1.choice-112",
+      "es.a1.choice-113",
+      "es.a1.choice-114",
+      "es.a1.choice-115",
+      "story.route-f",
+      "es.a1.first-full",
+      "es.a1.choice-116"
+    ],
+    "exportFlags": [
+      "es.a1.choice-116",
+      "story.route-f",
+      "es.a1.first-full",
+      "es.a1.choice-117"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a1.v22.09",
+        "prompt": "No, a las seis y media. La ____ ya está abajo.",
+        "answer": "maleta",
+        "wrong": [
+          "mochila",
+          "playa"
+        ],
+        "feedback": "чемодан",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v22.10",
+        "prompt": "Yo llevo la ____. ¿Está libre la playa por la mañana?",
+        "answer": "mochila",
+        "wrong": [
+          "maleta",
+          "playa"
+        ],
+        "feedback": "рюкзак",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v22.11",
+        "prompt": "Yo llevo la mochila. ¿Está libre la ____ por la mañana?",
+        "answer": "playa",
+        "wrong": [
+          "mochila",
+          "maleta"
+        ],
+        "feedback": "пляж",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v22.16",
+        "prompt": "Yo llevo la mochila. ¿Está ____ la playa por la mañana?",
+        "answer": "libre",
+        "wrong": [
+          "mochila",
+          "maleta"
+        ],
+        "feedback": "свободный; незанятый",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v22.12",
+        "prompt": "Sí, la playa está libre. El ____ está tranquilo.",
+        "answer": "mar",
+        "wrong": [
+          "maleta",
+          "mochila"
+        ],
+        "feedback": "море",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v22.13",
+        "prompt": "Y la ____ también. Podemos hacer una foto.",
+        "answer": "montaña",
+        "wrong": [
+          "mochila",
+          "maleta"
+        ],
+        "feedback": "гора; горная местность",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v22.14",
+        "prompt": "Y la montaña también. Podemos hacer una ____.",
+        "answer": "foto",
+        "wrong": [
+          "mochila",
+          "maleta"
+        ],
+        "feedback": "фотография",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v22.15",
+        "prompt": "Buena idea. ¿El ____ es a las siete?",
+        "answer": "desayuno incluido",
+        "wrong": [
+          "mochila",
+          "maleta"
+        ],
+        "feedback": "включённый завтрак",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.g21-qce44e024",
+        "prompt": "Сейчас час\n____",
+        "answer": "Es la una",
+        "wrong": [
+          "Es las una",
+          "Son la una"
+        ],
+        "feedback": "Время: es la una, son las dos; y cuarto, y media, menos cuarto. «В час» — a la una, «в два» — a las dos. El lunes — в понедельник; los lunes — по понедельникам. Дата: el tres de mayo; месяцы и дни пишутся со строчной буквы. En mayo, por la mañana.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 79 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a1.g21",
+        "title": "Часы, даты и предлоги времени: es la una, son las dos, el lunes, en mayo",
+        "overview": "Эта статья объясняет, как по-испански сообщать время, называть дату и говорить, когда происходит действие. Главное различие: при назывании времени глагол ser согласуется с числом часов (es la una — son las dos), а предлог времени зависит от типа слова: a для часов, el для конкретного дня, los для регулярного дня, en для месяца и части суток, por для части суток в значении «в течение/утром как период».",
+        "sections": [
+          {
+            "title": "Время: es la una и son las dos",
+            "paragraphs": [
+              "Время сообщается конструкцией с глаголом ser: Es la una — «Сейчас час», Son las dos — «Сейчас два часа». Форма es используется только с una (один час), потому что una — единственное число; со всеми остальными числами часов используется son: son las tres, son las cinco, son las doce.",
+              "Минуты добавляются после часов: y cuarto — «и четверть» (15 минут), y media — «и половина» (30 минут), menos cuarto — «без четверти» (за 15 минут до следующего часа). Модель «menos» считает от следующего часа: son las dos menos cuarto = 1:45.",
+              "Вопрос о времени: ¿Qué hora es? Ответ начинается с es la / son las. В Латинской Америке и в разговорной речи Испании часто спрашивают ¿Qué horas son?, но в учебной норме на A1 используется ¿Qué hora es?"
+            ],
+            "examples": [
+              {
+                "en": "Son las ocho y media.",
+                "ru": "Сейчас половина девятого (8:30).",
+                "explanation": "Son las + число, y media = 30 минут."
+              },
+              {
+                "en": "Es la una y cuarto.",
+                "ru": "Сейчас четверть второго (1:15).",
+                "explanation": "Es la una, потому что один час; y cuarto = 15 минут."
+              },
+              {
+                "en": "Son las tres menos cuarto.",
+                "ru": "Сейчас без четверти три (2:45).",
+                "explanation": "Menos cuarto считает 15 минут до следующего часа."
+              },
+              {
+                "en": "¿Qué hora es? — Son las diez.",
+                "ru": "Который час? — Десять.",
+                "explanation": "Вопрос в единственном числе, ответ во множественном, потому что часов десять."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Время",
+                "Испанская форма",
+                "Почему"
+              ],
+              "rows": [
+                [
+                  "1:00",
+                  "Es la una",
+                  "una — единственное число"
+                ],
+                [
+                  "2:00",
+                  "Son las dos",
+                  "множественное число часов"
+                ],
+                [
+                  "12:00",
+                  "Son las doce",
+                  "множественное число часов"
+                ],
+                [
+                  "1:15",
+                  "Es la una y cuarto",
+                  "es la una + y cuarto"
+                ],
+                [
+                  "4:30",
+                  "Son las cuatro y media",
+                  "son las + y media"
+                ],
+                [
+                  "7:45",
+                  "Son las ocho menos cuarto",
+                  "menos cuarto = за 15 минут до 8"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Предлог a для часов: a la una, a las dos",
+            "paragraphs": [
+              "Когда действие происходит в определённое время, перед часами ставится a: a la una — «в час», a las dos — «в два». Артикль согласуется так же, как в конструкции с ser: la при часе, las при остальных часах.",
+              "Вопрос «во сколько?» — ¿A qué hora…? Ответ: A las ocho. Слово «время» в вопросе не повторяется.",
+              "Предлог a сохраняется и при минутах: a las ocho y media, a las dos menos cuarto."
+            ],
+            "examples": [
+              {
+                "en": "La reunión es a las dos.",
+                "ru": "Встреча в два часа.",
+                "explanation": "a las + число часов для указания момента."
+              },
+              {
+                "en": "¿A qué hora empieza la clase? — A la una.",
+                "ru": "Во сколько начинается урок? — В час.",
+                "explanation": "a la una, потому что один час."
+              },
+              {
+                "en": "El tren sale a las siete y cuarto.",
+                "ru": "Поезд отправляется в четверть восьмого.",
+                "explanation": "a las + часы + y cuarto."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Вопрос",
+                "Ответ",
+                "Правило"
+              ],
+              "rows": [
+                [
+                  "¿A qué hora?",
+                  "A la una",
+                  "один час → a la"
+                ],
+                [
+                  "¿A qué hora?",
+                  "A las tres",
+                  "другие часы → a las"
+                ],
+                [
+                  "¿A qué hora?",
+                  "A las nueve y media",
+                  "минуты добавляются после часов"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Дни недели: el lunes и los lunes",
+            "paragraphs": [
+              "Дни недели в испанском пишутся со строчной буквы: lunes, martes, miércoles, jueves, viernes, sábado, domingo. Названия месяцев тоже со строчной: enero, febrero, mayo, diciembre.",
+              "Конкретный день с предлогом: el lunes — «в понедельник» (один конкретный понедельник). Регулярное повторение: los lunes — «по понедельникам». Форма артикля меняется: el для одного дня, los для повторяющихся.",
+              "В испанском неделя в календаре обычно начинается с понедельника (lunes), а не с воскресенья, хотя в некоторых странах календари печатают с domingo. Для A1 достаточно знать порядок: lunes, martes, miércoles, jueves, viernes, sábado, domingo."
+            ],
+            "examples": [
+              {
+                "en": "El lunes tengo una cita.",
+                "ru": "В понедельник у меня встреча.",
+                "explanation": "el lunes — один конкретный понедельник."
+              },
+              {
+                "en": "Los lunes hay clase de español.",
+                "ru": "По понедельникам есть урок испанского.",
+                "explanation": "los lunes — регулярно каждый понедельник."
+              },
+              {
+                "en": "El sábado y el domingo no trabajo.",
+                "ru": "В субботу и воскресенье я не работаю.",
+                "explanation": "каждый день получает свой артикль el."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Значение",
+                "Форма",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "один конкретный день",
+                  "el + день",
+                  "el martes — во вторник"
+                ],
+                [
+                  "регулярно",
+                  "los + день",
+                  "los martes — по вторникам"
+                ],
+                [
+                  "дни недели",
+                  "lunes…domingo",
+                  "пишутся со строчной"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Даты: el tres de mayo",
+            "paragraphs": [
+              "Дата строится по модели: день (числительное) + de + месяц: el tres de mayo — «третье мая». Перед датой ставится артикль el, если дата является частью предложения с указанием события.",
+              "Первое число месяца — el uno de mayo (в некоторых регионах говорят el primero de mayo, особенно в Латинской Америке; оба варианта понятны, primero — порядковое числительное). Остальные дни — количественные числительные: el dos, el tres, el cuatro…",
+              "Вопрос о дате: ¿Qué fecha es hoy? или ¿A qué estamos? Ответ: Es el tres de mayo / Estamos a tres de mayo. Для A1 достаточно первой модели.",
+              "Год добавляется через de: el tres de mayo de dos mil veinte. На письме год обычно пишется цифрами: el 3 de mayo de 2020."
+            ],
+            "examples": [
+              {
+                "en": "La reunión es el tres de mayo.",
+                "ru": "Встреча третьего мая.",
+                "explanation": "день + de + месяц, артикль el перед датой."
+              },
+              {
+                "en": "Mi cumpleaños es el uno de enero.",
+                "ru": "Мой день рождения первого января.",
+                "explanation": "первое число — el uno de enero."
+              },
+              {
+                "en": "Hoy es el quince de septiembre.",
+                "ru": "Сегодня пятнадцатое сентября.",
+                "explanation": "день 15 + de + septiembre."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Дата",
+                "Испанская форма",
+                "Замечание"
+              ],
+              "rows": [
+                [
+                  "1 мая",
+                  "el uno de mayo",
+                  "также el primero de mayo"
+                ],
+                [
+                  "3 мая",
+                  "el tres de mayo",
+                  "количественное числительное"
+                ],
+                [
+                  "15 сентября",
+                  "el quince de septiembre",
+                  "месяц со строчной"
+                ],
+                [
+                  "31 декабря",
+                  "el treinta y uno de diciembre",
+                  "составное числительное"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Предлоги en и por для месяцев и частей суток",
+            "paragraphs": [
+              "Для месяца используется en: en mayo — «в мае». Для части суток — por la mañana («утром»), por la tarde («днём/после обеда»), por la noche («вечером/ночью»). Это устойчивые сочетания с артиклем la.",
+              "En также используется с частями суток в значении «в течение»: en la mañana (чаще в Латинской Америке), en la noche. В Испании норма — por la mañana / por la tarde / por la noche; в Латинской Америке возможны оба варианта, но por остаётся понятным везде.",
+              "Сезоны: en verano, en invierno, en primavera, en otoño — «летом, зимой, весной, осенью». Слово «год»: en 2020 — «в 2020 году».",
+              "Нельзя путать en mayo («в мае») с el mayo (такой формы нет) и por mayo (означало бы «около/через май», не для точного указания месяца)."
+            ],
+            "examples": [
+              {
+                "en": "En mayo hay muchas flores.",
+                "ru": "В мае много цветов.",
+                "explanation": "en + месяц."
+              },
+              {
+                "en": "Por la mañana tomo café.",
+                "ru": "Утром я пью кофе.",
+                "explanation": "por la mañana — устойчивое сочетание."
+              },
+              {
+                "en": "En invierno hace frío.",
+                "ru": "Зимой холодно.",
+                "explanation": "en + сезон."
+              },
+              {
+                "en": "La clase es por la tarde.",
+                "ru": "Урок после обеда.",
+                "explanation": "por la tarde — часть суток."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Что указываем",
+                "Предлог",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "месяц",
+                  "en",
+                  "en mayo — в мае"
+                ],
+                [
+                  "часть суток (Испания)",
+                  "por",
+                  "por la mañana — утром"
+                ],
+                [
+                  "часть суток (Лат. Америка)",
+                  "en/por",
+                  "en la mañana / por la mañana"
+                ],
+                [
+                  "сезон",
+                  "en",
+                  "en verano — летом"
+                ],
+                [
+                  "год",
+                  "en",
+                  "en 2020 — в 2020 году"
+                ]
+              ]
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Son la una.",
+            "right": "Es la una.",
+            "explanation": "С одним часом глагол ser стоит в единственном числе: es la una. Форма son la una невозможна."
+          },
+          {
+            "wrong": "Voy a la una a la reunión el tres mayo.",
+            "right": "Voy a la reunión a la una el tres de mayo.",
+            "explanation": "В дате обязателен предлог de между днём и месяцем: el tres de mayo. Кроме того, порядок «a la una» (время) и «el tres de mayo» (дата) естественнее ставить после события."
+          },
+          {
+            "wrong": "Los lunes trabajo en mayo los lunes.",
+            "right": "Los lunes trabajo en mayo.",
+            "explanation": "Не нужно повторять los lunes дважды; достаточно одного указания регулярности. En mayo указывает месяц, los lunes — регулярный день."
+          }
+        ],
+        "recap": [
+          "С одним часом: es la una; с остальными: son las dos, son las doce.",
+          "Минуты: y cuarto, y media, menos cuarto.",
+          "«В час» — a la una, «в два» — a las dos.",
+          "Конкретный день — el lunes; регулярно — los lunes.",
+          "Дата: el + число + de + месяц; месяцы и дни со строчной.",
+          "Месяц и сезон — en; часть суток — por la mañana / por la tarde / por la noche (в Испании)."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Nikita, ¿puedes escribir aquí la hora de salida y la próxima estación?",
+        "translation": "Никита, можешь написать здесь время выхода и следующую станцию?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a1-v2-079-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Инес письменное подтверждение времени выхода (6:30) и того, что следующая станция — Кадис.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí. Salida: a las seis y media. Próxima estación: Cádiz.",
+              "translation": "Да. Выход: в половине седьмого. Следующая станция: Кадис.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Gracias. Confirmado.",
+                  "translation": "Спасибо. Подтверждено."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Claro. Salimos a las 6:30. La próxima estación es Cádiz.",
+              "translation": "Конечно. Мы вышли в 6:30. Следующая станция — Кадис.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto, gracias.",
+                  "translation": "Отлично, спасибо."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias. Hasta luego.",
+              "translation": "Спасибо. До встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias. Hasta luego.",
+                  "translation": "Спасибо. До встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Никита, можешь написать здесь время выхода и следующую станцию?",
+        "Никита, можешь написать здесь время выхода и следующую станцию?"
+      ],
+      "replies": [
+        {
+          "text": "Sí. Salida: a las seis y media. Próxima estación: Cádiz.",
+          "translation": "Да. Выход: в половине седьмого. Следующая станция: Кадис."
+        },
+        {
+          "text": "Claro. Salimos a las 6:30. La próxima estación es Cádiz.",
+          "translation": "Конечно. Мы вышли в 6:30. Следующая станция — Кадис."
+        }
+      ],
+      "patterns": [
+        "Sí. Salida: a las seis y media. Próxima estación: Cádiz.",
+        "Claro. Salimos a las 6:30. La próxima estación es Cádiz.",
+        "Salimos temprano, ¿verdad?",
+        "Sí, pero necesito la hora exacta. ¿A las siete?",
+        "No, a las seis y media. La maleta ya está abajo.",
+        "Yo llevo la mochila. ¿Está libre la playa por la mañana?",
+        "Sí, la playa está libre. El mar está tranquilo.",
+        "Y la montaña también. Podemos hacer una foto.",
+        "Buena idea. ¿El desayuno incluido es a las siete?",
+        "Sí, el desayuno incluido es a las siete. Aquí está mi teléfono.",
+        "Gracias. Si nos retrasamos, llamamos.",
+        "Perfecto. Entonces, salida a las seis y media.",
+        "Todavía no es Cádiz. La próxima estación es Cádiz.",
+        "Espero. Y salimos temprano, a las seis y media.",
+        "Sí. Llevamos la maleta y la mochila.",
+        "En el cuaderno escribo: playa, mar, montaña, foto.",
+        "Bien. Y el desayuno incluido estaba a las siete.",
+        "Sí. Y la mesa del desayuno estaba libre.",
+        "Perfecto. Aquí está mi teléfono, por si acaso.",
+        "Y la próxima estación es Cádiz."
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+import{read,write}from'./english-intensive-data.mjs';
+const normalize=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\([^)]*\)|\[[^\]]*\]/g,'').replace(/^(?:a|an|the|to) /,'').replace(/[.!?]+$/,'').trim();
+const supplements='spell|произносить или писать слово по буквам;sign|подписывать;line|очередь;next|следующий;still|всё ещё;almost|почти;through|через, сквозь;fill|заполнять;check|проверять;hold|держать;turn|поворачивать;follow|следовать за;point|указывать;show|показывать;explain|объяснять;mean|означать'.split(';').map(s=>{const[title,meaning]=s.split('|');return{title,meaning};});
+const known=new Set();
+for(const level of ['a1','a2','b1']){const dir='content/editorial/en-'+level+'-v3/',words=read(dir+'vocabulary.json'),groups=read(dir+'groups.json'),seen=new Set();
+ for(const w of words){const title=normalize(w.title),pair=title+'\0'+w.meaning;w.novel=!known.has(title)&&!seen.has(pair);seen.add(pair);if(level==='a1'&&/^(i|you|he|she|it|we|they|me|him|her|us|them|my|your|his|our|their|mine|yours|hers|ours|theirs)$/i.test(title)){w.novel=false;w.reviewReason='Уже изучается как грамматика в предыдущих сценах.';}}
+ const byKey=new Map(words.map(w=>[w.key,w]));let nextSupplement=1;
+ for(const g of groups){g.newVocabulary=g.words.filter(k=>byKey.get(k).novel);if(level==='a1')while(g.newVocabulary.length<10){let candidate;while(!candidate&&nextSupplement<=supplements.length){const c=supplements[nextSupplement-1],key='a1.x01.'+String(nextSupplement++).padStart(2,'0');if(!words.some(w=>normalize(w.title)===c.title))candidate={...c,key,kind:'word',source:g.sources[0],novel:true,origin:'functional-supplement'};}if(!candidate)throw Error('Not enough meaningful A1 vocabulary');words.push(candidate);byKey.set(candidate.key,candidate);g.words.push(candidate.key);g.newVocabulary.push(candidate.key);}}
+ for(const g of groups)while(g.words.filter(k=>byKey.get(k).novel).length<10){const donor=groups.filter(d=>d.words.filter(k=>byKey.get(k).novel).length>10).sort((a,b)=>(a.sectionIndex===g.sectionIndex?0:100)+Math.abs(a.number-g.number)-(b.sectionIndex===g.sectionIndex?0:100)-Math.abs(b.number-g.number))[0];if(!donor)throw Error('Minimum is impossible in '+level);const key=donor.words.filter(k=>byKey.get(k).novel).at(-1);donor.words.splice(donor.words.indexOf(key),1);g.words.push(key);}
+ for(const g of groups){g.newVocabulary=g.words.filter(k=>byKey.get(k).novel);g.reviewVocabulary=g.words.filter(k=>!byKey.get(k).novel);}
+ write(dir+'vocabulary.json',words);write(dir+'groups.json',groups);console.log(level,words.length,'positions',words.filter(w=>w.novel).length,'new active units; min',Math.min(...groups.map(g=>g.newVocabulary.length)));
+ for(const w of words)known.add(normalize(w.title));
+}

@@ -10,6 +10,8 @@ const tabs = [
   ['overview', 'Обзор', '/admin'],
   ['lessons', 'Уроки', '/admin/lessons'],
   ['students', 'Ученики', '/admin/students'],
+  ['campaigns', 'Рассылки', '/admin/campaigns'],
+  ['support', 'Обращения', '/admin/support'],
 ] as const;
 export function ReportHeader({ active }: { active: string }) {
   const search = useSearchParams(),

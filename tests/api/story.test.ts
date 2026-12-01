@@ -1,3 +1,8 @@
+import { registrationConsents } from '../registration-consents';
+import { readFileSync } from 'node:fs';
+import { PlayablePackage } from '../../packages/shared/src/content';
+import { initialState } from '../../packages/shared/src/engine';
+import { CourseResponse, TheoryResponse } from '../../packages/shared/src/courses';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -10,6 +15,7 @@ let server: Server;
 let db: PrismaClient;
 const schema = 'langplot_story_' + randomUUID().replaceAll('-', '');
 async function request(route: string, method = 'GET', data?: unknown, cookie = '') {
+  if (['/session/register','/session/owner'].includes(route) && data && typeof data==='object') data={...registrationConsents,...data};
   const response = await fetch(base + route, {
     method,
     headers: {
@@ -60,6 +66,48 @@ afterAll(async () => {
   }
 });
 describe('Story and prologue API', () => {
+  it('lists Spanish in the catalog and starts all three Spanish courses with translated theory', async () => {
+    const registered = await request('/session/register', 'POST', {
+      name: 'Испанские курсы',
+      email: 'spanish-course@api.invalid',
+      password: 'Course!42',
+    });
+    expect(registered.status).toBe(200);
+    const cookie = registered.headers.get('set-cookie')!.split(';')[0]!;
+    const call = (route: string, method = 'GET', data?: unknown) =>
+      request(route, method, data, cookie);
+    expect(
+      (await call('/catalog')).data.worlds.map((w: { language: string }) => w.language),
+    ).toEqual(['en', 'de', 'es']);
+    expect((await call('/my-courses', 'POST', { language: 'es', level: 'A1' })).status).toBe(200);
+    for (const [level, count] of [
+      ['a1', 152],
+      ['a2', 160],
+      ['b1', 180],
+    ] as const) {
+      const course = CourseResponse.parse((await call('/courses/es/' + level)).data);
+      expect(course.lessons).toHaveLength(count);
+      expect(course.lessons[0]).toMatchObject({ locked: false, theoryOpen: true });
+      const slug = 'es-' + level + '-001';
+      const theory = TheoryResponse.parse((await call('/lessons/' + slug + '/theory')).data);
+      expect(theory.language).toBe('es');
+      expect(theory.grammarGuides[0]!.sections.length).toBeGreaterThan(3);
+      const play = (await call('/lessons/' + slug + '/plays', 'POST', {})).data.play;
+      const advanced = await call('/plays/' + play.id + '/actions', 'POST', {
+        requestId: randomUUID(),
+        revision: play.revision,
+        choiceId: play.view.choices[0].id,
+      });
+      expect(advanced.status).toBe(200);
+      expect(advanced.data.play.language).toBe('es');
+      expect(advanced.data.play.view.translation).toMatch(/[а-яё]/i);
+      expect(advanced.data.play.view.speech).toMatch(
+        new RegExp('^/assets/voices/es-' + level + '(?:-gemini)?/'),
+      );
+      expect((await call('/plays/' + play.id + '/story')).status).toBe(200);
+      expect((await call('/lessons/es-' + level + '-002/plays', 'POST', {})).status).toBe(403);
+    }
+  });
   it('saves the illustrated prologue separately and projects only owned observed story', async () => {
     const credentials = { email: 'story-reader@api.invalid', password: 'Ab12!x' };
     const registered = await request(
@@ -78,7 +126,7 @@ describe('Story and prologue API', () => {
     const call = (route: string, method = 'GET', data?: unknown) =>
       request(route, method, data, own);
     expect((await request('/courses/en/A2/story', 'GET', undefined, '')).status).toBe(401);
-    expect((await call('/courses/de/A2/story')).status).toBe(404);
+    expect((await call('/courses/de/A2/story')).status).toBe(200);
     const empty = StoryResponse.parse((await call('/courses/en/A2/story')).data);
     expect(empty.current).toBeNull();
     expect(empty.chapters).toEqual([]);
@@ -163,5 +211,145 @@ describe('Story and prologue API', () => {
     const after = await request(route + '/prologue', 'GET', undefined, extract(login.headers));
     expect(after.data.progress.completed).toBe(true); // Guest cannot reset an already read introduction.
     expect(await db.courseOnboarding.count({ where: { userId: registered.data.user.id } })).toBe(1);
+  });
+  it('opens A1 and B1 independently and imports the completed A2 outcome into B1', async () => {
+    const registered = await request(
+      '/session/register',
+      'POST',
+      {
+        name: 'Проверка новых курсов',
+        email: 'english-companion@example.test',
+        password: 'Course!42',
+      },
+      '',
+    );
+    expect(registered.status).toBe(200);
+    const session = registered.headers.get('set-cookie')!.split(';')[0]!;
+    const call = (route: string, method = 'GET', data?: unknown) =>
+      request(route, method, data, session);
+    for (const [level, size] of [
+      ['a1', 216],
+      ['b1', 288],
+    ] as const) {
+      const catalog = CourseResponse.parse((await call('/courses/en/' + level)).data);
+      expect(catalog.lessons).toHaveLength(size);
+      expect(catalog.lessons[0]).toMatchObject({ locked: false, theoryOpen: true });
+      expect(catalog.lessons[1]).toMatchObject({ locked: true });
+      const theory = TheoryResponse.parse((await call('/lessons/' + level + '-001/theory')).data);
+      expect(theory.grammarGuides[0]?.sections.some((section) => section.table)).toBe(true);
+      expect((await call('/lessons/' + level + '-002/plays', 'POST', {})).status).toBe(403);
+      expect((await call('/courses/en/' + level + '/story')).status).toBe(200);
+    }
+    const a1 = await call('/lessons/a1-001/plays', 'POST', {});
+    const line = await call('/plays/' + a1.data.play.id + '/actions', 'POST', {
+      requestId: randomUUID(),
+      revision: a1.data.play.revision,
+      choiceId: 'next-arrival',
+    });
+    expect(line.data.play.view.speech).toMatch(/^\/assets\/voices\/en-a1\//);
+    expect(line.data.play.view.translation).toBe('Здравствуйте.');
+
+    const finale = PlayablePackage.parse(
+      JSON.parse(readFileSync('content/lessons/episode-90.json', 'utf8')),
+    );
+    const version = await db.contentVersion.upsert({
+      where: {
+        packageId_version: { packageId: finale.manifest.id, version: finale.manifest.version },
+      },
+      update: {},
+      create: {
+        packageId: finale.manifest.id,
+        version: finale.manifest.version,
+        language: 'en',
+        level: 'A2',
+        data: JSON.parse(JSON.stringify(finale)),
+      },
+    });
+    await db.playthrough.create({
+      data: {
+        userId: registered.data.user.id,
+        contentVersionId: version.id,
+        language: 'en',
+        state: {
+          ...initialState(finale),
+          sceneId: 'end',
+          flags: {
+            'owen.alive': false,
+            'e21.a': false,
+            'e24.a': true,
+            'ending.h': false,
+            'story.route-f': true,
+            'e90.a': true,
+          },
+        },
+      },
+    });
+    const b1 = await call('/lessons/b1-001/plays', 'POST', {});
+    expect(b1.status).toBe(200);
+    expect(b1.data.play.state.flags).toMatchObject({
+      'a2.owen-alive': false,
+      'a2.owen-injured': false,
+      'a2.copy': true,
+      'a2.ada': false,
+      'a2.families': true,
+      'a2.public': false,
+      'a2.nickname': true,
+    });
+    expect((await call('/plays/' + b1.data.play.id + '/story')).status).toBe(200);
+  });
+  it('opens German courses with complete theory and translated German dialogue', async () => {
+    const { independentExample } = await import('../../apps/api/src/language-support.js');
+    expect(independentExample('wild', 'дикий', 'de', 'A2')).not.toBe(
+      independentExample('wild', 'дикий', 'en', 'A2'),
+    );
+    const registered = await request('/session/register', 'POST', {
+      name: 'Немецкие курсы',
+      email: 'german-courses@api.invalid',
+      password: 'Course!42',
+    });
+    const cookie = registered.headers.get('set-cookie')!.split(';')[0]!;
+    const call = (route: string, method = 'GET', data?: unknown) =>
+      request(route, method, data, cookie);
+    for (const [level, count] of [
+      ['a1', 95],
+      ['a2', 121],
+      ['b1', 135],
+    ] as const) {
+      const course = CourseResponse.parse((await call('/courses/de/' + level)).data);
+      expect(course.lessons).toHaveLength(count);
+      expect(course.lessons[0]).toMatchObject({ locked: false, theoryOpen: true });
+      const slug = 'de-' + level + '-v3-001';
+      const theory = TheoryResponse.parse((await call('/lessons/' + slug + '/theory')).data);
+      expect(theory.language).toBe('de');
+      expect(theory.grammarGuides[0]!.sections.length).toBeGreaterThan(3);
+      expect(theory.topics?.vocabulary.length).toBeGreaterThan(0);
+      const play = (await call('/lessons/' + slug + '/plays', 'POST', {})).data.play;
+      let next = await call('/plays/' + play.id + '/actions', 'POST', {
+        requestId: randomUUID(),
+        revision: play.revision,
+        choiceId: play.view.choices[0].id,
+      });
+      expect(next.status).toBe(200);
+      const pkg = PlayablePackage.parse(
+        JSON.parse(readFileSync('content/lessons/' + slug + '.json', 'utf8')),
+      );
+      for (let i = 0; next.data.play.view.layout !== 'line' && i < 12; i++) {
+        const p = next.data.play,
+          s = pkg.scenes.find((s) => s.id === p.state.sceneId)!;
+        next = await call('/plays/' + p.id + '/actions', 'POST', {
+          requestId: randomUUID(),
+          revision: p.revision,
+          choiceId: s.exercise?.correct ?? p.view.choices[0].id,
+        });
+        expect(next.status).toBe(200);
+      }
+      expect(next.data.play.view.translation).toMatch(/[а-яё]/i);
+      expect(next.data.play.view.speech).toMatch(
+        new RegExp('^/assets/voices/de-' + level + '(?:-gemini)?/'),
+      );
+      expect((await call('/plays/' + play.id + '/story')).status).toBe(200);
+      const nextSlug = 'de-' + level + '-v3-002';
+      expect((await call('/lessons/' + nextSlug + '/plays', 'POST', {})).status).toBe(403);
+    }
   });
 });

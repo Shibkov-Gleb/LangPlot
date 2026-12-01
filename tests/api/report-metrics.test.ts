@@ -5,7 +5,7 @@ let measure: typeof import('../../apps/api/src/report-service.js').measure;
 beforeAll(async () => {
   process.loadEnvFile('.env');
   ({ measure } = await import('../../apps/api/src/report-service.js'));
-});
+}, 30000); // Loading the complete six-course catalog is part of this import.
 const now = new Date('2026-11-10T21:05:00Z');
 function visitor(age: number, finish: number | null, payment: number | null): CohortPerson {
   const at = new Date(now.getTime() - age * DAY),

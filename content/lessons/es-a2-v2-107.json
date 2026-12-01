@@ -1,0 +1,2589 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-107",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Опись перед передачей",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 107"
+  },
+  "entrySceneId": "u137-arrival",
+  "resources": [
+    {
+      "id": "setting-137",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-af52d1190286348b5ffc03cd",
+      "path": "assets/voices/es-a2-gemini/cd2d1d50fb4f1b99715e65cf.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-07b35f62796ccc7ade5106cb",
+      "path": "assets/voices/es-a2-gemini/f0bcaad3b66d4945d2b62a42.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mateo",
+      "path": "assets/spanish-v2/portrait-mateo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-ec7b196611e41688f67fafbf",
+      "path": "assets/voices/es-a2-gemini/ce1167173ef7177b6b4439ee.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-lucia",
+      "path": "assets/spanish-v2/portrait-lucia.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    },
+    {
+      "id": "lucia",
+      "name": "Лусия",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g17",
+      "description": "Lo/la/los/las как прямое дополнение"
+    },
+    {
+      "id": "es.a2.v36.01",
+      "description": "el sello"
+    },
+    {
+      "id": "es.a2.v36.02",
+      "description": "el sobre"
+    },
+    {
+      "id": "es.a2.v36.03",
+      "description": "la postal"
+    },
+    {
+      "id": "es.a2.v36.04",
+      "description": "el paquete postal"
+    },
+    {
+      "id": "es.a2.v36.05",
+      "description": "la dirección del destinatario"
+    },
+    {
+      "id": "es.a2.v36.06",
+      "description": "el remitente"
+    },
+    {
+      "id": "es.a2.v36.07",
+      "description": "el destinatario"
+    },
+    {
+      "id": "es.a2.v36.08",
+      "description": "el código de envío"
+    },
+    {
+      "id": "es.a2.v36.09",
+      "description": "el certificado"
+    },
+    {
+      "id": "es.a2.g17-q68fedcf9",
+      "description": "Lo/la/los/las как прямое дополнение"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u137-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Принимающая сторона сверяет список найденного. Никита читает номера, Инес показывает предметы, Матео подтверждает состояние при подъёме. Ни один человек не заменяет всех свидетелей сразу.",
+      "resourceId": "setting-137",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u137-next-arrival",
+          "label": "Далее",
+          "target": "u137-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u137-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-137",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u137-memory-known-0",
+          "label": "Продолжить",
+          "target": "u137-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-136",
+            "equals": true
+          }
+        },
+        {
+          "id": "u137-memory-known-1",
+          "label": "Продолжить",
+          "target": "u137-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-136",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u137-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-137",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u137-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u137-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-136",
+            "equals": true
+          }
+        },
+        {
+          "id": "u137-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u137-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-136",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u137-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Le envío la foto de la mesa.».",
+      "resourceId": "setting-137",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u137-next-memory-a",
+          "label": "Далее",
+          "target": "u137-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u137-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Prefiero llamarlo.».",
+      "resourceId": "setting-137",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u137-next-memory-b",
+          "label": "Далее",
+          "target": "u137-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u137-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-137",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u137-next-memory-neutral",
+          "label": "Далее",
+          "target": "u137-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u137-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Lista de entrega / Números de objetos",
+      "resourceId": "setting-137",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u137-next-artifact",
+          "label": "Далее",
+          "target": "practice-137-es-a2-v36-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-af52d1190286348b5ffc03cd"
+    },
+    {
+      "id": "u137-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Матео как непосредственный участник, а не любой член команды.",
+      "resourceId": "setting-137",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u137-next-meaning-check",
+          "label": "Далее",
+          "target": "u137-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u137-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-137",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u137-decision-0",
+          "label": "Quiero leer cada número.",
+          "target": "u137-answer-0",
+          "setFlags": {
+            "es.a2.choice-137": true
+          },
+          "journalEntry": "Пропуск обнаруживается до подписи."
+        },
+        {
+          "id": "u137-decision-1",
+          "label": "Quiero comparar el total primero.",
+          "target": "u137-answer-1",
+          "setFlags": {
+            "es.a2.choice-137": false
+          },
+          "journalEntry": "Индивидуальная проверка всё равно проходит."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u137-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Te sigo.",
+      "resourceId": "setting-137",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u137-next-answer-0",
+          "label": "Далее",
+          "target": "u137-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-07b35f62796ccc7ade5106cb"
+    },
+    {
+      "id": "u137-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Пропуск обнаруживается до подписи.",
+      "resourceId": "setting-137",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u137-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u137-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Después vamos uno por uno.",
+      "resourceId": "setting-137",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u137-next-answer-1",
+          "label": "Далее",
+          "target": "u137-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-ec7b196611e41688f67fafbf"
+    },
+    {
+      "id": "u137-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Индивидуальная проверка всё равно проходит.",
+      "resourceId": "setting-137",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u137-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u137-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aquí está la lista de entrega. La tengo delante.",
+      "speakerId": "nikita",
+      "resourceId": "setting-137",
+      "marks": [
+        {
+          "text": "La tengo",
+          "note": "es.a2.g17"
+        }
+      ],
+      "introduces": [
+        "es.a2.g17"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u137-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien. Los números de los objetos los comprobamos juntos, sin prisa.",
+      "speakerId": "ines",
+      "resourceId": "setting-137",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u137-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yo vi la caja al salir del agua. Estaba junto a la escalera del muelle.",
+      "speakerId": "mateo",
+      "resourceId": "setting-137",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u137-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la postal dentro.",
+      "speakerId": "lucia",
+      "resourceId": "setting-137",
+      "marks": [
+        {
+          "text": "sello",
+          "note": "es.a2.v36.01"
+        },
+        {
+          "text": "sobre",
+          "note": "es.a2.v36.02"
+        },
+        {
+          "text": "postal",
+          "note": "es.a2.v36.03"
+        }
+      ],
+      "introduces": [
+        "es.a2.v36.01",
+        "es.a2.v36.02",
+        "es.a2.v36.03"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "u137-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Espera, ¿el sello va en el sobre o en la postal?",
+      "speakerId": "nikita",
+      "resourceId": "setting-137",
+      "marks": [
+        {
+          "text": "sello",
+          "note": "es.a2.v36.01"
+        },
+        {
+          "text": "sobre",
+          "note": "es.a2.v36.02"
+        },
+        {
+          "text": "postal",
+          "note": "es.a2.v36.03"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u137-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "En el sobre, como siempre. La postal va dentro, con la dirección del destinatario escrita a mano.",
+      "speakerId": "lucia",
+      "resourceId": "setting-137",
+      "marks": [
+        {
+          "text": "dirección del destinatario",
+          "note": "es.a2.v36.05"
+        },
+        {
+          "text": "destinatario",
+          "note": "es.a2.v36.07"
+        },
+        {
+          "text": "sobre",
+          "note": "es.a2.v36.02"
+        },
+        {
+          "text": "postal",
+          "note": "es.a2.v36.03"
+        }
+      ],
+      "introduces": [
+        "es.a2.v36.05",
+        "es.a2.v36.07"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "u137-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Y el remitente, ¿está claro? A veces la tinta se corre con la humedad.",
+      "speakerId": "ines",
+      "resourceId": "setting-137",
+      "marks": [
+        {
+          "text": "remitente",
+          "note": "es.a2.v36.06"
+        }
+      ],
+      "introduces": [
+        "es.a2.v36.06"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u137-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, el remitente es la familia. El destinatario es el museo, pero el paquete postal aún no se ha enviado.",
+      "speakerId": "lucia",
+      "resourceId": "setting-137",
+      "marks": [
+        {
+          "text": "paquete postal",
+          "note": "es.a2.v36.04"
+        },
+        {
+          "text": "postal",
+          "note": "es.a2.v36.03"
+        },
+        {
+          "text": "remitente",
+          "note": "es.a2.v36.06"
+        },
+        {
+          "text": "destinatario",
+          "note": "es.a2.v36.07"
+        }
+      ],
+      "introduces": [
+        "es.a2.v36.04"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "u137-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y el código de envío? Lo necesitamos para el certificado de la entrega.",
+      "speakerId": "mateo",
+      "resourceId": "setting-137",
+      "marks": [
+        {
+          "text": "código de envío",
+          "note": "es.a2.v36.08"
+        },
+        {
+          "text": "certificado",
+          "note": "es.a2.v36.09"
+        }
+      ],
+      "introduces": [
+        "es.a2.v36.08",
+        "es.a2.v36.09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u137-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "El código está en la esquina. Lo leo en voz alta: dos, cuatro, siete, uno.",
+      "speakerId": "nikita",
+      "resourceId": "setting-137",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u137-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto. Y este certificado confirma que la caja estaba cerrada cuando la sacaron.",
+      "speakerId": "ines",
+      "resourceId": "setting-137",
+      "marks": [
+        {
+          "text": "certificado",
+          "note": "es.a2.v36.09"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u137-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yo la vi cerrada. La saqué del agua y la dejé en la escalera.",
+      "speakerId": "mateo",
+      "resourceId": "setting-137",
+      "marks": [
+        {
+          "text": "la vi",
+          "note": "es.a2.g17"
+        }
+      ],
+      "introduces": [
+        "es.a2.g17"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u137-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces el certificado lo firmamos los tres: tú como testigo, Inés como re restauradora y yo como propietaria.",
+      "speakerId": "lucia",
+      "resourceId": "setting-137",
+      "marks": [
+        {
+          "text": "certificado",
+          "note": "es.a2.v36.09"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "u137-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "De acuerdo. La caja la tengo aquí, pero no la abrimos hasta que llegue el destinatario.",
+      "speakerId": "nikita",
+      "resourceId": "setting-137",
+      "marks": [
+        {
+          "text": "destinatario",
+          "note": "es.a2.v36.07"
+        },
+        {
+          "text": "la tengo",
+          "note": "es.a2.g17"
+        }
+      ],
+      "introduces": [
+        "es.a2.g17"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u137-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien. Así los números coinciden y nadie toca lo que no debe.",
+      "speakerId": "ines",
+      "resourceId": "setting-137",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u137-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Aquí están las copias. Cada una lleva el ____ de la casa y el sobre con la postal dentro.",
+      "resourceId": "setting-137",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.01"
+      ],
+      "support": {
+        "model": "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la postal dentro.",
+        "translation": "Вот копии. На каждой стоит печать дома и конверт с открыткой внутри.",
+        "explanation": "почтовая марка"
+      },
+      "id": "practice-137-es-a2-v36-01-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.01",
+        "correct": "option-0",
+        "feedback": "почтовая марка",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "postal",
+          "target": "practice-137-es-a2-v36-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Aquí están las copias. Cada una lleva el ____ de la casa y el sobre con la postal dentro.",
+      "resourceId": "setting-137",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.01"
+      ],
+      "support": {
+        "model": "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la postal dentro.",
+        "translation": "Вот копии. На каждой стоит печать дома и конверт с открыткой внутри.",
+        "explanation": "почтовая марка"
+      },
+      "id": "practice-137-es-a2-v36-01-recall",
+      "caption": "Восстановите выражение: «почтовая марка»",
+      "exercise": {
+        "skill": "es.a2.v36.01",
+        "correct": "option-0",
+        "feedback": "почтовая марка",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "postal",
+          "target": "practice-137-es-a2-v36-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Aquí están las copias. Cada una lleva el sello de la casa y el ____ con la postal dentro.",
+      "resourceId": "setting-137",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.02"
+      ],
+      "support": {
+        "model": "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la postal dentro.",
+        "translation": "Вот копии. На каждой стоит печать дома и конверт с открыткой внутри.",
+        "explanation": "конверт"
+      },
+      "id": "practice-137-es-a2-v36-02-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.02",
+        "correct": "option-0",
+        "feedback": "конверт",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "postal",
+          "target": "practice-137-es-a2-v36-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Aquí están las copias. Cada una lleva el sello de la casa y el ____ con la postal dentro.",
+      "resourceId": "setting-137",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.02"
+      ],
+      "support": {
+        "model": "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la postal dentro.",
+        "translation": "Вот копии. На каждой стоит печать дома и конверт с открыткой внутри.",
+        "explanation": "конверт"
+      },
+      "id": "practice-137-es-a2-v36-02-recall",
+      "caption": "Восстановите выражение: «конверт»",
+      "exercise": {
+        "skill": "es.a2.v36.02",
+        "correct": "option-0",
+        "feedback": "конверт",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "postal",
+          "target": "practice-137-es-a2-v36-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-03-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la ____ dentro.",
+      "resourceId": "setting-137",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.03"
+      ],
+      "support": {
+        "model": "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la postal dentro.",
+        "translation": "Вот копии. На каждой стоит печать дома и конверт с открыткой внутри.",
+        "explanation": "открытка"
+      },
+      "id": "practice-137-es-a2-v36-03-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.03",
+        "correct": "option-0",
+        "feedback": "открытка",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "postal",
+          "target": "practice-137-es-a2-v36-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la ____ dentro.",
+      "resourceId": "setting-137",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.03"
+      ],
+      "support": {
+        "model": "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la postal dentro.",
+        "translation": "Вот копии. На каждой стоит печать дома и конверт с открыткой внутри.",
+        "explanation": "открытка"
+      },
+      "id": "practice-137-es-a2-v36-03-recall",
+      "caption": "Восстановите выражение: «открытка»",
+      "exercise": {
+        "skill": "es.a2.v36.03",
+        "correct": "option-0",
+        "feedback": "открытка",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "postal",
+          "target": "practice-137-es-a2-v36-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-03-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "En el sobre, como siempre. La postal va dentro, con la ____ escrita a mano.",
+      "resourceId": "setting-137",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.05"
+      ],
+      "support": {
+        "model": "En el sobre, como siempre. La postal va dentro, con la dirección del destinatario escrita a mano.",
+        "translation": "На конверте, как всегда. Открытка внутри, адрес получателя написан от руки.",
+        "explanation": "адрес получателя"
+      },
+      "id": "practice-137-es-a2-v36-05-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.05",
+        "correct": "option-0",
+        "feedback": "адрес получателя",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "dirección del destinatario",
+          "target": "practice-137-es-a2-v36-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-05-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "En el sobre, como siempre. La postal va dentro, con la ____ escrita a mano.",
+      "resourceId": "setting-137",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.05"
+      ],
+      "support": {
+        "model": "En el sobre, como siempre. La postal va dentro, con la dirección del destinatario escrita a mano.",
+        "translation": "На конверте, как всегда. Открытка внутри, адрес получателя написан от руки.",
+        "explanation": "адрес получателя"
+      },
+      "id": "practice-137-es-a2-v36-05-recall",
+      "caption": "Восстановите выражение: «адрес получателя»",
+      "exercise": {
+        "skill": "es.a2.v36.05",
+        "correct": "option-0",
+        "feedback": "адрес получателя",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "dirección del destinatario",
+          "target": "practice-137-es-a2-v36-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "En el sobre, como siempre. La postal va dentro, con la dirección del ____ escrita a mano.",
+      "resourceId": "setting-137",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.07"
+      ],
+      "support": {
+        "model": "En el sobre, como siempre. La postal va dentro, con la dirección del destinatario escrita a mano.",
+        "translation": "На конверте, как всегда. Открытка внутри, адрес получателя написан от руки.",
+        "explanation": "получатель"
+      },
+      "id": "practice-137-es-a2-v36-07-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.07",
+        "correct": "option-0",
+        "feedback": "получатель",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "destinatario",
+          "target": "practice-137-es-a2-v36-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-07-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "En el sobre, como siempre. La postal va dentro, con la dirección del ____ escrita a mano.",
+      "resourceId": "setting-137",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.07"
+      ],
+      "support": {
+        "model": "En el sobre, como siempre. La postal va dentro, con la dirección del destinatario escrita a mano.",
+        "translation": "На конверте, как всегда. Открытка внутри, адрес получателя написан от руки.",
+        "explanation": "получатель"
+      },
+      "id": "practice-137-es-a2-v36-07-recall",
+      "caption": "Восстановите выражение: «получатель»",
+      "exercise": {
+        "skill": "es.a2.v36.07",
+        "correct": "option-0",
+        "feedback": "получатель",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "destinatario",
+          "target": "practice-137-es-a2-v36-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-07-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y el ____, ¿está claro? A veces la tinta se corre con la humedad.",
+      "resourceId": "setting-137",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.06"
+      ],
+      "support": {
+        "model": "Y el remitente, ¿está claro? A veces la tinta se corre con la humedad.",
+        "translation": "А отправитель, он ясен? Иногда чернила расплываются от влаги.",
+        "explanation": "отправитель"
+      },
+      "id": "practice-137-es-a2-v36-06-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.06",
+        "correct": "option-0",
+        "feedback": "отправитель",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "remitente",
+          "target": "practice-137-es-a2-v36-04-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y el ____, ¿está claro? A veces la tinta se corre con la humedad.",
+      "resourceId": "setting-137",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.06"
+      ],
+      "support": {
+        "model": "Y el remitente, ¿está claro? A veces la tinta se corre con la humedad.",
+        "translation": "А отправитель, он ясен? Иногда чернила расплываются от влаги.",
+        "explanation": "отправитель"
+      },
+      "id": "practice-137-es-a2-v36-06-recall",
+      "caption": "Восстановите выражение: «отправитель»",
+      "exercise": {
+        "skill": "es.a2.v36.06",
+        "correct": "option-0",
+        "feedback": "отправитель",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "remitente",
+          "target": "practice-137-es-a2-v36-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, el remitente es la familia. El destinatario es el museo, pero el ____ aún no se ha enviado.",
+      "resourceId": "setting-137",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.04"
+      ],
+      "support": {
+        "model": "Sí, el remitente es la familia. El destinatario es el museo, pero el paquete postal aún no se ha enviado.",
+        "translation": "Да, отправитель — семья. Получатель — музей, но почтовая посылка ещё не отправлена.",
+        "explanation": "почтовая посылка"
+      },
+      "id": "practice-137-es-a2-v36-04-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.04",
+        "correct": "option-0",
+        "feedback": "почтовая посылка",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "paquete postal",
+          "target": "practice-137-es-a2-v36-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, el remitente es la familia. El destinatario es el museo, pero el ____ aún no se ha enviado.",
+      "resourceId": "setting-137",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.04"
+      ],
+      "support": {
+        "model": "Sí, el remitente es la familia. El destinatario es el museo, pero el paquete postal aún no se ha enviado.",
+        "translation": "Да, отправитель — семья. Получатель — музей, но почтовая посылка ещё не отправлена.",
+        "explanation": "почтовая посылка"
+      },
+      "id": "practice-137-es-a2-v36-04-recall",
+      "caption": "Восстановите выражение: «почтовая посылка»",
+      "exercise": {
+        "skill": "es.a2.v36.04",
+        "correct": "option-0",
+        "feedback": "почтовая посылка",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "paquete postal",
+          "target": "practice-137-es-a2-v36-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y el ____? Lo necesitamos para el certificado de la entrega.",
+      "resourceId": "setting-137",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.08"
+      ],
+      "support": {
+        "model": "¿Y el código de envío? Lo necesitamos para el certificado de la entrega.",
+        "translation": "А номер отправления? Он нужен нам для справки о передаче.",
+        "explanation": "номер отправления"
+      },
+      "id": "practice-137-es-a2-v36-08-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.08",
+        "correct": "option-0",
+        "feedback": "номер отправления",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "código de envío",
+          "target": "practice-137-es-a2-v36-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y el ____? Lo necesitamos para el certificado de la entrega.",
+      "resourceId": "setting-137",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.08"
+      ],
+      "support": {
+        "model": "¿Y el código de envío? Lo necesitamos para el certificado de la entrega.",
+        "translation": "А номер отправления? Он нужен нам для справки о передаче.",
+        "explanation": "номер отправления"
+      },
+      "id": "practice-137-es-a2-v36-08-recall",
+      "caption": "Восстановите выражение: «номер отправления»",
+      "exercise": {
+        "skill": "es.a2.v36.08",
+        "correct": "option-0",
+        "feedback": "номер отправления",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "código de envío",
+          "target": "practice-137-es-a2-v36-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y el código de envío? Lo necesitamos para el ____ de la entrega.",
+      "resourceId": "setting-137",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.09"
+      ],
+      "support": {
+        "model": "¿Y el código de envío? Lo necesitamos para el certificado de la entrega.",
+        "translation": "А номер отправления? Он нужен нам для справки о передаче.",
+        "explanation": "свидетельство; справка"
+      },
+      "id": "practice-137-es-a2-v36-09-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.09",
+        "correct": "option-0",
+        "feedback": "свидетельство; справка",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "certificado",
+          "target": "practice-137-es-a2-g17-q68fedcf9-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-09-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y el código de envío? Lo necesitamos para el ____ de la entrega.",
+      "resourceId": "setting-137",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.09"
+      ],
+      "support": {
+        "model": "¿Y el código de envío? Lo necesitamos para el certificado de la entrega.",
+        "translation": "А номер отправления? Он нужен нам для справки о передаче.",
+        "explanation": "свидетельство; справка"
+      },
+      "id": "practice-137-es-a2-v36-09-recall",
+      "caption": "Восстановите выражение: «свидетельство; справка»",
+      "exercise": {
+        "skill": "es.a2.v36.09",
+        "correct": "option-0",
+        "feedback": "свидетельство; справка",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "certificado",
+          "target": "practice-137-es-a2-g17-q68fedcf9-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "sobre",
+          "target": "practice-137-es-a2-v36-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "sello",
+          "target": "practice-137-es-a2-v36-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "practice-137-es-a2-g17-q68fedcf9-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "La caja: la tengo aquí",
+      "caption": "Lo/la/los/las заменяют прямой объект, согласуясь с ним: el mapa → lo, la caja → la. Перед личным глаголом: la tengo; с инфинитивом: quiero abrirla. Человек как прямое дополнение обычно получает personal a: veo a Inés. Не заменяйте предмет на le в нашей учебной модели.",
+      "resourceId": "setting-137",
+      "marks": [
+        {
+          "text": "La caja: la tengo aquí",
+          "note": "es.a2.g17"
+        }
+      ],
+      "introduces": [
+        "es.a2.g17-q68fedcf9",
+        "es.a2.g17"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-137-es-a2-v36-01-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "La caja: ____ tengo aquí",
+      "resourceId": "setting-137",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g17-q68fedcf9"
+      ],
+      "support": {
+        "model": "La caja: la tengo aquí",
+        "translation": "Коробка: она у меня здесь",
+        "explanation": "Lo/la/los/las заменяют прямой объект, согласуясь с ним: el mapa → lo, la caja → la. Перед личным глаголом: la tengo; с инфинитивом: quiero abrirla. Человек как прямое дополнение обычно получает personal a: veo a Inés. Не заменяйте предмет на le в нашей учебной модели."
+      },
+      "id": "practice-137-es-a2-g17-q68fedcf9-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g17-q68fedcf9",
+        "correct": "option-2",
+        "feedback": "Lo/la/los/las заменяют прямой объект, согласуясь с ним: el mapa → lo, la caja → la. Перед личным глаголом: la tengo; с инфинитивом: quiero abrirla. Человек как прямое дополнение обычно получает personal a: veo a Inés. Не заменяйте предмет на le в нашей учебной модели.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g17-q68fedcf9"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "lo",
+          "target": "practice-137-es-a2-g17-q68fedcf9-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "les",
+          "target": "practice-137-es-a2-g17-q68fedcf9-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la",
+          "target": "u137-meaning-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-137",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Лусии письменное подтверждение (например, по сообщению), что копии описи с печатью и конвертом переданы Никите, чтобы у него было доказательство для сертификата.",
+      "resourceId": "setting-137",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-137",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g17",
+        "kind": "grammar",
+        "title": "Lo/la/los/las как прямое дополнение",
+        "meaning": "Lo/la/los/las заменяют прямой объект, согласуясь с ним: el mapa → lo, la caja → la. Перед личным глаголом: la tengo; с инфинитивом: quiero abrirla. Человек как прямое дополнение обычно получает personal a: veo a Inés. Не заменяйте предмет на le в нашей учебной модели.",
+        "example": "La caja está aquí. La tengo."
+      },
+      {
+        "key": "es.a2.v36.01",
+        "kind": "word",
+        "title": "el sello",
+        "meaning": "почтовая марка",
+        "example": "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la postal dentro."
+      },
+      {
+        "key": "es.a2.v36.02",
+        "kind": "word",
+        "title": "el sobre",
+        "meaning": "конверт",
+        "example": "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la postal dentro."
+      },
+      {
+        "key": "es.a2.v36.03",
+        "kind": "word",
+        "title": "la postal",
+        "meaning": "открытка",
+        "example": "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la postal dentro."
+      },
+      {
+        "key": "es.a2.v36.04",
+        "kind": "word",
+        "title": "el paquete postal",
+        "meaning": "почтовая посылка",
+        "example": "Sí, el remitente es la familia. El destinatario es el museo, pero el paquete postal aún no se ha enviado."
+      },
+      {
+        "key": "es.a2.v36.05",
+        "kind": "word",
+        "title": "la dirección del destinatario",
+        "meaning": "адрес получателя",
+        "example": "En el sobre, como siempre. La postal va dentro, con la dirección del destinatario escrita a mano."
+      },
+      {
+        "key": "es.a2.v36.06",
+        "kind": "word",
+        "title": "el remitente",
+        "meaning": "отправитель",
+        "example": "Y el remitente, ¿está claro? A veces la tinta se corre con la humedad."
+      },
+      {
+        "key": "es.a2.v36.07",
+        "kind": "word",
+        "title": "el destinatario",
+        "meaning": "получатель",
+        "example": "En el sobre, como siempre. La postal va dentro, con la dirección del destinatario escrita a mano."
+      },
+      {
+        "key": "es.a2.v36.08",
+        "kind": "word",
+        "title": "el código de envío",
+        "meaning": "номер отправления",
+        "example": "¿Y el código de envío? Lo necesitamos para el certificado de la entrega."
+      },
+      {
+        "key": "es.a2.v36.09",
+        "kind": "word",
+        "title": "el certificado",
+        "meaning": "свидетельство; справка",
+        "example": "¿Y el código de envío? Lo necesitamos para el certificado de la entrega."
+      },
+      {
+        "key": "es.a2.g17-q68fedcf9",
+        "kind": "grammar",
+        "title": "Lo/la/los/las как прямое дополнение",
+        "meaning": "Lo/la/los/las заменяют прямой объект, согласуясь с ним: el mapa → lo, la caja → la. Перед личным глаголом: la tengo; с инфинитивом: quiero abrirla. Человек как прямое дополнение обычно получает personal a: veo a Inés. Не заменяйте предмет на le в нашей учебной модели.",
+        "example": "La caja: la tengo aquí"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-137",
+    "openings": [
+      "Nikita, ¿puedes confirmar por escrito que recibiste las copias con el sello y el sobre?",
+      "Nikita, ¿puedes confirmar por escrito que recibiste las copias con el sello y el sobre?"
+    ],
+    "contact": "lucia",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Опись перед передачей. Запись: Lista de entrega / Números de objetos. Подтверждённый ответ: Матео как непосредственный участник, а не любой член команды.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Лусии письменное подтверждение (например, по сообщению), что копии описи с печатью и конвертом переданы Никите, чтобы у него было доказательство для сертификата.",
+    "reply": "Gracias. Con esto el certificado queda claro.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "es.a2.choice-112",
+      "es.a2.choice-113",
+      "es.a2.choice-114",
+      "es.a2.choice-115",
+      "es.a2.choice-116",
+      "es.a2.choice-117",
+      "es.a2.choice-118",
+      "es.a2.choice-119",
+      "es.a2.choice-120",
+      "es.a2.choice-121",
+      "es.a2.choice-122",
+      "es.a2.choice-123",
+      "es.a2.choice-124",
+      "es.a2.choice-125",
+      "es.a2.choice-126",
+      "es.a2.choice-127",
+      "es.a2.choice-128",
+      "es.a2.choice-129",
+      "es.a2.choice-130",
+      "es.a2.choice-131",
+      "es.a2.choice-132",
+      "es.a2.choice-133",
+      "es.a2.choice-134",
+      "es.a2.choice-135",
+      "es.a2.choice-136",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-137",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v36.01",
+        "prompt": "Aquí están las copias. Cada una lleva el ____ de la casa y el sobre con la postal dentro.",
+        "answer": "sello",
+        "wrong": [
+          "postal",
+          "sobre"
+        ],
+        "feedback": "почтовая марка",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.02",
+        "prompt": "Aquí están las copias. Cada una lleva el sello de la casa y el ____ con la postal dentro.",
+        "answer": "sobre",
+        "wrong": [
+          "postal",
+          "sello"
+        ],
+        "feedback": "конверт",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.03",
+        "prompt": "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la ____ dentro.",
+        "answer": "postal",
+        "wrong": [
+          "sello",
+          "sobre"
+        ],
+        "feedback": "открытка",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.05",
+        "prompt": "En el sobre, como siempre. La postal va dentro, con la ____ escrita a mano.",
+        "answer": "dirección del destinatario",
+        "wrong": [
+          "sello",
+          "sobre"
+        ],
+        "feedback": "адрес получателя",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.07",
+        "prompt": "En el sobre, como siempre. La postal va dentro, con la dirección del ____ escrita a mano.",
+        "answer": "destinatario",
+        "wrong": [
+          "sobre",
+          "sello"
+        ],
+        "feedback": "получатель",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.06",
+        "prompt": "Y el ____, ¿está claro? A veces la tinta se corre con la humedad.",
+        "answer": "remitente",
+        "wrong": [
+          "sobre",
+          "sello"
+        ],
+        "feedback": "отправитель",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.04",
+        "prompt": "Sí, el remitente es la familia. El destinatario es el museo, pero el ____ aún no se ha enviado.",
+        "answer": "paquete postal",
+        "wrong": [
+          "sobre",
+          "sello"
+        ],
+        "feedback": "почтовая посылка",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.08",
+        "prompt": "¿Y el ____? Lo necesitamos para el certificado de la entrega.",
+        "answer": "código de envío",
+        "wrong": [
+          "sello",
+          "sobre"
+        ],
+        "feedback": "номер отправления",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.09",
+        "prompt": "¿Y el código de envío? Lo necesitamos para el ____ de la entrega.",
+        "answer": "certificado",
+        "wrong": [
+          "sobre",
+          "sello"
+        ],
+        "feedback": "свидетельство; справка",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g17-q68fedcf9",
+        "prompt": "La caja: ____ tengo aquí",
+        "answer": "la",
+        "wrong": [
+          "lo",
+          "les"
+        ],
+        "feedback": "Lo/la/los/las заменяют прямой объект, согласуясь с ним: el mapa → lo, la caja → la. Перед личным глаголом: la tengo; с инфинитивом: quiero abrirla. Человек как прямое дополнение обычно получает personal a: veo a Inés. Не заменяйте предмет на le в нашей учебной модели.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 107 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g17",
+        "title": "Прямые местоимения lo/la/los/las: замена прямого дополнения",
+        "overview": "Прямое дополнение отвечает на вопрос «кого? что?» и обозначает то, на что направлено действие глагола: veo la caja «я вижу коробку», compro los recibos «я покупаю квитанции». Местоимения lo, la, los, las заменяют такое дополнение, чтобы не повторять существительное, и согласуются с ним в роде и числе. На уровне A2 это базовая модель: предмет мужского рода единственного числа → lo, женского единственного → la, мужского множественного → los, женского множественного → las.",
+        "sections": [
+          {
+            "title": "Значение и согласование с предметом",
+            "paragraphs": [
+              "Местоимение прямого дополнения согласуется не с подлежащим, а с тем предметом, который заменяется. В предложении La caja está aquí. La tengo подлежащее la caja женского рода, и местоимение тоже la. В Los recibos están secos. Los guardo предмет мужского рода множественного числа, поэтому los.",
+              "Род и число определяются существительным, а не говорящим и не глаголом. Если предмет обозначен словом el mapa (мужской род, хотя оканчивается на -a), используется lo: El mapa lo tengo yo. Если это la caja, используется la: La caja la tengo yo.",
+              "Местоимение может относиться к предмету, уже названному в предыдущей фразе, или к предмету, который очевиден из ситуации. Это обычная повседневная стратегия: ¿Dónde están las llaves? Las llevo en el bolso."
+            ],
+            "examples": [
+              {
+                "en": "La caja está aquí. La tengo.",
+                "ru": "Коробка здесь. Она у меня.",
+                "explanation": "la caja женского рода единственного числа, поэтому la."
+              },
+              {
+                "en": "Los recibos están secos. Los guardo.",
+                "ru": "Квитанции сухие. Я их убираю.",
+                "explanation": "los recibos мужского рода множественного числа, поэтому los."
+              },
+              {
+                "en": "El mapa lo tengo yo.",
+                "ru": "Карта у меня.",
+                "explanation": "el mapa мужского рода, несмотря на окончание -a, поэтому lo."
+              },
+              {
+                "en": "¿Las fotos? Las pongo aquí.",
+                "ru": "Фотографии? Я их положу сюда.",
+                "explanation": "las fotos женского рода множественного числа, поэтому las."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Род и число предмета",
+                "Местоимение",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "мужской род, ед. ч.",
+                  "lo",
+                  "El libro: lo leo."
+                ],
+                [
+                  "женский род, ед. ч.",
+                  "la",
+                  "La carta: la leo."
+                ],
+                [
+                  "мужской род, мн. ч.",
+                  "los",
+                  "Los libros: los leo."
+                ],
+                [
+                  "женский род, мн. ч.",
+                  "las",
+                  "Las cartas: las leo."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Позиция: перед личным глаголом и после инфинитива",
+            "paragraphs": [
+              "В утвердительном и отрицательном предложении с личным глаголом местоимение ставится перед глаголом отдельно: La tengo. No la tengo. ¿La tienes? Это правило действует и в вопросах, и с отрицанием no.",
+              "Если прямое дополнение зависит от инфинитива, возможны две позиции: местоимение перед личным глаголом или присоединено к инфинитиву. Quiero abrirla и La quiero abrir значат одно и то же. В разговорной речи обе позиции употребительны; в Испании и Латинской Америке допустимы обе, хотя частотность может различаться по региону и стилю.",
+              "С конструкцией ir a + инфинитив местоимение также может стоять перед ir или присоединяться к инфинитиву: La voy a abrir / Voy a abrirla. Нельзя ставить местоимение между вспомогательным глаголом и инфинитивом: не говорят voy la a abrir."
+            ],
+            "examples": [
+              {
+                "en": "No la tengo aquí.",
+                "ru": "У меня её здесь нет.",
+                "explanation": "с отрицанием no местоимение остаётся перед личным глаголом."
+              },
+              {
+                "en": "¿Los compras tú?",
+                "ru": "Ты их покупаешь?",
+                "explanation": "в вопросе местоимение перед глаголом."
+              },
+              {
+                "en": "Quiero abrirla ahora.",
+                "ru": "Я хочу открыть её сейчас.",
+                "explanation": "местоимение присоединено к инфинитиву abrir."
+              },
+              {
+                "en": "La quiero abrir ahora.",
+                "ru": "Я хочу открыть её сейчас.",
+                "explanation": "та же мысль с местоимением перед личным глаголом quiero."
+              },
+              {
+                "en": "Voy a comprarlos mañana.",
+                "ru": "Я собираюсь купить их завтра.",
+                "explanation": "местоимение присоединено к инфинитиву comprar."
+              }
+            ]
+          },
+          {
+            "title": "Люди как прямое дополнение и personal a",
+            "paragraphs": [
+              "Когда прямое дополнение обозначает определённого человека, в испанском обычно ставится предлог a перед существительным: veo a Inés «я вижу Инес», llamo a mi hermano «я звоню брату». Этот предлог называется personal a. Он не переводится на русский язык и не влияет на выбор местоимения.",
+              "При замене такого дополнения местоимением сохраняется та же форма lo/la/los/las по роду и числу человека: Veo a Inés → La veo. Llamo a mis hermanos → Los llamo. Предлог a при этом исчезает, потому что существительное заменено местоимением.",
+              "Personal a не ставится перед неопределённым или неспецифическим лицом в общих утверждениях: Busco un profesor «ищу преподавателя» (какого-нибудь). Но Busco a un profesor concreto «ищу конкретного преподавателя» — с a. На уровне A2 достаточно различать конкретного человека (обычно с a) и предмет (без a)."
+            ],
+            "examples": [
+              {
+                "en": "Veo a Inés en el puerto.",
+                "ru": "Я вижу Инес в порту.",
+                "explanation": "конкретный человек как прямое дополнение получает personal a."
+              },
+              {
+                "en": "La veo en el puerto.",
+                "ru": "Я вижу её в порту.",
+                "explanation": "a + имя заменено местоимением la женского рода."
+              },
+              {
+                "en": "Llamo a mis hermanos.",
+                "ru": "Я звоню своим братьям.",
+                "explanation": "определённые люди во множественном числе, поэтому a."
+              },
+              {
+                "en": "Los llamo por la tarde.",
+                "ru": "Я звоню им днём.",
+                "explanation": "местоимение los заменяет a mis hermanos."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Тип дополнения",
+                "Форма",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "конкретный человек, ед. ч. ж.",
+                  "a + имя → la",
+                  "Veo a Inés → La veo."
+                ],
+                [
+                  "конкретный человек, ед. ч. м.",
+                  "a + имя → lo",
+                  "Veo a Mateo → Lo veo."
+                ],
+                [
+                  "конкретные люди, мн. ч. м.",
+                  "a + сущ. → los",
+                  "Llamo a mis hermanos → Los llamo."
+                ],
+                [
+                  "предмет",
+                  "без a → lo/la/los/las",
+                  "Compro el pan → Lo compro."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Ограничения и типичные ошибки уровня A2",
+            "paragraphs": [
+              "В учебной модели этого уровня предмет заменяется формой lo/la/los/las, а не le. Форма le в стандартном испанском относится к косвенному дополнению (адресату): le doy el papel a Mateo. В некоторых регионах Испании встречается leísmo — употребление le вместо lo для мужчины-прямого дополнения (Le veo a Mateo), но это региональная особенность, а не общая норма; в Латинской Америке она распространена меньше. На A2 придерживайтесь lo для мужского прямого дополнения.",
+              "Местоимение не согласуется с подлежащим. В предложении Yo tengo la caja местоимение будет la, а не lo, потому что подлежащее yo не влияет на род. Ошибка *Lo tengo la caja возникает из-за ложной ориентации на говорящего.",
+              "Нельзя опускать местоимение, если предмет уже назван и вы хотите его заменить: *Tengo aquí не передаёт «у меня она здесь». Нужно La tengo aquí. Также нельзя ставить местоимение после личного глагола в отдельной позиции: *Tengo la здесь неверно; правильно La tengo."
+            ],
+            "examples": [
+              {
+                "en": "Le doy el papel a Mateo.",
+                "ru": "Я даю бумагу Матео.",
+                "explanation": "le здесь косвенное дополнение (адресат), а не замена предмета."
+              },
+              {
+                "en": "La caja la tengo yo.",
+                "ru": "Коробку держу я.",
+                "explanation": "la согласуется с la caja, а не с yo."
+              },
+              {
+                "en": "No los veo.",
+                "ru": "Я их не вижу.",
+                "explanation": "los заменяет предмет или людей мужского рода множественного числа."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Lo tengo la caja.",
+            "right": "La tengo. / La caja la tengo.",
+            "explanation": "Местоимение согласуется с предметом la caja (женский род), а не с говорящим; получается la, а не lo."
+          },
+          {
+            "wrong": "Le veo a Mateo (в нейтральной учебной норме).",
+            "right": "Lo veo a Mateo. / Lo veo.",
+            "explanation": "Прямое дополнение мужского рода в учебной норме заменяется lo; le — форма косвенного дополнения, а leísmo является региональной особенностью."
+          },
+          {
+            "wrong": "Quiero abrir la.",
+            "right": "Quiero abrirla. / La quiero abrir.",
+            "explanation": "Местоимение либо присоединяется к инфинитиву, либо ставится перед личным глаголом; отдельно после инфинитива оно не стоит."
+          }
+        ],
+        "recap": [
+          "lo/la/los/las согласуются с заменяемым прямым дополнением в роде и числе.",
+          "Перед личным глаголом местоимение стоит отдельно: la tengo, no la tengo, ¿la tienes?",
+          "С инфинитивом допустимы две позиции: quiero abrirla и la quiero abrir.",
+          "Конкретный человек как прямое дополнение обычно получает personal a: veo a Inés; при замене — la veo.",
+          "В учебной модели предмет заменяется lo/la/los/las, а не le; le относится к адресату."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Nikita, ¿puedes confirmar por escrito que recibiste las copias con el sello y el sobre?",
+        "translation": "Никита, можешь письменно подтвердить, что получил копии с печатью и конвертом?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-107-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Лусии письменное подтверждение (например, по сообщению), что копии описи с печатью и конвертом переданы Никите, чтобы у него было доказательство для сертификата.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, las copias las tengo. Te lo confirmo por escrito ahora.",
+              "translation": "Да, копии у меня. Подтверждаю тебе это письменно сейчас.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Gracias. Con esto el certificado queda claro.",
+                  "translation": "Спасибо. С этим справка будет ясной."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Confirmo: recibí las copias con el sello y el sobre. El código es dos, cuatro, siete, uno.",
+              "translation": "Подтверждаю: получил копии с печатью и конвертом. Номер — два, четыре, семь, один.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto. Lo guardo para el certificado.",
+                  "translation": "Отлично. Сохраню это для справки."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, hasta luego.",
+              "translation": "Спасибо, до встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, hasta luego.",
+                  "translation": "Спасибо, до встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Никита, можешь письменно подтвердить, что получил копии с печатью и конвертом?",
+        "Никита, можешь письменно подтвердить, что получил копии с печатью и конвертом?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, las copias las tengo. Te lo confirmo por escrito ahora.",
+          "translation": "Да, копии у меня. Подтверждаю тебе это письменно сейчас."
+        },
+        {
+          "text": "Confirmo: recibí las copias con el sello y el sobre. El código es dos, cuatro, siete, uno.",
+          "translation": "Подтверждаю: получил копии с печатью и конвертом. Номер — два, четыре, семь, один."
+        }
+      ],
+      "patterns": [
+        "Sí, las copias las tengo. Te lo confirmo por escrito ahora.",
+        "Confirmo: recibí las copias con el sello y el sobre. El código es dos, cuatro, siete, uno.",
+        "Aquí está la lista de entrega. La tengo delante.",
+        "Bien. Los números de los objetos los comprobamos juntos, sin prisa.",
+        "Yo vi la caja al salir del agua. Estaba junto a la escalera del muelle.",
+        "Aquí están las copias. Cada una lleva el sello de la casa y el sobre con la postal dentro.",
+        "Espera, ¿el sello va en el sobre o en la postal?",
+        "En el sobre, como siempre. La postal va dentro, con la dirección del destinatario escrita a mano.",
+        "Y el remitente, ¿está claro? A veces la tinta se corre con la humedad.",
+        "Sí, el remitente es la familia. El destinatario es el museo, pero el paquete postal aún no se ha enviado.",
+        "¿Y el código de envío? Lo necesitamos para el certificado de la entrega.",
+        "El código está en la esquina. Lo leo en voz alta: dos, cuatro, siete, uno.",
+        "Perfecto. Y este certificado confirma que la caja estaba cerrada cuando la sacaron.",
+        "Yo la vi cerrada. La saqué del agua y la dejé en la escalera.",
+        "Entonces el certificado lo firmamos los tres: tú como testigo, Inés como re restauradora y yo como propietaria.",
+        "De acuerdo. La caja la tengo aquí, pero no la abrimos hasta que llegue el destinatario.",
+        "Bien. Así los números coinciden y nadie toca lo que no debe."
+      ]
+    }
+  }
+}

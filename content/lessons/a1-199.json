@@ -1,0 +1,880 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-199",
+    "version": "1.0.0",
+    "title": "Сначала позвонить сестре",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 199"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "marta",
+      "name": "Марта",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-dade95fc97abadc9d01617ed",
+      "path": "assets/voices/en-a1/dade95fc97abadc9d01617ed.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "house",
+      "path": "assets/season/family.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-9fa511550ba0cb928e279186",
+      "path": "assets/voices/en-a1/9fa511550ba0cb928e279186.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8d33ddef335de1617b3fb3aa",
+      "path": "assets/voices/en-a1/8d33ddef335de1617b3fb3aa.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4429b82e7ca8d6f2a394fae9",
+      "path": "assets/voices/en-a1/4429b82e7ca8d6f2a394fae9.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e349f1924152d7c71cfb6a96",
+      "path": "assets/voices/en-a1/e349f1924152d7c71cfb6a96.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-882ca044ae856d533c11e624",
+      "path": "assets/voices/en-a1/882ca044ae856d533c11e624.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g16",
+      "description": "Первые формы прошлого"
+    },
+    {
+      "id": "a1.v25.30",
+      "description": "use"
+    },
+    {
+      "id": "a1.v25.31",
+      "description": "Can you help me?"
+    },
+    {
+      "id": "a1.v25.32",
+      "description": "I have to go now."
+    },
+    {
+      "id": "a1.v25.33",
+      "description": "I would like to learn German."
+    },
+    {
+      "id": "a1.v25.34",
+      "description": "I don't know."
+    },
+    {
+      "id": "a1.v24.15",
+      "description": "password"
+    },
+    {
+      "id": "a1.v24.16",
+      "description": "call (v)"
+    },
+    {
+      "id": "a1.v24.17",
+      "description": "send"
+    },
+    {
+      "id": "a1.v24.18",
+      "description": "receive"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Марта хочет сама поговорить с Розой. Илья предлагает помощь с телефоном, но не звонит вместо неё. Он оставляет номер рядом и собирается уйти, чтобы дать ей время. Марта просит задержаться неподалёку: разговор будет её собственным, но после него ей пригодится знакомая компания.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Сравните we и very на слух. В w губы округлены; в v верхние зубы касаются нижней губы. Повторите два слова."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Of course. Then I can wait outside.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-dade95fc97abadc9d01617ed"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. Can you help me with the number?",
+      "resourceId": "house",
+      "marks": [
+        {
+          "text": "Can you help me",
+          "note": "a1.v25.31"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-9fa511550ba0cb928e279186"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Can you use this phone?",
+      "resourceId": "house",
+      "marks": [
+        {
+          "text": "use",
+          "note": "a1.v25.30"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-8d33ddef335de1617b3fb3aa"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "I need to call Rose.",
+      "resourceId": "house",
+      "marks": [
+        {
+          "text": "call",
+          "note": "a1.v24.16"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-4429b82e7ca8d6f2a394fae9",
+      "caption": "Сравните we и very на слух. В w губы округлены; в v верхние зубы касаются нижней губы. Повторите два слова."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "I ____ here yesterday.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "am",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "was",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "were",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Первые формы прошлого»",
+      "objectiveIds": [
+        "a1.g16"
+      ],
+      "exercise": {
+        "skill": "a1.g16",
+        "correct": "answer-1",
+        "feedback": "Was/were — прошедшие формы be.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "use\nCan you help me?\nI have to go now.\nI would like to learn German.\nI don't know.",
+      "resourceId": "house",
+      "marks": [
+        {
+          "text": "use",
+          "note": "a1.v25.30"
+        },
+        {
+          "text": "Can you help me?",
+          "note": "a1.v25.31"
+        },
+        {
+          "text": "I have to go now.",
+          "note": "a1.v25.32"
+        },
+        {
+          "text": "I would like to learn German.",
+          "note": "a1.v25.33"
+        },
+        {
+          "text": "I don't know.",
+          "note": "a1.v25.34"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I would like to learn German.",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "use",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I have to go now.",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: использовать",
+      "objectiveIds": [
+        "a1.v25.30"
+      ],
+      "exercise": {
+        "skill": "a1.v25.30",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Can you help me?",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I would like to learn German.",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I don't know.",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Ты можешь мне помочь?",
+      "objectiveIds": [
+        "a1.v25.31"
+      ],
+      "exercise": {
+        "skill": "a1.v25.31",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I don't know.",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "be",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I have to go now.",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Мне сейчас нужно идти.",
+      "objectiveIds": [
+        "a1.v25.32"
+      ],
+      "exercise": {
+        "skill": "a1.v25.32",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "have",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I would like to learn German.",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "be",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Я хотел бы учить немецкий.",
+      "objectiveIds": [
+        "a1.v25.33"
+      ],
+      "exercise": {
+        "skill": "a1.v25.33",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I don't know.",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "have",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "do / make",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Я не знаю.",
+      "objectiveIds": [
+        "a1.v25.34"
+      ],
+      "exercise": {
+        "skill": "a1.v25.34",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "send",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "receive",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "password",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: пароль",
+      "objectiveIds": [
+        "a1.v24.15"
+      ],
+      "exercise": {
+        "skill": "a1.v24.15",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "online",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "call (v)",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "receive",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: звонить по телефону",
+      "objectiveIds": [
+        "a1.v24.16"
+      ],
+      "exercise": {
+        "skill": "a1.v24.16",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "send",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "online",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "What's your phone number?",
+          "target": "word-8",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: отправлять",
+      "objectiveIds": [
+        "a1.v24.17"
+      ],
+      "exercise": {
+        "skill": "a1.v24.17",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "What's your phone number?",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "Please send me an email.",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "receive",
+          "target": "your-answer",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: получать",
+      "objectiveIds": [
+        "a1.v24.18"
+      ],
+      "exercise": {
+        "skill": "a1.v24.18",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 9
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Предложите одну конкретную помощь и оставьте человеку выбор.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Can I help you with the number?",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Thank you. Not far, please.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-e349f1924152d7c71cfb6a96"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. I would like that.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-882ca044ae856d533c11e624"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "I can wait outside.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.199": true
+          },
+          "journalEntry": "Илья даёт Марте поговорить самой; в 200 она приглашает его обратно."
+        },
+        {
+          "id": "choose-b",
+          "label": "I can bring some tea.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.199": false
+          },
+          "journalEntry": "Илья готовит чай, пока она звонит; в 200 они садятся за стол после разговора."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "После звонка Марта сама начинает рассказ о том, почему свернула с дороги.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g16",
+        "kind": "grammar",
+        "title": "Первые формы прошлого",
+        "meaning": "Was/were — прошедшие формы be. В этом курсе went, had, did изучаются как частотные готовые формы, без полного разбора Past Simple.",
+        "example": "I was here yesterday."
+      },
+      {
+        "key": "a1.v25.30",
+        "kind": "word",
+        "title": "use",
+        "meaning": "использовать"
+      },
+      {
+        "key": "a1.v25.31",
+        "kind": "word",
+        "title": "Can you help me?",
+        "meaning": "Ты можешь мне помочь?"
+      },
+      {
+        "key": "a1.v25.32",
+        "kind": "word",
+        "title": "I have to go now.",
+        "meaning": "Мне сейчас нужно идти."
+      },
+      {
+        "key": "a1.v25.33",
+        "kind": "word",
+        "title": "I would like to learn German.",
+        "meaning": "Я хотел бы учить немецкий."
+      },
+      {
+        "key": "a1.v25.34",
+        "kind": "word",
+        "title": "I don't know.",
+        "meaning": "Я не знаю."
+      },
+      {
+        "key": "a1.v24.15",
+        "kind": "word",
+        "title": "password",
+        "meaning": "пароль"
+      },
+      {
+        "key": "a1.v24.16",
+        "kind": "word",
+        "title": "call (v)",
+        "meaning": "звонить по телефону"
+      },
+      {
+        "key": "a1.v24.17",
+        "kind": "word",
+        "title": "send",
+        "meaning": "отправлять"
+      },
+      {
+        "key": "a1.v24.18",
+        "kind": "word",
+        "title": "receive",
+        "meaning": "получать"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.199",
+    "carryFlags": [
+      "a1.decision.198"
+    ],
+    "contact": "marta",
+    "contactRole": "Личный разговор",
+    "phoneContext": "Илья отвечает по известным фактам. Марта, лично. Хочет сама сообщить Розе, что случилось, и сохранить личный разговор. Учебная цель: Предложите одну конкретную помощь и оставьте человеку выбор.",
+    "reply": "Thank you.",
+    "openings": [
+      "Can you help me with this number?",
+      "Can you help me with this number?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Дом Марты",
+      "time": "То же утро",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

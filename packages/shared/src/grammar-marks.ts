@@ -1,3 +1,4 @@
+// V8 compatibility: existing editions retain their original behavior.
 import { z } from 'zod';
 import type { PlayablePackage } from './content';
 import type { LessonView } from './lesson-view';
@@ -56,7 +57,13 @@ export function annotatedSegments(view: LessonView) {
     if (!note || !mark.text) continue;
     let start = view.text.indexOf(mark.text);
     while (start !== -1) {
-      ranges.push({ start, end: start + mark.text.length, note });
+      const end = start + mark.text.length;
+      const letter = (text: string) => /[\p{L}\p{N}]/u.test(text);
+      const insideWord =
+        note.kind === 'word' &&
+        ((letter(mark.text[0]!) && start > 0 && letter(view.text[start - 1]!)) ||
+          (letter(mark.text.at(-1)!) && end < view.text.length && letter(view.text[end]!)));
+      if (!insideWord) ranges.push({ start, end, note });
       start = view.text.indexOf(mark.text, start + mark.text.length);
     }
   }
@@ -88,6 +95,11 @@ export function grammarAnnotationsIndex(data: GrammarAnnotations) {
   return (content: PlayablePackage, sceneId: string, view: LessonView): LessonView => {
     const scene = index.get(content.manifest.id + '\0' + sceneId);
     if (view.layout !== 'line') return view;
+    if((content.schemaVersion===5||(content.schemaVersion === 6 || (content.schemaVersion === 7 || content.schemaVersion === 8)))){
+      const marked=new Set(view.marks.map(mark=>mark.note));
+      const actual=content.lesson.notes.filter(note=>note.kind==='grammar'&&marked.has(note.key));
+      return{...view,grammarMarks:[],grammarPreview:[...new Map(actual.map(note=>[note.title,note])).values()]};
+    }
     const active = new Set(lessonChatPractice(content).grammar.map((rule) => rule.skillId));
     const notes = content.lesson.notes.filter(
       (note) => note.kind === 'grammar' && active.has(note.key),

@@ -1,0 +1,1317 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-047",
+    "version": "1.1.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Пианино Лусии",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 47"
+  },
+  "entrySceneId": "u94-arrival",
+  "resources": [
+    {
+      "id": "setting-94",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-82192878bbc3d03d8595c43f",
+      "path": "assets/voices/es-a2-gemini/c04727706b86a35741a98a1a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-4487c65b98ee0d492bf28319",
+      "path": "assets/voices/es-a2-gemini/209e4e11062b7e1c10491e09.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-23e52c281f47784714911a3f",
+      "path": "assets/voices/es-a2-gemini/a6c46997db34862cdab2a510.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-6703ed3fb85a4a30dec6498a",
+      "path": "assets/voices/es-a2-gemini/79a4f907d916a02219befa1b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-00ad48179eff2e7bf34542e8",
+      "path": "assets/voices/es-a2-gemini/fc1ba19cdcf0bc1045cc7aca.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-996395b563a0d8dddd79e232",
+      "path": "assets/voices/es-a2-gemini/cd0cf8e7edf1bca8ecbc3514.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-718534e486903fb400d81530",
+      "path": "assets/voices/es-a2-gemini/c3d02e488a464d2f100a35c6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1324456cc9d410f36e09beed",
+      "path": "assets/voices/es-a2-gemini/ff222650fe8c2fdad60c7354.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f3646b70542853c05fbd8a6e",
+      "path": "assets/voices/es-a2-gemini/c01546f3f0acf8bd7863dc87.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-0da68d0d8259fcd72b6666ae",
+      "path": "assets/voices/es-a2-gemini/68a16490cdcf2d3a18400f6a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-78e0c34239082a6c7cbce5fe",
+      "path": "assets/voices/es-a2-gemini/ad37bc4af7b46b0ef13fd0b4.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lucia",
+      "name": "Лусия",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g29",
+      "description": "Частотное управление глагола и предлога"
+    },
+    {
+      "id": "es.a2.v24.19",
+      "description": "disfrutar de"
+    },
+    {
+      "id": "es.a2.v24.20",
+      "description": "aburrirse"
+    },
+    {
+      "id": "es.a2.v24.21",
+      "description": "apuntarse"
+    },
+    {
+      "id": "es.a2.v24.22",
+      "description": "pasarlo bien"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u94-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Никита перечитывает короткие записи без фотографий. Некоторые детали вспоминаются слишком уверенно. Изображения открываются только после первого ответа: догадку легче заметить, когда она уже названа. Материалы этой сверки: «Пианино Лусии» и «Работа закончена не вся». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-arrival",
+          "label": "Далее",
+          "target": "u94-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-memory-known-0",
+          "label": "Продолжить",
+          "target": "u94-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-93",
+            "equals": true
+          }
+        },
+        {
+          "id": "u94-memory-known-1",
+          "label": "Продолжить",
+          "target": "u94-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-93",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u94-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-93",
+            "equals": true
+          }
+        },
+        {
+          "id": "u94-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u94-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-93",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Enviamos el informe completo.».",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-memory-a",
+          "label": "Далее",
+          "target": "u94-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero revisar los adjuntos contigo.».",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-memory-b",
+          "label": "Далее",
+          "target": "u94-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-memory-neutral",
+          "label": "Далее",
+          "target": "u94-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Una canción de su padre / Pedido de la copia / Etiqueta / Informe de Inés",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-artifact",
+          "label": "Далее",
+          "target": "practice-94-es-a2-v24-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-82192878bbc3d03d8595c43f"
+    },
+    {
+      "id": "u94-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Её связь с домом и отцом; не обстоятельства подмены. Затем: Проверяемые документы мастерской и полное заключение Инес.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-meaning-check",
+          "label": "Далее",
+          "target": "u94-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-decision-0",
+          "label": "Primero voy a revisar este documento.",
+          "target": "u94-answer-0",
+          "setFlags": {
+            "es.a2.choice-94": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "u94-decision-1",
+          "label": "Primero quiero escuchar otra vez.",
+          "target": "u94-answer-1",
+          "setFlags": {
+            "es.a2.choice-94": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-answer-0",
+          "label": "Далее",
+          "target": "u94-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-answer-1",
+          "label": "Далее",
+          "target": "u94-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Lucía dice que toca el piano cuando está nerviosa.",
+      "speakerId": "nikita",
+      "resourceId": "setting-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita",
+      "voiceId": "voice-4487c65b98ee0d492bf28319"
+    },
+    {
+      "id": "u94-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, la recuerdo. Una canción de su padre.",
+      "speakerId": "ines",
+      "resourceId": "setting-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-23e52c281f47784714911a3f"
+    },
+    {
+      "id": "u94-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y tú? ¿Disfrutas de la música?",
+      "speakerId": "nikita",
+      "resourceId": "setting-94",
+      "marks": [
+        {
+          "text": "Disfrutas de la música",
+          "note": "es.a2.v24.19"
+        }
+      ],
+      "introduces": [
+        "es.a2.v24.19"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita",
+      "voiceId": "voice-6703ed3fb85a4a30dec6498a"
+    },
+    {
+      "id": "u94-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "A veces. Pero no me gusta aburrirme en los conciertos.",
+      "speakerId": "ines",
+      "resourceId": "setting-94",
+      "marks": [
+        {
+          "text": "aburrirme",
+          "note": "es.a2.v24.20"
+        }
+      ],
+      "introduces": [
+        "es.a2.v24.20"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-00ad48179eff2e7bf34542e8"
+    },
+    {
+      "id": "u94-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yo quiero apuntarme a clases de piano. ¿Y tú?",
+      "speakerId": "nikita",
+      "resourceId": "setting-94",
+      "marks": [
+        {
+          "text": "apuntarme",
+          "note": "es.a2.v24.21"
+        }
+      ],
+      "introduces": [
+        "es.a2.v24.21"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita",
+      "voiceId": "voice-996395b563a0d8dddd79e232"
+    },
+    {
+      "id": "u94-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Estoy aprendiendo a bailar. Lo hago para descansar.",
+      "speakerId": "ines",
+      "resourceId": "setting-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-718534e486903fb400d81530"
+    },
+    {
+      "id": "u94-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Quieres apuntarte conmigo a un concierto? Lo pasamos bien.",
+      "speakerId": "nikita",
+      "resourceId": "setting-94",
+      "marks": [
+        {
+          "text": "Lo pasamos bien",
+          "note": "es.a2.v24.22"
+        }
+      ],
+      "introduces": [
+        "es.a2.v24.22"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita",
+      "voiceId": "voice-1324456cc9d410f36e09beed"
+    },
+    {
+      "id": "u94-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vale. Antes coleccionaba sellos, pero ahora prefiero la música.",
+      "speakerId": "ines",
+      "resourceId": "setting-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-f3646b70542853c05fbd8a6e"
+    },
+    {
+      "id": "u94-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces enviamos todo y luego vamos.",
+      "speakerId": "nikita",
+      "resourceId": "setting-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita",
+      "voiceId": "voice-0da68d0d8259fcd72b6666ae"
+    },
+    {
+      "id": "u94-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Confío en su trabajo. Envía el pedido y mi informe.",
+      "speakerId": "ines",
+      "resourceId": "setting-94",
+      "marks": [
+        {
+          "text": "Confío en",
+          "note": "es.a2.g29"
+        }
+      ],
+      "introduces": [
+        "es.a2.g29"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-78e0c34239082a6c7cbce5fe"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "En el parque, Mateo te pregunta: «¿Y tú? ¿____ la música?»",
+      "resourceId": "setting-94",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v24.19"
+      ],
+      "id": "practice-94-es-a2-v24-19-recall",
+      "caption": "Учебная ситуация. Прогулка в парке: приятель интересуется твоим отношением к музыке.",
+      "exercise": {
+        "skill": "es.a2.v24.19",
+        "correct": "pick-27c36a132c97",
+        "feedback": "В вопросе к «tú» нужна форма disfrutas, а глагол disfrutar требует предлога de: disfrutas de la música. Формы apuntarme и aburrirme не подходят ни по смыслу, ни по грамматике.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v24.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-27c36a132c97",
+          "label": "Disfrutas de",
+          "target": "practice-94-es-a2-v24-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0e77704fc129",
+          "label": "Aburrirme",
+          "target": "practice-94-es-a2-v24-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c5afd4296278",
+          "label": "Apuntarme",
+          "target": "practice-94-es-a2-v24-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita",
+      "practice": {
+        "hint": "Нужна форма глагола со значением «получать удовольствие» с предлогом, для обращения к «ты».",
+        "solution": {
+          "text": "En el parque, Mateo te pregunta: «¿Y tú? ¿Disfrutas de la música?»",
+          "translation": "В парке Матео спрашивает тебя: «А ты? Ты наслаждаешься музыкой?»",
+          "explanation": "В вопросе к «tú» нужна форма disfrutas, а глагол disfrutar требует предлога de: disfrutas de la música. Формы apuntarme и aburrirme не подходят ни по смыслу, ни по грамматике."
+        }
+      }
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Me gustan los conciertos, pero a veces no quiero ____ en ellos.",
+      "resourceId": "setting-94",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v24.20"
+      ],
+      "id": "practice-94-es-a2-v24-20-recall",
+      "caption": "Учебная ситуация. Разговор о концертах: иногда на них бывает скучно.",
+      "exercise": {
+        "skill": "es.a2.v24.20",
+        "correct": "pick-d7b0bc6d5a05",
+        "feedback": "После «no quiero» нужен инфинитив; «aburrirme» значит «скучать (мне)» и подходит по смыслу. «Apuntarme» означает «записываться», а «disfrutas de la música» — целая фраза с формой другого лица, она не встаёт после «quiero».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v24.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-2a79378824ff",
+          "label": "disfrutas de la música",
+          "target": "practice-94-es-a2-v24-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d7b0bc6d5a05",
+          "label": "aburrirme",
+          "target": "u94-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-77d8214a7fcf",
+          "label": "apuntarme",
+          "target": "practice-94-es-a2-v24-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines",
+      "practice": {
+        "hint": "Инфинитив с возвратным местоимением в значении «скучать».",
+        "solution": {
+          "text": "Me gustan los conciertos, pero a veces no quiero aburrirme en ellos.",
+          "translation": "Мне нравятся концерты, но иногда я не хочу скучать на них.",
+          "explanation": "После «no quiero» нужен инфинитив; «aburrirme» значит «скучать (мне)» и подходит по смыслу. «Apuntarme» означает «записываться», а «disfrutas de la música» — целая фраза с формой другого лица, она не встаёт после «quiero»."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Инес письменное подтверждение в сообщении, что она доверяет работе Лусии и что заказ и её заключение можно отправлять.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g29",
+        "kind": "grammar",
+        "title": "Частотное управление глагола и предлога",
+        "meaning": "Учите глагол вместе с предлогом: pensar en, hablar de/con, depender de, empezar a, ayudar a, quedar con, acordarse de. После предлога обычно существительное или инфинитив. Знакомое русское управление не переносится автоматически.",
+        "example": "Pienso en la hora que falta."
+      },
+      {
+        "key": "es.a2.v24.19",
+        "kind": "word",
+        "title": "disfrutar de",
+        "meaning": "наслаждаться",
+        "example": "¿Y tú? ¿Disfrutas de la música?"
+      },
+      {
+        "key": "es.a2.v24.20",
+        "kind": "word",
+        "title": "aburrirse",
+        "meaning": "скучать",
+        "example": "A veces. Pero no me gusta aburrirme en los conciertos."
+      },
+      {
+        "key": "es.a2.v24.21",
+        "kind": "word",
+        "title": "apuntarse",
+        "meaning": "записываться; присоединяться",
+        "example": "Yo quiero apuntarme a clases de piano. ¿Y tú?"
+      },
+      {
+        "key": "es.a2.v24.22",
+        "kind": "word",
+        "title": "pasarlo bien",
+        "meaning": "хорошо проводить время",
+        "example": "¿Quieres apuntarte conmigo a un concierto? Lo pasamos bien."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-94",
+    "openings": [
+      "¿Puedes escribirme que confías en el trabajo de Lucía y que enviamos el pedido y tu informe?",
+      "¿Puedes escribirme que confías en el trabajo de Lucía y que enviamos el pedido y tu informe?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Пианино Лусии». Запись: Una canción de su padre / Pedido de la copia / Etiqueta / Informe de Inés. Подтверждённый ответ: Её связь с домом и отцом; не обстоятельства подмены. Затем: Проверяемые документы мастерской и полное заключение Инес.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Инес письменное подтверждение в сообщении, что она доверяет работе Лусии и что заказ и её заключение можно отправлять.",
+    "reply": "Gracias. Ya está.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-94",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v24.19",
+        "prompt": "¿Y tú? ¿____?",
+        "answer": "Disfrutas de la música",
+        "wrong": [
+          "apuntarme",
+          "aburrirme"
+        ],
+        "feedback": "наслаждаться",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v24.20",
+        "prompt": "A veces. Pero no me gusta ____ en los conciertos.",
+        "answer": "aburrirme",
+        "wrong": [
+          "apuntarme",
+          "Disfrutas de la música"
+        ],
+        "feedback": "скучать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "3–5 минут",
+      "finishTitle": "Урок 47 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g29",
+        "title": "Управление глаголов предлогами: частотные модели",
+        "overview": "В испанском многие глаголы требуют после себя определённого предлога, и этот предлог не всегда совпадает с русским. На уровне A2 важно выучить несколько частотных пар «глагол + предлог» наизусть и использовать после предлога существительное или инфинитив.",
+        "sections": [
+          {
+            "title": "Глаголы с фиксированным предлогом",
+            "paragraphs": [
+              "Некоторые глаголы всегда или почти всегда употребляются с определённым предлогом: pensar en (думать о), hablar de (говорить о), depender de (зависеть от), empezar a (начинать), ayudar a (помогать), quedar con (встречаться с), acordarse de (помнить о).",
+              "После предлога может стоять существительное, местоимение или инфинитив. Например: Pienso en ti (существительное/местоимение), Empiezo a entender (инфинитив)."
+            ],
+            "examples": [
+              {
+                "en": "Pienso en la hora que falta.",
+                "ru": "Я думаю о том, сколько времени осталось.",
+                "explanation": "Pensar en — думать о чём-то."
+              },
+              {
+                "en": "Hablamos de la película.",
+                "ru": "Мы говорим о фильме.",
+                "explanation": "Hablar de — говорить о чём-то."
+              },
+              {
+                "en": "Depende de ti.",
+                "ru": "Зависит от тебя.",
+                "explanation": "Depender de — зависеть от."
+              },
+              {
+                "en": "Empiezo a entender.",
+                "ru": "Я начинаю понимать.",
+                "explanation": "Empezar a + инфинитив — начинать что-то делать."
+              },
+              {
+                "en": "Quedé con Mateo.",
+                "ru": "Я встретился с Матео.",
+                "explanation": "Quedar con — встречаться с кем-то."
+              },
+              {
+                "en": "Me acuerdo de tu cumpleaños.",
+                "ru": "Я помню о твоём дне рождения.",
+                "explanation": "Acordarse de — помнить о."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Глагол + предлог",
+                "Значение",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "pensar en",
+                  "думать о",
+                  "Pienso en ti."
+                ],
+                [
+                  "hablar de",
+                  "говорить о",
+                  "Hablamos de trabajo."
+                ],
+                [
+                  "depender de",
+                  "зависеть от",
+                  "Depende del tiempo."
+                ],
+                [
+                  "empezar a",
+                  "начинать",
+                  "Empiezo a trabajar."
+                ],
+                [
+                  "ayudar a",
+                  "помогать",
+                  "Ayudo a mi hermano."
+                ],
+                [
+                  "quedar con",
+                  "встречаться с",
+                  "Quedo con Ana."
+                ],
+                [
+                  "acordarse de",
+                  "помнить о",
+                  "Me acuerdo de eso."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "После предлога: существительное или инфинитив",
+            "paragraphs": [
+              "Если после глагола с предлогом нужно поставить глагол в неопределённой форме, используется инфинитив. Например: Empiezo a entender (не «empiezo entender»).",
+              "С существительными и местоимениями предлог сохраняется: Pienso en ella, hablo de política."
+            ],
+            "examples": [
+              {
+                "en": "Ayudo a limpiar la casa.",
+                "ru": "Я помогаю убирать дом.",
+                "explanation": "Ayudar a + инфинитив."
+              },
+              {
+                "en": "Insisto en pagar.",
+                "ru": "Я настаиваю на том, чтобы заплатить.",
+                "explanation": "Insistir en + инфинитив."
+              },
+              {
+                "en": "Me acuerdo de llamar.",
+                "ru": "Я помню, что нужно позвонить.",
+                "explanation": "Acordarse de + инфинитив."
+              }
+            ]
+          },
+          {
+            "title": "Утверждение, отрицание, вопрос",
+            "paragraphs": [
+              "Предлог не исчезает в отрицаниях и вопросах. В вопросах с вопросительным словом предлог может стоять перед ним: ¿En qué piensas? — О чём ты думаешь? ¿De qué hablas? — О чём ты говоришь?",
+              "В утвердительных и отрицательных предложениях порядок слов обычный: No pienso en eso. — Я об этом не думаю."
+            ],
+            "examples": [
+              {
+                "en": "¿En qué piensas?",
+                "ru": "О чём ты думаешь?",
+                "explanation": "Вопрос с предлогом en перед qué."
+              },
+              {
+                "en": "No depende de mí.",
+                "ru": "Это не зависит от меня.",
+                "explanation": "Отрицание, предлог de сохраняется."
+              },
+              {
+                "en": "¿Hablas de mí?",
+                "ru": "Ты говоришь обо мне?",
+                "explanation": "Вопрос с предлогом de."
+              }
+            ]
+          },
+          {
+            "title": "Границы и региональные различия",
+            "paragraphs": [
+              "Некоторые глаголы могут иметь разное управление в зависимости от значения: например, hablar de (говорить о) и hablar con (говорить с).",
+              "В разных регионах возможны небольшие колебания, но основные пары из списка A2 стабильны. Не переносите русское управление: «думать о» — pensar en, а не pensar de; «зависеть от» — depender de, а не depender en."
+            ],
+            "examples": [
+              {
+                "en": "Hablo con mi jefe.",
+                "ru": "Я говорю с начальником.",
+                "explanation": "Hablar con — говорить с кем-то (не de)."
+              },
+              {
+                "en": "Pienso en cambiar de trabajo.",
+                "ru": "Я думаю о смене работы.",
+                "explanation": "Pensar en + инфинитив."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Empiezo entender.",
+            "right": "Empiezo a entender.",
+            "explanation": "Глагол empezar требует предлога a перед инфинитивом."
+          },
+          {
+            "wrong": "Pienso de ti.",
+            "right": "Pienso en ti.",
+            "explanation": "Pensar управляется предлогом en, а не de, хотя по-русски «думать о»."
+          }
+        ],
+        "recap": [
+          "Учите глагол вместе с предлогом: pensar en, hablar de, depender de, empezar a, ayudar a, quedar con, acordarse de.",
+          "После предлога ставьте существительное, местоимение или инфинитив.",
+          "В вопросах предлог сохраняется и может выноситься: ¿En qué piensas?",
+          "Не переносите русское управление автоматически.",
+          "Различайте hablar de (о чём) и hablar con (с кем)."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "¿Puedes escribirme que confías en el trabajo de Lucía y que enviamos el pedido y tu informe?",
+        "translation": "Можешь написать мне, что доверяешь работе Лусии и что мы отправляем заказ и твоё заключение?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-047-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Инес письменное подтверждение в сообщении, что она доверяет работе Лусии и что заказ и её заключение можно отправлять.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí. Confío en su trabajo. Enviamos el pedido y tu informe.",
+              "translation": "Да. Я доверяю её работе. Отправляем заказ и твоё заключение.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Gracias. Ya está.",
+                  "translation": "Спасибо. Готово."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Claro. Confío en el trabajo de Lucía. Envía el pedido y mi informe.",
+              "translation": "Конечно. Я доверяю работе Лусии. Отправь заказ и моё заключение.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto. Lo tengo.",
+                  "translation": "Отлично. У меня есть."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, hasta luego.",
+              "translation": "Спасибо, до встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, hasta luego.",
+                  "translation": "Спасибо, до встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Можешь написать мне, что доверяешь работе Лусии и что мы отправляем заказ и твоё заключение?",
+        "Можешь написать мне, что доверяешь работе Лусии и что мы отправляем заказ и твоё заключение?"
+      ],
+      "replies": [
+        {
+          "text": "Sí. Confío en su trabajo. Enviamos el pedido y tu informe.",
+          "translation": "Да. Я доверяю её работе. Отправляем заказ и твоё заключение."
+        },
+        {
+          "text": "Claro. Confío en el trabajo de Lucía. Envía el pedido y mi informe.",
+          "translation": "Конечно. Я доверяю работе Лусии. Отправь заказ и моё заключение."
+        }
+      ],
+      "patterns": [
+        "Sí. Confío en su trabajo. Enviamos el pedido y tu informe.",
+        "Claro. Confío en el trabajo de Lucía. Envía el pedido y mi informe.",
+        "Lucía dice que toca el piano cuando está nerviosa.",
+        "Sí, la recuerdo. Una canción de su padre.",
+        "¿Y tú? ¿Disfrutas de la música?",
+        "A veces. Pero no me gusta aburrirme en los conciertos.",
+        "Yo quiero apuntarme a clases de piano. ¿Y tú?",
+        "Estoy aprendiendo a bailar. Lo hago para descansar.",
+        "¿Quieres apuntarte conmigo a un concierto? Lo pasamos bien.",
+        "Vale. Antes coleccionaba sellos, pero ahora prefiero la música.",
+        "Entonces enviamos todo y luego vamos.",
+        "Confío en su trabajo. Envía el pedido y mi informe."
+      ]
+    }
+  }
+}

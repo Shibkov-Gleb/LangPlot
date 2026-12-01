@@ -1,0 +1,1003 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.b1.es-b1-081",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "B1",
+    "title": "Повторение: «Последние городские дела»",
+    "status": "draft",
+    "description": "Последняя казна · урок 81"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "paloma",
+      "name": "Палома",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "treasury",
+      "path": "assets/spanish/treasury.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-77b85e8720e4eacd0bd940a9",
+      "path": "assets/voices/es-b1/77b85e8720e4eacd0bd940a9.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d9cf75b19749945eec593e78",
+      "path": "assets/voices/es-b1/d9cf75b19749945eec593e78.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-5664988e77324ad6ca9cc0f5",
+      "path": "assets/voices/es-b1/5664988e77324ad6ca9cc0f5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-14104039f53e164771c68855",
+      "path": "assets/voices/es-b1/14104039f53e164771c68855.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-60c407754de44ec04f6270b2",
+      "path": "assets/voices/es-b1/60c407754de44ec04f6270b2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a4af00c2985b5ee883076aea",
+      "path": "assets/voices/es-b1/a4af00c2985b5ee883076aea.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-015ce9c49c47b503d58b8afa",
+      "path": "assets/voices/es-b1/015ce9c49c47b503d58b8afa.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ab30de48843d79f039d40821",
+      "path": "assets/voices/es-b1/ab30de48843d79f039d40821.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e6f58ab1f989c2737b7b7795",
+      "path": "assets/voices/es-b1/e6f58ab1f989c2737b7b7795.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-615cfc99f0fed7056f58476c",
+      "path": "assets/voices/es-b1/615cfc99f0fed7056f58476c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-54636cd3d0ddbd51cb747a5e",
+      "path": "assets/voices/es-b1/54636cd3d0ddbd51cb747a5e.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.b1.g30",
+      "description": "Определённый артикль может обобщать: la memoria, los documentos. Lo + прилагательное превращает признак в отвлечённое понятие: lo importante — важное; это не мужской предмет с el. После профессии без уточнения артикль обычно отсутствует. Название отдельного предмета требует своего рода и числа."
+    },
+    {
+      "id": "es.b1.v20.20",
+      "description": "запрашивать информацию"
+    },
+    {
+      "id": "es.b1.v20.21",
+      "description": "подавать жалобу"
+    },
+    {
+      "id": "es.b1.v20.22",
+      "description": "приспосабливать"
+    },
+    {
+      "id": "es.b1.v20.23",
+      "description": "облегчать; предоставлять"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Телефон лежит экраном вниз. Сначала звучат знакомые голоса, затем открывается текст. Никита отмечает не всё подряд, а детали, от которых зависит смысл сообщения. Материалы этой сверки: «Последние городские дела» и «Важное не в списке вещей». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-80",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-80",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-80",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-80",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero añadir a las personas.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero revisar cada traslado completo.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aquí se hacen las copias.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-77b85e8720e4eacd0bd940a9"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Nos reunimos después.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-d9cf75b19749945eec593e78"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Lo importante no son solo las cajas.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-5664988e77324ad6ca9cc0f5"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Y quién responde por cada traslado.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "paloma",
+      "voiceId": "voice-14104039f53e164771c68855"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Copias / Equipo / Transporte / Reunión / Personas / Cajas / Responsable",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-60c407754de44ec04f6270b2",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "solicitar información",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "solicitar información",
+          "note": "es.b1.v20.20"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-a4af00c2985b5ee883076aea",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «запрашивать информацию»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-correct",
+          "label": "solicitar información",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "el entorno",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "la zona peatonal",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v20.20"
+      ],
+      "exercise": {
+        "skill": "es.b1.v20.20",
+        "correct": "word-task-0-correct",
+        "feedback": "solicitar información — запрашивать информацию. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "presentar una queja",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "presentar una queja",
+          "note": "es.b1.v20.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-015ce9c49c47b503d58b8afa",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «подавать жалобу»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-correct",
+          "label": "presentar una queja",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "el entorno",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "la zona peatonal",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v20.21"
+      ],
+      "exercise": {
+        "skill": "es.b1.v20.21",
+        "correct": "word-task-1-correct",
+        "feedback": "presentar una queja — подавать жалобу. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "adaptar",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "adaptar",
+          "note": "es.b1.v20.22"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-ab30de48843d79f039d40821",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «приспосабливать»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-correct",
+          "label": "adaptar",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "el entorno",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "la zona peatonal",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v20.22"
+      ],
+      "exercise": {
+        "skill": "es.b1.v20.22",
+        "correct": "word-task-2-correct",
+        "feedback": "adaptar — приспосабливать. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "facilitar",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "facilitar",
+          "note": "es.b1.v20.23"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-e6f58ab1f989c2737b7b7795",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «облегчать; предоставлять»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-correct",
+          "label": "facilitar",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "el entorno",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "la zona peatonal",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v20.23"
+      ],
+      "exercise": {
+        "skill": "es.b1.v20.23",
+        "correct": "word-task-3-correct",
+        "feedback": "facilitar — облегчать; предоставлять. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Важное",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Важное",
+          "note": "es.b1.g30"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "el importante abstracto",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "lo importante",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "la importante sin objeto",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.b1.g30"
+      ],
+      "exercise": {
+        "skill": "es.b1.g30",
+        "correct": "grammar-correct",
+        "feedback": "lo importante. Lo выделяет отвлечённое качество, не подразумевает существительное мужского рода.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Lo importante es salir juntos.",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Lo importante es salir juntos.",
+          "note": "es.b1.g30"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-615cfc99f0fed7056f58476c",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La memoria no es una mercancía.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-54636cd3d0ddbd51cb747a5e",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Почему задачи распределены? Затем: Какую собственную ошибку замечает Никита?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Чтобы сохранить время и понятное место встречи, не полагаясь на одного человека. Затем: Он тоже описал перемещение вещей подробнее, чем перемещение людей.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Prefiero comprobar primero el documento.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.b1.choice-81": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "decision-1",
+          "label": "Prefiero escuchar antes de leer la transcripción.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.b1.choice-81": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.b1.g30",
+        "kind": "grammar",
+        "title": "Артикли, обобщение и lo + прилагательное",
+        "meaning": "Определённый артикль может обобщать: la memoria, los documentos. Lo + прилагательное превращает признак в отвлечённое понятие: lo importante — важное; это не мужской предмет с el. После профессии без уточнения артикль обычно отсутствует. Название отдельного предмета требует своего рода и числа.",
+        "example": "Lo importante es salir juntos."
+      },
+      {
+        "key": "es.b1.v20.20",
+        "kind": "word",
+        "title": "solicitar información",
+        "meaning": "запрашивать информацию"
+      },
+      {
+        "key": "es.b1.v20.21",
+        "kind": "word",
+        "title": "presentar una queja",
+        "meaning": "подавать жалобу"
+      },
+      {
+        "key": "es.b1.v20.22",
+        "kind": "word",
+        "title": "adaptar",
+        "meaning": "приспосабливать"
+      },
+      {
+        "key": "es.b1.v20.23",
+        "kind": "word",
+        "title": "facilitar",
+        "meaning": "облегчать; предоставлять"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.b1.choice-81",
+    "openings": [
+      "¿Qué está confirmado y qué falta comprobar?",
+      "¿Qué está confirmado y qué falta comprobar?"
+    ],
+    "contact": "paloma",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Последние городские дела». Запись: Copias / Equipo / Transporte / Reunión / Personas / Cajas / Responsable. Подтверждённый ответ: Чтобы сохранить время и понятное место встречи, не полагаясь на одного человека. Затем: Он тоже описал перемещение вещей подробнее, чем перемещение людей.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "De acuerdo. Revisemos lo que está confirmado.",
+    "carryFlags": [
+      "es.b1.choice-1",
+      "es.b1.choice-2",
+      "es.b1.choice-3",
+      "es.b1.choice-4",
+      "es.b1.choice-5",
+      "es.b1.choice-6",
+      "es.b1.choice-7",
+      "es.b1.choice-8",
+      "es.b1.choice-9",
+      "es.b1.choice-10",
+      "es.b1.choice-11",
+      "es.b1.choice-12",
+      "es.b1.choice-13",
+      "es.b1.choice-14",
+      "es.b1.choice-15",
+      "es.b1.choice-16",
+      "es.b1.choice-17",
+      "es.b1.choice-18",
+      "es.b1.choice-19",
+      "es.b1.choice-20",
+      "es.b1.choice-21",
+      "es.b1.choice-22",
+      "es.b1.choice-23",
+      "es.b1.choice-24",
+      "es.b1.choice-25",
+      "es.b1.choice-26",
+      "es.b1.choice-27",
+      "es.b1.choice-28",
+      "es.b1.choice-29",
+      "es.b1.choice-30",
+      "es.b1.choice-31",
+      "es.b1.choice-32",
+      "es.b1.choice-33",
+      "es.b1.choice-34",
+      "es.b1.choice-35",
+      "es.b1.choice-36",
+      "es.b1.choice-37",
+      "es.b1.choice-38",
+      "es.b1.choice-39",
+      "es.b1.choice-40",
+      "es.b1.choice-41",
+      "es.b1.choice-42",
+      "es.b1.choice-43",
+      "es.b1.choice-44",
+      "es.b1.choice-45",
+      "es.b1.choice-46",
+      "es.b1.choice-47",
+      "es.b1.choice-48",
+      "es.b1.choice-49",
+      "es.b1.choice-50",
+      "es.b1.choice-51",
+      "es.b1.choice-52",
+      "es.b1.choice-53",
+      "es.b1.choice-54",
+      "es.b1.choice-55",
+      "es.b1.choice-56",
+      "es.b1.choice-57",
+      "es.b1.choice-58",
+      "es.b1.choice-59",
+      "es.b1.choice-60",
+      "es.b1.choice-61",
+      "es.b1.choice-62",
+      "es.b1.choice-63",
+      "es.b1.choice-64",
+      "es.b1.choice-65",
+      "es.b1.choice-66",
+      "es.b1.choice-67",
+      "es.b1.choice-68",
+      "es.b1.choice-69",
+      "es.b1.choice-70",
+      "es.b1.choice-71",
+      "es.b1.choice-72",
+      "es.b1.choice-73",
+      "es.b1.choice-74",
+      "es.b1.choice-75",
+      "es.b1.choice-76",
+      "es.b1.choice-77",
+      "es.b1.choice-78",
+      "es.b1.choice-79",
+      "es.b1.choice-80",
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Лима · горы",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 81 завершён"
+    }
+  }
+}

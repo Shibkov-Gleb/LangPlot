@@ -1,0 +1,341 @@
+{
+  "protocol": "contextual-intensive-v2",
+  "pass": 3,
+  "errors": [
+    "Actually use a1.v01.11 you're welcome (пожалуйста (ответ на благодарность)) in dialogue. A synonym or a different word does not count.",
+    "Correct grammar example/practice for a1.g01",
+    "Correct grammar example/practice for a1.g01"
+  ],
+  "draft": {
+    "title": "Илья в аэропорту: первые вежливые фразы",
+    "units": [
+      {
+        "source": "1",
+        "segments": [
+          {
+            "id": "main",
+            "stage": "Илья останавливается у выхода из зала прилёта. В кармане адрес мастерской в Олдер-Свитче; английских слов он знает совсем мало. На скамье прислонена табличка SOMOV, но рядом никто не ждёт. Сотрудница справочного окна замечает, как он переводит взгляд с таблички на выход. Атмосфера напряжённая: Илья растерян, сотрудница готова помочь.",
+            "lines": [
+              [
+                "clerk",
+                "Hello.",
+                "Здравствуйте.",
+                "дружелюбно, с лёгкой улыбкой"
+              ],
+              [
+                "ilya",
+                "Hello.",
+                "Здравствуйте.",
+                "немного неуверенно"
+              ],
+              [
+                "clerk",
+                "Good afternoon.",
+                "Добрый день.",
+                "спокойно"
+              ],
+              [
+                "ilya",
+                "Good afternoon.",
+                "Добрый день.",
+                "слегка кивает"
+              ],
+              [
+                "clerk",
+                "Can I help you?",
+                "Я могу вам помочь?",
+                "внимательно смотрит на Илью"
+              ],
+              [
+                "ilya",
+                "Excuse me, I’m looking for the workshop in Alder Switch.",
+                "Извините, я ищу мастерскую в Олдер-Свитче.",
+                "показывает адрес в кармане"
+              ],
+              [
+                "clerk",
+                "Yes, I can help with that.",
+                "Да, я могу вам помочь.",
+                "кивает"
+              ],
+              [
+                "ilya",
+                "Thank you very much.",
+                "Большое спасибо.",
+                "с облегчением"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "source": "2",
+        "segments": [
+          {
+            "id": "main",
+            "stage": "Илья кладёт адрес на край стойки. Сотрудница показывает соседнее окно, где помогут с дальнейшей дорогой, и прощается. Он уже разворачивается, но замечает её поднятую ладонь. Теперь нужно закончить первый разговор, а не поздороваться ещё раз. Атмосфера немного суетливая: в зале много людей, все спешат.",
+            "lines": [
+              [
+                "clerk",
+                "Goodbye.",
+                "До свидания.",
+                "слегка машет рукой"
+              ],
+              [
+                "ilya",
+                "Goodbye.",
+                "До свидания.",
+                "начинает уходить"
+              ],
+              [
+                "clerk-two",
+                "Hello.",
+                "Здравствуйте.",
+                "приветливо"
+              ],
+              [
+                "ilya",
+                "Hello.",
+                "Здравствуйте.",
+                "останавливается"
+              ],
+              [
+                "clerk",
+                "You need to go to the next window over there.",
+                "Вам нужно пройти к следующему окну вон там.",
+                "указывает рукой"
+              ],
+              [
+                "ilya",
+                "Sorry, I didn’t understand right away.",
+                "Извините, я не сразу понял.",
+                "немного смущённо"
+              ],
+              [
+                "clerk",
+                "No problem. Please go there.",
+                "Ничего страшного. Пожалуйста, пройдите туда.",
+                "доброжелательно"
+              ],
+              [
+                "ilya",
+                "Thank you.",
+                "Спасибо.",
+                "кивает"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "key": "a1.g01",
+        "source": "1",
+        "segment": "main",
+        "line": 0,
+        "surface": "Hello.",
+        "practice": [
+          [
+            "clerk",
+            "____.",
+            "Здравствуйте.",
+            "Hello",
+            "Good afternoon",
+            "Goodbye",
+            "Приветствие может быть самостоятельной репликой без подлежащего"
+          ]
+        ]
+      },
+      {
+        "key": "a1.g01",
+        "source": "2",
+        "segment": "main",
+        "line": 0,
+        "surface": "Goodbye.",
+        "practice": [
+          [
+            "clerk",
+            "____.",
+            "До свидания.",
+            "Goodbye",
+            "Hello",
+            "Good afternoon",
+            "Прощание может быть самостоятельной репликой без подлежащего"
+          ]
+        ]
+      }
+    ],
+    "phone": {
+      "goal": "Илья должен уточнить у сотрудницы, правильно ли он понял направление к мастерской",
+      "opening": [
+        "Can you please confirm if I’m going the right way to the workshop in Alder Switch?",
+        "Не могли бы вы, пожалуйста, подтвердить, правильно ли я иду в мастерскую в Олдер-Свитче?"
+      ],
+      "answers": [
+        [
+          "Yes, that’s correct. Follow the signs to the exit and then turn left.",
+          "Да, всё верно. Следуйте указателям к выходу, а затем поверните налево.",
+          "Thank you very much. Goodbye.",
+          "Большое спасибо. До свидания."
+        ],
+        [
+          "No, you need to go in the opposite direction. The workshop is on the other side of the terminal.",
+          "Нет, вам нужно идти в противоположном направлении. Мастерская находится на другой стороне терминала.",
+          "I see. Thank you. Goodbye.",
+          "Понял. Спасибо. До свидания."
+        ]
+      ],
+      "closing": [
+        "Take care.",
+        "Берегите себя."
+      ]
+    },
+    "uses": [
+      {
+        "key": "a1.v01.01",
+        "source": "1",
+        "segment": "main",
+        "line": 0,
+        "surface": "Hello",
+        "practice": [
+          "clerk",
+          "____.",
+          "Здравствуйте.",
+          "Hello",
+          "good afternoon",
+          "goodbye",
+          "Восстановите выражение «здравствуйте; привет» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v01.03",
+        "source": "1",
+        "segment": "main",
+        "line": 2,
+        "surface": "Good afternoon",
+        "practice": [
+          "clerk",
+          "____.",
+          "Добрый день.",
+          "Good afternoon",
+          "hello",
+          "goodbye",
+          "Восстановите выражение «добрый день» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v01.06",
+        "source": "2",
+        "segment": "main",
+        "line": 0,
+        "surface": "Goodbye",
+        "practice": [
+          "clerk",
+          "____.",
+          "До свидания.",
+          "Goodbye",
+          "hello",
+          "good afternoon",
+          "Восстановите выражение «до свидания» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v01.08",
+        "source": "2",
+        "segment": "main",
+        "line": 6,
+        "surface": "Please",
+        "practice": [
+          "clerk",
+          "No problem. ____ go there.",
+          "Ничего страшного. Пожалуйста, пройдите туда.",
+          "Please",
+          "hello",
+          "good afternoon",
+          "Восстановите выражение «пожалуйста (просьба)» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v01.09",
+        "source": "1",
+        "segment": "main",
+        "line": 7,
+        "surface": "Thank you",
+        "practice": [
+          "ilya",
+          "____ very much.",
+          "Большое спасибо.",
+          "Thank you",
+          "hello",
+          "good afternoon",
+          "Восстановите выражение «спасибо» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v01.12",
+        "source": "2",
+        "segment": "main",
+        "line": 5,
+        "surface": "Sorry",
+        "practice": [
+          "ilya",
+          "____, I didn’t understand right away.",
+          "Извините, я не сразу понял.",
+          "Sorry",
+          "hello",
+          "good afternoon",
+          "Восстановите выражение «извините; простите» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v01.13",
+        "source": "1",
+        "segment": "main",
+        "line": 5,
+        "surface": "Excuse me",
+        "practice": [
+          "ilya",
+          "____, I’m looking for the workshop in Alder Switch.",
+          "Извините, я ищу мастерскую в Олдер-Свитче.",
+          "Excuse me",
+          "hello",
+          "good afternoon",
+          "Восстановите выражение «извините (обращение)» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v01.14",
+        "source": "1",
+        "segment": "main",
+        "line": 6,
+        "surface": "Yes",
+        "practice": [
+          "clerk",
+          "____, I can help with that.",
+          "Да, я могу вам помочь.",
+          "Yes",
+          "hello",
+          "good afternoon",
+          "Восстановите выражение «да» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v01.15",
+        "source": "2",
+        "segment": "main",
+        "line": 6,
+        "surface": "No",
+        "practice": [
+          "clerk",
+          "____ problem. Please go there.",
+          "Ничего страшного. Пожалуйста, пройдите туда.",
+          "No",
+          "hello",
+          "good afternoon",
+          "Восстановите выражение «нет» в знакомой реплике."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1043 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-121",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Книги и один кофе",
+    "status": "draft",
+    "description": "Золотой груз · урок 121"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "cargo",
+      "path": "assets/spanish/cargo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-d7a74149a113595094b24232",
+      "path": "assets/voices/es-a1/d7a74149a113595094b24232.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-278adab081599a635e2969be",
+      "path": "assets/voices/es-a1/278adab081599a635e2969be.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-2aed4ba3be785a4de8736b70",
+      "path": "assets/voices/es-a1/2aed4ba3be785a4de8736b70.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-dd958c4242ea3bde55affc83",
+      "path": "assets/voices/es-a1/dd958c4242ea3bde55affc83.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-bd2ca93bc9e640aef3fb7c01",
+      "path": "assets/voices/es-a1/bd2ca93bc9e640aef3fb7c01.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-2b2198c7221f96a6cf0f46c5",
+      "path": "assets/voices/es-a1/2b2198c7221f96a6cf0f46c5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-5b0843a80c2ba29a6c947da4",
+      "path": "assets/voices/es-a1/5b0843a80c2ba29a6c947da4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-cd372b7c6aadafddfffdcdf7",
+      "path": "assets/voices/es-a1/cd372b7c6aadafddfffdcdf7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b6d46bcb996b0741d75272f2",
+      "path": "assets/voices/es-a1/b6d46bcb996b0741d75272f2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7fe422916adb69d63abf865b",
+      "path": "assets/voices/es-a1/7fe422916adb69d63abf865b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b72d5809bf7d3c796006836a",
+      "path": "assets/voices/es-a1/b72d5809bf7d3c796006836a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-288c6b005f684b104c26b28b",
+      "path": "assets/voices/es-a1/288c6b005f684b104c26b28b.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g19",
+      "description": "Gustar согласуется с тем, что нравится: me gusta el café, me gustan los libros. После gusta можно поставить инфинитив: me gusta leer. Человек обозначается me/te/le/nos/os/les. A mí/a ti усиливает или противопоставляет, но короткое me/te сохраняется."
+    },
+    {
+      "id": "es.a1.v25.09",
+      "description": "сериал"
+    },
+    {
+      "id": "es.a1.v25.10",
+      "description": "театр"
+    },
+    {
+      "id": "es.a1.v25.11",
+      "description": "чтение"
+    },
+    {
+      "id": "es.a1.v25.12",
+      "description": "роман"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Инес достаёт книгу, Никита — холодный кофе. Они сравнивают предпочтения, и число предметов меняет глагол. Книги не становятся множеством только потому, что их любят двое.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-120",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-120",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-120",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-120",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Necesito el recibo.».",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Necesito una foto.».",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Me gusta el café.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-d7a74149a113595094b24232"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Me gustan los libros.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-278adab081599a635e2969be"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y leer?",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-2aed4ba3be785a4de8736b70"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Me gusta leer.",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "Me gusta leer.",
+          "note": "es.a1.g19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-dd958c4242ea3bde55affc83"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Me gusta leer. / Me gustan los libros.",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "Me gusta leer.",
+          "note": "es.a1.g19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-bd2ca93bc9e640aef3fb7c01",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la serie",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "la serie",
+          "note": "es.a1.v25.09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-2b2198c7221f96a6cf0f46c5",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «сериал»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "el tiempo libre",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "la afición",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "la serie",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v25.09"
+      ],
+      "exercise": {
+        "skill": "es.a1.v25.09",
+        "correct": "word-task-0-correct",
+        "feedback": "la serie — сериал. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el teatro",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "el teatro",
+          "note": "es.a1.v25.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-5b0843a80c2ba29a6c947da4",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «театр»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "el tiempo libre",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "la afición",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "el teatro",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v25.10"
+      ],
+      "exercise": {
+        "skill": "es.a1.v25.10",
+        "correct": "word-task-1-correct",
+        "feedback": "el teatro — театр. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la lectura",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "la lectura",
+          "note": "es.a1.v25.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-cd372b7c6aadafddfffdcdf7",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «чтение»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "el tiempo libre",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "la afición",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "la lectura",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v25.11"
+      ],
+      "exercise": {
+        "skill": "es.a1.v25.11",
+        "correct": "word-task-2-correct",
+        "feedback": "la lectura — чтение. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la novela",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "la novela",
+          "note": "es.a1.v25.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-b6d46bcb996b0741d75272f2",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «роман»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "el tiempo libre",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "la afición",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "la novela",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v25.12"
+      ],
+      "exercise": {
+        "skill": "es.a1.v25.12",
+        "correct": "word-task-3-correct",
+        "feedback": "la novela — роман. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Me ____ los libros",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "Me ____ los libros",
+          "note": "es.a1.g19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-correct",
+          "label": "gustan",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "gusto",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "gusta",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a1.g19"
+      ],
+      "exercise": {
+        "skill": "es.a1.g19",
+        "correct": "grammar-correct",
+        "feedback": "gustan. Нравятся несколько книг. Количество человека здесь не определяет глагол.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Me gusta leer.",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "Me gusta leer.",
+          "note": "es.a1.g19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-dd958c4242ea3bde55affc83",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "A Inés le gustan los mapas.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-7fe422916adb69d63abf865b",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Почему при leer используется gusta?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Инфинитивное действие требует единственного числа.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Me gusta leer.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a1.choice-121": true
+          },
+          "journalEntry": "Инфинитив сочетается с gusta."
+        },
+        {
+          "id": "decision-1",
+          "label": "Me gustan los libros.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a1.choice-121": false
+          },
+          "journalEntry": "Во множественном числе нужен gustan."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "A mí también.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-b72d5809bf7d3c796006836a"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Инфинитив сочетается с gusta.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-288c6b005f684b104c26b28b"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Во множественном числе нужен gustan.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g19",
+        "kind": "grammar",
+        "title": "Gustar: согласование с предметом предпочтения",
+        "meaning": "Gustar согласуется с тем, что нравится: me gusta el café, me gustan los libros. После gusta можно поставить инфинитив: me gusta leer. Человек обозначается me/te/le/nos/os/les. A mí/a ti усиливает или противопоставляет, но короткое me/te сохраняется.",
+        "example": "Me gusta leer."
+      },
+      {
+        "key": "es.a1.v25.09",
+        "kind": "word",
+        "title": "la serie",
+        "meaning": "сериал"
+      },
+      {
+        "key": "es.a1.v25.10",
+        "kind": "word",
+        "title": "el teatro",
+        "meaning": "театр"
+      },
+      {
+        "key": "es.a1.v25.11",
+        "kind": "word",
+        "title": "la lectura",
+        "meaning": "чтение"
+      },
+      {
+        "key": "es.a1.v25.12",
+        "kind": "word",
+        "title": "la novela",
+        "meaning": "роман"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-121",
+    "openings": [
+      "¿Qué dice la nota?",
+      "¿Qué dice la nota?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Книги и один кофе. Запись: Me gusta leer. / Me gustan los libros.. Подтверждённый ответ: Инфинитивное действие требует единственного числа.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. ¿Otra pregunta?",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "es.a1.choice-6",
+      "es.a1.choice-7",
+      "es.a1.choice-8",
+      "es.a1.choice-9",
+      "es.a1.choice-10",
+      "es.a1.choice-11",
+      "es.a1.choice-12",
+      "es.a1.choice-13",
+      "es.a1.choice-14",
+      "es.a1.choice-15",
+      "es.a1.choice-16",
+      "es.a1.choice-17",
+      "es.a1.choice-18",
+      "es.a1.choice-19",
+      "es.a1.choice-20",
+      "es.a1.choice-21",
+      "es.a1.choice-22",
+      "es.a1.choice-23",
+      "es.a1.choice-24",
+      "es.a1.choice-25",
+      "es.a1.choice-26",
+      "es.a1.choice-27",
+      "es.a1.choice-28",
+      "es.a1.choice-29",
+      "es.a1.choice-30",
+      "es.a1.choice-31",
+      "es.a1.choice-32",
+      "es.a1.choice-33",
+      "es.a1.choice-34",
+      "es.a1.choice-35",
+      "es.a1.choice-36",
+      "es.a1.choice-37",
+      "es.a1.choice-38",
+      "es.a1.choice-39",
+      "es.a1.choice-40",
+      "es.a1.choice-41",
+      "es.a1.choice-42",
+      "es.a1.choice-43",
+      "es.a1.choice-44",
+      "es.a1.choice-45",
+      "es.a1.choice-46",
+      "es.a1.choice-47",
+      "es.a1.choice-48",
+      "es.a1.choice-49",
+      "es.a1.choice-50",
+      "es.a1.choice-51",
+      "es.a1.choice-52",
+      "es.a1.choice-53",
+      "es.a1.choice-54",
+      "es.a1.choice-55",
+      "es.a1.choice-56",
+      "es.a1.choice-57",
+      "es.a1.choice-58",
+      "es.a1.choice-59",
+      "es.a1.choice-60",
+      "es.a1.choice-61",
+      "es.a1.choice-62",
+      "es.a1.choice-63",
+      "es.a1.choice-64",
+      "es.a1.choice-65",
+      "es.a1.choice-66",
+      "es.a1.choice-67",
+      "es.a1.choice-68",
+      "es.a1.choice-69",
+      "es.a1.choice-70",
+      "es.a1.choice-71",
+      "es.a1.choice-72",
+      "es.a1.choice-73",
+      "es.a1.choice-74",
+      "es.a1.choice-75",
+      "es.a1.choice-76",
+      "es.a1.choice-77",
+      "es.a1.choice-78",
+      "es.a1.choice-79",
+      "es.a1.choice-80",
+      "es.a1.choice-81",
+      "es.a1.choice-82",
+      "es.a1.choice-83",
+      "es.a1.choice-84",
+      "es.a1.choice-85",
+      "es.a1.choice-86",
+      "es.a1.choice-87",
+      "es.a1.choice-88",
+      "es.a1.choice-89",
+      "es.a1.choice-90",
+      "es.a1.choice-91",
+      "es.a1.choice-92",
+      "es.a1.choice-93",
+      "es.a1.choice-94",
+      "es.a1.choice-95",
+      "es.a1.choice-96",
+      "es.a1.choice-97",
+      "es.a1.choice-98",
+      "es.a1.choice-99",
+      "es.a1.choice-100",
+      "es.a1.choice-101",
+      "es.a1.choice-102",
+      "es.a1.choice-103",
+      "es.a1.choice-104",
+      "es.a1.choice-105",
+      "es.a1.choice-106",
+      "es.a1.choice-107",
+      "es.a1.choice-108",
+      "es.a1.choice-109",
+      "es.a1.choice-110",
+      "es.a1.choice-111",
+      "es.a1.choice-112",
+      "es.a1.choice-113",
+      "es.a1.choice-114",
+      "es.a1.choice-115",
+      "es.a1.choice-116",
+      "es.a1.choice-117",
+      "es.a1.choice-118",
+      "es.a1.choice-119",
+      "es.a1.choice-120",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 121 завершён"
+    }
+  }
+}

@@ -1,0 +1,926 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-014",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Знак вопроса",
+    "status": "draft",
+    "description": "Золотой груз · урок 14"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "person-1d80e1757",
+      "name": "Запись",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "pilar",
+      "name": "Пилар",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "seville",
+      "path": "assets/spanish/seville.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-bd27fa4e469871d4ed681210",
+      "path": "assets/voices/es-a1/bd27fa4e469871d4ed681210.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-5b902696d3d9aa68bc46b163",
+      "path": "assets/voices/es-a1/5b902696d3d9aa68bc46b163.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7826fb5db1bd074a1ba2d334",
+      "path": "assets/voices/es-a1/7826fb5db1bd074a1ba2d334.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-762b3cc894cb4e6acaa4008f",
+      "path": "assets/voices/es-a1/762b3cc894cb4e6acaa4008f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-bc05d281c9a5a7fc371a33f9",
+      "path": "assets/voices/es-a1/bc05d281c9a5a7fc371a33f9.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e8cae7d61e3aa6fee3b0be60",
+      "path": "assets/voices/es-a1/e8cae7d61e3aa6fee3b0be60.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e41faab389a75f76d12470c8",
+      "path": "assets/voices/es-a1/e41faab389a75f76d12470c8.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9f09da095c2ba2cc75b78567",
+      "path": "assets/voices/es-a1/9f09da095c2ba2cc75b78567.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9baa4d89ca364c210ece30c2",
+      "path": "assets/voices/es-a1/9baa4d89ca364c210ece30c2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d5f7bf722a47d879f0e2296f",
+      "path": "assets/voices/es-a1/d5f7bf722a47d879f0e2296f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f2479622a1f0e4ba6cef0ad1",
+      "path": "assets/voices/es-a1/f2479622a1f0e4ba6cef0ad1.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g30",
+      "description": "В простом сообщении согласуйте подлежащее с глаголом: yo tengo, ella tiene. В вопросе испанскому не нужен аналог do. Основной смысл можно выразить коротко: nombre + es…, предмет + está…, tengo…. Испанский допускает пропуск очевидного подлежащего, но не личного глагола в полном сообщении."
+    },
+    {
+      "id": "es.a1.v04.11",
+      "description": "твой; твои"
+    },
+    {
+      "id": "es.a1.v04.12",
+      "description": "его; её; Ваш; их (по контексту)"
+    },
+    {
+      "id": "es.a1.v04.13",
+      "description": "наш; наша"
+    },
+    {
+      "id": "es.a1.v04.14",
+      "description": "этот / эта"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Инес присылает два коротких сообщения: одно сообщает место, другое спрашивает о нём. Никита сначала читает их одинаково. После повторного прослушивания вопросительный знак перестаёт быть украшением.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-13",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-13",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-13",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-13",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «¿Dónde está Denis?».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «¿Quién es Inés?».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Denis está aquí.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-1d80e1757",
+      "voiceId": "voice-bd27fa4e469871d4ed681210"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Denis está aquí?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-1d80e1757",
+      "voiceId": "voice-5b902696d3d9aa68bc46b163"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Denis está aquí?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-5b902696d3d9aa68bc46b163"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No sé.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-7826fb5db1bd074a1ba2d334"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Denis está aquí. / ¿Denis está aquí?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-762b3cc894cb4e6acaa4008f",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "tu / tus",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "tu / tus",
+          "note": "es.a1.v04.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-bc05d281c9a5a7fc371a33f9",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «твой; твои»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "tú",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "tu / tus",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "yo",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v04.11"
+      ],
+      "exercise": {
+        "skill": "es.a1.v04.11",
+        "correct": "word-task-0-correct",
+        "feedback": "tu / tus — твой; твои. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "su / sus",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "su / sus",
+          "note": "es.a1.v04.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-e8cae7d61e3aa6fee3b0be60",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «его; её; Ваш; их (по контексту)»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "tú",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "su / sus",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "yo",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v04.12"
+      ],
+      "exercise": {
+        "skill": "es.a1.v04.12",
+        "correct": "word-task-1-correct",
+        "feedback": "su / sus — его; её; Ваш; их (по контексту). Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "nuestro/a",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "nuestro/a",
+          "note": "es.a1.v04.13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-e41faab389a75f76d12470c8",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «наш; наша»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "tú",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "nuestro/a",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "yo",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v04.13"
+      ],
+      "exercise": {
+        "skill": "es.a1.v04.13",
+        "correct": "word-task-2-correct",
+        "feedback": "nuestro/a — наш; наша. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "este / esta",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "este / esta",
+          "note": "es.a1.v04.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-9f09da095c2ba2cc75b78567",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «этот / эта»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "tú",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "este / esta",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "yo",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v04.14"
+      ],
+      "exercise": {
+        "skill": "es.a1.v04.14",
+        "correct": "word-task-3-correct",
+        "feedback": "este / esta — этот / эта. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Полный вопрос",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Полный вопрос",
+          "note": "es.a1.g30"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "¿Denis vivir aquí?",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "¿Denis vive aquí?",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "¿Do Denis vive aquí?",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a1.g30"
+      ],
+      "exercise": {
+        "skill": "es.a1.g30",
+        "correct": "grammar-correct",
+        "feedback": "¿Denis vive aquí?. Произнесите вопрос с вопросительной интонацией; дополнительного глагола нет.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Denis vive aquí.",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Denis vive aquí.",
+          "note": "es.a1.g30"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-9baa4d89ca364c210ece30c2",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Vive Denis aquí? Sí, vive aquí.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-d5f7bf722a47d879f0e2296f",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Какая строка сообщает факт, а какая задаёт вопрос?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Первая сообщает; вторая спрашивает.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "¿Denis está aquí?",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a1.choice-14": true
+          },
+          "journalEntry": "Она отвечает на вопрос, не подтверждая сообщение."
+        },
+        {
+          "id": "decision-1",
+          "label": "No sé.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a1.choice-14": false
+          },
+          "journalEntry": "Ложное подтверждение не отправляется."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No sé.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-7826fb5db1bd074a1ba2d334"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Она отвечает на вопрос, не подтверждая сообщение.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-f2479622a1f0e4ba6cef0ad1"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Ложное подтверждение не отправляется.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g30",
+        "kind": "grammar",
+        "title": "Простое предложение, согласование и вопрос без do",
+        "meaning": "В простом сообщении согласуйте подлежащее с глаголом: yo tengo, ella tiene. В вопросе испанскому не нужен аналог do. Основной смысл можно выразить коротко: nombre + es…, предмет + está…, tengo…. Испанский допускает пропуск очевидного подлежащего, но не личного глагола в полном сообщении.",
+        "example": "Denis vive aquí."
+      },
+      {
+        "key": "es.a1.v04.11",
+        "kind": "word",
+        "title": "tu / tus",
+        "meaning": "твой; твои"
+      },
+      {
+        "key": "es.a1.v04.12",
+        "kind": "word",
+        "title": "su / sus",
+        "meaning": "его; её; Ваш; их (по контексту)"
+      },
+      {
+        "key": "es.a1.v04.13",
+        "kind": "word",
+        "title": "nuestro/a",
+        "meaning": "наш; наша"
+      },
+      {
+        "key": "es.a1.v04.14",
+        "kind": "word",
+        "title": "este / esta",
+        "meaning": "этот / эта"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-14",
+    "openings": [
+      "¿Qué dice la nota?",
+      "¿Qué dice la nota?"
+    ],
+    "contact": "pilar",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Знак вопроса. Запись: Denis está aquí. / ¿Denis está aquí?. Подтверждённый ответ: Первая сообщает; вторая спрашивает.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. ¿Otra pregunta?",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "es.a1.choice-6",
+      "es.a1.choice-7",
+      "es.a1.choice-8",
+      "es.a1.choice-9",
+      "es.a1.choice-10",
+      "es.a1.choice-11",
+      "es.a1.choice-12",
+      "es.a1.choice-13",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 14 завершён"
+    }
+  }
+}

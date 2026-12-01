@@ -1,0 +1,2235 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-037",
+    "version": "1.1.0",
+    "title": "Чей код",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 37"
+  },
+  "entrySceneId": "u39-arrival",
+  "resources": [
+    {
+      "id": "r39-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-39",
+      "path": "assets/season/depot.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-owen-39",
+      "path": "assets/last-row/owen.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ruth-39",
+      "path": "assets/first-act/ruth.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-99c6efad093b19dc3eec886a",
+      "path": "assets/voices/en-a2-gemini/9df3fdfea52dfebc54455650.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a9c0b4c67e405e13919682bf",
+      "path": "assets/voices/en-a2-gemini/03842ae60e1eef2492024913.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-cebd2548565d6e9da37bf2be",
+      "path": "assets/voices/en-a2-gemini/59380f1b407ccf0e9484f0fd.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v39.15",
+      "description": "print"
+    },
+    {
+      "id": "v39.16",
+      "description": "copy"
+    },
+    {
+      "id": "v39.17",
+      "description": "identity card / ID card"
+    },
+    {
+      "id": "v39.18",
+      "description": "ID number"
+    },
+    {
+      "id": "v39.19",
+      "description": "contact details"
+    },
+    {
+      "id": "v39.20",
+      "description": "first name / last name"
+    },
+    {
+      "id": "v39.21",
+      "description": "postcode / ZIP code"
+    },
+    {
+      "id": "v39.22",
+      "description": "register"
+    },
+    {
+      "id": "v39.23",
+      "description": "registration"
+    },
+    {
+      "id": "v39.24",
+      "description": "confirm"
+    },
+    {
+      "id": "v39.25",
+      "description": "confirmation"
+    },
+    {
+      "id": "v39.26",
+      "description": "send something by post"
+    },
+    {
+      "id": "v39.27",
+      "description": "Please sign here."
+    },
+    {
+      "id": "v39.28",
+      "description": "Could you help me fill in this form?"
+    },
+    {
+      "id": "g16",
+      "description": "Вежливые просьбы, разрешение и предложения"
+    },
+    {
+      "id": "g16-q68aaab7f",
+      "description": "Вежливые просьбы, разрешение и предложения"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u39-arrival",
+      "text": "В старом кассовом аппарате вместо денег жетоны. Оуэн выбирает один с дырочкой и крутит на столе. Пока тот крутится, он успевает признаться.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-39",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u39-next",
+          "label": "Дальше",
+          "target": "u39-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u39-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-39",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u39-choose-a",
+          "label": "Let Owen make the call.",
+          "target": "u39-response-0-0",
+          "setFlags": {
+            "e39d.a": true,
+            "known.e39d.a": true
+          },
+          "journalEntry": "Owen made his own call.",
+          "translation": "Пусть Оуэн позвонит."
+        },
+        {
+          "id": "u39-choose-b",
+          "label": "Make the call beside him.",
+          "target": "u39-response-1-0",
+          "setFlags": {
+            "e39d.a": false,
+            "known.e39d.a": true
+          },
+          "journalEntry": "Ruth heard Owen agree with my words.",
+          "translation": "Позвони рядом с ним."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u39-document-intro",
+      "text": "I want a record of my call. Read the contact card before I dial.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-39",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u39-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-39",
+      "voiceId": "voice-99c6efad093b19dc3eec886a"
+    },
+    {
+      "id": "u39-response-0-0",
+      "text": "Ruth? It's Owen. I need you to write something down.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-39",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u39-next",
+          "label": "Дальше",
+          "target": "u39-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-39",
+      "voiceId": "voice-a9c0b4c67e405e13919682bf"
+    },
+    {
+      "id": "u39-response-1-0",
+      "text": "He's there with you? Put me on speaker.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-39",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u39-next",
+          "label": "Дальше",
+          "target": "u39-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ruth",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-ruth-39",
+      "voiceId": "voice-cebd2548565d6e9da37bf2be"
+    },
+    {
+      "id": "u39-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Could you help me fill in this form? The registration page has no contact details.",
+      "resourceId": "background-39",
+      "marks": [
+        {
+          "text": "contact details",
+          "note": "v39.19"
+        },
+        {
+          "text": "registration",
+          "note": "v39.23"
+        },
+        {
+          "text": "Could you help me fill in this form",
+          "note": "v39.28"
+        },
+        {
+          "text": "Could you help me fill in this form?",
+          "note": "g16"
+        }
+      ],
+      "introduces": [
+        "v39.19",
+        "v39.19",
+        "v39.23",
+        "v39.23",
+        "v39.28",
+        "v39.28",
+        "g16",
+        "g16-q68aaab7f"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u39-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u39-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "That is an old visitor book. First name, last name, ID number. Do not put yours in it.",
+      "resourceId": "background-39",
+      "marks": [
+        {
+          "text": "ID number",
+          "note": "v39.18"
+        },
+        {
+          "text": "First name",
+          "note": "v39.20"
+        }
+      ],
+      "introduces": [
+        "v39.18",
+        "v39.18",
+        "v39.20",
+        "v39.20"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u39-line-2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-39"
+    },
+    {
+      "id": "u39-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Did Mae register with her identity card?",
+      "resourceId": "background-39",
+      "marks": [
+        {
+          "text": "identity card",
+          "note": "v39.17"
+        },
+        {
+          "text": "register",
+          "note": "v39.22"
+        }
+      ],
+      "introduces": [
+        "v39.17",
+        "v39.17",
+        "v39.22",
+        "v39.22"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u39-line-3",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u39-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "No. I gave her the depot code. If Ruth asks, it was me.",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u39-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-39"
+    },
+    {
+      "id": "u39-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Why did you not confirm that before?",
+      "resourceId": "background-39",
+      "marks": [
+        {
+          "text": "confirm",
+          "note": "v39.24"
+        }
+      ],
+      "introduces": [
+        "v39.24",
+        "v39.24"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u39-expanded-main-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u39-expanded-main-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "I thought she would lose her job. Now she could lose more.",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u39-expanded-main-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-39"
+    },
+    {
+      "id": "u39-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I can print a copy of your words, not her personal details.",
+      "resourceId": "background-39",
+      "marks": [
+        {
+          "text": "print",
+          "note": "v39.15"
+        },
+        {
+          "text": "copy",
+          "note": "v39.16"
+        }
+      ],
+      "introduces": [
+        "v39.15",
+        "v39.15",
+        "v39.16",
+        "v39.16"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u39-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u39-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Yes. Send it by post if you need a date on it. My ZIP code is on the wall.",
+      "resourceId": "background-39",
+      "marks": [
+        {
+          "text": "ZIP code",
+          "note": "v39.21"
+        },
+        {
+          "text": "Send it by post",
+          "note": "v39.26"
+        }
+      ],
+      "introduces": [
+        "v39.21",
+        "v39.21",
+        "v39.26",
+        "v39.26"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u39-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-39"
+    },
+    {
+      "id": "u39-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Please sign here. Then it is your confirmation, not my guess.",
+      "resourceId": "background-39",
+      "marks": [
+        {
+          "text": "confirmation",
+          "note": "v39.25"
+        },
+        {
+          "text": "Please sign here",
+          "note": "v39.27"
+        }
+      ],
+      "introduces": [
+        "v39.25",
+        "v39.25",
+        "v39.27",
+        "v39.27"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u39-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u39-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Say I gave it to her. Do not say she stole it.",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-39-main-v39-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-39"
+    },
+    {
+      "id": "practice-39-main-v39-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I can ____ a copy of your words, not her personal details.",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «печатать на принтере». Ищите подходящую форму.",
+      "support": {
+        "model": "I can print a copy of your words, not her personal details.",
+        "translation": "Могу распечатать копию твоих слов, а не её личные данные.",
+        "explanation": "Восстановите выражение «печатать на принтере» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v39.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «печатать на принтере» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "print",
+          "target": "practice-39-main-v39-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "copy",
+          "target": "practice-39-main-v39-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "identity card",
+          "target": "practice-39-main-v39-15-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-39-main-v39-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I need two pages of this document, so ____ them for me, please.",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.15"
+      ],
+      "caption": "Учебная ситуация. Ты просишь коллегу сделать бумажные страницы из файла на компьютере.",
+      "exercise": {
+        "skill": "v39.15",
+        "correct": "pick-0c57034a888c",
+        "feedback": "После please в просьбе нужен глагол в базовой форме: print. Формы prints и printing здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8e1ae6a11582",
+          "label": "printing",
+          "target": "practice-39-main-v39-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0c57034a888c",
+          "label": "print",
+          "target": "practice-39-main-v39-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ec25adb09fe7",
+          "label": "prints",
+          "target": "practice-39-main-v39-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "глагол со значением «выводить на бумагу»",
+        "solution": {
+          "text": "I need two pages of this document, so print them for me, please.",
+          "translation": "Мне нужны две страницы этого документа, поэтому распечатай их для меня, пожалуйста.",
+          "explanation": "После please в просьбе нужен глагол в базовой форме: print. Формы prints и printing здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-v39-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I can print a ____ of your words, not her personal details.",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «копия; копировать». Ищите подходящую форму.",
+      "support": {
+        "model": "I can print a copy of your words, not her personal details.",
+        "translation": "Могу распечатать копию твоих слов, а не её личные данные.",
+        "explanation": "Восстановите выражение «копия; копировать» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v39.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «копия; копировать» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "copy",
+          "target": "practice-39-main-v39-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "print",
+          "target": "practice-39-main-v39-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "identity card",
+          "target": "practice-39-main-v39-16-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-39-main-v39-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This is the only ____ of the letter, so keep it safe.",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.16"
+      ],
+      "caption": "Учебная ситуация. Ты отдаёшь другу единственный экземпляр письма и просишь его беречь.",
+      "exercise": {
+        "skill": "v39.16",
+        "correct": "pick-f0b143c69c0b",
+        "feedback": "После the only нужно существительное в единственном числе: copy. Copies — множественное число, а copy's — притяжательная форма.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-860c46f6320e",
+          "label": "copy's",
+          "target": "practice-39-main-v39-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3a3659ce5f33",
+          "label": "copies",
+          "target": "practice-39-main-v39-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f0b143c69c0b",
+          "label": "copy",
+          "target": "practice-39-main-v39-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "существительное «экземпляр» в единственном числе",
+        "solution": {
+          "text": "This is the only copy of the letter, so keep it safe.",
+          "translation": "Это единственная копия письма, поэтому храни её в безопасности.",
+          "explanation": "После the only нужно существительное в единственном числе: copy. Copies — множественное число, а copy's — притяжательная форма."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-v39-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "At the entrance the officer asks for your ____.",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.17"
+      ],
+      "caption": "Учебная ситуация. На входе в здание охранник просит документ с фотографией.",
+      "exercise": {
+        "skill": "v39.17",
+        "correct": "pick-096ecadadbb4",
+        "feedback": "Речь об одном документе при обращении к одному человеку: your identity card. Множественное число и притяжательная форма здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-096ecadadbb4",
+          "label": "identity card",
+          "target": "practice-39-main-v39-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4bca379a62b9",
+          "label": "identity cards",
+          "target": "practice-39-main-v39-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c59f7584bf6e",
+          "label": "identity card's",
+          "target": "practice-39-main-v39-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "документ, удостоверяющий личность",
+        "solution": {
+          "text": "At the entrance the officer asks for your identity card.",
+          "translation": "На входе охранник просит ваше удостоверение личности.",
+          "explanation": "Речь об одном документе при обращении к одному человеку: your identity card. Множественное число и притяжательная форма здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-v39-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Write your ____ at the top of the page, next to your name.",
+      "speakerId": "owen",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.18"
+      ],
+      "caption": "Учебная ситуация. Ты заполняешь бланк и должен указать личный номер рядом с именем.",
+      "exercise": {
+        "skill": "v39.18",
+        "correct": "pick-b52775a859e9",
+        "feedback": "При обращении к одному человеку нужен один номер: your ID number. Формы множественного числа и притяжательная форма не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d6d46c55498e",
+          "label": "ID numbers",
+          "target": "practice-39-main-v39-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8fcde6c8cb0b",
+          "label": "ID number's",
+          "target": "practice-39-main-v39-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b52775a859e9",
+          "label": "ID number",
+          "target": "practice-39-main-v39-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-39",
+      "practice": {
+        "hint": "личный номер в документе",
+        "solution": {
+          "text": "Write your ID number at the top of the page, next to your name.",
+          "translation": "Напишите свой личный номер вверху страницы, рядом с вашим именем.",
+          "explanation": "При обращении к одному человеку нужен один номер: your ID number. Формы множественного числа и притяжательная форма не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-v39-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The registration page has no ____, so I cannot call the office.",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.19"
+      ],
+      "caption": "Учебная ситуация. На странице регистрации не хватает сведений, по которым можно связаться с офисом.",
+      "exercise": {
+        "skill": "v39.19",
+        "correct": "pick-8db5d9798331",
+        "feedback": "«Contact details» — это контактные данные, по которым можно связаться с офисом; «print» и «copy» здесь не подходят по смыслу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-174355907911",
+          "label": "copy",
+          "target": "practice-39-main-v39-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8db5d9798331",
+          "label": "contact details",
+          "target": "practice-39-main-v39-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-626f82c923df",
+          "label": "print",
+          "target": "practice-39-main-v39-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "то, что нужно, чтобы позвонить или написать человеку",
+        "solution": {
+          "text": "The registration page has no contact details, so I cannot call the office.",
+          "translation": "На странице регистрации нет контактных данных, поэтому я не могу позвонить в офис.",
+          "explanation": "«Contact details» — это контактные данные, по которым можно связаться с офисом; «print» и «copy» здесь не подходят по смыслу."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-v39-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "On the form, ____ goes in the first box and the family name in the second.",
+      "speakerId": "owen",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.20"
+      ],
+      "caption": "Учебная ситуация. Ты объясняешь, как заполнять два первых поля бланка.",
+      "exercise": {
+        "skill": "v39.20",
+        "correct": "pick-18959a58fcad",
+        "feedback": "Здесь нужно название одного поля: First name. Множественное число и притяжательная форма не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-18959a58fcad",
+          "label": "first name",
+          "target": "practice-39-main-v39-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-13f4f51344e8",
+          "label": "first names",
+          "target": "practice-39-main-v39-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-085fcab4d6aa",
+          "label": "first name's",
+          "target": "practice-39-main-v39-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-39",
+      "practice": {
+        "hint": "то, что стоит перед фамилией",
+        "solution": {
+          "text": "On the form, first name goes in the first box and the family name in the second.",
+          "translation": "В бланке имя пишется в первом поле, а фамилия — во втором.",
+          "explanation": "Здесь нужно название одного поля: First name. Множественное число и притяжательная форма не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-v39-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My ____ is on the envelope, so the letter can go to the right town.",
+      "speakerId": "owen",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.21"
+      ],
+      "caption": "Учебная ситуация. На конверте письма нужно указать данные, по которым почта определяет нужный район.",
+      "exercise": {
+        "skill": "v39.21",
+        "correct": "pick-e71b76494d3c",
+        "feedback": "«ZIP code» — это почтовый индекс, часть адреса с цифрами, по которой письмо находит нужный район. «Print» и «copy» не являются частью адреса и здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5e223f8bc8b0",
+          "label": "print",
+          "target": "practice-39-main-v39-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e71b76494d3c",
+          "label": "ZIP code",
+          "target": "practice-39-main-v39-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-27d37ace21bb",
+          "label": "copy",
+          "target": "practice-39-main-v39-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-39",
+      "practice": {
+        "hint": "часть адреса с цифрами",
+        "solution": {
+          "text": "My ZIP code is on the envelope, so the letter can go to the right town.",
+          "translation": "Мой почтовый индекс на конверте, поэтому письмо может дойти до нужного города.",
+          "explanation": "«ZIP code» — это почтовый индекс, часть адреса с цифрами, по которой письмо находит нужный район. «Print» и «copy» не являются частью адреса и здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-v39-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "You must ____ at the desk before you can use the library.",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.22"
+      ],
+      "caption": "Учебная ситуация. В библиотеке новому посетителю нужно оформиться на стойке.",
+      "exercise": {
+        "skill": "v39.22",
+        "correct": "pick-7b024748bd18",
+        "feedback": "После must нужен глагол в базовой форме: register. Формы registers и registering не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7b024748bd18",
+          "label": "register",
+          "target": "practice-39-main-v39-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f6dc5644549e",
+          "label": "registers",
+          "target": "practice-39-main-v39-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7db430784b19",
+          "label": "registering",
+          "target": "practice-39-main-v39-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "оформиться, встать на учёт",
+        "solution": {
+          "text": "You must register at the desk before you can use the library.",
+          "translation": "Ты должен зарегистрироваться на стойке, прежде чем сможешь пользоваться библиотекой.",
+          "explanation": "После must нужен глагол в базовой форме: register. Формы registers и registering не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-v39-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ takes five minutes, and then you get your card.",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.23"
+      ],
+      "caption": "Учебная ситуация. Ты рассказываешь, сколько времени занимает оформление и когда выдают карточку.",
+      "exercise": {
+        "skill": "v39.23",
+        "correct": "pick-0726cffbb1ab",
+        "feedback": "Речь об одном процессе, поэтому нужно единственное число: the registration. Множественное число и притяжательная форма не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-31a421d6da77",
+          "label": "registration's",
+          "target": "practice-39-main-v39-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0726cffbb1ab",
+          "label": "registration",
+          "target": "practice-39-main-v39-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a62d78751519",
+          "label": "registrations",
+          "target": "practice-39-main-v39-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "процесс оформления, учёта",
+        "solution": {
+          "text": "The registration takes five minutes, and then you get your card.",
+          "translation": "Регистрация занимает пять минут, а потом ты получаешь свою карточку.",
+          "explanation": "Речь об одном процессе, поэтому нужно единственное число: the registration. Множественное число и притяжательная форма не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-v39-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Please ____ your booking by email before Friday.",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.24"
+      ],
+      "caption": "Учебная ситуация. Ты просишь человека письменно подтвердить бронь до конца недели.",
+      "exercise": {
+        "skill": "v39.24",
+        "correct": "pick-04b4b11f83dc",
+        "feedback": "После please в просьбе нужен глагол в базовой форме: confirm. Формы confirms и confirming здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-eeb5408a5a3a",
+          "label": "confirming",
+          "target": "practice-39-main-v39-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1232cad6fc0d",
+          "label": "confirms",
+          "target": "practice-39-main-v39-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-04b4b11f83dc",
+          "label": "confirm",
+          "target": "practice-39-main-v39-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "глагол «подтвердить»",
+        "solution": {
+          "text": "Please confirm your booking by email before Friday.",
+          "translation": "Пожалуйста, подтверди свою бронь по электронной почте до пятницы.",
+          "explanation": "После please в просьбе нужен глагол в базовой форме: confirm. Формы confirms и confirming здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-v39-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "After you pay, the shop sends a ____ to your email.",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.25"
+      ],
+      "caption": "Учебная ситуация. Ты объясняешь, что магазин присылает после оплаты заказа.",
+      "exercise": {
+        "skill": "v39.25",
+        "correct": "pick-1ea2e94c3917",
+        "feedback": "Об одном письме-подтверждении говорим в единственном числе: a confirmation. Множественное число и притяжательная форма не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-b0c55729b9f2",
+          "label": "confirmations",
+          "target": "practice-39-main-v39-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1ea2e94c3917",
+          "label": "confirmation",
+          "target": "practice-39-main-v39-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9a38d9b1779c",
+          "label": "confirmation's",
+          "target": "practice-39-main-v39-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "письменное подтверждение заказа",
+        "solution": {
+          "text": "After you pay, the shop sends a confirmation to your email.",
+          "translation": "После оплаты магазин присылает подтверждение на твою электронную почту.",
+          "explanation": "Об одном письме-подтверждении говорим в единственном числе: a confirmation. Множественное число и притяжательная форма не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-v39-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ if you want the letter to arrive at her house.",
+      "speakerId": "owen",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.26"
+      ],
+      "caption": "Учебная ситуация. Ты советуешь отправить письмо почтой, а не передавать его лично.",
+      "exercise": {
+        "skill": "v39.26",
+        "correct": "pick-1558179eb7a5",
+        "feedback": "Это совет-повеление, поэтому нужна базовая форма глагола: Send it by post. Формы Sends и Sending не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1558179eb7a5",
+          "label": "Send it by post",
+          "target": "practice-39-main-v39-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-97bb4a1f98ea",
+          "label": "Sends it by post",
+          "target": "practice-39-main-v39-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ccac95fb4aab",
+          "label": "Sending it by post",
+          "target": "practice-39-main-v39-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-39",
+      "practice": {
+        "hint": "отправить письмо через почтовую службу",
+        "solution": {
+          "text": "Send it by post if you want the letter to arrive at her house.",
+          "translation": "Отправь его по почте, если хочешь, чтобы письмо пришло к ней домой.",
+          "explanation": "Это совет-повеление, поэтому нужна базовая форма глагола: Send it by post. Формы Sends и Sending не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-v39-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ on the line at the bottom of the page.",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.27"
+      ],
+      "caption": "Учебная ситуация. Ты показываешь человеку, где поставить подпись в конце документа.",
+      "exercise": {
+        "skill": "v39.27",
+        "correct": "pick-ecc42f709d01",
+        "feedback": "После please нужен глагол в базовой форме: Please sign here. Формы signs и signing не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ecc42f709d01",
+          "label": "Please sign here",
+          "target": "practice-39-main-v39-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d2ec3f79291e",
+          "label": "Please signs here",
+          "target": "practice-39-main-v39-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e1fdd7806c9e",
+          "label": "Please signing here",
+          "target": "practice-39-main-v39-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "вежливая просьба поставить подпись",
+        "solution": {
+          "text": "Please sign here on the line at the bottom of the page.",
+          "translation": "Пожалуйста, подпишите здесь, на строке внизу страницы.",
+          "explanation": "После please нужен глагол в базовой форме: Please sign here. Формы signs и signing не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-v39-28-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____? I don't understand some of the questions.",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v39.28"
+      ],
+      "caption": "Учебная ситуация. Ты обращаешься к сотруднику с просьбой помочь заполнить бланк.",
+      "exercise": {
+        "skill": "v39.28",
+        "correct": "pick-473264bf243c",
+        "feedback": "После help me нужен глагол в базовой форме: fill in. Формы fills и filling здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v39.28"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1e521de3a2ca",
+          "label": "Could you help me filling in this form",
+          "target": "practice-39-main-v39-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-61d51e71c7f1",
+          "label": "Could you help me fills in this form",
+          "target": "practice-39-main-v39-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-473264bf243c",
+          "label": "Could you help me fill in this form",
+          "target": "practice-39-main-g16-q68aaab7f-supported",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "вежливая просьба о помощи с бланком",
+        "solution": {
+          "text": "Could you help me fill in this form? I don't understand some of the questions.",
+          "translation": "Поможете мне заполнить этот бланк? Я не понимаю некоторые вопросы.",
+          "explanation": "После help me нужен глагол в базовой форме: fill in. Формы fills и filling здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-39-main-g16-q68aaab7f-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ you help me fill in this form, please?",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g16-q68aaab7f"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "Could you help me fill in this form? The registration page has no contact details.",
+        "translation": "Не мог бы помочь заполнить этот бланк? На странице регистрации нет контактных данных.",
+        "explanation": "Could you + основная форма — вежливая просьба. To после could не нужен. Could здесь не сообщает о прошлом, а смягчает обращение."
+      },
+      "exercise": {
+        "skill": "g16-q68aaab7f",
+        "correct": "option-0",
+        "feedback": "Could you + основная форма — вежливая просьба. To после could не нужен. Could здесь не сообщает о прошлом, а смягчает обращение.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "Are",
+          "target": "practice-39-main-g16-q68aaab7f-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Could",
+          "target": "practice-39-main-g16-q68aaab7f-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "Must to",
+          "target": "practice-39-main-g16-q68aaab7f-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-39-main-g16-q68aaab7f-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ you pass me the salt, please? It is near your hand.",
+      "speakerId": "lev",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g16-q68aaab7f"
+      ],
+      "caption": "Учебная ситуация. За столом тебе нужно, чтобы сосед передал тебе солонку.",
+      "exercise": {
+        "skill": "g16-q68aaab7f",
+        "correct": "pick-e01c2b917bf0",
+        "feedback": "Действие выполняет собеседник, поэтому нужна вежливая просьба: Could you pass…? May используется для разрешения себе (May I…?), а Am не образует такой просьбы.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g16-q68aaab7f"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-fab3ef77b693",
+          "label": "May",
+          "target": "practice-39-main-g16-q68aaab7f-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e7b594daf530",
+          "label": "Am",
+          "target": "practice-39-main-g16-q68aaab7f-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e01c2b917bf0",
+          "label": "Could",
+          "target": "u39-decision",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "вежливая просьба к другому человеку что-то сделать",
+        "solution": {
+          "text": "Could you pass me the salt, please? It is near your hand.",
+          "translation": "Не могли бы вы передать мне соль, пожалуйста? Она рядом с вашей рукой.",
+          "explanation": "Действие выполняет собеседник, поэтому нужна вежливая просьба: Could you pass…? May используется для разрешения себе (May I…?), а Am не образует такой просьбы."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Рут узнаёт о добровольно выданном коде из нового сообщения Льва, не до него.",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-39",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v39.15",
+        "kind": "word",
+        "title": "print",
+        "meaning": "печатать на принтере"
+      },
+      {
+        "key": "v39.16",
+        "kind": "word",
+        "title": "copy",
+        "meaning": "копия; копировать"
+      },
+      {
+        "key": "v39.17",
+        "kind": "word",
+        "title": "identity card / ID card",
+        "meaning": "удостоверение личности"
+      },
+      {
+        "key": "v39.18",
+        "kind": "word",
+        "title": "ID number",
+        "meaning": "номер удостоверения или личный номер"
+      },
+      {
+        "key": "v39.19",
+        "kind": "word",
+        "title": "contact details",
+        "meaning": "контактные данные"
+      },
+      {
+        "key": "v39.20",
+        "kind": "word",
+        "title": "first name / last name",
+        "meaning": "имя / фамилия в анкете"
+      },
+      {
+        "key": "v39.21",
+        "kind": "word",
+        "title": "postcode / ZIP code",
+        "meaning": "почтовый индекс"
+      },
+      {
+        "key": "v39.22",
+        "kind": "word",
+        "title": "register",
+        "meaning": "регистрироваться"
+      },
+      {
+        "key": "v39.23",
+        "kind": "word",
+        "title": "registration",
+        "meaning": "регистрация"
+      },
+      {
+        "key": "v39.24",
+        "kind": "word",
+        "title": "confirm",
+        "meaning": "подтверждать"
+      },
+      {
+        "key": "v39.25",
+        "kind": "word",
+        "title": "confirmation",
+        "meaning": "подтверждение"
+      },
+      {
+        "key": "v39.26",
+        "kind": "word",
+        "title": "send something by post",
+        "meaning": "отправить что-либо по почте"
+      },
+      {
+        "key": "v39.27",
+        "kind": "word",
+        "title": "Please sign here.",
+        "meaning": "Подпишите здесь, пожалуйста."
+      },
+      {
+        "key": "v39.28",
+        "kind": "word",
+        "title": "Could you help me fill in this form?",
+        "meaning": "Поможете мне заполнить этот бланк?"
+      },
+      {
+        "key": "g16",
+        "kind": "grammar",
+        "title": "Вежливые просьбы, разрешение и предложения",
+        "meaning": "Выбирай конструкцию по тому, кто должен действовать. Could you…? просит другого сделать что-то; May I…? спрашивает разрешение для себя; Would you like…? предлагает что-то собеседнику.",
+        "example": "Could you help me fill in this form? The registration page has no contact details."
+      },
+      {
+        "key": "g16-q68aaab7f",
+        "kind": "grammar",
+        "title": "Вежливые просьбы, разрешение и предложения",
+        "meaning": "Выбирай конструкцию по тому, кто должен действовать. Could you…? просит другого сделать что-то; May I…? спрашивает разрешение для себя; Would you like…? предлагает что-то собеседнику.",
+        "example": "Could you help me fill in this form? The registration page has no contact details."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e39d.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e39d.a",
+      "story.route-f"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v39.15",
+        "prompt": "I can ____ a copy of your words, not her personal details.",
+        "answer": "print",
+        "wrong": [
+          "copy",
+          "identity card"
+        ],
+        "feedback": "Восстановите выражение «печатать на принтере» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v39.16",
+        "prompt": "I can print a ____ of your words, not her personal details.",
+        "answer": "copy",
+        "wrong": [
+          "print",
+          "identity card"
+        ],
+        "feedback": "Восстановите выражение «копия; копировать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v39.17",
+        "prompt": "Did Mae register with her ____?",
+        "answer": "identity card",
+        "wrong": [
+          "print",
+          "copy"
+        ],
+        "feedback": "Восстановите выражение «удостоверение личности» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v39.18",
+        "prompt": "That is an old visitor book. First name, last name, ____. Do not put yours in it.",
+        "answer": "ID number",
+        "wrong": [
+          "print",
+          "copy"
+        ],
+        "feedback": "Восстановите выражение «номер удостоверения или личный номер» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v39.19",
+        "prompt": "Could you help me fill in this form? The registration page has no ____.",
+        "answer": "contact details",
+        "wrong": [
+          "print",
+          "copy"
+        ],
+        "feedback": "Восстановите выражение «контактные данные» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v39.20",
+        "prompt": "That is an old visitor book. ____, last name, ID number. Do not put yours in it.",
+        "answer": "First name",
+        "wrong": [
+          "print",
+          "copy"
+        ],
+        "feedback": "Восстановите выражение «имя / фамилия в анкете» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v39.21",
+        "prompt": "Yes. Send it by post if you need a date on it. My ____ is on the wall.",
+        "answer": "ZIP code",
+        "wrong": [
+          "print",
+          "copy"
+        ],
+        "feedback": "Восстановите выражение «почтовый индекс» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v39.22",
+        "prompt": "Did Mae ____ with her identity card?",
+        "answer": "register",
+        "wrong": [
+          "print",
+          "copy"
+        ],
+        "feedback": "Восстановите выражение «регистрироваться» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v39.23",
+        "prompt": "Could you help me fill in this form? The ____ page has no contact details.",
+        "answer": "registration",
+        "wrong": [
+          "print",
+          "copy"
+        ],
+        "feedback": "Восстановите выражение «регистрация» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v39.24",
+        "prompt": "Why did you not ____ that before?",
+        "answer": "confirm",
+        "wrong": [
+          "print",
+          "copy"
+        ],
+        "feedback": "Восстановите выражение «подтверждать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v39.25",
+        "prompt": "Please sign here. Then it is your ____, not my guess.",
+        "answer": "confirmation",
+        "wrong": [
+          "print",
+          "copy"
+        ],
+        "feedback": "Восстановите выражение «подтверждение» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v39.26",
+        "prompt": "Yes. ____ if you need a date on it. My ZIP code is on the wall.",
+        "answer": "Send it by post",
+        "wrong": [
+          "print",
+          "copy"
+        ],
+        "feedback": "Восстановите выражение «отправить что-либо по почте» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v39.27",
+        "prompt": "____. Then it is your confirmation, not my guess.",
+        "answer": "Please sign here",
+        "wrong": [
+          "print",
+          "copy"
+        ],
+        "feedback": "Восстановите выражение «Подпишите здесь, пожалуйста.» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v39.28",
+        "prompt": "____? The registration page has no contact details.",
+        "answer": "Could you help me fill in this form",
+        "wrong": [
+          "print",
+          "copy"
+        ],
+        "feedback": "Восстановите выражение «Поможете мне заполнить этот бланк?» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g16-q68aaab7f",
+        "prompt": "____ you help me fill in this form, please?",
+        "answer": "Could",
+        "wrong": [
+          "Must to",
+          "Are"
+        ],
+        "feedback": "Could you + основная форма — вежливая просьба. To после could не нужен. Could здесь не сообщает о прошлом, а смягчает обращение.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r39-rain",
+    "contact": "ruth",
+    "contactRole": "Спасательная служба",
+    "phoneContext": "Рут узнаёт о добровольно выданном коде из нового сообщения Льва, не до него.",
+    "openings": [
+      "Have you found out how Mae entered the depot?",
+      "Have you found out how Mae entered the depot?"
+    ],
+    "reply": "I will record that as Owen’s statement.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 39 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g16",
+        "title": "Вежливые просьбы, разрешение и предложения",
+        "overview": "Выбирай конструкцию по тому, кто должен действовать. Could you…? просит другого сделать что-то; May I…? спрашивает разрешение для себя; Would you like…? предлагает что-то собеседнику.",
+        "sections": [
+          {
+            "title": "Кто делает действие",
+            "paragraphs": [
+              "Вежливость создаётся и формой, и спокойным тоном. Please обычно ставится в начале или конце просьбы. Can you…? также подходит в повседневном общении; could часто звучит мягче."
+            ],
+            "table": {
+              "headers": [
+                "Цель",
+                "Шаблон",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Попросить другого",
+                  "Could you + V1, please?",
+                  "Could you read this, please?"
+                ],
+                [
+                  "Получить разрешение",
+                  "May I / Could I + V1?",
+                  "May I sit here?"
+                ],
+                [
+                  "Предложить предмет",
+                  "Would you like + существительное?",
+                  "Would you like some tea?"
+                ],
+                [
+                  "Пригласить к действию",
+                  "Would you like to + V1?",
+                  "Would you like to sit down?"
+                ],
+                [
+                  "Вежливо выразить желание",
+                  "I’d like + существительное / to + V1",
+                  "I’d like a ticket. / I’d like to leave."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Как ответить",
+            "paragraphs": [
+              "На просьбу: Sure. / Of course. / Sorry, I can’t right now. На запрос разрешения: Yes, you can. / Of course. Для отказа полезно короткое объяснение: Sorry, that seat is taken.",
+              "На Would you like some tea? отвечай Yes, please или No, thank you. На приглашение Would you like to come? подходит I’d love to. Не обязательно копировать вспомогательный глагол в каждом разговорном ответе."
+            ],
+            "examples": [
+              {
+                "en": "Could you read my line back to me, please?",
+                "ru": "Не могли бы вы прочесть мне мою строку вслух?"
+              },
+              {
+                "en": "May we turn the power off now?",
+                "ru": "Можно нам сейчас отключить питание?"
+              },
+              {
+                "en": "Would you like a seat by the window?",
+                "ru": "Хотите сесть у окна?"
+              },
+              {
+                "en": "I’d like to check the time.",
+                "ru": "Я хотел бы проверить время."
+              }
+            ]
+          },
+          {
+            "title": "Различай просьбу и предложение",
+            "paragraphs": [
+              "Would you like me to help? предлагает мою помощь: «Хотите, я помогу?» Could you help me? просит помощи у собеседника. В обоих случаях за вежливой формой важно увидеть направление действия.",
+              "Would like не равно like: Do you like tea? спрашивает о предпочтении вообще, Would you like some tea? предлагает чай сейчас. После would like to нужна начальная форма, а не -ing."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Would like you a chair?",
+            "right": "Would you like a chair?",
+            "explanation": "В вопросе would ставится перед you."
+          },
+          {
+            "wrong": "Could you to read it?",
+            "right": "Could you read it?",
+            "explanation": "После could нужен V1 без to."
+          },
+          {
+            "wrong": "I’d like checking it.",
+            "right": "I’d like to check it.",
+            "explanation": "После would like для действия используется to + V1."
+          }
+        ],
+        "recap": [
+          "Кто должен действовать — я или собеседник?",
+          "Предлагаю предмет или действие? Для действия после would like нужен to.",
+          "Проверь порядок слов в вопросе и подходящий вежливый ответ."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-037-phone",
+      "version": "1.0.0",
+      "goal": "Рут узнаёт о добровольно выданном коде из нового сообщения Льва, не до него.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "Owen says he gave her the code. She did not steal it.",
+              "translation": "Оуэн говорит, что дал ей код. Она его не крала.",
+              "response": [
+                {
+                  "text": "I will record that as Owen’s statement.",
+                  "translation": "Запишу это как показания Оуэна."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "Have you found out how Mae entered the depot?",
+        "translation": "Вы выяснили, как Мэй вошла в депо?"
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Вы выяснили, как Мэй вошла в депо?",
+        "Вы выяснили, как Мэй вошла в депо?"
+      ],
+      "replies": [
+        {
+          "text": "Owen says he gave her the code. She did not steal it.",
+          "translation": "Оуэн говорит, что дал ей код. Она его не крала."
+        }
+      ],
+      "patterns": [
+        "Owen says he gave her the code. She did not steal it.",
+        "Could you help me fill in this form? The registration page has no contact details.",
+        "That is an old visitor book. First name, last name, ID number. Do not put yours in it.",
+        "Did Mae register with her identity card?",
+        "No. I gave her the depot code. If Ruth asks, it was me.",
+        "Why did you not confirm that before?",
+        "I thought she would lose her job. Now she could lose more.",
+        "I can print a copy of your words, not her personal details.",
+        "Yes. Send it by post if you need a date on it. My ZIP code is on the wall.",
+        "Please sign here. Then it is your confirmation, not my guess.",
+        "Say I gave it to her. Do not say she stole it."
+      ]
+    }
+  }
+}

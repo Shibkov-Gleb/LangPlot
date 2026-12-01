@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { DateFilters, Segment } from './reports';
 import { Language, Level, Role } from './contracts';
+import { SupportTicketSummary } from './support';
 export const ContactStage = z.enum(['NEW', 'CONTACTED', 'FOLLOW_UP', 'RESOLVED']);
 export const stageNames = {
   NEW: 'Новый',
@@ -14,6 +15,7 @@ export const CrmFilter = DateFilters.extend({
   role: Role.optional(),
   stage: ContactStage.optional(),
   due: z.literal('true').optional(),
+  marketing: z.enum(['yes', 'no']).optional(),
   page: z.coerce.number().int().min(1).max(100000).default(1),
 }).strict();
 export const ContactUpdate = z
@@ -33,6 +35,10 @@ const Person = z.object({
   followUp: z.string().nullable(),
   createdAt: z.string(),
   lastLoginAt: z.string().nullable(),
+  marketingSubscribed: z.boolean().default(false),
+  marketingDataConsentAt: z.string().nullable().default(null),
+  advertisingConsentAt: z.string().nullable().default(null),
+  marketingConsentVersion: z.string().nullable().default(null),
 });
 export const CrmList = z.object({
   users: z.array(Person),
@@ -50,6 +56,8 @@ export const CrmDetail = z.object({
   user: Person,
   runs: z.number(),
   attempts: z.number(),
+  supportTickets: z.array(SupportTicketSummary).default([]),
+  supportTicketCount: z.number().default(0),
   lessons: z.array(z.object({ id: z.string(), title: z.string(), updatedAt: z.string() })),
   history: z.array(
     z.object({ id: z.string(), text: z.string(), author: z.string(), createdAt: z.string() }),

@@ -1,0 +1,179 @@
+{
+  "units": [
+    {
+      "source": "4",
+      "lines": [
+        {
+          "speaker": "Водитель",
+          "text": "Hola. ¿Es usted Nikita?",
+          "translation": "Здравствуйте. Вы Никита?",
+          "caption": "У машины. Водитель смотрит на фото в телефоне.",
+          "skills": [
+            "greeting",
+            "question"
+          ]
+        },
+        {
+          "speaker": "nikita",
+          "text": "Sí, soy Nikita. ¿Y usted?",
+          "translation": "Да, я Никита. А вы?",
+          "skills": [
+            "introduction",
+            "question"
+          ]
+        },
+        {
+          "speaker": "Водитель",
+          "text": "Soy el conductor. ¿Qué tal?",
+          "translation": "Я водитель. Как дела?",
+          "skills": [
+            "introduction",
+            "¿Qué tal?"
+          ]
+        },
+        {
+          "speaker": "nikita",
+          "text": "Bien, gracias. ¿Y usted?",
+          "translation": "Хорошо, спасибо. А вы?",
+          "skills": [
+            "bien",
+            "question"
+          ]
+        },
+        {
+          "speaker": "Водитель",
+          "text": "Muy bien, gracias. ¿Va al centro?",
+          "translation": "Очень хорошо, спасибо. Вы в центр?",
+          "skills": [
+            "Muy bien, gracias.",
+            "question"
+          ]
+        },
+        {
+          "speaker": "nikita",
+          "text": "Sí, al centro. ¿Dónde está Denis?",
+          "translation": "Да, в центр. Где Денис?",
+          "skills": [
+            "question",
+            "location"
+          ]
+        },
+        {
+          "speaker": "Водитель",
+          "text": "No sé. ¿Llama usted a Denis?",
+          "translation": "Не знаю. Вы звоните Денису?",
+          "skills": [
+            "question",
+            "negation"
+          ]
+        },
+        {
+          "speaker": "nikita",
+          "text": "Sí, pero no contesta. Estoy mal.",
+          "translation": "Да, но он не отвечает. Мне плохо.",
+          "skills": [
+            "mal",
+            "negation",
+            "feeling"
+          ]
+        },
+        {
+          "speaker": "Водитель",
+          "text": "Vale. Tengo un cable. ¿Lo quiere?",
+          "translation": "Ладно. У меня есть кабель. Хотите?",
+          "skills": [
+            "vale",
+            "offer",
+            "question"
+          ]
+        },
+        {
+          "speaker": "nikita",
+          "text": "Sí, gracias. Muy bien.",
+          "translation": "Да, спасибо. Очень хорошо.",
+          "skills": [
+            "Muy bien, gracias.",
+            "accepting"
+          ]
+        },
+        {
+          "speaker": "Водитель",
+          "text": "De nada. ¿Vamos?",
+          "translation": "Не за что. Поехали?",
+          "skills": [
+            "response",
+            "suggestion"
+          ]
+        },
+        {
+          "speaker": "nikita",
+          "text": "Vale, vamos.",
+          "translation": "Ладно, поехали.",
+          "skills": [
+            "vale",
+            "agreement"
+          ]
+        }
+      ],
+      "contexts": [
+        {
+          "key": "es.a1.v01.16",
+          "surface": "Bien",
+          "line": 3,
+          "translation": "хорошо"
+        },
+        {
+          "key": "es.a1.v01.17",
+          "surface": "mal",
+          "line": 7,
+          "translation": "плохо"
+        },
+        {
+          "key": "es.a1.v01.18",
+          "surface": "Vale",
+          "line": 8,
+          "translation": "ладно; хорошо"
+        },
+        {
+          "key": "es.a1.v01.19",
+          "surface": "¿Qué tal?",
+          "line": 2,
+          "translation": "Как дела?"
+        },
+        {
+          "key": "es.a1.v01.20",
+          "surface": "Muy bien, gracias.",
+          "line": 4,
+          "translation": "Очень хорошо, спасибо."
+        }
+      ],
+      "grammar": {
+        "line": 1,
+        "surface": "¿Es usted Nikita?",
+        "explanation": "Вопрос без вспомогательного do: ¿Es usted Nikita?"
+      }
+    }
+  ],
+  "phone": {
+    "contact": "person-c60c5685d",
+    "goal": "Узнать, куда едет машина и где Денис, используя простые вопросы.",
+    "opening": "Hola. ¿Va al centro?",
+    "translation": "Здравствуйте. Вы в центр?",
+    "answers": [
+      {
+        "text": "Sí, al centro.",
+        "translation": "Да, в центр.",
+        "response": "Vale. ¿Y Denis?",
+        "responseTranslation": "Ладно. А Денис?"
+      },
+      {
+        "text": "No sé.",
+        "translation": "Не знаю.",
+        "response": "Vale. ¿Llama a Denis?",
+        "responseTranslation": "Ладно. Вы звоните Денису?"
+      }
+    ],
+    "closing": "Adiós.",
+    "closingTranslation": "До свидания."
+  }
+}

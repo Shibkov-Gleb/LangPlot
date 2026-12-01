@@ -1,0 +1,2064 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v2-079",
+    "version": "0.3.0",
+    "title": "Вес конверта",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · новая учебная редакция · урок 79"
+  },
+  "entrySceneId": "u82-arrival",
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "diner",
+      "path": "assets/first-act/diner.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-jo-82",
+      "path": "assets/first-act/jo.webp",
+      "mediaType": "image"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "g20",
+      "description": "Количественные слова"
+    },
+    {
+      "id": "v40.17",
+      "description": "litre of milk"
+    },
+    {
+      "id": "v40.19",
+      "description": "freezer"
+    },
+    {
+      "id": "v40.21",
+      "description": "keep in the fridge"
+    },
+    {
+      "id": "v40.23",
+      "description": "use by"
+    },
+    {
+      "id": "v40.25",
+      "description": "fresh food"
+    },
+    {
+      "id": "v40.27",
+      "description": "How much is it per kilo?"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u82-arrival",
+      "text": "Джо взвешивает на ладони пустой почтовый конверт и такой же конверт с бумагой. Люди удивляются, что они почти одинаковые. Она знает, уцелела ли копия.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "u82-line-0",
+          "setFlags": {}
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник"
+    },
+    {
+      "id": "u82-consequence-a-0",
+      "text": "One clean copy. Three names. Feel the ink under your thumb.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "u82-grammar-answer",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "caption": "Джо считает одну заверенную копию с фамилиями. Сюжет разрешает семейную развязку.",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "portraitId": "portrait-jo-82"
+    },
+    {
+      "id": "u82-consequence-b-0",
+      "text": "No clean copy. Three statements we can still read. Those are different things.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "u82-grammar-answer",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "caption": "Джо считает ноль пригодных копий. Отдельные свидетельства и признания сохранены, поимённый отчёт выдавать нельзя.",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "portraitId": "portrait-jo-82"
+    },
+    {
+      "id": "u82-consequence",
+      "text": "Проверка прежнего решения",
+      "phase": "dialogue",
+      "layout": "branch",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u82-yes",
+          "label": "Да",
+          "target": "u82-consequence-a-0",
+          "setFlags": {},
+          "condition": {
+            "flag": "e24.a",
+            "equals": true
+          }
+        },
+        {
+          "id": "u82-no",
+          "label": "Нет",
+          "target": "u82-consequence-b-0",
+          "setFlags": {},
+          "condition": {
+            "flag": "e24.a",
+            "equals": false
+          }
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник"
+    },
+    {
+      "id": "u82-line-0",
+      "text": "Both feel light. Only one kind can give a family its own page.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "u82-line-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "portraitId": "portrait-jo-82"
+    },
+    {
+      "id": "u82-line-1",
+      "text": "Do we know which kind we have?",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "u82-line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lev",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник"
+    },
+    {
+      "id": "u82-line-2",
+      "text": "We checked the tray and the envelope. We know.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "u82-line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "portraitId": "portrait-jo-82"
+    },
+    {
+      "id": "u82-line-3",
+      "text": "If the old page is gone, can we make a new list from what we heard?",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "u82-line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lev",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник"
+    },
+    {
+      "id": "u82-line-4",
+      "text": "We can write what we heard today. We can't give a family the page from that night unless we kept its copy.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "u82-consequence",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "portraitId": "portrait-jo-82"
+    },
+    {
+      "id": "u82-grammar-answer",
+      "text": "How many clean copies did we keep?",
+      "phase": "grammar",
+      "layout": "line",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "How many clean copies did we keep?",
+          "note": "g20"
+        }
+      ],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "learn-u82-grammar-example",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lev",
+      "settingVariants": [],
+      "introduces": [
+        "g20"
+      ],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник"
+    },
+    {
+      "id": "u82-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u82-choose-a",
+          "label": "Count the pages with Jo.",
+          "target": "u82-response-0-0",
+          "setFlags": {
+            "e82.a": true
+          },
+          "journalEntry": "Jo heard the real page count.",
+          "translation": "Пересчитай страницы с Джо."
+        },
+        {
+          "id": "u82-choose-b",
+          "label": "Write down who last held the paper.",
+          "target": "u82-response-1-0",
+          "setFlags": {
+            "e82.a": false
+          },
+          "journalEntry": "I noted who last held the copy.",
+          "translation": "Напиши, кто в последний раз держал газету."
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник"
+    },
+    {
+      "id": "u82-document-intro",
+      "text": "Read Dad's kitchen receipt beside the envelope. A light sheet can still carry the whole order.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "u82-document-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "portraitId": "portrait-jo-82"
+    },
+    {
+      "id": "u82-response-0-0",
+      "text": "Count what we have. Say out loud if it's zero.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "u82-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "portraitId": "portrait-jo-82"
+    },
+    {
+      "id": "u82-response-1-0",
+      "text": "Good. “I don't have it” is useful if you say when.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "u82-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "portraitId": "portrait-jo-82"
+    },
+    {
+      "id": "u82-document-0",
+      "text": "A bottle of oil and a liter of milk went into the basket. The refrigerator and the freezer were on different floors. We froze the soup and wrote “keep in the fridge” on the milk.",
+      "phase": "reading",
+      "layout": "reading",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "refrigerator",
+          "note": "v40.18"
+        },
+        {
+          "text": "froze",
+          "note": "v40.20"
+        },
+        {
+          "text": "keep in the fridge",
+          "note": "v40.21"
+        },
+        {
+          "text": "bottle of oil",
+          "note": "v40.16"
+        },
+        {
+          "text": "liter of milk",
+          "note": "v40.17"
+        },
+        {
+          "text": "freezer",
+          "note": "v40.19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "u82-document-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Джо расшифровывает квитанцию старой родительской кухни",
+      "settingVariants": [],
+      "introduces": [
+        "v40.18",
+        "v40.20",
+        "v40.21",
+        "v40.16",
+        "v40.17",
+        "v40.19"
+      ],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник"
+    },
+    {
+      "id": "u82-document-1",
+      "text": "“Best before” isn't the same as “use by.” The sell-by date was on the store slip. Fresh food was for that night. Dad ordered a kilo of apples. How much is it per kilo? Can I have a bag, please?",
+      "phase": "reading",
+      "layout": "reading",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "Can I have a bag, please?",
+          "note": "v40.28"
+        },
+        {
+          "text": "How much is it per kilo?",
+          "note": "v40.27"
+        },
+        {
+          "text": "a kilo of apples",
+          "note": "v40.26"
+        },
+        {
+          "text": "sell-by date",
+          "note": "v40.24"
+        },
+        {
+          "text": "Best before",
+          "note": "v40.22"
+        },
+        {
+          "text": "Fresh food",
+          "note": "v40.25"
+        },
+        {
+          "text": "use by",
+          "note": "v40.23"
+        }
+      ],
+      "choices": [
+        {
+          "id": "u82-next",
+          "label": "Дальше",
+          "target": "learn-u82-word-0-example",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Джо расшифровывает квитанцию старой родительской кухни",
+      "settingVariants": [],
+      "introduces": [
+        "v40.28",
+        "v40.27",
+        "v40.26",
+        "v40.24",
+        "v40.22",
+        "v40.25",
+        "v40.23"
+      ],
+      "learningOnly": false,
+      "location": "Кафе Джо",
+      "time": "Понедельник"
+    },
+    {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "id": "learn-u82-grammar-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "How many clean copies did we keep?",
+      "caption": "Many, a few и fewer сочетаются с исчисляемым множественным. Much, a little и less — с неисчисляемым. Some, any, no и a lot of помогают выразить неопределённое количество. Information, advice и luggage обычно неисчисляемы.",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "How many clean copies did we keep?",
+          "note": "g20"
+        }
+      ],
+      "introduces": [
+        "g20"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "recall-u82-grammar",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u82-grammar",
+      "text": "How ____ clean copies did we keep?",
+      "phase": "practice",
+      "layout": "task",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "much",
+          "target": "recall-u82-grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "little",
+          "target": "recall-u82-grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "option-3",
+          "label": "many",
+          "target": "u82-decision",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "g20"
+      ],
+      "exercise": {
+        "skill": "g20",
+        "correct": "option-3",
+        "feedback": "We can count copies, even when the answer is zero.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g20"
+        ]
+      },
+      "speakerId": "lev",
+      "caption": "Выберите форму по смыслу реплики",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "support": {
+        "model": "How many clean copies did we keep?",
+        "translation": "Сколько чистых копий у нас было?",
+        "explanation": "Many, a few и fewer сочетаются с исчисляемым множественным. Much, a little и less — с неисчисляемым. Some, any, no и a lot of помогают выразить неопределённое количество. Information, advice и luggage обычно неисчисляемы."
+      }
+    },
+    {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "id": "learn-u82-word-0-example",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "We need a litre of milk for breakfast.",
+      "caption": "Пример в контексте · литр молока",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "litre of milk",
+          "note": "v40.17"
+        }
+      ],
+      "introduces": [
+        "v40.17"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "learn-u82-word-0-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "id": "learn-u82-word-0-together",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Какой смысл у выражения в этом примере?",
+      "resourceId": "diner",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "v40.17"
+      ],
+      "support": {
+        "model": "We need a litre of milk for breakfast.",
+        "translation": "Нам нужен литр молока на завтрак.",
+        "explanation": "литр молока"
+      },
+      "exercise": {
+        "skill": "v40.17",
+        "correct": "model",
+        "feedback": "литр молока",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "model",
+          "label": "литр молока",
+          "target": "learn-u82-word-1-example",
+          "setFlags": {}
+        },
+        {
+          "id": "other-1",
+          "label": "бутылка масла",
+          "target": "learn-u82-word-0-together",
+          "setFlags": {}
+        },
+        {
+          "id": "other-2",
+          "label": "холодильник; хранение продуктов",
+          "target": "learn-u82-word-0-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u82-word-0",
+      "text": "We need a ____ for breakfast.",
+      "phase": "practice",
+      "layout": "task",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "bottle of oil",
+          "target": "recall-u82-word-0",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "Can I have a bag",
+          "target": "recall-u82-word-0",
+          "setFlags": {}
+        },
+        {
+          "id": "option-3",
+          "label": "litre of milk",
+          "target": "recall-u82-word-1",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "v40.17"
+      ],
+      "exercise": {
+        "skill": "v40.17",
+        "correct": "option-3",
+        "feedback": "Let's read the whole line again. Take your time.",
+        "review": false,
+        "number": 1,
+        "total": 6,
+        "mode": "recall",
+        "requires": [
+          "v40.17"
+        ]
+      },
+      "speakerId": "lev",
+      "caption": "Восстановите знакомое выражение · литр молока",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "support": {
+        "model": "We need a litre of milk for breakfast.",
+        "translation": "Нам нужен литр молока на завтрак.",
+        "explanation": "литр молока"
+      }
+    },
+    {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "id": "learn-u82-word-1-example",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "The ice cream is in the freezer.",
+      "caption": "Пример в контексте · морозильник",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "freezer",
+          "note": "v40.19"
+        }
+      ],
+      "introduces": [
+        "v40.19"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "learn-u82-word-1-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "id": "learn-u82-word-1-together",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Какой смысл у выражения в этом примере?",
+      "resourceId": "diner",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "v40.19"
+      ],
+      "support": {
+        "model": "The ice cream is in the freezer.",
+        "translation": "Мороженое в морозилке.",
+        "explanation": "морозильник"
+      },
+      "exercise": {
+        "skill": "v40.19",
+        "correct": "model",
+        "feedback": "морозильник",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "model",
+          "label": "морозильник",
+          "target": "learn-u82-word-2-example",
+          "setFlags": {}
+        },
+        {
+          "id": "other-1",
+          "label": "бутылка масла",
+          "target": "learn-u82-word-1-together",
+          "setFlags": {}
+        },
+        {
+          "id": "other-2",
+          "label": "литр молока",
+          "target": "learn-u82-word-1-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u82-word-1",
+      "text": "The ice cream is in the ____.",
+      "phase": "practice",
+      "layout": "task",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "Can I have a bag",
+          "target": "recall-u82-word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "freezer",
+          "target": "recall-u82-word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "option-3",
+          "label": "bottle of oil",
+          "target": "recall-u82-word-1",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "v40.19"
+      ],
+      "exercise": {
+        "skill": "v40.19",
+        "correct": "option-2",
+        "feedback": "Let's read the whole line again. Take your time.",
+        "review": false,
+        "number": 2,
+        "total": 6,
+        "mode": "recall",
+        "requires": [
+          "v40.19"
+        ]
+      },
+      "speakerId": "lev",
+      "caption": "Восстановите знакомое выражение · морозильник",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "support": {
+        "model": "The ice cream is in the freezer.",
+        "translation": "Мороженое в морозилке.",
+        "explanation": "морозильник"
+      }
+    },
+    {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "id": "learn-u82-word-2-example",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "You must keep it in the fridge after opening.",
+      "caption": "Пример в контексте · хранить в холодильнике",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "keep it in the fridge",
+          "note": "v40.21"
+        }
+      ],
+      "introduces": [
+        "v40.21"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "learn-u82-word-2-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "id": "learn-u82-word-2-together",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Какой смысл у выражения в этом примере?",
+      "resourceId": "diner",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "v40.21"
+      ],
+      "support": {
+        "model": "You must keep it in the fridge after opening.",
+        "translation": "Ты должен держать его в холодильнике после открытия.",
+        "explanation": "хранить в холодильнике"
+      },
+      "exercise": {
+        "skill": "v40.21",
+        "correct": "model",
+        "feedback": "хранить в холодильнике",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "model",
+          "label": "хранить в холодильнике",
+          "target": "learn-u82-word-3-example",
+          "setFlags": {}
+        },
+        {
+          "id": "other-1",
+          "label": "бутылка масла",
+          "target": "learn-u82-word-2-together",
+          "setFlags": {}
+        },
+        {
+          "id": "other-2",
+          "label": "литр молока",
+          "target": "learn-u82-word-2-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u82-word-2",
+      "text": "You must ____ after opening.",
+      "phase": "practice",
+      "layout": "task",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "keep it in the fridge",
+          "target": "recall-u82-word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "bottle of oil",
+          "target": "recall-u82-word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "option-3",
+          "label": "Can I have a bag",
+          "target": "recall-u82-word-2",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "v40.21"
+      ],
+      "exercise": {
+        "skill": "v40.21",
+        "correct": "option-1",
+        "feedback": "Let's read the whole line again. Take your time.",
+        "review": false,
+        "number": 3,
+        "total": 6,
+        "mode": "recall",
+        "requires": [
+          "v40.21"
+        ]
+      },
+      "speakerId": "lev",
+      "caption": "Восстановите знакомое выражение · хранить в холодильнике",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "support": {
+        "model": "You must keep it in the fridge after opening.",
+        "translation": "Ты должен держать его в холодильнике после открытия.",
+        "explanation": "хранить в холодильнике"
+      }
+    },
+    {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "id": "learn-u82-word-3-example",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "This fish has a short use by date.",
+      "caption": "Пример в контексте · употребить до указанной даты",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "use by",
+          "note": "v40.23"
+        }
+      ],
+      "introduces": [
+        "v40.23"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "learn-u82-word-3-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "id": "learn-u82-word-3-together",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Какой смысл у выражения в этом примере?",
+      "resourceId": "diner",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "v40.23"
+      ],
+      "support": {
+        "model": "This fish has a short use by date.",
+        "translation": "Эта рыба имеет короткое применение по времени.",
+        "explanation": "употребить до указанной даты"
+      },
+      "exercise": {
+        "skill": "v40.23",
+        "correct": "model",
+        "feedback": "употребить до указанной даты",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "model",
+          "label": "употребить до указанной даты",
+          "target": "learn-u82-word-4-example",
+          "setFlags": {}
+        },
+        {
+          "id": "other-1",
+          "label": "бутылка масла",
+          "target": "learn-u82-word-3-together",
+          "setFlags": {}
+        },
+        {
+          "id": "other-2",
+          "label": "литр молока",
+          "target": "learn-u82-word-3-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u82-word-3",
+      "text": "This fish has a short ____ date.",
+      "phase": "practice",
+      "layout": "task",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "bottle of oil",
+          "target": "recall-u82-word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "Can I have a bag",
+          "target": "recall-u82-word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "option-3",
+          "label": "use by",
+          "target": "recall-u82-word-4",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "v40.23"
+      ],
+      "exercise": {
+        "skill": "v40.23",
+        "correct": "option-3",
+        "feedback": "Let's read the whole line again. Take your time.",
+        "review": false,
+        "number": 4,
+        "total": 6,
+        "mode": "recall",
+        "requires": [
+          "v40.23"
+        ]
+      },
+      "speakerId": "lev",
+      "caption": "Восстановите знакомое выражение · употребить до указанной даты",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "support": {
+        "model": "This fish has a short use by date.",
+        "translation": "Эта рыба имеет короткое применение по времени.",
+        "explanation": "употребить до указанной даты"
+      }
+    },
+    {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "id": "learn-u82-word-4-example",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "My mother buys fresh food at the market.",
+      "caption": "Пример в контексте · свежие продукты",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "fresh food",
+          "note": "v40.25"
+        }
+      ],
+      "introduces": [
+        "v40.25"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "learn-u82-word-4-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "id": "learn-u82-word-4-together",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Какой смысл у выражения в этом примере?",
+      "resourceId": "diner",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "v40.25"
+      ],
+      "support": {
+        "model": "My mother buys fresh food at the market.",
+        "translation": "Моя мать покупает свежую еду на рынке.",
+        "explanation": "свежие продукты"
+      },
+      "exercise": {
+        "skill": "v40.25",
+        "correct": "model",
+        "feedback": "свежие продукты",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "model",
+          "label": "свежие продукты",
+          "target": "learn-u82-word-5-example",
+          "setFlags": {}
+        },
+        {
+          "id": "other-1",
+          "label": "бутылка масла",
+          "target": "learn-u82-word-4-together",
+          "setFlags": {}
+        },
+        {
+          "id": "other-2",
+          "label": "литр молока",
+          "target": "learn-u82-word-4-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u82-word-4",
+      "text": "My mother buys ____ at the market.",
+      "phase": "practice",
+      "layout": "task",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "Can I have a bag",
+          "target": "recall-u82-word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fresh food",
+          "target": "recall-u82-word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "option-3",
+          "label": "bottle of oil",
+          "target": "recall-u82-word-4",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "v40.25"
+      ],
+      "exercise": {
+        "skill": "v40.25",
+        "correct": "option-2",
+        "feedback": "Let's read the whole line again. Take your time.",
+        "review": false,
+        "number": 5,
+        "total": 6,
+        "mode": "recall",
+        "requires": [
+          "v40.25"
+        ]
+      },
+      "speakerId": "lev",
+      "caption": "Восстановите знакомое выражение · свежие продукты",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "support": {
+        "model": "My mother buys fresh food at the market.",
+        "translation": "Моя мать покупает свежую еду на рынке.",
+        "explanation": "свежие продукты"
+      }
+    },
+    {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "id": "learn-u82-word-5-example",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "How much is it per kilo? I want two, please.",
+      "caption": "Пример в контексте · Сколько стоит килограмм?",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "How much is it per kilo?",
+          "note": "v40.27"
+        }
+      ],
+      "introduces": [
+        "v40.27"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "learn-u82-word-5-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "id": "learn-u82-word-5-together",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Какой смысл у выражения в этом примере?",
+      "resourceId": "diner",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "v40.27"
+      ],
+      "support": {
+        "model": "How much is it per kilo? I want two, please.",
+        "translation": "Я хочу два, пожалуйста.",
+        "explanation": "Сколько стоит килограмм?"
+      },
+      "exercise": {
+        "skill": "v40.27",
+        "correct": "model",
+        "feedback": "Сколько стоит килограмм?",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "model",
+          "label": "Сколько стоит килограмм?",
+          "target": "recall-u82-word-0",
+          "setFlags": {}
+        },
+        {
+          "id": "other-1",
+          "label": "бутылка масла",
+          "target": "learn-u82-word-5-together",
+          "setFlags": {}
+        },
+        {
+          "id": "other-2",
+          "label": "литр молока",
+          "target": "learn-u82-word-5-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u82-word-5",
+      "text": "____ I want two, please.",
+      "phase": "practice",
+      "layout": "task",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "How much is it per kilo?",
+          "target": "gate",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "bottle of oil",
+          "target": "recall-u82-word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "option-3",
+          "label": "Can I have a bag",
+          "target": "recall-u82-word-5",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "v40.27"
+      ],
+      "exercise": {
+        "skill": "v40.27",
+        "correct": "option-1",
+        "feedback": "Let's read the whole line again. Take your time.",
+        "review": false,
+        "number": 6,
+        "total": 6,
+        "mode": "recall",
+        "requires": [
+          "v40.27"
+        ]
+      },
+      "speakerId": "lev",
+      "caption": "Восстановите знакомое выражение · Сколько стоит килограмм?",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "support": {
+        "model": "How much is it per kilo? I want two, please.",
+        "translation": "Я хочу два, пожалуйста.",
+        "explanation": "Сколько стоит килограмм?"
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Подготовка к разговору",
+      "resourceId": "diner",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику: «Чистая копия и три заявления одно и то же?»",
+      "resourceId": "diner",
+      "speakerId": "jo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Запись сохранена. Можно открыть теорию или продолжить расследование.",
+      "resourceId": "diner",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "g20",
+        "kind": "grammar",
+        "title": "Количественные слова",
+        "meaning": "Many, a few и fewer сочетаются с исчисляемым множественным. Much, a little и less — с неисчисляемым. Some, any, no и a lot of помогают выразить неопределённое количество. Information, advice и luggage обычно неисчисляемы.",
+        "example": "How many clean copies did we keep?"
+      },
+      {
+        "key": "v40.16",
+        "kind": "word",
+        "title": "bottle of oil",
+        "meaning": "бутылка масла",
+        "example": "A bottle of oil and a liter of milk went into the basket."
+      },
+      {
+        "key": "v40.17",
+        "kind": "word",
+        "title": "litre of milk",
+        "meaning": "литр молока",
+        "example": "A bottle of oil and a liter of milk went into the basket."
+      },
+      {
+        "key": "v40.18",
+        "kind": "word",
+        "title": "fridge / refrigerator",
+        "meaning": "холодильник; хранение продуктов",
+        "example": "The refrigerator and the freezer were on different floors."
+      },
+      {
+        "key": "v40.19",
+        "kind": "word",
+        "title": "freezer",
+        "meaning": "морозильник",
+        "example": "The refrigerator and the freezer were on different floors."
+      },
+      {
+        "key": "v40.20",
+        "kind": "word",
+        "title": "freeze, froze, frozen",
+        "meaning": "замораживать; замерзать",
+        "example": "We froze the soup and wrote “keep in the fridge” on the milk."
+      },
+      {
+        "key": "v40.21",
+        "kind": "word",
+        "title": "keep in the fridge",
+        "meaning": "хранить в холодильнике",
+        "example": "We froze the soup and wrote “keep in the fridge” on the milk."
+      },
+      {
+        "key": "v40.22",
+        "kind": "word",
+        "title": "best before",
+        "meaning": "желательно употребить до указанной даты",
+        "example": "“Best before” isn't the same as “use by.” The sell-by date was on the store slip."
+      },
+      {
+        "key": "v40.23",
+        "kind": "word",
+        "title": "use by",
+        "meaning": "употребить до указанной даты",
+        "example": "“Best before” isn't the same as “use by.” The sell-by date was on the store slip."
+      },
+      {
+        "key": "v40.24",
+        "kind": "word",
+        "title": "sell-by date",
+        "meaning": "дата, до которой товар можно продавать",
+        "example": "“Best before” isn't the same as “use by.” The sell-by date was on the store slip."
+      },
+      {
+        "key": "v40.25",
+        "kind": "word",
+        "title": "fresh food",
+        "meaning": "свежие продукты",
+        "example": "Fresh food was for that night."
+      },
+      {
+        "key": "v40.26",
+        "kind": "word",
+        "title": "a kilo of apples",
+        "meaning": "килограмм яблок",
+        "example": "Dad ordered a kilo of apples."
+      },
+      {
+        "key": "v40.27",
+        "kind": "word",
+        "title": "How much is it per kilo?",
+        "meaning": "Сколько стоит килограмм?",
+        "example": "How much is it per kilo? Can I have a bag, please?"
+      },
+      {
+        "key": "v40.28",
+        "kind": "word",
+        "title": "Can I have a bag, please?",
+        "meaning": "Можно пакет, пожалуйста?",
+        "example": "How much is it per kilo? Can I have a bag, please?"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e82.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e82.a"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "g20",
+        "prompt": "How ____ clean copies did we keep?",
+        "answer": "many",
+        "wrong": [
+          "much",
+          "little"
+        ],
+        "feedback": "We can count copies, even when the answer is zero.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v40.17",
+        "prompt": "We need a ____ for breakfast.",
+        "answer": "litre of milk",
+        "wrong": [
+          "bottle of oil",
+          "Can I have a bag"
+        ],
+        "feedback": "Let's read the whole line again. Take your time.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v40.19",
+        "prompt": "The ice cream is in the ____.",
+        "answer": "freezer",
+        "wrong": [
+          "Can I have a bag",
+          "bottle of oil"
+        ],
+        "feedback": "Let's read the whole line again. Take your time.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v40.21",
+        "prompt": "You must ____ after opening.",
+        "answer": "keep it in the fridge",
+        "wrong": [
+          "bottle of oil",
+          "Can I have a bag"
+        ],
+        "feedback": "Let's read the whole line again. Take your time.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v40.23",
+        "prompt": "This fish has a short ____ date.",
+        "answer": "use by",
+        "wrong": [
+          "bottle of oil",
+          "Can I have a bag"
+        ],
+        "feedback": "Let's read the whole line again. Take your time.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v40.25",
+        "prompt": "My mother buys ____ at the market.",
+        "answer": "fresh food",
+        "wrong": [
+          "Can I have a bag",
+          "bottle of oil"
+        ],
+        "feedback": "Let's read the whole line again. Take your time.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v40.27",
+        "prompt": "____ I want two, please.",
+        "answer": "How much is it per kilo?",
+        "wrong": [
+          "bottle of oil",
+          "Can I have a bag"
+        ],
+        "feedback": "Let's read the whole line again. Take your time.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v40.16",
+        "prompt": "She bought a ____ at the small shop.",
+        "answer": "bottle of oil",
+        "wrong": [
+          "litre of milk",
+          "fridge"
+        ],
+        "feedback": "бутылка масла",
+        "caption": "Вспомните знакомый пример · Она купила бутылку масла в маленьком магазине."
+      },
+      {
+        "skill": "v40.18",
+        "prompt": "Please put the cheese in the ____.",
+        "answer": "fridge",
+        "wrong": [
+          "bottle of oil",
+          "litre of milk"
+        ],
+        "feedback": "холодильник; хранение продуктов",
+        "caption": "Вспомните знакомый пример · Пожалуйста, положи сыр в холодильник."
+      },
+      {
+        "skill": "v40.20",
+        "prompt": "Don't ____ the salad, it will taste bad.",
+        "answer": "freeze",
+        "wrong": [
+          "bottle of oil",
+          "litre of milk"
+        ],
+        "feedback": "замораживать; замерзать",
+        "caption": "Вспомните знакомый пример · Не заморози салат, он будет плохо на вкус."
+      },
+      {
+        "skill": "v40.22",
+        "prompt": "Check the ____ date on the yogurt.",
+        "answer": "best before",
+        "wrong": [
+          "bottle of oil",
+          "litre of milk"
+        ],
+        "feedback": "желательно употребить до указанной даты",
+        "caption": "Вспомните знакомый пример · Проверь лучшее перед свиданием на йогурте."
+      },
+      {
+        "skill": "v40.24",
+        "prompt": "The ____ on the bread is today.",
+        "answer": "sell-by date",
+        "wrong": [
+          "bottle of oil",
+          "litre of milk"
+        ],
+        "feedback": "дата, до которой товар можно продавать",
+        "caption": "Вспомните знакомый пример · Свидание с продажей хлеба сегодня."
+      },
+      {
+        "skill": "v40.26",
+        "prompt": "He bought ____ for the pie.",
+        "answer": "a kilo of apples",
+        "wrong": [
+          "bottle of oil",
+          "litre of milk"
+        ],
+        "feedback": "килограмм яблок",
+        "caption": "Вспомните знакомый пример · Он купил кило яблок для пирога."
+      },
+      {
+        "skill": "v40.28",
+        "prompt": "____, please? My hands are full.",
+        "answer": "Can I have a bag",
+        "wrong": [
+          "bottle of oil",
+          "litre of milk"
+        ],
+        "feedback": "Можно пакет, пожалуйста?",
+        "caption": "Вспомните знакомый пример · Можно мне сумку, пожалуйста?"
+      }
+    ],
+    "contact": "jo",
+    "contactRole": "Кафе",
+    "phoneContext": "Ответьте собеседнику: «Чистая копия и три заявления одно и то же?»",
+    "openings": [
+      "Are a clean copy and three statements the same thing?",
+      "Are a clean copy and three statements the same thing?"
+    ],
+    "reply": "I got your message. We can talk again.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Кафе Джо",
+      "time": "Понедельник",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 82 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g20",
+        "title": "Количество — some, any, much, many, few, little",
+        "overview": "Выбор количественного слова начинается с существительного: можно ли посчитать отдельные предметы в этом значении? Pages, tickets и people считаются; water, information и luggage обычно не считаются.",
+        "sections": [
+          {
+            "title": "Исчисляемое и неисчисляемое",
+            "paragraphs": [
+              "У исчисляемого есть отдельные единицы и множественное число: a ticket — three tickets. Неисчисляемое в данном значении обозначает вещество, массу или абстрактное понятие: water, advice, information.",
+              "Чтобы посчитать неисчисляемое, назови меру или единицу: two bottles of water, a piece of advice. Одно и то же слово может менять тип по смыслу: two onions — две луковицы, some onion in the soup — некоторое количество лука в супе."
+            ],
+            "table": {
+              "headers": [
+                "Задача",
+                "Исчисляемое множественное",
+                "Неисчисляемое"
+              ],
+              "rows": [
+                [
+                  "Вопрос «сколько?»",
+                  "How many tickets?",
+                  "How much water?"
+                ],
+                [
+                  "Много",
+                  "many / a lot of tickets",
+                  "much / a lot of water"
+                ],
+                [
+                  "Немного, некоторое количество",
+                  "a few pages",
+                  "a little time"
+                ],
+                [
+                  "Мало, меньше нужного",
+                  "few pages",
+                  "little time"
+                ],
+                [
+                  "Меньше",
+                  "fewer pages",
+                  "less water"
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Some, any, no и a lot of",
+            "paragraphs": [
+              "Some обычно используется в утверждениях. Any — в обычных вопросах и отрицаниях. No означает «никаких» и само делает смысл отрицательным: There are no seats.",
+              "В предложении еды и ожидаемой положительной просьбе часто используется some: Would you like some tea? Can I have some water? A lot of подходит и к счётным предметам, и к неисчисляемому; в разговорном утверждении оно часто естественнее much."
+            ],
+            "examples": [
+              {
+                "en": "There are a few seats by the wall.",
+                "ru": "У стены есть несколько свободных мест."
+              },
+              {
+                "en": "There is a little soup left.",
+                "ru": "Осталось немного супа."
+              },
+              {
+                "en": "We don’t have any clean copies.",
+                "ru": "У нас нет чистых копий."
+              },
+              {
+                "en": "How much onion do you want?",
+                "ru": "Сколько лука тебе положить?",
+                "explanation": "Спрашивают о количестве ингредиента, а не о целых луковицах."
+              }
+            ]
+          },
+          {
+            "title": "Артикль a меняет оттенок",
+            "paragraphs": [
+              "A few и a little подчёркивают, что некоторое количество есть. Few и little чаще подчёркивают недостаток: We have little time — времени мало.",
+              "How many допускает ноль в ответе: How many copies? — None. Не добавляй -s к information, advice, furniture и luggage в обычных значениях этого курса. Для fewer/less ориентируйся на тип существительного."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "How much copies do we need?",
+            "right": "How many copies do we need?",
+            "explanation": "Отдельные копии можно посчитать."
+          },
+          {
+            "wrong": "There is a few water.",
+            "right": "There is a little water.",
+            "explanation": "Water здесь неисчисляемое."
+          },
+          {
+            "wrong": "I need an advice.",
+            "right": "I need some advice.",
+            "explanation": "Advice обычно неисчисляемое; можно также сказать a piece of advice."
+          }
+        ],
+        "recap": [
+          "Существительное счётное в этом значении?",
+          "Нужно много, немного, мало, меньше или неопределённое количество?",
+          "Проверь some/any/no по типу реплики и не добавляй второе отрицание."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v2-079-phone",
+      "version": "1.0.0",
+      "goal": "Ответьте собеседнику: «Чистая копия и три заявления одно и то же?»",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "No. We must name the evidence we really have.",
+              "translation": "Нет, мы должны назвать доказательства, которые у нас есть.",
+              "intent": "answer-goal",
+              "response": [
+                {
+                  "text": "Good. A family deserves a clear answer about its page.",
+                  "translation": "Семья заслуживает четкого ответа на свой вопрос."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "thanks",
+              "text": "Thanks. Goodbye.",
+              "translation": "Спасибо. До свидания.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Чистая копия и три заявления одно и то же?",
+        "Чистая копия и три заявления одно и то же?"
+      ],
+      "replies": [
+        {
+          "text": "No. We must name the evidence we really have.",
+          "translation": "Нет, мы должны назвать доказательства, которые у нас есть."
+        }
+      ],
+      "patterns": [
+        "There are a few seats by the wall.",
+        "There is a little soup left.",
+        "We don’t have any clean copies.",
+        "How much onion do you want?"
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "Are a clean copy and three statements the same thing?",
+        "translation": "Чистая копия и три заявления одно и то же?"
+      }
+    ]
+  }
+}

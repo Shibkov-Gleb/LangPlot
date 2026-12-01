@@ -8,6 +8,7 @@ import { MyCoursesResponse, languageNames } from '@langplot/shared';
 import { LanguageFlag } from '@/components/language-flag';
 import { api, errorText } from '@/lib/api';
 import { coursePath } from '@/lib/course-paths';
+import { courseCover } from '@/lib/course-presentation';
 
 export default function Dashboard() {
   const router = useRouter();
@@ -60,11 +61,7 @@ export default function Dashboard() {
               <article className="my-course-card" key={course.language + course.level}>
                 <div className="my-course-art">
                   <Image
-                    src={
-                      course.language === 'en'
-                        ? '/assets/last-row/arrival.webp'
-                        : '/images/german-world.webp'
-                    }
+                    src={courseCover(course.language, course.level)}
                     alt=""
                     fill
                     loading={index === 0 ? 'eager' : 'lazy'}

@@ -1,0 +1,845 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.b1.b1-003",
+    "version": "1.0.0",
+    "title": "Маленькая цель",
+    "language": "en",
+    "level": "B1",
+    "status": "draft",
+    "description": "Между остановками · Урок 3"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "mae",
+      "name": "Мэй",
+      "knownFacts": []
+    },
+    {
+      "id": "lev",
+      "name": "Лев",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-c6e18e8be1921fc6f1d01091",
+      "path": "assets/voices/en-b1/c6e18e8be1921fc6f1d01091.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "diner",
+      "path": "assets/first-act/diner.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-5b98f6882f07afb52ef50974",
+      "path": "assets/voices/en-b1/5b98f6882f07afb52ef50974.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mae",
+      "path": "assets/first-act/mae.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-7206accbce29663b6f42426b",
+      "path": "assets/voices/en-b1/7206accbce29663b6f42426b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ilya",
+      "path": "assets/last-row/ilya.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-c554fc09c724d16fee4085e6",
+      "path": "assets/voices/en-b1/c554fc09c724d16fee4085e6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ab79843d7383389bea5667f8",
+      "path": "assets/voices/en-b1/ab79843d7383389bea5667f8.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4f0aedfda621b4615b46fa3f",
+      "path": "assets/voices/en-b1/4f0aedfda621b4615b46fa3f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-fa614dee78d36057be04443e",
+      "path": "assets/voices/en-b1/fa614dee78d36057be04443e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a076a14c59252eb52550fec9",
+      "path": "assets/voices/en-b1/a076a14c59252eb52550fec9.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "b1.g06",
+      "description": "Used to"
+    },
+    {
+      "id": "b1.v01.10",
+      "description": "achievement"
+    },
+    {
+      "id": "b1.v01.11",
+      "description": "ambition"
+    },
+    {
+      "id": "b1.v01.12",
+      "description": "goal"
+    },
+    {
+      "id": "b1.v01.13",
+      "description": "dream (ambition)"
+    },
+    {
+      "id": "b1.v01.14",
+      "description": "opportunity"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Первый человек, с которым связалась Джо, Тома не видел. Мэй просит соседей пройти знакомые места, пока светло. Илья выходит с коробкой личных вещей и ставит её прямо на землю. На дне лежит недоделанный птичий домик: Том обещал показать, как закрепить крышу.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "previous-known",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Прослушайте первую и последнюю реплику. Отметьте, как меняется намерение говорящего, затем прочтите обе."
+    },
+    {
+      "id": "line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Give us one place. We will come back afterwards.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-6",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lev",
+      "voiceId": "voice-c6e18e8be1921fc6f1d01091"
+    },
+    {
+      "id": "line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "This is an opportunity to be useful, Ilya.",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "opportunity",
+          "note": "b1.v01.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-5",
+          "label": "Далее",
+          "target": "line-6",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mae",
+      "voiceId": "voice-5b98f6882f07afb52ef50974",
+      "portraitId": "portrait-mae"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "I used to think asking for help meant failure.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "line-5",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-7206accbce29663b6f42426b",
+      "portraitId": "portrait-ilya"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Our goal now is simple. Check the places he knows.",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "goal",
+          "note": "b1.v01.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mae",
+      "voiceId": "voice-c554fc09c724d16fee4085e6",
+      "portraitId": "portrait-mae"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "We can finish them after we find him.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lev",
+      "voiceId": "voice-ab79843d7383389bea5667f8"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "His ambition was to make twelve of these before winter.",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "ambition",
+          "note": "b1.v01.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-4f0aedfda621b4615b46fa3f",
+      "portraitId": "portrait-ilya",
+      "caption": "Прослушайте первую и последнюю реплику. Отметьте, как меняется намерение говорящего, затем прочтите обе."
+    },
+    {
+      "id": "previous-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Джо передаёт отрицательный ответ школы.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-0",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Джо передаёт, что у задней двери Тома не видели.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-1",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-choice-0",
+          "label": "Продолжить",
+          "target": "previous-0",
+          "condition": {
+            "flag": "b1.decision.2",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-choice-1",
+          "label": "Продолжить",
+          "target": "previous-1",
+          "condition": {
+            "flag": "b1.decision.2",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-known-0",
+          "label": "Продолжить",
+          "target": "previous-choice",
+          "condition": {
+            "flag": "known.b1.decision.2",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-known-1",
+          "label": "Продолжить",
+          "target": "line-1",
+          "condition": {
+            "flag": "known.b1.decision.2",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "He didn’t use to ____ much.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "talked",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "talking",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "talk",
+          "target": "words",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Used to»",
+      "objectiveIds": [
+        "b1.g06"
+      ],
+      "exercise": {
+        "skill": "b1.g06",
+        "correct": "answer-2",
+        "feedback": "Used to + глагол описывает прежнюю привычку или состояние.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "achievement\nambition\ngoal\ndream (ambition)\nopportunity",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "achievement",
+          "note": "b1.v01.10"
+        },
+        {
+          "text": "ambition",
+          "note": "b1.v01.11"
+        },
+        {
+          "text": "goal",
+          "note": "b1.v01.12"
+        },
+        {
+          "text": "dream (ambition)",
+          "note": "b1.v01.13"
+        },
+        {
+          "text": "opportunity",
+          "note": "b1.v01.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "goal",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "dream (ambition)",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "achievement",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: достижение; успех",
+      "objectiveIds": [
+        "b1.v01.10"
+      ],
+      "exercise": {
+        "skill": "b1.v01.10",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 5
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "opportunity",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "ambition",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "dream (ambition)",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: цель профессионального развития",
+      "objectiveIds": [
+        "b1.v01.11"
+      ],
+      "exercise": {
+        "skill": "b1.v01.11",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 5
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "goal",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "opportunity",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "challenge",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: цель",
+      "objectiveIds": [
+        "b1.v01.12"
+      ],
+      "exercise": {
+        "skill": "b1.v01.12",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 5
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "challenge",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "change (n)",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "dream (ambition)",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: мечта",
+      "objectiveIds": [
+        "b1.v01.13"
+      ],
+      "exercise": {
+        "skill": "b1.v01.13",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 5
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "progress",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "opportunity",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "change (n)",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: возможность; подходящий случай",
+      "objectiveIds": [
+        "b1.v01.14"
+      ],
+      "exercise": {
+        "skill": "b1.v01.14",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 5
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Скажите, какова ближайшая цель и что можно отложить.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Our goal is to find Tom. The boxes can wait.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ed is there. Go together.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mae",
+      "voiceId": "voice-fa614dee78d36057be04443e",
+      "portraitId": "portrait-mae"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Nell is closing it. She will walk with you.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mae",
+      "voiceId": "voice-a076a14c59252eb52550fec9",
+      "portraitId": "portrait-mae"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Лев?",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "We can check the school gate.",
+          "target": "response-0",
+          "setFlags": {
+            "b1.decision.3": true
+          },
+          "journalEntry": "В 04 Лев сообщает, что у школьных ворот Тома нет."
+        },
+        {
+          "id": "choose-b",
+          "label": "We can check the small shop.",
+          "target": "response-1",
+          "setFlags": {
+            "b1.decision.3": false
+          },
+          "journalEntry": "В 04 Лев сообщает, что в магазине Тома нет."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mae"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Первые короткие обходы сходятся у кафе; нужно не путать проверенное с предположениями.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "b1.g06",
+        "kind": "grammar",
+        "title": "Used to",
+        "meaning": "Used to + глагол описывает прежнюю привычку или состояние. После did/didn’t употребляй use to. Однократное событие передавай Past Simple.",
+        "example": "He didn’t use to talk much."
+      },
+      {
+        "key": "b1.v01.10",
+        "kind": "word",
+        "title": "achievement",
+        "meaning": "достижение; успех"
+      },
+      {
+        "key": "b1.v01.11",
+        "kind": "word",
+        "title": "ambition",
+        "meaning": "цель профессионального развития"
+      },
+      {
+        "key": "b1.v01.12",
+        "kind": "word",
+        "title": "goal",
+        "meaning": "цель"
+      },
+      {
+        "key": "b1.v01.13",
+        "kind": "word",
+        "title": "dream (ambition)",
+        "meaning": "мечта"
+      },
+      {
+        "key": "b1.v01.14",
+        "kind": "word",
+        "title": "opportunity",
+        "meaning": "возможность; подходящий случай"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "b1.decision.3",
+    "carryFlags": [
+      "b1.decision.2",
+      "b1.team",
+      "b1.route",
+      "b1.pact",
+      "b1.ending.r",
+      "b1.ending.e",
+      "b1.ending.s"
+    ],
+    "contact": "mae",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Лев отвечает по известным фактам. Мэй. Распределила первые короткие поиски; результатов других групп ещё не знает. Учебная цель: Скажите, какова ближайшая цель и что можно отложить.",
+    "reply": "Thank you. I hear you.",
+    "openings": [
+      "What did Ed see near the school?",
+      "Did Nell notice anyone waiting outside?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Перед кафе",
+      "time": "Ноябрь 2026",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

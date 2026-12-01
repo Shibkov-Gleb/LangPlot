@@ -1,0 +1,913 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-006",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Пять звуков",
+    "status": "draft",
+    "description": "Золотой груз · урок 6"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "pilar",
+      "name": "Пилар",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "seville",
+      "path": "assets/spanish/seville.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-9b2ba21aa6e494028dde00de",
+      "path": "assets/voices/es-a1/9b2ba21aa6e494028dde00de.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-6b1c7928473a5d09d37d5c09",
+      "path": "assets/voices/es-a1/6b1c7928473a5d09d37d5c09.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a3e6fc1bc15ea689f744aec5",
+      "path": "assets/voices/es-a1/a3e6fc1bc15ea689f744aec5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4b6b89bf4367e2d48fd5c290",
+      "path": "assets/voices/es-a1/4b6b89bf4367e2d48fd5c290.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1db5a6bb407bdb875038b16a",
+      "path": "assets/voices/es-a1/1db5a6bb407bdb875038b16a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9d24141f32cf6139a72eae29",
+      "path": "assets/voices/es-a1/9d24141f32cf6139a72eae29.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d556ca5c9201cbc92aece69a",
+      "path": "assets/voices/es-a1/d556ca5c9201cbc92aece69a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a47efb238d6d0e6584dc1a26",
+      "path": "assets/voices/es-a1/a47efb238d6d0e6584dc1a26.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-564d31de06615b2b782110cf",
+      "path": "assets/voices/es-a1/564d31de06615b2b782110cf.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-78ca8c628eb54910417ea32c",
+      "path": "assets/voices/es-a1/78ca8c628eb54910417ea32c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-cda478a0151a4c0a788ba354",
+      "path": "assets/voices/es-a1/cda478a0151a4c0a788ba354.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g31",
+      "description": "Пять гласных a/e/i/o/u произносятся отчётливо; h не звучит, ñ — отдельный звук. В начале слова r обычно сильное, между гласными различайте r и rr. Без акцента слова на гласную, n, s обычно имеют ударение на предпоследнем слоге, остальные — на последнем; акцент меняет или уточняет правило. ¿? и ¡! ставятся с двух сторон. Seseo допустимо; vosotros пока достаточно узнавать."
+    },
+    {
+      "id": "es.a1.v01.16",
+      "description": "хорошо"
+    },
+    {
+      "id": "es.a1.v01.17",
+      "description": "плохо"
+    },
+    {
+      "id": "es.a1.v01.18",
+      "description": "ладно; хорошо (часто в Испании)"
+    },
+    {
+      "id": "es.a1.v01.19",
+      "description": "Как дела?"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Трансфер довозит Никиту до пансиона Пилар. У стойки он ещё раз произносит своё имя. Пилар записывает его не с первого раза. Здесь нет соревнования с акцентом: пять испанских гласных помогают услышать разницу между именами, а h в hola молчит.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-5",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-5",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-5",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-5",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Primero, este papel.».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Primero, esta voz.».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ana.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-9b2ba21aa6e494028dde00de"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ana.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-9b2ba21aa6e494028dde00de"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Inés.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-6b1c7928473a5d09d37d5c09"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Inés.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-6b1c7928473a5d09d37d5c09"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "a / e / i / o / u",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-a3e6fc1bc15ea689f744aec5",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "bien",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "bien",
+          "note": "es.a1.v01.16"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-4b6b89bf4367e2d48fd5c290",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «хорошо»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-correct",
+          "label": "bien",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "hola",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "Me llamo Ana.",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v01.16"
+      ],
+      "exercise": {
+        "skill": "es.a1.v01.16",
+        "correct": "word-task-0-correct",
+        "feedback": "bien — хорошо. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "mal",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "mal",
+          "note": "es.a1.v01.17"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-1db5a6bb407bdb875038b16a",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «плохо»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-correct",
+          "label": "mal",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "hola",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "Me llamo Ana.",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v01.17"
+      ],
+      "exercise": {
+        "skill": "es.a1.v01.17",
+        "correct": "word-task-1-correct",
+        "feedback": "mal — плохо. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "vale",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "vale",
+          "note": "es.a1.v01.18"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-9d24141f32cf6139a72eae29",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «ладно; хорошо (часто в Испании)»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-correct",
+          "label": "vale",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "hola",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "Me llamo Ana.",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v01.18"
+      ],
+      "exercise": {
+        "skill": "es.a1.v01.18",
+        "correct": "word-task-2-correct",
+        "feedback": "vale — ладно; хорошо (часто в Испании). Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Qué tal?",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "¿Qué tal?",
+          "note": "es.a1.v01.19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-d556ca5c9201cbc92aece69a",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «Как дела?»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-correct",
+          "label": "¿Qué tal?",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "hola",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "Me llamo Ana.",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v01.19"
+      ],
+      "exercise": {
+        "skill": "es.a1.v01.19",
+        "correct": "word-task-3-correct",
+        "feedback": "¿Qué tal? — Как дела?. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Где отмечено ударение в teléfono",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Где отмечено ударение в teléfono",
+          "note": "es.a1.g31"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "первый слог",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "второй слог",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "последний слог?",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a1.g31"
+      ],
+      "exercise": {
+        "skill": "es.a1.g31",
+        "correct": "grammar-correct",
+        "feedback": "второй слог. Проговорите te-LÉ-fo-no. В hola начальная h не произносится. Русская запись звуков не заменяет аудио.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hola. Me llamo Nikita.",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Hola. Me llamo Nikita.",
+          "note": "es.a1.g31"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-a47efb238d6d0e6584dc1a26",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Teléfono. Español. ¿Cómo estás?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-564d31de06615b2b782110cf",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Какая буква в hola не звучит?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "H.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Hola.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a1.choice-6": true
+          },
+          "journalEntry": "Она отвечает обычным темпом, затем медленнее."
+        },
+        {
+          "id": "decision-1",
+          "label": "Me llamo Nikita.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a1.choice-6": false
+          },
+          "journalEntry": "Она подтверждает понятное имя."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hola.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-78ca8c628eb54910417ea32c"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Она отвечает обычным темпом, затем медленнее.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Nikita.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-cda478a0151a4c0a788ba354"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Она подтверждает понятное имя.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Поздоровайтесь, назовите себя и поблагодарите собеседника. Затем ответьте в короткой беседе.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g31",
+        "kind": "grammar",
+        "title": "Ударение, акценты, ¿? и ¡!",
+        "meaning": "Пять гласных a/e/i/o/u произносятся отчётливо; h не звучит, ñ — отдельный звук. В начале слова r обычно сильное, между гласными различайте r и rr. Без акцента слова на гласную, n, s обычно имеют ударение на предпоследнем слоге, остальные — на последнем; акцент меняет или уточняет правило. ¿? и ¡! ставятся с двух сторон. Seseo допустимо; vosotros пока достаточно узнавать.",
+        "example": "Hola. Me llamo Nikita."
+      },
+      {
+        "key": "es.a1.v01.16",
+        "kind": "word",
+        "title": "bien",
+        "meaning": "хорошо"
+      },
+      {
+        "key": "es.a1.v01.17",
+        "kind": "word",
+        "title": "mal",
+        "meaning": "плохо"
+      },
+      {
+        "key": "es.a1.v01.18",
+        "kind": "word",
+        "title": "vale",
+        "meaning": "ладно; хорошо (часто в Испании)"
+      },
+      {
+        "key": "es.a1.v01.19",
+        "kind": "word",
+        "title": "¿Qué tal?",
+        "meaning": "Как дела?"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-6",
+    "openings": [
+      "Hola, Nikita.",
+      "Hola, Nikita."
+    ],
+    "contact": "pilar",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Пять звуков. Запись: a / e / i / o / u. Подтверждённый ответ: H.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. ¿Otra pregunta?",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 6 завершён"
+    }
+  }
+}

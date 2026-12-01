@@ -5,8 +5,8 @@ import type { LessonView } from './lesson-view';
 export const LanguageSupport = z
   .object({
     schemaVersion: z.literal(1),
-    language: z.literal('en'),
-    level: z.literal('A2'),
+    language: z.enum(['en', 'de', 'es']),
+    level: z.enum(['A1', 'A2', 'B1']),
     lines: z.array(
       z
         .object({
@@ -61,14 +61,28 @@ export function languageSupportIndex(data: LanguageSupport) {
         view.layout === 'line' && line?.source === view.text ? line.translation : undefined,
       notes: view.notes.map((note) => {
         if (note.kind !== 'word') return note;
+        const ownForms = new Set([
+          note.title.toLowerCase(),
+          ...(data.language === 'de'
+            ? note.title
+                .replace(/\([^)]*\)/g, '')
+                .split(/[,/]/)
+                .map((form) =>
+                  form
+                    .trim()
+                    .replace(/^(?:der|die|das)\s+/i, '')
+                    .toLowerCase(),
+                )
+                .filter(Boolean)
+            : []),
+        ]);
         let example = vocabulary.get(note.title + '\0' + note.meaning);
         // A word hint must never fill another gap in the same lesson, including
         // review questions. Older packages receive the same protection.
         if (
           example &&
           exerciseAnswers.some(
-            (answer) =>
-              answer.toLowerCase() !== note.title.toLowerCase() && containsTerm(example!, answer),
+            (answer) => !ownForms.has(answer.toLowerCase()) && containsTerm(example!, answer),
           )
         )
           example = undefined;

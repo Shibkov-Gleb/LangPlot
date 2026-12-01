@@ -1,0 +1,2043 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-045",
+    "version": "1.1.0",
+    "title": "Кафе не закрылось",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 45"
+  },
+  "entrySceneId": "u95-arrival",
+  "resources": [
+    {
+      "id": "r95-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-95",
+      "path": "assets/english-v2/plain-kitchen.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-jo-95",
+      "path": "assets/first-act/jo.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v12.01",
+      "description": "menu"
+    },
+    {
+      "id": "v12.02",
+      "description": "starter"
+    },
+    {
+      "id": "v12.03",
+      "description": "main course"
+    },
+    {
+      "id": "v12.04",
+      "description": "dessert"
+    },
+    {
+      "id": "v12.05",
+      "description": "snack"
+    },
+    {
+      "id": "v12.06",
+      "description": "portion"
+    },
+    {
+      "id": "v12.07",
+      "description": "meal"
+    },
+    {
+      "id": "v12.08",
+      "description": "order"
+    },
+    {
+      "id": "v12.09",
+      "description": "serve"
+    },
+    {
+      "id": "v12.10",
+      "description": "service"
+    },
+    {
+      "id": "v12.11",
+      "description": "waiter / waitress"
+    },
+    {
+      "id": "v12.12",
+      "description": "chef"
+    },
+    {
+      "id": "v12.13",
+      "description": "customer"
+    },
+    {
+      "id": "v12.14",
+      "description": "bill / check"
+    },
+    {
+      "id": "g20",
+      "description": "Количество — some, any, much, many, few, little"
+    },
+    {
+      "id": "g20-q78762d94",
+      "description": "Количество — some, any, much, many, few, little"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u95-arrival",
+      "text": "Кухня Джо. После признания Мэй Лев даёт ей несколько минут перед разговором с Оуэном. Джо просит помочь разобрать заказы: поисковые группы тоже должны поесть. Она работает за себя и за уехавшую сотрудницу. Лев может принести еду и не задавать человеку новый вопрос вместе с каждой тарелкой.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-95",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u95-next",
+          "label": "Дальше",
+          "target": "u95-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u95-interlude-choice",
+      "text": "Как поможет Лев?",
+      "phase": "dialogue",
+      "layout": "choice",
+      "resourceId": "background-95",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u95-choose-0",
+          "label": "I’ll bring Mae her plate.",
+          "translation": "Отнесу Мэй тарелку.",
+          "target": "u95-interlude-response-0",
+          "setFlags": {
+            "interlude.95": true,
+            "known.interlude.95": true
+          }
+        },
+        {
+          "id": "u95-choose-1",
+          "label": "I’ll stay at the counter while you go.",
+          "translation": "Побуду у прилавка, пока ты сходишь.",
+          "target": "u95-interlude-response-1",
+          "setFlags": {
+            "interlude.95": false,
+            "known.interlude.95": true
+          }
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u95-interlude-response-0",
+      "text": "Лев приносит еду и спрашивает только, куда поставить. Остальное Мэй сможет рассказать сама, когда захочет.",
+      "phase": "dialogue",
+      "layout": "reading",
+      "resourceId": "background-95",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u95-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u95-interlude-response-1",
+      "text": "Джо сама относит еду Мэй. Лев остаётся у стойки и даёт посетителю закончить заказ без спешки.",
+      "phase": "dialogue",
+      "layout": "reading",
+      "resourceId": "background-95",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u95-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u95-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Can you read the menu from there? My hands are full.",
+      "resourceId": "background-95",
+      "marks": [
+        {
+          "text": "menu",
+          "note": "v12.01"
+        }
+      ],
+      "introduces": [
+        "v12.01",
+        "v12.01"
+      ],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u95-line-1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95"
+    },
+    {
+      "id": "u95-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Soup for a starter. Bread with the main course. Is the cake dessert?",
+      "resourceId": "background-95",
+      "marks": [
+        {
+          "text": "starter",
+          "note": "v12.02"
+        },
+        {
+          "text": "main course",
+          "note": "v12.03"
+        },
+        {
+          "text": "dessert",
+          "note": "v12.04"
+        }
+      ],
+      "introduces": [
+        "v12.02",
+        "v12.02",
+        "v12.03",
+        "v12.03",
+        "v12.04",
+        "v12.04"
+      ],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u95-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u95-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Yes. That customer only wants a snack. A small portion of bread and cheese.",
+      "resourceId": "background-95",
+      "marks": [
+        {
+          "text": "snack",
+          "note": "v12.05"
+        },
+        {
+          "text": "portion",
+          "note": "v12.06"
+        },
+        {
+          "text": "customer",
+          "note": "v12.13"
+        },
+        {
+          "text": "A small portion of bread and cheese",
+          "note": "g20"
+        }
+      ],
+      "introduces": [
+        "v12.05",
+        "v12.05",
+        "v12.06",
+        "v12.06",
+        "v12.13",
+        "v12.13",
+        "g20",
+        "g20-q78762d94"
+      ],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u95-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95"
+    },
+    {
+      "id": "u95-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Then I can leave the big meal for the team coming off the road.",
+      "resourceId": "background-95",
+      "marks": [
+        {
+          "text": "meal",
+          "note": "v12.07"
+        }
+      ],
+      "introduces": [
+        "v12.07",
+        "v12.07"
+      ],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u95-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u95-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Good. Their order is here. I need to serve the hot food first.",
+      "resourceId": "background-95",
+      "marks": [
+        {
+          "text": "order",
+          "note": "v12.08"
+        },
+        {
+          "text": "serve",
+          "note": "v12.09"
+        }
+      ],
+      "introduces": [
+        "v12.08",
+        "v12.08",
+        "v12.09",
+        "v12.09"
+      ],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u95-line-5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95"
+    },
+    {
+      "id": "u95-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Where is the waitress who helped this morning?",
+      "resourceId": "background-95",
+      "marks": [
+        {
+          "text": "waitress",
+          "note": "v12.11"
+        }
+      ],
+      "introduces": [
+        "v12.11",
+        "v12.11"
+      ],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u95-line-6",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u95-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Home with her son. Tonight the chef and the waiter are both me.",
+      "resourceId": "background-95",
+      "marks": [
+        {
+          "text": "chef",
+          "note": "v12.12"
+        }
+      ],
+      "introduces": [
+        "v12.12",
+        "v12.12"
+      ],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u95-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95"
+    },
+    {
+      "id": "u95-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "You can let me carry these. Mae can have hers without a question on the side.",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u95-expanded-main-8",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u95-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Thank you. Service is not making people tell you something for every plate.",
+      "resourceId": "background-95",
+      "marks": [
+        {
+          "text": "Service",
+          "note": "v12.10"
+        }
+      ],
+      "introduces": [
+        "v12.10",
+        "v12.10"
+      ],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u95-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95"
+    },
+    {
+      "id": "u95-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Does she want to sit with the others?",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u95-expanded-main-10",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u95-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Ask when you give her the food. She can choose.",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u95-expanded-main-11",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95"
+    },
+    {
+      "id": "u95-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "And the bill? Should I put it beside the till?",
+      "resourceId": "background-95",
+      "marks": [
+        {
+          "text": "bill",
+          "note": "v12.14"
+        }
+      ],
+      "introduces": [
+        "v12.14",
+        "v12.14"
+      ],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u95-expanded-main-12",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u95-expanded-main-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "That one is for the table by the door. These meals are already paid for.",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-95-main-v12-01-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95"
+    },
+    {
+      "id": "practice-95-main-v12-01-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The waiter brings the ____ and my friend reads it first.",
+      "speakerId": "jo",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.01"
+      ],
+      "caption": "Учебная ситуация. Учебная ситуация в кафе: официант приносит список блюд.",
+      "exercise": {
+        "skill": "v12.01",
+        "correct": "pick-c72d7df9fa49",
+        "feedback": "«Menu» — это список блюд в кафе, его читают, чтобы выбрать еду. «Main course» и «starter» — это блюда, а не список.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-c72d7df9fa49",
+          "label": "menu",
+          "target": "practice-95-main-v12-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-29d05d6b8caa",
+          "label": "starter",
+          "target": "practice-95-main-v12-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-dabcb5736f67",
+          "label": "main course",
+          "target": "practice-95-main-v12-01-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95",
+      "practice": {
+        "hint": "Список блюд и напитков в кафе.",
+        "solution": {
+          "text": "The waiter brings the menu and my friend reads it first.",
+          "translation": "Официант приносит меню, и мой друг читает его первым.",
+          "explanation": "«Menu» — это список блюд в кафе, его читают, чтобы выбрать еду. «Main course» и «starter» — это блюда, а не список."
+        }
+      }
+    },
+    {
+      "id": "practice-95-main-v12-02-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Soup for a ____. Bread with the main course. Is the cake dessert?",
+      "speakerId": "lev",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.02"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «закуска, первое блюдо перед основным». Ищите подходящую форму.",
+      "support": {
+        "model": "Soup for a starter. Bread with the main course. Is the cake dessert?",
+        "translation": "Суп на закуску. Хлеб к основному блюду. Пирог — десерт?",
+        "explanation": "Восстановите выражение «закуска, первое блюдо перед основным» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v12.02",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «закуска, первое блюдо перед основным» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "menu",
+          "target": "practice-95-main-v12-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "main course",
+          "target": "practice-95-main-v12-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "starter",
+          "target": "practice-95-main-v12-02-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-95-main-v12-02-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "For a ____ I would like the soup, and then the chicken.",
+      "speakerId": "lev",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.02"
+      ],
+      "caption": "Учебная ситуация. Гость в кафе выбирает сначала суп, потом курицу.",
+      "exercise": {
+        "skill": "v12.02",
+        "correct": "pick-85a83d35fece",
+        "feedback": "«Starter» — первое блюдо перед основным, здесь это суп. «Menu» — список блюд, а «main course» — основное блюдо, то есть курица.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-85a83d35fece",
+          "label": "starter",
+          "target": "practice-95-main-v12-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8fdc13a528b1",
+          "label": "main course",
+          "target": "practice-95-main-v12-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-56bd6b10713b",
+          "label": "menu",
+          "target": "practice-95-main-v12-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Первое блюдо перед основным.",
+        "solution": {
+          "text": "For a starter I would like the soup, and then the chicken.",
+          "translation": "На закуску я хотел бы суп, а потом курицу.",
+          "explanation": "«Starter» — первое блюдо перед основным, здесь это суп. «Menu» — список блюд, а «main course» — основное блюдо, то есть курица."
+        }
+      }
+    },
+    {
+      "id": "practice-95-main-v12-03-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Soup for a starter. Bread with the ____. Is the cake dessert?",
+      "speakerId": "lev",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.03"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «основное блюдо». Ищите подходящую форму.",
+      "support": {
+        "model": "Soup for a starter. Bread with the main course. Is the cake dessert?",
+        "translation": "Суп на закуску. Хлеб к основному блюду. Пирог — десерт?",
+        "explanation": "Восстановите выражение «основное блюдо» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v12.03",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «основное блюдо» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "menu",
+          "target": "practice-95-main-v12-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "starter",
+          "target": "practice-95-main-v12-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "main course",
+          "target": "practice-95-main-v12-03-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-95-main-v12-03-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The soup is a starter, but the fish is my ____.",
+      "speakerId": "lev",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.03"
+      ],
+      "caption": "Учебная ситуация. Учебное обсуждение порядка блюд в кафе.",
+      "exercise": {
+        "skill": "v12.03",
+        "correct": "pick-3ce98ebbc352",
+        "feedback": "«Main course» — основное блюдо, которое подают после закуски. «Starter» — закуска, а «menu» — список блюд.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3c0498b47f09",
+          "label": "menu",
+          "target": "practice-95-main-v12-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9fa63111b2ca",
+          "label": "starter",
+          "target": "practice-95-main-v12-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3ce98ebbc352",
+          "label": "main course",
+          "target": "practice-95-main-v12-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Главное блюдо обеда.",
+        "solution": {
+          "text": "The soup is a starter, but the fish is my main course.",
+          "translation": "Суп — это закуска, а рыба — моё основное блюдо.",
+          "explanation": "«Main course» — основное блюдо, которое подают после закуски. «Starter» — закуска, а «menu» — список блюд."
+        }
+      }
+    },
+    {
+      "id": "practice-95-main-v12-04-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "After the main course, we can have cake for ____.",
+      "speakerId": "lev",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.04"
+      ],
+      "caption": "Учебная ситуация. После основного блюда в кафе можно взять торт в конце еды.",
+      "exercise": {
+        "skill": "v12.04",
+        "correct": "pick-040cfb18c36b",
+        "feedback": "«Dessert» — сладкое блюдо в конце еды, здесь это торт. «Starter» — закуска в начале, а «menu» — список блюд.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-040cfb18c36b",
+          "label": "dessert",
+          "target": "practice-95-main-v12-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-027b85ebfdbf",
+          "label": "menu",
+          "target": "practice-95-main-v12-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8c9563eaf839",
+          "label": "starter",
+          "target": "practice-95-main-v12-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Сладкое блюдо в конце еды.",
+        "solution": {
+          "text": "After the main course, we can have cake for dessert.",
+          "translation": "После основного блюда мы можем взять торт на десерт.",
+          "explanation": "«Dessert» — сладкое блюдо в конце еды, здесь это торт. «Starter» — закуска в начале, а «menu» — список блюд."
+        }
+      }
+    },
+    {
+      "id": "practice-95-main-v12-05-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The children are hungry between lunch and dinner, so their mother gives them a small ____ with cheese.",
+      "speakerId": "jo",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.05"
+      ],
+      "caption": "Учебная ситуация. Дети проголодались между обедом и ужином, и мама даёт им немного еды с сыром.",
+      "exercise": {
+        "skill": "v12.05",
+        "correct": "pick-3a9ae134125e",
+        "feedback": "«Snack» — лёгкая еда между основными приёмами пищи, здесь с сыром. «Menu» — это список блюд, а «starter» — первое блюдо обеда, их нельзя дать как еду с сыром в этой ситуации.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3a9ae134125e",
+          "label": "snack",
+          "target": "practice-95-main-v12-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6a18c185204a",
+          "label": "starter",
+          "target": "practice-95-main-v12-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-52168d3717e0",
+          "label": "menu",
+          "target": "practice-95-main-v12-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95",
+      "practice": {
+        "hint": "Лёгкая еда между основными приёмами пищи, а не список блюд.",
+        "solution": {
+          "text": "The children are hungry between lunch and dinner, so their mother gives them a small snack with cheese.",
+          "translation": "Дети голодны между обедом и ужином, поэтому мама даёт им небольшой перекус с сыром.",
+          "explanation": "«Snack» — лёгкая еда между основными приёмами пищи, здесь с сыром. «Menu» — это список блюд, а «starter» — первое блюдо обеда, их нельзя дать как еду с сыром в этой ситуации."
+        }
+      }
+    },
+    {
+      "id": "practice-95-main-v12-06-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This ____ of pasta is very big for one person.",
+      "speakerId": "jo",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.06"
+      ],
+      "caption": "Учебная ситуация. В кафе тарелка пасты кажется слишком большой для одного человека.",
+      "exercise": {
+        "skill": "v12.06",
+        "correct": "pick-de5ada9dfa44",
+        "feedback": "«Portion» — количество еды на одну тарелку. «Starter» — закуска, а «menu» — список блюд.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-de5ada9dfa44",
+          "label": "portion",
+          "target": "practice-95-main-v12-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fd9db15d9068",
+          "label": "starter",
+          "target": "practice-95-main-v12-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b7b2121ac64f",
+          "label": "menu",
+          "target": "practice-95-main-v12-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95",
+      "practice": {
+        "hint": "Количество еды на одну тарелку.",
+        "solution": {
+          "text": "This portion of pasta is very big for one person.",
+          "translation": "Эта порция пасты очень большая для одного человека.",
+          "explanation": "«Portion» — количество еды на одну тарелку. «Starter» — закуска, а «menu» — список блюд."
+        }
+      }
+    },
+    {
+      "id": "practice-95-main-v12-07-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We had a long ____ with soup, fish and coffee.",
+      "speakerId": "lev",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.07"
+      ],
+      "caption": "Учебная ситуация. В кафе друзья долго ели суп, рыбу и кофе.",
+      "exercise": {
+        "skill": "v12.07",
+        "correct": "pick-067aca703aa6",
+        "feedback": "«Meal» — приём пищи из нескольких блюд. «Menu» — список блюд, а «starter» — только первое блюдо.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6429ea304593",
+          "label": "starter",
+          "target": "practice-95-main-v12-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1b0f98fba66c",
+          "label": "menu",
+          "target": "practice-95-main-v12-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-067aca703aa6",
+          "label": "meal",
+          "target": "practice-95-main-v12-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Полный приём пищи из нескольких блюд.",
+        "solution": {
+          "text": "We had a long meal with soup, fish and coffee.",
+          "translation": "У нас был долгий приём пищи с супом, рыбой и кофе.",
+          "explanation": "«Meal» — приём пищи из нескольких блюд. «Menu» — список блюд, а «starter» — только первое блюдо."
+        }
+      }
+    },
+    {
+      "id": "practice-95-main-v12-08-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Are you ready to ____ now, or do you need more time?",
+      "speakerId": "jo",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.08"
+      ],
+      "caption": "Учебная ситуация. Официант спрашивает гостя, готов ли он выбрать еду.",
+      "exercise": {
+        "skill": "v12.08",
+        "correct": "pick-9e6c5ba84ffd",
+        "feedback": "«Order» как глагол значит «заказывать еду». «Starter» и «menu» — существительные, они не подходят после «to».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-9212fbc7f269",
+          "label": "menu",
+          "target": "practice-95-main-v12-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9e6c5ba84ffd",
+          "label": "order",
+          "target": "practice-95-main-v12-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5c43d36dbad9",
+          "label": "starter",
+          "target": "practice-95-main-v12-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95",
+      "practice": {
+        "hint": "Глагол: выбрать еду в кафе.",
+        "solution": {
+          "text": "Are you ready to order now, or do you need more time?",
+          "translation": "Вы готовы сделать заказ сейчас или вам нужно больше времени?",
+          "explanation": "«Order» как глагол значит «заказывать еду». «Starter» и «menu» — существительные, они не подходят после «to»."
+        }
+      }
+    },
+    {
+      "id": "practice-95-main-v12-09-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The waiter will ____ the coffee in five minutes.",
+      "speakerId": "jo",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.09"
+      ],
+      "caption": "Учебная ситуация. Официант скоро принесёт кофе гостям.",
+      "exercise": {
+        "skill": "v12.09",
+        "correct": "pick-32dc28d9769b",
+        "feedback": "«Serve» — подавать еду или напитки гостям. «Starter» и «menu» — существительные, они не подходят после «will».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6443be123f8b",
+          "label": "starter",
+          "target": "practice-95-main-v12-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-46b97ca51f76",
+          "label": "menu",
+          "target": "practice-95-main-v12-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-32dc28d9769b",
+          "label": "serve",
+          "target": "practice-95-main-v12-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95",
+      "practice": {
+        "hint": "Глагол: подавать еду или напитки.",
+        "solution": {
+          "text": "The waiter will serve the coffee in five minutes.",
+          "translation": "Официант подаст кофе через пять минут.",
+          "explanation": "«Serve» — подавать еду или напитки гостям. «Starter» и «menu» — существительные, они не подходят после «will»."
+        }
+      }
+    },
+    {
+      "id": "practice-95-main-v12-10-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The food was good, but the ____ in this café was slow.",
+      "speakerId": "jo",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.10"
+      ],
+      "caption": "Учебная ситуация. Еда в кафе понравилась, но гости долго ждали официанта.",
+      "exercise": {
+        "skill": "v12.10",
+        "correct": "pick-bcd4bacfad64",
+        "feedback": "«Service» — обслуживание гостей в кафе. «Menu» — список блюд, а «starter» — закуска.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-4be9eaeac8c0",
+          "label": "menu",
+          "target": "practice-95-main-v12-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-bcd4bacfad64",
+          "label": "service",
+          "target": "practice-95-main-v12-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-908f93e12b0e",
+          "label": "starter",
+          "target": "practice-95-main-v12-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95",
+      "practice": {
+        "hint": "Работа официантов с гостями.",
+        "solution": {
+          "text": "The food was good, but the service in this café was slow.",
+          "translation": "Еда была хорошей, но обслуживание в этом кафе было медленным.",
+          "explanation": "«Service» — обслуживание гостей в кафе. «Menu» — список блюд, а «starter» — закуска."
+        }
+      }
+    },
+    {
+      "id": "practice-95-main-v12-12-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In this restaurant the ____ makes the soup every morning.",
+      "speakerId": "jo",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.12"
+      ],
+      "caption": "Учебная ситуация. В ресторане человек готовит суп каждое утро.",
+      "exercise": {
+        "skill": "v12.12",
+        "correct": "pick-587064ab6de1",
+        "feedback": "«Chef» — это профессиональный повар, он готовит суп. «Starter» — закуска, а «menu» — список блюд, они не готовят суп.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-273eeb89a222",
+          "label": "starter",
+          "target": "practice-95-main-v12-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-587064ab6de1",
+          "label": "chef",
+          "target": "practice-95-main-v12-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3f237364cee1",
+          "label": "menu",
+          "target": "practice-95-main-v12-12-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-95",
+      "practice": {
+        "hint": "Профессиональный повар на кухне.",
+        "solution": {
+          "text": "In this restaurant the chef makes the soup every morning.",
+          "translation": "В этом ресторане шеф-повар готовит суп каждое утро.",
+          "explanation": "«Chef» — это профессиональный повар, он готовит суп. «Starter» — закуска, а «menu» — список блюд, они не готовят суп."
+        }
+      }
+    },
+    {
+      "id": "practice-95-main-v12-14-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We finished our coffee, so can we have the ____, please?",
+      "speakerId": "lev",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.14"
+      ],
+      "caption": "Учебная ситуация. Гости закончили кофе и хотят оплатить еду.",
+      "exercise": {
+        "skill": "v12.14",
+        "correct": "pick-9e0add187079",
+        "feedback": "«Bill» — счёт с суммой к оплате в кафе. «Starter» — закуска, а «menu» — список блюд.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f622cf70db37",
+          "label": "starter",
+          "target": "practice-95-main-v12-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-33d88fca9a77",
+          "label": "menu",
+          "target": "practice-95-main-v12-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9e0add187079",
+          "label": "bill",
+          "target": "practice-95-main-g20-q78762d94-supported",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Документ с суммой к оплате в кафе.",
+        "solution": {
+          "text": "We finished our coffee, so can we have the bill, please?",
+          "translation": "Мы закончили кофе, так что можно счёт, пожалуйста?",
+          "explanation": "«Bill» — счёт с суммой к оплате в кафе. «Starter» — закуска, а «menu» — список блюд."
+        }
+      }
+    },
+    {
+      "id": "practice-95-main-g20-q78762d94-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "A small portion ____ bread and cheese, please.",
+      "speakerId": "lev",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "g20-q78762d94"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "Yes. That customer only wants a snack. A small portion of bread and cheese.",
+        "translation": "Да. Тот посетитель хочет только перекусить. Маленькую порцию хлеба с сыром.",
+        "explanation": "Порцию неисчисляемой еды можно назвать через of: a portion of bread, a piece of cheese. Bread и cheese здесь не получают обычное множественное число."
+      },
+      "exercise": {
+        "skill": "g20-q78762d94",
+        "correct": "option-0",
+        "feedback": "Порцию неисчисляемой еды можно назвать через of: a portion of bread, a piece of cheese. Bread и cheese здесь не получают обычное множественное число.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "an",
+          "target": "practice-95-main-g20-q78762d94-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "of",
+          "target": "practice-95-main-g20-q78762d94-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "many",
+          "target": "practice-95-main-g20-q78762d94-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-95-main-g20-q78762d94-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "How ____ bread do we need for lunch?",
+      "speakerId": "lev",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "g20-q78762d94"
+      ],
+      "caption": "Учебная ситуация. Учебная подготовка обеда.",
+      "exercise": {
+        "skill": "g20-q78762d94",
+        "correct": "pick-e15c2d3f89aa",
+        "feedback": "Bread в этом значении неисчисляемое, поэтому нужен вопрос how much. How many используется с исчисляемыми существительными во множественном числе; a не образует вопрос о количестве.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g20-q78762d94"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3d883b83a77a",
+          "label": "many",
+          "target": "practice-95-main-g20-q78762d94-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e15c2d3f89aa",
+          "label": "much",
+          "target": "u95-interlude-choice",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1c74eb0ae730",
+          "label": "a",
+          "target": "practice-95-main-g20-q78762d94-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Нужно количественное слово для неисчисляемого существительного.",
+        "solution": {
+          "text": "How much bread do we need for lunch?",
+          "translation": "Сколько хлеба нам нужно на обед?",
+          "explanation": "Bread в этом значении неисчисляемое, поэтому нужен вопрос how much. How many используется с исчисляемыми существительными во множественном числе; a не образует вопрос о количестве."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Джо договаривается о конкретной доставке еды, не просит Льва расспрашивать Мэй против её желания.",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-95",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v12.01",
+        "kind": "word",
+        "title": "menu",
+        "meaning": "меню; выбор блюд"
+      },
+      {
+        "key": "v12.02",
+        "kind": "word",
+        "title": "starter",
+        "meaning": "закуска, первое блюдо перед основным"
+      },
+      {
+        "key": "v12.03",
+        "kind": "word",
+        "title": "main course",
+        "meaning": "основное блюдо"
+      },
+      {
+        "key": "v12.04",
+        "kind": "word",
+        "title": "dessert",
+        "meaning": "десерт"
+      },
+      {
+        "key": "v12.05",
+        "kind": "word",
+        "title": "snack",
+        "meaning": "перекус; лёгкая закуска"
+      },
+      {
+        "key": "v12.06",
+        "kind": "word",
+        "title": "portion",
+        "meaning": "порция"
+      },
+      {
+        "key": "v12.07",
+        "kind": "word",
+        "title": "meal",
+        "meaning": "приём пищи; готовая еда"
+      },
+      {
+        "key": "v12.08",
+        "kind": "word",
+        "title": "order",
+        "meaning": "заказывать; заказ"
+      },
+      {
+        "key": "v12.09",
+        "kind": "word",
+        "title": "serve",
+        "meaning": "подавать; обслуживать"
+      },
+      {
+        "key": "v12.10",
+        "kind": "word",
+        "title": "service",
+        "meaning": "обслуживание"
+      },
+      {
+        "key": "v12.11",
+        "kind": "word",
+        "title": "waiter / waitress",
+        "meaning": "официант / официантка"
+      },
+      {
+        "key": "v12.12",
+        "kind": "word",
+        "title": "chef",
+        "meaning": "шеф-повар; профессиональный повар"
+      },
+      {
+        "key": "v12.13",
+        "kind": "word",
+        "title": "customer",
+        "meaning": "клиент, покупатель, посетитель"
+      },
+      {
+        "key": "v12.14",
+        "kind": "word",
+        "title": "bill / check",
+        "meaning": "счёт в ресторане"
+      },
+      {
+        "key": "g20",
+        "kind": "grammar",
+        "title": "Количество — some, any, much, many, few, little",
+        "meaning": "Выбор количественного слова начинается с существительного: можно ли посчитать отдельные предметы в этом значении? Pages, tickets и people считаются; water, information и luggage обычно не считаются.",
+        "example": "Yes. That customer only wants a snack. A small portion of bread and cheese."
+      },
+      {
+        "key": "g20-q78762d94",
+        "kind": "grammar",
+        "title": "Количество — some, any, much, many, few, little",
+        "meaning": "Выбор количественного слова начинается с существительного: можно ли посчитать отдельные предметы в этом значении? Pages, tickets и people считаются; water, information и luggage обычно не считаются.",
+        "example": "Yes. That customer only wants a snack. A small portion of bread and cheese."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "interlude.95",
+    "carryFlags": [],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "interlude.95"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v12.01",
+        "prompt": "Can you read the ____ from there? My hands are full.",
+        "answer": "menu",
+        "wrong": [
+          "starter",
+          "main course"
+        ],
+        "feedback": "Восстановите выражение «меню; выбор блюд» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.02",
+        "prompt": "Soup for a ____. Bread with the main course. Is the cake dessert?",
+        "answer": "starter",
+        "wrong": [
+          "menu",
+          "main course"
+        ],
+        "feedback": "Восстановите выражение «закуска, первое блюдо перед основным» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.03",
+        "prompt": "Soup for a starter. Bread with the ____. Is the cake dessert?",
+        "answer": "main course",
+        "wrong": [
+          "menu",
+          "starter"
+        ],
+        "feedback": "Восстановите выражение «основное блюдо» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.04",
+        "prompt": "Soup for a starter. Bread with the main course. Is the cake ____?",
+        "answer": "dessert",
+        "wrong": [
+          "menu",
+          "starter"
+        ],
+        "feedback": "Восстановите выражение «десерт» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.05",
+        "prompt": "Yes. That customer only wants a ____. A small portion of bread and cheese.",
+        "answer": "snack",
+        "wrong": [
+          "menu",
+          "starter"
+        ],
+        "feedback": "Восстановите выражение «перекус; лёгкая закуска» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.06",
+        "prompt": "Yes. That customer only wants a snack. A small ____ of bread and cheese.",
+        "answer": "portion",
+        "wrong": [
+          "menu",
+          "starter"
+        ],
+        "feedback": "Восстановите выражение «порция» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.07",
+        "prompt": "Then I can leave the big ____ for the team coming off the road.",
+        "answer": "meal",
+        "wrong": [
+          "menu",
+          "starter"
+        ],
+        "feedback": "Восстановите выражение «приём пищи; готовая еда» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.08",
+        "prompt": "Good. Their ____ is here. I need to serve the hot food first.",
+        "answer": "order",
+        "wrong": [
+          "menu",
+          "starter"
+        ],
+        "feedback": "Восстановите выражение «заказывать; заказ» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.09",
+        "prompt": "Good. Their order is here. I need to ____ the hot food first.",
+        "answer": "serve",
+        "wrong": [
+          "menu",
+          "starter"
+        ],
+        "feedback": "Восстановите выражение «подавать; обслуживать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.10",
+        "prompt": "Thank you. ____ is not making people tell you something for every plate.",
+        "answer": "Service",
+        "wrong": [
+          "menu",
+          "starter"
+        ],
+        "feedback": "Восстановите выражение «обслуживание» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.11",
+        "prompt": "Where is the ____ who helped this morning?",
+        "answer": "waitress",
+        "wrong": [
+          "menu",
+          "starter"
+        ],
+        "feedback": "Восстановите выражение «официант / официантка» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.12",
+        "prompt": "Home with her son. Tonight the ____ and the waiter are both me.",
+        "answer": "chef",
+        "wrong": [
+          "menu",
+          "starter"
+        ],
+        "feedback": "Восстановите выражение «шеф-повар; профессиональный повар» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.13",
+        "prompt": "Yes. That ____ only wants a snack. A small portion of bread and cheese.",
+        "answer": "customer",
+        "wrong": [
+          "menu",
+          "starter"
+        ],
+        "feedback": "Восстановите выражение «клиент, покупатель, посетитель» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.14",
+        "prompt": "And the ____? Should I put it beside the till?",
+        "answer": "bill",
+        "wrong": [
+          "menu",
+          "starter"
+        ],
+        "feedback": "Восстановите выражение «счёт в ресторане» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g20-q78762d94",
+        "prompt": "A small portion ____ bread and cheese, please.",
+        "answer": "of",
+        "wrong": [
+          "many",
+          "an"
+        ],
+        "feedback": "Порцию неисчисляемой еды можно назвать через of: a portion of bread, a piece of cheese. Bread и cheese здесь не получают обычное множественное число.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r95-rain",
+    "contact": "jo",
+    "contactRole": "Кафе",
+    "phoneContext": "Джо договаривается о конкретной доставке еды, не просит Льва расспрашивать Мэй против её желания.",
+    "openings": [
+      "Leave Mae’s plate where she wants it. She does not have to join the big table.",
+      "Leave Mae’s plate where she wants it. She does not have to join the big table."
+    ],
+    "reply": "Thank you. I can finish the next order while you do that.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Кухня и прилавок кафе Джо",
+      "time": "Поздний вечер субботы",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 52 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g20",
+        "title": "Количество — some, any, much, many, few, little",
+        "overview": "Выбор количественного слова начинается с существительного: можно ли посчитать отдельные предметы в этом значении? Pages, tickets и people считаются; water, information и luggage обычно не считаются.",
+        "sections": [
+          {
+            "title": "Исчисляемое и неисчисляемое",
+            "paragraphs": [
+              "У исчисляемого есть отдельные единицы и множественное число: a ticket — three tickets. Неисчисляемое в данном значении обозначает вещество, массу или абстрактное понятие: water, advice, information.",
+              "Чтобы посчитать неисчисляемое, назови меру или единицу: two bottles of water, a piece of advice. Одно и то же слово может менять тип по смыслу: two onions — две луковицы, some onion in the soup — некоторое количество лука в супе."
+            ],
+            "table": {
+              "headers": [
+                "Задача",
+                "Исчисляемое множественное",
+                "Неисчисляемое"
+              ],
+              "rows": [
+                [
+                  "Вопрос «сколько?»",
+                  "How many tickets?",
+                  "How much water?"
+                ],
+                [
+                  "Много",
+                  "many / a lot of tickets",
+                  "much / a lot of water"
+                ],
+                [
+                  "Немного, некоторое количество",
+                  "a few pages",
+                  "a little time"
+                ],
+                [
+                  "Мало, меньше нужного",
+                  "few pages",
+                  "little time"
+                ],
+                [
+                  "Меньше",
+                  "fewer pages",
+                  "less water"
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Some, any, no и a lot of",
+            "paragraphs": [
+              "Some обычно используется в утверждениях. Any — в обычных вопросах и отрицаниях. No означает «никаких» и само делает смысл отрицательным: There are no seats.",
+              "В предложении еды и ожидаемой положительной просьбе часто используется some: Would you like some tea? Can I have some water? A lot of подходит и к счётным предметам, и к неисчисляемому; в разговорном утверждении оно часто естественнее much."
+            ],
+            "examples": [
+              {
+                "en": "There are a few seats by the wall.",
+                "ru": "У стены есть несколько свободных мест."
+              },
+              {
+                "en": "There is a little soup left.",
+                "ru": "Осталось немного супа."
+              },
+              {
+                "en": "We don’t have any clean copies.",
+                "ru": "У нас нет чистых копий."
+              },
+              {
+                "en": "How much onion do you want?",
+                "ru": "Сколько лука тебе положить?",
+                "explanation": "Спрашивают о количестве ингредиента, а не о целых луковицах."
+              }
+            ]
+          },
+          {
+            "title": "Артикль a меняет оттенок",
+            "paragraphs": [
+              "A few и a little подчёркивают, что некоторое количество есть. Few и little чаще подчёркивают недостаток: We have little time — времени мало.",
+              "How many допускает ноль в ответе: How many copies? — None. Не добавляй -s к information, advice, furniture и luggage в обычных значениях этого курса. Для fewer/less ориентируйся на тип существительного."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "How much copies do we need?",
+            "right": "How many copies do we need?",
+            "explanation": "Отдельные копии можно посчитать."
+          },
+          {
+            "wrong": "There is a few water.",
+            "right": "There is a little water.",
+            "explanation": "Water здесь неисчисляемое."
+          },
+          {
+            "wrong": "I need an advice.",
+            "right": "I need some advice.",
+            "explanation": "Advice обычно неисчисляемое; можно также сказать a piece of advice."
+          }
+        ],
+        "recap": [
+          "Существительное счётное в этом значении?",
+          "Нужно много, немного, мало, меньше или неопределённое количество?",
+          "Проверь some/any/no по типу реплики и не добавляй второе отрицание."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-045-phone",
+      "version": "1.0.0",
+      "goal": "Джо договаривается о конкретной доставке еды, не просит Льва расспрашивать Мэй против её желания.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I can ask her, and bring the plate there.",
+              "translation": "Могу спросить её и отнести тарелку туда.",
+              "response": [
+                {
+                  "text": "Thank you. I can finish the next order while you do that.",
+                  "translation": "Спасибо. Пока смогу закончить следующий заказ."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "Leave Mae’s plate where she wants it. She does not have to join the big table.",
+        "translation": "Оставь тарелку Мэй там, где она захочет. Не обязательно садиться за большой стол."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Оставь тарелку Мэй там, где она захочет. Не обязательно садиться за большой стол.",
+        "Оставь тарелку Мэй там, где она захочет. Не обязательно садиться за большой стол."
+      ],
+      "replies": [
+        {
+          "text": "I can ask her, and bring the plate there.",
+          "translation": "Могу спросить её и отнести тарелку туда."
+        }
+      ],
+      "patterns": [
+        "I can ask her, and bring the plate there.",
+        "Can you read the menu from there? My hands are full.",
+        "Soup for a starter. Bread with the main course. Is the cake dessert?",
+        "Yes. That customer only wants a snack. A small portion of bread and cheese.",
+        "Then I can leave the big meal for the team coming off the road.",
+        "Good. Their order is here. I need to serve the hot food first.",
+        "Where is the waitress who helped this morning?",
+        "Home with her son. Tonight the chef and the waiter are both me.",
+        "You can let me carry these. Mae can have hers without a question on the side.",
+        "Thank you. Service is not making people tell you something for every plate.",
+        "Does she want to sit with the others?",
+        "Ask when you give her the food. She can choose.",
+        "And the bill? Should I put it beside the till?",
+        "That one is for the table by the door. These meals are already paid for."
+      ]
+    }
+  }
+}

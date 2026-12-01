@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-024",
+    "version": "1.0.0",
+    "title": "Кружка в полотенце",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 24"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "person-2d27dec5",
+      "name": "Эллен",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-1fb229c2f6affcca29833bd7",
+      "path": "assets/voices/en-a1/1fb229c2f6affcca29833bd7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "house",
+      "path": "assets/season/family.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-614311e04c9abdb8892ebe65",
+      "path": "assets/voices/en-a1/614311e04c9abdb8892ebe65.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4e7dd957f7b6e1dd4607889e",
+      "path": "assets/voices/en-a1/4e7dd957f7b6e1dd4607889e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-eb221704071dd47ac775a600",
+      "path": "assets/voices/en-a1/eb221704071dd47ac775a600.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b8ce42e911261e96d4bbcbd6",
+      "path": "assets/voices/en-a1/b8ce42e911261e96d4bbcbd6.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g07",
+      "description": "Отрицание"
+    },
+    {
+      "id": "a1.v05.01",
+      "description": "zero"
+    },
+    {
+      "id": "a1.v05.02",
+      "description": "one"
+    },
+    {
+      "id": "a1.v05.03",
+      "description": "two"
+    },
+    {
+      "id": "a1.v05.04",
+      "description": "three"
+    },
+    {
+      "id": "a1.v05.05",
+      "description": "four"
+    },
+    {
+      "id": "a1.v05.06",
+      "description": "five"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Илья снова берёт кружку Анны, уже использованную после приезда. На полотенце остаётся круглое влажное пятно. Хозяйка приносит ещё воды. Теперь он благодарит без паузы и желает спокойной ночи. Горный стул всё ещё тревожит, но рядом со схемой на завтра лежит обычная знакомая вещь.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Прочтите две знакомые фразы. В сообщении голос обычно идёт вниз; вопрос-переспрос можно произнести с подъёмом."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Good night.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-1fb229c2f6affcca29833bd7"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "You’re welcome.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-2d27dec5",
+      "voiceId": "voice-614311e04c9abdb8892ebe65"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hello. Thank you.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-4e7dd957f7b6e1dd4607889e"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hello, Ilya.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-2d27dec5",
+      "voiceId": "voice-eb221704071dd47ac775a600",
+      "caption": "Прочтите две знакомые фразы. В сообщении голос обычно идёт вниз; вопрос-переспрос можно произнести с подъёмом."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "They ____ ready. (не готовы)",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "not are",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "do not are",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "are not",
+          "target": "words",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Отрицание»",
+      "objectiveIds": [
+        "a1.g07"
+      ],
+      "exercise": {
+        "skill": "a1.g07",
+        "correct": "answer-2",
+        "feedback": "После be поставь not: I am not, she is not, they are not.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "Восстановите лексику по русскому значению.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Закрепление лексики"
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "two",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "three",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "zero",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: ноль",
+      "objectiveIds": [
+        "a1.v05.01"
+      ],
+      "exercise": {
+        "skill": "a1.v05.01",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 1,
+        "total": 6
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "four",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "one",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "three",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: один",
+      "objectiveIds": [
+        "a1.v05.02"
+      ],
+      "exercise": {
+        "skill": "a1.v05.02",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 2,
+        "total": 6
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "two",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "four",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "five",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: два",
+      "objectiveIds": [
+        "a1.v05.03"
+      ],
+      "exercise": {
+        "skill": "a1.v05.03",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 3,
+        "total": 6
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "five",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "six",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "three",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: три",
+      "objectiveIds": [
+        "a1.v05.04"
+      ],
+      "exercise": {
+        "skill": "a1.v05.04",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 4,
+        "total": 6
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "seven",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "four",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "six",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: четыре",
+      "objectiveIds": [
+        "a1.v05.05"
+      ],
+      "exercise": {
+        "skill": "a1.v05.05",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 5,
+        "total": 6
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "five",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "seven",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "eight",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: пять",
+      "objectiveIds": [
+        "a1.v05.06"
+      ],
+      "exercise": {
+        "skill": "a1.v05.06",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 6
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Поблагодарите за воду и попрощайтесь перед сном. Название предмета cup пока не требуется.\n\nЗакройте образец. Напишите две свои короткие реплики для этой сцены. Одну произнесите без чтения.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Thank you. Good night.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Good night.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-2d27dec5",
+      "voiceId": "voice-1fb229c2f6affcca29833bd7"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "You’re welcome. Good night.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-2d27dec5",
+      "voiceId": "voice-b8ce42e911261e96d4bbcbd6"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "Thank you. Good night.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.24": true
+          },
+          "journalEntry": "Илья ставит кружку рядом со схемой и готовит жетон на утро."
+        },
+        {
+          "id": "choose-b",
+          "label": "Thanks a lot.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.24": false
+          },
+          "journalEntry": "Эллен оставляет воду; Илья разворачивает полотенце под кружкой."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-2d27dec5"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Утром Илья складывает кружку в полотенце и берёт жетон встречи.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g07",
+        "kind": "grammar",
+        "title": "Отрицание",
+        "meaning": "После be поставь not: I am not, she is not, they are not. Не добавляй do к be.",
+        "example": "They are not ready. (не готовы)"
+      },
+      {
+        "key": "a1.v05.01",
+        "kind": "word",
+        "title": "zero",
+        "meaning": "ноль"
+      },
+      {
+        "key": "a1.v05.02",
+        "kind": "word",
+        "title": "one",
+        "meaning": "один"
+      },
+      {
+        "key": "a1.v05.03",
+        "kind": "word",
+        "title": "two",
+        "meaning": "два"
+      },
+      {
+        "key": "a1.v05.04",
+        "kind": "word",
+        "title": "three",
+        "meaning": "три"
+      },
+      {
+        "key": "a1.v05.05",
+        "kind": "word",
+        "title": "four",
+        "meaning": "четыре"
+      },
+      {
+        "key": "a1.v05.06",
+        "kind": "word",
+        "title": "five",
+        "meaning": "пять"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.24",
+    "carryFlags": [
+      "a1.decision.23"
+    ],
+    "contact": "person-2d27dec5",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Эллен. Непродолжительное личное общение в дверях, до сна. Учебная цель: Поблагодарите за воду и попрощайтесь перед сном. Название предмета cup пока не требуется.",
+    "reply": "Thank you.",
+    "openings": [
+      "Good night.",
+      "Good night, Ilya."
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Гостиничная комната",
+      "time": "Июнь 2006 · день приезда, Олдер-Свитч",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

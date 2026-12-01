@@ -4,11 +4,17 @@ import { db } from './db.js';
 import { registerCoreRoutes } from './routes.js';
 import { recoverChats, registerChatRoutes } from './chat-routes.js';
 import { recoverJobs, registerStudioRoutes } from './studio-routes.js';
+import { recoverMarketing, startMarketingWorker } from './marketing-routes.js';
+import { recoverSupportMail, startSupportMailWorker } from './support-mail.js';
 import { startBillingWorker } from './billing-service.js';
 import { startRecoveryMailWorker } from './password-recovery.js';
 await db.$connect();
 const stopBillingWorker = startBillingWorker();
 const stopRecoveryWorker = startRecoveryMailWorker();
+await recoverMarketing();
+const stopMarketingWorker = startMarketingWorker();
+await recoverSupportMail();
+const stopSupportWorker = startSupportMailWorker();
 if (config.UI_VARIANT === 'original') {
   await recoverChats();
   await recoverJobs();
@@ -29,6 +35,8 @@ function shutdown() {
   stopping = true;
   stopBillingWorker();
   stopRecoveryWorker();
+  stopMarketingWorker();
+  stopSupportWorker();
   const deadline = setTimeout(() => {
     server.closeAllConnections();
     void db.$disconnect().finally(() => process.exit(1));

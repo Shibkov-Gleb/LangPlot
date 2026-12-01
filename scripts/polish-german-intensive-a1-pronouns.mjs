@@ -1,0 +1,15 @@
+import{read,write}from'./german-intensive-data.mjs';import{batch}from'./german-intensive-batch.mjs';const b=batch('a1'),dir='content/editorial/de-a1-v4/';
+const old='Sie fragen wir später. Zuerst: Welcher Zettel?',text='Sofia und Mara? Sie warten draußen. Wir fragen später. Zuerst: Welcher Zettel?';
+b.edit('u9-l10',old,text,'София и Мара? Они ждут снаружи. Спросим позже. Сначала: какой листок?');
+b.edit('u9-word1-said','Sie sind von der Information?',undefined,undefined,{caption:'Артём тихо репетирует вопрос для Софии по её служебной карточке. К ней он собирается обратиться на «Вы».'});
+const extra='Lenas Buch ist hier. Ihr Name steht auf der Karte.';
+b.append(9,[['emre',extra,'Книга Лены здесь. Её имя указано на карточке.',{'de.a1.v28.13':'Ihr'}]]);
+const u=read(dir+'units.json'),scopes={},add=(key,scene,text,source)=>{(scopes['de.a1.'+key]??=[]).push({scene,text,source:source??u.flatMap(u=>u.nodes).find(s=>s.id===scene).text});};
+add('v28.04','u8-l7-said','sie');
+for(const scene of ['u8-l3-said','u8-l9','u10-l8-said'])add('v28.07',scene,'Ihr');
+add('v28.08','u9-l10','Sie',text);
+add('v28.09','u9-word1-said','Sie');
+add('v28.12','u9-l5-said','sein');
+const index=read(dir+'dialogue-additions.json')['9'].findIndex(l=>l[1]===extra);if(index<0)throw Error('Missing possessive context');
+add('v28.13','u9-v4-dialogue-'+index,'Ihr',extra);
+write(dir+'meaning-scopes.json',scopes);

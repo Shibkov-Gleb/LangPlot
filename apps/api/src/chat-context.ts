@@ -1,27 +1,26 @@
+// V8 compatibility: existing editions retain their original behavior.
 import {
   lessonContact,
   lastRowTicket,
   lessonChatPractice,
   phoneOpening,
+  sceneSetting,
   type ContentPackage,
   type GameState,
 } from '@langplot/shared';
 import type { ChatContext, StoryEpisode } from '@langplot/agents';
 import { storyBackground } from './story-atlas.js';
+import {editionForPackage} from './course-editions.js';
 
 export function observedStory(content: ContentPackage, state: GameState): string[] {
   if (content.schemaVersion === 1) return [];
   const events = state.visited.flatMap((id) => {
     const scene = content.scenes.find((s) => s.id === id);
+    if (scene && 'learningOnly' in scene && scene.learningOnly) return [];
     if (!scene || !['arrival', 'line', 'reading', 'choice', 'end'].includes(scene.layout))
       return [];
-    if (scene.layout === 'arrival') {
-      const setting =
-        content.schemaVersion === 4
-          ? content.lesson.settingVariants.find(
-              (v) => (state.flags[v.when.flag] ?? false) === v.when.equals,
-            )
-          : undefined;
+    if (scene.layout === 'arrival'||(content.schemaVersion === 7 || content.schemaVersion === 8)&&/^u\d+-arrival$/.test(scene.id)) {
+      const setting = sceneSetting(content,state,scene);
       return ['Setting: ' + (setting?.arrivalText ?? scene.text)];
     }
     const speaker = content.characters.find((c) => c.id === scene.speakerId);
@@ -48,7 +47,7 @@ export function observedStory(content: ContentPackage, state: GameState): string
           : 'Chapter outcome: ') + visibleText,
     ];
   });
-  if (content.manifest.id === 'langplot.en.a2.last-row' && state.flags.kept) {
+  if ((content.manifest.id === 'langplot.en.a2.last-row'||(content.schemaVersion === 7 || content.schemaVersion === 8)&&content.lesson.interaction==='last-row') && state.flags.kept) {
     events.push(
       `Visible ticket: ${lastRowTicket.issuer}; ${lastRowTicket.stop}; ${lastRowTicket.label}; ARRIVAL ${lastRowTicket.arrival}; FARE ${lastRowTicket.fare}. These are all printed fields; there is no passenger name. The first name in Mae's radio instruction belongs to the roll call, not the ticket.`,
     );
@@ -172,10 +171,12 @@ export function characterContext(
         !!character &&
         state.visited.includes(s.id) &&
         s.layout === 'line' &&
+        !('learningOnly' in s && s.learningOnly) &&
         s.speakerId === character.id,
     )
     .map((s) => s.text);
   const topic = contact?.context ?? phoneScene.text;
+  const limitedKnowledge = !!editionForPackage(content.manifest.id)?.limitedKnowledge;
   return {
     language: content.manifest.language,
     level: content.manifest.level,
@@ -189,10 +190,10 @@ export function characterContext(
     opening,
     referenceReply,
     story: {
-      current: { title: content.manifest.title, events: observedStory(content, state) },
+      current: { title: content.manifest.title, events: limitedKnowledge ? ownLines.map(text => 'Own observed line: '+text) : observedStory(content, state) },
       previous,
     },
-    practice: lessonChatPractice(content),
+    practice: lessonChatPractice(content, state),
     knownFacts: [
       'The current conversation starts with: ' + opening,
       ...(character?.knownFacts ?? []),

@@ -20,6 +20,8 @@ test('ученик выбирает курс, управляет пробным 
     await page.getByLabel('Имя', { exact: true }).fill('Ученик CRM');
     await page.getByLabel('Электронная почта').fill(email);
     await page.getByLabel('Пароль', { exact: false }).fill(password);
+    await page.locator('input[name="termsAccepted"]').check();
+    await page.locator('input[name="personalDataConsent"]').check();
     await page.getByRole('button', { name: 'Зарегистрироваться' }).click();
     await page.getByRole('dialog', { name: 'Семь дней — ваша история' })
       .getByRole('button', { name: /Начать учиться/ }).click();
@@ -27,14 +29,15 @@ test('ученик выбирает курс, управляет пробным 
     await expect(page.getByRole('heading', { name: 'С какой истории начнём?' })).toBeVisible();
     await expect(page.getByRole('img', { name: 'Флаг Великобритании' })).toBeVisible();
     await expect(page.getByRole('img', { name: 'Флаг Германии' })).toBeVisible();
-    await expect(page.locator('.levels .level-live')).toHaveText(/A2.*Доступен/);
-    await expect(page.locator('.levels .in-development')).toHaveCount(2);
+    await expect(page.locator('.levels .level-live')).toHaveCount(3);
+    await expect(page.locator('.levels .in-development')).toHaveCount(0);
     await page.screenshot({ path: info.outputPath('catalog.png') });
     await page.getByRole('button', { name: /DE Немецкий/ }).click();
     await expect(page.locator('.levels .in-development')).toHaveCount(3);
     await expect(page.getByRole('link', { name: 'Открыть курс' })).toHaveCount(0);
     await page.getByRole('button', { name: /EN Английский/ }).click();
-    await page.getByRole('button', { name: 'Начать учиться' }).click();
+    await page.getByRole('button', { name: 'Подробнее: Английский A2', exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Открыть курс', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Последняя перекличка' })).toBeVisible();
     await page.getByRole('link', { name: 'Мои курсы', exact: true }).last().click();
     await expect(page.getByRole('heading', { name: 'Мои курсы', exact: true })).toBeVisible();

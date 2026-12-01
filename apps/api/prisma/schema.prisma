@@ -72,6 +72,99 @@ model User {
   skills         SkillState[]
   attempts       LearningAttempt[]
   jobs           StudioJob[]
+  termsAcceptedAt DateTime?
+  termsVersion String?
+  personalDataConsentAt DateTime?
+  personalDataVersion String?
+  marketingDataConsentAt DateTime?
+  advertisingConsentAt DateTime?
+  marketingConsentVersion String?
+  marketingUnsubscribeToken String? @unique
+  consentRecords ConsentRecord[]
+  campaigns MarketingCampaign[]
+  marketingDeliveries MarketingDelivery[]
+  supportTickets SupportTicket[]
+  supportMessages SupportMessage[]
+  @@index([marketingDataConsentAt, advertisingConsentAt])
+}
+
+model SupportTicket {
+  id String @id @default(uuid())
+  requestId String @unique
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  email String
+  category String
+  subject String
+  status String @default("NEW")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  messages SupportMessage[]
+  @@index([status, updatedAt])
+  @@index([userId, updatedAt])
+}
+model SupportMessage {
+  id String @id @default(uuid())
+  requestId String @unique
+  ticketId String
+  ticket SupportTicket @relation(fields:[ticketId],references:[id],onDelete:Cascade)
+  authorId String?
+  author User? @relation(fields:[authorId],references:[id],onDelete:SetNull)
+  kind String
+  text String
+  createdAt DateTime @default(now())
+  notification SupportNotification?
+  @@index([ticketId, createdAt])
+}
+model SupportNotification {
+  id String @id @default(uuid())
+  messageId String @unique
+  message SupportMessage @relation(fields:[messageId],references:[id],onDelete:Cascade)
+  status String @default("PENDING")
+  providerJobId String?
+  errorCode String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status, createdAt])
+}
+model ConsentRecord {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  kind String
+  granted Boolean
+  version String
+  source String
+  createdAt DateTime @default(now())
+  @@index([userId, createdAt])
+}
+model MarketingCampaign {
+  id String @id @default(uuid())
+  authorId String
+  author User @relation(fields:[authorId],references:[id])
+  subject String
+  text String
+  status String @default("DRAFT")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  startedAt DateTime?
+  deliveries MarketingDelivery[]
+}
+model MarketingDelivery {
+  id String @id @default(uuid())
+  campaignId String
+  campaign MarketingCampaign @relation(fields:[campaignId],references:[id],onDelete:Cascade)
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  status String @default("PENDING")
+  providerJobId String?
+  providerStatus String?
+  errorCode String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([campaignId,userId])
+  @@index([status,createdAt])
+  @@index([providerJobId])
 }
 model CourseEnrollment {
   userId    String
@@ -86,10 +179,11 @@ model CourseOnboarding {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   language String
   level String
+    edition String @default("legacy")
   page Int @default(0)
   revision Int @default(0)
   completedAt DateTime?
-  @@id([userId, language, level])
+    @@id([userId, language, level, edition])
 }
 model Session {
   id        String @id @default(uuid())
@@ -126,6 +220,8 @@ model Playthrough {
   updatedAt        DateTime @updatedAt
   events           PlayEvent[]
   exchanges        ChatExchange[]
+  phones           PhoneProgress[]
+  conversationMemories ConversationMemory[]
   @@unique([userId, contentVersionId, runNumber])
 }
 model PlayEvent {
@@ -152,12 +248,34 @@ model ChatExchange {
   reply         String?
   status        String @default("pending")
   result        Json?
+  input         Json?
+  source        String @default("legacy")
   errorCode     String?
   attempt       Int @default(1)
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
   @@unique([playthroughId, requestId])
 }
+model PhoneProgress {
+  id String @id @default(uuid())
+  playthroughId String
+  playthrough Playthrough @relation(fields:[playthroughId],references:[id],onDelete:Cascade)
+  contactId String
+  state Json
+  updatedAt DateTime @updatedAt
+  @@unique([playthroughId,contactId])
+}
+model ConversationMemory {
+  id String @id @default(uuid())
+  playthroughId String
+  playthrough Playthrough @relation(fields: [playthroughId], references: [id], onDelete: Cascade)
+  contactId String
+  state Json
+  lastExchangeId String
+  updatedAt DateTime @updatedAt
+  @@unique([playthroughId, contactId])
+}
+
 model LearningAttempt {
   id            String @id @default(uuid())
   userId        String

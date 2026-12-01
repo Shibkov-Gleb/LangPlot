@@ -1,0 +1,2539 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-083",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Гнездо на старой балке",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 83"
+  },
+  "entrySceneId": "u107-arrival",
+  "resources": [
+    {
+      "id": "setting-107",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-beada7a3be246d539bcf85f6",
+      "path": "assets/voices/es-a2-gemini/691c170fe13e967d4738eb82.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mateo",
+      "path": "assets/spanish-v2/portrait-mateo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-915cc2e6c72e39f2b2818c3e",
+      "path": "assets/voices/es-a2-gemini/1de58f7f5fa2a1bf03242cea.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-36da31e2cf2f2613a06ddd67",
+      "path": "assets/voices/es-a2-gemini/849eda729b97ca3da5c33d23.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-030b5357148f035c67f5a1dc",
+      "path": "assets/voices/es-a2-gemini/36d1c4e38baa9ecc44bbd315.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-97ca15ec3ddd8b91df48caae",
+      "path": "assets/voices/es-a2-gemini/db84bdccc31f25c955c2cb00.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-af964ca1cbe79005168deeb5",
+      "path": "assets/voices/es-a2-gemini/48360d987cf6649380680ba1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-63873bf7d6a2897b3956f490",
+      "path": "assets/voices/es-a2-gemini/4976fc8021fa8bb1aa3dfe80.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g33",
+      "description": "Que/donde с известным предшественником"
+    },
+    {
+      "id": "es.a2.v28.01",
+      "description": "la mascota"
+    },
+    {
+      "id": "es.a2.v28.02",
+      "description": "el caballo"
+    },
+    {
+      "id": "es.a2.v28.03",
+      "description": "la vaca"
+    },
+    {
+      "id": "es.a2.v28.04",
+      "description": "la oveja"
+    },
+    {
+      "id": "es.a2.v28.05",
+      "description": "el cerdo"
+    },
+    {
+      "id": "es.a2.v28.06",
+      "description": "el conejo"
+    },
+    {
+      "id": "es.a2.v28.07",
+      "description": "el pez"
+    },
+    {
+      "id": "es.a2.v28.08",
+      "description": "el insecto"
+    },
+    {
+      "id": "es.a2.v28.09",
+      "description": "la abeja"
+    },
+    {
+      "id": "es.a2.g33-qb6264464",
+      "description": "Que/donde с известным предшественником"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u107-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Под навесом склада птицы устроили гнездо. Команда меняет место для коробок, чтобы не задевать его. Это короткая бытовая забота, не знак древнего проклятия. Никита отмечает новый ориентир на фотографии.",
+      "resourceId": "setting-107",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u107-next-arrival",
+          "label": "Далее",
+          "target": "u107-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u107-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-107",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u107-memory-known-0",
+          "label": "Продолжить",
+          "target": "u107-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-106",
+            "equals": true
+          }
+        },
+        {
+          "id": "u107-memory-known-1",
+          "label": "Продолжить",
+          "target": "u107-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-106",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u107-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-107",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u107-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u107-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-106",
+            "equals": true
+          }
+        },
+        {
+          "id": "u107-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u107-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-106",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u107-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Anoto las tres opciones.».",
+      "resourceId": "setting-107",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u107-next-memory-a",
+          "label": "Далее",
+          "target": "u107-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u107-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero confirmar la opción elegida.».",
+      "resourceId": "setting-107",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u107-next-memory-b",
+          "label": "Далее",
+          "target": "u107-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u107-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-107",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u107-next-memory-neutral",
+          "label": "Далее",
+          "target": "u107-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u107-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Nido / Zona de trabajo",
+      "resourceId": "setting-107",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u107-next-artifact",
+          "label": "Далее",
+          "target": "practice-107-es-a2-v28-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-beada7a3be246d539bcf85f6"
+    },
+    {
+      "id": "u107-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Обычная жизнь заброшенного сооружения, не мистический сигнал.",
+      "resourceId": "setting-107",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u107-next-meaning-check",
+          "label": "Далее",
+          "target": "u107-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u107-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-107",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u107-decision-0",
+          "label": "Usamos otro lugar.",
+          "target": "u107-answer-0",
+          "setFlags": {
+            "es.a2.choice-107": true
+          },
+          "journalEntry": "Работа продолжается без ненужного вмешательства."
+        },
+        {
+          "id": "u107-decision-1",
+          "label": "Quiero marcar la zona.",
+          "target": "u107-answer-1",
+          "setFlags": {
+            "es.a2.choice-107": false
+          },
+          "journalEntry": "Новым участникам не нужно угадывать границу."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u107-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hay espacio.",
+      "resourceId": "setting-107",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u107-next-answer-0",
+          "label": "Далее",
+          "target": "u107-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-915cc2e6c72e39f2b2818c3e"
+    },
+    {
+      "id": "u107-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Работа продолжается без ненужного вмешательства.",
+      "resourceId": "setting-107",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u107-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u107-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Lo señalo en la foto.",
+      "resourceId": "setting-107",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u107-next-answer-1",
+          "label": "Далее",
+          "target": "u107-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-36da31e2cf2f2613a06ddd67"
+    },
+    {
+      "id": "u107-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Новым участникам не нужно угадывать границу.",
+      "resourceId": "setting-107",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u107-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u107-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Es la viga donde está el nido.",
+      "speakerId": "ines",
+      "resourceId": "setting-107",
+      "marks": [
+        {
+          "text": "donde está el nido",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.g33"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес показывает наверх.",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-030b5357148f035c67f5a1dc"
+    },
+    {
+      "id": "u107-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dejamos las cajas en otro lugar.",
+      "speakerId": "nikita",
+      "resourceId": "setting-107",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита предлагает переставить.",
+      "portraitId": "portrait-nikita",
+      "voiceId": "voice-97ca15ec3ddd8b91df48caae"
+    },
+    {
+      "id": "u107-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La zona que usamos está aquí.",
+      "speakerId": "mateo",
+      "resourceId": "setting-107",
+      "marks": [
+        {
+          "text": "que usamos está aquí",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.g33"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео указывает на новое место.",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-af964ca1cbe79005168deeb5"
+    },
+    {
+      "id": "u107-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto.",
+      "speakerId": "ines",
+      "resourceId": "setting-107",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-63873bf7d6a2897b3956f490"
+    },
+    {
+      "id": "u107-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Antes de mover todo, revisemos que no haya ningún insecto en las cajas.",
+      "speakerId": "nikita",
+      "resourceId": "setting-107",
+      "marks": [
+        {
+          "text": "insecto",
+          "note": "es.a2.v28.08"
+        },
+        {
+          "text": "que no haya ningún insecto en las cajas",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.v28.08",
+        "es.a2.g33"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита осторожно приподнимает крышку.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u107-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Tienes razón. Ayer vi una abeja cerca de la ventana.",
+      "speakerId": "mateo",
+      "resourceId": "setting-107",
+      "marks": [
+        {
+          "text": "abeja",
+          "note": "es.a2.v28.09"
+        }
+      ],
+      "introduces": [
+        "es.a2.v28.09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео оглядывается.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u107-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No es raro. En este almacén también hay un conejo que viene a comer hierba.",
+      "speakerId": "ines",
+      "resourceId": "setting-107",
+      "marks": [
+        {
+          "text": "conejo",
+          "note": "es.a2.v28.06"
+        },
+        {
+          "text": "que viene a comer hierba",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.v28.06",
+        "es.a2.g33"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес улыбается.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u107-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Un conejo? ¿Y no es una mascota de alguien?",
+      "speakerId": "nikita",
+      "resourceId": "setting-107",
+      "marks": [
+        {
+          "text": "mascota",
+          "note": "es.a2.v28.01"
+        },
+        {
+          "text": "conejo",
+          "note": "es.a2.v28.06"
+        }
+      ],
+      "introduces": [
+        "es.a2.v28.01"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита с любопытством смотрит на Инес.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u107-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, es salvaje. Pero a veces parece una mascota.",
+      "speakerId": "ines",
+      "resourceId": "setting-107",
+      "marks": [
+        {
+          "text": "mascota",
+          "note": "es.a2.v28.01"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u107-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "En el pueblo cercano hay una vaca y una oveja que también se acercan al camino.",
+      "speakerId": "mateo",
+      "resourceId": "setting-107",
+      "marks": [
+        {
+          "text": "vaca",
+          "note": "es.a2.v28.03"
+        },
+        {
+          "text": "oveja",
+          "note": "es.a2.v28.04"
+        },
+        {
+          "text": "que también se acercan al camino",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.v28.03",
+        "es.a2.v28.04",
+        "es.a2.g33"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео вспоминает.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u107-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y un caballo? Mi abuelo tenía un caballo y un cerdo.",
+      "speakerId": "nikita",
+      "resourceId": "setting-107",
+      "marks": [
+        {
+          "text": "caballo",
+          "note": "es.a2.v28.02"
+        },
+        {
+          "text": "cerdo",
+          "note": "es.a2.v28.05"
+        }
+      ],
+      "introduces": [
+        "es.a2.v28.02",
+        "es.a2.v28.05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита улыбается воспоминаниям.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u107-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, aquí no. Pero en el estanque hay un pez que los chicos alimentan.",
+      "speakerId": "ines",
+      "resourceId": "setting-107",
+      "marks": [
+        {
+          "text": "pez",
+          "note": "es.a2.v28.07"
+        },
+        {
+          "text": "que los chicos alimentan",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.v28.07",
+        "es.a2.g33"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u107-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bueno, movamos las cajas. La zona que usamos está aquí, lejos del nido.",
+      "speakerId": "mateo",
+      "resourceId": "setting-107",
+      "marks": [
+        {
+          "text": "que usamos está aquí, lejos del nido",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.g33"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео берёт коробку.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u107-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "De acuerdo. Así no molestamos a los animales.",
+      "speakerId": "nikita",
+      "resourceId": "setting-107",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита кивает.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u107-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto. Y luego podemos hacer una foto de la viga para el informe.",
+      "speakerId": "ines",
+      "resourceId": "setting-107",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-expanded-15",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес достаёт фотоаппарат.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u107-expanded-15",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, la viga donde está el nido será un buen punto de referencia.",
+      "speakerId": "nikita",
+      "resourceId": "setting-107",
+      "marks": [
+        {
+          "text": "donde está el nido será un buen punto de referencia",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.g33"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u107-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита отмечает место на фотографии.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Antes de mover todo, revisemos que no haya ningún ____ en las cajas.",
+      "resourceId": "setting-107",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.08"
+      ],
+      "support": {
+        "model": "Antes de mover todo, revisemos que no haya ningún insecto en las cajas.",
+        "translation": "Прежде чем всё переставлять, проверим, нет ли в коробках какого-нибудь насекомого.",
+        "explanation": "насекомое"
+      },
+      "id": "practice-107-es-a2-v28-08-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v28.08",
+        "correct": "option-0",
+        "feedback": "насекомое",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "conejo",
+          "target": "practice-107-es-a2-v28-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Antes de mover todo, revisemos que no haya ningún ____ en las cajas.",
+      "resourceId": "setting-107",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.08"
+      ],
+      "support": {
+        "model": "Antes de mover todo, revisemos que no haya ningún insecto en las cajas.",
+        "translation": "Прежде чем всё переставлять, проверим, нет ли в коробках какого-нибудь насекомого.",
+        "explanation": "насекомое"
+      },
+      "id": "practice-107-es-a2-v28-08-recall",
+      "caption": "Восстановите выражение: «насекомое»",
+      "exercise": {
+        "skill": "es.a2.v28.08",
+        "correct": "option-0",
+        "feedback": "насекомое",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v28.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "conejo",
+          "target": "practice-107-es-a2-v28-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Tienes razón. Ayer vi una ____ cerca de la ventana.",
+      "resourceId": "setting-107",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.09"
+      ],
+      "support": {
+        "model": "Tienes razón. Ayer vi una abeja cerca de la ventana.",
+        "translation": "Ты прав. Вчера я видел пчелу возле окна.",
+        "explanation": "пчела"
+      },
+      "id": "practice-107-es-a2-v28-09-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v28.09",
+        "correct": "option-0",
+        "feedback": "пчела",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "conejo",
+          "target": "practice-107-es-a2-v28-09-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Tienes razón. Ayer vi una ____ cerca de la ventana.",
+      "resourceId": "setting-107",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.09"
+      ],
+      "support": {
+        "model": "Tienes razón. Ayer vi una abeja cerca de la ventana.",
+        "translation": "Ты прав. Вчера я видел пчелу возле окна.",
+        "explanation": "пчела"
+      },
+      "id": "practice-107-es-a2-v28-09-recall",
+      "caption": "Восстановите выражение: «пчела»",
+      "exercise": {
+        "skill": "es.a2.v28.09",
+        "correct": "option-0",
+        "feedback": "пчела",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v28.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "conejo",
+          "target": "practice-107-es-a2-v28-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No es raro. En este almacén también hay un ____ que viene a comer hierba.",
+      "resourceId": "setting-107",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.06"
+      ],
+      "support": {
+        "model": "No es raro. En este almacén también hay un conejo que viene a comer hierba.",
+        "translation": "Неудивительно. На этом складе ещё есть кролик, который приходит поесть травы.",
+        "explanation": "кролик"
+      },
+      "id": "practice-107-es-a2-v28-06-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v28.06",
+        "correct": "option-0",
+        "feedback": "кролик",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "conejo",
+          "target": "practice-107-es-a2-v28-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-06-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No es raro. En este almacén también hay un ____ que viene a comer hierba.",
+      "resourceId": "setting-107",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.06"
+      ],
+      "support": {
+        "model": "No es raro. En este almacén también hay un conejo que viene a comer hierba.",
+        "translation": "Неудивительно. На этом складе ещё есть кролик, который приходит поесть травы.",
+        "explanation": "кролик"
+      },
+      "id": "practice-107-es-a2-v28-06-recall",
+      "caption": "Восстановите выражение: «кролик»",
+      "exercise": {
+        "skill": "es.a2.v28.06",
+        "correct": "option-0",
+        "feedback": "кролик",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v28.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "conejo",
+          "target": "practice-107-es-a2-v28-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Un conejo? ¿Y no es una ____ de alguien?",
+      "resourceId": "setting-107",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.01"
+      ],
+      "support": {
+        "model": "¿Un conejo? ¿Y no es una mascota de alguien?",
+        "translation": "Кролик? А это не чей-то домашний питомец?",
+        "explanation": "домашний питомец"
+      },
+      "id": "practice-107-es-a2-v28-01-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v28.01",
+        "correct": "option-0",
+        "feedback": "домашний питомец",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "mascota",
+          "target": "practice-107-es-a2-v28-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Un conejo? ¿Y no es una ____ de alguien?",
+      "resourceId": "setting-107",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.01"
+      ],
+      "support": {
+        "model": "¿Un conejo? ¿Y no es una mascota de alguien?",
+        "translation": "Кролик? А это не чей-то домашний питомец?",
+        "explanation": "домашний питомец"
+      },
+      "id": "practice-107-es-a2-v28-01-recall",
+      "caption": "Восстановите выражение: «домашний питомец»",
+      "exercise": {
+        "skill": "es.a2.v28.01",
+        "correct": "option-0",
+        "feedback": "домашний питомец",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v28.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "mascota",
+          "target": "practice-107-es-a2-v28-03-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "En el pueblo cercano hay una ____ y una oveja que también se acercan al camino.",
+      "resourceId": "setting-107",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.03"
+      ],
+      "support": {
+        "model": "En el pueblo cercano hay una vaca y una oveja que también se acercan al camino.",
+        "translation": "В соседней деревне есть корова и овца, которые тоже подходят к дороге.",
+        "explanation": "корова"
+      },
+      "id": "practice-107-es-a2-v28-03-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v28.03",
+        "correct": "option-0",
+        "feedback": "корова",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "vaca",
+          "target": "practice-107-es-a2-v28-04-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "En el pueblo cercano hay una ____ y una oveja que también se acercan al camino.",
+      "resourceId": "setting-107",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.03"
+      ],
+      "support": {
+        "model": "En el pueblo cercano hay una vaca y una oveja que también se acercan al camino.",
+        "translation": "В соседней деревне есть корова и овца, которые тоже подходят к дороге.",
+        "explanation": "корова"
+      },
+      "id": "practice-107-es-a2-v28-03-recall",
+      "caption": "Восстановите выражение: «корова»",
+      "exercise": {
+        "skill": "es.a2.v28.03",
+        "correct": "option-0",
+        "feedback": "корова",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v28.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "vaca",
+          "target": "practice-107-es-a2-v28-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-03-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "En el pueblo cercano hay una vaca y una ____ que también se acercan al camino.",
+      "resourceId": "setting-107",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.04"
+      ],
+      "support": {
+        "model": "En el pueblo cercano hay una vaca y una oveja que también se acercan al camino.",
+        "translation": "В соседней деревне есть корова и овца, которые тоже подходят к дороге.",
+        "explanation": "овца"
+      },
+      "id": "practice-107-es-a2-v28-04-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v28.04",
+        "correct": "option-0",
+        "feedback": "овца",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "oveja",
+          "target": "practice-107-es-a2-v28-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-04-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "En el pueblo cercano hay una vaca y una ____ que también se acercan al camino.",
+      "resourceId": "setting-107",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.04"
+      ],
+      "support": {
+        "model": "En el pueblo cercano hay una vaca y una oveja que también se acercan al camino.",
+        "translation": "В соседней деревне есть корова и овца, которые тоже подходят к дороге.",
+        "explanation": "овца"
+      },
+      "id": "practice-107-es-a2-v28-04-recall",
+      "caption": "Восстановите выражение: «овца»",
+      "exercise": {
+        "skill": "es.a2.v28.04",
+        "correct": "option-0",
+        "feedback": "овца",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v28.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "oveja",
+          "target": "practice-107-es-a2-v28-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y un ____? Mi abuelo tenía un caballo y un cerdo.",
+      "resourceId": "setting-107",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.02"
+      ],
+      "support": {
+        "model": "¿Y un caballo? Mi abuelo tenía un caballo y un cerdo.",
+        "translation": "А лошадь? У моего дедушки были лошадь и свинья.",
+        "explanation": "лошадь"
+      },
+      "id": "practice-107-es-a2-v28-02-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v28.02",
+        "correct": "option-0",
+        "feedback": "лошадь",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "caballo",
+          "target": "practice-107-es-a2-v28-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y un ____? Mi abuelo tenía un caballo y un cerdo.",
+      "resourceId": "setting-107",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.02"
+      ],
+      "support": {
+        "model": "¿Y un caballo? Mi abuelo tenía un caballo y un cerdo.",
+        "translation": "А лошадь? У моего дедушки были лошадь и свинья.",
+        "explanation": "лошадь"
+      },
+      "id": "practice-107-es-a2-v28-02-recall",
+      "caption": "Восстановите выражение: «лошадь»",
+      "exercise": {
+        "skill": "es.a2.v28.02",
+        "correct": "option-0",
+        "feedback": "лошадь",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v28.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "caballo",
+          "target": "practice-107-es-a2-v28-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y un caballo? Mi abuelo tenía un caballo y un ____.",
+      "resourceId": "setting-107",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.05"
+      ],
+      "support": {
+        "model": "¿Y un caballo? Mi abuelo tenía un caballo y un cerdo.",
+        "translation": "А лошадь? У моего дедушки были лошадь и свинья.",
+        "explanation": "свинья"
+      },
+      "id": "practice-107-es-a2-v28-05-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v28.05",
+        "correct": "option-0",
+        "feedback": "свинья",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "cerdo",
+          "target": "practice-107-es-a2-v28-07-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y un caballo? Mi abuelo tenía un caballo y un ____.",
+      "resourceId": "setting-107",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.05"
+      ],
+      "support": {
+        "model": "¿Y un caballo? Mi abuelo tenía un caballo y un cerdo.",
+        "translation": "А лошадь? У моего дедушки были лошадь и свинья.",
+        "explanation": "свинья"
+      },
+      "id": "practice-107-es-a2-v28-05-recall",
+      "caption": "Восстановите выражение: «свинья»",
+      "exercise": {
+        "skill": "es.a2.v28.05",
+        "correct": "option-0",
+        "feedback": "свинья",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v28.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "cerdo",
+          "target": "practice-107-es-a2-v28-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, aquí no. Pero en el estanque hay un ____ que los chicos alimentan.",
+      "resourceId": "setting-107",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.07"
+      ],
+      "support": {
+        "model": "No, aquí no. Pero en el estanque hay un pez que los chicos alimentan.",
+        "translation": "Нет, здесь нет. Но в пруду есть рыба, которую ребята кормят.",
+        "explanation": "рыба как живое существо"
+      },
+      "id": "practice-107-es-a2-v28-07-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v28.07",
+        "correct": "option-0",
+        "feedback": "рыба как живое существо",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "pez",
+          "target": "practice-107-es-a2-g33-qb6264464-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-07-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, aquí no. Pero en el estanque hay un ____ que los chicos alimentan.",
+      "resourceId": "setting-107",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v28.07"
+      ],
+      "support": {
+        "model": "No, aquí no. Pero en el estanque hay un pez que los chicos alimentan.",
+        "translation": "Нет, здесь нет. Но в пруду есть рыба, которую ребята кормят.",
+        "explanation": "рыба как живое существо"
+      },
+      "id": "practice-107-es-a2-v28-07-recall",
+      "caption": "Восстановите выражение: «рыба как живое существо»",
+      "exercise": {
+        "skill": "es.a2.v28.07",
+        "correct": "option-0",
+        "feedback": "рыба как живое существо",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v28.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "abeja",
+          "target": "practice-107-es-a2-v28-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "pez",
+          "target": "practice-107-es-a2-g33-qb6264464-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "insecto",
+          "target": "practice-107-es-a2-v28-07-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "practice-107-es-a2-g33-qb6264464-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Es la caja que abrimos ayer.",
+      "caption": "Que соединяет существительное с уточнением: la caja que abrimos. Donde обозначает место: el hotel donde dormimos. На A2 выбираем известный, конкретный предмет или место и indicativo. Предшествующее существительное должно быть понятно.",
+      "resourceId": "setting-107",
+      "marks": [
+        {
+          "text": "Es la caja que abrimos ayer.",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.g33-qb6264464",
+        "es.a2.g33"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-107-es-a2-v28-08-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Гостиница, где ночевали",
+      "resourceId": "setting-107",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g33-qb6264464"
+      ],
+      "support": {
+        "model": "Es la caja que abrimos ayer.",
+        "translation": "Это та коробка, которую мы вчера открыли.",
+        "explanation": "Que соединяет существительное с уточнением: la caja que abrimos. Donde обозначает место: el hotel donde dormimos. На A2 выбираем известный, конкретный предмет или место и indicativo. Предшествующее существительное должно быть понятно."
+      },
+      "id": "practice-107-es-a2-g33-qb6264464-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g33-qb6264464",
+        "correct": "option-2",
+        "feedback": "Que соединяет существительное с уточнением: la caja que abrimos. Donde обозначает место: el hotel donde dormimos. На A2 выбираем известный, конкретный предмет или место и indicativo. Предшествующее существительное должно быть понятно.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g33-qb6264464"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "el hotel donde dormimos",
+          "target": "u107-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "el hotel que dormimos",
+          "target": "practice-107-es-a2-g33-qb6264464-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "el hotel quién dormimos",
+          "target": "practice-107-es-a2-g33-qb6264464-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-107",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Инес письменное подтверждение, что зона для коробок перенесена и гнездо не тронуто, для отчёта.",
+      "resourceId": "setting-107",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-107",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g33",
+        "kind": "grammar",
+        "title": "Que/donde с известным предшественником",
+        "meaning": "Que соединяет существительное с уточнением: la caja que abrimos. Donde обозначает место: el hotel donde dormimos. На A2 выбираем известный, конкретный предмет или место и indicativo. Предшествующее существительное должно быть понятно.",
+        "example": "Es la caja que abrimos ayer."
+      },
+      {
+        "key": "es.a2.v28.01",
+        "kind": "word",
+        "title": "la mascota",
+        "meaning": "домашний питомец",
+        "example": "¿Un conejo? ¿Y no es una mascota de alguien?"
+      },
+      {
+        "key": "es.a2.v28.02",
+        "kind": "word",
+        "title": "el caballo",
+        "meaning": "лошадь",
+        "example": "¿Y un caballo? Mi abuelo tenía un caballo y un cerdo."
+      },
+      {
+        "key": "es.a2.v28.03",
+        "kind": "word",
+        "title": "la vaca",
+        "meaning": "корова",
+        "example": "En el pueblo cercano hay una vaca y una oveja que también se acercan al camino."
+      },
+      {
+        "key": "es.a2.v28.04",
+        "kind": "word",
+        "title": "la oveja",
+        "meaning": "овца",
+        "example": "En el pueblo cercano hay una vaca y una oveja que también se acercan al camino."
+      },
+      {
+        "key": "es.a2.v28.05",
+        "kind": "word",
+        "title": "el cerdo",
+        "meaning": "свинья",
+        "example": "¿Y un caballo? Mi abuelo tenía un caballo y un cerdo."
+      },
+      {
+        "key": "es.a2.v28.06",
+        "kind": "word",
+        "title": "el conejo",
+        "meaning": "кролик",
+        "example": "No es raro. En este almacén también hay un conejo que viene a comer hierba."
+      },
+      {
+        "key": "es.a2.v28.07",
+        "kind": "word",
+        "title": "el pez",
+        "meaning": "рыба как живое существо",
+        "example": "No, aquí no. Pero en el estanque hay un pez que los chicos alimentan."
+      },
+      {
+        "key": "es.a2.v28.08",
+        "kind": "word",
+        "title": "el insecto",
+        "meaning": "насекомое",
+        "example": "Antes de mover todo, revisemos que no haya ningún insecto en las cajas."
+      },
+      {
+        "key": "es.a2.v28.09",
+        "kind": "word",
+        "title": "la abeja",
+        "meaning": "пчела",
+        "example": "Tienes razón. Ayer vi una abeja cerca de la ventana."
+      },
+      {
+        "key": "es.a2.g33-qb6264464",
+        "kind": "grammar",
+        "title": "Que/donde с известным предшественником",
+        "meaning": "Que соединяет существительное с уточнением: la caja que abrimos. Donde обозначает место: el hotel donde dormimos. На A2 выбираем известный, конкретный предмет или место и indicativo. Предшествующее существительное должно быть понятно.",
+        "example": "Es la caja que abrimos ayer."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-107",
+    "openings": [
+      "¿Puedes confirmar por escrito que movimos las cajas?",
+      "¿Puedes confirmar por escrito que movimos las cajas?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Гнездо на старой балке. Запись: Nido / Zona de trabajo. Подтверждённый ответ: Обычная жизнь заброшенного сооружения, не мистический сигнал.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Инес письменное подтверждение, что зона для коробок перенесена и гнездо не тронуто, для отчёта.",
+    "reply": "Claro, ahora te lo escribo.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-107",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v28.08",
+        "prompt": "Antes de mover todo, revisemos que no haya ningún ____ en las cajas.",
+        "answer": "insecto",
+        "wrong": [
+          "abeja",
+          "conejo"
+        ],
+        "feedback": "насекомое",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v28.09",
+        "prompt": "Tienes razón. Ayer vi una ____ cerca de la ventana.",
+        "answer": "abeja",
+        "wrong": [
+          "insecto",
+          "conejo"
+        ],
+        "feedback": "пчела",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v28.06",
+        "prompt": "No es raro. En este almacén también hay un ____ que viene a comer hierba.",
+        "answer": "conejo",
+        "wrong": [
+          "abeja",
+          "insecto"
+        ],
+        "feedback": "кролик",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v28.01",
+        "prompt": "¿Un conejo? ¿Y no es una ____ de alguien?",
+        "answer": "mascota",
+        "wrong": [
+          "abeja",
+          "insecto"
+        ],
+        "feedback": "домашний питомец",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v28.03",
+        "prompt": "En el pueblo cercano hay una ____ y una oveja que también se acercan al camino.",
+        "answer": "vaca",
+        "wrong": [
+          "abeja",
+          "insecto"
+        ],
+        "feedback": "корова",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v28.04",
+        "prompt": "En el pueblo cercano hay una vaca y una ____ que también se acercan al camino.",
+        "answer": "oveja",
+        "wrong": [
+          "abeja",
+          "insecto"
+        ],
+        "feedback": "овца",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v28.02",
+        "prompt": "¿Y un ____? Mi abuelo tenía un caballo y un cerdo.",
+        "answer": "caballo",
+        "wrong": [
+          "abeja",
+          "insecto"
+        ],
+        "feedback": "лошадь",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v28.05",
+        "prompt": "¿Y un caballo? Mi abuelo tenía un caballo y un ____.",
+        "answer": "cerdo",
+        "wrong": [
+          "insecto",
+          "abeja"
+        ],
+        "feedback": "свинья",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v28.07",
+        "prompt": "No, aquí no. Pero en el estanque hay un ____ que los chicos alimentan.",
+        "answer": "pez",
+        "wrong": [
+          "abeja",
+          "insecto"
+        ],
+        "feedback": "рыба как живое существо",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g33-qb6264464",
+        "prompt": "Гостиница, где ночевали\n____",
+        "answer": "el hotel donde dormimos",
+        "wrong": [
+          "el hotel que dormimos",
+          "el hotel quién dormimos"
+        ],
+        "feedback": "Que соединяет существительное с уточнением: la caja que abrimos. Donde обозначает место: el hotel donde dormimos. На A2 выбираем известный, конкретный предмет или место и indicativo. Предшествующее существительное должно быть понятно.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 83 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g33",
+        "title": "Que и donde с известным предшественником",
+        "overview": "Относительные местоимения que и donde помогают уточнить существительное. На уровне A2 мы используем их с известным, конкретным предшественником и глаголом в indicativo. Que может относиться к людям и предметам, donde — только к местам. В этом справочнике разберём правила выбора, построение предложений и типичные ошибки.",
+        "sections": [
+          {
+            "title": "Que: уточнение предмета или человека",
+            "paragraphs": [
+              "Que соединяет существительное (предшественника) с придаточным, которое его уточняет. Предшественник должен быть известен слушающему. Например: Es la caja que abrimos ayer. — Это коробка, которую мы вчера открыли. Que может относиться как к предметам, так и к людям: El chico que vive aquí es mi amigo.",
+              "В отличие от русского языка, que не изменяется по роду и числу и не опускается. Нельзя сказать *Es la caja abrimos; нужно Es la caja que abrimos."
+            ],
+            "examples": [
+              {
+                "en": "Es la caja que abrimos ayer.",
+                "ru": "Это коробка, которую мы вчера открыли.",
+                "explanation": "Que относится к la caja."
+              },
+              {
+                "en": "El hombre que trabaja aquí es mi vecino.",
+                "ru": "Мужчина, который здесь работает, — мой сосед.",
+                "explanation": "Que относится к человеку."
+              },
+              {
+                "en": "No encuentro el libro que me prestaste.",
+                "ru": "Я не нахожу книгу, которую ты мне одолжил.",
+                "explanation": "Que уточняет el libro."
+              }
+            ]
+          },
+          {
+            "title": "Donde: уточнение места",
+            "paragraphs": [
+              "Donde используется, когда предшественник обозначает место: el hotel, la casa, la ciudad, el parque. Например: Es el hotel donde dormimos. — Это отель, где мы спали. Donde не изменяется и всегда относится к месту.",
+              "Нельзя использовать que для места, если имеется в виду «где»: *el hotel que dormimos — ошибка. Правильно: el hotel donde dormimos. Однако que может относиться к месту, если придаточное не обозначает местонахождение: Es el hotel que compramos. — Это отель, который мы купили (не «где»)."
+            ],
+            "examples": [
+              {
+                "en": "Es el hotel donde dormimos.",
+                "ru": "Это отель, где мы спали.",
+                "explanation": "Donde относится к el hotel."
+              },
+              {
+                "en": "La casa donde vivo es pequeña.",
+                "ru": "Дом, где я живу, маленький.",
+                "explanation": "Donde указывает на место."
+              },
+              {
+                "en": "El parque donde jugamos está cerca.",
+                "ru": "Парк, где мы играем, находится близко.",
+                "explanation": "Donde с предшественником-местом."
+              }
+            ]
+          },
+          {
+            "title": "Утверждение, отрицание и вопрос",
+            "paragraphs": [
+              "Относительные придаточные с que и donde могут входить в утвердительные, отрицательные и вопросительные предложения. Отрицание ставится перед глаголом в главной или придаточной части. В вопросе порядок слов может меняться, но que/donde сохраняются.",
+              "Например: ¿Es esta la caja que abrimos? — Это та коробка, которую мы открыли? No conozco el hotel donde dormiste. — Я не знаю отеля, где ты спал."
+            ],
+            "examples": [
+              {
+                "en": "¿Es este el libro que buscas?",
+                "ru": "Это та книга, которую ты ищешь?",
+                "explanation": "Вопрос с que."
+              },
+              {
+                "en": "No recuerdo la calle donde vive.",
+                "ru": "Я не помню улицу, где он живёт.",
+                "explanation": "Отрицание в главной части, donde в придаточной."
+              },
+              {
+                "en": "No es la casa que vimos ayer.",
+                "ru": "Это не тот дом, который мы видели вчера.",
+                "explanation": "Отрицание и que в одном предложении."
+              }
+            ]
+          },
+          {
+            "title": "Границы употребления: известный предшественник и indicativo",
+            "paragraphs": [
+              "На уровне A2 мы используем que и donde с известным, конкретным предшественником. Придаточное предложение описывает реальный объект, поэтому глагол стоит в indicativo. Например: El hombre que vive aquí es mi vecino (мы знаем, о каком мужчине речь).",
+              "Если предшественник неизвестен или неопределён, могут использоваться другие формы (subjuntivo), но это выходит за рамки A2. Пока ограничиваемся конкретными случаями."
+            ],
+            "examples": [
+              {
+                "en": "La chica que estudia conmigo es simpática.",
+                "ru": "Девушка, которая учится со мной, симпатичная.",
+                "explanation": "Известный предшественник, indicativo."
+              },
+              {
+                "en": "El restaurante donde comimos era caro.",
+                "ru": "Ресторан, где мы ели, был дорогим.",
+                "explanation": "Конкретное место, indicativo."
+              },
+              {
+                "en": "Necesito el bolso que está en la mesa.",
+                "ru": "Мне нужна сумка, которая на столе.",
+                "explanation": "Известный предмет, indicativo."
+              }
+            ]
+          },
+          {
+            "title": "Контраст с похожими конструкциями",
+            "paragraphs": [
+              "Не путайте относительное que с союзом que в других функциях (например, в косвенной речи или в сравнительных оборотах). Также не путайте donde с dónde (вопросительное слово с акцентом). Сравните: ¿Dónde vives? — Где ты живёшь? (вопрос) и La casa donde vivo es pequeña. — Дом, где я живу, маленький (относительное).",
+              "Que может опускаться в русском переводе, но в испанском оно обязательно. Нельзя сказать *Es la caja abrimos; нужно Es la caja que abrimos."
+            ],
+            "examples": [
+              {
+                "en": "¿Dónde está el hotel? — El hotel donde dormimos está aquí.",
+                "ru": "Где отель? — Отель, где мы спали, здесь.",
+                "explanation": "Dónde (вопрос) и donde (относительное)."
+              },
+              {
+                "en": "Creo que es la caja que abrimos.",
+                "ru": "Я думаю, что это коробка, которую мы открыли.",
+                "explanation": "Первое que — союз, второе — относительное местоимение."
+              },
+              {
+                "en": "Es el hotel que compramos, no donde dormimos.",
+                "ru": "Это отель, который мы купили, а не тот, где мы спали.",
+                "explanation": "Que относится к объекту, donde — к месту."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Es el hotel que dormimos.",
+            "right": "Es el hotel donde dormimos.",
+            "explanation": "Для обозначения места используется donde, а не que."
+          },
+          {
+            "wrong": "Es la caja abrimos ayer.",
+            "right": "Es la caja que abrimos ayer.",
+            "explanation": "Относительное местоимение que обязательно; его нельзя опускать."
+          }
+        ],
+        "recap": [
+          "Que используется для уточнения предмета или человека.",
+          "Donde используется для уточнения места.",
+          "Предшественник должен быть известен слушающему.",
+          "Глагол в придаточном стоит в indicativo.",
+          "Не путайте относительное donde с вопросительным dónde."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "¿Puedes confirmar por escrito que movimos las cajas?",
+        "translation": "Можешь письменно подтвердить, что мы переставили коробки?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-083-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Инес письменное подтверждение, что зона для коробок перенесена и гнездо не тронуто, для отчёта.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, por favor. Así lo pongo en el informe.",
+              "translation": "Да, пожалуйста. Так я внесу это в отчёт.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Claro, ahora te lo escribo.",
+                  "translation": "Конечно, сейчас напишу тебе это."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Perfecto. ¿Me lo mandas en un mensaje?",
+              "translation": "Отлично. Отправишь мне это сообщением?",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Sí, ya está. Te lo envío.",
+                  "translation": "Да, уже готово. Отправляю тебе."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, hasta luego.",
+              "translation": "Спасибо, до встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, hasta luego.",
+                  "translation": "Спасибо, до встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Можешь письменно подтвердить, что мы переставили коробки?",
+        "Можешь письменно подтвердить, что мы переставили коробки?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, por favor. Así lo pongo en el informe.",
+          "translation": "Да, пожалуйста. Так я внесу это в отчёт."
+        },
+        {
+          "text": "Perfecto. ¿Me lo mandas en un mensaje?",
+          "translation": "Отлично. Отправишь мне это сообщением?"
+        }
+      ],
+      "patterns": [
+        "Sí, por favor. Así lo pongo en el informe.",
+        "Perfecto. ¿Me lo mandas en un mensaje?",
+        "Es la viga donde está el nido.",
+        "Dejamos las cajas en otro lugar.",
+        "La zona que usamos está aquí.",
+        "Perfecto.",
+        "Antes de mover todo, revisemos que no haya ningún insecto en las cajas.",
+        "Tienes razón. Ayer vi una abeja cerca de la ventana.",
+        "No es raro. En este almacén también hay un conejo que viene a comer hierba.",
+        "¿Un conejo? ¿Y no es una mascota de alguien?",
+        "No, es salvaje. Pero a veces parece una mascota.",
+        "En el pueblo cercano hay una vaca y una oveja que también se acercan al camino.",
+        "¿Y un caballo? Mi abuelo tenía un caballo y un cerdo.",
+        "No, aquí no. Pero en el estanque hay un pez que los chicos alimentan.",
+        "Bueno, movamos las cajas. La zona que usamos está aquí, lejos del nido.",
+        "De acuerdo. Así no molestamos a los animales.",
+        "Perfecto. Y luego podemos hacer una foto de la viga para el informe.",
+        "Sí, la viga donde está el nido será un buen punto de referencia."
+      ]
+    }
+  }
+}

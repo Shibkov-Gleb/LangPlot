@@ -1,0 +1,2206 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-071",
+    "version": "1.1.0",
+    "title": "Имя из проёма",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 71"
+  },
+  "entrySceneId": "u68-arrival",
+  "resources": [
+    {
+      "id": "r68-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-68",
+      "path": "assets/season/trail.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-nell-68",
+      "path": "assets/first-act/nell.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-cae6ae671170f4670f9cf594",
+      "path": "assets/voices/en-a2-gemini/42eb12d09e77287ec7d0629b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-92924b4622658cd1e978a97a",
+      "path": "assets/voices/en-a2-gemini/70103b5a34ae9500955efaaa.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a8002b463fc84e79a9df29a7",
+      "path": "assets/voices/en-a2-gemini/03758da8edf3a477467c88a1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e4328c1b3a3e226dde996ddc",
+      "path": "assets/voices/en-a2-gemini/2cd94a44bf7e3d7e69f3e4ef.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v27.15",
+      "description": "cloud"
+    },
+    {
+      "id": "v27.16",
+      "description": "fog"
+    },
+    {
+      "id": "v27.17",
+      "description": "foggy"
+    },
+    {
+      "id": "v27.18",
+      "description": "storm"
+    },
+    {
+      "id": "v27.19",
+      "description": "thunderstorm"
+    },
+    {
+      "id": "v27.20",
+      "description": "lightning"
+    },
+    {
+      "id": "v27.21",
+      "description": "thunder"
+    },
+    {
+      "id": "v27.22",
+      "description": "temperature"
+    },
+    {
+      "id": "v27.23",
+      "description": "degree"
+    },
+    {
+      "id": "v27.24",
+      "description": "wet / dry"
+    },
+    {
+      "id": "v27.25",
+      "description": "It's going to rain."
+    },
+    {
+      "id": "v27.26",
+      "description": "above zero / below zero"
+    },
+    {
+      "id": "v27.27",
+      "description": "the sun is shining"
+    },
+    {
+      "id": "g27",
+      "description": "If и when — реальное условие и время"
+    },
+    {
+      "id": "g27-qa78d1429",
+      "description": "If и when — реальное условие и время"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u68-arrival",
+      "text": "Нэлл ведёт небольшую группу вдоль скалы. В самой узкой точке взгляд упирается в чёрный проём. У Льва пересыхает во рту, и он едва не отвечает на собственное имя.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-68",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u68-next",
+          "label": "Дальше",
+          "target": "u68-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер"
+    },
+    {
+      "id": "u68-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-68",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u68-choose-a",
+          "label": "Walk beside the slowest person.",
+          "target": "u68-response-0-0",
+          "setFlags": {
+            "e68.a": true,
+            "known.e68.a": true
+          },
+          "journalEntry": "The group waited at the bend.",
+          "translation": "Идите рядом с самым медленным человеком."
+        },
+        {
+          "id": "u68-choose-b",
+          "label": "Show the hand signal.",
+          "target": "u68-response-1-0",
+          "setFlags": {
+            "e68.a": false,
+            "known.e68.a": true
+          },
+          "journalEntry": "Each walker tried the stop signal.",
+          "translation": "Покажите сигнал руки."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер"
+    },
+    {
+      "id": "u68-document-intro",
+      "text": "Read the weather message out loud at the bend. Everyone should hear the same words.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-68",
+      "marks": [
+        {
+          "text": "hear",
+          "note": "g27"
+        }
+      ],
+      "choices": [
+        {
+          "id": "u68-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-nell-68",
+      "voiceId": "voice-cae6ae671170f4670f9cf594"
+    },
+    {
+      "id": "u68-response-0-0",
+      "text": "Let them set the pace. We'll wait at the bend.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-68",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u68-next",
+          "label": "Дальше",
+          "target": "u68-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-nell-68",
+      "voiceId": "voice-92924b4622658cd1e978a97a"
+    },
+    {
+      "id": "u68-response-1-0",
+      "text": "One open hand means stop. Let everyone try it.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-68",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u68-next",
+          "label": "Дальше",
+          "target": "u68-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-nell-68",
+      "voiceId": "voice-a8002b463fc84e79a9df29a7"
+    },
+    {
+      "id": "u68-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "The sun is shining on that hill. We are under a dark cloud here.",
+      "resourceId": "background-68",
+      "marks": [
+        {
+          "text": "cloud",
+          "note": "v27.15"
+        },
+        {
+          "text": "sun is shining",
+          "note": "v27.27"
+        }
+      ],
+      "introduces": [
+        "v27.15",
+        "v27.15",
+        "v27.27",
+        "v27.27"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u68-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u68-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Fog in the valley. It gets foggy before this part of the storm.",
+      "resourceId": "background-68",
+      "marks": [
+        {
+          "text": "Fog",
+          "note": "v27.16"
+        },
+        {
+          "text": "foggy",
+          "note": "v27.17"
+        },
+        {
+          "text": "storm",
+          "note": "v27.18"
+        }
+      ],
+      "introduces": [
+        "v27.16",
+        "v27.16",
+        "v27.17",
+        "v27.17",
+        "v27.18",
+        "v27.18"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u68-line-2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68"
+    },
+    {
+      "id": "u68-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Was that thunder? I saw lightning first.",
+      "resourceId": "background-68",
+      "marks": [
+        {
+          "text": "lightning",
+          "note": "v27.20"
+        },
+        {
+          "text": "thunder",
+          "note": "v27.21"
+        }
+      ],
+      "introduces": [
+        "v27.20",
+        "v27.20",
+        "v27.21",
+        "v27.21"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u68-line-3",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u68-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Yes. A thunderstorm beyond the ridge. We can wait at the checked place.",
+      "resourceId": "background-68",
+      "marks": [
+        {
+          "text": "thunderstorm",
+          "note": "v27.19"
+        }
+      ],
+      "introduces": [
+        "v27.19",
+        "v27.19"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u68-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68"
+    },
+    {
+      "id": "u68-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Is the temperature below zero? My fingers feel cold.",
+      "resourceId": "background-68",
+      "marks": [
+        {
+          "text": "temperature",
+          "note": "v27.22"
+        },
+        {
+          "text": "below zero",
+          "note": "v27.26"
+        }
+      ],
+      "introduces": [
+        "v27.22",
+        "v27.22",
+        "v27.26",
+        "v27.26"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u68-line-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u68-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Above zero Celsius. Forty degrees Fahrenheit on the last report. Wet hands feel colder.",
+      "resourceId": "background-68",
+      "marks": [
+        {
+          "text": "degrees",
+          "note": "v27.23"
+        },
+        {
+          "text": "Wet",
+          "note": "v27.24"
+        }
+      ],
+      "introduces": [
+        "v27.23",
+        "v27.23",
+        "v27.24",
+        "v27.24"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u68-line-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68"
+    },
+    {
+      "id": "u68-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "It’s going to rain harder. That dry edge will not stay dry.",
+      "resourceId": "background-68",
+      "marks": [
+        {
+          "text": "It’s going to rain",
+          "note": "v27.25"
+        }
+      ],
+      "introduces": [
+        "v27.25",
+        "v27.25"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u68-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u68-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Wait. I did not call you. Look at my lips.",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u68-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68"
+    },
+    {
+      "id": "u68-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Closed. I heard my name from that hole.",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u68-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u68-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Wait until you see me speak. Lev.",
+      "resourceId": "background-68",
+      "marks": [
+        {
+          "text": "Wait until you see me speak",
+          "note": "g27"
+        }
+      ],
+      "introduces": [
+        "g27",
+        "g27-qa78d1429"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u68-expanded-main-10",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68"
+    },
+    {
+      "id": "u68-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Here. I can hear the difference now.",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u68-expanded-main-11",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-e4328c1b3a3e226dde996ddc"
+    },
+    {
+      "id": "u68-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "You may not next time. We walk with someone, at the pace of the slowest person.",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-68-main-v27-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68"
+    },
+    {
+      "id": "practice-68-main-v27-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Look at the sky! There is a big white ____ above the hill.",
+      "speakerId": "lev",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.15"
+      ],
+      "caption": "Учебная ситуация. Друзья смотрят на небо над холмом.",
+      "exercise": {
+        "skill": "v27.15",
+        "correct": "pick-4c5d6ff31be8",
+        "feedback": "«Cloud» — облако, белое скопление в небе. «Fog» — туман у земли, а «foggy» — прилагательное, поэтому здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-545a54d996ab",
+          "label": "foggy",
+          "target": "practice-68-main-v27-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4fb7b944e78d",
+          "label": "fog",
+          "target": "practice-68-main-v27-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4c5d6ff31be8",
+          "label": "cloud",
+          "target": "practice-68-main-v27-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Белое скопление в небе, не туман.",
+        "solution": {
+          "text": "Look at the sky! There is a big white cloud above the hill.",
+          "translation": "Посмотри на небо! Над холмом большое белое облако.",
+          "explanation": "«Cloud» — облако, белое скопление в небе. «Fog» — туман у земли, а «foggy» — прилагательное, поэтому здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-68-main-v27-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ in the valley. It gets foggy before this part of the storm.",
+      "speakerId": "nell",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «туман». Ищите подходящую форму.",
+      "support": {
+        "model": "Fog in the valley. It gets foggy before this part of the storm.",
+        "translation": "В долине туман. Перед этой частью бури здесь становится туманно.",
+        "explanation": "Восстановите выражение «туман» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v27.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «туман» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "Fog",
+          "target": "practice-68-main-v27-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "cloud",
+          "target": "practice-68-main-v27-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "foggy",
+          "target": "practice-68-main-v27-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68"
+    },
+    {
+      "id": "practice-68-main-v27-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ is very thick this morning, so the cars drive slowly.",
+      "speakerId": "nell",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.16"
+      ],
+      "caption": "Учебная ситуация. Утренняя поездка: видимость на дороге плохая.",
+      "exercise": {
+        "skill": "v27.16",
+        "correct": "pick-9df3547b1625",
+        "feedback": "«Fog» — туман, он бывает густым и мешает видеть на дороге. «Cloud» — облако в небе, а «foggy» — прилагательное.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-9df3547b1625",
+          "label": "Fog",
+          "target": "practice-68-main-v27-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-157b2c8978f1",
+          "label": "cloud",
+          "target": "practice-68-main-v27-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ce87bbf66730",
+          "label": "foggy",
+          "target": "practice-68-main-v27-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68",
+      "practice": {
+        "hint": "Погодное явление у земли, из-за которого плохо видно.",
+        "solution": {
+          "text": "Fog is very thick this morning, so the cars drive slowly.",
+          "translation": "Этим утром очень густой туман, поэтому машины едут медленно.",
+          "explanation": "«Fog» — туман, он бывает густым и мешает видеть на дороге. «Cloud» — облако в небе, а «foggy» — прилагательное."
+        }
+      }
+    },
+    {
+      "id": "practice-68-main-v27-17-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Fog in the valley. It gets ____ before this part of the storm.",
+      "speakerId": "nell",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.17"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «туманный». Ищите подходящую форму.",
+      "support": {
+        "model": "Fog in the valley. It gets foggy before this part of the storm.",
+        "translation": "В долине туман. Перед этой частью бури здесь становится туманно.",
+        "explanation": "Восстановите выражение «туманный» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v27.17",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «туманный» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "Fog",
+          "target": "practice-68-main-v27-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "foggy",
+          "target": "practice-68-main-v27-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "cloud",
+          "target": "practice-68-main-v27-17-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68"
+    },
+    {
+      "id": "practice-68-main-v27-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It is ____ today, so we cannot see the mountains from here.",
+      "speakerId": "nell",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.17"
+      ],
+      "caption": "Учебная ситуация. Прогулка отменяется из-за плохой видимости.",
+      "exercise": {
+        "skill": "v27.17",
+        "correct": "pick-16aa6aa82e6d",
+        "feedback": "После «is» нужно прилагательное: «foggy» — туманный. «Cloud» и «Fog» — существительные.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-2f150ad29144",
+          "label": "fog",
+          "target": "practice-68-main-v27-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e219416e4dc5",
+          "label": "cloud",
+          "target": "practice-68-main-v27-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-16aa6aa82e6d",
+          "label": "foggy",
+          "target": "practice-68-main-v27-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68",
+      "practice": {
+        "hint": "Нужно прилагательное о погоде с плохой видимостью.",
+        "solution": {
+          "text": "It is foggy today, so we cannot see the mountains from here.",
+          "translation": "Сегодня туманно, поэтому отсюда мы не видим гор.",
+          "explanation": "После «is» нужно прилагательное: «foggy» — туманный. «Cloud» и «Fog» — существительные."
+        }
+      }
+    },
+    {
+      "id": "practice-68-main-v27-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "A big ____ is coming, so please close all the windows.",
+      "speakerId": "nell",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.18"
+      ],
+      "caption": "Учебная ситуация. Перед плохой погодой просят закрыть окна.",
+      "exercise": {
+        "skill": "v27.18",
+        "correct": "pick-d8a4fc760a58",
+        "feedback": "«Storm» — буря, шторм; из-за неё закрывают окна. «Cloud» и «Fog» не передают сильную непогоду.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d8a4fc760a58",
+          "label": "storm",
+          "target": "practice-68-main-v27-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c1528722bb8c",
+          "label": "cloud",
+          "target": "practice-68-main-v27-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5ea2f6e8ec94",
+          "label": "fog",
+          "target": "practice-68-main-v27-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68",
+      "practice": {
+        "hint": "Сильная непогода с ветром и дождём.",
+        "solution": {
+          "text": "A big storm is coming, so please close all the windows.",
+          "translation": "Приближается большая буря, поэтому, пожалуйста, закрой все окна.",
+          "explanation": "«Storm» — буря, шторм; из-за неё закрывают окна. «Cloud» и «Fog» не передают сильную непогоду."
+        }
+      }
+    },
+    {
+      "id": "practice-68-main-v27-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The sky is very dark and the wind is strong; a ____ is coming, so we should stay inside.",
+      "speakerId": "nell",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.19"
+      ],
+      "caption": "Учебная ситуация. На улице темнеет небо и усиливается ветер, поэтому лучше остаться дома.",
+      "exercise": {
+        "skill": "v27.19",
+        "correct": "pick-baaaadac501b",
+        "feedback": "«Thunderstorm» — гроза, она подходит к тёмному небу, сильному ветру и совету остаться дома. «Cloud» и «Fog» не передают такую бурную погоду.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e7f7bd07a930",
+          "label": "cloud",
+          "target": "practice-68-main-v27-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-baaaadac501b",
+          "label": "thunderstorm",
+          "target": "practice-68-main-v27-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-81d9a6da2154",
+          "label": "fog",
+          "target": "practice-68-main-v27-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68",
+      "practice": {
+        "hint": "Плохая погода с громом и сильным дождём.",
+        "solution": {
+          "text": "The sky is very dark and the wind is strong; a thunderstorm is coming, so we should stay inside.",
+          "translation": "Небо очень тёмное и ветер сильный; приближается гроза, поэтому нам следует остаться внутри.",
+          "explanation": "«Thunderstorm» — гроза, она подходит к тёмному небу, сильному ветру и совету остаться дома. «Cloud» и «Fog» не передают такую бурную погоду."
+        }
+      }
+    },
+    {
+      "id": "practice-68-main-v27-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Did you see the ____ in the sky? It was bright and very fast.",
+      "speakerId": "lev",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.20"
+      ],
+      "caption": "Учебная ситуация. Ночью на небе было яркое явление.",
+      "exercise": {
+        "skill": "v27.20",
+        "correct": "pick-4cc7d7bccb3d",
+        "feedback": "«Lightning» — молния, яркая и быстрая вспышка. «Cloud» и «Fog» не бывают яркими вспышками.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-bd6c8d6dad9f",
+          "label": "fog",
+          "target": "practice-68-main-v27-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4cc7d7bccb3d",
+          "label": "lightning",
+          "target": "practice-68-main-v27-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-74b304aba26f",
+          "label": "cloud",
+          "target": "practice-68-main-v27-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Яркая вспышка в небе во время грозы.",
+        "solution": {
+          "text": "Did you see the lightning in the sky? It was bright and very fast.",
+          "translation": "Ты видел молнию в небе? Она была яркой и очень быстрой.",
+          "explanation": "«Lightning» — молния, яркая и быстрая вспышка. «Cloud» и «Fog» не бывают яркими вспышками."
+        }
+      }
+    },
+    {
+      "id": "practice-68-main-v27-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "First we saw lightning in the sky, and then we heard ____.",
+      "speakerId": "lev",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.21"
+      ],
+      "caption": "Учебная ситуация. На улице сначала сверкнула молния, потом раздался звук.",
+      "exercise": {
+        "skill": "v27.21",
+        "correct": "pick-9cc562c38799",
+        "feedback": "«Thunder» — гром, это звук, который слышат после молнии. «Cloud» и «Fog» — не звуки.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-9cc562c38799",
+          "label": "thunder",
+          "target": "practice-68-main-v27-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0cb001dacf3c",
+          "label": "cloud",
+          "target": "practice-68-main-v27-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-05ea421e91a8",
+          "label": "fog",
+          "target": "practice-68-main-v27-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Громкий звук в небе после молнии.",
+        "solution": {
+          "text": "First we saw lightning in the sky, and then we heard thunder.",
+          "translation": "Сначала мы увидели молнию в небе, а потом услышали гром.",
+          "explanation": "«Thunder» — гром, это звук, который слышат после молнии. «Cloud» и «Fog» — не звуки."
+        }
+      }
+    },
+    {
+      "id": "practice-68-main-v27-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ is only five degrees today, so wear a warm coat.",
+      "speakerId": "lev",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.22"
+      ],
+      "caption": "Учебная ситуация. Совет по одежде в холодный день.",
+      "exercise": {
+        "skill": "v27.22",
+        "correct": "pick-2a052106345b",
+        "feedback": "«Temperature» — температура воздуха, её измеряют в градусах. «Cloud» и «Fog» не измеряются в градусах.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8c56bab9d80f",
+          "label": "fog",
+          "target": "practice-68-main-v27-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1f0d5b524c65",
+          "label": "cloud",
+          "target": "practice-68-main-v27-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2a052106345b",
+          "label": "temperature",
+          "target": "practice-68-main-v27-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Показатель тепла или холода воздуха.",
+        "solution": {
+          "text": "The temperature is only five degrees today, so wear a warm coat.",
+          "translation": "Сегодня температура всего пять градусов, поэтому надень тёплое пальто.",
+          "explanation": "«Temperature» — температура воздуха, её измеряют в градусах. «Cloud» и «Fog» не измеряются в градусах."
+        }
+      }
+    },
+    {
+      "id": "practice-68-main-v27-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It is twenty ____ outside, so the water in the lake is warm.",
+      "speakerId": "nell",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.23"
+      ],
+      "caption": "Учебная ситуация. Летний день у озера.",
+      "exercise": {
+        "skill": "v27.23",
+        "correct": "pick-8e5fc34560e2",
+        "feedback": "«Degrees» — градусы, единица температуры. «Cloud» и «Fog» не являются единицами измерения.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ce78056b641e",
+          "label": "fog",
+          "target": "practice-68-main-v27-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d711ffc6883c",
+          "label": "cloud",
+          "target": "practice-68-main-v27-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8e5fc34560e2",
+          "label": "degrees",
+          "target": "practice-68-main-v27-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68",
+      "practice": {
+        "hint": "Единица измерения температуры.",
+        "solution": {
+          "text": "It is twenty degrees outside, so the water in the lake is warm.",
+          "translation": "На улице двадцать градусов, поэтому вода в озере тёплая.",
+          "explanation": "«Degrees» — градусы, единица температуры. «Cloud» и «Fog» не являются единицами измерения."
+        }
+      }
+    },
+    {
+      "id": "practice-68-main-v27-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My shoes are ____ after the rain, so I need dry socks.",
+      "speakerId": "nell",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.24"
+      ],
+      "caption": "Учебная ситуация. После дождя человек пришёл домой.",
+      "exercise": {
+        "skill": "v27.24",
+        "correct": "pick-bff5c4885559",
+        "feedback": "«Wet» — мокрый, это состояние обуви после дождя. «Cloud» и «Fog» — существительные о погоде.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-91e64de35831",
+          "label": "cloud",
+          "target": "practice-68-main-v27-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b786315ebf0e",
+          "label": "fog",
+          "target": "practice-68-main-v27-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-bff5c4885559",
+          "label": "wet",
+          "target": "practice-68-main-v27-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-68",
+      "practice": {
+        "hint": "Состояние обуви после дождя.",
+        "solution": {
+          "text": "My shoes are wet after the rain, so I need dry socks.",
+          "translation": "Мои туфли мокрые после дождя, поэтому мне нужны сухие носки.",
+          "explanation": "«Wet» — мокрый, это состояние обуви после дождя. «Cloud» и «Fog» — существительные о погоде."
+        }
+      }
+    },
+    {
+      "id": "practice-68-main-v27-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The sky is gray and the wind is cold. ____ soon, so please take your raincoat.",
+      "speakerId": "lev",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.25"
+      ],
+      "caption": "Учебная ситуация. Перед прогулкой небо серое и ветер холодный.",
+      "exercise": {
+        "skill": "v27.25",
+        "correct": "pick-ac0f53a405bc",
+        "feedback": "«It’s going to rain» — собирается дождь, это подходит к серому небу и совету взять плащ. «Fog» и «cloud» не образуют предложение о будущем дожде.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ac0f53a405bc",
+          "label": "It’s going to rain",
+          "target": "practice-68-main-v27-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-77a0b8d0f0b8",
+          "label": "cloud",
+          "target": "practice-68-main-v27-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-01f200869321",
+          "label": "Fog",
+          "target": "practice-68-main-v27-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Предсказание о дожде в ближайшем будущем.",
+        "solution": {
+          "text": "The sky is gray and the wind is cold. It’s going to rain soon, so please take your raincoat.",
+          "translation": "Небо серое и ветер холодный. Скоро пойдёт дождь, поэтому, пожалуйста, возьми плащ.",
+          "explanation": "«It’s going to rain» — собирается дождь, это подходит к серому небу и совету взять плащ. «Fog» и «cloud» не образуют предложение о будущем дожде."
+        }
+      }
+    },
+    {
+      "id": "practice-68-main-v27-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It is very cold today and the temperature is ____.",
+      "speakerId": "lev",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.26"
+      ],
+      "caption": "Учебная ситуация. На улице сильный мороз.",
+      "exercise": {
+        "skill": "v27.26",
+        "correct": "pick-1d344988291d",
+        "feedback": "«Below zero» — ниже нуля, это соответствует сильному морозу. «Cloud» и «Fog» не описывают температуру.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1731bee89ea6",
+          "label": "cloud",
+          "target": "practice-68-main-v27-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1d344988291d",
+          "label": "below zero",
+          "target": "practice-68-main-v27-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b71cd6728445",
+          "label": "fog",
+          "target": "practice-68-main-v27-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Показатель температуры при минусовой погоде.",
+        "solution": {
+          "text": "It is very cold today and the temperature is below zero.",
+          "translation": "Сегодня очень холодно, и температура ниже нуля.",
+          "explanation": "«Below zero» — ниже нуля, это соответствует сильному морозу. «Cloud» и «Fog» не описывают температуру."
+        }
+      }
+    },
+    {
+      "id": "practice-68-main-v27-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It is warm and bright today; the ____ in the blue sky.",
+      "speakerId": "lev",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v27.27"
+      ],
+      "caption": "Учебная ситуация. Хорошая погода во время прогулки.",
+      "exercise": {
+        "skill": "v27.27",
+        "correct": "pick-3a9b2fcefd36",
+        "feedback": "«Sun is shining» — солнце светит, это подходит к тёплому яркому дню. «Fog» и «cloud» не описывают солнечный свет.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3a9b2fcefd36",
+          "label": "sun is shining",
+          "target": "practice-68-main-g27-qa78d1429-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-269f5f553c3a",
+          "label": "cloud",
+          "target": "practice-68-main-v27-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ee21d338b7dd",
+          "label": "fog",
+          "target": "practice-68-main-v27-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Светило на небе в ясный день.",
+        "solution": {
+          "text": "It is warm and bright today; the sun is shining in the blue sky.",
+          "translation": "Сегодня тепло и светло; солнце светит в голубом небе.",
+          "explanation": "«Sun is shining» — солнце светит, это подходит к тёплому яркому дню. «Fog» и «cloud» не описывают солнечный свет."
+        }
+      }
+    },
+    {
+      "id": "practice-68-main-g27-qa78d1429-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Wait until you ____ me speak.",
+      "speakerId": "lev",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "g27-qa78d1429"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "Wait until you see me speak. Lev.",
+        "translation": "Подожди, пока увидишь, что говорю. Лев.",
+        "explanation": "После until о будущем событии используем Present Simple: until you see. Will see здесь не нужен. Главное действие Wait — просьба сейчас."
+      },
+      "exercise": {
+        "skill": "g27-qa78d1429",
+        "correct": "option-0",
+        "feedback": "После until о будущем событии используем Present Simple: until you see. Will see здесь не нужен. Главное действие Wait — просьба сейчас.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "will see",
+          "target": "practice-68-main-g27-qa78d1429-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "saw",
+          "target": "practice-68-main-g27-qa78d1429-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "see",
+          "target": "practice-68-main-g27-qa78d1429-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-68-main-g27-qa78d1429-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I will call you when I ____ the office.",
+      "speakerId": "lev",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "g27-qa78d1429"
+      ],
+      "caption": "Учебная ситуация. Короткая договорённость о звонке в конце рабочего дня.",
+      "exercise": {
+        "skill": "g27-qa78d1429",
+        "correct": "pick-0a6b8b0ba739",
+        "feedback": "После when в значении будущего используется Present Simple: when I see. Форма will see здесь лишняя, а saw — прошедшее время.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g27-qa78d1429"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-0a6b8b0ba739",
+          "label": "see",
+          "target": "u68-decision",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0ed0cd46fdeb",
+          "label": "saw",
+          "target": "practice-68-main-g27-qa78d1429-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0fc46a99943d",
+          "label": "will see",
+          "target": "practice-68-main-g27-qa78d1429-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "После союза времени в значении будущего нужна форма настоящего времени.",
+        "solution": {
+          "text": "I will call you when I see the office.",
+          "translation": "Я позвоню тебе, когда увижу офис.",
+          "explanation": "После when в значении будущего используется Present Simple: when I see. Форма will see здесь лишняя, а saw — прошедшее время."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Нэлл проверяет видимую речь и не обещает безошибочно узнавать голоса всегда.",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-68",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v27.15",
+        "kind": "word",
+        "title": "cloud",
+        "meaning": "облако"
+      },
+      {
+        "key": "v27.16",
+        "kind": "word",
+        "title": "fog",
+        "meaning": "туман"
+      },
+      {
+        "key": "v27.17",
+        "kind": "word",
+        "title": "foggy",
+        "meaning": "туманный"
+      },
+      {
+        "key": "v27.18",
+        "kind": "word",
+        "title": "storm",
+        "meaning": "буря, шторм"
+      },
+      {
+        "key": "v27.19",
+        "kind": "word",
+        "title": "thunderstorm",
+        "meaning": "гроза"
+      },
+      {
+        "key": "v27.20",
+        "kind": "word",
+        "title": "lightning",
+        "meaning": "молния"
+      },
+      {
+        "key": "v27.21",
+        "kind": "word",
+        "title": "thunder",
+        "meaning": "гром"
+      },
+      {
+        "key": "v27.22",
+        "kind": "word",
+        "title": "temperature",
+        "meaning": "температура воздуха или среды"
+      },
+      {
+        "key": "v27.23",
+        "kind": "word",
+        "title": "degree",
+        "meaning": "градус"
+      },
+      {
+        "key": "v27.24",
+        "kind": "word",
+        "title": "wet / dry",
+        "meaning": "мокрый / сухой"
+      },
+      {
+        "key": "v27.25",
+        "kind": "word",
+        "title": "It's going to rain.",
+        "meaning": "Собирается дождь."
+      },
+      {
+        "key": "v27.26",
+        "kind": "word",
+        "title": "above zero / below zero",
+        "meaning": "выше / ниже нуля"
+      },
+      {
+        "key": "v27.27",
+        "kind": "word",
+        "title": "the sun is shining",
+        "meaning": "светит солнце"
+      },
+      {
+        "key": "g27",
+        "kind": "grammar",
+        "title": "If и when — реальное условие и время",
+        "meaning": "В реальном будущем условии после if и в придаточной части времени после when обычно стоит Present Simple. Будущее выражается в главной части: If it rains, we’ll stay inside.",
+        "example": "Wait until you see me speak. Lev."
+      },
+      {
+        "key": "g27-qa78d1429",
+        "kind": "grammar",
+        "title": "If и when — реальное условие и время",
+        "meaning": "В реальном будущем условии после if и в придаточной части времени после when обычно стоит Present Simple. Будущее выражается в главной части: If it rains, we’ll stay inside.",
+        "example": "Wait until you see me speak. Lev."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e68.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e68.a"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v27.15",
+        "prompt": "The sun is shining on that hill. We are under a dark ____ here.",
+        "answer": "cloud",
+        "wrong": [
+          "Fog",
+          "foggy"
+        ],
+        "feedback": "Восстановите выражение «облако» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.16",
+        "prompt": "____ in the valley. It gets foggy before this part of the storm.",
+        "answer": "Fog",
+        "wrong": [
+          "cloud",
+          "foggy"
+        ],
+        "feedback": "Восстановите выражение «туман» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.17",
+        "prompt": "Fog in the valley. It gets ____ before this part of the storm.",
+        "answer": "foggy",
+        "wrong": [
+          "cloud",
+          "Fog"
+        ],
+        "feedback": "Восстановите выражение «туманный» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.18",
+        "prompt": "Fog in the valley. It gets foggy before this part of the ____.",
+        "answer": "storm",
+        "wrong": [
+          "cloud",
+          "Fog"
+        ],
+        "feedback": "Восстановите выражение «буря, шторм» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.19",
+        "prompt": "Yes. A ____ beyond the ridge. We can wait at the checked place.",
+        "answer": "thunderstorm",
+        "wrong": [
+          "cloud",
+          "Fog"
+        ],
+        "feedback": "Восстановите выражение «гроза» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.20",
+        "prompt": "Was that thunder? I saw ____ first.",
+        "answer": "lightning",
+        "wrong": [
+          "cloud",
+          "Fog"
+        ],
+        "feedback": "Восстановите выражение «молния» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.21",
+        "prompt": "Was that ____? I saw lightning first.",
+        "answer": "thunder",
+        "wrong": [
+          "cloud",
+          "Fog"
+        ],
+        "feedback": "Восстановите выражение «гром» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.22",
+        "prompt": "Is the ____ below zero? My fingers feel cold.",
+        "answer": "temperature",
+        "wrong": [
+          "cloud",
+          "Fog"
+        ],
+        "feedback": "Восстановите выражение «температура воздуха или среды» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.23",
+        "prompt": "Above zero Celsius. Forty ____ Fahrenheit on the last report. Wet hands feel colder.",
+        "answer": "degrees",
+        "wrong": [
+          "cloud",
+          "Fog"
+        ],
+        "feedback": "Восстановите выражение «градус» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.24",
+        "prompt": "Above zero Celsius. Forty degrees Fahrenheit on the last report. ____ hands feel colder.",
+        "answer": "Wet",
+        "wrong": [
+          "cloud",
+          "Fog"
+        ],
+        "feedback": "Восстановите выражение «мокрый / сухой» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.25",
+        "prompt": "____ harder. That dry edge will not stay dry.",
+        "answer": "It’s going to rain",
+        "wrong": [
+          "cloud",
+          "Fog"
+        ],
+        "feedback": "Восстановите выражение «Собирается дождь.» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.26",
+        "prompt": "Is the temperature ____? My fingers feel cold.",
+        "answer": "below zero",
+        "wrong": [
+          "cloud",
+          "Fog"
+        ],
+        "feedback": "Восстановите выражение «выше / ниже нуля» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.27",
+        "prompt": "The ____ on that hill. We are under a dark cloud here.",
+        "answer": "sun is shining",
+        "wrong": [
+          "cloud",
+          "Fog"
+        ],
+        "feedback": "Восстановите выражение «светит солнце» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g27-qa78d1429",
+        "prompt": "Wait until you ____ me speak.",
+        "answer": "see",
+        "wrong": [
+          "will see",
+          "saw"
+        ],
+        "feedback": "После until о будущем событии используем Present Simple: until you see. Will see здесь не нужен. Главное действие Wait — просьба сейчас.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r68-rain",
+    "contact": "nell",
+    "contactRole": "Механик",
+    "phoneContext": "Нэлл проверяет видимую речь и не обещает безошибочно узнавать голоса всегда.",
+    "openings": [
+      "I will face you when I speak. If you are unsure, wait for me to turn.",
+      "I will face you when I speak. If you are unsure, wait for me to turn."
+    ],
+    "reply": "Good. You do not have to be quick.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 68 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g27",
+        "title": "If и when — реальное условие и время",
+        "overview": "В реальном будущем условии после if и в придаточной части времени после when обычно стоит Present Simple. Будущее выражается в главной части: If it rains, we’ll stay inside.",
+        "sections": [
+          {
+            "title": "Общее правило и будущая ситуация",
+            "paragraphs": [
+              "Нулевое условное предложение описывает обычную закономерность. Первое условное — возможную конкретную будущую ситуацию. В результате может стоять will, can или повелительная форма."
+            ],
+            "table": {
+              "headers": [
+                "Тип",
+                "Схема",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Общее правило",
+                  "If + Present Simple, Present Simple",
+                  "If it rains, the road gets wet."
+                ],
+                [
+                  "Будущий результат",
+                  "If + Present Simple, will + V1",
+                  "If it rains, we’ll wait."
+                ],
+                [
+                  "Возможность",
+                  "If + Present Simple, can + V1",
+                  "If the rope holds, we can reach the step."
+                ],
+                [
+                  "Инструкция",
+                  "If + Present Simple, повелительная форма",
+                  "If you hear the bell, stop."
+                ],
+                [
+                  "Будущее время",
+                  "When + Present Simple, will + V1",
+                  "When Mae arrives, I’ll call."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "If не равно when",
+            "paragraphs": [
+              "If означает «если»: событие может произойти, а может и нет. When означает «когда»: говорящий рассматривает событие как ожидаемое и уточняет момент.",
+              "Before, after, as soon as и until в придаточных времени о будущем следуют той же базовой модели: I’ll call after I get home. Если придаточная часть первая, после неё обычно ставится запятая."
+            ],
+            "examples": [
+              {
+                "en": "If I hear my name, I’ll look at your face.",
+                "ru": "Если я услышу своё имя, я посмотрю на тебя."
+              },
+              {
+                "en": "I’ll send it when Mae gets home.",
+                "ru": "Я отправлю это, когда Мэй вернётся домой."
+              },
+              {
+                "en": "Wait here until I come back.",
+                "ru": "Подожди здесь, пока я не вернусь.",
+                "explanation": "В английской части после until нет дополнительного not."
+              }
+            ]
+          },
+          {
+            "title": "Где will всё-таки возможен",
+            "paragraphs": [
+              "Правило относится к придаточному условию или времени. В прямом вопросе When will she arrive? will уместен: спрашивают о будущем времени. В I don’t know when she will arrive это косвенный вопрос, а не инструкция «когда она придёт».",
+              "В этом курсе тренируются реальные условия, а не воображаемые ситуации с would. Не добавляй will автоматически в обе половины предложения."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "If the rope will hold, we can cross.",
+            "right": "If the rope holds, we can cross.",
+            "explanation": "В реальном условии о будущем после if используется Present Simple."
+          },
+          {
+            "wrong": "I’ll call when she will get home.",
+            "right": "I’ll call when she gets home.",
+            "explanation": "Это придаточная часть времени, поэтому gets."
+          },
+          {
+            "wrong": "If it rain, we’ll wait.",
+            "right": "If it rains, we’ll wait.",
+            "explanation": "В Present Simple у it нужно -s."
+          }
+        ],
+        "recap": [
+          "Это общее правило, условие будущего или указание времени?",
+          "После if/when в такой придаточной части стоит Present Simple?",
+          "В результате выбери will, can или инструкцию по смыслу."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-071-phone",
+      "version": "1.0.0",
+      "goal": "Нэлл проверяет видимую речь и не обещает безошибочно узнавать голоса всегда.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I can wait and watch your lips before I answer.",
+              "translation": "Могу подождать и посмотреть на губы перед ответом.",
+              "response": [
+                {
+                  "text": "Good. You do not have to be quick.",
+                  "translation": "Хорошо. Быстро не обязательно."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "I will face you when I speak. If you are unsure, wait for me to turn.",
+        "translation": "Буду поворачиваться к тебе, когда говорю. Если не уверен, подожди поворота."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Буду поворачиваться к тебе, когда говорю. Если не уверен, подожди поворота.",
+        "Буду поворачиваться к тебе, когда говорю. Если не уверен, подожди поворота."
+      ],
+      "replies": [
+        {
+          "text": "I can wait and watch your lips before I answer.",
+          "translation": "Могу подождать и посмотреть на губы перед ответом."
+        }
+      ],
+      "patterns": [
+        "I can wait and watch your lips before I answer.",
+        "The sun is shining on that hill. We are under a dark cloud here.",
+        "Fog in the valley. It gets foggy before this part of the storm.",
+        "Was that thunder? I saw lightning first.",
+        "Yes. A thunderstorm beyond the ridge. We can wait at the checked place.",
+        "Is the temperature below zero? My fingers feel cold.",
+        "Above zero Celsius. Forty degrees Fahrenheit on the last report. Wet hands feel colder.",
+        "It’s going to rain harder. That dry edge will not stay dry.",
+        "Wait. I did not call you. Look at my lips.",
+        "Closed. I heard my name from that hole.",
+        "Wait until you see me speak. Lev.",
+        "Here. I can hear the difference now.",
+        "You may not next time. We walk with someone, at the pace of the slowest person."
+      ]
+    }
+  }
+}

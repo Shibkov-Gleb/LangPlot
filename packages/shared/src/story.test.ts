@@ -166,4 +166,10 @@ describe('story chronology', () => {
       finale.id,
     ]);
   });
+  it('keeps common chapters before a later course fork', () => {
+    const common = { ...timed('last-row', 1, 2), number: 50 };
+    const fork = { ...timed('episode-31f', 3, 4), number: 71 };
+    fork.state.flags['story.route-f'] = true;
+    expect(selectStoryTimeline([common, fork], fork).runs.map((r) => r.number)).toEqual([50, 71]);
+  });
 });

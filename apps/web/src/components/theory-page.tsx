@@ -7,7 +7,7 @@ import { coursePath } from '@/lib/course-paths';
 import { useStudyResource } from '@/lib/use-study-resource';
 import { GrammarArticle } from './grammar-article';
 import { StudyTopicList } from './study-topics';
-export function TheoryPage({ slug, onBack }: { slug: string; onBack?: () => void }) {
+export function TheoryPage({ slug, onBack, playId }: { slug: string; onBack?: () => void; playId?:string }) {
   const [tab, setTab] = useState<'grammar' | 'vocabulary'>('grammar');
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const {
@@ -15,7 +15,7 @@ export function TheoryPage({ slug, onBack }: { slug: string; onBack?: () => void
     error,
     errorCode,
     reload,
-  } = useStudyResource('/lessons/' + encodeURIComponent(slug) + '/theory', TheoryResponse);
+  } = useStudyResource('/lessons/' + encodeURIComponent(slug) + '/theory'+(playId?'?playId='+encodeURIComponent(playId):''), TheoryResponse);
   useEffect(() => {
     const sync = () => setTab(window.location.hash === '#vocabulary' ? 'vocabulary' : 'grammar');
     sync();
@@ -31,7 +31,7 @@ export function TheoryPage({ slug, onBack }: { slug: string; onBack?: () => void
       {!onBack && (
         <Link
           className="study-back"
-          href={lesson ? coursePath(lesson.language, lesson.level) : '/dashboard'}
+          href={lesson ? coursePath(lesson.language, lesson.level)+(lesson.archived?'/archive':'') : '/dashboard'}
         >
           <ArrowLeft size={16} /> {lesson ? 'К урокам курса' : 'Мои курсы'}
         </Link>
@@ -66,7 +66,7 @@ export function TheoryPage({ slug, onBack }: { slug: string; onBack?: () => void
             </span>
             <h1>{lesson.lessonTitle}</h1>
             <p>
-              Теория урока {lesson.number}
+              Теория урока {lesson.number}{lesson.archived&&' · Прежняя редакция'}
               {!lesson.completed && ' · Можно изучить до начала занятия'}
             </p>
             <StudyTopicList topics={lesson.topics} />
@@ -96,8 +96,7 @@ export function TheoryPage({ slug, onBack }: { slug: string; onBack?: () => void
                 {name === 'grammar' ? 'Грамматика' : 'Лексика'}
                 <b>
                   {
-                    lesson.notes.filter((n) => n.kind === (name === 'grammar' ? 'grammar' : 'word'))
-                      .length
+                    name === 'grammar' ? new Set(lesson.notes.filter(n=>n.kind==='grammar').map(n=>n.title)).size : lesson.notes.filter(n=>n.kind==='word').length
                   }
                 </b>
               </button>
@@ -111,7 +110,7 @@ export function TheoryPage({ slug, onBack }: { slug: string; onBack?: () => void
           />
           {([tab === 'grammar' ? 'grammar' : 'word'] as const).map((kind) => {
             const grammar = kind === 'grammar',
-              notes = lesson.notes.filter((n) => n.kind === kind);
+              notes = lesson.notes.filter((n) => n.kind === kind).filter((n,i,rows)=>!grammar||rows.findIndex(row=>row.title===n.title)===i);
             return (
               <section
                 className={'theory-section' + (grammar ? ' theory-grammar' : '')}
@@ -128,6 +127,7 @@ export function TheoryPage({ slug, onBack }: { slug: string; onBack?: () => void
                       <GrammarArticle
                         key={n.key}
                         note={n}
+                        language={lesson.language}
                         guide={lesson.grammarGuides.find((g) => g.key === n.key)}
                       />
                     ))}

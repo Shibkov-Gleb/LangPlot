@@ -1,0 +1,2447 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-119",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Понятный отчёт",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 119"
+  },
+  "entrySceneId": "u153-arrival",
+  "resources": [
+    {
+      "id": "setting-153",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-3b0ca0970e398c0aa11af39d",
+      "path": "assets/voices/es-a2-gemini/effffcea1c93c7f90fa60716.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-de4d18956bc56c9e46955f95",
+      "path": "assets/voices/es-a2-gemini/1de1d34cfee45d6bce6fd599.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-6c5d80260df637afdb08c302",
+      "path": "assets/voices/es-a2-gemini/f2285ee5c04fba7646f47a21.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c2e4b8847cecaabcd1296123",
+      "path": "assets/voices/es-a2-gemini/d6cadb8007f6c4471e014596.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-fbc1b186a46fa2e6d804d14f",
+      "path": "assets/voices/es-a2-gemini/0aa8a69756c1975256e39ea6.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g36",
+      "description": "Согласование и связность: y/e, o/u, порядок"
+    },
+    {
+      "id": "es.a2.v40.01",
+      "description": "la causa"
+    },
+    {
+      "id": "es.a2.v40.02",
+      "description": "la consecuencia"
+    },
+    {
+      "id": "es.a2.v40.03",
+      "description": "el motivo"
+    },
+    {
+      "id": "es.a2.v40.04",
+      "description": "la situación"
+    },
+    {
+      "id": "es.a2.v40.05",
+      "description": "la diferencia"
+    },
+    {
+      "id": "es.a2.v40.06",
+      "description": "la ventaja"
+    },
+    {
+      "id": "es.a2.v40.07",
+      "description": "el inconveniente"
+    },
+    {
+      "id": "es.a2.v40.08",
+      "description": "la posibilidad"
+    },
+    {
+      "id": "es.a2.v40.09",
+      "description": "la necesidad"
+    },
+    {
+      "id": "es.a2.g36-qb264f60c",
+      "description": "Согласование и связность: y/e, o/u, порядок"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u153-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Инес читает отчёт вслух и останавливается на местоимении «она». В предыдущей строке названы и Лусия, и сотрудница коллекции. Никита заменяет местоимение именем: связность нужна, чтобы чужая вина не перепрыгнула на другого человека.",
+      "resourceId": "setting-153",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u153-next-arrival",
+          "label": "Далее",
+          "target": "u153-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u153-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-153",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u153-memory-known-0",
+          "label": "Продолжить",
+          "target": "u153-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-152",
+            "equals": true
+          }
+        },
+        {
+          "id": "u153-memory-known-1",
+          "label": "Продолжить",
+          "target": "u153-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-152",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u153-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-153",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u153-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u153-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-152",
+            "equals": true
+          }
+        },
+        {
+          "id": "u153-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u153-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-152",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u153-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero leerlo otra vez.».",
+      "resourceId": "setting-153",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u153-next-memory-a",
+          "label": "Далее",
+          "target": "u153-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u153-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Prefiero salir un momento.».",
+      "resourceId": "setting-153",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u153-next-memory-b",
+          "label": "Далее",
+          "target": "u153-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u153-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-153",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u153-next-memory-neutral",
+          "label": "Далее",
+          "target": "u153-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u153-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Lucía cambió la etiqueta.",
+      "resourceId": "setting-153",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u153-next-artifact",
+          "label": "Далее",
+          "target": "practice-153-es-a2-v40-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-3b0ca0970e398c0aa11af39d"
+    },
+    {
+      "id": "u153-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Неясное местоимение может приписать действие другому человеку.",
+      "resourceId": "setting-153",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u153-next-meaning-check",
+          "label": "Далее",
+          "target": "u153-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u153-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-153",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u153-decision-0",
+          "label": "Escribo «Lucía».",
+          "target": "u153-answer-0",
+          "setFlags": {
+            "es.a2.choice-153": true
+          },
+          "journalEntry": "Ошибочное прочтение устранено."
+        },
+        {
+          "id": "u153-decision-1",
+          "label": "Quiero separar las dos frases.",
+          "target": "u153-answer-1",
+          "setFlags": {
+            "es.a2.choice-153": false
+          },
+          "journalEntry": "Оба участника получают собственные действия."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u153-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ahora está claro.",
+      "resourceId": "setting-153",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u153-next-answer-0",
+          "label": "Далее",
+          "target": "u153-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-de4d18956bc56c9e46955f95"
+    },
+    {
+      "id": "u153-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Ошибочное прочтение устранено.",
+      "resourceId": "setting-153",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u153-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u153-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mejor.",
+      "resourceId": "setting-153",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u153-next-answer-1",
+          "label": "Далее",
+          "target": "u153-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-6c5d80260df637afdb08c302"
+    },
+    {
+      "id": "u153-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Оба участника получают собственные действия.",
+      "resourceId": "setting-153",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u153-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u153-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Quién es «ella» aquí?",
+      "speakerId": "ines",
+      "resourceId": "setting-153",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес читает отчёт и останавливается.",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-c2e4b8847cecaabcd1296123"
+    },
+    {
+      "id": "u153-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Lucía.",
+      "speakerId": "nikita",
+      "resourceId": "setting-153",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita",
+      "voiceId": "voice-fbc1b186a46fa2e6d804d14f"
+    },
+    {
+      "id": "u153-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces escribe su nombre. La causa de la confusión es el pronombre.",
+      "speakerId": "ines",
+      "resourceId": "setting-153",
+      "marks": [
+        {
+          "text": "La causa",
+          "note": "es.a2.v40.01"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.01"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u153-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, la consecuencia de un pronombre claro es menos error.",
+      "speakerId": "nikita",
+      "resourceId": "setting-153",
+      "marks": [
+        {
+          "text": "la consecuencia",
+          "note": "es.a2.v40.02"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.02"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u153-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "El motivo de mi pregunta es simple: no quiero acusar a otra persona.",
+      "speakerId": "ines",
+      "resourceId": "setting-153",
+      "marks": [
+        {
+          "text": "El motivo",
+          "note": "es.a2.v40.03"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.03"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u153-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La situación es delicada. Mejor escribir: «Lucía cambió la etiqueta».",
+      "speakerId": "nikita",
+      "resourceId": "setting-153",
+      "marks": [
+        {
+          "text": "La situación",
+          "note": "es.a2.v40.04"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.04"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u153-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Así se ve la diferencia entre las dos empleadas.",
+      "speakerId": "ines",
+      "resourceId": "setting-153",
+      "marks": [
+        {
+          "text": "la diferencia",
+          "note": "es.a2.v40.05"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u153-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La ventaja es que el nombre no se pierde. El inconveniente es que suena directo.",
+      "speakerId": "nikita",
+      "resourceId": "setting-153",
+      "marks": [
+        {
+          "text": "La ventaja",
+          "note": "es.a2.v40.06"
+        },
+        {
+          "text": "El inconveniente",
+          "note": "es.a2.v40.07"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.06",
+        "es.a2.v40.07"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u153-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Prefiero directo. ¿Hay posibilidad de que alguien más tocara la etiqueta?",
+      "speakerId": "ines",
+      "resourceId": "setting-153",
+      "marks": [
+        {
+          "text": "posibilidad",
+          "note": "es.a2.v40.08"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.08"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u153-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No lo sé. Pero hay necesidad de ser claros: el informe debe decir quién.",
+      "speakerId": "nikita",
+      "resourceId": "setting-153",
+      "marks": [
+        {
+          "text": "necesidad",
+          "note": "es.a2.v40.09"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u153-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien. Corrijo la frase y leo de nuevo.",
+      "speakerId": "ines",
+      "resourceId": "setting-153",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u153-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mejor. Y si hay siete u ocho cajas, también lo anotamos.",
+      "speakerId": "nikita",
+      "resourceId": "setting-153",
+      "marks": [
+        {
+          "text": "u ocho",
+          "note": "es.a2.g36"
+        }
+      ],
+      "introduces": [
+        "es.a2.g36"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u153-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, pero primero el nombre. La causa de todo está en la etiqueta.",
+      "speakerId": "ines",
+      "resourceId": "setting-153",
+      "marks": [
+        {
+          "text": "La causa",
+          "note": "es.a2.v40.01"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u153-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "De acuerdo. Escribo «Lucía» y no «ella».",
+      "speakerId": "nikita",
+      "resourceId": "setting-153",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u153-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entonces escribe su nombre. ____ de la confusión es el pronombre.",
+      "resourceId": "setting-153",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.01"
+      ],
+      "support": {
+        "model": "Entonces escribe su nombre. La causa de la confusión es el pronombre.",
+        "translation": "Тогда напиши её имя. Причина путаницы — местоимение.",
+        "explanation": "причина возникновения"
+      },
+      "id": "practice-153-es-a2-v40-01-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.01",
+        "correct": "option-0",
+        "feedback": "причина возникновения",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "El motivo",
+          "target": "practice-153-es-a2-v40-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entonces escribe su nombre. ____ de la confusión es el pronombre.",
+      "resourceId": "setting-153",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.01"
+      ],
+      "support": {
+        "model": "Entonces escribe su nombre. La causa de la confusión es el pronombre.",
+        "translation": "Тогда напиши её имя. Причина путаницы — местоимение.",
+        "explanation": "причина возникновения"
+      },
+      "id": "practice-153-es-a2-v40-01-recall",
+      "caption": "Восстановите выражение: «причина возникновения»",
+      "exercise": {
+        "skill": "es.a2.v40.01",
+        "correct": "option-0",
+        "feedback": "причина возникновения",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "El motivo",
+          "target": "practice-153-es-a2-v40-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, ____ de un pronombre claro es menos error.",
+      "resourceId": "setting-153",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.02"
+      ],
+      "support": {
+        "model": "Sí, la consecuencia de un pronombre claro es menos error.",
+        "translation": "Да, последствие ясного местоимения — меньше ошибок.",
+        "explanation": "последствие"
+      },
+      "id": "practice-153-es-a2-v40-02-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.02",
+        "correct": "option-0",
+        "feedback": "последствие",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "El motivo",
+          "target": "practice-153-es-a2-v40-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, ____ de un pronombre claro es menos error.",
+      "resourceId": "setting-153",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.02"
+      ],
+      "support": {
+        "model": "Sí, la consecuencia de un pronombre claro es menos error.",
+        "translation": "Да, последствие ясного местоимения — меньше ошибок.",
+        "explanation": "последствие"
+      },
+      "id": "practice-153-es-a2-v40-02-recall",
+      "caption": "Восстановите выражение: «последствие»",
+      "exercise": {
+        "skill": "es.a2.v40.02",
+        "correct": "option-0",
+        "feedback": "последствие",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "El motivo",
+          "target": "practice-153-es-a2-v40-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ de mi pregunta es simple: no quiero acusar a otra persona.",
+      "resourceId": "setting-153",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.03"
+      ],
+      "support": {
+        "model": "El motivo de mi pregunta es simple: no quiero acusar a otra persona.",
+        "translation": "Мотив моего вопроса прост: я не хочу обвинять другого человека.",
+        "explanation": "причина; мотив"
+      },
+      "id": "practice-153-es-a2-v40-03-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.03",
+        "correct": "option-0",
+        "feedback": "причина; мотив",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "El motivo",
+          "target": "practice-153-es-a2-v40-04-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ de mi pregunta es simple: no quiero acusar a otra persona.",
+      "resourceId": "setting-153",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.03"
+      ],
+      "support": {
+        "model": "El motivo de mi pregunta es simple: no quiero acusar a otra persona.",
+        "translation": "Мотив моего вопроса прост: я не хочу обвинять другого человека.",
+        "explanation": "причина; мотив"
+      },
+      "id": "practice-153-es-a2-v40-03-recall",
+      "caption": "Восстановите выражение: «причина; мотив»",
+      "exercise": {
+        "skill": "es.a2.v40.03",
+        "correct": "option-0",
+        "feedback": "причина; мотив",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "El motivo",
+          "target": "practice-153-es-a2-v40-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-03-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ es delicada. Mejor escribir: «Lucía cambió la etiqueta».",
+      "resourceId": "setting-153",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.04"
+      ],
+      "support": {
+        "model": "La situación es delicada. Mejor escribir: «Lucía cambió la etiqueta».",
+        "translation": "Ситуация деликатная. Лучше написать: «Лусия поменяла этикетку».",
+        "explanation": "ситуация"
+      },
+      "id": "practice-153-es-a2-v40-04-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.04",
+        "correct": "option-0",
+        "feedback": "ситуация",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "La situación",
+          "target": "practice-153-es-a2-v40-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-04-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ es delicada. Mejor escribir: «Lucía cambió la etiqueta».",
+      "resourceId": "setting-153",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.04"
+      ],
+      "support": {
+        "model": "La situación es delicada. Mejor escribir: «Lucía cambió la etiqueta».",
+        "translation": "Ситуация деликатная. Лучше написать: «Лусия поменяла этикетку».",
+        "explanation": "ситуация"
+      },
+      "id": "practice-153-es-a2-v40-04-recall",
+      "caption": "Восстановите выражение: «ситуация»",
+      "exercise": {
+        "skill": "es.a2.v40.04",
+        "correct": "option-0",
+        "feedback": "ситуация",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "La situación",
+          "target": "practice-153-es-a2-v40-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Así se ve ____ entre las dos empleadas.",
+      "resourceId": "setting-153",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.05"
+      ],
+      "support": {
+        "model": "Así se ve la diferencia entre las dos empleadas.",
+        "translation": "Так видна разница между двумя сотрудницами.",
+        "explanation": "различие"
+      },
+      "id": "practice-153-es-a2-v40-05-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.05",
+        "correct": "option-0",
+        "feedback": "различие",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "la diferencia",
+          "target": "practice-153-es-a2-v40-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-05-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Así se ve ____ entre las dos empleadas.",
+      "resourceId": "setting-153",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.05"
+      ],
+      "support": {
+        "model": "Así se ve la diferencia entre las dos empleadas.",
+        "translation": "Так видна разница между двумя сотрудницами.",
+        "explanation": "различие"
+      },
+      "id": "practice-153-es-a2-v40-05-recall",
+      "caption": "Восстановите выражение: «различие»",
+      "exercise": {
+        "skill": "es.a2.v40.05",
+        "correct": "option-0",
+        "feedback": "различие",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "la diferencia",
+          "target": "practice-153-es-a2-v40-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ es que el nombre no se pierde. El inconveniente es que suena directo.",
+      "resourceId": "setting-153",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.06"
+      ],
+      "support": {
+        "model": "La ventaja es que el nombre no se pierde. El inconveniente es que suena directo.",
+        "translation": "Преимущество в том, что имя не теряется. Недостаток — звучит прямо.",
+        "explanation": "преимущество"
+      },
+      "id": "practice-153-es-a2-v40-06-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.06",
+        "correct": "option-0",
+        "feedback": "преимущество",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "La ventaja",
+          "target": "practice-153-es-a2-v40-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-06-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ es que el nombre no se pierde. El inconveniente es que suena directo.",
+      "resourceId": "setting-153",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.06"
+      ],
+      "support": {
+        "model": "La ventaja es que el nombre no se pierde. El inconveniente es que suena directo.",
+        "translation": "Преимущество в том, что имя не теряется. Недостаток — звучит прямо.",
+        "explanation": "преимущество"
+      },
+      "id": "practice-153-es-a2-v40-06-recall",
+      "caption": "Восстановите выражение: «преимущество»",
+      "exercise": {
+        "skill": "es.a2.v40.06",
+        "correct": "option-0",
+        "feedback": "преимущество",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "La ventaja",
+          "target": "practice-153-es-a2-v40-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "La ventaja es que el nombre no se pierde. ____ es que suena directo.",
+      "resourceId": "setting-153",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.07"
+      ],
+      "support": {
+        "model": "La ventaja es que el nombre no se pierde. El inconveniente es que suena directo.",
+        "translation": "Преимущество в том, что имя не теряется. Недостаток — звучит прямо.",
+        "explanation": "неудобство; недостаток"
+      },
+      "id": "practice-153-es-a2-v40-07-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.07",
+        "correct": "option-0",
+        "feedback": "неудобство; недостаток",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "El inconveniente",
+          "target": "practice-153-es-a2-v40-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-07-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "La ventaja es que el nombre no se pierde. ____ es que suena directo.",
+      "resourceId": "setting-153",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.07"
+      ],
+      "support": {
+        "model": "La ventaja es que el nombre no se pierde. El inconveniente es que suena directo.",
+        "translation": "Преимущество в том, что имя не теряется. Недостаток — звучит прямо.",
+        "explanation": "неудобство; недостаток"
+      },
+      "id": "practice-153-es-a2-v40-07-recall",
+      "caption": "Восстановите выражение: «неудобство; недостаток»",
+      "exercise": {
+        "skill": "es.a2.v40.07",
+        "correct": "option-0",
+        "feedback": "неудобство; недостаток",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "El inconveniente",
+          "target": "practice-153-es-a2-v40-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Prefiero directo. ¿Hay ____ de que alguien más tocara la etiqueta?",
+      "resourceId": "setting-153",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.08"
+      ],
+      "support": {
+        "model": "Prefiero directo. ¿Hay posibilidad de que alguien más tocara la etiqueta?",
+        "translation": "Я предпочитаю прямо. Есть возможность, что кто-то ещё трогал этикетку?",
+        "explanation": "возможность"
+      },
+      "id": "practice-153-es-a2-v40-08-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.08",
+        "correct": "option-0",
+        "feedback": "возможность",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "posibilidad",
+          "target": "practice-153-es-a2-v40-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Prefiero directo. ¿Hay ____ de que alguien más tocara la etiqueta?",
+      "resourceId": "setting-153",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.08"
+      ],
+      "support": {
+        "model": "Prefiero directo. ¿Hay posibilidad de que alguien más tocara la etiqueta?",
+        "translation": "Я предпочитаю прямо. Есть возможность, что кто-то ещё трогал этикетку?",
+        "explanation": "возможность"
+      },
+      "id": "practice-153-es-a2-v40-08-recall",
+      "caption": "Восстановите выражение: «возможность»",
+      "exercise": {
+        "skill": "es.a2.v40.08",
+        "correct": "option-0",
+        "feedback": "возможность",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "posibilidad",
+          "target": "practice-153-es-a2-v40-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No lo sé. Pero hay ____ de ser claros: el informe debe decir quién.",
+      "resourceId": "setting-153",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.09"
+      ],
+      "support": {
+        "model": "No lo sé. Pero hay necesidad de ser claros: el informe debe decir quién.",
+        "translation": "Я не знаю. Но есть необходимость быть ясными: в отчёте должно быть сказано, кто.",
+        "explanation": "необходимость"
+      },
+      "id": "practice-153-es-a2-v40-09-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.09",
+        "correct": "option-0",
+        "feedback": "необходимость",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "necesidad",
+          "target": "practice-153-es-a2-g36-qb264f60c-example",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No lo sé. Pero hay ____ de ser claros: el informe debe decir quién.",
+      "resourceId": "setting-153",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.09"
+      ],
+      "support": {
+        "model": "No lo sé. Pero hay necesidad de ser claros: el informe debe decir quién.",
+        "translation": "Я не знаю. Но есть необходимость быть ясными: в отчёте должно быть сказано, кто.",
+        "explanation": "необходимость"
+      },
+      "id": "practice-153-es-a2-v40-09-recall",
+      "caption": "Восстановите выражение: «необходимость»",
+      "exercise": {
+        "skill": "es.a2.v40.09",
+        "correct": "option-0",
+        "feedback": "необходимость",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La causa",
+          "target": "practice-153-es-a2-v40-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la consecuencia",
+          "target": "practice-153-es-a2-v40-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "necesidad",
+          "target": "practice-153-es-a2-g36-qb264f60c-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "practice-153-es-a2-g36-qb264f60c-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Hay siete u ocho cajas.",
+      "caption": "Следите за родом, числом и понятным адресатом местоимения. Y превращается в e перед звуком i: padre e hijo, но agua y hielo. O → u перед звуком o: siete u ocho. Сначала называйте предмет, затем заменяйте местоимением; порядок событий поддерживайте связками.",
+      "resourceId": "setting-153",
+      "marks": [
+        {
+          "text": "Hay siete u ocho cajas.",
+          "note": "es.a2.g36"
+        }
+      ],
+      "introduces": [
+        "es.a2.g36-qb264f60c",
+        "es.a2.g36"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-153-es-a2-v40-01-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Семь или восемь",
+      "resourceId": "setting-153",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g36-qb264f60c"
+      ],
+      "support": {
+        "model": "Hay siete u ocho cajas.",
+        "translation": "Есть семь или восемь коробок.",
+        "explanation": "Следите за родом, числом и понятным адресатом местоимения. Y превращается в e перед звуком i: padre e hijo, но agua y hielo. O → u перед звуком o: siete u ocho. Сначала называйте предмет, затем заменяйте местоимением; порядок событий поддерживайте связками."
+      },
+      "id": "practice-153-es-a2-g36-qb264f60c-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g36-qb264f60c",
+        "correct": "option-1",
+        "feedback": "Следите за родом, числом и понятным адресатом местоимения. Y превращается в e перед звуком i: padre e hijo, но agua y hielo. O → u перед звуком o: siete u ocho. Сначала называйте предмет, затем заменяйте местоимением; порядок событий поддерживайте связками.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g36-qb264f60c"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "siete y ocho o",
+          "target": "practice-153-es-a2-g36-qb264f60c-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "siete o ocho",
+          "target": "practice-153-es-a2-g36-qb264f60c-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "siete u ocho",
+          "target": "u153-meaning-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-153",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Инес письменное подтверждение (сообщение), что в отчёте она заменила местоимение «она» на имя «Лусия».",
+      "resourceId": "setting-153",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-153",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g36",
+        "kind": "grammar",
+        "title": "Согласование и связность: y/e, o/u, порядок",
+        "meaning": "Следите за родом, числом и понятным адресатом местоимения. Y превращается в e перед звуком i: padre e hijo, но agua y hielo. O → u перед звуком o: siete u ocho. Сначала называйте предмет, затем заменяйте местоимением; порядок событий поддерживайте связками.",
+        "example": "Hay siete u ocho cajas."
+      },
+      {
+        "key": "es.a2.v40.01",
+        "kind": "word",
+        "title": "la causa",
+        "meaning": "причина возникновения",
+        "example": "Entonces escribe su nombre. La causa de la confusión es el pronombre."
+      },
+      {
+        "key": "es.a2.v40.02",
+        "kind": "word",
+        "title": "la consecuencia",
+        "meaning": "последствие",
+        "example": "Sí, la consecuencia de un pronombre claro es menos error."
+      },
+      {
+        "key": "es.a2.v40.03",
+        "kind": "word",
+        "title": "el motivo",
+        "meaning": "причина; мотив",
+        "example": "El motivo de mi pregunta es simple: no quiero acusar a otra persona."
+      },
+      {
+        "key": "es.a2.v40.04",
+        "kind": "word",
+        "title": "la situación",
+        "meaning": "ситуация",
+        "example": "La situación es delicada. Mejor escribir: «Lucía cambió la etiqueta»."
+      },
+      {
+        "key": "es.a2.v40.05",
+        "kind": "word",
+        "title": "la diferencia",
+        "meaning": "различие",
+        "example": "Así se ve la diferencia entre las dos empleadas."
+      },
+      {
+        "key": "es.a2.v40.06",
+        "kind": "word",
+        "title": "la ventaja",
+        "meaning": "преимущество",
+        "example": "La ventaja es que el nombre no se pierde. El inconveniente es que suena directo."
+      },
+      {
+        "key": "es.a2.v40.07",
+        "kind": "word",
+        "title": "el inconveniente",
+        "meaning": "неудобство; недостаток",
+        "example": "La ventaja es que el nombre no se pierde. El inconveniente es que suena directo."
+      },
+      {
+        "key": "es.a2.v40.08",
+        "kind": "word",
+        "title": "la posibilidad",
+        "meaning": "возможность",
+        "example": "Prefiero directo. ¿Hay posibilidad de que alguien más tocara la etiqueta?"
+      },
+      {
+        "key": "es.a2.v40.09",
+        "kind": "word",
+        "title": "la necesidad",
+        "meaning": "необходимость",
+        "example": "No lo sé. Pero hay necesidad de ser claros: el informe debe decir quién."
+      },
+      {
+        "key": "es.a2.g36-qb264f60c",
+        "kind": "grammar",
+        "title": "Согласование и связность: y/e, o/u, порядок",
+        "meaning": "Следите за родом, числом и понятным адресатом местоимения. Y превращается в e перед звуком i: padre e hijo, но agua y hielo. O → u перед звуком o: siete u ocho. Сначала называйте предмет, затем заменяйте местоимением; порядок событий поддерживайте связками.",
+        "example": "Hay siete u ocho cajas."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-153",
+    "openings": [
+      "Nikita, ¿puedes confirmar por escrito que en el informe escribiste «Lucía» y no «ella»?",
+      "Nikita, ¿puedes confirmar por escrito que en el informe escribiste «Lucía» y no «ella»?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Понятный отчёт. Запись: Lucía cambió la etiqueta.. Подтверждённый ответ: Неясное местоимение может приписать действие другому человеку.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Инес письменное подтверждение (сообщение), что в отчёте она заменила местоимение «она» на имя «Лусия».",
+    "reply": "Perfecto. Gracias por confirmarlo.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "es.a2.choice-112",
+      "es.a2.choice-113",
+      "es.a2.choice-114",
+      "es.a2.choice-115",
+      "es.a2.choice-116",
+      "es.a2.choice-117",
+      "es.a2.choice-118",
+      "es.a2.choice-119",
+      "es.a2.choice-120",
+      "es.a2.choice-121",
+      "es.a2.choice-122",
+      "es.a2.choice-123",
+      "es.a2.choice-124",
+      "es.a2.choice-125",
+      "es.a2.choice-126",
+      "es.a2.choice-127",
+      "es.a2.choice-128",
+      "es.a2.choice-129",
+      "es.a2.choice-130",
+      "es.a2.choice-131",
+      "es.a2.choice-132",
+      "es.a2.choice-133",
+      "es.a2.choice-134",
+      "es.a2.choice-135",
+      "es.a2.choice-136",
+      "es.a2.choice-137",
+      "es.a2.choice-138",
+      "es.a2.choice-139",
+      "es.a2.choice-140",
+      "es.a2.choice-141",
+      "es.a2.choice-142",
+      "es.a2.choice-143",
+      "es.a2.choice-144",
+      "es.a2.choice-145",
+      "es.a2.choice-146",
+      "es.a2.choice-147",
+      "es.a2.choice-148",
+      "es.a2.choice-149",
+      "es.a2.choice-150",
+      "es.a2.choice-151",
+      "es.a2.choice-152",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-153",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v40.01",
+        "prompt": "Entonces escribe su nombre. ____ de la confusión es el pronombre.",
+        "answer": "La causa",
+        "wrong": [
+          "la consecuencia",
+          "El motivo"
+        ],
+        "feedback": "причина возникновения",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.02",
+        "prompt": "Sí, ____ de un pronombre claro es menos error.",
+        "answer": "la consecuencia",
+        "wrong": [
+          "La causa",
+          "El motivo"
+        ],
+        "feedback": "последствие",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.03",
+        "prompt": "____ de mi pregunta es simple: no quiero acusar a otra persona.",
+        "answer": "El motivo",
+        "wrong": [
+          "La causa",
+          "la consecuencia"
+        ],
+        "feedback": "причина; мотив",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.04",
+        "prompt": "____ es delicada. Mejor escribir: «Lucía cambió la etiqueta».",
+        "answer": "La situación",
+        "wrong": [
+          "La causa",
+          "la consecuencia"
+        ],
+        "feedback": "ситуация",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.05",
+        "prompt": "Así se ve ____ entre las dos empleadas.",
+        "answer": "la diferencia",
+        "wrong": [
+          "la consecuencia",
+          "La causa"
+        ],
+        "feedback": "различие",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.06",
+        "prompt": "____ es que el nombre no se pierde. El inconveniente es que suena directo.",
+        "answer": "La ventaja",
+        "wrong": [
+          "la consecuencia",
+          "La causa"
+        ],
+        "feedback": "преимущество",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.07",
+        "prompt": "La ventaja es que el nombre no se pierde. ____ es que suena directo.",
+        "answer": "El inconveniente",
+        "wrong": [
+          "La causa",
+          "la consecuencia"
+        ],
+        "feedback": "неудобство; недостаток",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.08",
+        "prompt": "Prefiero directo. ¿Hay ____ de que alguien más tocara la etiqueta?",
+        "answer": "posibilidad",
+        "wrong": [
+          "La causa",
+          "la consecuencia"
+        ],
+        "feedback": "возможность",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.09",
+        "prompt": "No lo sé. Pero hay ____ de ser claros: el informe debe decir quién.",
+        "answer": "necesidad",
+        "wrong": [
+          "La causa",
+          "la consecuencia"
+        ],
+        "feedback": "необходимость",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g36-qb264f60c",
+        "prompt": "Семь или восемь\n____",
+        "answer": "siete u ocho",
+        "wrong": [
+          "siete y ocho o",
+          "siete o ocho"
+        ],
+        "feedback": "Следите за родом, числом и понятным адресатом местоимения. Y превращается в e перед звуком i: padre e hijo, но agua y hielo. O → u перед звуком o: siete u ocho. Сначала называйте предмет, затем заменяйте местоимением; порядок событий поддерживайте связками.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 119 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g36",
+        "title": "Согласование и связность: союзы y/e, o/u и порядок слов",
+        "overview": "Правильное использование союзов y (и), o (или) и их вариантов e, u помогает избежать фонетических ошибок и сделать речь более связной. Также важно следить за согласованием рода и числа, понятностью местоимений и логическим порядком событий.",
+        "sections": [
+          {
+            "title": "Союз y и его вариант e",
+            "paragraphs": [
+              "Союз y (и) заменяется на e перед словами, начинающимися со звука [i] (буква i или hi, кроме случаев, когда за ними следует другой гласный). Например: padre e hijo (отец и сын), pero agua y hielo (вода и лёд), так как в hielo звук [й] перед [i].",
+              "Это правило фонетическое: чтобы избежать слияния одинаковых звуков. В остальных случаях используется y."
+            ],
+            "examples": [
+              {
+                "en": "Inés e Isabel tienen los papeles.",
+                "ru": "Инес и Изабель имеют документы.",
+                "explanation": "Isabel начинается со звука [i], поэтому y → e."
+              },
+              {
+                "en": "Compré pan y leche.",
+                "ru": "Я купил хлеб и молоко.",
+                "explanation": "Leche начинается с [l], поэтому используется y."
+              },
+              {
+                "en": "Padre e hijo fueron al parque.",
+                "ru": "Отец и сын пошли в парк.",
+                "explanation": "Hijo начинается со звука [i], поэтому e."
+              },
+              {
+                "en": "Agua y hielo.",
+                "ru": "Вода и лёд.",
+                "explanation": "Hielo начинается со звука [й], а не [i], поэтому y сохраняется."
+              }
+            ]
+          },
+          {
+            "title": "Союз o и его вариант u",
+            "paragraphs": [
+              "Союз o (или) заменяется на u перед словами, начинающимися со звука [o] (буква o или ho). Например: siete u ocho (семь или восемь), mujer u hombre (женщина или мужчина).",
+              "Это также фонетическое изменение для благозвучия. В остальных случаях используется o."
+            ],
+            "examples": [
+              {
+                "en": "Hay siete u ocho cajas.",
+                "ru": "Есть семь или восемь коробок.",
+                "explanation": "Ocho начинается со звука [o], поэтому o → u."
+              },
+              {
+                "en": "¿Prefieres té o café?",
+                "ru": "Ты предпочитаешь чай или кофе?",
+                "explanation": "Café начинается с [k], поэтому o."
+              },
+              {
+                "en": "Puedes elegir mujer u hombre.",
+                "ru": "Ты можешь выбрать женщину или мужчину.",
+                "explanation": "Hombre начинается со звука [o], поэтому u."
+              }
+            ]
+          },
+          {
+            "title": "Согласование рода и числа, порядок слов и местоимения",
+            "paragraphs": [
+              "В испанском прилагательные согласуются с существительными в роде и числе: casas blancas, coche nuevo. Артикли и местоимения также согласуются. Следите за тем, чтобы местоимение заменяло уже названный предмет и было понятно, к чему оно относится.",
+              "Порядок событий обычно передаётся связками: primero, luego, después, finalmente. В простых предложениях подлежащее может опускаться, но глагол должен согласовываться с подразумеваемым лицом."
+            ],
+            "examples": [
+              {
+                "en": "Compré dos camisas blancas.",
+                "ru": "Я купил две белые рубашки.",
+                "explanation": "Blancas согласуется с camisas (женский род, множественное число)."
+              },
+              {
+                "en": "El niño come y luego juega.",
+                "ru": "Мальчик ест, а затем играет.",
+                "explanation": "Luego указывает на последовательность действий."
+              },
+              {
+                "en": "María tiene un perro. Lo pasea cada día.",
+                "ru": "У Марии есть собака. Она гуляет с ней каждый день.",
+                "explanation": "Lo заменяет perro (мужской род, единственное число)."
+              },
+              {
+                "en": "Primero estudio, después ceno.",
+                "ru": "Сначала я учусь, потом ужинаю.",
+                "explanation": "Primero и después задают порядок."
+              }
+            ]
+          },
+          {
+            "title": "Отрицание и вопрос в связных конструкциях",
+            "paragraphs": [
+              "Отрицание ставится перед глаголом и не влияет на союзы y/e, o/u. В вопросах союзы сохраняют свои формы. Например: ¿Quieres té o café? No, no quiero ni té ni café (ни... ни).",
+              "Для отрицания с союзами используется ni... ni (ни... ни), которая заменяет y/o в отрицательных предложениях: No compro pan ni leche."
+            ],
+            "examples": [
+              {
+                "en": "No hay siete u ocho, hay seis.",
+                "ru": "Нет семи или восьми, есть шесть.",
+                "explanation": "Отрицание не меняет u перед ocho."
+              },
+              {
+                "en": "¿Vienes con Inés e Isabel?",
+                "ru": "Ты идёшь с Инес и Изабель?",
+                "explanation": "Вопрос не влияет на e перед Isabel."
+              },
+              {
+                "en": "No quiero ni café ni té.",
+                "ru": "Я не хочу ни кофе, ни чая.",
+                "explanation": "Ni... ni заменяет o в отрицании."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Siete o ocho.",
+            "right": "Siete u ocho.",
+            "explanation": "Перед словом, начинающимся со звука [o], союз o заменяется на u."
+          },
+          {
+            "wrong": "Padre y hijo.",
+            "right": "Padre e hijo.",
+            "explanation": "Перед словом, начинающимся со звука [i], союз y заменяется на e."
+          }
+        ],
+        "recap": [
+          "Союз y заменяется на e перед звуком [i] (например, e hijo), кроме случаев с йотированным звуком (y hielo).",
+          "Союз o заменяется на u перед звуком [o] (например, u ocho).",
+          "Прилагательные и местоимения согласуются в роде и числе с существительными.",
+          "Для последовательности используйте primero, luego, después; в отрицании с союзами – ni... ni."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Nikita, ¿puedes confirmar por escrito que en el informe escribiste «Lucía» y no «ella»?",
+        "translation": "Никита, можешь письменно подтвердить, что в отчёте ты написал «Лусия», а не «она»?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-119-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Инес письменное подтверждение (сообщение), что в отчёте она заменила местоимение «она» на имя «Лусия».",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, escribí «Lucía cambió la etiqueta». Así no hay confusión.",
+              "translation": "Да, я написал «Лусия поменяла этикетку». Так нет путаницы.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Perfecto. Gracias por confirmarlo.",
+                  "translation": "Отлично. Спасибо, что подтвердил."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Claro. La frase es: «Lucía cambió la etiqueta». Sin pronombre.",
+              "translation": "Конечно. Фраза такая: «Лусия поменяла этикетку». Без местоимения.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Bien. Ahora está claro.",
+                  "translation": "Хорошо. Теперь ясно."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, hasta luego.",
+              "translation": "Спасибо, до встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, hasta luego.",
+                  "translation": "Спасибо, до встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Никита, можешь письменно подтвердить, что в отчёте ты написал «Лусия», а не «она»?",
+        "Никита, можешь письменно подтвердить, что в отчёте ты написал «Лусия», а не «она»?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, escribí «Lucía cambió la etiqueta». Así no hay confusión.",
+          "translation": "Да, я написал «Лусия поменяла этикетку». Так нет путаницы."
+        },
+        {
+          "text": "Claro. La frase es: «Lucía cambió la etiqueta». Sin pronombre.",
+          "translation": "Конечно. Фраза такая: «Лусия поменяла этикетку». Без местоимения."
+        }
+      ],
+      "patterns": [
+        "Sí, escribí «Lucía cambió la etiqueta». Así no hay confusión.",
+        "Claro. La frase es: «Lucía cambió la etiqueta». Sin pronombre.",
+        "¿Quién es «ella» aquí?",
+        "Lucía.",
+        "Entonces escribe su nombre. La causa de la confusión es el pronombre.",
+        "Sí, la consecuencia de un pronombre claro es menos error.",
+        "El motivo de mi pregunta es simple: no quiero acusar a otra persona.",
+        "La situación es delicada. Mejor escribir: «Lucía cambió la etiqueta».",
+        "Así se ve la diferencia entre las dos empleadas.",
+        "La ventaja es que el nombre no se pierde. El inconveniente es que suena directo.",
+        "Prefiero directo. ¿Hay posibilidad de que alguien más tocara la etiqueta?",
+        "No lo sé. Pero hay necesidad de ser claros: el informe debe decir quién.",
+        "Bien. Corrijo la frase y leo de nuevo.",
+        "Mejor. Y si hay siete u ocho cajas, también lo anotamos.",
+        "Sí, pero primero el nombre. La causa de todo está en la etiqueta.",
+        "De acuerdo. Escribo «Lucía» y no «ella»."
+      ]
+    }
+  }
+}

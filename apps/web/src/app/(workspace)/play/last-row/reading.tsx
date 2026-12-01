@@ -65,10 +65,14 @@ export function NoteCard({
   note,
   related = [],
   close,
+  language = 'en',
+  onMore,
 }: {
   note: LessonNote;
   related?: LessonNote[];
   close: () => void;
+  language?: string;
+  onMore?: (note: LessonNote) => void;
 }) {
   const dismiss = useRef<HTMLButtonElement>(null);
   const [selected, setSelected] = useState(note.key);
@@ -117,17 +121,24 @@ export function NoteCard({
           ))}
         </div>
       )}
-      <strong lang={active.kind === 'grammar' ? 'ru' : 'en'}>{active.title}</strong>
+      <strong lang={active.kind === 'grammar' ? 'ru' : language}>{active.title}</strong>
       <p>{active.meaning}</p>
       {active.example && (
-        <p className="lr-example" lang="en">
+        <p className="lr-example" lang={language}>
           {active.example}
         </p>
       )}
+      {active.kind === 'grammar' && onMore && <button className="lr-read-more" onClick={() => onMore(active)}>Читать больше <BookOpen size={14} /></button>}
     </div>
   );
 }
-export function LessonRecap({ summary }: { summary: NonNullable<LessonView['studySummary']> }) {
+export function LessonRecap({
+  summary,
+  language = 'en',
+}: {
+  summary: NonNullable<LessonView['studySummary']>;
+  language?: string;
+}) {
   return (
     <section className="lr-recap" aria-label="Что изучили в уроке">
       <h2>Что изучили в уроке</h2>
@@ -141,7 +152,7 @@ export function LessonRecap({ summary }: { summary: NonNullable<LessonView['stud
         <div>
           <dt>Грамматика</dt>
           <dd>
-            {summary.grammar.map((rule) => rule.title).join(' · ') ||
+            {[...new Set(summary.grammar.map((rule) => rule.title))].join(' · ') ||
               'Повторение знакомых конструкций'}
           </dd>
         </div>
@@ -154,7 +165,7 @@ export function LessonRecap({ summary }: { summary: NonNullable<LessonView['stud
         <details>
           <summary>
             Лексика урока{' '}
-            <span lang="en">
+            <span lang={language}>
               {summary.vocabulary
                 .slice(0, 5)
                 .map((word) => word.word)
@@ -165,7 +176,7 @@ export function LessonRecap({ summary }: { summary: NonNullable<LessonView['stud
           <dl className="lr-recap-words">
             {summary.vocabulary.map((word) => (
               <div key={word.key}>
-                <dt lang="en">{word.word}</dt>
+                <dt lang={language}>{word.word}</dt>
                 <dd>{word.meaning}</dd>
               </div>
             ))}

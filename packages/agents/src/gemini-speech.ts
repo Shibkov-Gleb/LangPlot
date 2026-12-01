@@ -4,6 +4,7 @@ export class SpeechError extends Error {
   constructor(
     public code: string,
     public retryAfterMs = 0,
+    public quota?: { id?: string; limit?: string; model?: string }[],
   ) {
     super(code);
   }
@@ -53,7 +54,11 @@ export class GeminiSpeechProvider implements SpeechProvider {
     input: { text: string; language: string; voice: string; direction?: string },
     signal?: AbortSignal,
   ) {
-    if (!input.text.trim() || input.text.length > 4000 || !/^[A-Za-z]+$/.test(input.voice))
+    if (
+      !input.text.trim() ||
+      input.text.length > 4000 ||
+      !/^[A-Za-z][A-Za-z0-9_-]*$/.test(input.voice)
+    )
       throw new SpeechError('TTS_INVALID_INPUT');
     const timeout = AbortSignal.timeout(90000);
     const modern = this.model.startsWith('gemini-3.8-');
@@ -61,7 +66,7 @@ export class GeminiSpeechProvider implements SpeechProvider {
       input.direction ?? 'Natural clear conversational delivery.',
       'Speak in ' +
         input.language +
-        '. Natural measured pace for an A2 learner. No music or sound effects.',
+        '. Follow the requested learner pace. Read the exact text only. No music or sound effects.',
     ].join(' ');
     const response = await fetch(
       'https://generativelanguage.googleapis.com/v1beta/' +
@@ -94,11 +99,11 @@ export class GeminiSpeechProvider implements SpeechProvider {
                     parts: [
                       {
                         text: [
-                          'Perform one character line for an English A2 mystery visual novel.',
+                          'Perform one line for a language-learning visual novel.',
                           input.direction ?? 'Natural clear conversational delivery.',
                           'Speak in ' +
                             input.language +
-                            '. Use a measured, natural pace accessible to A2 learners. Keep the wording exactly. No introduction, narration, music or sound effects.',
+                            '. Follow the requested learner pace. Keep the wording exactly. No introduction, narration, music or sound effects.',
                           'Read only the following line:\n' + input.text,
                         ].join('\n'),
                       },
@@ -124,12 +129,33 @@ export class GeminiSpeechProvider implements SpeechProvider {
       const wait = Number.parseFloat(retry ?? response.headers.get('retry-after') ?? '60') * 1000;
       // Keep provider payloads and credentials out of logs and public errors.
       throw new SpeechError(
-        response.status === 429
+        response.status===400&&/input blocked|prompt contains sensitive words|prohibited use policy/i.test(result.error?.message??'')
+          ? 'TTS_CONTENT_BLOCKED'
+          :response.status===400&&/location is not supported/i.test(result.error?.message??'')
+          ? 'TTS_LOCATION_UNSUPPORTED'
+          :response.status === 429
           ? 'TTS_QUOTA'
           : response.status >= 500
             ? 'TTS_UNAVAILABLE'
             : 'TTS_ACCESS_' + response.status,
         Number.isFinite(wait) ? wait : 60000,
+        result.error?.details
+          ?.flatMap(
+            (d: {
+              violations?: {
+                quotaId?: string;
+                quotaValue?: string;
+                quotaDimensions?: { model?: string };
+              }[];
+            }) => d.violations ?? [],
+          )
+          .map(
+            (v: {
+              quotaId?: string;
+              quotaValue?: string;
+              quotaDimensions?: { model?: string };
+            }) => ({ id: v.quotaId, limit: v.quotaValue, model: v.quotaDimensions?.model }),
+          ),
       );
     }
     if (modern) {

@@ -7,7 +7,7 @@ import {
 } from '@langplot/shared';
 export type CourseBrief = {
   brief: string;
-  language: 'en' | 'de';
+  language: 'en' | 'de' | 'es';
   level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
   packageId: string;
 };

@@ -1,0 +1,2364 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-v2-070b",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Мокрые ботинки",
+    "status": "draft",
+    "description": "Золотой груз · учебная редакция · урок 70"
+  },
+  "entrySceneId": "u103-arrival",
+  "resources": [
+    {
+      "id": "setting-103",
+      "path": "assets/spanish-v2/seville-courtyard.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-dfa0e25fe58ecb62ac7fefd8",
+      "path": "assets/voices/es-a1-gemini/440d81e1b2f585b2c9c66cd2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7cec70598fb4c43d5f229654",
+      "path": "assets/voices/es-a1-gemini/00f6cf891943bdb3bd316c2e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-004720e178404c6c9cb60579",
+      "path": "assets/voices/es-a1-gemini/1112d9e5c47402c2a07a407e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-10fcccccfe1ec31f57dadc2a",
+      "path": "assets/voices/es-a1-gemini/c5f74446aea62312387dff48.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-e22da0434ed1d5f9fb33056e",
+      "path": "assets/voices/es-a1-gemini/6776326b5308516d22967e92.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "person-a2384de93",
+      "name": "Кладовщик",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g12",
+      "description": "Este/ese/aquel и формы числа"
+    },
+    {
+      "id": "es.a1.v19.17",
+      "description": "blanco/a"
+    },
+    {
+      "id": "es.a1.v19.18",
+      "description": "negro/a"
+    },
+    {
+      "id": "es.a1.v19.19",
+      "description": "rojo/a"
+    },
+    {
+      "id": "es.a1.v19.20",
+      "description": "azul"
+    },
+    {
+      "id": "es.a1.v19.21",
+      "description": "verde"
+    },
+    {
+      "id": "es.a1.v19.22",
+      "description": "amarillo/a"
+    },
+    {
+      "id": "es.a1.v19.23",
+      "description": "marrón"
+    },
+    {
+      "id": "es.a1.v19.24",
+      "description": "gris"
+    },
+    {
+      "id": "es.a1.g12-q995f6b52",
+      "description": "Este/ese/aquel и формы числа"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u103-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "В журнале выдачи отмечены запасные ботинки для Дениса. Его собственные промокли при осмотре прибрежного склада. Название места пока скрыто на загнутом крае листа; кладовщик расправляет бумагу.",
+      "resourceId": "setting-103",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u103-next-arrival",
+          "label": "Далее",
+          "target": "u103-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-103",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u103-memory-known-0",
+          "label": "Продолжить",
+          "target": "u103-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-102",
+            "equals": true
+          }
+        },
+        {
+          "id": "u103-memory-known-1",
+          "label": "Продолжить",
+          "target": "u103-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-102",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-103",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u103-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u103-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-102",
+            "equals": true
+          }
+        },
+        {
+          "id": "u103-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u103-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-102",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Necesitamos su cara.».",
+      "resourceId": "setting-103",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u103-next-memory-a",
+          "label": "Далее",
+          "target": "u103-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Necesitamos el nombre.».",
+      "resourceId": "setting-103",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u103-next-memory-b",
+          "label": "Далее",
+          "target": "u103-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-103",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u103-next-memory-neutral",
+          "label": "Далее",
+          "target": "u103-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Zapatos de Denis / Cádiz",
+      "resourceId": "setting-103",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u103-next-artifact",
+          "label": "Далее",
+          "target": "practice-103-es-a1-v19-18-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-dfa0e25fe58ecb62ac7fefd8"
+    },
+    {
+      "id": "u103-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Запись о выдаче обуви после осмотра, с его именем и местом.",
+      "resourceId": "setting-103",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u103-next-meaning-check",
+          "label": "Далее",
+          "target": "u103-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-103",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u103-decision-0",
+          "label": "Los zapatos de Denis.",
+          "target": "u103-answer-0",
+          "setFlags": {
+            "es.a1.choice-103": true
+          },
+          "journalEntry": "Связь с другом подтверждена подписью."
+        },
+        {
+          "id": "u103-decision-1",
+          "label": "Necesito el lugar.",
+          "target": "u103-answer-1",
+          "setFlags": {
+            "es.a1.choice-103": false
+          },
+          "journalEntry": "География поисков меняется."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí.",
+      "resourceId": "setting-103",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u103-next-answer-0",
+          "label": "Далее",
+          "target": "u103-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-a2384de93",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-7cec70598fb4c43d5f229654"
+    },
+    {
+      "id": "u103-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Связь с другом подтверждена подписью.",
+      "resourceId": "setting-103",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u103-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Cádiz.",
+      "resourceId": "setting-103",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u103-next-answer-1",
+          "label": "Далее",
+          "target": "u103-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-004720e178404c6c9cb60579"
+    },
+    {
+      "id": "u103-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "География поисков меняется.",
+      "resourceId": "setting-103",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u103-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sus zapatos están mojados.",
+      "speakerId": "person-a2384de93",
+      "resourceId": "setting-103",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-10fcccccfe1ec31f57dadc2a"
+    },
+    {
+      "id": "u103-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Los zapatos de Denis?",
+      "speakerId": "nikita",
+      "resourceId": "setting-103",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita",
+      "voiceId": "voice-e22da0434ed1d5f9fb33056e"
+    },
+    {
+      "id": "u103-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, estos zapatos negros.",
+      "speakerId": "person-a2384de93",
+      "resourceId": "setting-103",
+      "marks": [
+        {
+          "text": "negros",
+          "note": "es.a1.v19.18"
+        },
+        {
+          "text": "estos",
+          "note": "es.a1.g12"
+        }
+      ],
+      "introduces": [
+        "es.a1.v19.18",
+        "es.a1.g12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y hay otros zapatos?",
+      "speakerId": "nikita",
+      "resourceId": "setting-103",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u103-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, unos zapatos marrones.",
+      "speakerId": "person-a2384de93",
+      "resourceId": "setting-103",
+      "marks": [
+        {
+          "text": "marrones",
+          "note": "es.a1.v19.23"
+        }
+      ],
+      "introduces": [
+        "es.a1.v19.23"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Los zapatos marrones son de él?",
+      "speakerId": "ines",
+      "resourceId": "setting-103",
+      "marks": [
+        {
+          "text": "marrones",
+          "note": "es.a1.v19.23"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u103-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, son de otro hombre.",
+      "speakerId": "person-a2384de93",
+      "resourceId": "setting-103",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y los zapatos rojos?",
+      "speakerId": "nikita",
+      "resourceId": "setting-103",
+      "marks": [
+        {
+          "text": "rojos",
+          "note": "es.a1.v19.19"
+        }
+      ],
+      "introduces": [
+        "es.a1.v19.19"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u103-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No hay zapatos rojos aquí.",
+      "speakerId": "person-a2384de93",
+      "resourceId": "setting-103",
+      "marks": [
+        {
+          "text": "rojos",
+          "note": "es.a1.v19.19"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Dónde está el lugar?",
+      "speakerId": "ines",
+      "resourceId": "setting-103",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u103-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "El lugar está en el papel. Es Cádiz.",
+      "speakerId": "person-a2384de93",
+      "resourceId": "setting-103",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Cádiz? ¿Y los zapatos azules?",
+      "speakerId": "nikita",
+      "resourceId": "setting-103",
+      "marks": [
+        {
+          "text": "azules",
+          "note": "es.a1.v19.20"
+        }
+      ],
+      "introduces": [
+        "es.a1.v19.20"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u103-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, los zapatos azules no están en la lista.",
+      "speakerId": "person-a2384de93",
+      "resourceId": "setting-103",
+      "marks": [
+        {
+          "text": "azules",
+          "note": "es.a1.v19.20"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos amarillos, ¿no?",
+      "speakerId": "ines",
+      "resourceId": "setting-103",
+      "marks": [
+        {
+          "text": "blancos",
+          "note": "es.a1.v19.17"
+        },
+        {
+          "text": "verdes",
+          "note": "es.a1.v19.21"
+        },
+        {
+          "text": "amarillos",
+          "note": "es.a1.v19.22"
+        }
+      ],
+      "introduces": [
+        "es.a1.v19.17",
+        "es.a1.v19.21",
+        "es.a1.v19.22"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u103-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, pero los zapatos grises no son de él.",
+      "speakerId": "person-a2384de93",
+      "resourceId": "setting-103",
+      "marks": [
+        {
+          "text": "grises",
+          "note": "es.a1.v19.24"
+        }
+      ],
+      "introduces": [
+        "es.a1.v19.24"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-expanded-15",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u103-expanded-15",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aquí está el lugar: Cádiz.",
+      "speakerId": "ines",
+      "resourceId": "setting-103",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u103-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, estos zapatos ____.",
+      "resourceId": "setting-103",
+      "speakerId": "person-a2384de93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.18"
+      ],
+      "support": {
+        "model": "Sí, estos zapatos negros.",
+        "translation": "Да, эти чёрные ботинки.",
+        "explanation": "чёрный"
+      },
+      "id": "practice-103-es-a1-v19-18-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v19.18",
+        "correct": "option-0",
+        "feedback": "чёрный",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "rojos",
+          "target": "practice-103-es-a1-v19-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-23-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, estos zapatos ____.",
+      "resourceId": "setting-103",
+      "speakerId": "person-a2384de93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.18"
+      ],
+      "support": {
+        "model": "Sí, estos zapatos negros.",
+        "translation": "Да, эти чёрные ботинки.",
+        "explanation": "чёрный"
+      },
+      "id": "practice-103-es-a1-v19-18-recall",
+      "caption": "Восстановите выражение: «чёрный»",
+      "exercise": {
+        "skill": "es.a1.v19.18",
+        "correct": "option-0",
+        "feedback": "чёрный",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v19.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "rojos",
+          "target": "practice-103-es-a1-v19-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-23-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, unos zapatos ____.",
+      "resourceId": "setting-103",
+      "speakerId": "person-a2384de93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.23"
+      ],
+      "support": {
+        "model": "Sí, unos zapatos marrones.",
+        "translation": "Да, коричневые ботинки.",
+        "explanation": "коричневый"
+      },
+      "id": "practice-103-es-a1-v19-23-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v19.23",
+        "correct": "option-0",
+        "feedback": "коричневый",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-19-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-23-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "rojos",
+          "target": "practice-103-es-a1-v19-23-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, unos zapatos ____.",
+      "resourceId": "setting-103",
+      "speakerId": "person-a2384de93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.23"
+      ],
+      "support": {
+        "model": "Sí, unos zapatos marrones.",
+        "translation": "Да, коричневые ботинки.",
+        "explanation": "коричневый"
+      },
+      "id": "practice-103-es-a1-v19-23-recall",
+      "caption": "Восстановите выражение: «коричневый»",
+      "exercise": {
+        "skill": "es.a1.v19.23",
+        "correct": "option-0",
+        "feedback": "коричневый",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v19.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "rojos",
+          "target": "practice-103-es-a1-v19-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-23-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y los zapatos ____?",
+      "resourceId": "setting-103",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.19"
+      ],
+      "support": {
+        "model": "¿Y los zapatos rojos?",
+        "translation": "А красные ботинки?",
+        "explanation": "красный"
+      },
+      "id": "practice-103-es-a1-v19-19-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v19.19",
+        "correct": "option-0",
+        "feedback": "красный",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "rojos",
+          "target": "practice-103-es-a1-v19-20-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-19-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-19-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y los zapatos ____?",
+      "resourceId": "setting-103",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.19"
+      ],
+      "support": {
+        "model": "¿Y los zapatos rojos?",
+        "translation": "А красные ботинки?",
+        "explanation": "красный"
+      },
+      "id": "practice-103-es-a1-v19-19-recall",
+      "caption": "Восстановите выражение: «красный»",
+      "exercise": {
+        "skill": "es.a1.v19.19",
+        "correct": "option-0",
+        "feedback": "красный",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v19.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "rojos",
+          "target": "practice-103-es-a1-v19-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Cádiz? ¿Y los zapatos ____?",
+      "resourceId": "setting-103",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.20"
+      ],
+      "support": {
+        "model": "¿Cádiz? ¿Y los zapatos azules?",
+        "translation": "Кадис? А синие ботинки?",
+        "explanation": "синий; голубой"
+      },
+      "id": "practice-103-es-a1-v19-20-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v19.20",
+        "correct": "option-0",
+        "feedback": "синий; голубой",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-20-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "azules",
+          "target": "practice-103-es-a1-v19-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-20-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Cádiz? ¿Y los zapatos ____?",
+      "resourceId": "setting-103",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.20"
+      ],
+      "support": {
+        "model": "¿Cádiz? ¿Y los zapatos azules?",
+        "translation": "Кадис? А синие ботинки?",
+        "explanation": "синий; голубой"
+      },
+      "id": "practice-103-es-a1-v19-20-recall",
+      "caption": "Восстановите выражение: «синий; голубой»",
+      "exercise": {
+        "skill": "es.a1.v19.20",
+        "correct": "option-0",
+        "feedback": "синий; голубой",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v19.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "azules",
+          "target": "practice-103-es-a1-v19-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entonces, Denis tiene zapatos ____ y verdes también. Y unos zapatos amarillos, ¿no?",
+      "resourceId": "setting-103",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.17"
+      ],
+      "support": {
+        "model": "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos amarillos, ¿no?",
+        "translation": "Значит, у Дениса есть также белые и зелёные ботинки. И жёлтые, да?",
+        "explanation": "белый"
+      },
+      "id": "practice-103-es-a1-v19-17-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v19.17",
+        "correct": "option-0",
+        "feedback": "белый",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "blancos",
+          "target": "practice-103-es-a1-v19-21-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entonces, Denis tiene zapatos ____ y verdes también. Y unos zapatos amarillos, ¿no?",
+      "resourceId": "setting-103",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.17"
+      ],
+      "support": {
+        "model": "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos amarillos, ¿no?",
+        "translation": "Значит, у Дениса есть также белые и зелёные ботинки. И жёлтые, да?",
+        "explanation": "белый"
+      },
+      "id": "practice-103-es-a1-v19-17-recall",
+      "caption": "Восстановите выражение: «белый»",
+      "exercise": {
+        "skill": "es.a1.v19.17",
+        "correct": "option-0",
+        "feedback": "белый",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v19.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "blancos",
+          "target": "practice-103-es-a1-v19-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entonces, Denis tiene zapatos blancos y ____ también. Y unos zapatos amarillos, ¿no?",
+      "resourceId": "setting-103",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.21"
+      ],
+      "support": {
+        "model": "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos amarillos, ¿no?",
+        "translation": "Значит, у Дениса есть также белые и зелёные ботинки. И жёлтые, да?",
+        "explanation": "зелёный"
+      },
+      "id": "practice-103-es-a1-v19-21-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v19.21",
+        "correct": "option-0",
+        "feedback": "зелёный",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "verdes",
+          "target": "practice-103-es-a1-v19-22-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-21-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-21-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entonces, Denis tiene zapatos blancos y ____ también. Y unos zapatos amarillos, ¿no?",
+      "resourceId": "setting-103",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.21"
+      ],
+      "support": {
+        "model": "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos amarillos, ¿no?",
+        "translation": "Значит, у Дениса есть также белые и зелёные ботинки. И жёлтые, да?",
+        "explanation": "зелёный"
+      },
+      "id": "practice-103-es-a1-v19-21-recall",
+      "caption": "Восстановите выражение: «зелёный»",
+      "exercise": {
+        "skill": "es.a1.v19.21",
+        "correct": "option-0",
+        "feedback": "зелёный",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v19.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "verdes",
+          "target": "practice-103-es-a1-v19-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos ____, ¿no?",
+      "resourceId": "setting-103",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.22"
+      ],
+      "support": {
+        "model": "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos amarillos, ¿no?",
+        "translation": "Значит, у Дениса есть также белые и зелёные ботинки. И жёлтые, да?",
+        "explanation": "жёлтый"
+      },
+      "id": "practice-103-es-a1-v19-22-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v19.22",
+        "correct": "option-0",
+        "feedback": "жёлтый",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "amarillos",
+          "target": "practice-103-es-a1-v19-24-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-22-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-22-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos ____, ¿no?",
+      "resourceId": "setting-103",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.22"
+      ],
+      "support": {
+        "model": "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos amarillos, ¿no?",
+        "translation": "Значит, у Дениса есть также белые и зелёные ботинки. И жёлтые, да?",
+        "explanation": "жёлтый"
+      },
+      "id": "practice-103-es-a1-v19-22-recall",
+      "caption": "Восстановите выражение: «жёлтый»",
+      "exercise": {
+        "skill": "es.a1.v19.22",
+        "correct": "option-0",
+        "feedback": "жёлтый",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v19.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "amarillos",
+          "target": "practice-103-es-a1-v19-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero los zapatos ____ no son de él.",
+      "resourceId": "setting-103",
+      "speakerId": "person-a2384de93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.24"
+      ],
+      "support": {
+        "model": "Sí, pero los zapatos grises no son de él.",
+        "translation": "Да, но серые ботинки не его.",
+        "explanation": "серый"
+      },
+      "id": "practice-103-es-a1-v19-24-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a1.v19.24",
+        "correct": "option-0",
+        "feedback": "серый",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "grises",
+          "target": "practice-103-es-a1-g12-q995f6b52-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-24-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-24-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero los zapatos ____ no son de él.",
+      "resourceId": "setting-103",
+      "speakerId": "person-a2384de93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.v19.24"
+      ],
+      "support": {
+        "model": "Sí, pero los zapatos grises no son de él.",
+        "translation": "Да, но серые ботинки не его.",
+        "explanation": "серый"
+      },
+      "id": "practice-103-es-a1-v19-24-recall",
+      "caption": "Восстановите выражение: «серый»",
+      "exercise": {
+        "skill": "es.a1.v19.24",
+        "correct": "option-0",
+        "feedback": "серый",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.v19.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "grises",
+          "target": "practice-103-es-a1-g12-q995f6b52-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "negros",
+          "target": "practice-103-es-a1-v19-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marrones",
+          "target": "practice-103-es-a1-v19-24-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-103-es-a1-g12-q995f6b52-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Esta llave es pequeña.",
+      "caption": "Este/esta/estos/estas — рядом с говорящим; ese/esa/esos/esas — дальше или рядом с собеседником; aquel/aquella/aquellos/aquellas — вдалеке. Согласуйте указательное слово с названием вещи. В наших сценах предметы показаны на изображении, поэтому расстояние видно.",
+      "resourceId": "setting-103",
+      "marks": [
+        {
+          "text": "Esta llave es pequeña.",
+          "note": "es.a1.g12"
+        }
+      ],
+      "introduces": [
+        "es.a1.g12-q995f6b52",
+        "es.a1.g12"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-103-es-a1-v19-18-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "О нескольких близких сумках",
+      "resourceId": "setting-103",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a1.g12-q995f6b52"
+      ],
+      "support": {
+        "model": "Esta llave es pequeña.",
+        "translation": "Этот ключ маленький.",
+        "explanation": "Este/esta/estos/estas — рядом с говорящим; ese/esa/esos/esas — дальше или рядом с собеседником; aquel/aquella/aquellos/aquellas — вдалеке. Согласуйте указательное слово с названием вещи. В наших сценах предметы показаны на изображении, поэтому расстояние видно."
+      },
+      "id": "practice-103-es-a1-g12-q995f6b52-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a1.g12-q995f6b52",
+        "correct": "option-2",
+        "feedback": "Este/esta/estos/estas — рядом с говорящим; ese/esa/esos/esas — дальше или рядом с собеседником; aquel/aquella/aquellos/aquellas — вдалеке. Согласуйте указательное слово с названием вещи. В наших сценах предметы показаны на изображении, поэтому расстояние видно.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a1.g12-q995f6b52"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "estos bolsas",
+          "target": "practice-103-es-a1-g12-q995f6b52-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "estas bolsas",
+          "target": "u103-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "esa bolsas",
+          "target": "practice-103-es-a1-g12-q995f6b52-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-103",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Инес письменное подтверждение места из записи — Кадис — чтобы сохранить его в переписке.",
+      "resourceId": "setting-103",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-103",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g12",
+        "kind": "grammar",
+        "title": "Este/ese/aquel и формы числа",
+        "meaning": "Este/esta/estos/estas — рядом с говорящим; ese/esa/esos/esas — дальше или рядом с собеседником; aquel/aquella/aquellos/aquellas — вдалеке. Согласуйте указательное слово с названием вещи. В наших сценах предметы показаны на изображении, поэтому расстояние видно.",
+        "example": "Esta llave es pequeña."
+      },
+      {
+        "key": "es.a1.v19.17",
+        "kind": "word",
+        "title": "blanco/a",
+        "meaning": "белый",
+        "example": "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos amarillos, ¿no?"
+      },
+      {
+        "key": "es.a1.v19.18",
+        "kind": "word",
+        "title": "negro/a",
+        "meaning": "чёрный",
+        "example": "Sí, estos zapatos negros."
+      },
+      {
+        "key": "es.a1.v19.19",
+        "kind": "word",
+        "title": "rojo/a",
+        "meaning": "красный",
+        "example": "¿Y los zapatos rojos?"
+      },
+      {
+        "key": "es.a1.v19.20",
+        "kind": "word",
+        "title": "azul",
+        "meaning": "синий; голубой",
+        "example": "¿Cádiz? ¿Y los zapatos azules?"
+      },
+      {
+        "key": "es.a1.v19.21",
+        "kind": "word",
+        "title": "verde",
+        "meaning": "зелёный",
+        "example": "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos amarillos, ¿no?"
+      },
+      {
+        "key": "es.a1.v19.22",
+        "kind": "word",
+        "title": "amarillo/a",
+        "meaning": "жёлтый",
+        "example": "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos amarillos, ¿no?"
+      },
+      {
+        "key": "es.a1.v19.23",
+        "kind": "word",
+        "title": "marrón",
+        "meaning": "коричневый",
+        "example": "Sí, unos zapatos marrones."
+      },
+      {
+        "key": "es.a1.v19.24",
+        "kind": "word",
+        "title": "gris",
+        "meaning": "серый",
+        "example": "Sí, pero los zapatos grises no son de él."
+      },
+      {
+        "key": "es.a1.g12-q995f6b52",
+        "kind": "grammar",
+        "title": "Este/ese/aquel и формы числа",
+        "meaning": "Este/esta/estos/estas — рядом с говорящим; ese/esa/esos/esas — дальше или рядом с собеседником; aquel/aquella/aquellos/aquellas — вдалеке. Согласуйте указательное слово с названием вещи. В наших сценах предметы показаны на изображении, поэтому расстояние видно.",
+        "example": "Esta llave es pequeña."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-103",
+    "openings": [
+      "Nikita, escribe el lugar, por favor.",
+      "Nikita, escribe el lugar, por favor."
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Мокрые ботинки. Запись: Zapatos de Denis / Cádiz. Подтверждённый ответ: Запись о выдаче обуви после осмотра, с его именем и местом.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Инес письменное подтверждение места из записи — Кадис — чтобы сохранить его в переписке.",
+    "reply": "Gracias. Ahora está en el teléfono.",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "es.a1.choice-6",
+      "es.a1.choice-7",
+      "es.a1.choice-8",
+      "es.a1.choice-9",
+      "es.a1.choice-10",
+      "es.a1.choice-11",
+      "es.a1.choice-12",
+      "es.a1.choice-13",
+      "es.a1.choice-14",
+      "es.a1.choice-15",
+      "es.a1.choice-16",
+      "es.a1.choice-17",
+      "es.a1.choice-18",
+      "es.a1.choice-19",
+      "es.a1.choice-20",
+      "es.a1.choice-21",
+      "es.a1.choice-22",
+      "es.a1.choice-23",
+      "es.a1.choice-24",
+      "es.a1.choice-25",
+      "es.a1.choice-26",
+      "es.a1.choice-27",
+      "es.a1.choice-28",
+      "es.a1.choice-29",
+      "es.a1.choice-30",
+      "es.a1.choice-31",
+      "es.a1.choice-32",
+      "es.a1.choice-33",
+      "es.a1.choice-34",
+      "es.a1.choice-35",
+      "es.a1.choice-36",
+      "es.a1.choice-37",
+      "es.a1.choice-38",
+      "es.a1.choice-39",
+      "es.a1.choice-40",
+      "es.a1.choice-41",
+      "es.a1.choice-42",
+      "es.a1.choice-43",
+      "es.a1.choice-44",
+      "es.a1.choice-45",
+      "es.a1.choice-46",
+      "es.a1.choice-47",
+      "es.a1.choice-48",
+      "es.a1.choice-49",
+      "es.a1.choice-50",
+      "es.a1.choice-51",
+      "es.a1.choice-52",
+      "es.a1.choice-53",
+      "es.a1.choice-54",
+      "es.a1.choice-55",
+      "es.a1.choice-56",
+      "es.a1.choice-57",
+      "es.a1.choice-58",
+      "es.a1.choice-59",
+      "es.a1.choice-60",
+      "es.a1.choice-61",
+      "es.a1.choice-62",
+      "es.a1.choice-63",
+      "es.a1.choice-64",
+      "es.a1.choice-65",
+      "es.a1.choice-66",
+      "es.a1.choice-67",
+      "es.a1.choice-68",
+      "es.a1.choice-69",
+      "es.a1.choice-70",
+      "es.a1.choice-71",
+      "es.a1.choice-72",
+      "es.a1.choice-73",
+      "es.a1.choice-74",
+      "es.a1.choice-75",
+      "es.a1.choice-76",
+      "es.a1.choice-77",
+      "es.a1.choice-78",
+      "es.a1.choice-79",
+      "es.a1.choice-80",
+      "es.a1.choice-81",
+      "es.a1.choice-82",
+      "es.a1.choice-83",
+      "es.a1.choice-84",
+      "es.a1.choice-85",
+      "es.a1.choice-86",
+      "es.a1.choice-87",
+      "es.a1.choice-88",
+      "es.a1.choice-89",
+      "es.a1.choice-90",
+      "es.a1.choice-91",
+      "es.a1.choice-92",
+      "es.a1.choice-93",
+      "es.a1.choice-94",
+      "es.a1.choice-95",
+      "es.a1.choice-96",
+      "es.a1.choice-97",
+      "es.a1.choice-98",
+      "es.a1.choice-99",
+      "es.a1.choice-100",
+      "es.a1.choice-101",
+      "es.a1.choice-102",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "es.a1.choice-103",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {
+      "story.route-f": true
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a1.v19.18",
+        "prompt": "Sí, estos zapatos ____.",
+        "answer": "negros",
+        "wrong": [
+          "rojos",
+          "marrones"
+        ],
+        "feedback": "чёрный",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v19.23",
+        "prompt": "Sí, unos zapatos ____.",
+        "answer": "marrones",
+        "wrong": [
+          "rojos",
+          "negros"
+        ],
+        "feedback": "коричневый",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v19.19",
+        "prompt": "¿Y los zapatos ____?",
+        "answer": "rojos",
+        "wrong": [
+          "negros",
+          "marrones"
+        ],
+        "feedback": "красный",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v19.20",
+        "prompt": "¿Cádiz? ¿Y los zapatos ____?",
+        "answer": "azules",
+        "wrong": [
+          "negros",
+          "marrones"
+        ],
+        "feedback": "синий; голубой",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v19.17",
+        "prompt": "Entonces, Denis tiene zapatos ____ y verdes también. Y unos zapatos amarillos, ¿no?",
+        "answer": "blancos",
+        "wrong": [
+          "negros",
+          "marrones"
+        ],
+        "feedback": "белый",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v19.21",
+        "prompt": "Entonces, Denis tiene zapatos blancos y ____ también. Y unos zapatos amarillos, ¿no?",
+        "answer": "verdes",
+        "wrong": [
+          "negros",
+          "marrones"
+        ],
+        "feedback": "зелёный",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v19.22",
+        "prompt": "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos ____, ¿no?",
+        "answer": "amarillos",
+        "wrong": [
+          "marrones",
+          "negros"
+        ],
+        "feedback": "жёлтый",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.v19.24",
+        "prompt": "Sí, pero los zapatos ____ no son de él.",
+        "answer": "grises",
+        "wrong": [
+          "negros",
+          "marrones"
+        ],
+        "feedback": "серый",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a1.g12-q995f6b52",
+        "prompt": "О нескольких близких сумках\n____",
+        "answer": "estas bolsas",
+        "wrong": [
+          "estos bolsas",
+          "esa bolsas"
+        ],
+        "feedback": "Este/esta/estos/estas — рядом с говорящим; ese/esa/esos/esas — дальше или рядом с собеседником; aquel/aquella/aquellos/aquellas — вдалеке. Согласуйте указательное слово с названием вещи. В наших сценах предметы показаны на изображении, поэтому расстояние видно.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 70 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a1.g12",
+        "title": "Указательные слова este/ese/aquel и их формы числа",
+        "overview": "Указательные слова в испанском показывают расстояние до предмета. Este/esta/estos/estas — рядом с говорящим; ese/esa/esos/esas — дальше или рядом с собеседником; aquel/aquella/aquellos/aquellas — вдалеке. Указательное слово согласуется с существительным в роде и числе. В сценах с изображением расстояние видно, поэтому выбор формы опирается на картинку.",
+        "sections": [
+          {
+            "title": "Три степени расстояния: значение и контраст",
+            "paragraphs": [
+              "Este указывает на предмет рядом с говорящим: esta llave (этот ключ, который я держу). Ese указывает на предмет немного дальше или рядом с собеседником: esa llave (тот ключ, который у тебя). Aquel указывает на предмет вдалеке: aquella casa (тот дом вдали).",
+              "В русском языке есть только «этот» и «тот», поэтому три степени испанского нужно запомнить как шкалу: este → ese → aquel. На A1 достаточно различать «близко» и «далеко», а ese использовать для предмета рядом с собеседником.",
+              "В Латинской Америке в разговорной речи aquel часто заменяется на ese, а в Испании трёхчастная система используется шире. На A1 изучаем все три формы, но в реальной речи возможны варианты."
+            ],
+            "examples": [
+              {
+                "en": "Esta llave es pequeña.",
+                "ru": "Этот ключ маленький.",
+                "explanation": "llave женского рода, предмет рядом с говорящим → esta."
+              },
+              {
+                "en": "Esa bolsa es tuya.",
+                "ru": "Та сумка твоя.",
+                "explanation": "bolsa женского рода, предмет рядом с собеседником → esa."
+              },
+              {
+                "en": "Aquellas casas están lejos.",
+                "ru": "Те дома далеко.",
+                "explanation": "casas женского рода, множественное число, предметы вдалеке → aquellas."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Расстояние",
+                "М. р. ед. ч.",
+                "Ж. р. ед. ч.",
+                "М. р. мн. ч.",
+                "Ж. р. мн. ч."
+              ],
+              "rows": [
+                [
+                  "рядом с говорящим",
+                  "este",
+                  "esta",
+                  "estos",
+                  "estas"
+                ],
+                [
+                  "рядом с собеседником / чуть дальше",
+                  "ese",
+                  "esa",
+                  "esos",
+                  "esas"
+                ],
+                [
+                  "вдалеке",
+                  "aquel",
+                  "aquella",
+                  "aquellos",
+                  "aquellas"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Точное образование форм и согласование",
+            "paragraphs": [
+              "Указательное слово согласуется с существительным в роде и числе. Если существительное женского рода единственного числа, используем esta/esa/aquella. Если мужского рода множественного числа — estos/esos/aquellos.",
+              "Формы aquel и aquella во множественном числе: aquellos, aquellas. Обратите внимание на написание: aquel, aquella, aquellos, aquellas — без изменения корня.",
+              "Указательное слово может стоять перед существительным или заменять его: Esta llave es pequeña. / Esta es pequeña. В разговорной речи указательное слово часто используется как местоимение."
+            ],
+            "examples": [
+              {
+                "en": "Estos papeles son nuevos.",
+                "ru": "Эти бумаги новые.",
+                "explanation": "papel мужского рода, множественное число, предметы рядом → estos."
+              },
+              {
+                "en": "Esas flores son rojas.",
+                "ru": "Те цветы красные.",
+                "explanation": "flor женского рода, множественное число, предметы рядом с собеседником → esas."
+              },
+              {
+                "en": "Aquellos hoteles son caros.",
+                "ru": "Те отели дорогие.",
+                "explanation": "hotel мужского рода, множественное число, предметы вдалеке → aquellos."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Существительное",
+                "Род и число",
+                "Указательное слово",
+                "Результат"
+              ],
+              "rows": [
+                [
+                  "la llave",
+                  "ж. р., ед. ч.",
+                  "esta",
+                  "esta llave"
+                ],
+                [
+                  "el papel",
+                  "м. р., ед. ч.",
+                  "este",
+                  "este papel"
+                ],
+                [
+                  "las bolsas",
+                  "ж. р., мн. ч.",
+                  "estas",
+                  "estas bolsas"
+                ],
+                [
+                  "los hoteles",
+                  "м. р., мн. ч.",
+                  "esos",
+                  "esos hoteles"
+                ],
+                [
+                  "la casa",
+                  "ж. р., ед. ч.",
+                  "aquella",
+                  "aquella casa"
+                ],
+                [
+                  "los árboles",
+                  "м. р., мн. ч.",
+                  "aquellos",
+                  "aquellos árboles"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Отрицание и вопрос: указательное слово сохраняется",
+            "paragraphs": [
+              "В вопросе и отрицании указательное слово сохраняет род и число: ¿Esta llave es pequeña? — No, esta llave no es pequeña.",
+              "Если указательное слово заменяет существительное, оно тоже сохраняет форму: ¿Es pequeña esta? — No, esta no es pequeña.",
+              "В вопросе с qué или cuál указательное слово может опускаться, но если оно есть, согласование сохраняется: ¿Cuál es tu bolsa? — Esta bolsa es mi bolsa."
+            ],
+            "examples": [
+              {
+                "en": "¿Estas bolsas son tuyas? — No, estas bolsas no son mías.",
+                "ru": "Эти сумки твои? — Нет, эти сумки не мои.",
+                "explanation": "bolsas женского рода, множественное число → estas; в вопросе и отрицании форма сохраняется."
+              },
+              {
+                "en": "¿Es nueva esa casa? — Sí, esa casa es nueva.",
+                "ru": "Тот дом новый? — Да, тот дом новый.",
+                "explanation": "casa женского рода, предмет рядом с собеседником → esa."
+              },
+              {
+                "en": "Aquellos libros no son interesantes.",
+                "ru": "Те книги не интересные.",
+                "explanation": "libros мужского рода, множественное число, предметы вдалеке → aquellos; отрицание no перед глаголом."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "estos bolsas",
+            "right": "estas bolsas",
+            "explanation": "bolsa женского рода, поэтому указательное слово должно быть женского рода: estas, а не estos."
+          },
+          {
+            "wrong": "esa bolsas",
+            "right": "esas bolsas",
+            "explanation": "bolsas во множественном числе, поэтому указательное слово тоже должно быть во множественном числе: esas."
+          },
+          {
+            "wrong": "aquella casas",
+            "right": "aquellas casas",
+            "explanation": "casas женского рода множественного числа, поэтому указательное слово тоже женского рода множественного числа: aquellas."
+          }
+        ],
+        "recap": [
+          "este/esta/estos/estas — рядом с говорящим.",
+          "ese/esa/esos/esas — рядом с собеседником или чуть дальше.",
+          "aquel/aquella/aquellos/aquellas — вдалеке.",
+          "Указательное слово согласуется с существительным в роде и числе: estas bolsas, aquellos hoteles.",
+          "В вопросе и отрицании форма указательного слова сохраняется."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Nikita, escribe el lugar, por favor.",
+        "translation": "Никита, напиши место, пожалуйста."
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a1-v2-070b-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Инес письменное подтверждение места из записи — Кадис — чтобы сохранить его в переписке.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "El lugar es Cádiz.",
+              "translation": "Место — Кадис.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Gracias. Ahora está en el teléfono.",
+                  "translation": "Спасибо. Теперь это в телефоне."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Cádiz. El lugar en el papel es Cádiz.",
+              "translation": "Кадис. Место на бумаге — Кадис.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Bien. Lo tengo escrito.",
+                  "translation": "Хорошо. У меня записано."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias.",
+              "translation": "Спасибо.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias.",
+                  "translation": "Спасибо."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Никита, напиши место, пожалуйста.",
+        "Никита, напиши место, пожалуйста."
+      ],
+      "replies": [
+        {
+          "text": "El lugar es Cádiz.",
+          "translation": "Место — Кадис."
+        },
+        {
+          "text": "Cádiz. El lugar en el papel es Cádiz.",
+          "translation": "Кадис. Место на бумаге — Кадис."
+        }
+      ],
+      "patterns": [
+        "El lugar es Cádiz.",
+        "Cádiz. El lugar en el papel es Cádiz.",
+        "Sus zapatos están mojados.",
+        "¿Los zapatos de Denis?",
+        "Sí, estos zapatos negros.",
+        "¿Y hay otros zapatos?",
+        "Sí, unos zapatos marrones.",
+        "¿Los zapatos marrones son de él?",
+        "No, son de otro hombre.",
+        "¿Y los zapatos rojos?",
+        "No hay zapatos rojos aquí.",
+        "¿Dónde está el lugar?",
+        "El lugar está en el papel. Es Cádiz.",
+        "¿Cádiz? ¿Y los zapatos azules?",
+        "No, los zapatos azules no están en la lista.",
+        "Entonces, Denis tiene zapatos blancos y verdes también. Y unos zapatos amarillos, ¿no?",
+        "Sí, pero los zapatos grises no son de él.",
+        "Aquí está el lugar: Cádiz."
+      ]
+    }
+  }
+}

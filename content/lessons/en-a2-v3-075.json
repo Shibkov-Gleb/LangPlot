@@ -1,0 +1,2068 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-075",
+    "version": "1.1.0",
+    "title": "Два подхода",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 75"
+  },
+  "entrySceneId": "u72-arrival",
+  "resources": [
+    {
+      "id": "r72-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-72",
+      "path": "assets/season/hall.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-nell-72",
+      "path": "assets/first-act/nell.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ruth-72",
+      "path": "assets/first-act/ruth.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-5bcbed2c537a4dacaf485737",
+      "path": "assets/voices/en-a2-gemini/007e75cb050062eabf1b316b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-146b7d24461ed3446c382790",
+      "path": "assets/voices/en-a2-gemini/65b384dc438493a53137e9e5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-5b8cec81f117b360f99b288d",
+      "path": "assets/voices/en-a2-gemini/0378e3b29c81e724679dc3c9.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a2.scene.68.anchor-rope",
+      "description": "anchor (rope)"
+    },
+    {
+      "id": "a2.scene.68.rail",
+      "description": "rail"
+    },
+    {
+      "id": "a2.scene.68.edge",
+      "description": "edge"
+    },
+    {
+      "id": "a2.scene.68.fasten",
+      "description": "fasten"
+    },
+    {
+      "id": "a2.scene.68.safety-line",
+      "description": "safety line"
+    },
+    {
+      "id": "a2.scene.68.rescue-team",
+      "description": "rescue team"
+    },
+    {
+      "id": "a2.scene.68.supplies",
+      "description": "supplies"
+    },
+    {
+      "id": "a2.scene.68.balance",
+      "description": "balance"
+    },
+    {
+      "id": "a2.scene.68.stable",
+      "description": "stable"
+    },
+    {
+      "id": "a2.scene.68.weight-limit",
+      "description": "weight limit"
+    },
+    {
+      "id": "a2.scene.68.under-pressure",
+      "description": "under pressure"
+    },
+    {
+      "id": "a2.scene.68.lose-your-grip",
+      "description": "lose one's grip"
+    },
+    {
+      "id": "g27",
+      "description": "If и when — реальное условие и время"
+    },
+    {
+      "id": "g27-q970dfe08",
+      "description": "If и when — реальное условие и время"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u72-arrival",
+      "text": "Рут расправляет на полу карту, прижимая углы кружками. На одном краю воды так много, что карандаш расплывается. Надо выбрать, через какую дверь идти к Оуэну.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-72",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u72-next",
+          "label": "Дальше",
+          "target": "u72-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер"
+    },
+    {
+      "id": "u72-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-72",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u72-choose-a",
+          "label": "Stand at the lower door.",
+          "target": "u72-response-0-0",
+          "setFlags": {
+            "e72.a": true,
+            "known.e72.a": true
+          },
+          "journalEntry": "I watched the water at the lower door.",
+          "translation": "Стой у нижней двери."
+        },
+        {
+          "id": "u72-choose-b",
+          "label": "Guide from the upper bend.",
+          "target": "u72-response-1-0",
+          "setFlags": {
+            "e72.a": false,
+            "known.e72.a": true
+          },
+          "journalEntry": "My light marked the upper bend.",
+          "translation": "Гид с верхних поворотов."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер"
+    },
+    {
+      "id": "u72-document-intro",
+      "text": "Read the public trail card. Don't send family landmarks out on the radio.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-72",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u72-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-nell-72",
+      "voiceId": "voice-5bcbed2c537a4dacaf485737"
+    },
+    {
+      "id": "u72-response-0-0",
+      "text": "Call the water level. I'll work from the other side.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-72",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u72-next",
+          "label": "Дальше",
+          "target": "u72-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-nell-72",
+      "voiceId": "voice-146b7d24461ed3446c382790"
+    },
+    {
+      "id": "u72-response-1-0",
+      "text": "Tell me when I can see the end of your light.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-72",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u72-next",
+          "label": "Дальше",
+          "target": "u72-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-nell-72",
+      "voiceId": "voice-5b8cec81f117b360f99b288d"
+    },
+    {
+      "id": "u72-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ruth",
+      "text": "The front floor is under water. The back way needs a safety line.",
+      "resourceId": "background-72",
+      "marks": [
+        {
+          "text": "safety line",
+          "note": "a2.scene.68.safety-line"
+        }
+      ],
+      "introduces": [
+        "a2.scene.68.safety-line",
+        "a2.scene.68.safety-line"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u72-line-1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-72"
+    },
+    {
+      "id": "u72-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Is the anchor ready? Did the rescue team bring the supplies?",
+      "resourceId": "background-72",
+      "marks": [
+        {
+          "text": "anchor",
+          "note": "a2.scene.68.anchor-rope"
+        },
+        {
+          "text": "rescue team",
+          "note": "a2.scene.68.rescue-team"
+        },
+        {
+          "text": "supplies",
+          "note": "a2.scene.68.supplies"
+        }
+      ],
+      "introduces": [
+        "a2.scene.68.anchor-rope",
+        "a2.scene.68.anchor-rope",
+        "a2.scene.68.rescue-team",
+        "a2.scene.68.rescue-team",
+        "a2.scene.68.supplies",
+        "a2.scene.68.supplies"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u72-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u72-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "That depends on the crew you sent. We have to check, not guess.",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u72-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-72"
+    },
+    {
+      "id": "u72-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "The rail is under pressure. Can we fasten the light to this edge?",
+      "resourceId": "background-72",
+      "marks": [
+        {
+          "text": "rail",
+          "note": "a2.scene.68.rail"
+        },
+        {
+          "text": "edge",
+          "note": "a2.scene.68.edge"
+        },
+        {
+          "text": "fasten",
+          "note": "a2.scene.68.fasten"
+        },
+        {
+          "text": "under pressure",
+          "note": "a2.scene.68.under-pressure"
+        }
+      ],
+      "introduces": [
+        "a2.scene.68.rail",
+        "a2.scene.68.rail",
+        "a2.scene.68.edge",
+        "a2.scene.68.edge",
+        "a2.scene.68.fasten",
+        "a2.scene.68.fasten",
+        "a2.scene.68.under-pressure",
+        "a2.scene.68.under-pressure"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u72-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u72-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Only at the checked place. The floor is not stable enough for extra weight.",
+      "resourceId": "background-72",
+      "marks": [
+        {
+          "text": "stable",
+          "note": "a2.scene.68.stable"
+        }
+      ],
+      "introduces": [
+        "a2.scene.68.stable",
+        "a2.scene.68.stable"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u72-line-5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-72"
+    },
+    {
+      "id": "u72-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ruth",
+      "text": "We do not know the weight limit. I am marking the unsafe part.",
+      "resourceId": "background-72",
+      "marks": [
+        {
+          "text": "weight limit",
+          "note": "a2.scene.68.weight-limit"
+        }
+      ],
+      "introduces": [
+        "a2.scene.68.weight-limit",
+        "a2.scene.68.weight-limit"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u72-expanded-main-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-72"
+    },
+    {
+      "id": "u72-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Can we help if the rope is not there?",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u72-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u72-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "If someone is already with Owen, yes. Another pair of hands can keep his balance.",
+      "resourceId": "background-72",
+      "marks": [
+        {
+          "text": "balance",
+          "note": "a2.scene.68.balance"
+        },
+        {
+          "text": "If someone is already with Owen",
+          "note": "g27"
+        }
+      ],
+      "introduces": [
+        "a2.scene.68.balance",
+        "a2.scene.68.balance",
+        "g27",
+        "g27-q970dfe08"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u72-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-72"
+    },
+    {
+      "id": "u72-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "And if he loses his grip before that?",
+      "resourceId": "background-72",
+      "marks": [
+        {
+          "text": "loses his grip",
+          "note": "a2.scene.68.lose-your-grip"
+        }
+      ],
+      "introduces": [
+        "a2.scene.68.lose-your-grip",
+        "a2.scene.68.lose-your-grip"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u72-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u72-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Then we may be too late. That is why the promise and the back exit matter. Bring your light.",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-72-main-a2-scene-68-anchor-rope-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-72"
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-anchor-rope-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Is the ____ ready? Did the rescue team bring the supplies?",
+      "speakerId": "lev",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.anchor-rope"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «точка крепления верёвки». Ищите подходящую форму.",
+      "support": {
+        "model": "Is the anchor ready? Did the rescue team bring the supplies?",
+        "translation": "Крепление готово? Спасательная группа принесла снаряжение?",
+        "explanation": "Восстановите выражение «точка крепления верёвки» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "a2.scene.68.anchor-rope",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «точка крепления верёвки» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "edge",
+          "target": "practice-72-main-a2-scene-68-anchor-rope-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-anchor-rope-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "rail",
+          "target": "practice-72-main-a2-scene-68-anchor-rope-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-anchor-rope-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The boat is moving away, so the man must put the rope on the ____.",
+      "speakerId": "lev",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.anchor-rope"
+      ],
+      "caption": "Учебная ситуация. Лодку уносит течением, и мужчине нужно срочно закрепить верёвку.",
+      "exercise": {
+        "skill": "a2.scene.68.anchor-rope",
+        "correct": "pick-7855f605d504",
+        "feedback": "Anchor — это точка крепления верёвки, которая удерживает лодку. Стол и окно не подходят: на них верёвку не крепят, чтобы остановить лодку.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.68.anchor-rope"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-2e353eef2048",
+          "label": "table",
+          "target": "practice-72-main-a2-scene-68-anchor-rope-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7855f605d504",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-rail-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-dfb9dfe7f0ac",
+          "label": "window",
+          "target": "practice-72-main-a2-scene-68-anchor-rope-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Место, к которому крепят верёвку, чтобы лодка не уплыла.",
+        "solution": {
+          "text": "The boat is moving away, so the man must put the rope on the anchor.",
+          "translation": "Лодка уплывает, поэтому мужчина должен закрепить верёвку на якоре.",
+          "explanation": "Anchor — это точка крепления верёвки, которая удерживает лодку. Стол и окно не подходят: на них верёвку не крепят, чтобы остановить лодку."
+        }
+      }
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-rail-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ is under pressure. Can we fasten the light to this edge?",
+      "speakerId": "lev",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.rail"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «перила; ограждение». Ищите подходящую форму.",
+      "support": {
+        "model": "The rail is under pressure. Can we fasten the light to this edge?",
+        "translation": "Перила под нагрузкой. Можем закрепить фонарь у этого края?",
+        "explanation": "Восстановите выражение «перила; ограждение» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "a2.scene.68.rail",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «перила; ограждение» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "edge",
+          "target": "practice-72-main-a2-scene-68-rail-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "rail",
+          "target": "practice-72-main-a2-scene-68-rail-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-rail-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-rail-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Please hold the ____ when you walk down the stairs.",
+      "speakerId": "lev",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.rail"
+      ],
+      "caption": "Учебная ситуация. Человеку советуют держаться за ограждение, спускаясь по лестнице.",
+      "exercise": {
+        "skill": "a2.scene.68.rail",
+        "correct": "pick-cfee2a408644",
+        "feedback": "Rail означает «перила; ограждение», за которые держатся на лестнице.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.68.rail"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-c45a6020d0c1",
+          "label": "edge",
+          "target": "practice-72-main-a2-scene-68-rail-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ed4518ddf88f",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-rail-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cfee2a408644",
+          "label": "rail",
+          "target": "practice-72-main-a2-scene-68-edge-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Ограждение вдоль лестницы, за которое держатся.",
+        "solution": {
+          "text": "Please hold the rail when you walk down the stairs.",
+          "translation": "Пожалуйста, держись за перила, когда спускаешься по лестнице.",
+          "explanation": "Rail означает «перила; ограждение», за которые держатся на лестнице."
+        }
+      }
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-edge-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Don't stand too close to the ____ of the platform.",
+      "speakerId": "lev",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.edge"
+      ],
+      "caption": "Учебная ситуация. На платформе предупреждают об опасности близко подходить к краю.",
+      "exercise": {
+        "skill": "a2.scene.68.edge",
+        "correct": "pick-697b9fbcf3d8",
+        "feedback": "Edge означает «край»; стоять близко к краю платформы опасно.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.68.edge"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7f90d3a613c1",
+          "label": "rail",
+          "target": "practice-72-main-a2-scene-68-edge-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-697b9fbcf3d8",
+          "label": "edge",
+          "target": "practice-72-main-a2-scene-68-fasten-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9d0a4154837c",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-edge-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Конечная линия поверхности.",
+        "solution": {
+          "text": "Don't stand too close to the edge of the platform.",
+          "translation": "Не стой слишком близко к краю платформы.",
+          "explanation": "Edge означает «край»; стоять близко к краю платформы опасно."
+        }
+      }
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-fasten-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ your seat belt before the car starts.",
+      "speakerId": "lev",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.fasten"
+      ],
+      "caption": "Учебная ситуация. Водитель просит пассажира пристегнуть ремень безопасности перед началом движения.",
+      "exercise": {
+        "skill": "a2.scene.68.fasten",
+        "correct": "pick-394c3d52c85d",
+        "feedback": "Fasten означает «закрепить», а fasten your seat belt — устойчивое выражение «пристегнуть ремень».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.68.fasten"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a4c8fbb9e609",
+          "label": "rail",
+          "target": "practice-72-main-a2-scene-68-fasten-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-bd3733d51534",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-fasten-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-394c3d52c85d",
+          "label": "fasten",
+          "target": "practice-72-main-a2-scene-68-safety-line-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Глагол со значением «закрепить».",
+        "solution": {
+          "text": "fasten your seat belt before the car starts.",
+          "translation": "Пристегни ремень безопасности перед тем, как машина тронется.",
+          "explanation": "Fasten означает «закрепить», а fasten your seat belt — устойчивое выражение «пристегнуть ремень»."
+        }
+      }
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-safety-line-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "When you work on the roof, you must use a ____.",
+      "speakerId": "ruth",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.safety-line"
+      ],
+      "caption": "Учебная ситуация. При работе на крыше необходимо использовать страховочную верёвку.",
+      "exercise": {
+        "skill": "a2.scene.68.safety-line",
+        "correct": "pick-453a8551a2b2",
+        "feedback": "Safety line — «страховочная верёвка», которая обеспечивает безопасность на высоте.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.68.safety-line"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-92432f03049f",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-safety-line-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-03dcf566b5c3",
+          "label": "rail",
+          "target": "practice-72-main-a2-scene-68-safety-line-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-453a8551a2b2",
+          "label": "safety line",
+          "target": "practice-72-main-a2-scene-68-rescue-team-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-72",
+      "practice": {
+        "hint": "Верёвка для страховки.",
+        "solution": {
+          "text": "When you work on the roof, you must use a safety line.",
+          "translation": "Когда ты работаешь на крыше, ты должен использовать страховочную верёвку.",
+          "explanation": "Safety line — «страховочная верёвка», которая обеспечивает безопасность на высоте."
+        }
+      }
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-rescue-team-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The supplies are in the boat, and the ____ is ready to help.",
+      "speakerId": "lev",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.rescue-team"
+      ],
+      "caption": "Учебная ситуация. На берегу проверяют лодку и снаряжение перед учебным выездом.",
+      "exercise": {
+        "skill": "a2.scene.68.rescue-team",
+        "correct": "pick-7838803f5f66",
+        "feedback": "«Rescue team» означает «спасательная группа» и подходит по смыслу: именно она готова помочь. «Anchor» — якорь, «rail» — перила, они не могут быть готовы помочь.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.68.rescue-team"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7838803f5f66",
+          "label": "rescue team",
+          "target": "practice-72-main-a2-scene-68-supplies-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-034ac94c9d5e",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-rescue-team-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7ea78bd1895f",
+          "label": "rail",
+          "target": "practice-72-main-a2-scene-68-rescue-team-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Кто помогает людям в опасной ситуации?",
+        "solution": {
+          "text": "The supplies are in the boat, and the rescue team is ready to help.",
+          "translation": "Снаряжение в лодке, и спасательная группа готова помочь.",
+          "explanation": "«Rescue team» означает «спасательная группа» и подходит по смыслу: именно она готова помочь. «Anchor» — якорь, «rail» — перила, они не могут быть готовы помочь."
+        }
+      }
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-supplies-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We need more ____ like food and water for the trip.",
+      "speakerId": "lev",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.supplies"
+      ],
+      "caption": "Учебная ситуация. Учебное обсуждение списка вещей для похода",
+      "exercise": {
+        "skill": "a2.scene.68.supplies",
+        "correct": "pick-730feb64c625",
+        "feedback": "Supplies — «припасы; снаряжение», сюда относятся еда и вода.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.68.supplies"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-730feb64c625",
+          "label": "supplies",
+          "target": "practice-72-main-a2-scene-68-balance-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f8a67279ac37",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-supplies-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f8ccfd8d1703",
+          "label": "rail",
+          "target": "practice-72-main-a2-scene-68-supplies-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Припасы, снаряжение.",
+        "solution": {
+          "text": "We need more supplies like food and water for the trip.",
+          "translation": "Нам нужно больше припасов, таких как еда и вода, для поездки.",
+          "explanation": "Supplies — «припасы; снаряжение», сюда относятся еда и вода."
+        }
+      }
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-balance-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "She holds the rope to keep her ____ on the bridge.",
+      "speakerId": "nell",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.balance"
+      ],
+      "caption": "Учебная ситуация. Учебное описание действия человека на мосту",
+      "exercise": {
+        "skill": "a2.scene.68.balance",
+        "correct": "pick-609cd72a9a89",
+        "feedback": "Balance означает «равновесие»; держаться за верёвку помогает сохранить его на мосту.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.68.balance"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-609cd72a9a89",
+          "label": "balance",
+          "target": "practice-72-main-a2-scene-68-stable-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cd65c388211a",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-balance-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-dcdf96387d4a",
+          "label": "rail",
+          "target": "practice-72-main-a2-scene-68-balance-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-72",
+      "practice": {
+        "hint": "Способность сохранять устойчивое положение.",
+        "solution": {
+          "text": "She holds the rope to keep her balance on the bridge.",
+          "translation": "Она держится за верёвку, чтобы сохранить равновесие на мосту.",
+          "explanation": "Balance означает «равновесие»; держаться за верёвку помогает сохранить его на мосту."
+        }
+      }
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-stable-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ladder is not ____, so please be careful.",
+      "speakerId": "nell",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.stable"
+      ],
+      "caption": "Учебная ситуация. Лестница неустойчива, поэтому просят быть осторожным.",
+      "exercise": {
+        "skill": "a2.scene.68.stable",
+        "correct": "pick-1cd1fa95edde",
+        "feedback": "Stable означает «устойчивый»; если лестница не устойчива, нужно быть осторожным.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.68.stable"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e7604eeb5d7e",
+          "label": "rail",
+          "target": "practice-72-main-a2-scene-68-stable-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1cd1fa95edde",
+          "label": "stable",
+          "target": "practice-72-main-a2-scene-68-weight-limit-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f18a5f22f62f",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-stable-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-72",
+      "practice": {
+        "hint": "Прилагательное со значением «устойчивый».",
+        "solution": {
+          "text": "The ladder is not stable, so please be careful.",
+          "translation": "Лестница неустойчива, поэтому, пожалуйста, будь осторожен.",
+          "explanation": "Stable означает «устойчивый»; если лестница не устойчива, нужно быть осторожным."
+        }
+      }
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-weight-limit-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The box is very heavy, so please check the ____ before you carry it.",
+      "speakerId": "ruth",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.weight-limit"
+      ],
+      "caption": "Учебная ситуация. На складе собираются поднять тяжёлую коробку и сверяются с правилами.",
+      "exercise": {
+        "skill": "a2.scene.68.weight-limit",
+        "correct": "pick-4b8b652a165b",
+        "feedback": "«Weight limit» — «ограничение по весу»; при тяжёлой коробке нужно проверить именно его. «Anchor» (якорь) и «rail» (перила) к весу коробки не относятся.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.68.weight-limit"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-18fb0b6f9360",
+          "label": "rail",
+          "target": "practice-72-main-a2-scene-68-weight-limit-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4b8b652a165b",
+          "label": "weight limit",
+          "target": "practice-72-main-a2-scene-68-under-pressure-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4cfa6e32ffbe",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-weight-limit-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-72",
+      "practice": {
+        "hint": "Сколько веса разрешено — это какое ограничение?",
+        "solution": {
+          "text": "The box is very heavy, so please check the weight limit before you carry it.",
+          "translation": "Коробка очень тяжёлая, поэтому, пожалуйста, проверь ограничение по весу, прежде чем нести её.",
+          "explanation": "«Weight limit» — «ограничение по весу»; при тяжёлой коробке нужно проверить именно его. «Anchor» (якорь) и «rail» (перила) к весу коробки не относятся."
+        }
+      }
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-under-pressure-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The bridge is ____ because of all the heavy vehicles.",
+      "speakerId": "lev",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.under-pressure"
+      ],
+      "caption": "Учебная ситуация. Мост испытывает нагрузку из-за тяжёлых машин.",
+      "exercise": {
+        "skill": "a2.scene.68.under-pressure",
+        "correct": "pick-0a392b308a24",
+        "feedback": "Under pressure означает «под нагрузкой; под давлением»; тяжёлые машины создают нагрузку на мост.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.68.under-pressure"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-95a3d3601b6f",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-under-pressure-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-00afc63fdcc8",
+          "label": "rail",
+          "target": "practice-72-main-a2-scene-68-under-pressure-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0a392b308a24",
+          "label": "under pressure",
+          "target": "practice-72-main-a2-scene-68-lose-your-grip-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Выражение «под нагрузкой; под давлением».",
+        "solution": {
+          "text": "The bridge is under pressure because of all the heavy vehicles.",
+          "translation": "Мост находится под нагрузкой из-за всех этих тяжёлых машин.",
+          "explanation": "Under pressure означает «под нагрузкой; под давлением»; тяжёлые машины создают нагрузку на мост."
+        }
+      }
+    },
+    {
+      "id": "practice-72-main-a2-scene-68-lose-your-grip-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "If he ____ on the rope, he will fall.",
+      "speakerId": "lev",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.68.lose-your-grip"
+      ],
+      "caption": "Учебная ситуация. Учебное предупреждение о возможном падении",
+      "exercise": {
+        "skill": "a2.scene.68.lose-your-grip",
+        "correct": "pick-d5fdeabe4ed1",
+        "feedback": "Lose one's grip означает «потерять хватку; разжать руку»; в условии с if используется Present Simple: loses his grip.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.68.lose-your-grip"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-08cb19f3c32a",
+          "label": "rail",
+          "target": "practice-72-main-a2-scene-68-lose-your-grip-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d5fdeabe4ed1",
+          "label": "loses his grip",
+          "target": "practice-72-main-g27-q970dfe08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f5e8cd3af622",
+          "label": "anchor",
+          "target": "practice-72-main-a2-scene-68-lose-your-grip-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Выражение «потерять хватку; разжать руку».",
+        "solution": {
+          "text": "If he loses his grip on the rope, he will fall.",
+          "translation": "Если он разожмёт руку на верёвке, он упадёт.",
+          "explanation": "Lose one's grip означает «потерять хватку; разжать руку»; в условии с if используется Present Simple: loses his grip."
+        }
+      }
+    },
+    {
+      "id": "practice-72-main-g27-q970dfe08-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "If someone ____ already with Owen, we can help from both ends.",
+      "speakerId": "lev",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "g27-q970dfe08"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "If someone is already with Owen, yes. Another pair of hands can keep his balance.",
+        "translation": "Если кто-то уже с Оуэном, да. Ещё одна пара рук поможет удержать равновесие.",
+        "explanation": "В реальном условии после if — Present Simple: if someone is. В главной части возможен can. Were в такой форме перенесло бы смысл в другую, нереальную модель."
+      },
+      "exercise": {
+        "skill": "g27-q970dfe08",
+        "correct": "option-0",
+        "feedback": "В реальном условии после if — Present Simple: if someone is. В главной части возможен can. Were в такой форме перенесло бы смысл в другую, нереальную модель.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "were",
+          "target": "practice-72-main-g27-q970dfe08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "is",
+          "target": "practice-72-main-g27-q970dfe08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "will be",
+          "target": "practice-72-main-g27-q970dfe08-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-72-main-g27-q970dfe08-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "If the kitchen ____ free after lunch, we can make tea there.",
+      "speakerId": "lev",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "g27-q970dfe08"
+      ],
+      "caption": "Учебная ситуация. Планируем, где попить чаю после обеда.",
+      "exercise": {
+        "skill": "g27-q970dfe08",
+        "correct": "pick-320564496446",
+        "feedback": "После if в реальном условии используется Present Simple: the kitchen is free. Главная часть can make tea выражает будущую возможность, поэтому will be здесь не нужно, а are не согласуется с kitchen.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g27-q970dfe08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a1242074ae47",
+          "label": "will be",
+          "target": "practice-72-main-g27-q970dfe08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f78f719b1df4",
+          "label": "are",
+          "target": "practice-72-main-g27-q970dfe08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-320564496446",
+          "label": "is",
+          "target": "u72-decision",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "После условия в настоящем времени говорим о реальной возможности в будущем.",
+        "solution": {
+          "text": "If the kitchen is free after lunch, we can make tea there.",
+          "translation": "Если кухня свободна после обеда, мы можем заварить там чай.",
+          "explanation": "После if в реальном условии используется Present Simple: the kitchen is free. Главная часть can make tea выражает будущую возможность, поэтому will be здесь не нужно, а are не согласуется с kitchen."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Нэлл привязывает возможность спасения к прежней помощи и подготовке, не создаёт верёвку сообщением.",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-72",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a2.scene.68.anchor-rope",
+        "kind": "word",
+        "title": "anchor (rope)",
+        "meaning": "точка крепления верёвки"
+      },
+      {
+        "key": "a2.scene.68.rail",
+        "kind": "word",
+        "title": "rail",
+        "meaning": "перила; ограждение"
+      },
+      {
+        "key": "a2.scene.68.edge",
+        "kind": "word",
+        "title": "edge",
+        "meaning": "край"
+      },
+      {
+        "key": "a2.scene.68.fasten",
+        "kind": "word",
+        "title": "fasten",
+        "meaning": "закрепить"
+      },
+      {
+        "key": "a2.scene.68.safety-line",
+        "kind": "word",
+        "title": "safety line",
+        "meaning": "страховочная верёвка"
+      },
+      {
+        "key": "a2.scene.68.rescue-team",
+        "kind": "word",
+        "title": "rescue team",
+        "meaning": "спасательная группа"
+      },
+      {
+        "key": "a2.scene.68.supplies",
+        "kind": "word",
+        "title": "supplies",
+        "meaning": "снаряжение; припасы"
+      },
+      {
+        "key": "a2.scene.68.balance",
+        "kind": "word",
+        "title": "balance",
+        "meaning": "равновесие"
+      },
+      {
+        "key": "a2.scene.68.stable",
+        "kind": "word",
+        "title": "stable",
+        "meaning": "устойчивый"
+      },
+      {
+        "key": "a2.scene.68.weight-limit",
+        "kind": "word",
+        "title": "weight limit",
+        "meaning": "ограничение по весу"
+      },
+      {
+        "key": "a2.scene.68.under-pressure",
+        "kind": "word",
+        "title": "under pressure",
+        "meaning": "под нагрузкой; под давлением"
+      },
+      {
+        "key": "a2.scene.68.lose-your-grip",
+        "kind": "word",
+        "title": "lose one's grip",
+        "meaning": "потерять хватку; разжать руку"
+      },
+      {
+        "key": "g27",
+        "kind": "grammar",
+        "title": "If и when — реальное условие и время",
+        "meaning": "В реальном будущем условии после if и в придаточной части времени после when обычно стоит Present Simple. Будущее выражается в главной части: If it rains, we’ll stay inside.",
+        "example": "If someone is already with Owen, yes. Another pair of hands can keep his balance."
+      },
+      {
+        "key": "g27-q970dfe08",
+        "kind": "grammar",
+        "title": "If и when — реальное условие и время",
+        "meaning": "В реальном будущем условии после if и в придаточной части времени после when обычно стоит Present Simple. Будущее выражается в главной части: If it rains, we’ll stay inside.",
+        "example": "If someone is already with Owen, yes. Another pair of hands can keep his balance."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e72.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e72.a"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "a2.scene.68.anchor-rope",
+        "prompt": "Is the ____ ready? Did the rescue team bring the supplies?",
+        "answer": "anchor",
+        "wrong": [
+          "rail",
+          "edge"
+        ],
+        "feedback": "Восстановите выражение «точка крепления верёвки» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.68.rail",
+        "prompt": "The ____ is under pressure. Can we fasten the light to this edge?",
+        "answer": "rail",
+        "wrong": [
+          "anchor",
+          "edge"
+        ],
+        "feedback": "Восстановите выражение «перила; ограждение» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.68.edge",
+        "prompt": "The rail is under pressure. Can we fasten the light to this ____?",
+        "answer": "edge",
+        "wrong": [
+          "anchor",
+          "rail"
+        ],
+        "feedback": "Восстановите выражение «край» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.68.fasten",
+        "prompt": "The rail is under pressure. Can we ____ the light to this edge?",
+        "answer": "fasten",
+        "wrong": [
+          "anchor",
+          "rail"
+        ],
+        "feedback": "Восстановите выражение «закрепить» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.68.safety-line",
+        "prompt": "The front floor is under water. The back way needs a ____.",
+        "answer": "safety line",
+        "wrong": [
+          "anchor",
+          "rail"
+        ],
+        "feedback": "Восстановите выражение «страховочная верёвка» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.68.rescue-team",
+        "prompt": "Is the anchor ready? Did the ____ bring the supplies?",
+        "answer": "rescue team",
+        "wrong": [
+          "anchor",
+          "rail"
+        ],
+        "feedback": "Восстановите выражение «спасательная группа» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.68.supplies",
+        "prompt": "Is the anchor ready? Did the rescue team bring the ____?",
+        "answer": "supplies",
+        "wrong": [
+          "anchor",
+          "rail"
+        ],
+        "feedback": "Восстановите выражение «снаряжение; припасы» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.68.balance",
+        "prompt": "If someone is already with Owen, yes. Another pair of hands can keep his ____.",
+        "answer": "balance",
+        "wrong": [
+          "anchor",
+          "rail"
+        ],
+        "feedback": "Восстановите выражение «равновесие» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.68.stable",
+        "prompt": "Only at the checked place. The floor is not ____ enough for extra weight.",
+        "answer": "stable",
+        "wrong": [
+          "anchor",
+          "rail"
+        ],
+        "feedback": "Восстановите выражение «устойчивый» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.68.weight-limit",
+        "prompt": "We do not know the ____. I am marking the unsafe part.",
+        "answer": "weight limit",
+        "wrong": [
+          "anchor",
+          "rail"
+        ],
+        "feedback": "Восстановите выражение «ограничение по весу» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.68.under-pressure",
+        "prompt": "The rail is ____. Can we fasten the light to this edge?",
+        "answer": "under pressure",
+        "wrong": [
+          "anchor",
+          "rail"
+        ],
+        "feedback": "Восстановите выражение «под нагрузкой; под давлением» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.68.lose-your-grip",
+        "prompt": "And if he ____ before that?",
+        "answer": "loses his grip",
+        "wrong": [
+          "anchor",
+          "rail"
+        ],
+        "feedback": "Восстановите выражение «потерять хватку; разжать руку» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g27-q970dfe08",
+        "prompt": "If someone ____ already with Owen, we can help from both ends.",
+        "answer": "is",
+        "wrong": [
+          "will be",
+          "were"
+        ],
+        "feedback": "В реальном условии после if — Present Simple: if someone is. В главной части возможен can. Were в такой форме перенесло бы смысл в другую, нереальную модель.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r72-rain",
+    "contact": "nell",
+    "contactRole": "Механик",
+    "phoneContext": "Нэлл привязывает возможность спасения к прежней помощи и подготовке, не создаёт верёвку сообщением.",
+    "openings": [
+      "We need to know which end has help already. Tell me what you can see when you reach it.",
+      "We need to know which end has help already. Tell me what you can see when you reach it."
+    ],
+    "reply": "Good. Do not answer for a place you cannot see.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 72 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g27",
+        "title": "If и when — реальное условие и время",
+        "overview": "В реальном будущем условии после if и в придаточной части времени после when обычно стоит Present Simple. Будущее выражается в главной части: If it rains, we’ll stay inside.",
+        "sections": [
+          {
+            "title": "Общее правило и будущая ситуация",
+            "paragraphs": [
+              "Нулевое условное предложение описывает обычную закономерность. Первое условное — возможную конкретную будущую ситуацию. В результате может стоять will, can или повелительная форма."
+            ],
+            "table": {
+              "headers": [
+                "Тип",
+                "Схема",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Общее правило",
+                  "If + Present Simple, Present Simple",
+                  "If it rains, the road gets wet."
+                ],
+                [
+                  "Будущий результат",
+                  "If + Present Simple, will + V1",
+                  "If it rains, we’ll wait."
+                ],
+                [
+                  "Возможность",
+                  "If + Present Simple, can + V1",
+                  "If the rope holds, we can reach the step."
+                ],
+                [
+                  "Инструкция",
+                  "If + Present Simple, повелительная форма",
+                  "If you hear the bell, stop."
+                ],
+                [
+                  "Будущее время",
+                  "When + Present Simple, will + V1",
+                  "When Mae arrives, I’ll call."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "If не равно when",
+            "paragraphs": [
+              "If означает «если»: событие может произойти, а может и нет. When означает «когда»: говорящий рассматривает событие как ожидаемое и уточняет момент.",
+              "Before, after, as soon as и until в придаточных времени о будущем следуют той же базовой модели: I’ll call after I get home. Если придаточная часть первая, после неё обычно ставится запятая."
+            ],
+            "examples": [
+              {
+                "en": "If I hear my name, I’ll look at your face.",
+                "ru": "Если я услышу своё имя, я посмотрю на тебя."
+              },
+              {
+                "en": "I’ll send it when Mae gets home.",
+                "ru": "Я отправлю это, когда Мэй вернётся домой."
+              },
+              {
+                "en": "Wait here until I come back.",
+                "ru": "Подожди здесь, пока я не вернусь.",
+                "explanation": "В английской части после until нет дополнительного not."
+              }
+            ]
+          },
+          {
+            "title": "Где will всё-таки возможен",
+            "paragraphs": [
+              "Правило относится к придаточному условию или времени. В прямом вопросе When will she arrive? will уместен: спрашивают о будущем времени. В I don’t know when she will arrive это косвенный вопрос, а не инструкция «когда она придёт».",
+              "В этом курсе тренируются реальные условия, а не воображаемые ситуации с would. Не добавляй will автоматически в обе половины предложения."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "If the rope will hold, we can cross.",
+            "right": "If the rope holds, we can cross.",
+            "explanation": "В реальном условии о будущем после if используется Present Simple."
+          },
+          {
+            "wrong": "I’ll call when she will get home.",
+            "right": "I’ll call when she gets home.",
+            "explanation": "Это придаточная часть времени, поэтому gets."
+          },
+          {
+            "wrong": "If it rain, we’ll wait.",
+            "right": "If it rains, we’ll wait.",
+            "explanation": "В Present Simple у it нужно -s."
+          }
+        ],
+        "recap": [
+          "Это общее правило, условие будущего или указание времени?",
+          "После if/when в такой придаточной части стоит Present Simple?",
+          "В результате выбери will, can или инструкцию по смыслу."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-075-phone",
+      "version": "1.0.0",
+      "goal": "Нэлл привязывает возможность спасения к прежней помощи и подготовке, не создаёт верёвку сообщением.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I can describe my side and wait for your answer about the other.",
+              "translation": "Могу описать свою сторону и подождать твоего ответа о другой.",
+              "response": [
+                {
+                  "text": "Good. Do not answer for a place you cannot see.",
+                  "translation": "Хорошо. Не отвечай за место, которого не видишь."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "We need to know which end has help already. Tell me what you can see when you reach it.",
+        "translation": "Нужно знать, на каком конце уже помогают. Когда доберёшься, скажи, что видишь."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Нужно знать, на каком конце уже помогают. Когда доберёшься, скажи, что видишь.",
+        "Нужно знать, на каком конце уже помогают. Когда доберёшься, скажи, что видишь."
+      ],
+      "replies": [
+        {
+          "text": "I can describe my side and wait for your answer about the other.",
+          "translation": "Могу описать свою сторону и подождать твоего ответа о другой."
+        }
+      ],
+      "patterns": [
+        "I can describe my side and wait for your answer about the other.",
+        "The front floor is under water. The back way needs a safety line.",
+        "Is the anchor ready? Did the rescue team bring the supplies?",
+        "That depends on the crew you sent. We have to check, not guess.",
+        "The rail is under pressure. Can we fasten the light to this edge?",
+        "Only at the checked place. The floor is not stable enough for extra weight.",
+        "We do not know the weight limit. I am marking the unsafe part.",
+        "Can we help if the rope is not there?",
+        "If someone is already with Owen, yes. Another pair of hands can keep his balance.",
+        "And if he loses his grip before that?",
+        "Then we may be too late. That is why the promise and the back exit matter. Bring your light."
+      ]
+    }
+  }
+}

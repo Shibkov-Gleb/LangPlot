@@ -1,0 +1,2339 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-112",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Человек который помог",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 112"
+  },
+  "entrySceneId": "u143-arrival",
+  "resources": [
+    {
+      "id": "setting-143",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-3528ba4269929ece047d1267",
+      "path": "assets/voices/es-a2-gemini/175f6810a51201ac5dde91b5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-3cb63f9a90e5c039dea62780",
+      "path": "assets/voices/es-a2-gemini/569fe3690a9048885a206141.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mateo",
+      "path": "assets/spanish-v2/portrait-mateo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-b60d23a58f70ece68bb44310",
+      "path": "assets/voices/es-a2-gemini/7cbefdbfa1b9a4148a75b08f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-ea7fa61fe8a7fce7bdfa6eec",
+      "path": "assets/voices/es-a2-gemini/0fe08fac215f56986540294e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e96d367035423b83e1ddf3c6",
+      "path": "assets/voices/es-a2-gemini/f1ddcd171413dabe004516d0.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e1f4194a8e52edd1b7b29e06",
+      "path": "assets/voices/es-a2-gemini/2dd556ffc9151e743c3234b3.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-6119245f058f2f77c4db8b87",
+      "path": "assets/voices/es-a2-gemini/e09bda070531601b2695b763.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g33",
+      "description": "Que/donde с известным предшественником"
+    },
+    {
+      "id": "es.a2.v37.19",
+      "description": "permitir"
+    },
+    {
+      "id": "es.a2.v37.20",
+      "description": "prohibir"
+    },
+    {
+      "id": "es.a2.v37.21",
+      "description": "respetar las normas"
+    },
+    {
+      "id": "es.a2.v37.22",
+      "description": "ayudar a los vecinos"
+    },
+    {
+      "id": "es.a2.v37.23",
+      "description": "No se puede fumar."
+    },
+    {
+      "id": "es.a2.v37.24",
+      "description": "Es un servicio público."
+    },
+    {
+      "id": "es.a2.v37.25",
+      "description": "Hay que respetar el horario."
+    },
+    {
+      "id": "es.a2.v37.26",
+      "description": "¿Está permitido entrar?"
+    },
+    {
+      "id": "es.a2.g33-qb6264464",
+      "description": "Que/donde с известным предшественником"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u143-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Никита предлагает указать в отчёте работника, честно описавшего перенос коробки. Тот не хочет публичного имени, но согласен подтвердить показания принимающей стороне. Полезный свидетель не обязан становиться героем афиши.",
+      "resourceId": "setting-143",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u143-next-arrival",
+          "label": "Далее",
+          "target": "u143-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u143-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-143",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u143-memory-known-0",
+          "label": "Продолжить",
+          "target": "u143-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-142",
+            "equals": true
+          }
+        },
+        {
+          "id": "u143-memory-known-1",
+          "label": "Продолжить",
+          "target": "u143-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-142",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u143-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-143",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u143-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u143-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-142",
+            "equals": true
+          }
+        },
+        {
+          "id": "u143-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u143-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-142",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u143-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «La etiqueta tiene que ser clara.».",
+      "resourceId": "setting-143",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u143-next-memory-a",
+          "label": "Далее",
+          "target": "u143-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u143-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero esperar la revisión.».",
+      "resourceId": "setting-143",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u143-next-memory-b",
+          "label": "Далее",
+          "target": "u143-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u143-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-143",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u143-next-memory-neutral",
+          "label": "Далее",
+          "target": "u143-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u143-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Testigo / Uso acordado del testimonio",
+      "resourceId": "setting-143",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u143-next-artifact",
+          "label": "Далее",
+          "target": "practice-143-es-a2-v37-21-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-3528ba4269929ece047d1267"
+    },
+    {
+      "id": "u143-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Показания можно проверить без превращения человека в публичную фигуру.",
+      "resourceId": "setting-143",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u143-next-meaning-check",
+          "label": "Далее",
+          "target": "u143-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u143-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-143",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u143-decision-0",
+          "label": "Respetamos su decisión.",
+          "target": "u143-answer-0",
+          "setFlags": {
+            "es.a2.choice-143": true
+          },
+          "journalEntry": "Достоверность проверяется адресатом, не аудиторией новостей."
+        },
+        {
+          "id": "u143-decision-1",
+          "label": "Quiero pedir su permiso por escrito.",
+          "target": "u143-answer-1",
+          "setFlags": {
+            "es.a2.choice-143": false
+          },
+          "journalEntry": "Согласие не додумывается командой."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u143-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien.",
+      "resourceId": "setting-143",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u143-next-answer-0",
+          "label": "Далее",
+          "target": "u143-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-3cb63f9a90e5c039dea62780"
+    },
+    {
+      "id": "u143-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Достоверность проверяется адресатом, не аудиторией новостей.",
+      "resourceId": "setting-143",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u143-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u143-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Le preguntamos.",
+      "resourceId": "setting-143",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u143-next-answer-1",
+          "label": "Далее",
+          "target": "u143-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-b60d23a58f70ece68bb44310"
+    },
+    {
+      "id": "u143-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Согласие не додумывается командой.",
+      "resourceId": "setting-143",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u143-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u143-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Es la persona que vio la entrega.",
+      "speakerId": "nikita",
+      "resourceId": "setting-143",
+      "marks": [
+        {
+          "text": "que vio la entrega",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.g33"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u143-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita",
+      "voiceId": "voice-ea7fa61fe8a7fce7bdfa6eec"
+    },
+    {
+      "id": "u143-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No quiere aparecer en las noticias.",
+      "speakerId": "ines",
+      "resourceId": "setting-143",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u143-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-e96d367035423b83e1ddf3c6"
+    },
+    {
+      "id": "u143-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Puede hablar con quien recibe el informe.",
+      "speakerId": "mateo",
+      "resourceId": "setting-143",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u143-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-e1f4194a8e52edd1b7b29e06"
+    },
+    {
+      "id": "u143-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Eso basta.",
+      "speakerId": "nikita",
+      "resourceId": "setting-143",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u143-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita",
+      "voiceId": "voice-6119245f058f2f77c4db8b87"
+    },
+    {
+      "id": "u143-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, pero hay que respetar las normas del edificio: no se puede fumar y hay que respetar el horario.",
+      "speakerId": "ines",
+      "resourceId": "setting-143",
+      "marks": [
+        {
+          "text": "respetar las normas",
+          "note": "es.a2.v37.21"
+        },
+        {
+          "text": "no se puede fumar",
+          "note": "es.a2.v37.23"
+        },
+        {
+          "text": "hay que respetar el horario.",
+          "note": "es.a2.v37.25"
+        },
+        {
+          "text": "que respetar las normas del edificio: no se puede fumar y hay que respetar el horario",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.v37.21",
+        "es.a2.v37.23",
+        "es.a2.v37.25",
+        "es.a2.g33"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u143-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u143-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Es un servicio público, así que permitir la entrada a un testigo es normal.",
+      "speakerId": "mateo",
+      "resourceId": "setting-143",
+      "marks": [
+        {
+          "text": "permitir",
+          "note": "es.a2.v37.19"
+        },
+        {
+          "text": "Es un servicio público",
+          "note": "es.a2.v37.24"
+        },
+        {
+          "text": "que permitir la entrada a un testigo es normal",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.v37.19",
+        "es.a2.v37.24",
+        "es.a2.g33"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u143-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u143-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Está permitido entrar sin cita?",
+      "speakerId": "nikita",
+      "resourceId": "setting-143",
+      "marks": [
+        {
+          "text": "¿Está permitido entrar",
+          "note": "es.a2.v37.26"
+        }
+      ],
+      "introduces": [
+        "es.a2.v37.26"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u143-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u143-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, prohibir la entrada sin cita es la regla, pero podemos ayudar a los vecinos con una llamada.",
+      "speakerId": "ines",
+      "resourceId": "setting-143",
+      "marks": [
+        {
+          "text": "prohibir",
+          "note": "es.a2.v37.20"
+        },
+        {
+          "text": "ayudar a los vecinos",
+          "note": "es.a2.v37.22"
+        }
+      ],
+      "introduces": [
+        "es.a2.v37.20",
+        "es.a2.v37.22"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u143-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u143-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces, ¿el testigo puede venir mañana?",
+      "speakerId": "mateo",
+      "resourceId": "setting-143",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u143-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u143-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, y no tiene que ser famoso. Solo confirmar lo que vio.",
+      "speakerId": "nikita",
+      "resourceId": "setting-143",
+      "marks": [
+        {
+          "text": "que ser famoso",
+          "note": "es.a2.g33"
+        },
+        {
+          "text": "que vio",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.g33",
+        "es.a2.g33"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u143-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u143-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "De acuerdo. Hablaré con quien recibe el informe para que sepan que viene.",
+      "speakerId": "ines",
+      "resourceId": "setting-143",
+      "marks": [
+        {
+          "text": "que sepan que viene",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.g33"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u143-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u143-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto. Así respetamos las normas y ayudamos a los vecinos.",
+      "speakerId": "mateo",
+      "resourceId": "setting-143",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u143-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u143-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Eso basta para el informe.",
+      "speakerId": "nikita",
+      "resourceId": "setting-143",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u143-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero hay que ____ del edificio: no se puede fumar y hay que respetar el horario.",
+      "resourceId": "setting-143",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.21"
+      ],
+      "support": {
+        "model": "Sí, pero hay que respetar las normas del edificio: no se puede fumar y hay que respetar el horario.",
+        "translation": "Да, но нужно соблюдать правила здания: курить нельзя, и нужно соблюдать режим работы.",
+        "explanation": "соблюдать правила"
+      },
+      "id": "practice-143-es-a2-v37-21-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.21",
+        "correct": "option-0",
+        "feedback": "соблюдать правила",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-21-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "hay que respetar el horario.",
+          "target": "practice-143-es-a2-v37-21-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-23-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero hay que ____ del edificio: no se puede fumar y hay que respetar el horario.",
+      "resourceId": "setting-143",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.21"
+      ],
+      "support": {
+        "model": "Sí, pero hay que respetar las normas del edificio: no se puede fumar y hay que respetar el horario.",
+        "translation": "Да, но нужно соблюдать правила здания: курить нельзя, и нужно соблюдать режим работы.",
+        "explanation": "соблюдать правила"
+      },
+      "id": "practice-143-es-a2-v37-21-recall",
+      "caption": "Восстановите выражение: «соблюдать правила»",
+      "exercise": {
+        "skill": "es.a2.v37.21",
+        "correct": "option-0",
+        "feedback": "соблюдать правила",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "hay que respetar el horario.",
+          "target": "practice-143-es-a2-v37-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero hay que respetar las normas del edificio: ____ y hay que respetar el horario.",
+      "resourceId": "setting-143",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.23"
+      ],
+      "support": {
+        "model": "Sí, pero hay que respetar las normas del edificio: no se puede fumar y hay que respetar el horario.",
+        "translation": "Да, но нужно соблюдать правила здания: курить нельзя, и нужно соблюдать режим работы.",
+        "explanation": "Курить нельзя."
+      },
+      "id": "practice-143-es-a2-v37-23-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.23",
+        "correct": "option-0",
+        "feedback": "Курить нельзя.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-25-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "hay que respetar el horario.",
+          "target": "practice-143-es-a2-v37-23-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-23-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero hay que respetar las normas del edificio: ____ y hay que respetar el horario.",
+      "resourceId": "setting-143",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.23"
+      ],
+      "support": {
+        "model": "Sí, pero hay que respetar las normas del edificio: no se puede fumar y hay que respetar el horario.",
+        "translation": "Да, но нужно соблюдать правила здания: курить нельзя, и нужно соблюдать режим работы.",
+        "explanation": "Курить нельзя."
+      },
+      "id": "practice-143-es-a2-v37-23-recall",
+      "caption": "Восстановите выражение: «Курить нельзя.»",
+      "exercise": {
+        "skill": "es.a2.v37.23",
+        "correct": "option-0",
+        "feedback": "Курить нельзя.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "hay que respetar el horario.",
+          "target": "practice-143-es-a2-v37-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero hay que respetar las normas del edificio: no se puede fumar y ____",
+      "resourceId": "setting-143",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.25"
+      ],
+      "support": {
+        "model": "Sí, pero hay que respetar las normas del edificio: no se puede fumar y hay que respetar el horario.",
+        "translation": "Да, но нужно соблюдать правила здания: курить нельзя, и нужно соблюдать режим работы.",
+        "explanation": "Нужно соблюдать режим работы."
+      },
+      "id": "practice-143-es-a2-v37-25-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.25",
+        "correct": "option-0",
+        "feedback": "Нужно соблюдать режим работы.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "hay que respetar el horario.",
+          "target": "practice-143-es-a2-v37-19-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-25-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-25-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero hay que respetar las normas del edificio: no se puede fumar y ____",
+      "resourceId": "setting-143",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.25"
+      ],
+      "support": {
+        "model": "Sí, pero hay que respetar las normas del edificio: no se puede fumar y hay que respetar el horario.",
+        "translation": "Да, но нужно соблюдать правила здания: курить нельзя, и нужно соблюдать режим работы.",
+        "explanation": "Нужно соблюдать режим работы."
+      },
+      "id": "practice-143-es-a2-v37-25-recall",
+      "caption": "Восстановите выражение: «Нужно соблюдать режим работы.»",
+      "exercise": {
+        "skill": "es.a2.v37.25",
+        "correct": "option-0",
+        "feedback": "Нужно соблюдать режим работы.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "hay que respetar el horario.",
+          "target": "practice-143-es-a2-v37-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Es un servicio público, así que ____ la entrada a un testigo es normal.",
+      "resourceId": "setting-143",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.19"
+      ],
+      "support": {
+        "model": "Es un servicio público, así que permitir la entrada a un testigo es normal.",
+        "translation": "Это общественная услуга, поэтому разрешать вход свидетелю — это нормально.",
+        "explanation": "разрешать"
+      },
+      "id": "practice-143-es-a2-v37-19-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.19",
+        "correct": "option-0",
+        "feedback": "разрешать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-19-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "permitir",
+          "target": "practice-143-es-a2-v37-24-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-19-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Es un servicio público, así que ____ la entrada a un testigo es normal.",
+      "resourceId": "setting-143",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.19"
+      ],
+      "support": {
+        "model": "Es un servicio público, así que permitir la entrada a un testigo es normal.",
+        "translation": "Это общественная услуга, поэтому разрешать вход свидетелю — это нормально.",
+        "explanation": "разрешать"
+      },
+      "id": "practice-143-es-a2-v37-19-recall",
+      "caption": "Восстановите выражение: «разрешать»",
+      "exercise": {
+        "skill": "es.a2.v37.19",
+        "correct": "option-0",
+        "feedback": "разрешать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "permitir",
+          "target": "practice-143-es-a2-v37-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____, así que permitir la entrada a un testigo es normal.",
+      "resourceId": "setting-143",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.24"
+      ],
+      "support": {
+        "model": "Es un servicio público, así que permitir la entrada a un testigo es normal.",
+        "translation": "Это общественная услуга, поэтому разрешать вход свидетелю — это нормально.",
+        "explanation": "Это общественная услуга."
+      },
+      "id": "practice-143-es-a2-v37-24-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.24",
+        "correct": "option-0",
+        "feedback": "Это общественная услуга.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-24-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Es un servicio público",
+          "target": "practice-143-es-a2-v37-26-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-24-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____, así que permitir la entrada a un testigo es normal.",
+      "resourceId": "setting-143",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.24"
+      ],
+      "support": {
+        "model": "Es un servicio público, así que permitir la entrada a un testigo es normal.",
+        "translation": "Это общественная услуга, поэтому разрешать вход свидетелю — это нормально.",
+        "explanation": "Это общественная услуга."
+      },
+      "id": "practice-143-es-a2-v37-24-recall",
+      "caption": "Восстановите выражение: «Это общественная услуга.»",
+      "exercise": {
+        "skill": "es.a2.v37.24",
+        "correct": "option-0",
+        "feedback": "Это общественная услуга.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Es un servicio público",
+          "target": "practice-143-es-a2-v37-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ sin cita?",
+      "resourceId": "setting-143",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.26"
+      ],
+      "support": {
+        "model": "¿Está permitido entrar sin cita?",
+        "translation": "Входить разрешено без записи?",
+        "explanation": "Входить разрешено?"
+      },
+      "id": "practice-143-es-a2-v37-26-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.26",
+        "correct": "option-0",
+        "feedback": "Входить разрешено?",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-26-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "¿Está permitido entrar",
+          "target": "practice-143-es-a2-v37-20-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-26-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ sin cita?",
+      "resourceId": "setting-143",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.26"
+      ],
+      "support": {
+        "model": "¿Está permitido entrar sin cita?",
+        "translation": "Входить разрешено без записи?",
+        "explanation": "Входить разрешено?"
+      },
+      "id": "practice-143-es-a2-v37-26-recall",
+      "caption": "Восстановите выражение: «Входить разрешено?»",
+      "exercise": {
+        "skill": "es.a2.v37.26",
+        "correct": "option-0",
+        "feedback": "Входить разрешено?",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "¿Está permitido entrar",
+          "target": "practice-143-es-a2-v37-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, ____ la entrada sin cita es la regla, pero podemos ayudar a los vecinos con una llamada.",
+      "resourceId": "setting-143",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.20"
+      ],
+      "support": {
+        "model": "No, prohibir la entrada sin cita es la regla, pero podemos ayudar a los vecinos con una llamada.",
+        "translation": "Нет, запрещать вход без записи — это правило, но мы можем помочь соседям звонком.",
+        "explanation": "запрещать"
+      },
+      "id": "practice-143-es-a2-v37-20-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.20",
+        "correct": "option-0",
+        "feedback": "запрещать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-20-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-20-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "prohibir",
+          "target": "practice-143-es-a2-v37-22-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, ____ la entrada sin cita es la regla, pero podemos ayudar a los vecinos con una llamada.",
+      "resourceId": "setting-143",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.20"
+      ],
+      "support": {
+        "model": "No, prohibir la entrada sin cita es la regla, pero podemos ayudar a los vecinos con una llamada.",
+        "translation": "Нет, запрещать вход без записи — это правило, но мы можем помочь соседям звонком.",
+        "explanation": "запрещать"
+      },
+      "id": "practice-143-es-a2-v37-20-recall",
+      "caption": "Восстановите выражение: «запрещать»",
+      "exercise": {
+        "skill": "es.a2.v37.20",
+        "correct": "option-0",
+        "feedback": "запрещать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "prohibir",
+          "target": "practice-143-es-a2-v37-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, prohibir la entrada sin cita es la regla, pero podemos ____ con una llamada.",
+      "resourceId": "setting-143",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.22"
+      ],
+      "support": {
+        "model": "No, prohibir la entrada sin cita es la regla, pero podemos ayudar a los vecinos con una llamada.",
+        "translation": "Нет, запрещать вход без записи — это правило, но мы можем помочь соседям звонком.",
+        "explanation": "помогать соседям"
+      },
+      "id": "practice-143-es-a2-v37-22-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.22",
+        "correct": "option-0",
+        "feedback": "помогать соседям",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-22-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "ayudar a los vecinos",
+          "target": "practice-143-es-a2-g33-qb6264464-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-22-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, prohibir la entrada sin cita es la regla, pero podemos ____ con una llamada.",
+      "resourceId": "setting-143",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.22"
+      ],
+      "support": {
+        "model": "No, prohibir la entrada sin cita es la regla, pero podemos ayudar a los vecinos con una llamada.",
+        "translation": "Нет, запрещать вход без записи — это правило, но мы можем помочь соседям звонком.",
+        "explanation": "помогать соседям"
+      },
+      "id": "practice-143-es-a2-v37-22-recall",
+      "caption": "Восстановите выражение: «помогать соседям»",
+      "exercise": {
+        "skill": "es.a2.v37.22",
+        "correct": "option-0",
+        "feedback": "помогать соседям",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "no se puede fumar",
+          "target": "practice-143-es-a2-v37-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "respetar las normas",
+          "target": "practice-143-es-a2-v37-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "ayudar a los vecinos",
+          "target": "practice-143-es-a2-g33-qb6264464-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "practice-143-es-a2-g33-qb6264464-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Es la caja que abrimos ayer.",
+      "caption": "Que соединяет существительное с уточнением: la caja que abrimos. Donde обозначает место: el hotel donde dormimos. На A2 выбираем известный, конкретный предмет или место и indicativo. Предшествующее существительное должно быть понятно.",
+      "resourceId": "setting-143",
+      "marks": [
+        {
+          "text": "Es la caja que abrimos ayer.",
+          "note": "es.a2.g33"
+        }
+      ],
+      "introduces": [
+        "es.a2.g33-qb6264464",
+        "es.a2.g33"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-143-es-a2-v37-21-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Гостиница, где ночевали",
+      "resourceId": "setting-143",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g33-qb6264464"
+      ],
+      "support": {
+        "model": "Es la caja que abrimos ayer.",
+        "translation": "Это та коробка, которую мы вчера открыли.",
+        "explanation": "Que соединяет существительное с уточнением: la caja que abrimos. Donde обозначает место: el hotel donde dormimos. На A2 выбираем известный, конкретный предмет или место и indicativo. Предшествующее существительное должно быть понятно."
+      },
+      "id": "practice-143-es-a2-g33-qb6264464-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g33-qb6264464",
+        "correct": "option-2",
+        "feedback": "Que соединяет существительное с уточнением: la caja que abrimos. Donde обозначает место: el hotel donde dormimos. На A2 выбираем известный, конкретный предмет или место и indicativo. Предшествующее существительное должно быть понятно.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g33-qb6264464"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "el hotel donde dormimos",
+          "target": "u143-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "el hotel quién dormimos",
+          "target": "practice-143-es-a2-g33-qb6264464-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "el hotel que dormimos",
+          "target": "practice-143-es-a2-g33-qb6264464-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-143",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Матео письменное подтверждение, что свидетель может прийти без записи и без публичного упоминания.",
+      "resourceId": "setting-143",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-143",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g33",
+        "kind": "grammar",
+        "title": "Que/donde с известным предшественником",
+        "meaning": "Que соединяет существительное с уточнением: la caja que abrimos. Donde обозначает место: el hotel donde dormimos. На A2 выбираем известный, конкретный предмет или место и indicativo. Предшествующее существительное должно быть понятно.",
+        "example": "Es la caja que abrimos ayer."
+      },
+      {
+        "key": "es.a2.v37.19",
+        "kind": "word",
+        "title": "permitir",
+        "meaning": "разрешать",
+        "example": "Es un servicio público, así que permitir la entrada a un testigo es normal."
+      },
+      {
+        "key": "es.a2.v37.20",
+        "kind": "word",
+        "title": "prohibir",
+        "meaning": "запрещать",
+        "example": "No, prohibir la entrada sin cita es la regla, pero podemos ayudar a los vecinos con una llamada."
+      },
+      {
+        "key": "es.a2.v37.21",
+        "kind": "word",
+        "title": "respetar las normas",
+        "meaning": "соблюдать правила",
+        "example": "Sí, pero hay que respetar las normas del edificio: no se puede fumar y hay que respetar el horario."
+      },
+      {
+        "key": "es.a2.v37.22",
+        "kind": "word",
+        "title": "ayudar a los vecinos",
+        "meaning": "помогать соседям",
+        "example": "No, prohibir la entrada sin cita es la regla, pero podemos ayudar a los vecinos con una llamada."
+      },
+      {
+        "key": "es.a2.v37.23",
+        "kind": "word",
+        "title": "No se puede fumar.",
+        "meaning": "Курить нельзя.",
+        "example": "Sí, pero hay que respetar las normas del edificio: no se puede fumar y hay que respetar el horario."
+      },
+      {
+        "key": "es.a2.v37.24",
+        "kind": "word",
+        "title": "Es un servicio público.",
+        "meaning": "Это общественная услуга.",
+        "example": "Es un servicio público, así que permitir la entrada a un testigo es normal."
+      },
+      {
+        "key": "es.a2.v37.25",
+        "kind": "word",
+        "title": "Hay que respetar el horario.",
+        "meaning": "Нужно соблюдать режим работы.",
+        "example": "Sí, pero hay que respetar las normas del edificio: no se puede fumar y hay que respetar el horario."
+      },
+      {
+        "key": "es.a2.v37.26",
+        "kind": "word",
+        "title": "¿Está permitido entrar?",
+        "meaning": "Входить разрешено?",
+        "example": "¿Está permitido entrar sin cita?"
+      },
+      {
+        "key": "es.a2.g33-qb6264464",
+        "kind": "grammar",
+        "title": "Que/donde с известным предшественником",
+        "meaning": "Que соединяет существительное с уточнением: la caja que abrimos. Donde обозначает место: el hotel donde dormimos. На A2 выбираем известный, конкретный предмет или место и indicativo. Предшествующее существительное должно быть понятно.",
+        "example": "Es la caja que abrimos ayer."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-143",
+    "openings": [
+      "¿Puedes escribirme que el testigo puede entrar sin cita?",
+      "¿Puedes escribirme que el testigo puede entrar sin cita?"
+    ],
+    "contact": "mateo",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Человек который помог. Запись: Testigo / Uso acordado del testimonio. Подтверждённый ответ: Показания можно проверить без превращения человека в публичную фигуру.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Матео письменное подтверждение, что свидетель может прийти без записи и без публичного упоминания.",
+    "reply": "Sí, lo escribo: sin cita y sin nombre público.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "es.a2.choice-112",
+      "es.a2.choice-113",
+      "es.a2.choice-114",
+      "es.a2.choice-115",
+      "es.a2.choice-116",
+      "es.a2.choice-117",
+      "es.a2.choice-118",
+      "es.a2.choice-119",
+      "es.a2.choice-120",
+      "es.a2.choice-121",
+      "es.a2.choice-122",
+      "es.a2.choice-123",
+      "es.a2.choice-124",
+      "es.a2.choice-125",
+      "es.a2.choice-126",
+      "es.a2.choice-127",
+      "es.a2.choice-128",
+      "es.a2.choice-129",
+      "es.a2.choice-130",
+      "es.a2.choice-131",
+      "es.a2.choice-132",
+      "es.a2.choice-133",
+      "es.a2.choice-134",
+      "es.a2.choice-135",
+      "es.a2.choice-136",
+      "es.a2.choice-137",
+      "es.a2.choice-138",
+      "es.a2.choice-139",
+      "es.a2.choice-140",
+      "es.a2.choice-141",
+      "es.a2.choice-142",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-143",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v37.21",
+        "prompt": "Sí, pero hay que ____ del edificio: no se puede fumar y hay que respetar el horario.",
+        "answer": "respetar las normas",
+        "wrong": [
+          "hay que respetar el horario.",
+          "no se puede fumar"
+        ],
+        "feedback": "соблюдать правила",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.23",
+        "prompt": "Sí, pero hay que respetar las normas del edificio: ____ y hay que respetar el horario.",
+        "answer": "no se puede fumar",
+        "wrong": [
+          "hay que respetar el horario.",
+          "respetar las normas"
+        ],
+        "feedback": "Курить нельзя.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.25",
+        "prompt": "Sí, pero hay que respetar las normas del edificio: no se puede fumar y ____",
+        "answer": "hay que respetar el horario.",
+        "wrong": [
+          "respetar las normas",
+          "no se puede fumar"
+        ],
+        "feedback": "Нужно соблюдать режим работы.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.19",
+        "prompt": "Es un servicio público, así que ____ la entrada a un testigo es normal.",
+        "answer": "permitir",
+        "wrong": [
+          "no se puede fumar",
+          "respetar las normas"
+        ],
+        "feedback": "разрешать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.24",
+        "prompt": "____, así que permitir la entrada a un testigo es normal.",
+        "answer": "Es un servicio público",
+        "wrong": [
+          "no se puede fumar",
+          "respetar las normas"
+        ],
+        "feedback": "Это общественная услуга.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.26",
+        "prompt": "____ sin cita?",
+        "answer": "¿Está permitido entrar",
+        "wrong": [
+          "respetar las normas",
+          "no se puede fumar"
+        ],
+        "feedback": "Входить разрешено?",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.20",
+        "prompt": "No, ____ la entrada sin cita es la regla, pero podemos ayudar a los vecinos con una llamada.",
+        "answer": "prohibir",
+        "wrong": [
+          "respetar las normas",
+          "no se puede fumar"
+        ],
+        "feedback": "запрещать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.22",
+        "prompt": "No, prohibir la entrada sin cita es la regla, pero podemos ____ con una llamada.",
+        "answer": "ayudar a los vecinos",
+        "wrong": [
+          "no se puede fumar",
+          "respetar las normas"
+        ],
+        "feedback": "помогать соседям",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g33-qb6264464",
+        "prompt": "Гостиница, где ночевали\n____",
+        "answer": "el hotel donde dormimos",
+        "wrong": [
+          "el hotel quién dormimos",
+          "el hotel que dormimos"
+        ],
+        "feedback": "Que соединяет существительное с уточнением: la caja que abrimos. Donde обозначает место: el hotel donde dormimos. На A2 выбираем известный, конкретный предмет или место и indicativo. Предшествующее существительное должно быть понятно.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 112 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g33",
+        "title": "Que и donde с известным предшественником",
+        "overview": "Относительные местоимения que и donde помогают уточнить существительное. На уровне A2 мы используем их с известным, конкретным предшественником и глаголом в indicativo. Que может относиться к людям и предметам, donde — только к местам. В этом справочнике разберём правила выбора, построение предложений и типичные ошибки.",
+        "sections": [
+          {
+            "title": "Que: уточнение предмета или человека",
+            "paragraphs": [
+              "Que соединяет существительное (предшественника) с придаточным, которое его уточняет. Предшественник должен быть известен слушающему. Например: Es la caja que abrimos ayer. — Это коробка, которую мы вчера открыли. Que может относиться как к предметам, так и к людям: El chico que vive aquí es mi amigo.",
+              "В отличие от русского языка, que не изменяется по роду и числу и не опускается. Нельзя сказать *Es la caja abrimos; нужно Es la caja que abrimos."
+            ],
+            "examples": [
+              {
+                "en": "Es la caja que abrimos ayer.",
+                "ru": "Это коробка, которую мы вчера открыли.",
+                "explanation": "Que относится к la caja."
+              },
+              {
+                "en": "El hombre que trabaja aquí es mi vecino.",
+                "ru": "Мужчина, который здесь работает, — мой сосед.",
+                "explanation": "Que относится к человеку."
+              },
+              {
+                "en": "No encuentro el libro que me prestaste.",
+                "ru": "Я не нахожу книгу, которую ты мне одолжил.",
+                "explanation": "Que уточняет el libro."
+              }
+            ]
+          },
+          {
+            "title": "Donde: уточнение места",
+            "paragraphs": [
+              "Donde используется, когда предшественник обозначает место: el hotel, la casa, la ciudad, el parque. Например: Es el hotel donde dormimos. — Это отель, где мы спали. Donde не изменяется и всегда относится к месту.",
+              "Нельзя использовать que для места, если имеется в виду «где»: *el hotel que dormimos — ошибка. Правильно: el hotel donde dormimos. Однако que может относиться к месту, если придаточное не обозначает местонахождение: Es el hotel que compramos. — Это отель, который мы купили (не «где»)."
+            ],
+            "examples": [
+              {
+                "en": "Es el hotel donde dormimos.",
+                "ru": "Это отель, где мы спали.",
+                "explanation": "Donde относится к el hotel."
+              },
+              {
+                "en": "La casa donde vivo es pequeña.",
+                "ru": "Дом, где я живу, маленький.",
+                "explanation": "Donde указывает на место."
+              },
+              {
+                "en": "El parque donde jugamos está cerca.",
+                "ru": "Парк, где мы играем, находится близко.",
+                "explanation": "Donde с предшественником-местом."
+              }
+            ]
+          },
+          {
+            "title": "Утверждение, отрицание и вопрос",
+            "paragraphs": [
+              "Относительные придаточные с que и donde могут входить в утвердительные, отрицательные и вопросительные предложения. Отрицание ставится перед глаголом в главной или придаточной части. В вопросе порядок слов может меняться, но que/donde сохраняются.",
+              "Например: ¿Es esta la caja que abrimos? — Это та коробка, которую мы открыли? No conozco el hotel donde dormiste. — Я не знаю отеля, где ты спал."
+            ],
+            "examples": [
+              {
+                "en": "¿Es este el libro que buscas?",
+                "ru": "Это та книга, которую ты ищешь?",
+                "explanation": "Вопрос с que."
+              },
+              {
+                "en": "No recuerdo la calle donde vive.",
+                "ru": "Я не помню улицу, где он живёт.",
+                "explanation": "Отрицание в главной части, donde в придаточной."
+              },
+              {
+                "en": "No es la casa que vimos ayer.",
+                "ru": "Это не тот дом, который мы видели вчера.",
+                "explanation": "Отрицание и que в одном предложении."
+              }
+            ]
+          },
+          {
+            "title": "Границы употребления: известный предшественник и indicativo",
+            "paragraphs": [
+              "На уровне A2 мы используем que и donde с известным, конкретным предшественником. Придаточное предложение описывает реальный объект, поэтому глагол стоит в indicativo. Например: El hombre que vive aquí es mi vecino (мы знаем, о каком мужчине речь).",
+              "Если предшественник неизвестен или неопределён, могут использоваться другие формы (subjuntivo), но это выходит за рамки A2. Пока ограничиваемся конкретными случаями."
+            ],
+            "examples": [
+              {
+                "en": "La chica que estudia conmigo es simpática.",
+                "ru": "Девушка, которая учится со мной, симпатичная.",
+                "explanation": "Известный предшественник, indicativo."
+              },
+              {
+                "en": "El restaurante donde comimos era caro.",
+                "ru": "Ресторан, где мы ели, был дорогим.",
+                "explanation": "Конкретное место, indicativo."
+              },
+              {
+                "en": "Necesito el bolso que está en la mesa.",
+                "ru": "Мне нужна сумка, которая на столе.",
+                "explanation": "Известный предмет, indicativo."
+              }
+            ]
+          },
+          {
+            "title": "Контраст с похожими конструкциями",
+            "paragraphs": [
+              "Не путайте относительное que с союзом que в других функциях (например, в косвенной речи или в сравнительных оборотах). Также не путайте donde с dónde (вопросительное слово с акцентом). Сравните: ¿Dónde vives? — Где ты живёшь? (вопрос) и La casa donde vivo es pequeña. — Дом, где я живу, маленький (относительное).",
+              "Que может опускаться в русском переводе, но в испанском оно обязательно. Нельзя сказать *Es la caja abrimos; нужно Es la caja que abrimos."
+            ],
+            "examples": [
+              {
+                "en": "¿Dónde está el hotel? — El hotel donde dormimos está aquí.",
+                "ru": "Где отель? — Отель, где мы спали, здесь.",
+                "explanation": "Dónde (вопрос) и donde (относительное)."
+              },
+              {
+                "en": "Creo que es la caja que abrimos.",
+                "ru": "Я думаю, что это коробка, которую мы открыли.",
+                "explanation": "Первое que — союз, второе — относительное местоимение."
+              },
+              {
+                "en": "Es el hotel que compramos, no donde dormimos.",
+                "ru": "Это отель, который мы купили, а не тот, где мы спали.",
+                "explanation": "Que относится к объекту, donde — к месту."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Es el hotel que dormimos.",
+            "right": "Es el hotel donde dormimos.",
+            "explanation": "Для обозначения места используется donde, а не que."
+          },
+          {
+            "wrong": "Es la caja abrimos ayer.",
+            "right": "Es la caja que abrimos ayer.",
+            "explanation": "Относительное местоимение que обязательно; его нельзя опускать."
+          }
+        ],
+        "recap": [
+          "Que используется для уточнения предмета или человека.",
+          "Donde используется для уточнения места.",
+          "Предшественник должен быть известен слушающему.",
+          "Глагол в придаточном стоит в indicativo.",
+          "Не путайте относительное donde с вопросительным dónde."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "¿Puedes escribirme que el testigo puede entrar sin cita?",
+        "translation": "Можешь написать мне, что свидетель может войти без записи?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-112-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Матео письменное подтверждение, что свидетель может прийти без записи и без публичного упоминания.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Gracias. ¿Y que no aparece en las noticias?",
+              "translation": "Спасибо. И что он не появится в новостях?",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Sí, lo escribo: sin cita y sin nombre público.",
+                  "translation": "Да, я напишу: без записи и без публичного имени."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Perfecto. Solo necesito el texto para el informe.",
+              "translation": "Отлично. Мне нужен только текст для отчёта.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "De acuerdo. Te lo mando por escrito.",
+                  "translation": "Хорошо. Я отправлю тебе это письменно."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, hasta luego.",
+              "translation": "Спасибо, до встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, hasta luego.",
+                  "translation": "Спасибо, до встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Можешь написать мне, что свидетель может войти без записи?",
+        "Можешь написать мне, что свидетель может войти без записи?"
+      ],
+      "replies": [
+        {
+          "text": "Gracias. ¿Y que no aparece en las noticias?",
+          "translation": "Спасибо. И что он не появится в новостях?"
+        },
+        {
+          "text": "Perfecto. Solo necesito el texto para el informe.",
+          "translation": "Отлично. Мне нужен только текст для отчёта."
+        }
+      ],
+      "patterns": [
+        "Gracias. ¿Y que no aparece en las noticias?",
+        "Perfecto. Solo necesito el texto para el informe.",
+        "Es la persona que vio la entrega.",
+        "No quiere aparecer en las noticias.",
+        "Puede hablar con quien recibe el informe.",
+        "Eso basta.",
+        "Sí, pero hay que respetar las normas del edificio: no se puede fumar y hay que respetar el horario.",
+        "Es un servicio público, así que permitir la entrada a un testigo es normal.",
+        "¿Está permitido entrar sin cita?",
+        "No, prohibir la entrada sin cita es la regla, pero podemos ayudar a los vecinos con una llamada.",
+        "Entonces, ¿el testigo puede venir mañana?",
+        "Sí, y no tiene que ser famoso. Solo confirmar lo que vio.",
+        "De acuerdo. Hablaré con quien recibe el informe para que sepan que viene.",
+        "Perfecto. Así respetamos las normas y ayudamos a los vecinos.",
+        "Eso basta para el informe."
+      ]
+    }
+  }
+}

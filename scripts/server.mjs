@@ -277,7 +277,9 @@ try {
   if (command === 'init') {
     const file = await initialize(root, process.argv[3]);
     console.log(
-      'Окружение: ' + file + '\nДобавьте DEEPSEEK_API_KEY, затем выполните ./langplot deploy.',
+      'Окружение: ' +
+        file +
+        '\nДобавьте YANDEX_API_KEY и YANDEX_FOLDER_ID, затем выполните ./langplot deploy.',
     );
   } else {
     if (

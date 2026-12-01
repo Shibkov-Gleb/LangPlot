@@ -28,7 +28,7 @@ try {
     );
   await writeFile(path.resolve('.env.production'), env, { flag: 'wx', mode: 0o600 });
   console.log(
-    'Создан .env.production с отдельным паролем PostgreSQL. Заполните DEEPSEEK_API_KEY перед запуском.',
+    'Создан .env.production с отдельным паролем PostgreSQL. Заполните YANDEX_API_KEY и YANDEX_FOLDER_ID перед запуском.',
   );
 } catch (error) {
   console.error(error?.code === 'EEXIST' ? '.env.production уже существует.' : error.message);

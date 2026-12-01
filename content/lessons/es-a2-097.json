@@ -1,0 +1,1012 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-097",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Не та команда",
+    "status": "draft",
+    "description": "Кабинет отражений · урок 97"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "reflections",
+      "path": "assets/spanish/reflections.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-3a666ef4306baedc8d64b9d4",
+      "path": "assets/voices/es-a2/3a666ef4306baedc8d64b9d4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-401797c49d1cfb79867677d0",
+      "path": "assets/voices/es-a2/401797c49d1cfb79867677d0.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3c46a24b3edd3fff913eb48d",
+      "path": "assets/voices/es-a2/3c46a24b3edd3fff913eb48d.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-53e5da446c84c8338351d1d2",
+      "path": "assets/voices/es-a2/53e5da446c84c8338351d1d2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-5e987aa25076660e5e6c8cea",
+      "path": "assets/voices/es-a2/5e987aa25076660e5e6c8cea.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8bfdb11989f23d503ee80ab3",
+      "path": "assets/voices/es-a2/8bfdb11989f23d503ee80ab3.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8d7f6c3460b26db607f26cb0",
+      "path": "assets/voices/es-a2/8d7f6c3460b26db607f26cb0.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-2d7aaaaaf2d36982b300fa7e",
+      "path": "assets/voices/es-a2/2d7aaaaaf2d36982b300fa7e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-2ae706f9dae98db8f3d598bb",
+      "path": "assets/voices/es-a2/2ae706f9dae98db8f3d598bb.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-daee4741039d06f2b87c2010",
+      "path": "assets/voices/es-a2/daee4741039d06f2b87c2010.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-0aaf0bbd91351a6877410907",
+      "path": "assets/voices/es-a2/0aaf0bbd91351a6877410907.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-df747e7bfbfab4e87830e9c4",
+      "path": "assets/voices/es-a2/df747e7bfbfab4e87830e9c4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-bd4a3a2cc2c6547f3ccf4021",
+      "path": "assets/voices/es-a2/bd4a3a2cc2c6547f3ccf4021.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g16",
+      "description": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение."
+    },
+    {
+      "id": "es.a2.v25.10",
+      "description": "приключенческий роман"
+    },
+    {
+      "id": "es.a2.v25.11",
+      "description": "комедия"
+    },
+    {
+      "id": "es.a2.v25.12",
+      "description": "фильм ужасов"
+    },
+    {
+      "id": "es.a2.v25.13",
+      "description": "документальный фильм"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "На берегу Никита слышит просьбу передать одну вещь и повторяет её с неверным адресатом. Матео останавливает действие до передачи, затем даёт ему спокойно уточнить. Языковая ошибка не запускает аварию.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-96",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-96",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-96",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-96",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero ver desde el principio.».",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero escuchar esa frase otra vez.».",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dámelo, por favor.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "voiceId": "voice-3a666ef4306baedc8d64b9d4"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿A Inés?",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-401797c49d1cfb79867677d0"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No. A mí.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "voiceId": "voice-3c46a24b3edd3fff913eb48d"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Te lo doy a ti.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-53e5da446c84c8338351d1d2"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "A mí / A Inés",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-5e987aa25076660e5e6c8cea",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la novela de aventuras",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "la novela de aventuras",
+          "note": "es.a2.v25.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-8bfdb11989f23d503ee80ab3",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «приключенческий роман»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "el escritor / la escritora",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "el actor / la actriz",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "la novela de aventuras",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v25.10"
+      ],
+      "exercise": {
+        "skill": "es.a2.v25.10",
+        "correct": "word-task-0-correct",
+        "feedback": "la novela de aventuras — приключенческий роман. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la comedia",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "la comedia",
+          "note": "es.a2.v25.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-8d7f6c3460b26db607f26cb0",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «комедия»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "el escritor / la escritora",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "el actor / la actriz",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "la comedia",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v25.11"
+      ],
+      "exercise": {
+        "skill": "es.a2.v25.11",
+        "correct": "word-task-1-correct",
+        "feedback": "la comedia — комедия. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la película de miedo",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "la película de miedo",
+          "note": "es.a2.v25.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-2d7aaaaaf2d36982b300fa7e",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «фильм ужасов»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "el escritor / la escritora",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "el actor / la actriz",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "la película de miedo",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v25.12"
+      ],
+      "exercise": {
+        "skill": "es.a2.v25.12",
+        "correct": "word-task-2-correct",
+        "feedback": "la película de miedo — фильм ужасов. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el documental",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "el documental",
+          "note": "es.a2.v25.13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-2ae706f9dae98db8f3d598bb",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «документальный фильм»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "el escritor / la escritora",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "el actor / la actriz",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "el documental",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v25.13"
+      ],
+      "exercise": {
+        "skill": "es.a2.v25.13",
+        "correct": "word-task-3-correct",
+        "feedback": "el documental — документальный фильм. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Утвердительная команда «посмотри на это»",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "Утвердительная команда «посмотри на это»",
+          "note": "es.a2.g16"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-correct",
+          "label": "míralo",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "mira lo",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "lo mira",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a2.g16"
+      ],
+      "exercise": {
+        "skill": "es.a2.g16",
+        "correct": "grammar-correct",
+        "feedback": "míralo. Слово пишется слитно и сохраняет ударение в mira.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Quiero verlo.",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "Quiero verlo.",
+          "note": "es.a2.g16"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-daee4741039d06f2b87c2010",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Míralo. Estoy leyéndolo.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-0aaf0bbd91351a6877410907",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Когда происходит реальная передача?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "После уточнения, не на ошибочном ответе.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "¿A ti?",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a2.choice-97": true
+          },
+          "journalEntry": "Вещь передана только после подтверждения."
+        },
+        {
+          "id": "decision-1",
+          "label": "Quiero repetir la instrucción.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a2.choice-97": false
+          },
+          "journalEntry": "Он подтверждает смысл до действия."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "voiceId": "voice-df747e7bfbfab4e87830e9c4"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Вещь передана только после подтверждения.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Adelante.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "voiceId": "voice-bd4a3a2cc2c6547f3ccf4021"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Он подтверждает смысл до действия.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g16",
+        "kind": "grammar",
+        "title": "Местоимения при imperativo, infinitivo и gerundio",
+        "meaning": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение.",
+        "example": "Quiero verlo."
+      },
+      {
+        "key": "es.a2.v25.10",
+        "kind": "word",
+        "title": "la novela de aventuras",
+        "meaning": "приключенческий роман"
+      },
+      {
+        "key": "es.a2.v25.11",
+        "kind": "word",
+        "title": "la comedia",
+        "meaning": "комедия"
+      },
+      {
+        "key": "es.a2.v25.12",
+        "kind": "word",
+        "title": "la película de miedo",
+        "meaning": "фильм ужасов"
+      },
+      {
+        "key": "es.a2.v25.13",
+        "kind": "word",
+        "title": "el documental",
+        "meaning": "документальный фильм"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-97",
+    "openings": [
+      "¿Qué sabemos ahora?",
+      "¿Qué sabemos ahora?"
+    ],
+    "contact": "mateo",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Не та команда. Запись: A mí / A Inés. Подтверждённый ответ: После уточнения, не на ошибочном ответе.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. Comparemos los datos de la escena.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "story.route-f"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 97 завершён"
+    }
+  }
+}

@@ -1,0 +1,2228 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-029",
+    "version": "1.1.0",
+    "title": "Что в кепке?",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 29"
+  },
+  "entrySceneId": "u31-arrival",
+  "resources": [
+    {
+      "id": "r31-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-31",
+      "path": "assets/season/depot.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-owen-31",
+      "path": "assets/last-row/owen.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-ad28dbf25dfb3d1980e08f6b",
+      "path": "assets/voices/en-a2-gemini/6a139077b8d30585ceddf007.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ffa8edfe1152ccbd66232c83",
+      "path": "assets/voices/en-a2-gemini/3693a84b1da62b3bea1c43cd.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-2bd7ff519c4134fa06fd36a1",
+      "path": "assets/voices/en-a2-gemini/850f36c2dc94ee317c97048f.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v07.15",
+      "description": "rubbish / garbage"
+    },
+    {
+      "id": "v07.16",
+      "description": "bin / trash can"
+    },
+    {
+      "id": "v07.17",
+      "description": "washing machine"
+    },
+    {
+      "id": "v07.18",
+      "description": "dishwasher"
+    },
+    {
+      "id": "v07.19",
+      "description": "vacuum cleaner"
+    },
+    {
+      "id": "v07.20",
+      "description": "iron"
+    },
+    {
+      "id": "v07.21",
+      "description": "tidy"
+    },
+    {
+      "id": "v07.22",
+      "description": "wash up"
+    },
+    {
+      "id": "v07.23",
+      "description": "take out"
+    },
+    {
+      "id": "v07.24",
+      "description": "repair"
+    },
+    {
+      "id": "v07.25",
+      "description": "broken"
+    },
+    {
+      "id": "v07.26",
+      "description": "do the housework"
+    },
+    {
+      "id": "v07.27",
+      "description": "make the bed"
+    },
+    {
+      "id": "v07.28",
+      "description": "hang up the washing"
+    },
+    {
+      "id": "g04",
+      "description": "Present Simple и Present Continuous"
+    },
+    {
+      "id": "g04-qf28f5627",
+      "description": "Present Simple и Present Continuous"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u31-arrival",
+      "text": "Днём в субботу Оуэн опускается в смотровую яму, протягивает Льву свою кепку вместо ведра. В кепку падают винт, пуговица и освещённая фонарём медная стружка.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-31",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u31-next",
+          "label": "Дальше",
+          "target": "u31-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u31-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-31",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u31-choose-a",
+          "label": "Keep the screw in the cap.",
+          "target": "u31-response-0-0",
+          "setFlags": {
+            "e31d.a": true,
+            "known.e31d.a": true
+          },
+          "journalEntry": "The screw is with Owen's things.",
+          "translation": "Держи винт в кепке."
+        },
+        {
+          "id": "u31-choose-b",
+          "label": "Draw the new wire.",
+          "target": "u31-response-1-0",
+          "setFlags": {
+            "e31d.a": false,
+            "known.e31d.a": true
+          },
+          "journalEntry": "The new wire leads to the desk.",
+          "translation": "Нарисуйте новый провод."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u31-document-intro",
+      "text": "Here's the night-shift list Mae and Ada used. Read it while I put the speaker together.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-31",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u31-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-31",
+      "voiceId": "voice-ad28dbf25dfb3d1980e08f6b"
+    },
+    {
+      "id": "u31-response-0-0",
+      "text": "Good. You can put it back when we're done.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-31",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u31-next",
+          "label": "Дальше",
+          "target": "u31-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-31",
+      "voiceId": "voice-ffa8edfe1152ccbd66232c83"
+    },
+    {
+      "id": "u31-response-1-0",
+      "text": "Draw it from the back seat to the desk.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-31",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u31-next",
+          "label": "Дальше",
+          "target": "u31-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-31",
+      "voiceId": "voice-2bd7ff519c4134fa06fd36a1"
+    },
+    {
+      "id": "u31-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Do not put that in the trash can. It is not garbage yet.",
+      "resourceId": "background-31",
+      "marks": [
+        {
+          "text": "garbage",
+          "note": "v07.15"
+        },
+        {
+          "text": "trash can",
+          "note": "v07.16"
+        }
+      ],
+      "introduces": [
+        "v07.15",
+        "v07.15",
+        "v07.16",
+        "v07.16"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u31-line-1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31"
+    },
+    {
+      "id": "u31-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "A button, a screw and red sand. I am trying to keep your hat tidy.",
+      "resourceId": "background-31",
+      "marks": [
+        {
+          "text": "tidy",
+          "note": "v07.21"
+        }
+      ],
+      "introduces": [
+        "v07.21",
+        "v07.21"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u31-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u31-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Copper, not sand. I usually repair the front speaker. Today I am checking the back one.",
+      "resourceId": "background-31",
+      "marks": [
+        {
+          "text": "repair",
+          "note": "v07.24"
+        },
+        {
+          "text": "I usually repair the front speaker. Today I am checking the back one",
+          "note": "g04"
+        }
+      ],
+      "introduces": [
+        "v07.24",
+        "v07.24",
+        "g04",
+        "g04-qf28f5627"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u31-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31"
+    },
+    {
+      "id": "u31-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Do you use that vacuum cleaner for the steps?",
+      "resourceId": "background-31",
+      "marks": [
+        {
+          "text": "vacuum cleaner",
+          "note": "v07.19"
+        }
+      ],
+      "introduces": [
+        "v07.19",
+        "v07.19"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u31-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u31-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "For dry dirt. The washing machine does our cloths. The iron stays upstairs.",
+      "resourceId": "background-31",
+      "marks": [
+        {
+          "text": "washing machine",
+          "note": "v07.17"
+        },
+        {
+          "text": "iron",
+          "note": "v07.20"
+        }
+      ],
+      "introduces": [
+        "v07.17",
+        "v07.17",
+        "v07.20",
+        "v07.20"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u31-line-5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31"
+    },
+    {
+      "id": "u31-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "And the dishwasher? Does that belong to the depot?",
+      "resourceId": "background-31",
+      "marks": [
+        {
+          "text": "dishwasher",
+          "note": "v07.18"
+        }
+      ],
+      "introduces": [
+        "v07.18",
+        "v07.18"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u31-line-6",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u31-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Broken. We wash up ourselves. Do the housework, make the bed, come here and do it again.",
+      "resourceId": "background-31",
+      "marks": [
+        {
+          "text": "wash up",
+          "note": "v07.22"
+        },
+        {
+          "text": "Broken",
+          "note": "v07.25"
+        },
+        {
+          "text": "Do the housework",
+          "note": "v07.26"
+        },
+        {
+          "text": "make the bed",
+          "note": "v07.27"
+        }
+      ],
+      "introduces": [
+        "v07.22",
+        "v07.22",
+        "v07.25",
+        "v07.25",
+        "v07.26",
+        "v07.26",
+        "v07.27",
+        "v07.27"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u31-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31"
+    },
+    {
+      "id": "u31-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I can take out the dirty cloths and hang up the washing later. Who put that new wire in?",
+      "resourceId": "background-31",
+      "marks": [
+        {
+          "text": "take out",
+          "note": "v07.23"
+        },
+        {
+          "text": "hang up the washing",
+          "note": "v07.28"
+        }
+      ],
+      "introduces": [
+        "v07.23",
+        "v07.23",
+        "v07.28",
+        "v07.28"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u31-expanded-main-8",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u31-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "I did, for Mae. She said the children needed to hear a safety test.",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u31-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31"
+    },
+    {
+      "id": "u31-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "But there were no children on my bus.",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u31-expanded-main-10",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u31-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "No. That is why I wanted you here, under the seats.",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-31-main-v07-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31"
+    },
+    {
+      "id": "practice-31-main-v07-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Do not put that in the trash can. It is not ____ yet.",
+      "speakerId": "owen",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «мусор». Ищите подходящую форму.",
+      "support": {
+        "model": "Do not put that in the trash can. It is not garbage yet.",
+        "translation": "Не клади это в мусорное ведро. Это пока не мусор.",
+        "explanation": "Восстановите выражение «мусор» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v07.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «мусор» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "washing machine",
+          "target": "practice-31-main-v07-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "garbage",
+          "target": "practice-31-main-v07-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "trash can",
+          "target": "practice-31-main-v07-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31"
+    },
+    {
+      "id": "practice-31-main-v07-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The old bread is bad now, so please put it in the ____.",
+      "speakerId": "owen",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.15"
+      ],
+      "caption": "Учебная ситуация. Дома после обеда нужно выбросить испорченный хлеб.",
+      "exercise": {
+        "skill": "v07.15",
+        "correct": "pick-9f2fd1c4db5d",
+        "feedback": "Испорченный хлеб выбрасывают в мусор — «garbage». Стиральная и посудомоечная машины для этого не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v07.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a0213757cf13",
+          "label": "dishwasher",
+          "target": "practice-31-main-v07-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9f2fd1c4db5d",
+          "label": "garbage",
+          "target": "practice-31-main-v07-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b465b0d35179",
+          "label": "washing machine",
+          "target": "practice-31-main-v07-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31",
+      "practice": {
+        "hint": "Куда выбрасывают испорченные продукты?",
+        "solution": {
+          "text": "The old bread is bad now, so please put it in the garbage.",
+          "translation": "Старый хлеб теперь плохой, поэтому, пожалуйста, выброси его в мусор.",
+          "explanation": "Испорченный хлеб выбрасывают в мусор — «garbage». Стиральная и посудомоечная машины для этого не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-31-main-v07-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Do not put that in the ____. It is not garbage yet.",
+      "speakerId": "owen",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «мусорное ведро». Ищите подходящую форму.",
+      "support": {
+        "model": "Do not put that in the trash can. It is not garbage yet.",
+        "translation": "Не клади это в мусорное ведро. Это пока не мусор.",
+        "explanation": "Восстановите выражение «мусорное ведро» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v07.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «мусорное ведро» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "trash can",
+          "target": "practice-31-main-v07-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "garbage",
+          "target": "practice-31-main-v07-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "washing machine",
+          "target": "practice-31-main-v07-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31"
+    },
+    {
+      "id": "practice-31-main-v07-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "There is a lot of rubbish on the kitchen floor, so please bring the ____.",
+      "speakerId": "owen",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.16"
+      ],
+      "caption": "Учебная ситуация. На кухне на полу мусор, нужен предмет, куда его собрать.",
+      "exercise": {
+        "skill": "v07.16",
+        "correct": "pick-52d7164c3c0f",
+        "feedback": "Мусор собирают в мусорное ведро — «trash can». «Garbage» — это сам мусор, а не ёмкость.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v07.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-52d7164c3c0f",
+          "label": "trash can",
+          "target": "practice-31-main-v07-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-eebcc1319ed8",
+          "label": "garbage",
+          "target": "practice-31-main-v07-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-54f6c2469888",
+          "label": "washing machine",
+          "target": "practice-31-main-v07-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31",
+      "practice": {
+        "hint": "Ёмкость для мусора.",
+        "solution": {
+          "text": "There is a lot of rubbish on the kitchen floor, so please bring the trash can.",
+          "translation": "На полу на кухне много мусора, поэтому, пожалуйста, принеси мусорное ведро.",
+          "explanation": "Мусор собирают в мусорное ведро — «trash can». «Garbage» — это сам мусор, а не ёмкость."
+        }
+      }
+    },
+    {
+      "id": "practice-31-main-v07-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My shirt is very dirty, so I put it in the ____.",
+      "speakerId": "owen",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.17"
+      ],
+      "caption": "Учебная ситуация. Рубашка сильно испачкалась, её нужно постирать.",
+      "exercise": {
+        "skill": "v07.17",
+        "correct": "pick-08d65819760f",
+        "feedback": "Грязную одежду кладут в стиральную машину — «washing machine». Мусор и мусорное ведро для стирки не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v07.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-dff7eb46e24b",
+          "label": "trash can",
+          "target": "practice-31-main-v07-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-08d65819760f",
+          "label": "washing machine",
+          "target": "practice-31-main-v07-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d6c6327224aa",
+          "label": "garbage",
+          "target": "practice-31-main-v07-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31",
+      "practice": {
+        "hint": "Бытовая техника для стирки одежды.",
+        "solution": {
+          "text": "My shirt is very dirty, so I put it in the washing machine.",
+          "translation": "Моя рубашка очень грязная, поэтому я кладу её в стиральную машину.",
+          "explanation": "Грязную одежду кладут в стиральную машину — «washing machine». Мусор и мусорное ведро для стирки не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-31-main-v07-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "After dinner there are many dirty plates, so I put them in the ____.",
+      "speakerId": "lev",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.18"
+      ],
+      "caption": "Учебная ситуация. После ужина осталась грязная посуда.",
+      "exercise": {
+        "skill": "v07.18",
+        "correct": "pick-10fcfd45b793",
+        "feedback": "Грязные тарелки кладут в посудомоечную машину — «dishwasher». Мусорное ведро и мусор здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v07.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8ea35b2d3d71",
+          "label": "trash can",
+          "target": "practice-31-main-v07-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5d458091a690",
+          "label": "garbage",
+          "target": "practice-31-main-v07-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-10fcfd45b793",
+          "label": "dishwasher",
+          "target": "practice-31-main-v07-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Техника для мытья посуды.",
+        "solution": {
+          "text": "After dinner there are many dirty plates, so I put them in the dishwasher.",
+          "translation": "После ужина много грязных тарелок, поэтому я кладу их в посудомоечную машину.",
+          "explanation": "Грязные тарелки кладут в посудомоечную машину — «dishwasher». Мусорное ведро и мусор здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-31-main-v07-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The carpet is dirty, so I use the ____ to clean it.",
+      "speakerId": "lev",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.19"
+      ],
+      "caption": "Учебная ситуация. Ковёр запылился, нужен прибор для чистки.",
+      "exercise": {
+        "skill": "v07.19",
+        "correct": "pick-aae80553a111",
+        "feedback": "Пыль с ковра убирают пылесосом — «vacuum cleaner». Мусорное ведро и мусор для чистки ковра не годятся.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v07.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-92cd59bf91fc",
+          "label": "garbage",
+          "target": "practice-31-main-v07-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b9a7f484f596",
+          "label": "trash can",
+          "target": "practice-31-main-v07-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-aae80553a111",
+          "label": "vacuum cleaner",
+          "target": "practice-31-main-v07-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Прибор, который всасывает пыль.",
+        "solution": {
+          "text": "The carpet is dirty, so I use the vacuum cleaner to clean it.",
+          "translation": "Ковёр грязный, поэтому я использую пылесос, чтобы его почистить.",
+          "explanation": "Пыль с ковра убирают пылесосом — «vacuum cleaner». Мусорное ведро и мусор для чистки ковра не годятся."
+        }
+      }
+    },
+    {
+      "id": "practice-31-main-v07-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My shirt is not smooth, so I need the ____ to make it smooth.",
+      "speakerId": "owen",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.20"
+      ],
+      "caption": "Учебная ситуация. Рубашка помялась, и её нужно привести в порядок.",
+      "exercise": {
+        "skill": "v07.20",
+        "correct": "pick-ea095a6be1e1",
+        "feedback": "Утюг — это прибор, которым гладят одежду, поэтому «iron» подходит. Мусорное ведро и мусор не могут разгладить рубашку.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v07.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-650220d0b5a4",
+          "label": "trash can",
+          "target": "practice-31-main-v07-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-36509eb1f22b",
+          "label": "garbage",
+          "target": "practice-31-main-v07-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ea095a6be1e1",
+          "label": "iron",
+          "target": "practice-31-main-v07-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31",
+      "practice": {
+        "hint": "Прибор для глажки одежды.",
+        "solution": {
+          "text": "My shirt is not smooth, so I need the iron to make it smooth.",
+          "translation": "Моя рубашка не гладкая, поэтому мне нужен утюг, чтобы сделать её гладкой.",
+          "explanation": "Утюг — это прибор, которым гладят одежду, поэтому «iron» подходит. Мусорное ведро и мусор не могут разгладить рубашку."
+        }
+      }
+    },
+    {
+      "id": "practice-31-main-v07-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Your room is very clean and everything is in the right place. It is very ____.",
+      "speakerId": "lev",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.21"
+      ],
+      "caption": "Учебная ситуация. Комната чистая, все вещи на своих местах.",
+      "exercise": {
+        "skill": "v07.21",
+        "correct": "pick-f35193af541f",
+        "feedback": "Если всё на своих местах, комната опрятная — «tidy». «Garbage» и «trash can» относятся к мусору, а не к порядку.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v07.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f35193af541f",
+          "label": "tidy",
+          "target": "practice-31-main-v07-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-91dee7c36ad6",
+          "label": "trash can",
+          "target": "practice-31-main-v07-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-981e24564eba",
+          "label": "garbage",
+          "target": "practice-31-main-v07-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Так говорят о порядке в комнате.",
+        "solution": {
+          "text": "Your room is very clean and everything is in the right place. It is very tidy.",
+          "translation": "Твоя комната очень чистая, и всё на своих местах. Она очень опрятная.",
+          "explanation": "Если всё на своих местах, комната опрятная — «tidy». «Garbage» и «trash can» относятся к мусору, а не к порядку."
+        }
+      }
+    },
+    {
+      "id": "practice-31-main-v07-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "There are many dirty plates after lunch, so I ____ now.",
+      "speakerId": "owen",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.22"
+      ],
+      "caption": "Учебная ситуация. После обеда осталась грязная посуда, её нужно помыть.",
+      "exercise": {
+        "skill": "v07.22",
+        "correct": "pick-28e6988e9a10",
+        "feedback": "Мыть посуду — «wash up». «Garbage» и «trash can» — существительные о мусоре, они не выражают действие.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v07.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3ec9c5fca92e",
+          "label": "garbage",
+          "target": "practice-31-main-v07-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d736dca564f0",
+          "label": "trash can",
+          "target": "practice-31-main-v07-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-28e6988e9a10",
+          "label": "wash up",
+          "target": "practice-31-main-v07-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31",
+      "practice": {
+        "hint": "Мыть посуду после еды.",
+        "solution": {
+          "text": "There are many dirty plates after lunch, so I wash up now.",
+          "translation": "После обеда много грязных тарелок, поэтому я сейчас мою посуду.",
+          "explanation": "Мыть посуду — «wash up». «Garbage» и «trash can» — существительные о мусоре, они не выражают действие."
+        }
+      }
+    },
+    {
+      "id": "practice-31-main-v07-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The bin is full, so I ____ the rubbish now.",
+      "speakerId": "lev",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.23"
+      ],
+      "caption": "Учебная ситуация. Ведро переполнено, мусор нужно убрать из дома.",
+      "exercise": {
+        "skill": "v07.23",
+        "correct": "pick-f75749dda45b",
+        "feedback": "Выносить мусор — «take out». «Garbage» и «trash can» — существительные, они не подходят на место глагола.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v07.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d71a856dd34f",
+          "label": "garbage",
+          "target": "practice-31-main-v07-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f75749dda45b",
+          "label": "take out",
+          "target": "practice-31-main-v07-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b2c0177046d2",
+          "label": "trash can",
+          "target": "practice-31-main-v07-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Вынести мусор.",
+        "solution": {
+          "text": "The bin is full, so I take out the rubbish now.",
+          "translation": "Ведро полное, поэтому я сейчас выношу мусор.",
+          "explanation": "Выносить мусор — «take out». «Garbage» и «trash can» — существительные, они не подходят на место глагола."
+        }
+      }
+    },
+    {
+      "id": "practice-31-main-v07-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The old chair is broken, so my dad can ____ it this weekend.",
+      "speakerId": "owen",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.24"
+      ],
+      "caption": "Учебная ситуация. Старый стул сломался, его можно починить.",
+      "exercise": {
+        "skill": "v07.24",
+        "correct": "pick-0df4c5941822",
+        "feedback": "Сломанную вещь можно починить — «repair». «Trash can» и «garbage» — существительные о мусоре, они не подходят на место глагола.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v07.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-0df4c5941822",
+          "label": "repair",
+          "target": "practice-31-main-v07-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ea3ce168c525",
+          "label": "trash can",
+          "target": "practice-31-main-v07-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b716ba0ba2d6",
+          "label": "garbage",
+          "target": "practice-31-main-v07-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31",
+      "practice": {
+        "hint": "Сделать сломанную вещь снова рабочей.",
+        "solution": {
+          "text": "The old chair is broken, so my dad can repair it this weekend.",
+          "translation": "Старый стул сломан, поэтому мой папа может починить его в эти выходные.",
+          "explanation": "Сломанную вещь можно починить — «repair». «Trash can» и «garbage» — существительные о мусоре, они не подходят на место глагола."
+        }
+      }
+    },
+    {
+      "id": "practice-31-main-v07-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The flat is dirty and the beds are not made, so on Saturday we ____ together.",
+      "speakerId": "owen",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.26"
+      ],
+      "caption": "Учебная ситуация. В квартире грязно и постели не застелены, нужны домашние дела.",
+      "exercise": {
+        "skill": "v07.26",
+        "correct": "pick-5d7ccb1eff5b",
+        "feedback": "Заниматься домашними делами — «do the housework». «Garbage» и «trash can» — существительные о мусоре, они не подходят на место действия.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v07.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5d7ccb1eff5b",
+          "label": "do the housework",
+          "target": "practice-31-main-v07-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ff7c678186d0",
+          "label": "garbage",
+          "target": "practice-31-main-v07-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-eee085358f88",
+          "label": "trash can",
+          "target": "practice-31-main-v07-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31",
+      "practice": {
+        "hint": "Заниматься домашними делами.",
+        "solution": {
+          "text": "The flat is dirty and the beds are not made, so on Saturday we do the housework together.",
+          "translation": "Квартира грязная, и постели не застелены, поэтому в субботу мы вместе занимаемся домашними делами.",
+          "explanation": "Заниматься домашними делами — «do the housework». «Garbage» и «trash can» — существительные о мусоре, они не подходят на место действия."
+        }
+      }
+    },
+    {
+      "id": "practice-31-main-v07-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The blanket is on the floor, so please ____ before you leave.",
+      "speakerId": "owen",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.27"
+      ],
+      "caption": "Учебная ситуация. Одеяло лежит на полу, постель нужно застелить.",
+      "exercise": {
+        "skill": "v07.27",
+        "correct": "pick-9febd380dea2",
+        "feedback": "Застелить постель — «make the bed». «Garbage» и «trash can» — существительные о мусоре, они не подходят на место действия.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v07.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-9febd380dea2",
+          "label": "make the bed",
+          "target": "practice-31-main-v07-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c4867249a05c",
+          "label": "garbage",
+          "target": "practice-31-main-v07-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1032df2a3955",
+          "label": "trash can",
+          "target": "practice-31-main-v07-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-31",
+      "practice": {
+        "hint": "Привести постель в порядок.",
+        "solution": {
+          "text": "The blanket is on the floor, so please make the bed before you leave.",
+          "translation": "Одеяло на полу, поэтому, пожалуйста, застели постель, прежде чем уйдёшь.",
+          "explanation": "Застелить постель — «make the bed». «Garbage» и «trash can» — существительные о мусоре, они не подходят на место действия."
+        }
+      }
+    },
+    {
+      "id": "practice-31-main-v07-28-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The clothes are clean and wet, so I ____ in the garden now.",
+      "speakerId": "lev",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v07.28"
+      ],
+      "caption": "Учебная ситуация. Постиранная одежда мокрая, её нужно развесить в саду.",
+      "exercise": {
+        "skill": "v07.28",
+        "correct": "pick-397cc6b2cde5",
+        "feedback": "Мокрое постиранное бельё развешивают — «hang up the washing». «Trash can» и «garbage» — существительные о мусоре, они не подходят на место действия.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v07.28"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d2ab003b1fd3",
+          "label": "garbage",
+          "target": "practice-31-main-v07-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-da8293469288",
+          "label": "trash can",
+          "target": "practice-31-main-v07-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-397cc6b2cde5",
+          "label": "hang up the washing",
+          "target": "practice-31-main-g04-qf28f5627-supported",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Развесить мокрое бельё для сушки.",
+        "solution": {
+          "text": "The clothes are clean and wet, so I hang up the washing in the garden now.",
+          "translation": "Одежда чистая и мокрая, поэтому я сейчас развешиваю бельё в саду.",
+          "explanation": "Мокрое постиранное бельё развешивают — «hang up the washing». «Trash can» и «garbage» — существительные о мусоре, они не подходят на место действия."
+        }
+      }
+    },
+    {
+      "id": "practice-31-main-g04-qf28f5627-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I usually repair the front speaker. Today I ____ the back one.",
+      "speakerId": "lev",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g04-qf28f5627"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "Copper, not sand. I usually repair the front speaker. Today I am checking the back one.",
+        "translation": "Медь, не песок. Обычно чиню передний динамик. Сегодня проверяю задний.",
+        "explanation": "Обычную работу описывает repair в Present Simple. Конкретная текущая проверка — am checking: be + -ing."
+      },
+      "exercise": {
+        "skill": "g04-qf28f5627",
+        "correct": "option-0",
+        "feedback": "Обычную работу описывает repair в Present Simple. Конкретная текущая проверка — am checking: be + -ing.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "am check",
+          "target": "practice-31-main-g04-qf28f5627-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "am checking",
+          "target": "practice-31-main-g04-qf28f5627-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "check yesterday",
+          "target": "practice-31-main-g04-qf28f5627-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-31-main-g04-qf28f5627-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I usually repair the front speaker, but today I ____ the back one.",
+      "speakerId": "lev",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g04-qf28f5627"
+      ],
+      "caption": "Учебная ситуация. На занятии разбирают колонки: передняя уже готова, а заднюю мастер осматривает прямо сейчас.",
+      "exercise": {
+        "skill": "g04-qf28f5627",
+        "correct": "pick-f344fd41745b",
+        "feedback": "Слово «today» и противопоставление привычке показывают действие в момент речи, поэтому нужно Present Continuous: «am checking». «Am check» грамматически неверно, а «check yesterday» не подходит по смыслу и времени.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g04-qf28f5627"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d2ace516a5cd",
+          "label": "check yesterday",
+          "target": "practice-31-main-g04-qf28f5627-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f344fd41745b",
+          "label": "am checking",
+          "target": "u31-decision",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5b2e346b18a7",
+          "label": "am check",
+          "target": "practice-31-main-g04-qf28f5627-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Действие идёт сейчас, временно, в отличие от обычной привычки.",
+        "solution": {
+          "text": "I usually repair the front speaker, but today I am checking the back one.",
+          "translation": "Обычно я ремонтирую переднюю колонку, но сегодня я проверяю заднюю.",
+          "explanation": "Слово «today» и противопоставление привычке показывают действие в момент речи, поэтому нужно Present Continuous: «am checking». «Am check» грамматически неверно, а «check yesterday» не подходит по смыслу и времени."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Оуэн признаёт установку провода для Мэй, но не знает цели записи.",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-31",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v07.15",
+        "kind": "word",
+        "title": "rubbish / garbage",
+        "meaning": "мусор"
+      },
+      {
+        "key": "v07.16",
+        "kind": "word",
+        "title": "bin / trash can",
+        "meaning": "мусорное ведро"
+      },
+      {
+        "key": "v07.17",
+        "kind": "word",
+        "title": "washing machine",
+        "meaning": "стиральная машина"
+      },
+      {
+        "key": "v07.18",
+        "kind": "word",
+        "title": "dishwasher",
+        "meaning": "посудомоечная машина"
+      },
+      {
+        "key": "v07.19",
+        "kind": "word",
+        "title": "vacuum cleaner",
+        "meaning": "пылесос"
+      },
+      {
+        "key": "v07.20",
+        "kind": "word",
+        "title": "iron",
+        "meaning": "утюг; гладить"
+      },
+      {
+        "key": "v07.21",
+        "kind": "word",
+        "title": "tidy",
+        "meaning": "опрятный; убирать, приводить в порядок"
+      },
+      {
+        "key": "v07.22",
+        "kind": "word",
+        "title": "wash up",
+        "meaning": "мыть посуду"
+      },
+      {
+        "key": "v07.23",
+        "kind": "word",
+        "title": "take out",
+        "meaning": "выносить; доставать"
+      },
+      {
+        "key": "v07.24",
+        "kind": "word",
+        "title": "repair",
+        "meaning": "ремонтировать; ремонт"
+      },
+      {
+        "key": "v07.25",
+        "kind": "word",
+        "title": "broken",
+        "meaning": "сломанный"
+      },
+      {
+        "key": "v07.26",
+        "kind": "word",
+        "title": "do the housework",
+        "meaning": "заниматься домашними делами"
+      },
+      {
+        "key": "v07.27",
+        "kind": "word",
+        "title": "make the bed",
+        "meaning": "застилать кровать"
+      },
+      {
+        "key": "v07.28",
+        "kind": "word",
+        "title": "hang up the washing",
+        "meaning": "развешивать бельё"
+      },
+      {
+        "key": "g04",
+        "kind": "grammar",
+        "title": "Present Simple и Present Continuous",
+        "meaning": "Present Simple описывает привычки, факты и состояния. Present Continuous показывает действие сейчас или временную ситуацию вокруг настоящего момента. Сначала определяй смысл, затем выбирай форму.",
+        "example": "Copper, not sand. I usually repair the front speaker. Today I am checking the back one."
+      },
+      {
+        "key": "g04-qf28f5627",
+        "kind": "grammar",
+        "title": "Present Simple и Present Continuous",
+        "meaning": "Present Simple описывает привычки, факты и состояния. Present Continuous показывает действие сейчас или временную ситуацию вокруг настоящего момента. Сначала определяй смысл, затем выбирай форму.",
+        "example": "Copper, not sand. I usually repair the front speaker. Today I am checking the back one."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e31d.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e31d.a",
+      "story.route-f"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v07.15",
+        "prompt": "Do not put that in the trash can. It is not ____ yet.",
+        "answer": "garbage",
+        "wrong": [
+          "trash can",
+          "washing machine"
+        ],
+        "feedback": "Восстановите выражение «мусор» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v07.16",
+        "prompt": "Do not put that in the ____. It is not garbage yet.",
+        "answer": "trash can",
+        "wrong": [
+          "garbage",
+          "washing machine"
+        ],
+        "feedback": "Восстановите выражение «мусорное ведро» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v07.17",
+        "prompt": "For dry dirt. The ____ does our cloths. The iron stays upstairs.",
+        "answer": "washing machine",
+        "wrong": [
+          "garbage",
+          "trash can"
+        ],
+        "feedback": "Восстановите выражение «стиральная машина» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v07.18",
+        "prompt": "And the ____? Does that belong to the depot?",
+        "answer": "dishwasher",
+        "wrong": [
+          "garbage",
+          "trash can"
+        ],
+        "feedback": "Восстановите выражение «посудомоечная машина» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v07.19",
+        "prompt": "Do you use that ____ for the steps?",
+        "answer": "vacuum cleaner",
+        "wrong": [
+          "garbage",
+          "trash can"
+        ],
+        "feedback": "Восстановите выражение «пылесос» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v07.20",
+        "prompt": "For dry dirt. The washing machine does our cloths. The ____ stays upstairs.",
+        "answer": "iron",
+        "wrong": [
+          "garbage",
+          "trash can"
+        ],
+        "feedback": "Восстановите выражение «утюг; гладить» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v07.21",
+        "prompt": "A button, a screw and red sand. I am trying to keep your hat ____.",
+        "answer": "tidy",
+        "wrong": [
+          "garbage",
+          "trash can"
+        ],
+        "feedback": "Восстановите выражение «опрятный; убирать, приводить в порядок» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v07.22",
+        "prompt": "Broken. We ____ ourselves. Do the housework, make the bed, come here and do it again.",
+        "answer": "wash up",
+        "wrong": [
+          "garbage",
+          "trash can"
+        ],
+        "feedback": "Восстановите выражение «мыть посуду» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v07.23",
+        "prompt": "I can ____ the dirty cloths and hang up the washing later. Who put that new wire in?",
+        "answer": "take out",
+        "wrong": [
+          "garbage",
+          "trash can"
+        ],
+        "feedback": "Восстановите выражение «выносить; доставать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v07.24",
+        "prompt": "Copper, not sand. I usually ____ the front speaker. Today I am checking the back one.",
+        "answer": "repair",
+        "wrong": [
+          "garbage",
+          "trash can"
+        ],
+        "feedback": "Восстановите выражение «ремонтировать; ремонт» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v07.25",
+        "prompt": "____. We wash up ourselves. Do the housework, make the bed, come here and do it again.",
+        "answer": "Broken",
+        "wrong": [
+          "garbage",
+          "trash can"
+        ],
+        "feedback": "Восстановите выражение «сломанный» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v07.26",
+        "prompt": "Broken. We wash up ourselves. ____, make the bed, come here and do it again.",
+        "answer": "Do the housework",
+        "wrong": [
+          "garbage",
+          "trash can"
+        ],
+        "feedback": "Восстановите выражение «заниматься домашними делами» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v07.27",
+        "prompt": "Broken. We wash up ourselves. Do the housework, ____, come here and do it again.",
+        "answer": "make the bed",
+        "wrong": [
+          "garbage",
+          "trash can"
+        ],
+        "feedback": "Восстановите выражение «застилать кровать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v07.28",
+        "prompt": "I can take out the dirty cloths and ____ later. Who put that new wire in?",
+        "answer": "hang up the washing",
+        "wrong": [
+          "garbage",
+          "trash can"
+        ],
+        "feedback": "Восстановите выражение «развешивать бельё» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g04-qf28f5627",
+        "prompt": "I usually repair the front speaker. Today I ____ the back one.",
+        "answer": "am checking",
+        "wrong": [
+          "check yesterday",
+          "am check"
+        ],
+        "feedback": "Обычную работу описывает repair в Present Simple. Конкретная текущая проверка — am checking: be + -ing.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r31-rain",
+    "contact": "owen",
+    "contactRole": "Депо",
+    "phoneContext": "Оуэн признаёт установку провода для Мэй, но не знает цели записи.",
+    "openings": [
+      "I put in the wire. Mae gave me the reason about the children.",
+      "I put in the wire. Mae gave me the reason about the children."
+    ],
+    "reply": "Yes. I should have asked one more question.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 31 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g04",
+        "title": "Present Simple и Present Continuous",
+        "overview": "Present Simple описывает привычки, факты и состояния. Present Continuous показывает действие сейчас или временную ситуацию вокруг настоящего момента. Сначала определяй смысл, затем выбирай форму.",
+        "sections": [
+          {
+            "title": "Привычка или временное действие",
+            "paragraphs": [
+              "Usually, often, every day часто сопровождают Present Simple. Now, right now, at the moment часто помогают узнать Present Continuous. Это подсказки, а не автоматические переключатели времени.",
+              "Today может обозначать временное исключение из привычки: обычно поезд, а сегодня автобус. Временная ситуация не обязана происходить буквально в секунду речи."
+            ],
+            "table": {
+              "headers": [
+                "Смысл",
+                "Время",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Привычка",
+                  "Present Simple",
+                  "I usually take the train."
+                ],
+                [
+                  "Действие сейчас",
+                  "Present Continuous",
+                  "I am taking the bus now."
+                ],
+                [
+                  "Постоянный факт",
+                  "Present Simple",
+                  "Owen works at the depot."
+                ],
+                [
+                  "Временная ситуация",
+                  "Present Continuous",
+                  "I am staying with my uncle this week."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Как строятся обе формы",
+            "paragraphs": [
+              "V1 — начальная форма. В Present Simple у he/she/it в утверждении добавляется -s/-es; после does/doesn’t окончание исчезает."
+            ],
+            "table": {
+              "headers": [
+                "Форма",
+                "Present Simple",
+                "Present Continuous"
+              ],
+              "rows": [
+                [
+                  "Утверждение",
+                  "I work. / She works.",
+                  "I am working. / She is working."
+                ],
+                [
+                  "Отрицание",
+                  "I don’t work. / She doesn’t work.",
+                  "I am not working. / She isn’t working."
+                ],
+                [
+                  "Вопрос",
+                  "Do you work? / Does she work?",
+                  "Are you working? / Is she working?"
+                ],
+                [
+                  "Короткий ответ",
+                  "Yes, I do. / No, she doesn’t.",
+                  "Yes, I am. / No, she isn’t."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Состояния, окончания и наречия",
+            "paragraphs": [
+              "Know, understand, want, need, like, believe в обычных значениях состояния обычно употребляются в Simple: I don’t understand. Не нужно добавлять am перед обычным смысловым глаголом.",
+              "Для -ing обычно убирается конечная немая e (take → taking), иногда удваивается согласная (sit → sitting). В Simple после -s, -sh, -ch, -x часто нужно -es: watches; согласная + y даёт -ies: studies.",
+              "Наречие частоты обычно стоит перед смысловым глаголом: I usually walk. После be: He is often late."
+            ],
+            "examples": [
+              {
+                "en": "I know the way, but I am checking the map.",
+                "ru": "Я знаю дорогу, но сейчас проверяю карту."
+              },
+              {
+                "en": "She usually drives. Today she is walking.",
+                "ru": "Обычно она ездит на машине. Сегодня она идёт пешком."
+              },
+              {
+                "en": "Does he work here? — Yes, he does.",
+                "ru": "Он здесь работает? — Да.",
+                "explanation": "Вопрос о постоянном месте работы, а не о действии в эту секунду."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "I am take the bus.",
+            "right": "I am taking the bus.",
+            "explanation": "После am в Continuous нужна форма -ing."
+          },
+          {
+            "wrong": "Does he works here?",
+            "right": "Does he work here?",
+            "explanation": "Окончание -s уже выражено вспомогательным does."
+          },
+          {
+            "wrong": "I am not understand.",
+            "right": "I don’t understand.",
+            "explanation": "Understand в этом значении — состояние в Present Simple."
+          }
+        ],
+        "recap": [
+          "Это привычка, факт или временное действие?",
+          "В Continuous есть и am/is/are, и -ing?",
+          "В Simple проверь -s у he/she/it и do/does в вопросе."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-029-phone",
+      "version": "1.0.0",
+      "goal": "Оуэн признаёт установку провода для Мэй, но не знает цели записи.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "We can keep your work separate from her reason.",
+              "translation": "Можем отделить твою работу от названной ею причины.",
+              "response": [
+                {
+                  "text": "Yes. I should have asked one more question.",
+                  "translation": "Да. Стоило задать ещё один вопрос."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "I put in the wire. Mae gave me the reason about the children.",
+        "translation": "Провод поставил я. Про детей сказала Мэй."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Провод поставил я. Про детей сказала Мэй.",
+        "Провод поставил я. Про детей сказала Мэй."
+      ],
+      "replies": [
+        {
+          "text": "We can keep your work separate from her reason.",
+          "translation": "Можем отделить твою работу от названной ею причины."
+        }
+      ],
+      "patterns": [
+        "We can keep your work separate from her reason.",
+        "Do not put that in the trash can. It is not garbage yet.",
+        "A button, a screw and red sand. I am trying to keep your hat tidy.",
+        "Copper, not sand. I usually repair the front speaker. Today I am checking the back one.",
+        "Do you use that vacuum cleaner for the steps?",
+        "For dry dirt. The washing machine does our cloths. The iron stays upstairs.",
+        "And the dishwasher? Does that belong to the depot?",
+        "Broken. We wash up ourselves. Do the housework, make the bed, come here and do it again.",
+        "I can take out the dirty cloths and hang up the washing later. Who put that new wire in?",
+        "I did, for Mae. She said the children needed to hear a safety test.",
+        "But there were no children on my bus.",
+        "No. That is why I wanted you here, under the seats."
+      ]
+    }
+  }
+}

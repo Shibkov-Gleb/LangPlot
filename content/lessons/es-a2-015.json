@@ -1,0 +1,930 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-015",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Предмет и его владелец",
+    "status": "draft",
+    "description": "Кабинет отражений · урок 15"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "reflections",
+      "path": "assets/spanish/reflections.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-112edea5002884158409cfa4",
+      "path": "assets/voices/es-a2/112edea5002884158409cfa4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-200fc7272a8c085686b37337",
+      "path": "assets/voices/es-a2/200fc7272a8c085686b37337.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d59192820b9ba13ecbb2b8a1",
+      "path": "assets/voices/es-a2/d59192820b9ba13ecbb2b8a1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e141b4c1b6a292e100841381",
+      "path": "assets/voices/es-a2/e141b4c1b6a292e100841381.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a017bed270a0b2aac47b4014",
+      "path": "assets/voices/es-a2/a017bed270a0b2aac47b4014.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-dc6ba75be487e2a0733b4f81",
+      "path": "assets/voices/es-a2/dc6ba75be487e2a0733b4f81.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9fb8ab532c4f2c3bd752090e",
+      "path": "assets/voices/es-a2/9fb8ab532c4f2c3bd752090e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d2b58a30738604670ffd21b7",
+      "path": "assets/voices/es-a2/d2b58a30738604670ffd21b7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e9d17d5d8ea89d8a7a0442c7",
+      "path": "assets/voices/es-a2/e9d17d5d8ea89d8a7a0442c7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-42605aee24981171e8a10533",
+      "path": "assets/voices/es-a2/42605aee24981171e8a10533.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-77941d54f2773a81f75ee8e1",
+      "path": "assets/voices/es-a2/77941d54f2773a81f75ee8e1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-6c024b05045de6678dba231b",
+      "path": "assets/voices/es-a2/6c024b05045de6678dba231b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-fc23ba2db656370898bc5427",
+      "path": "assets/voices/es-a2/fc23ba2db656370898bc5427.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g25",
+      "description": "Mío/mía/míos/mías, tuyo и suyo согласуются с вещью: la bolsa es mía. Для замещения существительного нужен артикль: la mía. El de/la de/los de/las de указывает владельца или уточнение: esta bolsa es la de Inés. Suyo может быть неоднозначным."
+    },
+    {
+      "id": "es.a2.v04.10",
+      "description": "одолжение"
+    },
+    {
+      "id": "es.a2.v04.11",
+      "description": "объяснение"
+    },
+    {
+      "id": "es.a2.v04.12",
+      "description": "разговор"
+    },
+    {
+      "id": "es.a2.v04.13",
+      "description": "высказывать мнение"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Инес кладёт рядом свою сумку и найденную в доме коллекции. Никита различает принадлежность и место обнаружения. Важна та же граница, что у оправы: «находится у меня» не означает «принадлежит мне».",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-14",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-14",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-14",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-14",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «¿Qué vio usted?».",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «¿A qué hora fue?».",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Esta bolsa es mía.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-112edea5002884158409cfa4"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y la otra?",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-200fc7272a8c085686b37337"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Es la de Lucía.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-d59192820b9ba13ecbb2b8a1"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La encontramos aquí.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-e141b4c1b6a292e100841381"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dueña: Lucía / Lugar: casa de la colección",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-a017bed270a0b2aac47b4014",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el favor",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "el favor",
+          "note": "es.a2.v04.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-dc6ba75be487e2a0733b4f81",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «одолжение»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-correct",
+          "label": "el favor",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "la opinión",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "la idea",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v04.10"
+      ],
+      "exercise": {
+        "skill": "es.a2.v04.10",
+        "correct": "word-task-0-correct",
+        "feedback": "el favor — одолжение. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la explicación",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "la explicación",
+          "note": "es.a2.v04.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-9fb8ab532c4f2c3bd752090e",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «объяснение»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-correct",
+          "label": "la explicación",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "la opinión",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "la idea",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v04.11"
+      ],
+      "exercise": {
+        "skill": "es.a2.v04.11",
+        "correct": "word-task-1-correct",
+        "feedback": "la explicación — объяснение. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la conversación",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "la conversación",
+          "note": "es.a2.v04.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-d2b58a30738604670ffd21b7",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «разговор»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-correct",
+          "label": "la conversación",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "la opinión",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "la idea",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v04.12"
+      ],
+      "exercise": {
+        "skill": "es.a2.v04.12",
+        "correct": "word-task-2-correct",
+        "feedback": "la conversación — разговор. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "opinar",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "opinar",
+          "note": "es.a2.v04.13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-e9d17d5d8ea89d8a7a0442c7",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «высказывать мнение»\n____",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-correct",
+          "label": "opinar",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "la opinión",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "la idea",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a2.v04.13"
+      ],
+      "exercise": {
+        "skill": "es.a2.v04.13",
+        "correct": "word-task-3-correct",
+        "feedback": "opinar — высказывать мнение. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Эта сумка моя",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "Эта сумка моя",
+          "note": "es.a2.g25"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "es mío",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "es mía",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "es mi",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a2.g25"
+      ],
+      "exercise": {
+        "skill": "es.a2.g25",
+        "correct": "grammar-correct",
+        "feedback": "es mía. После es употребляем полную форму, согласованную с bolsa.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La bolsa es mía.",
+      "resourceId": "reflections",
+      "marks": [
+        {
+          "text": "La bolsa es mía.",
+          "note": "es.a2.g25"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-42605aee24981171e8a10533",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Esta es la de Inés. El mío está seco.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-77941d54f2773a81f75ee8e1",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Какие две связи различаются?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Принадлежность и местонахождение.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "La de Lucía.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a2.choice-15": true
+          },
+          "journalEntry": "В описи не появляется случайное имя Никиты."
+        },
+        {
+          "id": "decision-1",
+          "label": "La encontramos aquí.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a2.choice-15": false
+          },
+          "journalEntry": "Обе строки остаются в журнале."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Exacto.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-6c024b05045de6678dba231b"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В описи не появляется случайное имя Никиты.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Son dos datos.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-fc23ba2db656370898bc5427"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Обе строки остаются в журнале.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "reflections",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g25",
+        "kind": "grammar",
+        "title": "Mío/tuyo/suyo, el de и замещение существительного",
+        "meaning": "Mío/mía/míos/mías, tuyo и suyo согласуются с вещью: la bolsa es mía. Для замещения существительного нужен артикль: la mía. El de/la de/los de/las de указывает владельца или уточнение: esta bolsa es la de Inés. Suyo может быть неоднозначным.",
+        "example": "La bolsa es mía."
+      },
+      {
+        "key": "es.a2.v04.10",
+        "kind": "word",
+        "title": "el favor",
+        "meaning": "одолжение"
+      },
+      {
+        "key": "es.a2.v04.11",
+        "kind": "word",
+        "title": "la explicación",
+        "meaning": "объяснение"
+      },
+      {
+        "key": "es.a2.v04.12",
+        "kind": "word",
+        "title": "la conversación",
+        "meaning": "разговор"
+      },
+      {
+        "key": "es.a2.v04.13",
+        "kind": "word",
+        "title": "opinar",
+        "meaning": "высказывать мнение"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-15",
+    "openings": [
+      "¿Qué sabemos ahora?",
+      "¿Qué sabemos ahora?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Предмет и его владелец. Запись: Dueña: Lucía / Lugar: casa de la colección. Подтверждённый ответ: Принадлежность и местонахождение.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. Comparemos los datos de la escena.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "story.route-f"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 15 завершён"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+// V8 compatibility: existing editions retain their original behavior.
 import { z } from 'zod';
 import type { PlayablePackage } from './content';
 import type { GameState } from './contracts';
@@ -60,6 +61,7 @@ export const StoryAtlas = z
               z
                 .object({
                   character: z.string(),
+                  name: z.string().optional(),
                   role: z.string().optional(),
                   description: z.string().optional(),
                 })
@@ -160,6 +162,8 @@ export const StoryResponse = z.object({
 export type StoryResponse = z.infer<typeof StoryResponse>;
 export const PrologueResponse = z.object({
   title: z.string(),
+  courseLabel: z.string().optional(),
+  edition: z.string().optional(),
   pages: z.array(ProloguePage),
   required: z.boolean(),
   progress: z.object({
@@ -203,7 +207,7 @@ export function storyProjection(
           (scene.layout === 'line' && !['grammar', 'practice'].includes(scene.phase))),
     );
     const setting =
-      content.schemaVersion === 4
+      (content.schemaVersion === 4 || content.schemaVersion === 5 || (content.schemaVersion === 6 || (content.schemaVersion === 7 || content.schemaVersion === 8)))
         ? content.lesson.settingVariants.find(
             (v) => (state.flags[v.when.flag] ?? false) === v.when.equals,
           )
@@ -323,7 +327,7 @@ export function storyProjection(
   }
   const current = chapters.at(-1),
     currentRun = runs.at(-1);
-  const updates = new Map<string, { role?: string; description?: string }>();
+  const updates = new Map<string, { name?: string; role?: string; description?: string }>();
   for (const discovery of discoveries)
     for (const update of atlas.discoveries.find((row) => row.id === discovery.id)!.updates)
       updates.set(update.character, { ...updates.get(update.character), ...update });
@@ -340,7 +344,7 @@ export function storyProjection(
             number: current.number,
             title: current.title,
             location:
-              (currentRun.content.schemaVersion === 4
+              ((currentRun.content.schemaVersion === 4 || currentRun.content.schemaVersion === 5 || (currentRun.content.schemaVersion === 6 || (currentRun.content.schemaVersion === 7 || currentRun.content.schemaVersion === 8)))
                 ? currentRun.content.lesson.settingVariants.find(
                     (v) => (currentRun.state.flags[v.when.flag] ?? false) === v.when.equals,
                   )?.location
@@ -360,7 +364,7 @@ export function storyProjection(
       .filter((c) => seenCharacters.has(c.id))
       .map((c) => ({
         id: c.id,
-        name: c.name,
+        name: updates.get(c.id)?.name ?? c.name,
         role: updates.get(c.id)?.role ?? c.role,
         description: updates.get(c.id)?.description ?? c.description,
         portrait: c.portrait,

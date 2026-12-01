@@ -1,9 +1,9 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Check, BookOpen } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, BookOpen, X } from 'lucide-react';
 import {
   CatalogResponse,
   MyCoursesResponse,
@@ -16,6 +16,7 @@ import { LanguageFlag } from '@/components/language-flag';
 import { useProfile } from '@/components/workspace';
 import { api, body, errorText } from '@/lib/api';
 import { coursePath } from '@/lib/course-paths';
+import { courseCover, coursePitch, levelPitch } from '@/lib/course-presentation';
 
 export default function CourseCatalog() {
   const { user, setUser } = useProfile();
@@ -29,6 +30,21 @@ export default function CourseCatalog() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const element = dialog.current;
+    if (!previewOpen || !element) return;
+    const previousOverflow = document.body.style.overflow;
+    element.showModal();
+    const description = element.querySelector<HTMLElement>('.catalog-preview-body');
+    if (description) description.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      if (element.open) element.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [previewOpen]);
   useEffect(() => {
     let live = true;
     setError('');
@@ -48,6 +64,12 @@ export default function CourseCatalog() {
   }, [attempt]);
   const world = catalog?.worlds.find((world) => world.language === language);
   const selected = world?.levels.find((course) => course.level === level);
+  const pitch = coursePitch[language][level];
+  const vocabulary = selected?.course?.vocabulary;
+  const formatNumber = (value: number) => new Intl.NumberFormat('ru-RU').format(value);
+  const vocabularyLabel = vocabulary && (vocabulary.min === vocabulary.max
+    ? formatNumber(vocabulary.min)
+    : formatNumber(vocabulary.min) + '–' + formatNumber(vocabulary.max));
   const enrolled = mine?.courses.some(
     (course) => course.language === language && course.level === level,
   );
@@ -119,7 +141,9 @@ export default function CourseCatalog() {
                     src={
                       world.language === 'en'
                         ? '/assets/last-row/arrival.webp'
-                        : '/images/german-world.webp'
+                        : world.language === 'de'
+                            ? '/assets/german/a1-v2/lindenfeld-street.webp'
+                          : '/assets/spanish-v2/cadiz-port.webp'
                     }
                     alt=""
                     fill
@@ -147,8 +171,10 @@ export default function CourseCatalog() {
                     <h2>{world.name}</h2>
                     <p>
                       {world.language === 'en'
-                        ? 'Последняя перекличка. Один рейс — десятки решений.'
-                        : 'Новые слова, новые разговоры. Готовим первые истории.'}
+                        ? 'Три истории Олдер-Свитча. От первых реплик до самостоятельного расследования.'
+                        : world.language === 'de'
+                          ? 'Право на завтра. Три истории от первого дня в Германии до выбора будущего.'
+                          : 'Золотой груз, тайна отражений и последняя казна. От Севильи до Лимы.'}
                     </p>
                     <span className="catalog-world-discover">
                       Выбрать язык <ArrowRight size={16} />
@@ -163,7 +189,7 @@ export default function CourseCatalog() {
               <h2 id="course-level-heading">
                 <span>{languageNames[language]} · ваш уровень</span>
               </h2>
-              <span>Можно начать с любого доступного</span>
+              <span>Нажмите на уровень — узнайте об истории и программе</span>
             </div>
             <div className="levels catalog-levels">
               {catalogLevels.map((value) => {
@@ -174,51 +200,76 @@ export default function CourseCatalog() {
                     type="button"
                     key={value}
                     disabled={busy}
-                    aria-pressed={level === value}
-                    onClick={() => setLevel(value)}
+                    aria-haspopup="dialog"
+                    aria-controls="catalog-course-preview"
+                    aria-label={'Подробнее: ' + languageNames[language] + ' ' + value}
+                    onClick={() => { setLevel(value); setPreviewOpen(true); }}
                     className={
                       (available ? 'level-live ' : 'in-development ') +
-                      (level === value ? 'selected' : '')
+                      (previewOpen && level === value ? 'selected' : '')
                     }
                   >
                     <span>{value}</span>
-                    <p>{levelDescriptions[value]}</p>
-                    <small>{available ? 'Доступен' : 'В разработке'}</small>
-                    {level === value && <Check size={14} />}
+                    <h3>{coursePitch[language][value].headline}</h3>
+                    <p>{levelPitch[value].difficulty}</p>
+                    <small>{available ? 'Об истории и программе' : 'В разработке'} <ArrowRight size={14} /></small>
                   </button>
                 );
               })}
             </div>
           </section>
-          <section
-            className={
-              'catalog-selection ' + (selected?.status !== 'available' ? 'is-preparing' : '')
-            }
-            aria-live="polite"
+          <dialog
+            ref={dialog}
+            id="catalog-course-preview"
+            className="catalog-preview"
+            aria-labelledby="catalog-preview-title"
+            onClose={() => setPreviewOpen(false)}
+            onCancel={(event) => { if (busy) event.preventDefault(); }}
+            onKeyDown={(event) => {
+              if (event.key !== 'Tab') return;
+              const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]'));
+              const first = items[0], last = items.at(-1);
+              if (!first || !last) { event.preventDefault(); return; }
+              if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+              else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+            }}
+            onClick={(event) => {
+              if (busy || event.target !== event.currentTarget) return;
+              const bounds = event.currentTarget.getBoundingClientRect();
+              if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.current?.close();
+            }}
           >
-            <BookOpen size={24} />
-            <div>
-              <span>
-                {languageNames[language]} · {level}
-              </span>
-              <h2>{selected?.course?.title ?? 'Эта история ещё впереди'}</h2>
-              <p>
-                {selected?.status === 'available'
-                  ? selected.course?.lessonCount + ' уроков · диалоги, выборы и практика'
-                  : 'Готовим курс для этого уровня. Он появится здесь, когда будет готов.'}
-              </p>
+            <div className="catalog-preview-art">
+              <Image src={courseCover(language, level)} alt="" fill sizes="(max-width: 650px) 100vw, 900px" />
+              <div className="catalog-preview-shade" />
+              <button className="catalog-preview-close" aria-label="Закрыть описание курса" disabled={busy} onClick={() => dialog.current?.close()} autoFocus><X size={20} /></button>
+              <div className="catalog-preview-heading">
+                <span><LanguageFlag language={language} /> {languageNames[language]} · {level}</span>
+                <h2 id="catalog-preview-title">{selected?.course?.title ?? 'Эта история ещё впереди'}</h2>
+                <p>{levelDescriptions[level]} · {levelPitch[level].difficulty}</p>
+              </div>
             </div>
-            {selected?.status === 'available' &&
-              (enrolled ? (
-                <Link className="button primary" href={coursePath(language, level)}>
-                  Открыть курс <ArrowRight size={17} />
-                </Link>
+            <div className="catalog-preview-body">
+              <p className="catalog-preview-invitation">{pitch.invitation}</p>
+              {selected?.status === 'available' && <div className="catalog-preview-stats">
+                <div><strong>{formatNumber(selected.course?.lessonCount ?? 0)}</strong><span><BookOpen size={15} /> уроков с историей</span></div>
+                {vocabularyLabel && <div><strong>{vocabularyLabel}</strong><span>слов и выражений в программе</span></div>}
+              </div>}
+              {vocabulary && vocabulary.min !== vocabulary.max && <p className="catalog-preview-route-note">Объём лексики зависит от выбранного сюжетного маршрута.</p>}
+              <section><h3>Ваша история</h3><p>{pitch.story}</p></section>
+              <section><h3>Что вы научитесь делать</h3><ul>{pitch.skills.map((skill) => <li key={skill}><Check size={17} /><span>{skill}</span></li>)}</ul></section>
+              <section><h3>Подойдёт ли вам этот уровень?</h3><p>{levelPitch[level].audience}</p></section>
+            </div>
+            <div className="catalog-preview-footer">
+              <p>Сначала диалог и примеры.<br />Затем — ваши решения и практика.</p>
+              {selected?.status === 'available' ? enrolled ? (
+                <Link className="button primary" href={coursePath(language, level)}>Открыть курс <ArrowRight size={17} /></Link>
               ) : (
-                <button className="button primary" onClick={() => void enroll()} disabled={busy}>
-                  {busy ? 'Добавляем курс…' : 'Начать учиться'} <ArrowRight size={17} />
-                </button>
-              ))}
-          </section>
+                <button className="button primary" onClick={() => void enroll()} disabled={busy}>{busy ? 'Открываем курс…' : 'Открыть курс'} <ArrowRight size={17} /></button>
+              ) : <span className="tag">Курс готовится</span>}
+              {error && <p className="catalog-preview-error" role="alert">{error}</p>}
+            </div>
+          </dialog>
         </>
       )}
     </div>

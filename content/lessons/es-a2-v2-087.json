@@ -1,0 +1,2578 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-087",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Окно в час",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 87"
+  },
+  "entrySceneId": "u112-arrival",
+  "resources": [
+    {
+      "id": "setting-112",
+      "path": "assets/spanish-v2/cabinet.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-a3752c74603f5ae21ba3ec7b",
+      "path": "assets/voices/es-a2-gemini/4038236a19ed2e5c84b77120.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-6afdf56924ac75e850e759b7",
+      "path": "assets/voices/es-a2-gemini/5c69b8ee718f9db9177fd88a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mateo",
+      "path": "assets/spanish-v2/portrait-mateo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-d0f919a9bdf9de50ac6abc6e",
+      "path": "assets/voices/es-a2-gemini/e1f7d8f38eeef97726073db0.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g18",
+      "description": "Le/les, адресат и personal a"
+    },
+    {
+      "id": "es.a2.v29.10",
+      "description": "la carpeta"
+    },
+    {
+      "id": "es.a2.v29.11",
+      "description": "el programa informático"
+    },
+    {
+      "id": "es.a2.v29.12",
+      "description": "la aplicación"
+    },
+    {
+      "id": "es.a2.v29.13",
+      "description": "la memoria"
+    },
+    {
+      "id": "es.a2.v29.14",
+      "description": "la cámara"
+    },
+    {
+      "id": "es.a2.v29.15",
+      "description": "los auriculares"
+    },
+    {
+      "id": "es.a2.v29.16",
+      "description": "la conexión"
+    },
+    {
+      "id": "es.a2.v29.17",
+      "description": "encender"
+    },
+    {
+      "id": "es.a2.v29.18",
+      "description": "apagar"
+    },
+    {
+      "id": "es.a2.g18-q3d2aa73a",
+      "description": "Le/les, адресат и personal a"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u112-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Инес вставляет найденную оправу в старую рамку по сохранившейся схеме предмета. В отражении появляется Никита у ворот коллекции — не тот, что стоит перед зеркалом. Он слышит собственный разговор, которого не помнит. Матео выключает обычный экран рядом; отражение остаётся.",
+      "resourceId": "setting-112",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u112-next-arrival",
+          "label": "Далее",
+          "target": "u112-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u112-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-112",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u112-memory-known-0",
+          "label": "Продолжить",
+          "target": "u112-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-111",
+            "equals": true
+          }
+        },
+        {
+          "id": "u112-memory-known-1",
+          "label": "Продолжить",
+          "target": "u112-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-111",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u112-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-112",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u112-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u112-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-111",
+            "equals": true
+          }
+        },
+        {
+          "id": "u112-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u112-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-111",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u112-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Primero la fotografiamos.».",
+      "resourceId": "setting-112",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u112-next-memory-a",
+          "label": "Далее",
+          "target": "u112-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u112-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero revisar la lista.».",
+      "resourceId": "setting-112",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u112-next-memory-b",
+          "label": "Далее",
+          "target": "u112-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u112-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-112",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u112-next-memory-neutral",
+          "label": "Далее",
+          "target": "u112-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u112-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Pantalla apagada / Reflejo activo",
+      "resourceId": "setting-112",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u112-next-artifact",
+          "label": "Далее",
+          "target": "practice-112-es-a2-v29-10-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-a3752c74603f5ae21ba3ec7b"
+    },
+    {
+      "id": "u112-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Никита наблюдает запись прежнего опыта как источник, но не переживает её заново как собственное воспоминание.",
+      "resourceId": "setting-112",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u112-next-meaning-check",
+          "label": "Далее",
+          "target": "u112-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u112-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-112",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u112-decision-0",
+          "label": "Lo veo, pero no lo recuerdo.",
+          "target": "u112-answer-0",
+          "setFlags": {
+            "es.a2.choice-112": true
+          },
+          "journalEntry": "Само пережитое воспоминание не восстанавливается."
+        },
+        {
+          "id": "u112-decision-1",
+          "label": "Quiero compararlo con el vídeo.",
+          "target": "u112-answer-1",
+          "setFlags": {
+            "es.a2.choice-112": false
+          },
+          "journalEntry": "Совпадающий отрезок подтверждается обычной записью."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u112-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Esa diferencia importa.",
+      "resourceId": "setting-112",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u112-next-answer-0",
+          "label": "Далее",
+          "target": "u112-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-6afdf56924ac75e850e759b7"
+    },
+    {
+      "id": "u112-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Само пережитое воспоминание не восстанавливается.",
+      "resourceId": "setting-112",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u112-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u112-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aquí está.",
+      "resourceId": "setting-112",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u112-next-answer-1",
+          "label": "Далее",
+          "target": "u112-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-d0f919a9bdf9de50ac6abc6e"
+    },
+    {
+      "id": "u112-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Совпадающий отрезок подтверждается обычной записью.",
+      "resourceId": "setting-112",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u112-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u112-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aquí está la carpeta con las piezas. La encontré en el taller.",
+      "speakerId": "ines",
+      "resourceId": "setting-112",
+      "marks": [
+        {
+          "text": "la carpeta",
+          "note": "es.a2.v29.10"
+        }
+      ],
+      "introduces": [
+        "es.a2.v29.10"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес раскладывает инструменты.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u112-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y esa aplicación en el programa informático? ¿La instalaste tú?",
+      "speakerId": "nikita",
+      "resourceId": "setting-112",
+      "marks": [
+        {
+          "text": "programa informático",
+          "note": "es.a2.v29.11"
+        },
+        {
+          "text": "aplicación",
+          "note": "es.a2.v29.12"
+        }
+      ],
+      "introduces": [
+        "es.a2.v29.11",
+        "es.a2.v29.12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u112-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa.",
+      "speakerId": "ines",
+      "resourceId": "setting-112",
+      "marks": [
+        {
+          "text": "memoria",
+          "note": "es.a2.v29.13"
+        },
+        {
+          "text": "cámara",
+          "note": "es.a2.v29.14"
+        },
+        {
+          "text": "auriculares",
+          "note": "es.a2.v29.15"
+        },
+        {
+          "text": "conexión",
+          "note": "es.a2.v29.16"
+        }
+      ],
+      "introduces": [
+        "es.a2.v29.13",
+        "es.a2.v29.14",
+        "es.a2.v29.15",
+        "es.a2.v29.16"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u112-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Puedes apagar la pantalla? La luz me molesta.",
+      "speakerId": "nikita",
+      "resourceId": "setting-112",
+      "marks": [
+        {
+          "text": "apagar",
+          "note": "es.a2.v29.18"
+        }
+      ],
+      "introduces": [
+        "es.a2.v29.18"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u112-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ya la apagué. Pero el reflejo sigue ahí. No es normal.",
+      "speakerId": "mateo",
+      "resourceId": "setting-112",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео стоит у обычного экрана.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u112-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Espera. Voy a encender la lámpara pequeña. Así veremos mejor la superficie.",
+      "speakerId": "ines",
+      "resourceId": "setting-112",
+      "marks": [
+        {
+          "text": "encender",
+          "note": "es.a2.v29.17"
+        }
+      ],
+      "introduces": [
+        "es.a2.v29.17"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u112-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "En el reflejo hay un hombre. Soy yo, pero no recuerdo ese momento.",
+      "speakerId": "nikita",
+      "resourceId": "setting-112",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u112-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Le diste la caja al hombre del muelle?",
+      "speakerId": "ines",
+      "resourceId": "setting-112",
+      "marks": [
+        {
+          "text": "Le diste",
+          "note": "es.a2.g18"
+        }
+      ],
+      "introduces": [
+        "es.a2.g18"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u112-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, le di la caja al hombre del muelle. Lo veo ahora, pero no lo recuerdo.",
+      "speakerId": "nikita",
+      "resourceId": "setting-112",
+      "marks": [
+        {
+          "text": "le di",
+          "note": "es.a2.g18"
+        }
+      ],
+      "introduces": [
+        "es.a2.g18"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u112-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La pantalla está apagada. ¿Cómo puede estar el reflejo activo?",
+      "speakerId": "mateo",
+      "resourceId": "setting-112",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u112-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No lo sé. Pero la memoria del programa informático guarda algo. Tal vez una grabación antigua.",
+      "speakerId": "ines",
+      "resourceId": "setting-112",
+      "marks": [
+        {
+          "text": "programa informático",
+          "note": "es.a2.v29.11"
+        },
+        {
+          "text": "memoria",
+          "note": "es.a2.v29.13"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u112-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No es un recuerdo mío. Es como ver una película con mi cara.",
+      "speakerId": "nikita",
+      "resourceId": "setting-112",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u112-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y los auriculares? ¿Tienen algo que ver?",
+      "speakerId": "mateo",
+      "resourceId": "setting-112",
+      "marks": [
+        {
+          "text": "auriculares",
+          "note": "es.a2.v29.15"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u112-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La conexión entre la cámara y los auriculares es extraña. Deberíamos apagar todo y revisar la carpeta.",
+      "speakerId": "ines",
+      "resourceId": "setting-112",
+      "marks": [
+        {
+          "text": "la carpeta",
+          "note": "es.a2.v29.10"
+        },
+        {
+          "text": "cámara",
+          "note": "es.a2.v29.14"
+        },
+        {
+          "text": "auriculares",
+          "note": "es.a2.v29.15"
+        },
+        {
+          "text": "conexión",
+          "note": "es.a2.v29.16"
+        },
+        {
+          "text": "apagar",
+          "note": "es.a2.v29.18"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u112-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vale. Apaga la aplicación y enciende la luz normal. Quiero ver la habitación sin reflejos.",
+      "speakerId": "nikita",
+      "resourceId": "setting-112",
+      "marks": [
+        {
+          "text": "aplicación",
+          "note": "es.a2.v29.12"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-expanded-15",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u112-expanded-15",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hecho. Pero el reflejo no desaparece. Esto no me gusta.",
+      "speakerId": "mateo",
+      "resourceId": "setting-112",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u112-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Aquí está ____ con las piezas. La encontré en el taller.",
+      "resourceId": "setting-112",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.10"
+      ],
+      "support": {
+        "model": "Aquí está la carpeta con las piezas. La encontré en el taller.",
+        "translation": "Вот папка с деталями. Я нашла её в мастерской.",
+        "explanation": "папка"
+      },
+      "id": "practice-112-es-a2-v29-10-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v29.10",
+        "correct": "option-0",
+        "feedback": "папка",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "aplicación",
+          "target": "practice-112-es-a2-v29-10-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-10-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-11-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Aquí está ____ con las piezas. La encontré en el taller.",
+      "resourceId": "setting-112",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.10"
+      ],
+      "support": {
+        "model": "Aquí está la carpeta con las piezas. La encontré en el taller.",
+        "translation": "Вот папка с деталями. Я нашла её в мастерской.",
+        "explanation": "папка"
+      },
+      "id": "practice-112-es-a2-v29-10-recall",
+      "caption": "Восстановите выражение: «папка»",
+      "exercise": {
+        "skill": "es.a2.v29.10",
+        "correct": "option-0",
+        "feedback": "папка",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v29.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "aplicación",
+          "target": "practice-112-es-a2-v29-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y esa aplicación en el ____? ¿La instalaste tú?",
+      "resourceId": "setting-112",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.11"
+      ],
+      "support": {
+        "model": "¿Y esa aplicación en el programa informático? ¿La instalaste tú?",
+        "translation": "А это приложение в компьютерной программе? Ты его установила?",
+        "explanation": "компьютерная программа"
+      },
+      "id": "practice-112-es-a2-v29-11-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v29.11",
+        "correct": "option-0",
+        "feedback": "компьютерная программа",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "aplicación",
+          "target": "practice-112-es-a2-v29-11-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y esa aplicación en el ____? ¿La instalaste tú?",
+      "resourceId": "setting-112",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.11"
+      ],
+      "support": {
+        "model": "¿Y esa aplicación en el programa informático? ¿La instalaste tú?",
+        "translation": "А это приложение в компьютерной программе? Ты его установила?",
+        "explanation": "компьютерная программа"
+      },
+      "id": "practice-112-es-a2-v29-11-recall",
+      "caption": "Восстановите выражение: «компьютерная программа»",
+      "exercise": {
+        "skill": "es.a2.v29.11",
+        "correct": "option-0",
+        "feedback": "компьютерная программа",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v29.11"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "aplicación",
+          "target": "practice-112-es-a2-v29-11-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y esa ____ en el programa informático? ¿La instalaste tú?",
+      "resourceId": "setting-112",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.12"
+      ],
+      "support": {
+        "model": "¿Y esa aplicación en el programa informático? ¿La instalaste tú?",
+        "translation": "А это приложение в компьютерной программе? Ты его установила?",
+        "explanation": "приложение"
+      },
+      "id": "practice-112-es-a2-v29-12-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v29.12",
+        "correct": "option-0",
+        "feedback": "приложение",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "aplicación",
+          "target": "practice-112-es-a2-v29-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-12-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y esa ____ en el programa informático? ¿La instalaste tú?",
+      "resourceId": "setting-112",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.12"
+      ],
+      "support": {
+        "model": "¿Y esa aplicación en el programa informático? ¿La instalaste tú?",
+        "translation": "А это приложение в компьютерной программе? Ты его установила?",
+        "explanation": "приложение"
+      },
+      "id": "practice-112-es-a2-v29-12-recall",
+      "caption": "Восстановите выражение: «приложение»",
+      "exercise": {
+        "skill": "es.a2.v29.12",
+        "correct": "option-0",
+        "feedback": "приложение",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v29.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "aplicación",
+          "target": "practice-112-es-a2-v29-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, es para la ____ del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa.",
+      "resourceId": "setting-112",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.13"
+      ],
+      "support": {
+        "model": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa.",
+        "translation": "Да, оно для памяти компьютера. Но сейчас посмотри на камеру: соединение с наушниками активно.",
+        "explanation": "память"
+      },
+      "id": "practice-112-es-a2-v29-13-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v29.13",
+        "correct": "option-0",
+        "feedback": "память",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "memoria",
+          "target": "practice-112-es-a2-v29-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-13-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, es para la ____ del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa.",
+      "resourceId": "setting-112",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.13"
+      ],
+      "support": {
+        "model": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa.",
+        "translation": "Да, оно для памяти компьютера. Но сейчас посмотри на камеру: соединение с наушниками активно.",
+        "explanation": "память"
+      },
+      "id": "practice-112-es-a2-v29-13-recall",
+      "caption": "Восстановите выражение: «память»",
+      "exercise": {
+        "skill": "es.a2.v29.13",
+        "correct": "option-0",
+        "feedback": "память",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v29.13"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "memoria",
+          "target": "practice-112-es-a2-v29-14-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, es para la memoria del ordenador. Pero ahora mira la ____: la conexión con los auriculares está activa.",
+      "resourceId": "setting-112",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.14"
+      ],
+      "support": {
+        "model": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa.",
+        "translation": "Да, оно для памяти компьютера. Но сейчас посмотри на камеру: соединение с наушниками активно.",
+        "explanation": "камера"
+      },
+      "id": "practice-112-es-a2-v29-14-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v29.14",
+        "correct": "option-0",
+        "feedback": "камера",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "cámara",
+          "target": "practice-112-es-a2-v29-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-14-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, es para la memoria del ordenador. Pero ahora mira la ____: la conexión con los auriculares está activa.",
+      "resourceId": "setting-112",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.14"
+      ],
+      "support": {
+        "model": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa.",
+        "translation": "Да, оно для памяти компьютера. Но сейчас посмотри на камеру: соединение с наушниками активно.",
+        "explanation": "камера"
+      },
+      "id": "practice-112-es-a2-v29-14-recall",
+      "caption": "Восстановите выражение: «камера»",
+      "exercise": {
+        "skill": "es.a2.v29.14",
+        "correct": "option-0",
+        "feedback": "камера",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v29.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "cámara",
+          "target": "practice-112-es-a2-v29-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-14-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los ____ está activa.",
+      "resourceId": "setting-112",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.15"
+      ],
+      "support": {
+        "model": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa.",
+        "translation": "Да, оно для памяти компьютера. Но сейчас посмотри на камеру: соединение с наушниками активно.",
+        "explanation": "наушники"
+      },
+      "id": "practice-112-es-a2-v29-15-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v29.15",
+        "correct": "option-0",
+        "feedback": "наушники",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "auriculares",
+          "target": "practice-112-es-a2-v29-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los ____ está activa.",
+      "resourceId": "setting-112",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.15"
+      ],
+      "support": {
+        "model": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa.",
+        "translation": "Да, оно для памяти компьютера. Но сейчас посмотри на камеру: соединение с наушниками активно.",
+        "explanation": "наушники"
+      },
+      "id": "practice-112-es-a2-v29-15-recall",
+      "caption": "Восстановите выражение: «наушники»",
+      "exercise": {
+        "skill": "es.a2.v29.15",
+        "correct": "option-0",
+        "feedback": "наушники",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v29.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "auriculares",
+          "target": "practice-112-es-a2-v29-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la ____ con los auriculares está activa.",
+      "resourceId": "setting-112",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.16"
+      ],
+      "support": {
+        "model": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa.",
+        "translation": "Да, оно для памяти компьютера. Но сейчас посмотри на камеру: соединение с наушниками активно.",
+        "explanation": "соединение"
+      },
+      "id": "practice-112-es-a2-v29-16-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v29.16",
+        "correct": "option-0",
+        "feedback": "соединение",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "conexión",
+          "target": "practice-112-es-a2-v29-18-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la ____ con los auriculares está activa.",
+      "resourceId": "setting-112",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.16"
+      ],
+      "support": {
+        "model": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa.",
+        "translation": "Да, оно для памяти компьютера. Но сейчас посмотри на камеру: соединение с наушниками активно.",
+        "explanation": "соединение"
+      },
+      "id": "practice-112-es-a2-v29-16-recall",
+      "caption": "Восстановите выражение: «соединение»",
+      "exercise": {
+        "skill": "es.a2.v29.16",
+        "correct": "option-0",
+        "feedback": "соединение",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v29.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "conexión",
+          "target": "practice-112-es-a2-v29-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Puedes ____ la pantalla? La luz me molesta.",
+      "resourceId": "setting-112",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.18"
+      ],
+      "support": {
+        "model": "¿Puedes apagar la pantalla? La luz me molesta.",
+        "translation": "Можешь выключить экран? Свет мне мешает.",
+        "explanation": "выключать"
+      },
+      "id": "practice-112-es-a2-v29-18-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v29.18",
+        "correct": "option-0",
+        "feedback": "выключать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "apagar",
+          "target": "practice-112-es-a2-v29-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-18-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Puedes ____ la pantalla? La luz me molesta.",
+      "resourceId": "setting-112",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.18"
+      ],
+      "support": {
+        "model": "¿Puedes apagar la pantalla? La luz me molesta.",
+        "translation": "Можешь выключить экран? Свет мне мешает.",
+        "explanation": "выключать"
+      },
+      "id": "practice-112-es-a2-v29-18-recall",
+      "caption": "Восстановите выражение: «выключать»",
+      "exercise": {
+        "skill": "es.a2.v29.18",
+        "correct": "option-0",
+        "feedback": "выключать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v29.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "apagar",
+          "target": "practice-112-es-a2-v29-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Espera. Voy a ____ la lámpara pequeña. Así veremos mejor la superficie.",
+      "resourceId": "setting-112",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.17"
+      ],
+      "support": {
+        "model": "Espera. Voy a encender la lámpara pequeña. Así veremos mejor la superficie.",
+        "translation": "Подожди. Я включу маленькую лампу. Так мы лучше увидим поверхность.",
+        "explanation": "включать"
+      },
+      "id": "practice-112-es-a2-v29-17-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v29.17",
+        "correct": "option-0",
+        "feedback": "включать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "encender",
+          "target": "practice-112-es-a2-g18-q3d2aa73a-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-17-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Espera. Voy a ____ la lámpara pequeña. Así veremos mejor la superficie.",
+      "resourceId": "setting-112",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v29.17"
+      ],
+      "support": {
+        "model": "Espera. Voy a encender la lámpara pequeña. Así veremos mejor la superficie.",
+        "translation": "Подожди. Я включу маленькую лампу. Так мы лучше увидим поверхность.",
+        "explanation": "включать"
+      },
+      "id": "practice-112-es-a2-v29-17-recall",
+      "caption": "Восстановите выражение: «включать»",
+      "exercise": {
+        "skill": "es.a2.v29.17",
+        "correct": "option-0",
+        "feedback": "включать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v29.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la carpeta",
+          "target": "practice-112-es-a2-v29-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "programa informático",
+          "target": "practice-112-es-a2-v29-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "encender",
+          "target": "practice-112-es-a2-g18-q3d2aa73a-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "practice-112-es-a2-g18-q3d2aa73a-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Передаю Матео: le doy el papel a Mateo",
+      "caption": "Le/les обозначают адресата: le doy el papel a Mateo; les escribo a mis amigos. Уточнение a + имя может повторять местоимение. Personal a также появляется перед определённым человеком как прямым объектом: vi a Inés; это другая функция, различайте по смыслу глагола.",
+      "resourceId": "setting-112",
+      "marks": [
+        {
+          "text": "Передаю Матео: le doy el papel a Mateo",
+          "note": "es.a2.g18"
+        }
+      ],
+      "introduces": [
+        "es.a2.g18-q3d2aa73a",
+        "es.a2.g18"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-112-es-a2-v29-10-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Передаю Матео: ____ doy el papel a Mateo",
+      "resourceId": "setting-112",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g18-q3d2aa73a"
+      ],
+      "support": {
+        "model": "Передаю Матео: le doy el papel a Mateo",
+        "translation": "Передаю Матео: я даю бумагу Матео",
+        "explanation": "Le/les обозначают адресата: le doy el papel a Mateo; les escribo a mis amigos. Уточнение a + имя может повторять местоимение. Personal a также появляется перед определённым человеком как прямым объектом: vi a Inés; это другая функция, различайте по смыслу глагола."
+      },
+      "id": "practice-112-es-a2-g18-q3d2aa73a-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g18-q3d2aa73a",
+        "correct": "option-2",
+        "feedback": "Le/les обозначают адресата: le doy el papel a Mateo; les escribo a mis amigos. Уточнение a + имя может повторять местоимение. Personal a также появляется перед определённым человеком как прямым объектом: vi a Inés; это другая функция, различайте по смыслу глагола.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g18-q3d2aa73a"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "le",
+          "target": "u112-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "lo",
+          "target": "practice-112-es-a2-g18-q3d2aa73a-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "la",
+          "target": "practice-112-es-a2-g18-q3d2aa73a-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-112",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Матео письменное подтверждение, что экран был выключен, а отражение оставалось активным.",
+      "resourceId": "setting-112",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-112",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g18",
+        "kind": "grammar",
+        "title": "Le/les, адресат и personal a",
+        "meaning": "Le/les обозначают адресата: le doy el papel a Mateo; les escribo a mis amigos. Уточнение a + имя может повторять местоимение. Personal a также появляется перед определённым человеком как прямым объектом: vi a Inés; это другая функция, различайте по смыслу глагола.",
+        "example": "Le doy el recibo a Mateo."
+      },
+      {
+        "key": "es.a2.v29.10",
+        "kind": "word",
+        "title": "la carpeta",
+        "meaning": "папка",
+        "example": "Aquí está la carpeta con las piezas. La encontré en el taller."
+      },
+      {
+        "key": "es.a2.v29.11",
+        "kind": "word",
+        "title": "el programa informático",
+        "meaning": "компьютерная программа",
+        "example": "¿Y esa aplicación en el programa informático? ¿La instalaste tú?"
+      },
+      {
+        "key": "es.a2.v29.12",
+        "kind": "word",
+        "title": "la aplicación",
+        "meaning": "приложение",
+        "example": "¿Y esa aplicación en el programa informático? ¿La instalaste tú?"
+      },
+      {
+        "key": "es.a2.v29.13",
+        "kind": "word",
+        "title": "la memoria",
+        "meaning": "память",
+        "example": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa."
+      },
+      {
+        "key": "es.a2.v29.14",
+        "kind": "word",
+        "title": "la cámara",
+        "meaning": "камера",
+        "example": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa."
+      },
+      {
+        "key": "es.a2.v29.15",
+        "kind": "word",
+        "title": "los auriculares",
+        "meaning": "наушники",
+        "example": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa."
+      },
+      {
+        "key": "es.a2.v29.16",
+        "kind": "word",
+        "title": "la conexión",
+        "meaning": "соединение",
+        "example": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa."
+      },
+      {
+        "key": "es.a2.v29.17",
+        "kind": "word",
+        "title": "encender",
+        "meaning": "включать",
+        "example": "Espera. Voy a encender la lámpara pequeña. Así veremos mejor la superficie."
+      },
+      {
+        "key": "es.a2.v29.18",
+        "kind": "word",
+        "title": "apagar",
+        "meaning": "выключать",
+        "example": "¿Puedes apagar la pantalla? La luz me molesta."
+      },
+      {
+        "key": "es.a2.g18-q3d2aa73a",
+        "kind": "grammar",
+        "title": "Le/les, адресат и personal a",
+        "meaning": "Le/les обозначают адресата: le doy el papel a Mateo; les escribo a mis amigos. Уточнение a + имя может повторять местоимение. Personal a также появляется перед определённым человеком как прямым объектом: vi a Inés; это другая функция, различайте по смыслу глагола.",
+        "example": "Передаю Матео: le doy el papel a Mateo"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-112",
+    "openings": [
+      "Nikita, necesito tu confirmación por escrito: la pantalla estaba apagada y el reflejo seguía activo. ¿Puedes escribirme que lo viste?",
+      "Nikita, necesito tu confirmación por escrito: la pantalla estaba apagada y el reflejo seguía activo. ¿Puedes escribirme que lo viste?"
+    ],
+    "contact": "mateo",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Окно в час. Запись: Pantalla apagada / Reflejo activo. Подтверждённый ответ: Никита наблюдает запись прежнего опыта как источник, но не переживает её заново как собственное воспоминание.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Матео письменное подтверждение, что экран был выключен, а отражение оставалось активным.",
+    "reply": "Gracias. Con esto basta.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-112",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v29.10",
+        "prompt": "Aquí está ____ con las piezas. La encontré en el taller.",
+        "answer": "la carpeta",
+        "wrong": [
+          "programa informático",
+          "aplicación"
+        ],
+        "feedback": "папка",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v29.11",
+        "prompt": "¿Y esa aplicación en el ____? ¿La instalaste tú?",
+        "answer": "programa informático",
+        "wrong": [
+          "la carpeta",
+          "aplicación"
+        ],
+        "feedback": "компьютерная программа",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v29.12",
+        "prompt": "¿Y esa ____ en el programa informático? ¿La instalaste tú?",
+        "answer": "aplicación",
+        "wrong": [
+          "programa informático",
+          "la carpeta"
+        ],
+        "feedback": "приложение",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v29.13",
+        "prompt": "Sí, es para la ____ del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa.",
+        "answer": "memoria",
+        "wrong": [
+          "la carpeta",
+          "programa informático"
+        ],
+        "feedback": "память",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v29.14",
+        "prompt": "Sí, es para la memoria del ordenador. Pero ahora mira la ____: la conexión con los auriculares está activa.",
+        "answer": "cámara",
+        "wrong": [
+          "la carpeta",
+          "programa informático"
+        ],
+        "feedback": "камера",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v29.15",
+        "prompt": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los ____ está activa.",
+        "answer": "auriculares",
+        "wrong": [
+          "programa informático",
+          "la carpeta"
+        ],
+        "feedback": "наушники",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v29.16",
+        "prompt": "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la ____ con los auriculares está activa.",
+        "answer": "conexión",
+        "wrong": [
+          "programa informático",
+          "la carpeta"
+        ],
+        "feedback": "соединение",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v29.18",
+        "prompt": "¿Puedes ____ la pantalla? La luz me molesta.",
+        "answer": "apagar",
+        "wrong": [
+          "programa informático",
+          "la carpeta"
+        ],
+        "feedback": "выключать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v29.17",
+        "prompt": "Espera. Voy a ____ la lámpara pequeña. Así veremos mejor la superficie.",
+        "answer": "encender",
+        "wrong": [
+          "la carpeta",
+          "programa informático"
+        ],
+        "feedback": "включать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g18-q3d2aa73a",
+        "prompt": "Передаю Матео: ____ doy el papel a Mateo",
+        "answer": "le",
+        "wrong": [
+          "lo",
+          "la"
+        ],
+        "feedback": "Le/les обозначают адресата: le doy el papel a Mateo; les escribo a mis amigos. Уточнение a + имя может повторять местоимение. Personal a также появляется перед определённым человеком как прямым объектом: vi a Inés; это другая функция, различайте по смыслу глагола.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 87 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g18",
+        "title": "Le/les: адресат, косвенное дополнение и personal a",
+        "overview": "Косвенное дополнение отвечает на вопросы «кому? чему?» и обозначает адресата действия: тому, кому дают, пишут, говорят, покупают. Местоимения le (единственное число) и les (множественное) заменяют такого адресата или дублируют его. Их нужно отличать от прямого дополнения lo/la/los/las и от personal a, которая маркирует человека как прямое дополнение.",
+        "sections": [
+          {
+            "title": "Значение: адресат действия",
+            "paragraphs": [
+              "Le и les указывают на того, кто получает что-то или в чью пользу совершается действие. Глаголы типичного адресата: dar «давать», escribir «писать», decir «говорить», mandar «посылать», comprar «покупать (кому-то)», llevar «нести (кому-то)». В предложении Le doy el recibo a Mateo форма le обозначает Матео, а el recibo — то, что дают.",
+              "Le — форма для единственного числа, независимо от пола адресата: le doy el papel a Mateo и le doy el papel a Inés. Les — для множественного числа: les escribo a mis amigos. Род адресата на выбор le/les не влияет, в отличие от прямого дополнения lo/la.",
+              "Косвенное местоимение часто дублируется предложной группой a + имя или a + существительное: Le doy el papel a Mateo. Дублирование обычно при конкретном адресате; оно помогает уточнить, кому именно относится le. В разговорной речи дублирование очень частотно."
+            ],
+            "examples": [
+              {
+                "en": "Le doy el recibo a Mateo.",
+                "ru": "Я даю квитанцию Матео.",
+                "explanation": "le обозначает адресата Матео; el recibo — прямой объект."
+              },
+              {
+                "en": "Les escribo a mis amigos.",
+                "ru": "Я пишу своим друзьям.",
+                "explanation": "les — адресаты во множественном числе."
+              },
+              {
+                "en": "Le compro un regalo a Inés.",
+                "ru": "Я покупаю подарок Инес.",
+                "explanation": "le указывает, для кого покупка; пол адресата не меняет форму."
+              },
+              {
+                "en": "¿Le mandas las fotos a tu madre?",
+                "ru": "Ты отправляешь фотографии своей маме?",
+                "explanation": "в вопросе le остаётся перед личным глаголом."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Адресат",
+                "Местоимение",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "один человек (м. или ж.)",
+                  "le",
+                  "Le doy el papel a Mateo / a Inés."
+                ],
+                [
+                  "несколько человек",
+                  "les",
+                  "Les escribo a mis amigos."
+                ],
+                [
+                  "с уточнением",
+                  "le/les + a + имя",
+                  "Le llevo las llaves a Inés."
+                ],
+                [
+                  "без уточнения",
+                  "le/les",
+                  "Le doy el papel."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Позиция и отрицание",
+            "paragraphs": [
+              "Как и прямые местоимения, le/les ставятся перед личным глаголом: Le doy el papel. No le doy el papel. ¿Les escribes? С отрицанием no позиция сохраняется: No les escribo hoy.",
+              "С инфинитивом возможны две позиции: Quiero escribirle / Le quiero escribir. С конструкцией ir a + инфинитив: Voy a escribirles / Les voy a escribir. Местоимение не ставится между вспомогательным глаголом и инфинитивом.",
+              "При дублировании предложная группа a + имя обычно стоит после глагола: Le doy el papel a Mateo. Порядок «a Mateo le doy el papel» тоже возможен для выделения адресата, но на A2 достаточно нейтрального порядка с группой после глагола."
+            ],
+            "examples": [
+              {
+                "en": "No le doy el papel.",
+                "ru": "Я не даю ему бумагу.",
+                "explanation": "отрицание no перед местоимением и глаголом."
+              },
+              {
+                "en": "Quiero escribirles mañana.",
+                "ru": "Я хочу написать им завтра.",
+                "explanation": "les присоединено к инфинитиву escribir."
+              },
+              {
+                "en": "Les voy a escribir mañana.",
+                "ru": "Я собираюсь написать им завтра.",
+                "explanation": "les перед конструкцией ir a + инфинитив."
+              },
+              {
+                "en": "A Mateo le doy el papel.",
+                "ru": "Матео я даю бумагу.",
+                "explanation": "вынесение адресата вперёд для выделения, местоимение le сохраняется."
+              }
+            ]
+          },
+          {
+            "title": "Le/les и personal a: разные функции",
+            "paragraphs": [
+              "Personal a — предлог перед прямым дополнением-человеком: Vi a Inés «я видел Инес». Здесь Inés — прямой объект, и при замене получится La vi. Косвенное le появляется с глаголами адресата: Le di el papel a Inés «я дал бумагу Инес». Здесь Inés — адресат, и замена — Le di el papel.",
+              "Один и тот же предлог a может вводить и прямое, и косвенное дополнение, поэтому ориентируйтесь на смысл глагола. Ver, llamar, escuchar обычно имеют прямое дополнение (кого?). Dar, escribir, decir, mandar обычно имеют адресата (кому?). Сравните: La vi (я её видел) и Le escribí (я ей написал).",
+              "В некоторых конструкциях с двумя дополнениями при адресате-местоимении и прямом объекте-местоимении le/les превращается в se: Se lo doy a Mateo. Это отдельная тема; на этом шаге важно не путать le (адресат) с lo/la (предмет)."
+            ],
+            "examples": [
+              {
+                "en": "Vi a Inés en el puerto.",
+                "ru": "Я видел Инес в порту.",
+                "explanation": "прямое дополнение с personal a; замена — La vi."
+              },
+              {
+                "en": "Le di el papel a Inés.",
+                "ru": "Я дал бумагу Инес.",
+                "explanation": "адресат с le; замена адресата сохраняет le."
+              },
+              {
+                "en": "La vi, pero no le hablé.",
+                "ru": "Я её видел, но не говорил с ней.",
+                "explanation": "la — прямое дополнение при ver; le — адресат при hablar."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Функция",
+                "Предлог a",
+                "Местоимение",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "прямое дополнение — человек",
+                  "a + имя",
+                  "lo/la/los/las",
+                  "Vi a Inés → La vi."
+                ],
+                [
+                  "косвенное дополнение — адресат",
+                  "a + имя",
+                  "le/les",
+                  "Di el papel a Inés → Le di el papel."
+                ],
+                [
+                  "прямое дополнение — предмет",
+                  "без a",
+                  "lo/la/los/las",
+                  "Compro el pan → Lo compro."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Испания и Латинская Америка: le/les в реальной речи",
+            "paragraphs": [
+              "В стандартном испанском le/les — формы косвенного дополнения. В части Испании распространён leísmo: le употребляется вместо lo для мужчины-прямого дополнения (Le veo a Mateo). Это региональная черта, особенно в некоторых районах центральной Испании; в Латинской Америке она встречается реже и не является общей нормой.",
+              "При обращении к usted используется le для одного собеседника и les для нескольких: Le doy el papel a usted; Les doy el papel a ustedes. В Испании для нескольких собеседников при неформальном обращении используется vosotros, и адресат выражается os: Os doy el papel. В Латинской Америке форма ustedes употребительна и в неформальном общении, поэтому les там встречается шире.",
+              "Форма vosotros с les не сочетается: для «вам» (множественное неформальное, Испания) используется os, а не les. Les относится к ustedes или к «им» (a ellos/a ellas). Это важно различать при выборе между Испанией и Латинской Америкой."
+            ],
+            "examples": [
+              {
+                "en": "Le doy el papel a usted.",
+                "ru": "Я даю бумагу Вам.",
+                "explanation": "вежливое обращение к одному человеку — le."
+              },
+              {
+                "en": "Les doy el papel a ustedes.",
+                "ru": "Я даю бумагу вам.",
+                "explanation": "обращение к нескольким собеседникам через ustedes — les."
+              },
+              {
+                "en": "Os doy el papel.",
+                "ru": "Я даю вам бумагу.",
+                "explanation": "неформальное множественное vosotros в Испании требует os, а не les."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Кому",
+                "Испания",
+                "Латинская Америка"
+              ],
+              "rows": [
+                [
+                  "одному человеку, вежливо",
+                  "le (usted)",
+                  "le (usted)"
+                ],
+                [
+                  "нескольким, вежливо",
+                  "les (ustedes)",
+                  "les (ustedes)"
+                ],
+                [
+                  "нескольким, неформально",
+                  "os (vosotros)",
+                  "les (ustedes) — обычно"
+                ]
+              ]
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "La doy el papel a Mateo.",
+            "right": "Le doy el papel a Mateo.",
+            "explanation": "Матео — адресат (кому?), поэтому le; la было бы прямым дополнением женского рода."
+          },
+          {
+            "wrong": "Les escribo a mi amigo.",
+            "right": "Le escribo a mi amigo.",
+            "explanation": "Один адресат требует le; les — для нескольких адресатов."
+          },
+          {
+            "wrong": "Os escribo a ustedes (в нейтральной норме).",
+            "right": "Les escribo a ustedes.",
+            "explanation": "Ustedes требует les; os сочетается с vosotros в Испании."
+          }
+        ],
+        "recap": [
+          "Le/les обозначают адресата (кому?) и не зависят от пола адресата.",
+          "Le — один адресат, les — несколько; позиция перед личным глаголом или у инфинитива.",
+          "Косвенное местоимение часто дублируется группой a + имя: le doy el papel a Mateo.",
+          "Personal a маркирует человека как прямое дополнение (vi a Inés → la vi), а le — адресата.",
+          "Usted → le, ustedes → les; vosotros в Испании → os, а не les."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Nikita, necesito tu confirmación por escrito: la pantalla estaba apagada y el reflejo seguía activo. ¿Puedes escribirme que lo viste?",
+        "translation": "Никита, мне нужно твоё письменное подтверждение: экран был выключен, а отражение оставалось активным. Можешь написать мне, что ты это видел?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-087-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Матео письменное подтверждение, что экран был выключен, а отражение оставалось активным.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, lo vi. La pantalla estaba apagada y el reflejo seguía ahí. Te lo confirmo por escrito.",
+              "translation": "Да, я это видел. Экран был выключен, а отражение оставалось там. Подтверждаю это письменно.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Gracias. Con esto basta.",
+                  "translation": "Спасибо. Этого достаточно."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Claro. Escribo: la pantalla estaba apagada, pero el reflejo no desapareció. Yo lo vi.",
+              "translation": "Конечно. Пишу: экран был выключен, но отражение не исчезло. Я это видел.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto. Ya está.",
+                  "translation": "Отлично. Готово."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, Mateo. Hasta luego.",
+              "translation": "Спасибо, Матео. До встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, Mateo. Hasta luego.",
+                  "translation": "Спасибо, Матео. До встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Никита, мне нужно твоё письменное подтверждение: экран был выключен, а отражение оставалось активным. Можешь написать мне, что ты это видел?",
+        "Никита, мне нужно твоё письменное подтверждение: экран был выключен, а отражение оставалось активным. Можешь написать мне, что ты это видел?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, lo vi. La pantalla estaba apagada y el reflejo seguía ahí. Te lo confirmo por escrito.",
+          "translation": "Да, я это видел. Экран был выключен, а отражение оставалось там. Подтверждаю это письменно."
+        },
+        {
+          "text": "Claro. Escribo: la pantalla estaba apagada, pero el reflejo no desapareció. Yo lo vi.",
+          "translation": "Конечно. Пишу: экран был выключен, но отражение не исчезло. Я это видел."
+        }
+      ],
+      "patterns": [
+        "Sí, lo vi. La pantalla estaba apagada y el reflejo seguía ahí. Te lo confirmo por escrito.",
+        "Claro. Escribo: la pantalla estaba apagada, pero el reflejo no desapareció. Yo lo vi.",
+        "Aquí está la carpeta con las piezas. La encontré en el taller.",
+        "¿Y esa aplicación en el programa informático? ¿La instalaste tú?",
+        "Sí, es para la memoria del ordenador. Pero ahora mira la cámara: la conexión con los auriculares está activa.",
+        "¿Puedes apagar la pantalla? La luz me molesta.",
+        "Ya la apagué. Pero el reflejo sigue ahí. No es normal.",
+        "Espera. Voy a encender la lámpara pequeña. Así veremos mejor la superficie.",
+        "En el reflejo hay un hombre. Soy yo, pero no recuerdo ese momento.",
+        "¿Le diste la caja al hombre del muelle?",
+        "Sí, le di la caja al hombre del muelle. Lo veo ahora, pero no lo recuerdo.",
+        "La pantalla está apagada. ¿Cómo puede estar el reflejo activo?",
+        "No lo sé. Pero la memoria del programa informático guarda algo. Tal vez una grabación antigua.",
+        "No es un recuerdo mío. Es como ver una película con mi cara.",
+        "¿Y los auriculares? ¿Tienen algo que ver?",
+        "La conexión entre la cámara y los auriculares es extraña. Deberíamos apagar todo y revisar la carpeta.",
+        "Vale. Apaga la aplicación y enciende la luz normal. Quiero ver la habitación sin reflejos.",
+        "Hecho. Pero el reflejo no desaparece. Esto no me gusta."
+      ]
+    }
+  }
+}

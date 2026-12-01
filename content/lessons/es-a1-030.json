@@ -1,0 +1,952 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-030",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Чей это ключ",
+    "status": "draft",
+    "description": "Золотой груз · урок 30"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "pilar",
+      "name": "Пилар",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "seville",
+      "path": "assets/spanish/seville.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-074e5962c35e73489fbb0813",
+      "path": "assets/voices/es-a1/074e5962c35e73489fbb0813.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8bb4e540e1539a5d5fd2f842",
+      "path": "assets/voices/es-a1/8bb4e540e1539a5d5fd2f842.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b2e267fdb59f63a43c948c86",
+      "path": "assets/voices/es-a1/b2e267fdb59f63a43c948c86.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b2a92f596f600244b9bd69a4",
+      "path": "assets/voices/es-a1/b2a92f596f600244b9bd69a4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-32710a0ed70eac65540da743",
+      "path": "assets/voices/es-a1/32710a0ed70eac65540da743.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-94c75a46766005e888081f71",
+      "path": "assets/voices/es-a1/94c75a46766005e888081f71.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-bfdcd47fec56d6977a847c88",
+      "path": "assets/voices/es-a1/bfdcd47fec56d6977a847c88.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d3c9ba9718c9f55dfcfbc061",
+      "path": "assets/voices/es-a1/d3c9ba9718c9f55dfcfbc061.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3a38746c317c616da79664b6",
+      "path": "assets/voices/es-a1/3a38746c317c616da79664b6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3da741d0fa73380c73d92c27",
+      "path": "assets/voices/es-a1/3da741d0fa73380c73d92c27.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-698b24fd73279abbee894dc4",
+      "path": "assets/voices/es-a1/698b24fd73279abbee894dc4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f2479622a1f0e4ba6cef0ad1",
+      "path": "assets/voices/es-a1/f2479622a1f0e4ba6cef0ad1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-288c6b005f684b104c26b28b",
+      "path": "assets/voices/es-a1/288c6b005f684b104c26b28b.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g13",
+      "description": "Mi/tu/su меняются по числу вещи: mi llave, mis llaves. Nuestro/nuestra/nuestros/nuestras также по роду вещи. Это форма предмета, не владельца. Su может означать его, её, Ваш или их; de + имя снимает неясность."
+    },
+    {
+      "id": "es.a1.v08.01",
+      "description": "семья"
+    },
+    {
+      "id": "es.a1.v08.02",
+      "description": "мать"
+    },
+    {
+      "id": "es.a1.v08.03",
+      "description": "отец"
+    },
+    {
+      "id": "es.a1.v08.04",
+      "description": "родители"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "За столом лежат три одинаковых ключа. Пилар называет владельцев, Инес переставляет предметы. Никита проверяет смысл mi, tu, su без опоры на прежнее место ключа.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-29",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-29",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-29",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-29",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Primero, este papel.».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Primero, esta voz.».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mi llave.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-074e5962c35e73489fbb0813"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Tu llave está aquí.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-8bb4e540e1539a5d5fd2f842"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y su llave?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-b2e267fdb59f63a43c948c86"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La llave de Denis.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-b2a92f596f600244b9bd69a4"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mi / Tu / Su",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-32710a0ed70eac65540da743",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la familia",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "la familia",
+          "note": "es.a1.v08.01"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-94c75a46766005e888081f71",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «семья»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-correct",
+          "label": "la familia",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "la madre",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "el padre",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v08.01"
+      ],
+      "exercise": {
+        "skill": "es.a1.v08.01",
+        "correct": "word-task-0-correct",
+        "feedback": "la familia — семья. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la madre",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "la madre",
+          "note": "es.a1.v08.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-bfdcd47fec56d6977a847c88",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «мать»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-correct",
+          "label": "la madre",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "la familia",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "el padre",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v08.02"
+      ],
+      "exercise": {
+        "skill": "es.a1.v08.02",
+        "correct": "word-task-1-correct",
+        "feedback": "la madre — мать. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el padre",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "el padre",
+          "note": "es.a1.v08.03"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-d3c9ba9718c9f55dfcfbc061",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «отец»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-correct",
+          "label": "el padre",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "la familia",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "la madre",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v08.03"
+      ],
+      "exercise": {
+        "skill": "es.a1.v08.03",
+        "correct": "word-task-2-correct",
+        "feedback": "el padre — отец. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "los padres",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "los padres",
+          "note": "es.a1.v08.04"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-3a38746c317c616da79664b6",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «родители»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-correct",
+          "label": "los padres",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "la familia",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "la madre",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v08.04"
+      ],
+      "exercise": {
+        "skill": "es.a1.v08.04",
+        "correct": "word-task-3-correct",
+        "feedback": "los padres — родители. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "«Наши ключи»",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "«Наши ключи»",
+          "note": "es.a1.g13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "nuestro llaves",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "nuestras llaves",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "nuestros llaves",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a1.g13"
+      ],
+      "exercise": {
+        "skill": "es.a1.g13",
+        "correct": "grammar-correct",
+        "feedback": "nuestras llaves. Llaves — женское множественное. Владельцами могут быть люди любого пола.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Esta es mi llave.",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Esta es mi llave.",
+          "note": "es.a1.g13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-3da741d0fa73380c73d92c27",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Son nuestras bolsas. Es la bolsa de Inés.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-698b24fd73279abbee894dc4",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Почему иногда полезнее назвать Denis, чем su?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Su может относиться к нескольким людям.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "La llave de Denis.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a1.choice-30": true
+          },
+          "journalEntry": "Неясность su устранена."
+        },
+        {
+          "id": "decision-1",
+          "label": "Mi llave.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a1.choice-30": false
+          },
+          "journalEntry": "Затем можно назвать остальные."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-f2479622a1f0e4ba6cef0ad1"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Неясность su устранена.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-288c6b005f684b104c26b28b"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Затем можно назвать остальные.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g13",
+        "kind": "grammar",
+        "title": "Mi/tu/su/nuestro и принадлежность",
+        "meaning": "Mi/tu/su меняются по числу вещи: mi llave, mis llaves. Nuestro/nuestra/nuestros/nuestras также по роду вещи. Это форма предмета, не владельца. Su может означать его, её, Ваш или их; de + имя снимает неясность.",
+        "example": "Esta es mi llave."
+      },
+      {
+        "key": "es.a1.v08.01",
+        "kind": "word",
+        "title": "la familia",
+        "meaning": "семья"
+      },
+      {
+        "key": "es.a1.v08.02",
+        "kind": "word",
+        "title": "la madre",
+        "meaning": "мать"
+      },
+      {
+        "key": "es.a1.v08.03",
+        "kind": "word",
+        "title": "el padre",
+        "meaning": "отец"
+      },
+      {
+        "key": "es.a1.v08.04",
+        "kind": "word",
+        "title": "los padres",
+        "meaning": "родители"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-30",
+    "openings": [
+      "¿Qué dice la nota?",
+      "¿Qué dice la nota?"
+    ],
+    "contact": "pilar",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Чей это ключ. Запись: Mi / Tu / Su. Подтверждённый ответ: Su может относиться к нескольким людям.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. ¿Otra pregunta?",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "es.a1.choice-6",
+      "es.a1.choice-7",
+      "es.a1.choice-8",
+      "es.a1.choice-9",
+      "es.a1.choice-10",
+      "es.a1.choice-11",
+      "es.a1.choice-12",
+      "es.a1.choice-13",
+      "es.a1.choice-14",
+      "es.a1.choice-15",
+      "es.a1.choice-16",
+      "es.a1.choice-17",
+      "es.a1.choice-18",
+      "es.a1.choice-19",
+      "es.a1.choice-20",
+      "es.a1.choice-21",
+      "es.a1.choice-22",
+      "es.a1.choice-23",
+      "es.a1.choice-24",
+      "es.a1.choice-25",
+      "es.a1.choice-26",
+      "es.a1.choice-27",
+      "es.a1.choice-28",
+      "es.a1.choice-29",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 30 завершён"
+    }
+  }
+}

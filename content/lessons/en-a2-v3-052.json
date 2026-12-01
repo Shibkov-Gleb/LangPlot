@@ -1,0 +1,2277 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-052",
+    "version": "1.1.0",
+    "title": "Карта для живых",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 52"
+  },
+  "entrySceneId": "u91-arrival",
+  "resources": [
+    {
+      "id": "r91-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-91",
+      "path": "assets/season/hall.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-jo-91",
+      "path": "assets/first-act/jo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-nell-91",
+      "path": "assets/first-act/nell.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v27.01",
+      "description": "countryside"
+    },
+    {
+      "id": "v27.02",
+      "description": "forest"
+    },
+    {
+      "id": "v27.03",
+      "description": "wood"
+    },
+    {
+      "id": "v27.04",
+      "description": "field"
+    },
+    {
+      "id": "v27.05",
+      "description": "hill"
+    },
+    {
+      "id": "v27.06",
+      "description": "valley"
+    },
+    {
+      "id": "v27.07",
+      "description": "island"
+    },
+    {
+      "id": "v27.08",
+      "description": "coast"
+    },
+    {
+      "id": "v27.09",
+      "description": "lake"
+    },
+    {
+      "id": "v27.10",
+      "description": "waterfall"
+    },
+    {
+      "id": "v27.11",
+      "description": "desert"
+    },
+    {
+      "id": "v27.12",
+      "description": "ocean"
+    },
+    {
+      "id": "v27.13",
+      "description": "climate"
+    },
+    {
+      "id": "v27.14",
+      "description": "forecast"
+    },
+    {
+      "id": "g30",
+      "description": "Предлоги — время, место и направление"
+    },
+    {
+      "id": "g30-q35952cb0",
+      "description": "Предлоги — время, место и направление"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u91-arrival",
+      "text": "Поздний вечер субботы. В верхней школе Джо освобождает место для раскладушек. Нэлл приносит большую карту округа и свежую сводку погоды: приехавшим гостям утром придётся объяснять, какие дороги открыты. Лев помогает поставить карту так, чтобы не закрыть детские рисунки.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-91",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u91-next",
+          "label": "Дальше",
+          "target": "u91-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u91-interlude-choice",
+      "text": "Как поможет Лев?",
+      "phase": "dialogue",
+      "layout": "choice",
+      "resourceId": "background-91",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u91-choose-0",
+          "label": "I’ll add today’s date.",
+          "translation": "Поставлю сегодняшнюю дату.",
+          "target": "u91-interlude-response-0",
+          "setFlags": {
+            "interlude.91": true,
+            "known.interlude.91": true
+          }
+        },
+        {
+          "id": "u91-choose-1",
+          "label": "I’ll write the road desk number.",
+          "translation": "Запишу номер дорожной службы.",
+          "target": "u91-interlude-response-1",
+          "setFlags": {
+            "interlude.91": false,
+            "known.interlude.91": true
+          }
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u91-interlude-response-0",
+      "text": "Лев подписывает свежий прогноз. Джо оставляет старую карту рядом, чтобы посетитель видел разницу между картой и сводкой.",
+      "phase": "dialogue",
+      "layout": "reading",
+      "resourceId": "background-91",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u91-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u91-interlude-response-1",
+      "text": "Лев добавляет номер для проверки дороги. Джо обводит его: обещать проезд по старой карте она не станет.",
+      "phase": "dialogue",
+      "layout": "reading",
+      "resourceId": "background-91",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u91-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u91-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "I need the county map by the door. Visitors will ask about the roads tomorrow.",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u91-callback-95-known",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-91"
+    },
+    {
+      "id": "u91-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "This covers the whole countryside, not just our town. Where are we?",
+      "resourceId": "background-91",
+      "marks": [
+        {
+          "text": "countryside",
+          "note": "v27.01"
+        }
+      ],
+      "introduces": [
+        "v27.01",
+        "v27.01"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u91-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u91-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "In this valley. The forest is between the hill and the lake.",
+      "resourceId": "background-91",
+      "marks": [
+        {
+          "text": "forest",
+          "note": "v27.02"
+        },
+        {
+          "text": "hill",
+          "note": "v27.05"
+        },
+        {
+          "text": "valley",
+          "note": "v27.06"
+        },
+        {
+          "text": "lake",
+          "note": "v27.09"
+        },
+        {
+          "text": "between the hill and the lake",
+          "note": "g30"
+        }
+      ],
+      "introduces": [
+        "v27.02",
+        "v27.02",
+        "v27.05",
+        "v27.05",
+        "v27.06",
+        "v27.06",
+        "v27.09",
+        "v27.09",
+        "g30",
+        "g30-q35952cb0"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u91-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-91"
+    },
+    {
+      "id": "u91-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "And that little wood? It has a different color.",
+      "resourceId": "background-91",
+      "marks": [
+        {
+          "text": "wood",
+          "note": "v27.03"
+        }
+      ],
+      "introduces": [
+        "v27.03",
+        "v27.03"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u91-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u91-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "A smaller area of trees. The open field is beside it. We can mark both.",
+      "resourceId": "background-91",
+      "marks": [
+        {
+          "text": "field",
+          "note": "v27.04"
+        }
+      ],
+      "introduces": [
+        "v27.04",
+        "v27.04"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u91-line-5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-91"
+    },
+    {
+      "id": "u91-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "One guest asked for the coast. They want a road down to the ocean after their tour.",
+      "resourceId": "background-91",
+      "marks": [
+        {
+          "text": "coast",
+          "note": "v27.08"
+        },
+        {
+          "text": "ocean",
+          "note": "v27.12"
+        }
+      ],
+      "introduces": [
+        "v27.08",
+        "v27.08",
+        "v27.12",
+        "v27.12"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u91-line-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-91"
+    },
+    {
+      "id": "u91-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Not across that island. I almost followed the wrong line.",
+      "resourceId": "background-91",
+      "marks": [
+        {
+          "text": "island",
+          "note": "v27.07"
+        }
+      ],
+      "introduces": [
+        "v27.07",
+        "v27.07"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u91-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u91-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "A boat route. Stay with the road. This waterfall is our landmark before the turn.",
+      "resourceId": "background-91",
+      "marks": [
+        {
+          "text": "waterfall",
+          "note": "v27.10"
+        }
+      ],
+      "introduces": [
+        "v27.10",
+        "v27.10"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u91-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-91"
+    },
+    {
+      "id": "u91-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "And the dry area east of the hills?",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u91-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u91-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Desert on this old school map. The climate changes across the mountains.",
+      "resourceId": "background-91",
+      "marks": [
+        {
+          "text": "Desert",
+          "note": "v27.11"
+        },
+        {
+          "text": "climate",
+          "note": "v27.13"
+        }
+      ],
+      "introduces": [
+        "v27.11",
+        "v27.11",
+        "v27.13",
+        "v27.13"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u91-expanded-main-10",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-91"
+    },
+    {
+      "id": "u91-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "But the forecast changes every day. We need today’s one beside the old map.",
+      "resourceId": "background-91",
+      "marks": [
+        {
+          "text": "forecast",
+          "note": "v27.14"
+        }
+      ],
+      "introduces": [
+        "v27.14",
+        "v27.14"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u91-expanded-main-11",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-91"
+    },
+    {
+      "id": "u91-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I can leave space for it. People need a way to ask, not a promise that every road is open.",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-91-main-v27-01-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "phase": "dialogue",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "id": "u91-callback-95-known",
+      "layout": "branch",
+      "text": "Продолжить",
+      "choices": [
+        {
+          "id": "known",
+          "label": "Продолжить",
+          "target": "u91-callback-95-state",
+          "condition": {
+            "flag": "known.interlude.95",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "unknown",
+          "label": "Продолжить",
+          "target": "u91-line-1",
+          "condition": {
+            "flag": "known.interlude.95",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "phase": "dialogue",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "id": "u91-callback-95-state",
+      "layout": "branch",
+      "text": "Продолжить",
+      "choices": [
+        {
+          "id": "state-0",
+          "label": "Продолжить",
+          "target": "u91-callback-95-a",
+          "condition": {
+            "flag": "interlude.95",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "state-1",
+          "label": "Продолжить",
+          "target": "u91-callback-95-b",
+          "condition": {
+            "flag": "interlude.95",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "phase": "dialogue",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "id": "u91-callback-95-a",
+      "layout": "reading",
+      "text": "Джо просит Льва подержать карту. Она благодарит его за еду, которую он отнёс Мэй без нового расспроса.",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u91-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "phase": "dialogue",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "id": "u91-callback-95-b",
+      "layout": "reading",
+      "text": "Джо просит Льва подержать карту. Пока он дежурил у стойки, она успела отнести Мэй еду и закончить её заказ.",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u91-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-91-main-v27-01-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This covers the whole ____, not just our town. Where are we?",
+      "speakerId": "lev",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.01"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «сельская местность». Ищите подходящую форму.",
+      "support": {
+        "model": "This covers the whole countryside, not just our town. Where are we?",
+        "translation": "Здесь вся сельская местность, не только наш город. Где мы?",
+        "explanation": "Восстановите выражение «сельская местность» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v27.01",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «сельская местность» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "countryside",
+          "target": "practice-91-main-v27-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "forest",
+          "target": "practice-91-main-v27-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "wood",
+          "target": "practice-91-main-v27-01-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-91-main-v27-01-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "On the practice map, the ____ is the green area with small villages far from the city.",
+      "speakerId": "lev",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.01"
+      ],
+      "caption": "Учебная ситуация. На учебной карте отмечена зелёная зона с маленькими деревнями вдали от города.",
+      "exercise": {
+        "skill": "v27.01",
+        "correct": "pick-9d38fb3bd860",
+        "feedback": "«Countryside» — сельская местность с деревнями; «forest» и «wood» означают лес и не подходят к описанию деревень.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-bfc97b5a80d4",
+          "label": "wood",
+          "target": "practice-91-main-v27-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cb5eeb5ae172",
+          "label": "forest",
+          "target": "practice-91-main-v27-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9d38fb3bd860",
+          "label": "countryside",
+          "target": "practice-91-main-v27-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "место с деревнями, не город",
+        "solution": {
+          "text": "On the practice map, the countryside is the green area with small villages far from the city.",
+          "translation": "На учебной карте сельская местность — это зелёная зона с маленькими деревнями далеко от города.",
+          "explanation": "«Countryside» — сельская местность с деревнями; «forest» и «wood» означают лес и не подходят к описанию деревень."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-v27-02-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In the practice picture, many tall trees stand close together, and the ____ is dark and cool.",
+      "speakerId": "nell",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.02"
+      ],
+      "caption": "Учебная ситуация. На учебном рисунке много высоких деревьев растут близко друг к другу.",
+      "exercise": {
+        "skill": "v27.02",
+        "correct": "pick-ef3d481c3673",
+        "feedback": "«Forest» — большой лес, где много деревьев; «countryside» — это сельская местность в целом, а «hill» — холм, а не место, где растут деревья.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-db7f91413595",
+          "label": "countryside",
+          "target": "practice-91-main-v27-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6ef0ee96c585",
+          "label": "hill",
+          "target": "practice-91-main-v27-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ef3d481c3673",
+          "label": "forest",
+          "target": "practice-91-main-v27-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-91",
+      "practice": {
+        "hint": "место, где много деревьев вместе",
+        "solution": {
+          "text": "In the practice picture, many tall trees stand close together, and the forest is dark and cool.",
+          "translation": "На учебном рисунке много высоких деревьев растут близко друг к другу, и лес тёмный и прохладный.",
+          "explanation": "«Forest» — большой лес, где много деревьев; «countryside» — это сельская местность в целом, а «hill» — холм, а не место, где растут деревья."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-v27-03-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "And that little ____? It has a different color.",
+      "speakerId": "lev",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.03"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «небольшой лес; древесина». Ищите подходящую форму.",
+      "support": {
+        "model": "And that little wood? It has a different color.",
+        "translation": "А та небольшая роща? Другого цвета.",
+        "explanation": "Восстановите выражение «небольшой лес; древесина» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v27.03",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «небольшой лес; древесина» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "countryside",
+          "target": "practice-91-main-v27-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "forest",
+          "target": "practice-91-main-v27-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "wood",
+          "target": "practice-91-main-v27-03-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-91-main-v27-03-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "For the practice walk, we go through a small group of trees near the road; this little ____ is only ten minutes wide.",
+      "speakerId": "lev",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.03"
+      ],
+      "caption": "Учебная ситуация. На учебной прогулке мы идём через небольшую группу деревьев рядом с дорогой.",
+      "exercise": {
+        "skill": "v27.03",
+        "correct": "pick-73324f71e392",
+        "feedback": "«Wood» — небольшой лес, группа деревьев; «countryside» — вся сельская местность, а «forest» обычно большой лес.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-73324f71e392",
+          "label": "wood",
+          "target": "practice-91-main-v27-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4b14a7b2b2e3",
+          "label": "forest",
+          "target": "practice-91-main-v27-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6d852493ca74",
+          "label": "countryside",
+          "target": "practice-91-main-v27-03-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "небольшая группа деревьев",
+        "solution": {
+          "text": "For the practice walk, we go through a small group of trees near the road; this little wood is only ten minutes wide.",
+          "translation": "На учебной прогулке мы идём через небольшую группу деревьев рядом с дорогой; этот маленький лесок всего десять минут в ширину.",
+          "explanation": "«Wood» — небольшой лес, группа деревьев; «countryside» — вся сельская местность, а «forest» обычно большой лес."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-v27-04-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "On the practice map, the ____ is open and yellow, with no trees at all.",
+      "speakerId": "nell",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.04"
+      ],
+      "caption": "Учебная ситуация. На учебной карте отмечен открытый жёлтый участок, где совсем нет деревьев.",
+      "exercise": {
+        "skill": "v27.04",
+        "correct": "pick-f41cda850987",
+        "feedback": "«Field» — открытое поле без деревьев; «countryside» — местность в целом, «forest» — лес с деревьями.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ead40efd440d",
+          "label": "countryside",
+          "target": "practice-91-main-v27-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-98f02c16fd04",
+          "label": "forest",
+          "target": "practice-91-main-v27-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f41cda850987",
+          "label": "field",
+          "target": "practice-91-main-v27-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-91",
+      "practice": {
+        "hint": "открытый участок без деревьев",
+        "solution": {
+          "text": "On the practice map, the field is open and yellow, with no trees at all.",
+          "translation": "На учебной карте поле открытое и жёлтое, совсем без деревьев.",
+          "explanation": "«Field» — открытое поле без деревьев; «countryside» — местность в целом, «forest» — лес с деревьями."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-v27-05-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In the practice picture, the ____ is a high place, and we can see it from the road.",
+      "speakerId": "nell",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.05"
+      ],
+      "caption": "Учебная ситуация. На учебной картинке заметная возвышенность, которую видно с дороги.",
+      "exercise": {
+        "skill": "v27.05",
+        "correct": "pick-26527cc0d5c5",
+        "feedback": "«Hill» — холм, возвышенность; «countryside» и «forest» не называют возвышенность.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-de127642c0fd",
+          "label": "forest",
+          "target": "practice-91-main-v27-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ed67a80b6767",
+          "label": "countryside",
+          "target": "practice-91-main-v27-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-26527cc0d5c5",
+          "label": "hill",
+          "target": "practice-91-main-v27-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-91",
+      "practice": {
+        "hint": "возвышенность, которую видно издалека",
+        "solution": {
+          "text": "In the practice picture, the hill is a high place, and we can see it from the road.",
+          "translation": "На учебной картинке холм — это высокое место, и мы видим его с дороги.",
+          "explanation": "«Hill» — холм, возвышенность; «countryside» и «forest» не называют возвышенность."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-v27-06-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "On the map, the river runs through a low ____ between two hills.",
+      "speakerId": "nell",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.06"
+      ],
+      "caption": "Учебная ситуация. На карте отмечено низкое место между двумя холмами, по нему течёт река.",
+      "exercise": {
+        "skill": "v27.06",
+        "correct": "pick-0f0d75a74120",
+        "feedback": "«Valley» — это низкое место между холмами, где часто течёт река; «forest» и «countryside» не называют такое понижение между двумя холмами.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a786aeed9c43",
+          "label": "forest",
+          "target": "practice-91-main-v27-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0f0d75a74120",
+          "label": "valley",
+          "target": "practice-91-main-v27-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ffa87b7e05a2",
+          "label": "countryside",
+          "target": "practice-91-main-v27-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-91",
+      "practice": {
+        "hint": "низкое место между холмами, часто с рекой",
+        "solution": {
+          "text": "On the map, the river runs through a low valley between two hills.",
+          "translation": "На карте река течёт через низкую долину между двумя холмами.",
+          "explanation": "«Valley» — это низкое место между холмами, где часто течёт река; «forest» и «countryside» не называют такое понижение между двумя холмами."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-v27-07-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We almost followed the wrong line on the map, but the ____ was clear.",
+      "speakerId": "lev",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.07"
+      ],
+      "caption": "Учебная ситуация. На карте отмечен участок суши, окружённый водой.",
+      "exercise": {
+        "skill": "v27.07",
+        "correct": "pick-a85aea57c8c7",
+        "feedback": "«Island» — это участок суши, окружённый водой; на карте он может быть ясно виден, тогда как «valley» и «countryside» здесь не подходят по смыслу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f6053632a89e",
+          "label": "countryside",
+          "target": "practice-91-main-v27-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0b1a0000c44d",
+          "label": "valley",
+          "target": "practice-91-main-v27-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a85aea57c8c7",
+          "label": "island",
+          "target": "practice-91-main-v27-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Речь о части суши, окружённой водой.",
+        "solution": {
+          "text": "We almost followed the wrong line on the map, but the island was clear.",
+          "translation": "Мы почти пошли не по той линии на карте, но остров был хорошо виден.",
+          "explanation": "«Island» — это участок суши, окружённый водой; на карте он может быть ясно виден, тогда как «valley» и «countryside» здесь не подходят по смыслу."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-v27-08-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "One guest asked about the ____, because she wants a road down to the ocean.",
+      "speakerId": "jo",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.08"
+      ],
+      "caption": "Учебная ситуация. Гостья спрашивает о месте, откуда есть дорога к океану.",
+      "exercise": {
+        "skill": "v27.08",
+        "correct": "pick-c97763818d76",
+        "feedback": "Дорога к океану ведёт к побережью; «forest» и «lake» не связаны с дорогой к океану.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f36d90869243",
+          "label": "lake",
+          "target": "practice-91-main-v27-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6adf79985774",
+          "label": "forest",
+          "target": "practice-91-main-v27-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c97763818d76",
+          "label": "coast",
+          "target": "practice-91-main-v27-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-91",
+      "practice": {
+        "hint": "Нужно слово, обозначающее берег моря или океана.",
+        "solution": {
+          "text": "One guest asked about the coast, because she wants a road down to the ocean.",
+          "translation": "Одна гостья спросила о побережье, потому что хочет дорогу вниз к океану.",
+          "explanation": "Дорога к океану ведёт к побережью; «forest» и «lake» не связаны с дорогой к океану."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-v27-09-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "On the map, the small blue shape next to the forest is a ____.",
+      "speakerId": "nell",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.09"
+      ],
+      "caption": "Учебная ситуация. Вы рассматриваете карту и показываете на маленький синий объект рядом с лесом.",
+      "exercise": {
+        "skill": "v27.09",
+        "correct": "pick-1945e7182998",
+        "feedback": "Маленький синий объект рядом с лесом на карте — это «lake» (озеро). «Forest» — это лес, а «countryside» — сельская местность, они не называют водоём.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1945e7182998",
+          "label": "lake",
+          "target": "practice-91-main-v27-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c1b14d33f924",
+          "label": "forest",
+          "target": "practice-91-main-v27-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ec582106669f",
+          "label": "countryside",
+          "target": "practice-91-main-v27-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-91",
+      "practice": {
+        "hint": "Нужно слово, обозначающее водоём.",
+        "solution": {
+          "text": "On the map, the small blue shape next to the forest is a lake.",
+          "translation": "На карте маленькая синяя фигура рядом с лесом — это озеро.",
+          "explanation": "Маленький синий объект рядом с лесом на карте — это «lake» (озеро). «Forest» — это лес, а «countryside» — сельская местность, они не называют водоём."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-v27-10-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In the practice picture, water falls from a high rock, and this ____ is a good place for a photo.",
+      "speakerId": "nell",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.10"
+      ],
+      "caption": "Учебная ситуация. На учебном рисунке вода падает с высокой скалы.",
+      "exercise": {
+        "skill": "v27.10",
+        "correct": "pick-d9bb355fefe7",
+        "feedback": "«Waterfall» — водопад, падающая вода; другие варианты не описывают падающую воду.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d9bb355fefe7",
+          "label": "waterfall",
+          "target": "practice-91-main-v27-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2f880127a80f",
+          "label": "forest",
+          "target": "practice-91-main-v27-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9e94ac5a9317",
+          "label": "countryside",
+          "target": "practice-91-main-v27-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-91",
+      "practice": {
+        "hint": "вода падает с высоты",
+        "solution": {
+          "text": "In the practice picture, water falls from a high rock, and this waterfall is a good place for a photo.",
+          "translation": "На учебном рисунке вода падает с высокой скалы, и этот водопад — хорошее место для фото.",
+          "explanation": "«Waterfall» — водопад, падающая вода; другие варианты не описывают падающую воду."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-v27-11-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "On the practice map, the ____ is a very dry place with sand and almost no rain.",
+      "speakerId": "jo",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.11"
+      ],
+      "caption": "Учебная ситуация. Учебное описание природной зоны на карте.",
+      "exercise": {
+        "skill": "v27.11",
+        "correct": "pick-5f8017dbc024",
+        "feedback": "«Desert» — пустыня, сухое место с песком; «countryside» и «forest» не передают сухость и песок.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.11"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a0f95309578f",
+          "label": "countryside",
+          "target": "practice-91-main-v27-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-537770e29000",
+          "label": "forest",
+          "target": "practice-91-main-v27-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5f8017dbc024",
+          "label": "desert",
+          "target": "practice-91-main-v27-12-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-91",
+      "practice": {
+        "hint": "очень сухое место с песком",
+        "solution": {
+          "text": "On the practice map, the desert is a very dry place with sand and almost no rain.",
+          "translation": "На учебной карте пустыня — это очень сухое место с песком и почти без дождя.",
+          "explanation": "«Desert» — пустыня, сухое место с песком; «countryside» и «forest» не передают сухость и песок."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-v27-12-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The hotel is near the coast, and from the window you can see the ____.",
+      "speakerId": "jo",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.12"
+      ],
+      "caption": "Учебная ситуация. Из окна гостиницы у побережья видно самый большой водоём.",
+      "exercise": {
+        "skill": "v27.12",
+        "correct": "pick-b1b29fcc564d",
+        "feedback": "Рядом с побережьем и виден из окна именно «ocean» — самый большой водоём; «forest» и «countryside» не являются водоёмом у побережья.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-b1b29fcc564d",
+          "label": "ocean",
+          "target": "practice-91-main-v27-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e3b95ad6d213",
+          "label": "forest",
+          "target": "practice-91-main-v27-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ac31e7937923",
+          "label": "countryside",
+          "target": "practice-91-main-v27-12-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-91",
+      "practice": {
+        "hint": "самый большой водоём на Земле",
+        "solution": {
+          "text": "The hotel is near the coast, and from the window you can see the ocean.",
+          "translation": "Отель находится рядом с побережьем, и из окна видно океан.",
+          "explanation": "Рядом с побережьем и виден из окна именно «ocean» — самый большой водоём; «forest» и «countryside» не являются водоёмом у побережья."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-v27-13-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In the practice project, we describe the ____ of a place: its usual weather over many years.",
+      "speakerId": "jo",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.13"
+      ],
+      "caption": "Учебная ситуация. В учебном проекте мы описываем обычную погоду места за много лет.",
+      "exercise": {
+        "skill": "v27.13",
+        "correct": "pick-148a3a706302",
+        "feedback": "«Climate» — климат, обычная погода за много лет; «countryside» и «forest» не связаны с погодой.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.13"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6ec4fb26b178",
+          "label": "forest",
+          "target": "practice-91-main-v27-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-837e22211acb",
+          "label": "countryside",
+          "target": "practice-91-main-v27-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-148a3a706302",
+          "label": "climate",
+          "target": "practice-91-main-v27-14-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-91",
+      "practice": {
+        "hint": "обычная погода места за много лет",
+        "solution": {
+          "text": "In the practice project, we describe the climate of a place: its usual weather over many years.",
+          "translation": "В учебном проекте мы описываем климат места: его обычную погоду за много лет.",
+          "explanation": "«Climate» — климат, обычная погода за много лет; «countryside» и «forest» не связаны с погодой."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-v27-14-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Before the practice trip, we check the weather ____ for tomorrow on the website.",
+      "speakerId": "nell",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v27.14"
+      ],
+      "caption": "Учебная ситуация. Перед учебной поездкой мы смотрим на сайте сведения о погоде на завтра.",
+      "exercise": {
+        "skill": "v27.14",
+        "correct": "pick-f65a614938d4",
+        "feedback": "«Forecast» — прогноз, в том числе погоды; «forest» и «countryside» не означают прогноз.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v27.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6262c67a0e10",
+          "label": "forest",
+          "target": "practice-91-main-v27-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c59987b168c6",
+          "label": "countryside",
+          "target": "practice-91-main-v27-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f65a614938d4",
+          "label": "forecast",
+          "target": "practice-91-main-g30-q35952cb0-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-91",
+      "practice": {
+        "hint": "сведения о погоде на будущее",
+        "solution": {
+          "text": "Before the practice trip, we check the weather forecast for tomorrow on the website.",
+          "translation": "Перед учебной поездкой мы проверяем прогноз погоды на завтра на сайте.",
+          "explanation": "«Forecast» — прогноз, в том числе погоды; «forest» и «countryside» не означают прогноз."
+        }
+      }
+    },
+    {
+      "id": "practice-91-main-g30-q35952cb0-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The forest is ____ the hill and the lake.",
+      "speakerId": "lev",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "g30-q35952cb0"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "In this valley. The forest is between the hill and the lake.",
+        "translation": "В этой долине. Лес между холмом и озером.",
+        "explanation": "Between описывает положение между двумя ориентирами: between A and B. Into — движение внутрь, onto — движение на поверхность."
+      },
+      "exercise": {
+        "skill": "g30-q35952cb0",
+        "correct": "option-0",
+        "feedback": "Between описывает положение между двумя ориентирами: between A and B. Into — движение внутрь, onto — движение на поверхность.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "into",
+          "target": "practice-91-main-g30-q35952cb0-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "onto",
+          "target": "practice-91-main-g30-q35952cb0-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "between",
+          "target": "practice-91-main-g30-q35952cb0-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-91-main-g30-q35952cb0-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "On the practice map, the small village is ____ the hill and the lake.",
+      "speakerId": "lev",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "g30-q35952cb0"
+      ],
+      "caption": "Учебная ситуация. На учебной карте деревня находится с одной стороны холма и с другой стороны озера.",
+      "exercise": {
+        "skill": "g30-q35952cb0",
+        "correct": "pick-12780c3384dd",
+        "feedback": "«Between» указывает положение посередине двух ориентиров; «into» и «onto» обозначают движение внутрь или на поверхность.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g30-q35952cb0"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-12780c3384dd",
+          "label": "between",
+          "target": "u91-interlude-choice",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-89193fb32c2d",
+          "label": "onto",
+          "target": "practice-91-main-g30-q35952cb0-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-32ecbafe1882",
+          "label": "into",
+          "target": "practice-91-main-g30-q35952cb0-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "положение посередине двух ориентиров",
+        "solution": {
+          "text": "On the practice map, the small village is between the hill and the lake.",
+          "translation": "На учебной карте маленькая деревня находится между холмом и озером.",
+          "explanation": "«Between» указывает положение посередине двух ориентиров; «into» и «onto» обозначают движение внутрь или на поверхность."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Джо сверяет публичную карту для гостей, не раскрывает семейную тропу Нэлл.",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-91",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v27.01",
+        "kind": "word",
+        "title": "countryside",
+        "meaning": "сельская местность"
+      },
+      {
+        "key": "v27.02",
+        "kind": "word",
+        "title": "forest",
+        "meaning": "лес"
+      },
+      {
+        "key": "v27.03",
+        "kind": "word",
+        "title": "wood",
+        "meaning": "небольшой лес; древесина"
+      },
+      {
+        "key": "v27.04",
+        "kind": "word",
+        "title": "field",
+        "meaning": "поле"
+      },
+      {
+        "key": "v27.05",
+        "kind": "word",
+        "title": "hill",
+        "meaning": "холм"
+      },
+      {
+        "key": "v27.06",
+        "kind": "word",
+        "title": "valley",
+        "meaning": "долина"
+      },
+      {
+        "key": "v27.07",
+        "kind": "word",
+        "title": "island",
+        "meaning": "остров"
+      },
+      {
+        "key": "v27.08",
+        "kind": "word",
+        "title": "coast",
+        "meaning": "побережье"
+      },
+      {
+        "key": "v27.09",
+        "kind": "word",
+        "title": "lake",
+        "meaning": "озеро"
+      },
+      {
+        "key": "v27.10",
+        "kind": "word",
+        "title": "waterfall",
+        "meaning": "водопад"
+      },
+      {
+        "key": "v27.11",
+        "kind": "word",
+        "title": "desert",
+        "meaning": "пустыня"
+      },
+      {
+        "key": "v27.12",
+        "kind": "word",
+        "title": "ocean",
+        "meaning": "океан"
+      },
+      {
+        "key": "v27.13",
+        "kind": "word",
+        "title": "climate",
+        "meaning": "климат"
+      },
+      {
+        "key": "v27.14",
+        "kind": "word",
+        "title": "forecast",
+        "meaning": "прогноз, особенно погоды"
+      },
+      {
+        "key": "g30",
+        "kind": "grammar",
+        "title": "Предлоги — время, место и направление",
+        "meaning": "Предлог связывает действие с точкой времени, местом или траекторией. Сначала выясни, о чём спрашивают: когда, где или куда. Один русский предлог не всегда соответствует одному английскому.",
+        "example": "In this valley. The forest is between the hill and the lake."
+      },
+      {
+        "key": "g30-q35952cb0",
+        "kind": "grammar",
+        "title": "Предлоги — время, место и направление",
+        "meaning": "Предлог связывает действие с точкой времени, местом или траекторией. Сначала выясни, о чём спрашивают: когда, где или куда. Один русский предлог не всегда соответствует одному английскому.",
+        "example": "In this valley. The forest is between the hill and the lake."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "interlude.91",
+    "carryFlags": [
+      "interlude.95"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "interlude.91"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v27.01",
+        "prompt": "This covers the whole ____, not just our town. Where are we?",
+        "answer": "countryside",
+        "wrong": [
+          "forest",
+          "wood"
+        ],
+        "feedback": "Восстановите выражение «сельская местность» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.02",
+        "prompt": "In this valley. The ____ is between the hill and the lake.",
+        "answer": "forest",
+        "wrong": [
+          "countryside",
+          "wood"
+        ],
+        "feedback": "Восстановите выражение «лес» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.03",
+        "prompt": "And that little ____? It has a different color.",
+        "answer": "wood",
+        "wrong": [
+          "countryside",
+          "forest"
+        ],
+        "feedback": "Восстановите выражение «небольшой лес; древесина» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.04",
+        "prompt": "A smaller area of trees. The open ____ is beside it. We can mark both.",
+        "answer": "field",
+        "wrong": [
+          "countryside",
+          "forest"
+        ],
+        "feedback": "Восстановите выражение «поле» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.05",
+        "prompt": "In this valley. The forest is between the ____ and the lake.",
+        "answer": "hill",
+        "wrong": [
+          "countryside",
+          "forest"
+        ],
+        "feedback": "Восстановите выражение «холм» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.06",
+        "prompt": "In this ____. The forest is between the hill and the lake.",
+        "answer": "valley",
+        "wrong": [
+          "countryside",
+          "forest"
+        ],
+        "feedback": "Восстановите выражение «долина» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.07",
+        "prompt": "Not across that ____. I almost followed the wrong line.",
+        "answer": "island",
+        "wrong": [
+          "countryside",
+          "forest"
+        ],
+        "feedback": "Восстановите выражение «остров» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.08",
+        "prompt": "One guest asked for the ____. They want a road down to the ocean after their tour.",
+        "answer": "coast",
+        "wrong": [
+          "countryside",
+          "forest"
+        ],
+        "feedback": "Восстановите выражение «побережье» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.09",
+        "prompt": "In this valley. The forest is between the hill and the ____.",
+        "answer": "lake",
+        "wrong": [
+          "countryside",
+          "forest"
+        ],
+        "feedback": "Восстановите выражение «озеро» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.10",
+        "prompt": "A boat route. Stay with the road. This ____ is our landmark before the turn.",
+        "answer": "waterfall",
+        "wrong": [
+          "countryside",
+          "forest"
+        ],
+        "feedback": "Восстановите выражение «водопад» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.11",
+        "prompt": "____ on this old school map. The climate changes across the mountains.",
+        "answer": "Desert",
+        "wrong": [
+          "countryside",
+          "forest"
+        ],
+        "feedback": "Восстановите выражение «пустыня» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.12",
+        "prompt": "One guest asked for the coast. They want a road down to the ____ after their tour.",
+        "answer": "ocean",
+        "wrong": [
+          "countryside",
+          "forest"
+        ],
+        "feedback": "Восстановите выражение «океан» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.13",
+        "prompt": "Desert on this old school map. The ____ changes across the mountains.",
+        "answer": "climate",
+        "wrong": [
+          "countryside",
+          "forest"
+        ],
+        "feedback": "Восстановите выражение «климат» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v27.14",
+        "prompt": "But the ____ changes every day. We need today’s one beside the old map.",
+        "answer": "forecast",
+        "wrong": [
+          "countryside",
+          "forest"
+        ],
+        "feedback": "Восстановите выражение «прогноз, особенно погоды» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g30-q35952cb0",
+        "prompt": "The forest is ____ the hill and the lake.",
+        "answer": "between",
+        "wrong": [
+          "into",
+          "onto"
+        ],
+        "feedback": "Between описывает положение между двумя ориентирами: between A and B. Into — движение внутрь, onto — движение на поверхность.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r91-rain",
+    "contact": "jo",
+    "contactRole": "Кафе",
+    "phoneContext": "Джо сверяет публичную карту для гостей, не раскрывает семейную тропу Нэлл.",
+    "openings": [
+      "Please leave the date beside the forecast. The county map is older.",
+      "Please leave the date beside the forecast. The county map is older."
+    ],
+    "reply": "Thank you. Then guests can ask us about a real road.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 52 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g30",
+        "title": "Предлоги — время, место и направление",
+        "overview": "Предлог связывает действие с точкой времени, местом или траекторией. Сначала выясни, о чём спрашивают: когда, где или куда. Один русский предлог не всегда соответствует одному английскому.",
+        "sections": [
+          {
+            "title": "Время: at, on, in",
+            "paragraphs": [
+              "Для this, next, last и слов today/tomorrow дополнительный предлог обычно не нужен: next week, last Monday, tomorrow."
+            ],
+            "table": {
+              "headers": [
+                "Предлог",
+                "Основной смысл",
+                "Примеры"
+              ],
+              "rows": [
+                [
+                  "at",
+                  "Точное время и некоторые устойчивые сочетания",
+                  "at six, at noon, at night"
+                ],
+                [
+                  "on",
+                  "День или дата",
+                  "on Monday, on June 5, on Friday evening"
+                ],
+                [
+                  "in",
+                  "Месяц, год, сезон, часть дня",
+                  "in June, in 2006, in winter, in the morning"
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Место: точка, поверхность и пространство",
+            "paragraphs": [
+              "At часто представляет место как точку встречи или деятельности: at the stop, at the station. In подчёркивает нахождение внутри: in the office. On — поверхность: on the table.",
+              "In front of — перед чем-то, behind — позади, next to — рядом, between — между отдельными объектами, among — среди группы. Для транспорта запоминай on the bus/train, но in a car/taxi."
+            ],
+            "examples": [
+              {
+                "en": "I’m behind your seat.",
+                "ru": "Я позади твоего сиденья."
+              },
+              {
+                "en": "The note is on the desk, next to the lamp.",
+                "ru": "Записка на столе рядом с лампой."
+              }
+            ]
+          },
+          {
+            "title": "Направление и траектория",
+            "paragraphs": [
+              "To указывает пункт назначения, toward — направление в сторону места без гарантии достижения. At/in описывают положение, into/out of — движение внутрь или наружу."
+            ],
+            "table": {
+              "headers": [
+                "Предлог",
+                "Значение",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "to / toward",
+                  "К пункту / в сторону",
+                  "go to the depot / walk toward the gate"
+                ],
+                [
+                  "into / out of",
+                  "Внутрь / изнутри наружу",
+                  "go into the room / come out of the office"
+                ],
+                [
+                  "across",
+                  "С одной стороны на другую",
+                  "walk across the bridge"
+                ],
+                [
+                  "through",
+                  "Сквозь внутреннее пространство",
+                  "go through the tunnel"
+                ],
+                [
+                  "along",
+                  "Вдоль",
+                  "walk along the river"
+                ],
+                [
+                  "past",
+                  "Мимо",
+                  "go past the school"
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "During, while, for и until",
+            "paragraphs": [
+              "During + существительное: during the lesson — во время урока. While + предложение: while I was reading — пока я читал. For + длительность: for two hours — два часа. Until + момент: until six — до шести.",
+              "Не выбирай предлог только по отдельному слову. Across the bridge описывает пересечение моста, on the bridge — нахождение на нём. Обе фразы правильны, но сообщают разное."
+            ],
+            "examples": [
+              {
+                "en": "We walked across the bridge during the night.",
+                "ru": "Мы перешли мост ночью."
+              },
+              {
+                "en": "Wait here until six.",
+                "ru": "Подожди здесь до шести."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "I’ll call in Monday.",
+            "right": "I’ll call on Monday.",
+            "explanation": "С днём недели используется on."
+          },
+          {
+            "wrong": "During I was reading, she called.",
+            "right": "While I was reading, she called.",
+            "explanation": "Перед предложением нужен while, а не during."
+          },
+          {
+            "wrong": "Go at the station.",
+            "right": "Go to the station.",
+            "explanation": "Пункт назначения выражается с to."
+          }
+        ],
+        "recap": [
+          "Это время, положение или движение?",
+          "Нужно показать точку назначения или всю траекторию?",
+          "После during стоит существительное, после while — предложение?"
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-052-phone",
+      "version": "1.0.0",
+      "goal": "Джо сверяет публичную карту для гостей, не раскрывает семейную тропу Нэлл.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I can put the new forecast beside it, with today’s date.",
+              "translation": "Могу положить рядом свежий прогноз с сегодняшней датой.",
+              "response": [
+                {
+                  "text": "Thank you. Then guests can ask us about a real road.",
+                  "translation": "Спасибо. Тогда гости смогут спросить нас о настоящей дороге."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "Please leave the date beside the forecast. The county map is older.",
+        "translation": "Пожалуйста, оставь дату рядом с прогнозом. Карта округа старее."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Пожалуйста, оставь дату рядом с прогнозом. Карта округа старее.",
+        "Пожалуйста, оставь дату рядом с прогнозом. Карта округа старее."
+      ],
+      "replies": [
+        {
+          "text": "I can put the new forecast beside it, with today’s date.",
+          "translation": "Могу положить рядом свежий прогноз с сегодняшней датой."
+        }
+      ],
+      "patterns": [
+        "I can put the new forecast beside it, with today’s date.",
+        "I need the county map by the door. Visitors will ask about the roads tomorrow.",
+        "This covers the whole countryside, not just our town. Where are we?",
+        "In this valley. The forest is between the hill and the lake.",
+        "And that little wood? It has a different color.",
+        "A smaller area of trees. The open field is beside it. We can mark both.",
+        "One guest asked for the coast. They want a road down to the ocean after their tour.",
+        "Not across that island. I almost followed the wrong line.",
+        "A boat route. Stay with the road. This waterfall is our landmark before the turn.",
+        "And the dry area east of the hills?",
+        "Desert on this old school map. The climate changes across the mountains.",
+        "But the forecast changes every day. We need today’s one beside the old map.",
+        "I can leave space for it. People need a way to ask, not a promise that every road is open."
+      ]
+    }
+  }
+}

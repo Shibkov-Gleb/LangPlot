@@ -1,0 +1,1328 @@
+{
+  "1": {
+    "contact": "mae",
+    "opening": "Hi, Lev. It's Mae. What time is on your ticket?",
+    "translation": "Привет, Лев. Это Мэй. Какое время указано на твоём билете?",
+    "goal": "Сообщите Мэй время на билете или подтвердите, что билет остался у Оуэна.",
+    "answers": [
+      [
+        "It says 6:10 PM.",
+        "На нём написано 18:10."
+      ]
+    ],
+    "reply": "Thanks, Lev. I'll check the station log.",
+    "replyTranslation": "Спасибо, Лев. Я проверю станционный журнал.",
+    "flow": {
+      "id": "en-a2-last-row-phone",
+      "version": "1.0.0",
+      "goal": "Сообщите Мэй время на билете или подтвердите, что билет остался у Оуэна.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "ticket-kept",
+              "text": "It says 6:10 PM.",
+              "translation": "На нём написано 18:10.",
+              "intent": "report-ticket-time",
+              "response": [
+                {
+                  "text": "Thanks, Lev. I'll check the station log.",
+                  "translation": "Спасибо, Лев. Я проверю станционный журнал."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": [
+                "6:10",
+                "18:10",
+                "six ten"
+              ],
+              "when": {
+                "flag": "kept",
+                "equals": true
+              }
+            },
+            {
+              "id": "ticket-given",
+              "text": "Yes. Owen has my ticket.",
+              "translation": "Да. Мой билет у Оуэна.",
+              "intent": "report-ticket-given",
+              "response": [
+                {
+                  "text": "Thanks, Lev. I'll check the station log.",
+                  "translation": "Спасибо, Лев. Я проверю станционный журнал."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": [
+                "owen"
+              ],
+              "when": {
+                "flag": "kept",
+                "equals": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "thanks",
+              "text": "Thanks, Mae. Goodbye.",
+              "translation": "Спасибо, Мэй. До свидания.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Goodbye, Lev.",
+                  "translation": "До свидания, Лев."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "2": {
+    "opening": "Does the key work?",
+    "translation": "Ключ работает?",
+    "goal": "Ответьте собеседнику: «Ключ работает?»",
+    "answers": [
+      [
+        "Yes. The key works. Thank you for the room.",
+        "Да, ключ работает, спасибо за номер."
+      ]
+    ],
+    "reply": "You're welcome. You can ask me about the week tomorrow.",
+    "replyTranslation": "Можешь спросить меня о завтрашней неделе."
+  },
+  "3": {
+    "opening": "What is unusual about the glove?",
+    "translation": "Что необычного в перчатке?",
+    "goal": "Ответьте собеседнику: «Что необычного в перчатке?»",
+    "answers": [
+      [
+        "There is a name inside. I won't pull the thread.",
+        "Внутри есть имя, я не буду тянуть нитку."
+      ]
+    ],
+    "reply": "Good. Leave the little white line as it is.",
+    "replyTranslation": "Оставь маленькую белую линию как есть."
+  },
+  "4": {
+    "opening": "Can we trust the wall clock?",
+    "translation": "Мы можем доверять настенным часам?",
+    "goal": "Ответьте собеседнику: «Мы можем доверять настенным часам?»",
+    "answers": [
+      [
+        "No. It is three minutes fast.",
+        "Нет, это на 3 минуты быстрее."
+      ]
+    ],
+    "reply": "Then write which clock you used beside the time.",
+    "replyTranslation": "Тогда напиши, какие часы ты использовал рядом со временем."
+  },
+  "5": {
+    "opening": "When do you punch the ticket?",
+    "translation": "Когда ты выбиваешь билет?",
+    "goal": "Ответьте собеседнику: «Когда ты выбиваешь билет?»",
+    "answers": [
+      [
+        "When you get on, not when you get off.",
+        "Когда ты выйдешь, а не когда ты выйдешь."
+      ]
+    ],
+    "reply": "Exactly. The hole doesn't prove where someone got off.",
+    "replyTranslation": "Вот именно, дыра не доказывает, где кто-то вышел."
+  },
+  "6": {
+    "opening": "Did I tell you why I called your mother?",
+    "translation": "Я говорил тебе, почему позвонил твоей матери?",
+    "goal": "Ответьте собеседнику: «Я говорил тебе, почему позвонил твоей матери?»",
+    "answers": [
+      [
+        "You heard someone on the bus. You did not want to hear her again.",
+        "Ты слышала кого-то в автобусе и не хотела слышать ее снова."
+      ]
+    ],
+    "reply": "Yes. I still need time to say more.",
+    "replyTranslation": "Мне ещё нужно время, чтобы сказать больше."
+  },
+  "7": {
+    "opening": "What is here, and what is still unknown?",
+    "translation": "Что здесь и что до сих пор неизвестно?",
+    "goal": "Ответьте собеседнику: «Что здесь и что до сих пор неизвестно?»",
+    "answers": [
+      [
+        "Mae's coat and car are here. We don't know where she is.",
+        "Пальто и машина Мэй здесь."
+      ]
+    ],
+    "reply": "I'll keep those facts separate from a guess about coffee.",
+    "replyTranslation": "Я буду держать эти факты отдельно от предположения о кофе."
+  },
+  "8": {
+    "opening": "What did you actually see on the bus?",
+    "translation": "Что вы на самом деле видели в автобусе?",
+    "goal": "Ответьте собеседнику: «Что вы на самом деле видели в автобусе?»",
+    "answers": [
+      [
+        "I saw no one. I didn't look under every seat.",
+        "Я никого не видел, не смотрел под каждым сиденьем."
+      ]
+    ],
+    "reply": "That's a statement we can use without adding a guess.",
+    "replyTranslation": "Это заявление мы можем использовать, не догадываясь."
+  },
+  "9": {
+    "opening": "Why do we count the seats slowly?",
+    "translation": "Почему мы считаем места медленно?",
+    "goal": "Ответьте собеседнику: «Почему мы считаем места медленно?»",
+    "answers": [
+      [
+        "We can miss things we expect to see.",
+        "Мы можем скучать по тому, что мы ожидаем увидеть."
+      ]
+    ],
+    "reply": "Yes. Even on an ordinary shift.",
+    "replyTranslation": "Да, даже в обычной смене."
+  },
+  "10": {
+    "opening": "What is wrong with the two lines?",
+    "translation": "Что не так с двумя линиями?",
+    "goal": "Ответьте собеседнику: «Что не так с двумя линиями?»",
+    "answers": [
+      [
+        "The report says she got off. The hole shows where she got on.",
+        "В отчёте говорится, что она сбежала."
+      ]
+    ],
+    "reply": "Thank you. Keep both words in the note.",
+    "replyTranslation": "Оставьте оба слова в записке."
+  },
+  "11": {
+    "opening": "Do you understand why I leave that plate?",
+    "translation": "Ты понимаешь, почему я оставила тарелку?",
+    "goal": "Ответьте собеседнику: «Ты понимаешь, почему я оставила тарелку?»",
+    "answers": [
+      [
+        "Ben went down the lower road twenty years ago.",
+        "Бен спустился по нижней дороге двадцать лет назад."
+      ]
+    ],
+    "reply": "Yes. You don't need to move his plate for me.",
+    "replyTranslation": "Да, тебе не нужно передвинуть его тарелку для меня."
+  },
+  "12": {
+    "opening": "Which key do we need to ask about?",
+    "translation": "О каком ключе нам нужно спросить?",
+    "goal": "Ответьте собеседнику: «О каком ключе нам нужно спросить?»",
+    "answers": [
+      [
+        "The real key has a square head. This key opens nothing.",
+        "У настоящего ключа квадратная голова. Этот ключ ничего не открывает."
+      ]
+    ],
+    "reply": "Good. Ask about the square head, not any old key.",
+    "replyTranslation": "Спроси о квадратной голове, а не о старом ключе."
+  },
+  "13": {
+    "opening": "Does the bag number tell us who ate the food?",
+    "translation": "Номер сумки говорит нам, кто съел еду?",
+    "goal": "Ответьте собеседнику: «Номер сумки говорит нам, кто съел еду?»",
+    "answers": [
+      [
+        "No. It is an order number. It doesn't name a person.",
+        "Нет, это заказный номер."
+      ]
+    ],
+    "reply": "Exactly. I can tell you about the order, not who ate it.",
+    "replyTranslation": "Я могу рассказать вам о заказе, а не о том, кто его съел."
+  },
+  "14": {
+    "opening": "What does Ruth want from the workshop?",
+    "translation": "Что Рут хочет от мастерской?",
+    "goal": "Ответьте собеседнику: «Что Рут хочет от мастерской?»",
+    "answers": [
+      [
+        "She wants the desk. We still need to know why.",
+        "Ей нужен стол, нам все равно нужно знать, почему."
+      ]
+    ],
+    "reply": "We can ask about the desk without opening everything else.",
+    "replyTranslation": "Мы можем спросить о столе, не открывая все остальное."
+  },
+  "15": {
+    "opening": "What should we ask about the word transfer?",
+    "translation": "Что мы должны спросить о переводе слова?",
+    "goal": "Ответьте собеседнику: «Что мы должны спросить о переводе слова?»",
+    "answers": [
+      [
+        "Was there another bus? There was only one that night.",
+        "В ту ночь был только один автобус."
+      ]
+    ],
+    "reply": "That is the question I didn't want to hear.",
+    "replyTranslation": "Это вопрос, который я не хотел слышать."
+  },
+  "16": {
+    "opening": "What part of the report can I confirm myself?",
+    "translation": "Какую часть отчета я могу подтвердить?",
+    "goal": "Ответьте собеседнику: «Какую часть отчета я могу подтвердить?»",
+    "answers": [
+      [
+        "You drove to the school. You didn't see those people come back.",
+        "Ты поехал в школу и не видел, как эти люди возвращаются."
+      ]
+    ],
+    "reply": "Yes. I signed for people I didn't see.",
+    "replyTranslation": "Да, я подписывала для людей, которых не видела."
+  },
+  "17": {
+    "opening": "Does the number prove who made the call?",
+    "translation": "Номер доказывает, кто звонил?",
+    "goal": "Ответьте собеседнику: «Номер доказывает, кто звонил?»",
+    "answers": [
+      [
+        "No. We need to check it. A familiar number is not a person.",
+        "Нет, нужно проверить, знакомый номер - не человек."
+      ]
+    ],
+    "reply": "Thank you. Leave room for what we don't know.",
+    "replyTranslation": "Оставьте место для того, чего мы не знаем."
+  },
+  "18": {
+    "opening": "What can I tell the search team myself?",
+    "translation": "Что я могу сказать поисковой команде?",
+    "goal": "Ответьте собеседнику: «Что я могу сказать поисковой команде?»",
+    "answers": [
+      [
+        "You brought three bags to the road. You didn't go inside.",
+        "Ты принесла три сумки на дорогу и не зашла внутрь."
+      ]
+    ],
+    "reply": "Yes. I can speak about the bags.",
+    "replyTranslation": "Да, я могу поговорить о сумках."
+  },
+  "19": {
+    "opening": "What did you learn about Dot's photograph?",
+    "translation": "Что вы узнали о фотографии Дота?",
+    "goal": "Ответьте собеседнику: «Что вы узнали о фотографии Дота?»",
+    "answers": [
+      [
+        "She wanted to leave town. You told your mother.",
+        "Она хотела уехать из города."
+      ]
+    ],
+    "reply": "Yes. It changed what she told me afterwards.",
+    "replyTranslation": "Это изменило то, что она мне сказала."
+  },
+  "20": {
+    "opening": "Do those marks have to be a time?",
+    "translation": "Эти отметки должны быть временем?",
+    "goal": "Ответьте собеседнику: «Эти отметки должны быть временем?»",
+    "answers": [
+      [
+        "No. They may be three numbers. We need to ask.",
+        "Нет, они могут быть тремя цифрами, мы должны спросить."
+      ]
+    ],
+    "reply": "Good. Don't turn the marks into a clock yet.",
+    "replyTranslation": "Не превращай отметки в часы."
+  },
+  "21": {
+    "opening": "What can you report without my name?",
+    "translation": "Что вы можете сообщить без моего имени?",
+    "goal": "Ответьте собеседнику: «Что вы можете сообщить без моего имени?»",
+    "answers": [
+      [
+        "Three people on the list were not seen at the school.",
+        "Три человека из этого списка не были замечены в школе."
+      ]
+    ],
+    "reply": "Thank you. My name is still my choice.",
+    "replyTranslation": "Меня все еще зовут."
+  },
+  "22": {
+    "opening": "Can the old broken line be used now?",
+    "translation": "Теперь можно использовать старую нарушенную линию?",
+    "goal": "Ответьте собеседнику: «Теперь можно использовать старую нарушенную линию?»",
+    "answers": [
+      [
+        "No. That part of the road is under rock.",
+        "Нет, эта часть дороги под скалой."
+      ]
+    ],
+    "reply": "Then keep it separate from the route we can walk.",
+    "replyTranslation": "Тогда держи его подальше от маршрута, по которому мы можем идти."
+  },
+  "23": {
+    "opening": "What do I need to read more carefully?",
+    "translation": "Что мне нужно прочитать более тщательно?",
+    "goal": "Ответьте собеседнику: «Что мне нужно прочитать более тщательно?»",
+    "answers": [
+      [
+        "The second line, about where the passenger got on.",
+        "Вторая линия, о месте прибытия пассажира."
+      ]
+    ],
+    "reply": "All right. Show me the second line again.",
+    "replyTranslation": "Ладно, покажи мне вторую строчку."
+  },
+  "24": {
+    "opening": "What does a clean copy actually confirm?",
+    "translation": "Что на самом деле подтверждает чистый экземпляр?",
+    "goal": "Ответьте собеседнику: «Что на самом деле подтверждает чистый экземпляр?»",
+    "answers": [
+      [
+        "It matches Ilya's entries. It doesn't prove the entries are true.",
+        "Это соответствует записям Илья. Это не доказывает, что записи правдивы."
+      ]
+    ],
+    "reply": "Good. A copy and the truth are different questions.",
+    "replyTranslation": "Копия и правда - это разные вопросы."
+  },
+  "25": {
+    "opening": "What did Mae want to check on the can?",
+    "translation": "Что Мэй хотела проверить на банке?",
+    "goal": "Ответьте собеседнику: «Что Мэй хотела проверить на банке?»",
+    "answers": [
+      [
+        "The blue mark from the shelter supplies.",
+        "Голубая отметка из приюта."
+      ]
+    ],
+    "reply": "Then we can compare the real marks in daylight.",
+    "replyTranslation": "Тогда мы сможем сравнить настоящие следы при свете дня."
+  },
+  "26": {
+    "opening": "What could you hear on the call?",
+    "translation": "Что ты слышал по вызову?",
+    "goal": "Ответьте собеседнику: «Что ты слышал по вызову?»",
+    "answers": [
+      [
+        "Water and a little bell. I don't know where they were.",
+        "Я не знаю, где они были."
+      ]
+    ],
+    "reply": "That's all I heard, too. No place yet.",
+    "replyTranslation": "Это все, что я слышала."
+  },
+  "27": {
+    "opening": "Does a click prove Mae is there?",
+    "translation": "Клик доказывает, что Мэй там?",
+    "goal": "Ответьте собеседнику: «Клик доказывает, что Мэй там?»",
+    "answers": [
+      [
+        "No. We need a reply that changes when we ask.",
+        "Нам нужен ответ, который изменится, когда мы спросим."
+      ]
+    ],
+    "reply": "Good. Press to talk, then let go and listen.",
+    "replyTranslation": "Нажми, чтобы поговорить, а потом отпусти и послушай."
+  },
+  "28": {
+    "opening": "Who should make the second mark?",
+    "translation": "Кто должен сделать вторую отметку?",
+    "goal": "Ответьте собеседнику: «Кто должен сделать вторую отметку?»",
+    "answers": [
+      [
+        "The person who comes back. We can help their hand.",
+        "Человек, который возвращается, мы можем помочь им."
+      ]
+    ],
+    "reply": "Yes. We don't make the answer for them.",
+    "replyTranslation": "Да, мы не даем им ответа."
+  },
+  "29": {
+    "opening": "What did the old note help you notice?",
+    "translation": "Что старая записка помогла тебе заметить?",
+    "goal": "Ответьте собеседнику: «Что старая записка помогла тебе заметить?»",
+    "answers": [
+      [
+        "You answered questions for Dot because you were quicker.",
+        "Ты ответил на вопросы Дот, потому что был быстрее."
+      ]
+    ],
+    "reply": "I thought I was helping. I can wait now.",
+    "replyTranslation": "Я думал, что помогаю, я могу подождать."
+  },
+  "30": {
+    "opening": "Do you need to call one path the right answer?",
+    "translation": "Тебе нужно назвать один путь правильным ответом?",
+    "goal": "Ответьте собеседнику: «Тебе нужно назвать один путь правильным ответом?»",
+    "answers": [
+      [
+        "No. I choose someone I can work beside tonight.",
+        "Нет, я выбираю кого-то, кого смогу сегодня работать рядом."
+      ]
+    ],
+    "reply": "Then stay with that person. We can share what we learn later.",
+    "replyTranslation": "Тогда оставайся с этим человеком, мы можем поделиться тем, что узнаем позже."
+  },
+  "31": {
+    "opening": "What did you find by the speaker?",
+    "translation": "Что вы нашли у спикера?",
+    "goal": "Ответьте собеседнику: «Что вы нашли у спикера?»",
+    "answers": [
+      [
+        "A new wire. You put it in for Mae.",
+        "Новый провод.Ты поставил его для Мэй."
+      ]
+    ],
+    "reply": "Yes. I need to tell you what I actually did.",
+    "replyTranslation": "Мне нужно сказать тебе, что я на самом деле сделал."
+  },
+  "32": {
+    "opening": "What did his father notice about the bus?",
+    "translation": "Что его отец заметил насчет автобуса?",
+    "goal": "Ответьте собеседнику: «Что его отец заметил насчет автобуса?»",
+    "answers": [
+      [
+        "It came home with clean steps after a muddy road.",
+        "Она пришла домой с чистыми шагами после грязной дороги."
+      ]
+    ],
+    "reply": "That's the detail he remembered. We still need to check the trip.",
+    "replyTranslation": "Это то, что он запомнил."
+  },
+  "33": {
+    "opening": "Does the salt prove she used the lower road?",
+    "translation": "Соль доказывает, что она использовала нижнюю дорогу?",
+    "goal": "Ответьте собеседнику: «Соль доказывает, что она использовала нижнюю дорогу?»",
+    "answers": [
+      [
+        "No. It could be from the kitchen.",
+        "Нет, это может быть с кухни."
+      ]
+    ],
+    "reply": "Good. We can keep the memory without calling it proof.",
+    "replyTranslation": "Мы можем сохранить память, не называя ее доказательством."
+  },
+  "34": {
+    "opening": "Why do you think it is the same recording?",
+    "translation": "Почему ты думаешь, что это та же запись?",
+    "goal": "Ответьте собеседнику: «Почему ты думаешь, что это та же запись?»",
+    "answers": [
+      [
+        "The glass and the cough are exactly the same.",
+        "Стекло и кашель точно такие же."
+      ]
+    ],
+    "reply": "Then we have two copies of one sound, not two answers.",
+    "replyTranslation": "Тогда у нас есть две копии одного звука, а не два ответа."
+  },
+  "35": {
+    "opening": "Could a full bus make the lower turn that night?",
+    "translation": "Может ли автобус в ту ночь сделать нижний поворот?",
+    "goal": "Ответьте собеседнику: «Может ли автобус в ту ночь сделать нижний поворот?»",
+    "answers": [
+      [
+        "No. An empty bus could, but a full bus could not.",
+        "Нет, пустой автобус мог, но полный не мог."
+      ]
+    ],
+    "reply": "Then we need to ask where the passengers really were.",
+    "replyTranslation": "Тогда мы должны спросить, где на самом деле были пассажиры."
+  },
+  "36": {
+    "opening": "Can we take one ordinary break?",
+    "translation": "Мы можем сделать один обычный перерыв?",
+    "goal": "Ответьте собеседнику: «Мы можем сделать один обычный перерыв?»",
+    "answers": [
+      [
+        "Yes. One point, then back to looking for Mae.",
+        "Да, один момент, затем снова искать Мэй."
+      ]
+    ],
+    "reply": "One point. Then sandwiches and the search.",
+    "replyTranslation": "А потом сэндвичи и поиски."
+  },
+  "37": {
+    "opening": "Does the fuel order tell us every radio order?",
+    "translation": "Заказ на топливо говорит нам каждый заказ на радио?",
+    "goal": "Ответьте собеседнику: «Заказ на топливо говорит нам каждый заказ на радио?»",
+    "answers": [
+      [
+        "No. We need both the fuel order and the radio order.",
+        "Нам нужен заказ на топливо и радио."
+      ]
+    ],
+    "reply": "Good. One paper cannot answer both questions.",
+    "replyTranslation": "Одна газета не может ответить на оба вопроса."
+  },
+  "38": {
+    "opening": "What was behind the new wall?",
+    "translation": "Что было за новой стеной?",
+    "goal": "Ответьте собеседнику: «Что было за новой стеной?»",
+    "answers": [
+      [
+        "The lower desk. Someone could call for a bus from there.",
+        "Кто-нибудь может вызвать оттуда автобус."
+      ]
+    ],
+    "reply": "Then we should check the old door, too.",
+    "replyTranslation": "Тогда мы должны проверить и старую дверь."
+  },
+  "39": {
+    "opening": "Did Mae steal the depot code?",
+    "translation": "Мэй украла код депо?",
+    "goal": "Ответьте собеседнику: «Мэй украла код депо?»",
+    "answers": [
+      [
+        "No. You gave it to her.",
+        "Нет, ты дал ее ей."
+      ]
+    ],
+    "reply": "Yes. Please say what I did, not what she didn't do.",
+    "replyTranslation": "Пожалуйста, скажи, что я сделал, а не то, чего она не сделала."
+  },
+  "40": {
+    "opening": "What could the little sound tell us?",
+    "translation": "Что нам может сказать этот звук?",
+    "goal": "Ответьте собеседнику: «Что нам может сказать этот звук?»",
+    "answers": [
+      [
+        "It may be the bell from the school show.",
+        "Это может быть звонок из школьного шоу."
+      ]
+    ],
+    "reply": "Then listen to the bell as well as the voice.",
+    "replyTranslation": "Тогда слушай колокола, а также голос."
+  },
+  "41": {
+    "opening": "Does the orange smell prove Mae is below us?",
+    "translation": "А оранжевый запах доказывает, что Мэй под нами?",
+    "goal": "Ответьте собеседнику: «А оранжевый запах доказывает, что Мэй под нами?»",
+    "answers": [
+      [
+        "No. The cleaner has the same smell.",
+        "Нет, у уборщика такой же запах."
+      ]
+    ],
+    "reply": "Then let's ask for a sound instead.",
+    "replyTranslation": "Тогда давай попросим звук."
+  },
+  "42": {
+    "opening": "What part of the plan is missing?",
+    "translation": "Какую часть плана не хватает?",
+    "goal": "Ответьте собеседнику: «Какую часть плана не хватает?»",
+    "answers": [
+      [
+        "The corner with the stairway.",
+        "Угол с лестницей."
+      ]
+    ],
+    "reply": "Then turn the plan before using it.",
+    "replyTranslation": "Тогда поверни план перед тем, как его использовать."
+  },
+  "43": {
+    "opening": "Which stair must we avoid?",
+    "translation": "Какую лестницу мы должны избегать?",
+    "goal": "Ответьте собеседнику: «Какую лестницу мы должны избегать?»",
+    "answers": [
+      [
+        "Number three. We must not step on it.",
+        "Номер три, мы не должны наступать на него."
+      ]
+    ],
+    "reply": "Good. Stay where you can see the steps.",
+    "replyTranslation": "Оставайся там, где видишь шаги."
+  },
+  "45": {
+    "opening": "Who helped us get out from inside?",
+    "translation": "Кто помог нам выбраться из дома?",
+    "goal": "Ответьте собеседнику: «Кто помог нам выбраться из дома?»",
+    "answers": [
+      [
+        "Mae. She moved us away from the glass.",
+        "Мэй, она увезла нас от стекла."
+      ]
+    ],
+    "reply": "Yes. She was helping, not just waiting for us.",
+    "replyTranslation": "Она помогала, а не просто ждала нас."
+  },
+  "46": {
+    "opening": "What can Mae say about how she feels?",
+    "translation": "Что Мэй может сказать о своих чувствах?",
+    "goal": "Ответьте собеседнику: «Что Мэй может сказать о своих чувствах?»",
+    "answers": [
+      [
+        "She can feel the floor. She doesn't have to say more.",
+        "Она чувствует пол, ей не нужно говорить больше."
+      ]
+    ],
+    "reply": "That is enough for now. Let her sit.",
+    "replyTranslation": "На данный момент достаточно, пусть она присядет."
+  },
+  "47": {
+    "opening": "Did the first bus voice prove who changed the list?",
+    "translation": "Первый автобусный голос доказал, кто изменил список?",
+    "goal": "Ответьте собеседнику: «Первый автобусный голос доказал, кто изменил список?»",
+    "answers": [
+      [
+        "No. Mae played it to test Ilya's reaction.",
+        "Нет, Мэй сыграла его, чтобы проверить реакцию Илья."
+      ]
+    ],
+    "reply": "Yes. It hurt people and didn't answer that question.",
+    "replyTranslation": "Да, это ранит людей и не отвечает на этот вопрос."
+  },
+  "48": {
+    "opening": "Does bringing an apple mean the anger is over?",
+    "translation": "Принести яблоко значит ли это, что гнев окончен?",
+    "goal": "Ответьте собеседнику: «Принести яблоко значит ли это, что гнев окончен?»",
+    "answers": [
+      [
+        "No. Someone can be angry and still bring food.",
+        "Кто-то может злиться и принести еду."
+      ]
+    ],
+    "reply": "Then we can leave both things true.",
+    "replyTranslation": "Тогда мы можем оставить обе вещи правдой."
+  },
+  "49": {
+    "opening": "Who locked the lower door?",
+    "translation": "Кто запер нижнюю дверь?",
+    "goal": "Ответьте собеседнику: «Кто запер нижнюю дверь?»",
+    "answers": [
+      [
+        "Ruth says she locked Mae inside.",
+        "Рут говорит, что заперла Мэй внутри."
+      ]
+    ],
+    "reply": "Write that plainly. It was her choice.",
+    "replyTranslation": "Это был ее выбор."
+  },
+  "50": {
+    "opening": "Were the school rescue and the false report one choice?",
+    "translation": "Было ли школьное спасение и ложное сообщение одним из вариантов?",
+    "goal": "Ответьте собеседнику: «Было ли школьное спасение и ложное сообщение одним из вариантов?»",
+    "answers": [
+      [
+        "No. Sending the bus saved children. The false report was another choice.",
+        "Нет, отправка автобуса спасла детей."
+      ]
+    ],
+    "reply": "Good. Keep both choices in the statement.",
+    "replyTranslation": "Оставьте оба варианта в заявлении."
+  },
+  "51": {
+    "opening": "Do we need the family account or the fuel order?",
+    "translation": "Нам нужен семейный счет или заказ на топливо?",
+    "goal": "Ответьте собеседнику: «Нам нужен семейный счет или заказ на топливо?»",
+    "answers": [
+      [
+        "We need both. They answer different questions.",
+        "Они отвечают на разные вопросы."
+      ]
+    ],
+    "reply": "Then we will keep the sources beside their own facts.",
+    "replyTranslation": "Тогда мы сохраним источники помимо их собственных фактов."
+  },
+  "52": {
+    "opening": "Can the empty part of the drawing be used as proof?",
+    "translation": "Можно ли использовать пустую часть рисунка в качестве доказательства?",
+    "goal": "Ответьте собеседнику: «Можно ли использовать пустую часть рисунка в качестве доказательства?»",
+    "answers": [
+      [
+        "No. Jo was ten and didn't know how to draw him.",
+        "Джо было 10 лет и не знала, как его рисовать."
+      ]
+    ],
+    "reply": "Thank you. A child is allowed an empty space.",
+    "replyTranslation": "Ребёнку разрешено пустое место."
+  },
+  "53": {
+    "opening": "What name should we ask Owen to say?",
+    "translation": "Какое имя мы попросим Оуэна сказать?",
+    "goal": "Ответьте собеседнику: «Какое имя мы попросим Оуэна сказать?»",
+    "answers": [
+      [
+        "His own name, not an absent person's name.",
+        "Его собственное имя, а не имя отсутствующего."
+      ]
+    ],
+    "reply": "Yes. Ask for his own voice.",
+    "replyTranslation": "Спроси его собственный голос."
+  },
+  "54": {
+    "opening": "Was there a cable connecting both ends?",
+    "translation": "Там был кабель, соединяющий оба конца?",
+    "goal": "Ответьте собеседнику: «Там был кабель, соединяющий оба конца?»",
+    "answers": [
+      [
+        "No. We could see the two separate ends.",
+        "Нет, мы видели два разных конца."
+      ]
+    ],
+    "reply": "Then that is what we can record. It doesn't explain the voice.",
+    "replyTranslation": "Тогда мы можем это записать, но это не объясняет голос."
+  },
+  "55": {
+    "opening": "What does small boat ask us to do?",
+    "translation": "Что нас просит маленькая лодка?",
+    "goal": "Ответьте собеседнику: «Что нас просит маленькая лодка?»",
+    "answers": [
+      [
+        "Someone should sit with Owen when he says it.",
+        "Кто-то должен посидеть с Оуэном, когда он это скажет."
+      ]
+    ],
+    "reply": "Good. A person beside him, not a speech.",
+    "replyTranslation": "Человек рядом с ним, а не речь."
+  },
+  "56": {
+    "opening": "Did Anna call the room?",
+    "translation": "Анна звонила в комнату?",
+    "goal": "Ответьте собеседнику: «Анна звонила в комнату?»",
+    "answers": [
+      [
+        "No. Anna is in Russia. That was not her call.",
+        "Нет, Анна в России, это не её решение."
+      ]
+    ],
+    "reply": "Then don't answer for her, even if the voice sounds familiar.",
+    "replyTranslation": "Тогда не отвечай за нее, даже если голос звучит знакомо."
+  },
+  "57": {
+    "opening": "Does a witness's yes have conditions?",
+    "translation": "У свидетеля есть условия?",
+    "goal": "Ответьте собеседнику: «У свидетеля есть условия?»",
+    "answers": [
+      [
+        "Yes. We must keep the conditions with the answer.",
+        "Да, мы должны сохранить условия с ответом."
+      ]
+    ],
+    "reply": "Good. Don't turn a private conversation into public permission.",
+    "replyTranslation": "Не превращайте частную беседу в публичное разрешение."
+  },
+  "58": {
+    "opening": "Can you call a memory a clean copy?",
+    "translation": "Вы можете назвать память чистой копией?",
+    "goal": "Ответьте собеседнику: «Вы можете назвать память чистой копией?»",
+    "answers": [
+      [
+        "No. We have to say whether the real copy survived.",
+        "Мы должны сказать, выжила ли настоящая копия."
+      ]
+    ],
+    "reply": "Yes. A new page from memory is a different thing.",
+    "replyTranslation": "Новая страница из памяти - это другое."
+  },
+  "59": {
+    "opening": "Can the old mistake be undone by an explanation?",
+    "translation": "Может ли старая ошибка быть исправлена объяснением?",
+    "goal": "Ответьте собеседнику: «Может ли старая ошибка быть исправлена объяснением?»",
+    "answers": [
+      [
+        "No. We can ask permission next time.",
+        "Мы можем спросить разрешения в следующий раз."
+      ]
+    ],
+    "reply": "Then let's start with the next request.",
+    "replyTranslation": "Тогда начнем с следующей просьбы."
+  },
+  "60": {
+    "opening": "What can you offer Ilya on the step?",
+    "translation": "Что вы можете предложить Илья на шаг?",
+    "goal": "Ответьте собеседнику: «Что вы можете предложить Илья на шаг?»",
+    "answers": [
+      [
+        "I can sit beside him and ask about the light.",
+        "Я могу сесть рядом с ним и спросить про свет."
+      ]
+    ],
+    "reply": "Good. Let him answer for himself.",
+    "replyTranslation": "Пусть он сам ответит."
+  },
+  "61": {
+    "opening": "What kind of route may still be open?",
+    "translation": "Какой маршрут еще может быть открыт?",
+    "goal": "Ответьте собеседнику: «Какой маршрут еще может быть открыт?»",
+    "answers": [
+      [
+        "A route for feet, not for a bus.",
+        "Путь для ног, а не для автобуса."
+      ]
+    ],
+    "reply": "Then don't send a bus onto it.",
+    "replyTranslation": "Тогда не отправляй на него автобус."
+  },
+  "62": {
+    "opening": "Do the families agree about every mark?",
+    "translation": "Семьи согласны насчет каждого знака?",
+    "goal": "Ответьте собеседнику: «Семьи согласны насчет каждого знака?»",
+    "answers": [
+      [
+        "No. They can disagree and still check the path together.",
+        "Нет, они могут не согласиться и все еще проверять путь вместе."
+      ]
+    ],
+    "reply": "Exactly. Check the sky and let each person speak.",
+    "replyTranslation": "Проверь небо и дай каждому говорить."
+  },
+  "63": {
+    "opening": "Can we send the family's whole map to everyone?",
+    "translation": "Можем мы послать всем карту всей семьи?",
+    "goal": "Ответьте собеседнику: «Можем мы послать всем карту всей семьи?»",
+    "answers": [
+      [
+        "No. We can share the public turn and ask about the rest.",
+        "Мы можем разделить публику и спросить об остальном."
+      ]
+    ],
+    "reply": "Thank you. Help doesn't make the whole map public.",
+    "replyTranslation": "Помощь не делает всю карту открытой."
+  },
+  "64": {
+    "opening": "Why does Ilya want to call Anna now?",
+    "translation": "Почему Илья хочет позвонить Анне сейчас?",
+    "goal": "Ответьте собеседнику: «Почему Илья хочет позвонить Анне сейчас?»",
+    "answers": [
+      [
+        "He wants to call while his voice is his own.",
+        "Он хочет позвонить, пока его голос принадлежит ему."
+      ]
+    ],
+    "reply": "Then we should ask him before making the call.",
+    "replyTranslation": "Тогда мы должны спросить его прежде, чем позвонить."
+  },
+  "65": {
+    "opening": "Can we promise both jobs will be ready?",
+    "translation": "Мы можем пообещать, что обе работы будут готовы?",
+    "goal": "Ответьте собеседнику: «Мы можем пообещать, что обе работы будут готовы?»",
+    "answers": [
+      [
+        "No. We can say who is going to each job.",
+        "Нет, мы можем сказать, кто идёт на каждую работу."
+      ]
+    ],
+    "reply": "Good. A promise needs people and time behind it.",
+    "replyTranslation": "Обещанию нужны люди и время."
+  },
+  "66": {
+    "opening": "Is a dry bed the only thing the person needs?",
+    "translation": "Сухая кровать - единственное, что нужно человеку?",
+    "goal": "Ответьте собеседнику: «Сухая кровать - единственное, что нужно человеку?»",
+    "answers": [
+      [
+        "No. We need to ask what they are afraid of.",
+        "Мы должны спросить, чего они боятся."
+      ]
+    ],
+    "reply": "Then ask. Don't choose a word for them.",
+    "replyTranslation": "Тогда спроси, не выбирай для них слово."
+  },
+  "67": {
+    "opening": "How many old sides were on the board?",
+    "translation": "Сколько старых сторон было на доске?",
+    "goal": "Ответьте собеседнику: «Сколько старых сторон было на доске?»",
+    "answers": [
+      [
+        "Three. Old names were under the new ones.",
+        "Старые имена были под новыми."
+      ]
+    ],
+    "reply": "Thank you. Keep the layers in that order.",
+    "replyTranslation": "Спасибо, держите слои в этом порядке."
+  },
+  "68": {
+    "opening": "Should I follow a voice before I see the speaker?",
+    "translation": "Мне следует следовать за голосом до того, как я увижу оратора?",
+    "goal": "Ответьте собеседнику: «Мне следует следовать за голосом до того, как я увижу оратора?»",
+    "answers": [
+      [
+        "No. I wait until I can see you speak.",
+        "Нет, я жду, пока не увижу, как ты говоришь."
+      ]
+    ],
+    "reply": "Good. Stay with someone you can see.",
+    "replyTranslation": "Оставайся с тем, кого видишь."
+  },
+  "69": {
+    "opening": "What should we ask the post to report?",
+    "translation": "Что мы должны попросить об отчёте?",
+    "goal": "Ответьте собеседнику: «Что мы должны попросить об отчёте?»",
+    "answers": [
+      [
+        "One thing a living person can see in front of them.",
+        "Одна вещь, которую живой человек может видеть перед ними."
+      ]
+    ],
+    "reply": "Yes. A coat or a shoe, not somebody else's name.",
+    "replyTranslation": "Пальто или обувь, а не чье-то другое имя."
+  },
+  "70": {
+    "opening": "What does Owen need when he says small boat?",
+    "translation": "Что нужно Оуэну, когда он говорит о маленькой лодке?",
+    "goal": "Ответьте собеседнику: «Что нужно Оуэну, когда он говорит о маленькой лодке?»",
+    "answers": [
+      [
+        "Someone beside him. He is afraid of hurting someone.",
+        "Он боится навредить кому-то."
+      ]
+    ],
+    "reply": "I hear you. We need the person and the signal together.",
+    "replyTranslation": "Нам нужен человек и сигнал вместе."
+  },
+  "71": {
+    "opening": "Does one cap tell us where to send everybody?",
+    "translation": "Разве одна шапка говорит нам, куда всех отправить?",
+    "goal": "Ответьте собеседнику: «Разве одна шапка говорит нам, куда всех отправить?»",
+    "answers": [
+      [
+        "No. We need a guide at each end.",
+        "Нам нужен гид на каждом конце."
+      ]
+    ],
+    "reply": "Good. Keep the group from crowding after one sighting.",
+    "replyTranslation": "Держите группу от толпы после одного просмотра."
+  },
+  "73": {
+    "opening": "What does the rescue depend on?",
+    "translation": "От чего зависит спасение?",
+    "goal": "Ответьте собеседнику: «От чего зависит спасение?»",
+    "answers": [
+      [
+        "The back exit and who is already with Owen.",
+        "Задний выход и кто уже с Оуэном."
+      ]
+    ],
+    "reply": "Yes. What we prepared before matters now.",
+    "replyTranslation": "Да, то, что мы подготовили перед этим, имеет значение сейчас."
+  },
+  "74": {
+    "opening": "Do we have to tell his whole story at the table?",
+    "translation": "Мы должны рассказать всю его историю за столом?",
+    "goal": "Ответьте собеседнику: «Мы должны рассказать всю его историю за столом?»",
+    "answers": [
+      [
+        "No. We can leave a place and sit for a minute.",
+        "Нет, мы можем уехать и посидеть минутку."
+      ]
+    ],
+    "reply": "Then that is enough for this table today.",
+    "replyTranslation": "Тогда этого достаточно для сегодняшнего стола."
+  },
+  "75": {
+    "opening": "How many statements must Ruth give?",
+    "translation": "Сколько показаний должна дать Руфь?",
+    "goal": "Ответьте собеседнику: «Сколько показаний должна дать Руфь?»",
+    "answers": [
+      [
+        "Two. One about the old report and one about Mae.",
+        "Один о старом отчёте, а другой о Мэй."
+      ]
+    ],
+    "reply": "Good. One statement doesn't replace the other.",
+    "replyTranslation": "Одно заявление не заменяет другое."
+  },
+  "76": {
+    "opening": "What does Mae want to be called?",
+    "translation": "Как Мэй хочет, чтобы ее называли?",
+    "goal": "Ответьте собеседнику: «Как Мэй хочет, чтобы ее называли?»",
+    "answers": [
+      [
+        "Mae. She wants to work at the desk.",
+        "Она хочет работать за столом."
+      ]
+    ],
+    "reply": "Then we can start with her name and her work.",
+    "replyTranslation": "Тогда мы можем начать с её имени и работы."
+  },
+  "77": {
+    "opening": "Why leave the crossed-out words readable?",
+    "translation": "Зачем оставлять перекрестные слова считываемыми?",
+    "goal": "Ответьте собеседнику: «Зачем оставлять перекрестные слова считываемыми?»",
+    "answers": [
+      [
+        "They show what was written before the correction.",
+        "Они показывают то, что было написано до исправления."
+      ]
+    ],
+    "reply": "Yes. A correction should not erase the old choice.",
+    "replyTranslation": "Поправка не должна стирать старый выбор."
+  },
+  "78": {
+    "opening": "Can you put Ilya on the phone without asking?",
+    "translation": "Можешь позвонить Илья, не спросив?",
+    "goal": "Ответьте собеседнику: «Можешь позвонить Илья, не спросив?»",
+    "answers": [
+      [
+        "No. He needs to say yes or no himself.",
+        "Нет, он сам должен сказать \"да\" или \"нет\"."
+      ]
+    ],
+    "reply": "Thank you. Ask him first.",
+    "replyTranslation": "Спасибо, сначала спроси его."
+  },
+  "79": {
+    "opening": "How can we record the sound without keeping the voice?",
+    "translation": "Как мы можем записать звук без сохранения голоса?",
+    "goal": "Ответьте собеседнику: «Как мы можем записать звук без сохранения голоса?»",
+    "answers": [
+      [
+        "Write where we heard it and who heard it.",
+        "Напиши, где мы это услышали и кто это услышал."
+      ]
+    ],
+    "reply": "Good. We can keep that record together.",
+    "replyTranslation": "Мы можем держать эту запись вместе."
+  },
+  "81": {
+    "opening": "Should the three statements become one voice?",
+    "translation": "Должны ли эти три заявления стать единым голосом?",
+    "goal": "Ответьте собеседнику: «Должны ли эти три заявления стать единым голосом?»",
+    "answers": [
+      [
+        "No. Each person says what they saw or did.",
+        "Каждый говорит то, что видел или сделал."
+      ]
+    ],
+    "reply": "Then leave space between their words.",
+    "replyTranslation": "Тогда оставь между словами."
+  },
+  "82": {
+    "opening": "Are a clean copy and three statements the same thing?",
+    "translation": "Чистая копия и три заявления одно и то же?",
+    "goal": "Ответьте собеседнику: «Чистая копия и три заявления одно и то же?»",
+    "answers": [
+      [
+        "No. We must name the evidence we really have.",
+        "Нет, мы должны назвать доказательства, которые у нас есть."
+      ]
+    ],
+    "reply": "Good. A family deserves a clear answer about its page.",
+    "replyTranslation": "Семья заслуживает четкого ответа на свой вопрос."
+  },
+  "85": {
+    "opening": "Does Owen's chair have to tell the whole story?",
+    "translation": "Кресло Оуэна должно рассказать всю историю?",
+    "goal": "Ответьте собеседнику: «Кресло Оуэна должно рассказать всю историю?»",
+    "answers": [
+      [
+        "No. We can sit or leave it there for a minute.",
+        "Нет, мы можем посидеть там или оставить его на минутку."
+      ]
+    ],
+    "reply": "Then we can do that without making a speech.",
+    "replyTranslation": "Тогда мы сможем сделать это, не произнося речи."
+  },
+  "87": {
+    "opening": "What can you say when you want someone to sit with you?",
+    "translation": "Что ты можешь сказать, когда хочешь, чтобы кто-то сел с тобой?",
+    "goal": "Ответьте собеседнику: «Что ты можешь сказать, когда хочешь, чтобы кто-то сел с тобой?»",
+    "answers": [
+      [
+        "Please sit down. There is a chair for you.",
+        "Пожалуйста, сядьте, для вас есть стул."
+      ]
+    ],
+    "reply": "Thank you. I can sit for a little.",
+    "replyTranslation": "Спасибо, я могу присесть."
+  },
+  "90": {
+    "opening": "What will you tell your mother about the last sound?",
+    "translation": "Что ты расскажешь матери о последнем звуке?",
+    "goal": "Ответьте собеседнику: «Что ты расскажешь матери о последнем звуке?»",
+    "answers": [
+      [
+        "The line was off. I heard a Russian word. I don't know who said it.",
+        "Я слышала русское слово, я не знаю, кто это сказал."
+      ]
+    ],
+    "reply": "Stay with someone you can see tonight. We can talk again tomorrow.",
+    "replyTranslation": "Оставайся с тем, кого ты можешь увидеть сегодня вечером."
+  },
+  "31b": {
+    "opening": "Can I choose which rooms you enter?",
+    "translation": "Могу я выбрать, в какие комнаты вы входите?",
+    "goal": "Ответьте собеседнику: «Могу я выбрать, в какие комнаты вы входите?»",
+    "answers": [
+      [
+        "Yes. Your kitchen can stay yours.",
+        "Да, твоя кухня может остаться твоей."
+      ]
+    ],
+    "reply": "Thank you. We can work with what you choose to bring out.",
+    "replyTranslation": "Мы можем работать с тем, что ты предпочтешь."
+  },
+  "32b": {
+    "opening": "Does the lunch book show Ben eating?",
+    "translation": "В дневной книжке видно, как Бен ест?",
+    "goal": "Ответьте собеседнику: «В дневной книжке видно, как Бен ест?»",
+    "answers": [
+      [
+        "No. His name is there, but there is no return mark.",
+        "Нет, его имя там, но нет следов возврата."
+      ]
+    ],
+    "reply": "Then don't put a meal into the empty space.",
+    "replyTranslation": "Тогда не клади еду в пустое место."
+  },
+  "33b": {
+    "opening": "Who had the green string in the picture?",
+    "translation": "У кого была зеленая нить на картинке?",
+    "goal": "Ответьте собеседнику: «У кого была зеленая нить на картинке?»",
+    "answers": [
+      [
+        "You did. Ben tied it when you were six.",
+        "Бен привязал его, когда тебе было шесть."
+      ]
+    ],
+    "reply": "Yes. Thank you for looking before choosing a name.",
+    "replyTranslation": "Спасибо, что посмотрели, прежде чем выбрать имя."
+  },
+  "34b": {
+    "opening": "What links the two kitchen tapes?",
+    "translation": "Что связывает две кухонные ленты?",
+    "goal": "Ответьте собеседнику: «Что связывает две кухонные ленты?»",
+    "answers": [
+      [
+        "The water stops at the same place.",
+        "Вода остановилась в том же месте."
+      ]
+    ],
+    "reply": "Yes. My brother made two copies.",
+    "replyTranslation": "Мой брат сделал два экземпляра."
+  },
+  "35b": {
+    "opening": "Does a summer walk prove they could cross that night?",
+    "translation": "Летняя прогулка доказывает, что они могли пересечь ту ночь?",
+    "goal": "Ответьте собеседнику: «Летняя прогулка доказывает, что они могли пересечь ту ночь?»",
+    "answers": [
+      [
+        "No. The creek was much higher that night.",
+        "Нет, ручье было намного выше той ночью."
+      ]
+    ],
+    "reply": "Thank you. Ben went back into that water.",
+    "replyTranslation": "Спасибо, Бен вернулся в воду."
+  },
+  "36b": {
+    "opening": "Can you hold the lead for a little?",
+    "translation": "Можешь немного подождать?",
+    "goal": "Ответьте собеседнику: «Можешь немного подождать?»",
+    "answers": [
+      [
+        "Yes. Just until the game ends.",
+        "Да, пока игра не закончится."
+      ]
+    ],
+    "reply": "Thank you. My hand can rest for a minute.",
+    "replyTranslation": "Моя рука может отдохнуть на минуту."
+  },
+  "37b": {
+    "opening": "How old was Jo when she gave him the blanket?",
+    "translation": "Сколько Джо было, когда она дала ему одеяло?",
+    "goal": "Ответьте собеседнику: «Сколько Джо было, когда она дала ему одеяло?»",
+    "answers": [
+      [
+        "She was ten. She put it on his shoulders.",
+        "Ей было 10, она положила это ему на плечи."
+      ]
+    ],
+    "reply": "Yes. She can tell us what she saw herself.",
+    "replyTranslation": "Да, она может рассказать нам, что видела сама."
+  },
+  "38b": {
+    "opening": "Do you need my family's whole map?",
+    "translation": "Тебе нужна вся карта моей семьи?",
+    "goal": "Ответьте собеседнику: «Тебе нужна вся карта моей семьи?»",
+    "answers": [
+      [
+        "No. We can find the room with you.",
+        "Мы можем найти комнату с вами."
+      ]
+    ],
+    "reply": "Thank you. I want to come as a person, not just give out a map.",
+    "replyTranslation": "Я хочу прийти как человек, а не просто дать карту."
+  },
+  "39b": {
+    "opening": "Do you need to read the whole private letter?",
+    "translation": "Тебе нужно прочитать все личное письмо?",
+    "goal": "Ответьте собеседнику: «Тебе нужно прочитать все личное письмо?»",
+    "answers": [
+      [
+        "No. You can choose which line to show me.",
+        "Нет, ты можешь выбрать, какую строчку мне показать."
+      ]
+    ],
+    "reply": "Thank you. The rest can stay folded.",
+    "replyTranslation": "Остальное может оставаться сложенным."
+  },
+  "40b": {
+    "opening": "Was the bell before or after Dot's word?",
+    "translation": "Звонок был до или после слова Дота?",
+    "goal": "Ответьте собеседнику: «Звонок был до или после слова Дота?»",
+    "answers": [
+      [
+        "After it. The bell was late.",
+        "Звонок опоздал."
+      ]
+    ],
+    "reply": "Yes. I remember that late bell.",
+    "replyTranslation": "Да, я помню тот поздний звонок."
+  },
+  "41b": {
+    "opening": "Why did we ask for two different sounds?",
+    "translation": "Почему мы попросили два разных звука?",
+    "goal": "Ответьте собеседнику: «Почему мы попросили два разных звука?»",
+    "answers": [
+      [
+        "A person can change the reply. Wind can't follow that request.",
+        "Человек может изменить ответ, ветер не может следовать этой просьбе."
+      ]
+    ],
+    "reply": "Good. Now we have a better reason to listen.",
+    "replyTranslation": "Хорошо, теперь у нас есть повод послушать."
+  },
+  "42b": {
+    "opening": "Did every family count in exactly the same way?",
+    "translation": "Каждая семья считала точно так же?",
+    "goal": "Ответьте собеседнику: «Каждая семья считала точно так же?»",
+    "answers": [
+      [
+        "No. Each family did it a little differently.",
+        "Нет, каждая семья сделала это по-другому."
+      ]
+    ],
+    "reply": "Thank you. One family's account is not everyone's account.",
+    "replyTranslation": "Счёт одной семьи не для всех."
+  },
+  "43b": {
+    "opening": "Where could Mae see the light?",
+    "translation": "Где Мэй могла увидеть свет?",
+    "goal": "Ответьте собеседнику: «Где Мэй могла увидеть свет?»",
+    "answers": [
+      [
+        "Only when it was low.",
+        "Только когда она была низкой."
+      ]
+    ],
+    "reply": "Then keep it low while we work.",
+    "replyTranslation": "Тогда держите это на низком уровне, пока мы работаем."
+  },
+  "45b": {
+    "opening": "Who had the outside key?",
+    "translation": "У кого был внешний ключ?",
+    "goal": "Ответьте собеседнику: «У кого был внешний ключ?»",
+    "answers": [
+      [
+        "Ruth. Mae had another way to get out.",
+        "Рут, у Мэй был другой способ выбраться."
+      ]
+    ],
+    "reply": "Let her get her feet outside before asking more.",
+    "replyTranslation": "Дай ей вытащить ноги наружу, прежде чем просить больше."
+  }
+}

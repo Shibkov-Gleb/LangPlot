@@ -1,3 +1,4 @@
+// V8 compatibility: existing editions retain their original behavior.
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
 import {
@@ -15,12 +16,15 @@ import {
 } from '@langplot/shared';
 import { db } from './db.js';
 import { ApiError } from './errors.js';
+import {courseEditions,readableEditions,editionData} from './course-editions.js';
 
 const outline = z.array(
   z.object({
     language: Language,
     level: Level,
     title: z.string().min(1),
+    edition: z.string().default('legacy'),
+    prologue: z.boolean().default(false),
     sections: z.array(
       z.object({
         title: z.string().min(1),
@@ -57,14 +61,35 @@ function readContent(path: string): unknown {
   return JSON.parse(readFileSync(new URL('../../../content/' + path, import.meta.url), 'utf8'));
 }
 export const courses = outline.parse(readContent('courses/catalog.json'));
-const studyGuide = StudyGuide.parse(readContent('courses/en-a2-study-guide.json'));
-const grammarGuides = new Map(studyGuide.grammar.map((g) => [g.key, g]));
-export function lessonStudy(slug: string) {
-  const entry = studyGuide.lessons[slug];
+for(const entry of courseEditions){
+ if(entry.active||process.env.LANGPLOT_COURSE_PREVIEW==='all'||process.env.LANGPLOT_COURSE_PREVIEW?.split(',').includes(entry.id)){
+  const raw=editionData(entry,'catalog');if(!raw)continue;
+  const edition=outline.parse([raw])[0]!;
+  const index=courses.findIndex(c=>c.language===entry.language&&c.level===entry.level);courses[index]=edition;
+ }
+}
+export const archiveCourses=outline.parse([
+ ...[...new Set(courseEditions.map(e=>e.language+'-'+e.level.toLowerCase()))].map(key=>readContent('courses/'+key+'-legacy-catalog.json')),
+ ...courseEditions.filter(e=>(e.archived&&!e.active)||(e.active&&!courses.some(c=>c.edition===e.id))).flatMap(e=>{const raw=editionData(e,'catalog');return raw?[raw]:[]}),
+]);
+const studyGuides = ['en', 'de', 'es'].flatMap((language) =>
+  ['a1', 'a2', 'b1'].map((level) =>
+    StudyGuide.parse(readContent('courses/' + language + '-' + level + '-study-guide.json')),
+  ),
+);
+const lessonTopics = new Map(studyGuides.flatMap((guide) => Object.entries(guide.lessons)));
+const editionGuides=readableEditions.flatMap(e=>{const raw=editionData(e,'study-guide');return raw?[StudyGuide.parse(raw)]:[]});
+for(const editionGuide of editionGuides)for(const[slug,topics]of Object.entries(editionGuide.lessons))lessonTopics.set(slug,topics);
+const grammarGuides = new Map(
+  studyGuides.flatMap((guide) => guide.grammar.map((g) => [g.key, g] as const)),
+);
+const scopedGuides = new Map([...studyGuides,...editionGuides].flatMap(guide=>Object.entries(guide.lessons).map(([slug,entry])=>[slug,entry.grammarKeys.map(key=>guide.grammar.find(g=>g.key===key)!)] as const)));
+export function lessonStudy(slug: string, pinned?: PlayablePackage) {
+  const entry = lessonTopics.get(slug);
   if (!entry) return {};
-  const guides = entry.grammarKeys.map((key) => grammarGuides.get(key)!);
+  const guides = (pinned?.schemaVersion===6||(pinned?.schemaVersion === 7 || pinned?.schemaVersion === 8)) ? pinned.lesson.grammarGuides : scopedGuides.get(slug) ?? entry.grammarKeys.map((key) => grammarGuides.get(key)!);
   const topics: StudyTopics = {
-    grammar: guides.map((g) => g.title),
+    grammar: [...new Set(guides.map((g) => g.title))],
     vocabulary: entry.vocabulary,
   };
   return { topics, grammarGuides: guides };
@@ -76,14 +101,25 @@ export type ReadyLesson = {
   course: Course;
   content: PlayablePackage;
   route?: 'D' | 'F';
+  archived?: boolean;
 };
 export const readyLessons = new Map<string, ReadyLesson>();
+export const archivedLessons = new Map<string, ReadyLesson>();
 const packageIds = new Set<string>();
 const courseKeys = new Set<string>();
-for (const course of courses) {
+for (const course of [...courses, ...archiveCourses]) {
+  const archived = archiveCourses.includes(course);
+  if (
+    archived &&
+    courses.some(
+      (c) =>
+        c.language === course.language && c.level === course.level && c.edition === course.edition,
+    )
+  )
+    continue;
   const key = course.language + '/' + course.level;
-  if (courseKeys.has(key)) throw new Error('Повтор курса ' + key);
-  courseKeys.add(key);
+  if (!archived && courseKeys.has(key)) throw new Error('Повтор курса ' + key);
+  if (!archived) courseKeys.add(key);
   let previousNumber = 0;
   for (const section of course.sections) {
     for (const entry of section.lessons) {
@@ -102,12 +138,13 @@ for (const course of courses) {
           packageIds.has(content.manifest.id)
         )
           throw new Error('Урок не соответствует каталогу: ' + entry.slug);
-        readyLessons.set(variant.slug, {
+        (archived ? archivedLessons : readyLessons).set(variant.slug, {
           slug: variant.slug,
           number: entry.number,
           course,
           content,
           route: variant.route,
+          archived,
         });
         packageIds.add(content.manifest.id);
       }
@@ -115,10 +152,22 @@ for (const course of courses) {
   }
 }
 
+export const allLessons = new Map([...readyLessons, ...archivedLessons]);
+export const archivedPackageIds = new Set(
+  [...archivedLessons.values()].map((l) => l.content.manifest.id),
+);
 export function getLesson(slug: string) {
-  const lesson = readyLessons.get(slug);
+  const lesson = allLessons.get(slug);
   if (!lesson) throw new ApiError(404, 'LESSON_NOT_FOUND', 'Урок не найден.');
   return lesson;
+}
+export function currentLastRow(){
+ const lesson=[...readyLessons.values()].find(l=>l.course.language==='en'&&l.course.level==='A2'&&l.number===1);
+ if(!lesson)throw new ApiError(404,'LESSON_NOT_FOUND','Первый урок пока недоступен.');
+ return lesson;
+}
+export function isCourseFinale(lesson: ReadyLesson) {
+  return lesson.course.sections.at(-1)?.lessons.at(-1)?.number === lesson.number;
 }
 export function getCourse(language: string, level: string): Course {
   const lang = Language.safeParse(language),
@@ -129,6 +178,8 @@ export function getCourse(language: string, level: string): Course {
       language: lang.data,
       level: lv.data,
       title: languageNames[lang.data] + ' · ' + lv.data,
+      edition: 'legacy',
+      prologue: false,
       sections: [],
     }
   );
@@ -182,8 +233,17 @@ export async function readCourseHistory(lessons: ReadyLesson[], userId?: string)
 }
 export async function inheritedFlags(lesson: ReadyLesson, userId: string) {
   if (lesson.content.schemaVersion === 2) return {};
+  const companion = lesson.course.edition==='legacy'&&lesson.course.language === 'en' && ['A1', 'B1'].includes(lesson.course.level);
   const preceding = [...readyLessons.values()]
-    .filter((l) => l.course === lesson.course && l.number < lesson.number)
+    .filter(
+      (l) =>
+        l.course === lesson.course &&
+        l.number < lesson.number &&
+        (!companion ||
+          l.number === lesson.number - 1 ||
+          (lesson.course.level === 'B1' &&
+            [1, 96, 168, 180, 190, 228, 252, 282].includes(l.number))),
+    )
     .sort((a, b) => a.number - b.number);
   const history = await readCourseHistory(preceding, userId);
   const routeSources = preceding
@@ -193,12 +253,24 @@ export async function inheritedFlags(lesson: ReadyLesson, userId: string) {
     .sort((a, b) => b.run!.updatedAt.getTime() - a.run!.updatedAt.getTime());
   const selectedRoute = lesson.route ?? (routeSources[0]?.run?.flags['story.route-f'] ? 'F' : 'D');
   const flags: Record<string, boolean> = {};
+  if (lesson.course.language === 'en' && lesson.course.level === 'B1') {
+    const first =
+      lesson.number === 1
+        ? (await readCourseHistory([lesson], userId)).get(lesson.content.manifest.id)?.latest
+        : history.get([...allLessons.values()].find(l=>l.course===lesson.course&&l.number===1)!.content.manifest.id)?.completed;
+    Object.assign(
+      flags,
+      first
+        ? Object.fromEntries(Object.entries(first.flags).filter(([key]) => key.startsWith('a2.')))
+        : await a2Memory(userId),
+    );
+  }
   for (const prior of preceding) {
     if (prior.route && prior.route !== selectedRoute) continue;
     const completed = history.get(prior.content.manifest.id)?.completed;
     if (!completed) continue;
     const exports =
-      completed.content.schemaVersion === 4
+      (completed.content.schemaVersion === 4 || completed.content.schemaVersion === 5 || (completed.content.schemaVersion === 6 || (completed.content.schemaVersion === 7 || completed.content.schemaVersion === 8)))
         ? [decisionFlag(completed.content), ...completed.content.lesson.exportFlags]
         : [decisionFlag(completed.content)];
     for (const key of exports) {
@@ -210,9 +282,31 @@ export async function inheritedFlags(lesson: ReadyLesson, userId: string) {
   }
   return {
     ...flags,
-    ...(lesson.content.schemaVersion === 4 ? lesson.content.lesson.initialFlags : {}),
+    ...((lesson.content.schemaVersion === 4 || lesson.content.schemaVersion === 5 || (lesson.content.schemaVersion === 6 || (lesson.content.schemaVersion === 7 || lesson.content.schemaVersion === 8))) ? lesson.content.lesson.initialFlags : {}),
   };
 }
+async function a2Memory(userId: string): Promise<Record<string, boolean>> {
+  const finales=[...allLessons.values()].filter(l=>l.course.language==='en'&&l.course.level==='A2'&&isCourseFinale(l));
+  const completed=[...(await readCourseHistory(finales,userId)).values()].flatMap(h=>h.completed?[h.completed]:[]).sort((a,b)=>b.updatedAt.getTime()-a.updatedAt.getTime())[0];
+  const flags = completed?.flags;
+  if (!flags)
+    return {
+      'a2.owen-alive': true,
+      'a2.owen-injured': false,
+      'a2.copy': true,
+      'a2.ada': true,
+      'a2.families': true,
+      'a2.public': true,
+      'a2.nickname': true,
+    };
+  const known:Record<string,boolean>={};
+  for(const [source,target]of [['owen.alive','a2.owen-alive'],['e24.a','a2.copy'],['e21.a','a2.ada'],['story.route-f','a2.families'],['ending.h','a2.public'],['e90.a','a2.nickname']])
+    if(typeof flags[source!]==='boolean')known[target!]=flags[source!]!;
+  if(flags['owen.alive']===false)known['a2.owen-injured']=false;
+  else if(flags['owen.alive']===true&&typeof flags['e55.a']==='boolean'&&typeof flags['e65.a']==='boolean')known['a2.owen-injured']=flags['e55.a']===false&&flags['e65.a']===true;
+  return known;
+}
+
 export function lessonAvailability(lesson: ReadyLesson, completed: Set<string>, staff = false) {
   if (staff) return { locked: false };
   for (const entry of lesson.course.sections
@@ -243,6 +337,11 @@ export function courseDetails(
     language: course.language,
     level: course.level,
     title: course.title,
+    edition: course.edition,
+    ...((course.language==='en'&&courseEditions.some(e=>e.id===course.edition&&!e.active))?{preview:'Предпросмотр новой редакции. Часть озвучки ещё не готова. Прежние прохождения и записи сохранены.'}:{}),
+    archiveAvailable: [...archivedLessons.values()].some(
+      (l) => l.course.language === course.language && l.course.level === course.level,
+    ),
     lessons: course.sections.flatMap((section) =>
       section.lessons.map((entry): CourseLesson => {
         if (!('slug' in entry))
@@ -317,5 +416,7 @@ export function materialInfo(lesson: ReadyLesson, content: PlayablePackage) {
     slug: lesson.slug,
     number: lesson.number,
     lessonTitle: content.manifest.title,
+    edition: lesson.course.edition,
+    archived: !!lesson.archived,
   };
 }

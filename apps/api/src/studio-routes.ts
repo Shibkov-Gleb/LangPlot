@@ -88,12 +88,14 @@ export function registerStudioRoutes() {
           {
             name: 'Переписка · LangChain',
             status:
-              config.CHAT_PROVIDER === 'deepseek' &&
-              (process.env.DEEPSEEK_API_KEY || process.env.DEEPSEEK_API)
-                ? 'DeepSeek'
-                : config.CHAT_PROVIDER === 'local'
-                  ? 'Локальный провайдер'
-                  : 'Не настроено',
+              config.CHAT_PROVIDER === 'yandex'
+                ? 'DeepSeek · Yandex AI Studio'
+                : config.CHAT_PROVIDER === 'deepseek' &&
+                    (process.env.DEEPSEEK_API_KEY || process.env.DEEPSEEK_API)
+                  ? 'DeepSeek'
+                  : config.CHAT_PROVIDER === 'local'
+                    ? 'Локальный провайдер'
+                    : 'Не настроено',
             detail: 'Персонажи, контекст сцены и уровень языка',
           },
           {

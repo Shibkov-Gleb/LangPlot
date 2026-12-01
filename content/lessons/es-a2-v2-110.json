@@ -1,0 +1,2604 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-110",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Правила для всех",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 110"
+  },
+  "entrySceneId": "u141-arrival",
+  "resources": [
+    {
+      "id": "setting-141",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-99a47a66ee6a3412e1f5635e",
+      "path": "assets/voices/es-a2-gemini/9d15d3a97fbe2e782400e3c1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-250c1323e4d9d1cd3b217729",
+      "path": "assets/voices/es-a2-gemini/f4648872cbb62b03d6b003af.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-vidal",
+      "path": "assets/spanish-v2/portrait-vidal.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-f5c79dc7b8f78ab33265aa74",
+      "path": "assets/voices/es-a2-gemini/2002bf5721778c20302fcae2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "vidal",
+      "name": "Видаль",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g13",
+      "description": "Tener que/hay que/poder/deber: необходимость"
+    },
+    {
+      "id": "es.a2.v37.01",
+      "description": "el ciudadano / la ciudadana"
+    },
+    {
+      "id": "es.a2.v37.02",
+      "description": "el habitante"
+    },
+    {
+      "id": "es.a2.v37.03",
+      "description": "el municipio"
+    },
+    {
+      "id": "es.a2.v37.04",
+      "description": "el alcalde / la alcaldesa"
+    },
+    {
+      "id": "es.a2.v37.05",
+      "description": "el gobierno"
+    },
+    {
+      "id": "es.a2.v37.06",
+      "description": "el país de residencia"
+    },
+    {
+      "id": "es.a2.v37.07",
+      "description": "la comunidad"
+    },
+    {
+      "id": "es.a2.v37.08",
+      "description": "la asociación de vecinos"
+    },
+    {
+      "id": "es.a2.v37.09",
+      "description": "el servicio público"
+    },
+    {
+      "id": "es.a2.g13-q358c3da5",
+      "description": "Tener que/hay que/poder/deber: необходимость"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u141-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Видаль предлагает исключение для своей рамки: он оплатил работу и хочет забрать её до оформления. Никита спокойно повторяет общий порядок. Именно здесь полезная вежливость финансиста перестаёт быть убедительным основанием.",
+      "resourceId": "setting-141",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u141-next-arrival",
+          "label": "Далее",
+          "target": "u141-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u141-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-141",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u141-memory-known-0",
+          "label": "Продолжить",
+          "target": "u141-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-140",
+            "equals": true
+          }
+        },
+        {
+          "id": "u141-memory-known-1",
+          "label": "Продолжить",
+          "target": "u141-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-140",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u141-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-141",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u141-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u141-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-140",
+            "equals": true
+          }
+        },
+        {
+          "id": "u141-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u141-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-140",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u141-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Primero voy a revisar este documento.».",
+      "resourceId": "setting-141",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u141-next-memory-a",
+          "label": "Далее",
+          "target": "u141-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u141-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Primero quiero escuchar otra vez.».",
+      "resourceId": "setting-141",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u141-next-memory-b",
+          "label": "Далее",
+          "target": "u141-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u141-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-141",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u141-next-memory-neutral",
+          "label": "Далее",
+          "target": "u141-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u141-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mismo proceso para todos",
+      "resourceId": "setting-141",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u141-next-artifact",
+          "label": "Далее",
+          "target": "practice-141-es-a2-v37-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-99a47a66ee6a3412e1f5635e"
+    },
+    {
+      "id": "u141-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Нужны документы и учёт прав сторон, а не одна финансовая претензия.",
+      "resourceId": "setting-141",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u141-next-meaning-check",
+          "label": "Далее",
+          "target": "u141-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u141-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-141",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u141-decision-0",
+          "label": "Primero hay que registrarla.",
+          "target": "u141-answer-0",
+          "setFlags": {
+            "es.a2.choice-141": true
+          },
+          "journalEntry": "Оплата не заменяет учёт найденного."
+        },
+        {
+          "id": "u141-decision-1",
+          "label": "Podemos revisar su acuerdo.",
+          "target": "u141-answer-1",
+          "setFlags": {
+            "es.a2.choice-141": false
+          },
+          "journalEntry": "Он обещает принести договор."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u141-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Exacto.",
+      "resourceId": "setting-141",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u141-next-answer-0",
+          "label": "Далее",
+          "target": "u141-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-250c1323e4d9d1cd3b217729"
+    },
+    {
+      "id": "u141-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Оплата не заменяет учёт найденного.",
+      "resourceId": "setting-141",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u141-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u141-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Voy a traerlo.",
+      "resourceId": "setting-141",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u141-next-answer-1",
+          "label": "Далее",
+          "target": "u141-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "vidal",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-vidal",
+      "voiceId": "voice-f5c79dc7b8f78ab33265aa74"
+    },
+    {
+      "id": "u141-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Он обещает принести договор.",
+      "resourceId": "setting-141",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u141-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u141-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Buenos días. Puedo llevarme esa pieza hoy mismo, ¿verdad?",
+      "speakerId": "vidal",
+      "resourceId": "setting-141",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Видаль слегка поправляет рамку на столе.",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "u141-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Buenos días. Hay que registrarla primero; sin eso no sale de aquí.",
+      "speakerId": "ines",
+      "resourceId": "setting-141",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес выравнивает инструменты рядом с рамкой.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u141-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entiendo, pero yo pagué la salida. El recibo está aquí.",
+      "speakerId": "vidal",
+      "resourceId": "setting-141",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Видаль достаёт сложенную квитанцию.",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "u141-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Todos tenemos que seguir el mismo proceso. No es por usted.",
+      "speakerId": "nikita",
+      "resourceId": "setting-141",
+      "marks": [
+        {
+          "text": "tenemos que seguir",
+          "note": "es.a2.g13"
+        }
+      ],
+      "introduces": [
+        "es.a2.g13"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита проверяет край рамки большим пальцем.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u141-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Claro, claro. Pero soy un ciudadano que cumple; solo pido un poco de flexibilidad.",
+      "speakerId": "vidal",
+      "resourceId": "setting-141",
+      "marks": [
+        {
+          "text": "ciudadano",
+          "note": "es.a2.v37.01"
+        }
+      ],
+      "introduces": [
+        "es.a2.v37.01"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Видаль улыбается и снова выравнивает предметы.",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "u141-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La flexibilidad no cambia el registro. Primero se anota la pieza, luego se habla de la entrega.",
+      "speakerId": "ines",
+      "resourceId": "setting-141",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес говорит спокойно, не поднимая глаз.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u141-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Además, cada habitante de este municipio tiene los mismos derechos aquí.",
+      "speakerId": "nikita",
+      "resourceId": "setting-141",
+      "marks": [
+        {
+          "text": "habitante",
+          "note": "es.a2.v37.02"
+        },
+        {
+          "text": "municipio",
+          "note": "es.a2.v37.03"
+        }
+      ],
+      "introduces": [
+        "es.a2.v37.02",
+        "es.a2.v37.03"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита пожимает плечами.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u141-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No discuto los derechos. Solo pensé que, como financiero, podía ayudar con el servicio público.",
+      "speakerId": "vidal",
+      "resourceId": "setting-141",
+      "marks": [
+        {
+          "text": "servicio público",
+          "note": "es.a2.v37.09"
+        }
+      ],
+      "introduces": [
+        "es.a2.v37.09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Видаль аккуратно складывает квитанцию.",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "u141-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Su ayuda es útil, pero el alcalde no firma excepciones por teléfono.",
+      "speakerId": "ines",
+      "resourceId": "setting-141",
+      "marks": [
+        {
+          "text": "alcalde",
+          "note": "es.a2.v37.04"
+        }
+      ],
+      "introduces": [
+        "es.a2.v37.04"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес кивает на телефон на столе.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u141-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Y el gobierno local tampoco. El proceso es el mismo para todos.",
+      "speakerId": "nikita",
+      "resourceId": "setting-141",
+      "marks": [
+        {
+          "text": "gobierno",
+          "note": "es.a2.v37.05"
+        }
+      ],
+      "introduces": [
+        "es.a2.v37.05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита отходит от стола.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u141-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y mi país de residencia? Allí estas cosas son más rápidas.",
+      "speakerId": "vidal",
+      "resourceId": "setting-141",
+      "marks": [
+        {
+          "text": "país de residencia",
+          "note": "es.a2.v37.06"
+        }
+      ],
+      "introduces": [
+        "es.a2.v37.06"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Видаль разводит руками.",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "u141-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aquí no estamos en su país de residencia. Estamos en esta comunidad.",
+      "speakerId": "ines",
+      "resourceId": "setting-141",
+      "marks": [
+        {
+          "text": "comunidad",
+          "note": "es.a2.v37.07"
+        },
+        {
+          "text": "país de residencia",
+          "note": "es.a2.v37.06"
+        }
+      ],
+      "introduces": [
+        "es.a2.v37.07"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес указывает на журнал регистрации.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u141-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La asociación de vecinos también sigue este proceso. Nadie hace excepciones.",
+      "speakerId": "nikita",
+      "resourceId": "setting-141",
+      "marks": [
+        {
+          "text": "asociación de vecinos",
+          "note": "es.a2.v37.08"
+        }
+      ],
+      "introduces": [
+        "es.a2.v37.08"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита листает журнал.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u141-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Está bien. Entonces, ¿qué documentos necesito para el registro?",
+      "speakerId": "vidal",
+      "resourceId": "setting-141",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Видаль выпрямляется.",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "u141-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Su documento y la prueba de pago. Con eso empezamos.",
+      "speakerId": "ines",
+      "resourceId": "setting-141",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-expanded-15",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес протягивает ручку.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u141-expanded-15",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Los traigo esta tarde. Gracias por la explicación.",
+      "speakerId": "vidal",
+      "resourceId": "setting-141",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u141-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Видаль убирает квитанцию в карман.",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Claro, claro. Pero soy un ____ que cumple; solo pido un poco de flexibilidad.",
+      "resourceId": "setting-141",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.01"
+      ],
+      "support": {
+        "model": "Claro, claro. Pero soy un ciudadano que cumple; solo pido un poco de flexibilidad.",
+        "translation": "Конечно, конечно. Но я законопослушный гражданин; прошу лишь немного гибкости.",
+        "explanation": "гражданин / гражданка"
+      },
+      "id": "practice-141-es-a2-v37-01-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.01",
+        "correct": "option-0",
+        "feedback": "гражданин / гражданка",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "municipio",
+          "target": "practice-141-es-a2-v37-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Claro, claro. Pero soy un ____ que cumple; solo pido un poco de flexibilidad.",
+      "resourceId": "setting-141",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.01"
+      ],
+      "support": {
+        "model": "Claro, claro. Pero soy un ciudadano que cumple; solo pido un poco de flexibilidad.",
+        "translation": "Конечно, конечно. Но я законопослушный гражданин; прошу лишь немного гибкости.",
+        "explanation": "гражданин / гражданка"
+      },
+      "id": "practice-141-es-a2-v37-01-recall",
+      "caption": "Восстановите выражение: «гражданин / гражданка»",
+      "exercise": {
+        "skill": "es.a2.v37.01",
+        "correct": "option-0",
+        "feedback": "гражданин / гражданка",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "municipio",
+          "target": "practice-141-es-a2-v37-01-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Además, cada ____ de este municipio tiene los mismos derechos aquí.",
+      "resourceId": "setting-141",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.02"
+      ],
+      "support": {
+        "model": "Además, cada habitante de este municipio tiene los mismos derechos aquí.",
+        "translation": "К тому же каждый житель этого муниципалитета имеет здесь одинаковые права.",
+        "explanation": "житель"
+      },
+      "id": "practice-141-es-a2-v37-02-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.02",
+        "correct": "option-0",
+        "feedback": "житель",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "municipio",
+          "target": "practice-141-es-a2-v37-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Además, cada ____ de este municipio tiene los mismos derechos aquí.",
+      "resourceId": "setting-141",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.02"
+      ],
+      "support": {
+        "model": "Además, cada habitante de este municipio tiene los mismos derechos aquí.",
+        "translation": "К тому же каждый житель этого муниципалитета имеет здесь одинаковые права.",
+        "explanation": "житель"
+      },
+      "id": "practice-141-es-a2-v37-02-recall",
+      "caption": "Восстановите выражение: «житель»",
+      "exercise": {
+        "skill": "es.a2.v37.02",
+        "correct": "option-0",
+        "feedback": "житель",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "municipio",
+          "target": "practice-141-es-a2-v37-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Además, cada habitante de este ____ tiene los mismos derechos aquí.",
+      "resourceId": "setting-141",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.03"
+      ],
+      "support": {
+        "model": "Además, cada habitante de este municipio tiene los mismos derechos aquí.",
+        "translation": "К тому же каждый житель этого муниципалитета имеет здесь одинаковые права.",
+        "explanation": "муниципалитет"
+      },
+      "id": "practice-141-es-a2-v37-03-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.03",
+        "correct": "option-0",
+        "feedback": "муниципалитет",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "municipio",
+          "target": "practice-141-es-a2-v37-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Además, cada habitante de este ____ tiene los mismos derechos aquí.",
+      "resourceId": "setting-141",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.03"
+      ],
+      "support": {
+        "model": "Además, cada habitante de este municipio tiene los mismos derechos aquí.",
+        "translation": "К тому же каждый житель этого муниципалитета имеет здесь одинаковые права.",
+        "explanation": "муниципалитет"
+      },
+      "id": "practice-141-es-a2-v37-03-recall",
+      "caption": "Восстановите выражение: «муниципалитет»",
+      "exercise": {
+        "skill": "es.a2.v37.03",
+        "correct": "option-0",
+        "feedback": "муниципалитет",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "municipio",
+          "target": "practice-141-es-a2-v37-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-03-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No discuto los derechos. Solo pensé que, como financiero, podía ayudar con el ____.",
+      "resourceId": "setting-141",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.09"
+      ],
+      "support": {
+        "model": "No discuto los derechos. Solo pensé que, como financiero, podía ayudar con el servicio público.",
+        "translation": "Я не спорю о правах. Просто подумал, что как финансист могу помочь с общественной услугой.",
+        "explanation": "общественная услуга"
+      },
+      "id": "practice-141-es-a2-v37-09-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.09",
+        "correct": "option-0",
+        "feedback": "общественная услуга",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "servicio público",
+          "target": "practice-141-es-a2-v37-04-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No discuto los derechos. Solo pensé que, como financiero, podía ayudar con el ____.",
+      "resourceId": "setting-141",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.09"
+      ],
+      "support": {
+        "model": "No discuto los derechos. Solo pensé que, como financiero, podía ayudar con el servicio público.",
+        "translation": "Я не спорю о правах. Просто подумал, что как финансист могу помочь с общественной услугой.",
+        "explanation": "общественная услуга"
+      },
+      "id": "practice-141-es-a2-v37-09-recall",
+      "caption": "Восстановите выражение: «общественная услуга»",
+      "exercise": {
+        "skill": "es.a2.v37.09",
+        "correct": "option-0",
+        "feedback": "общественная услуга",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "servicio público",
+          "target": "practice-141-es-a2-v37-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Su ayuda es útil, pero el ____ no firma excepciones por teléfono.",
+      "resourceId": "setting-141",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.04"
+      ],
+      "support": {
+        "model": "Su ayuda es útil, pero el alcalde no firma excepciones por teléfono.",
+        "translation": "Ваша помощь полезна, но мэр не подписывает исключения по телефону.",
+        "explanation": "мэр"
+      },
+      "id": "practice-141-es-a2-v37-04-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.04",
+        "correct": "option-0",
+        "feedback": "мэр",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "alcalde",
+          "target": "practice-141-es-a2-v37-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-04-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Su ayuda es útil, pero el ____ no firma excepciones por teléfono.",
+      "resourceId": "setting-141",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.04"
+      ],
+      "support": {
+        "model": "Su ayuda es útil, pero el alcalde no firma excepciones por teléfono.",
+        "translation": "Ваша помощь полезна, но мэр не подписывает исключения по телефону.",
+        "explanation": "мэр"
+      },
+      "id": "practice-141-es-a2-v37-04-recall",
+      "caption": "Восстановите выражение: «мэр»",
+      "exercise": {
+        "skill": "es.a2.v37.04",
+        "correct": "option-0",
+        "feedback": "мэр",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "alcalde",
+          "target": "practice-141-es-a2-v37-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y el ____ local tampoco. El proceso es el mismo para todos.",
+      "resourceId": "setting-141",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.05"
+      ],
+      "support": {
+        "model": "Y el gobierno local tampoco. El proceso es el mismo para todos.",
+        "translation": "И местное правительство тоже. Порядок один для всех.",
+        "explanation": "правительство"
+      },
+      "id": "practice-141-es-a2-v37-05-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.05",
+        "correct": "option-0",
+        "feedback": "правительство",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "gobierno",
+          "target": "practice-141-es-a2-v37-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-05-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y el ____ local tampoco. El proceso es el mismo para todos.",
+      "resourceId": "setting-141",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.05"
+      ],
+      "support": {
+        "model": "Y el gobierno local tampoco. El proceso es el mismo para todos.",
+        "translation": "И местное правительство тоже. Порядок один для всех.",
+        "explanation": "правительство"
+      },
+      "id": "practice-141-es-a2-v37-05-recall",
+      "caption": "Восстановите выражение: «правительство»",
+      "exercise": {
+        "skill": "es.a2.v37.05",
+        "correct": "option-0",
+        "feedback": "правительство",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "gobierno",
+          "target": "practice-141-es-a2-v37-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y mi ____? Allí estas cosas son más rápidas.",
+      "resourceId": "setting-141",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.06"
+      ],
+      "support": {
+        "model": "¿Y mi país de residencia? Allí estas cosas son más rápidas.",
+        "translation": "А моя страна проживания? Там такие дела быстрее.",
+        "explanation": "страна проживания"
+      },
+      "id": "practice-141-es-a2-v37-06-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.06",
+        "correct": "option-0",
+        "feedback": "страна проживания",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "país de residencia",
+          "target": "practice-141-es-a2-v37-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-06-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y mi ____? Allí estas cosas son más rápidas.",
+      "resourceId": "setting-141",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.06"
+      ],
+      "support": {
+        "model": "¿Y mi país de residencia? Allí estas cosas son más rápidas.",
+        "translation": "А моя страна проживания? Там такие дела быстрее.",
+        "explanation": "страна проживания"
+      },
+      "id": "practice-141-es-a2-v37-06-recall",
+      "caption": "Восстановите выражение: «страна проживания»",
+      "exercise": {
+        "skill": "es.a2.v37.06",
+        "correct": "option-0",
+        "feedback": "страна проживания",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "país de residencia",
+          "target": "practice-141-es-a2-v37-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Aquí no estamos en su país de residencia. Estamos en esta ____.",
+      "resourceId": "setting-141",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.07"
+      ],
+      "support": {
+        "model": "Aquí no estamos en su país de residencia. Estamos en esta comunidad.",
+        "translation": "Здесь мы не в вашей стране проживания. Мы в этом сообществе.",
+        "explanation": "сообщество"
+      },
+      "id": "practice-141-es-a2-v37-07-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.07",
+        "correct": "option-0",
+        "feedback": "сообщество",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "comunidad",
+          "target": "practice-141-es-a2-v37-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Aquí no estamos en su país de residencia. Estamos en esta ____.",
+      "resourceId": "setting-141",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.07"
+      ],
+      "support": {
+        "model": "Aquí no estamos en su país de residencia. Estamos en esta comunidad.",
+        "translation": "Здесь мы не в вашей стране проживания. Мы в этом сообществе.",
+        "explanation": "сообщество"
+      },
+      "id": "practice-141-es-a2-v37-07-recall",
+      "caption": "Восстановите выражение: «сообщество»",
+      "exercise": {
+        "skill": "es.a2.v37.07",
+        "correct": "option-0",
+        "feedback": "сообщество",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "comunidad",
+          "target": "practice-141-es-a2-v37-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "La ____ también sigue este proceso. Nadie hace excepciones.",
+      "resourceId": "setting-141",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.08"
+      ],
+      "support": {
+        "model": "La asociación de vecinos también sigue este proceso. Nadie hace excepciones.",
+        "translation": "Объединение соседей тоже следует этому порядку. Никто не делает исключений.",
+        "explanation": "объединение соседей"
+      },
+      "id": "practice-141-es-a2-v37-08-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v37.08",
+        "correct": "option-0",
+        "feedback": "объединение соседей",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "asociación de vecinos",
+          "target": "practice-141-es-a2-g13-q358c3da5-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "La ____ también sigue este proceso. Nadie hace excepciones.",
+      "resourceId": "setting-141",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v37.08"
+      ],
+      "support": {
+        "model": "La asociación de vecinos también sigue este proceso. Nadie hace excepciones.",
+        "translation": "Объединение соседей тоже следует этому порядку. Никто не делает исключений.",
+        "explanation": "объединение соседей"
+      },
+      "id": "practice-141-es-a2-v37-08-recall",
+      "caption": "Восстановите выражение: «объединение соседей»",
+      "exercise": {
+        "skill": "es.a2.v37.08",
+        "correct": "option-0",
+        "feedback": "объединение соседей",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v37.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "ciudadano",
+          "target": "practice-141-es-a2-v37-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "asociación de vecinos",
+          "target": "practice-141-es-a2-g13-q358c3da5-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "habitante",
+          "target": "practice-141-es-a2-v37-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "practice-141-es-a2-g13-q358c3da5-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Tenemos que comprobar la hora.",
+      "caption": "Tener que + infinitivo — личная необходимость; hay que + infinitivo — общее правило. Deber выражает обязанность или совет; poder — возможность. Не смешивайте hay que с изменяемым tener. Отрицание меняет смысл: no tienes que — не обязан, no puedes — не можешь или нельзя по контексту.",
+      "resourceId": "setting-141",
+      "marks": [
+        {
+          "text": "Tenemos que comprobar la hora.",
+          "note": "es.a2.g13"
+        }
+      ],
+      "introduces": [
+        "es.a2.g13-q358c3da5",
+        "es.a2.g13"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-141-es-a2-v37-01-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Общее правило",
+      "resourceId": "setting-141",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g13-q358c3da5"
+      ],
+      "support": {
+        "model": "Tenemos que comprobar la hora.",
+        "translation": "Мы должны проверить время.",
+        "explanation": "Tener que + infinitivo — личная необходимость; hay que + infinitivo — общее правило. Deber выражает обязанность или совет; poder — возможность. Не смешивайте hay que с изменяемым tener. Отрицание меняет смысл: no tienes que — не обязан, no puedes — не можешь или нельзя по контексту."
+      },
+      "id": "practice-141-es-a2-g13-q358c3da5-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g13-q358c3da5",
+        "correct": "option-0",
+        "feedback": "Tener que + infinitivo — личная необходимость; hay que + infinitivo — общее правило. Deber выражает обязанность или совет; poder — возможность. Не смешивайте hay que с изменяемым tener. Отрицание меняет смысл: no tienes que — не обязан, no puedes — не можешь или нельзя по контексту.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g13-q358c3da5"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "Hay esperar",
+          "target": "practice-141-es-a2-g13-q358c3da5-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Hay que esperar",
+          "target": "u141-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "Tenemos esperar",
+          "target": "practice-141-es-a2-g13-q358c3da5-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-141",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Видаля письменное подтверждение, что он принесёт документ и подтверждение оплаты для регистрации.",
+      "resourceId": "setting-141",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-141",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g13",
+        "kind": "grammar",
+        "title": "Tener que/hay que/poder/deber: необходимость",
+        "meaning": "Tener que + infinitivo — личная необходимость; hay que + infinitivo — общее правило. Deber выражает обязанность или совет; poder — возможность. Не смешивайте hay que с изменяемым tener. Отрицание меняет смысл: no tienes que — не обязан, no puedes — не можешь или нельзя по контексту.",
+        "example": "Tenemos que comprobar la hora."
+      },
+      {
+        "key": "es.a2.v37.01",
+        "kind": "word",
+        "title": "el ciudadano / la ciudadana",
+        "meaning": "гражданин / гражданка",
+        "example": "Claro, claro. Pero soy un ciudadano que cumple; solo pido un poco de flexibilidad."
+      },
+      {
+        "key": "es.a2.v37.02",
+        "kind": "word",
+        "title": "el habitante",
+        "meaning": "житель",
+        "example": "Además, cada habitante de este municipio tiene los mismos derechos aquí."
+      },
+      {
+        "key": "es.a2.v37.03",
+        "kind": "word",
+        "title": "el municipio",
+        "meaning": "муниципалитет",
+        "example": "Además, cada habitante de este municipio tiene los mismos derechos aquí."
+      },
+      {
+        "key": "es.a2.v37.04",
+        "kind": "word",
+        "title": "el alcalde / la alcaldesa",
+        "meaning": "мэр",
+        "example": "Su ayuda es útil, pero el alcalde no firma excepciones por teléfono."
+      },
+      {
+        "key": "es.a2.v37.05",
+        "kind": "word",
+        "title": "el gobierno",
+        "meaning": "правительство",
+        "example": "Y el gobierno local tampoco. El proceso es el mismo para todos."
+      },
+      {
+        "key": "es.a2.v37.06",
+        "kind": "word",
+        "title": "el país de residencia",
+        "meaning": "страна проживания",
+        "example": "¿Y mi país de residencia? Allí estas cosas son más rápidas."
+      },
+      {
+        "key": "es.a2.v37.07",
+        "kind": "word",
+        "title": "la comunidad",
+        "meaning": "сообщество",
+        "example": "Aquí no estamos en su país de residencia. Estamos en esta comunidad."
+      },
+      {
+        "key": "es.a2.v37.08",
+        "kind": "word",
+        "title": "la asociación de vecinos",
+        "meaning": "объединение соседей",
+        "example": "La asociación de vecinos también sigue este proceso. Nadie hace excepciones."
+      },
+      {
+        "key": "es.a2.v37.09",
+        "kind": "word",
+        "title": "el servicio público",
+        "meaning": "общественная услуга",
+        "example": "No discuto los derechos. Solo pensé que, como financiero, podía ayudar con el servicio público."
+      },
+      {
+        "key": "es.a2.g13-q358c3da5",
+        "kind": "grammar",
+        "title": "Tener que/hay que/poder/deber: необходимость",
+        "meaning": "Tener que + infinitivo — личная необходимость; hay que + infinitivo — общее правило. Deber выражает обязанность или совет; poder — возможность. Не смешивайте hay que с изменяемым tener. Отрицание меняет смысл: no tienes que — не обязан, no puedes — не можешь или нельзя по контексту.",
+        "example": "Tenemos que comprobar la hora."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-141",
+    "openings": [
+      "Hola, Nikita. Para el registro, ¿puede escribir aquí que trae su documento y la prueba de pago esta tarde?",
+      "Hola, Nikita. Para el registro, ¿puede escribir aquí que trae su documento y la prueba de pago esta tarde?"
+    ],
+    "contact": "vidal",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Правила для всех. Запись: Mismo proceso para todos. Подтверждённый ответ: Нужны документы и учёт прав сторон, а не одна финансовая претензия.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Видаля письменное подтверждение, что он принесёт документ и подтверждение оплаты для регистрации.",
+    "reply": "Gracias. Con esto empezamos el registro.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "es.a2.choice-112",
+      "es.a2.choice-113",
+      "es.a2.choice-114",
+      "es.a2.choice-115",
+      "es.a2.choice-116",
+      "es.a2.choice-117",
+      "es.a2.choice-118",
+      "es.a2.choice-119",
+      "es.a2.choice-120",
+      "es.a2.choice-121",
+      "es.a2.choice-122",
+      "es.a2.choice-123",
+      "es.a2.choice-124",
+      "es.a2.choice-125",
+      "es.a2.choice-126",
+      "es.a2.choice-127",
+      "es.a2.choice-128",
+      "es.a2.choice-129",
+      "es.a2.choice-130",
+      "es.a2.choice-131",
+      "es.a2.choice-132",
+      "es.a2.choice-133",
+      "es.a2.choice-134",
+      "es.a2.choice-135",
+      "es.a2.choice-136",
+      "es.a2.choice-137",
+      "es.a2.choice-138",
+      "es.a2.choice-139",
+      "es.a2.choice-140",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-141",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v37.01",
+        "prompt": "Claro, claro. Pero soy un ____ que cumple; solo pido un poco de flexibilidad.",
+        "answer": "ciudadano",
+        "wrong": [
+          "habitante",
+          "municipio"
+        ],
+        "feedback": "гражданин / гражданка",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.02",
+        "prompt": "Además, cada ____ de este municipio tiene los mismos derechos aquí.",
+        "answer": "habitante",
+        "wrong": [
+          "municipio",
+          "ciudadano"
+        ],
+        "feedback": "житель",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.03",
+        "prompt": "Además, cada habitante de este ____ tiene los mismos derechos aquí.",
+        "answer": "municipio",
+        "wrong": [
+          "ciudadano",
+          "habitante"
+        ],
+        "feedback": "муниципалитет",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.09",
+        "prompt": "No discuto los derechos. Solo pensé que, como financiero, podía ayudar con el ____.",
+        "answer": "servicio público",
+        "wrong": [
+          "habitante",
+          "ciudadano"
+        ],
+        "feedback": "общественная услуга",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.04",
+        "prompt": "Su ayuda es útil, pero el ____ no firma excepciones por teléfono.",
+        "answer": "alcalde",
+        "wrong": [
+          "habitante",
+          "ciudadano"
+        ],
+        "feedback": "мэр",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.05",
+        "prompt": "Y el ____ local tampoco. El proceso es el mismo para todos.",
+        "answer": "gobierno",
+        "wrong": [
+          "habitante",
+          "ciudadano"
+        ],
+        "feedback": "правительство",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.06",
+        "prompt": "¿Y mi ____? Allí estas cosas son más rápidas.",
+        "answer": "país de residencia",
+        "wrong": [
+          "habitante",
+          "ciudadano"
+        ],
+        "feedback": "страна проживания",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.07",
+        "prompt": "Aquí no estamos en su país de residencia. Estamos en esta ____.",
+        "answer": "comunidad",
+        "wrong": [
+          "habitante",
+          "ciudadano"
+        ],
+        "feedback": "сообщество",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v37.08",
+        "prompt": "La ____ también sigue este proceso. Nadie hace excepciones.",
+        "answer": "asociación de vecinos",
+        "wrong": [
+          "ciudadano",
+          "habitante"
+        ],
+        "feedback": "объединение соседей",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g13-q358c3da5",
+        "prompt": "Общее правило\n____",
+        "answer": "Hay que esperar",
+        "wrong": [
+          "Hay esperar",
+          "Tenemos esperar"
+        ],
+        "feedback": "Tener que + infinitivo — личная необходимость; hay que + infinitivo — общее правило. Deber выражает обязанность или совет; poder — возможность. Не смешивайте hay que с изменяемым tener. Отрицание меняет смысл: no tienes que — не обязан, no puedes — не можешь или нельзя по контексту.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 110 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g13",
+        "title": "Tener que, hay que, deber и poder: личная необходимость, общее правило, обязанность и возможность",
+        "overview": "Четыре конструкции покрывают разные типы необходимости. Tener que + infinitivo — личная обязанность конкретного лица (я, ты, мы). Hay que + infinitivo — безличное общее правило, у которого нет подлежащего. Deber + infinitivo — обязанность или моральный совет, часто с оттенком «следует». Poder + infinitivo — физическая или разрешённая возможность. Отрицание меняет смысл: no tener que — «не обязан», no deber — «не следует», no poder — «не можешь / нельзя».",
+        "sections": [
+          {
+            "title": "Значение и контраст: кто именно должен и насколько это обязательно",
+            "paragraphs": [
+              "Tener que всегда привязано к конкретному подлежащему и спрягается: tengo que, tienes que, tiene que, tenemos que, tenéis que, tienen que. Это личная необходимость, часто внешняя: обстоятельства, расписание, договорённость.",
+              "Hay que — застывшая безличная форма: подлежащего нет, глагол не меняется. Она выражает общее правило, инструкцию для всех, норму. Сравните: Tenemos que esperar aquí (нам, конкретной группе, надо ждать здесь) и Hay que esperar aquí (здесь положено ждать, правило для всех).",
+              "Deber + infinitivo выражает обязанность или совет, нередко морального характера: Debes descansar. В разговорной речи совет мягче передаётся через deberías (condicional), но на A2 достаточно базовой формы debes/debe.",
+              "Poder + infinitivo — возможность или разрешение: Puedes sentarte (можешь сесть). В отрицании no puedes часто означает «нельзя» по контексту: No puedes entrar aquí sin permiso."
+            ],
+            "examples": [
+              {
+                "en": "Tenemos que comprobar la hora antes de salir.",
+                "ru": "Нам нужно проверить время перед выходом.",
+                "explanation": "Личная необходимость конкретной группы (nosotros), поэтому tener que, а не hay que."
+              },
+              {
+                "en": "Hay que esperar en la sala.",
+                "ru": "Нужно ждать в зале.",
+                "explanation": "Общее правило для всех посетителей; hay que неизменяемо."
+              },
+              {
+                "en": "Debes firmar aquí, es obligatorio.",
+                "ru": "Ты должен расписаться здесь, это обязательно.",
+                "explanation": "Deber выражает обязанность по правилам."
+              },
+              {
+                "en": "Puedes sentarte donde quieras.",
+                "ru": "Можешь сесть где хочешь.",
+                "explanation": "Poder даёт разрешение."
+              },
+              {
+                "en": "No tienes que traer nada; ya está todo.",
+                "ru": "Тебе не нужно ничего приносить, всё уже есть.",
+                "explanation": "No tener que = не обязан, а не запрещено."
+              },
+              {
+                "en": "No puedes aparcar delante de la puerta.",
+                "ru": "Нельзя парковаться перед дверью.",
+                "explanation": "No poder здесь читается как запрет по контексту."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Конструкция",
+                "Подлежащее",
+                "Значение",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "tener que + inf.",
+                  "изменяется по лицам",
+                  "личная необходимость",
+                  "Tienes que llamar."
+                ],
+                [
+                  "hay que + inf.",
+                  "нет подлежащего",
+                  "общее правило",
+                  "Hay que llamar."
+                ],
+                [
+                  "deber + inf.",
+                  "изменяется по лицам",
+                  "обязанность/совет",
+                  "Debes llamar."
+                ],
+                [
+                  "poder + inf.",
+                  "изменяется по лицам",
+                  "возможность/разрешение",
+                  "Puedes llamar."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Точное образование: спряжение и отрицание",
+            "paragraphs": [
+              "Спрягается только вспомогательный глагол, смысловой остаётся инфинитивом. Полные парадигмы настоящего времени приведены в таблице; обратите внимание, что vosotros и ustedes различаются формой.",
+              "Отрицание ставится перед спрягаемым глаголом: no tengo que, no hay que, no debo, no puedo. Вопрос образуется интонацией или порядком слов: ¿Tienes que salir ya? ¿Hay que reservar? ¿Puedo entrar?",
+              "Обратите внимание на разницу no tener que (не обязан) и no deber (не следует). No tienes que venir означает «можешь не приходить», а No debes venir — «тебе не следует приходить»."
+            ],
+            "examples": [
+              {
+                "en": "¿Hay que reservar mesa?",
+                "ru": "Нужно бронировать столик?",
+                "explanation": "Вопрос с hay que: форма не меняется, вопрос — интонацией."
+              },
+              {
+                "en": "No hay que gritar en la biblioteca.",
+                "ru": "В библиотеке нельзя кричать.",
+                "explanation": "Отрицание перед hay que даёт общий запрет."
+              },
+              {
+                "en": "¿Puedo usar tu bolígrafo?",
+                "ru": "Можно взять твою ручку?",
+                "explanation": "Poder в вопросе просит разрешения."
+              },
+              {
+                "en": "No debes preocuparte tanto.",
+                "ru": "Тебе не следует так волноваться.",
+                "explanation": "No deber — мягкий совет не делать чего-то."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Лицо",
+                "tener que",
+                "deber",
+                "poder"
+              ],
+              "rows": [
+                [
+                  "yo",
+                  "tengo que",
+                  "debo",
+                  "puedo"
+                ],
+                [
+                  "tú",
+                  "tienes que",
+                  "debes",
+                  "puedes"
+                ],
+                [
+                  "él/ella/usted",
+                  "tiene que",
+                  "debe",
+                  "puede"
+                ],
+                [
+                  "nosotros/as",
+                  "tenemos que",
+                  "debemos",
+                  "podemos"
+                ],
+                [
+                  "vosotros/as",
+                  "tenéis que",
+                  "debéis",
+                  "podéis"
+                ],
+                [
+                  "ellos/ellas/ustedes",
+                  "tienen que",
+                  "deben",
+                  "pueden"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Ограничения и исключения",
+            "paragraphs": [
+              "Hay que не спрягается и не имеет подлежащего. Нельзя сказать Tenemos hay que или Hay que nosotros esperar. Если нужен субъект, переходите на tener que.",
+              "После всех четырёх конструкций идёт инфинитив, а не спрягаемая форма: hay que esperar, а не hay que esperamos. Это частая ошибка на A2.",
+              "Deber в значении «быть должным кому-то деньги» управляет существительным (Debo diez euros), но в значении обязанности за ним следует инфинитив.",
+              "Poder с отрицанием неоднозначно: No puedo ir может значить «не могу» (нет времени) или «мне нельзя» (запрещено). Смысл определяется контекстом, а не формой."
+            ],
+            "examples": [
+              {
+                "en": "Hay que rellenar este formulario.",
+                "ru": "Нужно заполнить этот бланк.",
+                "explanation": "После hay que — инфинитив rellenar, не rellenamos."
+              },
+              {
+                "en": "Tenemos que rellenar este formulario.",
+                "ru": "Нам нужно заполнить этот бланк.",
+                "explanation": "С подлежащим nosotros используется tener que."
+              },
+              {
+                "en": "No puedo salir esta noche: trabajo.",
+                "ru": "Я не могу выйти сегодня вечером, я работаю.",
+                "explanation": "No poder = нет возможности."
+              },
+              {
+                "en": "No puedes salir por esa puerta.",
+                "ru": "Тебе нельзя выходить через эту дверь.",
+                "explanation": "No poder = запрет по контексту."
+              }
+            ]
+          },
+          {
+            "title": "Контексты уровня A2: расписание, правила, советы",
+            "paragraphs": [
+              "В повседневной речи tener que чаще всего описывает личные планы и обязанности: Tengo que ir al banco. Hay que появляется в инструкциях, объявлениях, правилах: Hay que apagar el móvil. Deber звучит в советах врача, преподавателя, друга: Debes beber más agua. Poder — в просьбах о разрешении и описании возможностей: ¿Puedo abrir la ventana?",
+              "В Испании и Латинской Америке эти конструкции одинаковы по форме; различается лишь частотность. В разговорной речи совет часто смягчают через deberías, но базовая форма debes понятна везде."
+            ],
+            "examples": [
+              {
+                "en": "Tengo que enviar el correo antes de las cinco.",
+                "ru": "Мне нужно отправить письмо до пяти.",
+                "explanation": "Личный дедлайн — tener que."
+              },
+              {
+                "en": "Hay que apagar el móvil en clase.",
+                "ru": "На уроке нужно выключать телефон.",
+                "explanation": "Правило для всех — hay que."
+              },
+              {
+                "en": "Debes beber más agua.",
+                "ru": "Тебе следует пить больше воды.",
+                "explanation": "Совет — deber."
+              },
+              {
+                "en": "¿Puedo abrir la ventana?",
+                "ru": "Можно открыть окно?",
+                "explanation": "Просьба о разрешении — poder."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Hay esperar aquí.",
+            "right": "Hay que esperar aquí.",
+            "explanation": "После hay обязательно ставится que перед инфинитивом; hay esperar — неверно."
+          },
+          {
+            "wrong": "Tenemos hay que comprobar la hora.",
+            "right": "Tenemos que comprobar la hora.",
+            "explanation": "Hay que не сочетается с подлежащим. Если есть субъект, используется tener que."
+          },
+          {
+            "wrong": "Hay que esperamos.",
+            "right": "Hay que esperar.",
+            "explanation": "После hay que идёт инфинитив, а не спрягаемая форма."
+          }
+        ],
+        "recap": [
+          "Tener que + inf. — личная необходимость, спрягается по лицам.",
+          "Hay que + inf. — общее правило, без подлежащего, не спрягается.",
+          "Deber + inf. — обязанность или совет; no deber — «не следует».",
+          "Poder + inf. — возможность или разрешение; no poder часто «нельзя».",
+          "После всех конструкций — инфинитив, отрицание перед вспомогательным глаголом."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Hola, Nikita. Para el registro, ¿puede escribir aquí que trae su documento y la prueba de pago esta tarde?",
+        "translation": "Здравствуйте, Никита. Для регистрации, можете написать здесь, что принесёте свой документ и подтверждение оплаты сегодня днём?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-110-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Видаля письменное подтверждение, что он принесёт документ и подтверждение оплаты для регистрации.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, claro. Escribo: traigo mi documento y la prueba de pago esta tarde.",
+              "translation": "Да, конечно. Пишу: принесу свой документ и подтверждение оплаты сегодня днём.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Gracias. Con esto empezamos el registro.",
+                  "translation": "Спасибо. С этого начнём регистрацию."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "De acuerdo. Pongo por escrito que traigo los documentos esta tarde.",
+              "translation": "Хорошо. Записываю, что принесу документы сегодня днём.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto. Así queda claro para el registro.",
+                  "translation": "Отлично. Так будет ясно для регистрации."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, hasta luego.",
+              "translation": "Спасибо, до встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, hasta luego.",
+                  "translation": "Спасибо, до встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Здравствуйте, Никита. Для регистрации, можете написать здесь, что принесёте свой документ и подтверждение оплаты сегодня днём?",
+        "Здравствуйте, Никита. Для регистрации, можете написать здесь, что принесёте свой документ и подтверждение оплаты сегодня днём?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, claro. Escribo: traigo mi documento y la prueba de pago esta tarde.",
+          "translation": "Да, конечно. Пишу: принесу свой документ и подтверждение оплаты сегодня днём."
+        },
+        {
+          "text": "De acuerdo. Pongo por escrito que traigo los documentos esta tarde.",
+          "translation": "Хорошо. Записываю, что принесу документы сегодня днём."
+        }
+      ],
+      "patterns": [
+        "Sí, claro. Escribo: traigo mi documento y la prueba de pago esta tarde.",
+        "De acuerdo. Pongo por escrito que traigo los documentos esta tarde.",
+        "Buenos días. Puedo llevarme esa pieza hoy mismo, ¿verdad?",
+        "Buenos días. Hay que registrarla primero; sin eso no sale de aquí.",
+        "Entiendo, pero yo pagué la salida. El recibo está aquí.",
+        "Todos tenemos que seguir el mismo proceso. No es por usted.",
+        "Claro, claro. Pero soy un ciudadano que cumple; solo pido un poco de flexibilidad.",
+        "La flexibilidad no cambia el registro. Primero se anota la pieza, luego se habla de la entrega.",
+        "Además, cada habitante de este municipio tiene los mismos derechos aquí.",
+        "No discuto los derechos. Solo pensé que, como financiero, podía ayudar con el servicio público.",
+        "Su ayuda es útil, pero el alcalde no firma excepciones por teléfono.",
+        "Y el gobierno local tampoco. El proceso es el mismo para todos.",
+        "¿Y mi país de residencia? Allí estas cosas son más rápidas.",
+        "Aquí no estamos en su país de residencia. Estamos en esta comunidad.",
+        "La asociación de vecinos también sigue este proceso. Nadie hace excepciones.",
+        "Está bien. Entonces, ¿qué documentos necesito para el registro?",
+        "Su documento y la prueba de pago. Con eso empezamos.",
+        "Los traigo esta tarde. Gracias por la explicación."
+      ]
+    }
+  }
+}

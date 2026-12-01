@@ -3,6 +3,48 @@ import { GeminiSpeechProvider, pcmWave } from './gemini-speech';
 
 afterEach(() => vi.unstubAllGlobals());
 describe('Gemini speech', () => {
+  it('distinguishes content filtering from payment and authentication failures',async()=>{
+    vi.stubGlobal('fetch',vi.fn().mockResolvedValue(new Response(JSON.stringify({error:{message:'Input blocked: The prompt contains sensitive words.'}}),{status:400})));
+    await expect(new GeminiSpeechProvider('local-test-secret','gemini-3.8-flash-tts').synthesize({text:'A harmless classroom line.',voice:'autonoe',language:'en-US'})).rejects.toMatchObject({code:'TTS_CONTENT_BLOCKED'});
+  });
+  it.each([
+    ['German (Germany)', 'de-de-storyteller-6', 'Guten Abend.'],
+    ['Spanish (Spain)', 'es-es-commercial-3', 'Buenas tardes.'],
+  ])(
+    'keeps the native %s voice and verbatim transcript outside the style instructions',
+    async (language, voice, text) => {
+      const wav = pcmWave(Uint8Array.from([0, 0, 1, 0]), 24000);
+      const fetch = vi
+        .fn()
+        .mockResolvedValue(
+          new Response(
+            JSON.stringify({
+              status: 'completed',
+              steps: [
+                {
+                  content: [
+                    { type: 'audio', mime_type: 'audio/wav', data: wav.toString('base64') },
+                  ],
+                },
+              ],
+            }),
+          ),
+        );
+      vi.stubGlobal('fetch', fetch);
+      await new GeminiSpeechProvider('local-test-secret', 'gemini-3.8-flash-tts').synthesize({
+        text,
+        voice,
+        language,
+        direction: 'Slow and clear for A1',
+      });
+      const body = JSON.parse(fetch.mock.calls[0]![1].body);
+      expect(body.input[0].content[0].text).toBe(text);
+      expect(body.input[0].content[0].annotations[0].style).toContain(language);
+      expect(body.input[0].content[0].annotations[0].style).not.toContain('English');
+      expect(body.input[0].content[0].annotations[0].style).not.toContain('A2');
+      expect(body.generation_config.speech_config[0].voice).toBe(voice);
+    },
+  );
   it('accepts PCM parameters with spaces and an explicit mono channel', async () => {
     vi.stubGlobal(
       'fetch',
@@ -157,5 +199,11 @@ describe('Gemini speech', () => {
       message: 'TTS_QUOTA',
     });
     await expect(provider.synthesize(line)).rejects.toThrow('TTS_INVALID_AUDIO');
+  });
+  it('identifies a location refusal without leaking the provider payload',async()=>{
+    const fetch=vi.fn().mockResolvedValue(new Response(JSON.stringify({error:{message:'User location is not supported for the API use.'}}),{status:400}));
+    vi.stubGlobal('fetch',fetch);
+    await expect(new GeminiSpeechProvider('local-test-secret').synthesize({text:'Hello.',voice:'kore',language:'en-US'})).rejects.toMatchObject({code:'TTS_LOCATION_UNSUPPORTED',message:'TTS_LOCATION_UNSUPPORTED'});
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 });

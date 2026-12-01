@@ -1,0 +1,2252 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-033",
+    "version": "1.1.0",
+    "title": "Автобус на детской карте",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 33"
+  },
+  "entrySceneId": "u35-arrival",
+  "resources": [
+    {
+      "id": "r35-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-35",
+      "path": "assets/season/depot.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-owen-35",
+      "path": "assets/last-row/owen.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-fa05ebe0ce9d2fbe3dde8e4c",
+      "path": "assets/voices/en-a2-gemini/1070c56e1143aae67dc41874.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-53d5a0c0bbc602d56cbce29a",
+      "path": "assets/voices/en-a2-gemini/166ef0165c10c32ad22c4394.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-09f05a1e35ac23837afce1d8",
+      "path": "assets/voices/en-a2-gemini/7db38765155ac76d47a42895.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v16.15",
+      "description": "seat belt"
+    },
+    {
+      "id": "v16.16",
+      "description": "helmet"
+    },
+    {
+      "id": "v16.17",
+      "description": "cycle lane"
+    },
+    {
+      "id": "v16.18",
+      "description": "cyclist"
+    },
+    {
+      "id": "v16.19",
+      "description": "speed"
+    },
+    {
+      "id": "v16.20",
+      "description": "accident"
+    },
+    {
+      "id": "v16.21",
+      "description": "danger"
+    },
+    {
+      "id": "v16.22",
+      "description": "safe"
+    },
+    {
+      "id": "v16.23",
+      "description": "dangerous"
+    },
+    {
+      "id": "v16.24",
+      "description": "park"
+    },
+    {
+      "id": "v16.25",
+      "description": "hire / rent"
+    },
+    {
+      "id": "v16.26",
+      "description": "break down"
+    },
+    {
+      "id": "v16.27",
+      "description": "run out of gas"
+    },
+    {
+      "id": "v16.28",
+      "description": "give somebody a lift"
+    },
+    {
+      "id": "g18",
+      "description": "As … as — сравнение равенства"
+    },
+    {
+      "id": "g18-q8f1b0874",
+      "description": "As … as — сравнение равенства"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u35-arrival",
+      "text": "Ветеранский билет Ильи зажат в старом щитке. Сзади написано SCHOOL. Оуэн двигает фишку автобуса по детской карте, которую Дот нарисовала на рождественской коробке.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-35",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u35-next",
+          "label": "Дальше",
+          "target": "u35-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u35-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-35",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u35-choose-a",
+          "label": "Move the bus to the school.",
+          "target": "u35-response-0-0",
+          "setFlags": {
+            "e35d.a": true,
+            "known.e35d.a": true
+          },
+          "journalEntry": "The school was on the driver's side.",
+          "translation": "Отвези автобус в школу."
+        },
+        {
+          "id": "u35-choose-b",
+          "label": "Move the bus back empty.",
+          "target": "u35-response-1-0",
+          "setFlags": {
+            "e35d.a": false,
+            "known.e35d.a": true
+          },
+          "journalEntry": "An empty bus makes a different sound.",
+          "translation": "Возвращай автобус пустым."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u35-document-intro",
+      "text": "Read the driver card as you move the bus on Dot's map.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-35",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u35-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-35",
+      "voiceId": "voice-fa05ebe0ce9d2fbe3dde8e4c"
+    },
+    {
+      "id": "u35-response-0-0",
+      "text": "It must turn before the bridge. Now it fits.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-35",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u35-next",
+          "label": "Дальше",
+          "target": "u35-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-35",
+      "voiceId": "voice-53d5a0c0bbc602d56cbce29a"
+    },
+    {
+      "id": "u35-response-1-0",
+      "text": "Listen. Those loose seats make all the noise.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-35",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u35-next",
+          "label": "Дальше",
+          "target": "u35-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-35",
+      "voiceId": "voice-09f05a1e35ac23837afce1d8"
+    },
+    {
+      "id": "u35-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Seat belt on. I will move us only as far as the gate.",
+      "resourceId": "background-35",
+      "marks": [
+        {
+          "text": "Seat belt",
+          "note": "v16.15"
+        }
+      ],
+      "introduces": [
+        "v16.15",
+        "v16.15"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u35-line-1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35"
+    },
+    {
+      "id": "u35-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I can hold the map. That hill has a face.",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u35-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u35-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Dot drew it. The cycle lane was her idea too. No cyclist could fit beside a bus there.",
+      "resourceId": "background-35",
+      "marks": [
+        {
+          "text": "cycle lane",
+          "note": "v16.17"
+        },
+        {
+          "text": "cyclist",
+          "note": "v16.18"
+        }
+      ],
+      "introduces": [
+        "v16.17",
+        "v16.17",
+        "v16.18",
+        "v16.18"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u35-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35"
+    },
+    {
+      "id": "u35-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Even with a helmet, that sounds dangerous.",
+      "resourceId": "background-35",
+      "marks": [
+        {
+          "text": "helmet",
+          "note": "v16.16"
+        },
+        {
+          "text": "dangerous",
+          "note": "v16.23"
+        }
+      ],
+      "introduces": [
+        "v16.16",
+        "v16.16",
+        "v16.23",
+        "v16.23"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u35-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u35-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "The real danger was the lower bend. A full bus was not as easy to turn as an empty one.",
+      "resourceId": "background-35",
+      "marks": [
+        {
+          "text": "danger",
+          "note": "v16.21"
+        },
+        {
+          "text": "not as easy to turn as an empty one",
+          "note": "g18"
+        }
+      ],
+      "introduces": [
+        "v16.21",
+        "v16.21",
+        "g18",
+        "g18-q8f1b0874"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u35-expanded-main-5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35"
+    },
+    {
+      "id": "u35-expanded-main-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Could speed make the difference? Or an accident?",
+      "resourceId": "background-35",
+      "marks": [
+        {
+          "text": "speed",
+          "note": "v16.19"
+        },
+        {
+          "text": "accident",
+          "note": "v16.20"
+        }
+      ],
+      "introduces": [
+        "v16.19",
+        "v16.19",
+        "v16.20",
+        "v16.20"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u35-expanded-main-6",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u35-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Not a safe guess. We know the steps came back clean. We do not know the order yet.",
+      "resourceId": "background-35",
+      "marks": [
+        {
+          "text": "safe",
+          "note": "v16.22"
+        }
+      ],
+      "introduces": [
+        "v16.22",
+        "v16.22"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u35-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35"
+    },
+    {
+      "id": "u35-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Where could they park? Could they hire another vehicle?",
+      "resourceId": "background-35",
+      "marks": [
+        {
+          "text": "park",
+          "note": "v16.24"
+        },
+        {
+          "text": "hire",
+          "note": "v16.25"
+        }
+      ],
+      "introduces": [
+        "v16.24",
+        "v16.24",
+        "v16.25",
+        "v16.25"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u35-expanded-main-8",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u35-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "No second bus that night. This one did not break down or run out of gas.",
+      "resourceId": "background-35",
+      "marks": [
+        {
+          "text": "break down",
+          "note": "v16.26"
+        },
+        {
+          "text": "run out of gas",
+          "note": "v16.27"
+        }
+      ],
+      "introduces": [
+        "v16.26",
+        "v16.26",
+        "v16.27",
+        "v16.27"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u35-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35"
+    },
+    {
+      "id": "u35-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Give somebody a lift—move someone else while those people waited.",
+      "resourceId": "background-35",
+      "marks": [
+        {
+          "text": "Give somebody a lift",
+          "note": "v16.28"
+        }
+      ],
+      "introduces": [
+        "v16.28",
+        "v16.28"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u35-expanded-main-10",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u35-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Perhaps. Somebody needed that bus somewhere else. We need to find who.",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-35-main-v16-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35"
+    },
+    {
+      "id": "practice-35-main-v16-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ on. I will move us only as far as the gate.",
+      "speakerId": "owen",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «ремень безопасности». Ищите подходящую форму.",
+      "support": {
+        "model": "Seat belt on. I will move us only as far as the gate.",
+        "translation": "Пристегни ремень. Подвезу только до ворот.",
+        "explanation": "Восстановите выражение «ремень безопасности» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v16.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «ремень безопасности» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "Seat belt",
+          "target": "practice-35-main-v16-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "helmet",
+          "target": "practice-35-main-v16-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "cycle lane",
+          "target": "practice-35-main-v16-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35"
+    },
+    {
+      "id": "practice-35-main-v16-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In a car, you put on a ____ before you start the engine.",
+      "speakerId": "owen",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.15"
+      ],
+      "caption": "Учебная ситуация. Инструктаж перед поездкой на машине: что нужно надеть перед началом движения.",
+      "exercise": {
+        "skill": "v16.15",
+        "correct": "pick-6fbdcf8f742a",
+        "feedback": "В машине перед поездкой пристёгивают ремень безопасности — Seat belt. Шлем надевают на голову, а велосипедная дорожка — это часть дороги, а не предмет, который надевают.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6fbdcf8f742a",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0f599157650b",
+          "label": "cycle lane",
+          "target": "practice-35-main-v16-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0ed9e1248fcb",
+          "label": "helmet",
+          "target": "practice-35-main-v16-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35",
+      "practice": {
+        "hint": "Предмет, который пристёгивают в машине для безопасности.",
+        "solution": {
+          "text": "In a car, you put on a seat belt before you start the engine.",
+          "translation": "В машине перед запуском двигателя надевают ремень безопасности.",
+          "explanation": "В машине перед поездкой пристёгивают ремень безопасности — Seat belt. Шлем надевают на голову, а велосипедная дорожка — это часть дороги, а не предмет, который надевают."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-v16-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Even with a ____, that sounds dangerous.",
+      "speakerId": "lev",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «шлем». Ищите подходящую форму.",
+      "support": {
+        "model": "Even with a helmet, that sounds dangerous.",
+        "translation": "Даже в шлеме звучит опасно.",
+        "explanation": "Восстановите выражение «шлем» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v16.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «шлем» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "cycle lane",
+          "target": "practice-35-main-v16-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "helmet",
+          "target": "practice-35-main-v16-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "Seat belt",
+          "target": "practice-35-main-v16-16-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-35-main-v16-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "When you ride your bicycle, wear a ____ on your head.",
+      "speakerId": "lev",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.16"
+      ],
+      "caption": "Учебная ситуация. Совет о безопасности во время езды на велосипеде.",
+      "exercise": {
+        "skill": "v16.16",
+        "correct": "pick-a71901abff80",
+        "feedback": "На голову при езде на велосипеде надевают шлем — helmet. Ремень безопасности крепят в машине, а велосипедная дорожка — это часть дороги.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a53984ebc824",
+          "label": "cycle lane",
+          "target": "practice-35-main-v16-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a71901abff80",
+          "label": "helmet",
+          "target": "practice-35-main-v16-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ce426cce0ec2",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Защитный предмет, который надевают на голову.",
+        "solution": {
+          "text": "When you ride your bicycle, wear a helmet on your head.",
+          "translation": "Когда ты едешь на велосипеде, надевай шлем на голову.",
+          "explanation": "На голову при езде на велосипеде надевают шлем — helmet. Ремень безопасности крепят в машине, а велосипедная дорожка — это часть дороги."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-v16-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "On this road, bicycles have their own ____, so cars must stay in the other part.",
+      "speakerId": "owen",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.17"
+      ],
+      "caption": "Учебная ситуация. Описание дороги, где для велосипедов выделили отдельную полосу.",
+      "exercise": {
+        "skill": "v16.17",
+        "correct": "pick-dca486b6ecf5",
+        "feedback": "Велосипедная дорожка — это cycle lane, отдельная часть дороги для велосипедов. Ремень безопасности и шлем — предметы, а не часть дороги.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-dca486b6ecf5",
+          "label": "cycle lane",
+          "target": "practice-35-main-v16-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5ba2e092822b",
+          "label": "helmet",
+          "target": "practice-35-main-v16-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-403b69caee12",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35",
+      "practice": {
+        "hint": "Отдельная полоса на дороге для велосипедов.",
+        "solution": {
+          "text": "On this road, bicycles have their own cycle lane, so cars must stay in the other part.",
+          "translation": "На этой дороге у велосипедов есть своя велосипедная дорожка, поэтому машины должны оставаться в другой части.",
+          "explanation": "Велосипедная дорожка — это cycle lane, отдельная часть дороги для велосипедов. Ремень безопасности и шлем — предметы, а не часть дороги."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-v16-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "A ____ must stay in the cycle lane and not ride on the pavement.",
+      "speakerId": "owen",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.18"
+      ],
+      "caption": "Учебная ситуация. Правило для тех, кто едет на велосипеде по городу.",
+      "exercise": {
+        "skill": "v16.18",
+        "correct": "pick-b53253e84cd3",
+        "feedback": "Тот, кто едет на велосипеде, — это cyclist. Ремень безопасности и шлем — предметы, а не человек.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-896066241c6c",
+          "label": "helmet",
+          "target": "practice-35-main-v16-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b53253e84cd3",
+          "label": "cyclist",
+          "target": "practice-35-main-v16-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2f8508aff795",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35",
+      "practice": {
+        "hint": "Человек, который едет на велосипеде.",
+        "solution": {
+          "text": "A cyclist must stay in the cycle lane and not ride on the pavement.",
+          "translation": "Велосипедист должен оставаться на велосипедной дорожке и не ездить по тротуару.",
+          "explanation": "Тот, кто едет на велосипеде, — это cyclist. Ремень безопасности и шлем — предметы, а не человек."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-v16-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "On the road near the school, the bus driver must watch his ____ carefully.",
+      "speakerId": "lev",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.19"
+      ],
+      "caption": "Учебная ситуация. Водитель автобуса едет мимо школы и должен внимательно следить за тем, как быстро он едет.",
+      "exercise": {
+        "skill": "v16.19",
+        "correct": "pick-8969181fdf96",
+        "feedback": "«Следить за скоростью» — watch his speed: речь о том, как быстро едет автобус. Шлем и ремень безопасности — предметы, за ними так не следят в этом контексте.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8969181fdf96",
+          "label": "speed",
+          "target": "practice-35-main-v16-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-deba6d9652f1",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a32bf05f3abd",
+          "label": "helmet",
+          "target": "practice-35-main-v16-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "То, насколько быстро движется транспорт.",
+        "solution": {
+          "text": "On the road near the school, the bus driver must watch his speed carefully.",
+          "translation": "На дороге возле школы водитель автобуса должен внимательно следить за своей скоростью.",
+          "explanation": "«Следить за скоростью» — watch his speed: речь о том, как быстро едет автобус. Шлем и ремень безопасности — предметы, за ними так не следят в этом контексте."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-v16-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "There was a small ____ on the road, but nobody was hurt.",
+      "speakerId": "lev",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.20"
+      ],
+      "caption": "Учебная ситуация. Учебное сообщение о дорожном происшествии без пострадавших",
+      "exercise": {
+        "skill": "v16.20",
+        "correct": "pick-e5f8f84c8297",
+        "feedback": "Происшествие на дороге — это accident. Ремень и шлем — предметы, а не событие.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e5f8f84c8297",
+          "label": "accident",
+          "target": "practice-35-main-v16-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-09cba8ac9373",
+          "label": "helmet",
+          "target": "practice-35-main-v16-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-21d4f43996b7",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Происшествие на дороге, часто с машинами.",
+        "solution": {
+          "text": "There was a small accident on the road, but nobody was hurt.",
+          "translation": "На дороге произошла небольшая авария, но никто не пострадал.",
+          "explanation": "Происшествие на дороге — это accident. Ремень и шлем — предметы, а не событие."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-v16-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The sign near the river says that swimming here is a real ____.",
+      "speakerId": "owen",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.21"
+      ],
+      "caption": "Учебная ситуация. У реки стоит знак, предупреждающий, что купаться здесь не стоит.",
+      "exercise": {
+        "skill": "v16.21",
+        "correct": "pick-b50276ed4c8e",
+        "feedback": "Опасность — это danger. Ремень и шлем — предметы безопасности, а не сама опасность.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-dc40e1b54dde",
+          "label": "helmet",
+          "target": "practice-35-main-v16-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b50276ed4c8e",
+          "label": "danger",
+          "target": "practice-35-main-v16-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-13407f23674b",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35",
+      "practice": {
+        "hint": "Что-то, что может причинить вред.",
+        "solution": {
+          "text": "The sign near the river says that swimming here is a real danger.",
+          "translation": "Знак у реки говорит, что купаться здесь — настоящая опасность.",
+          "explanation": "Опасность — это danger. Ремень и шлем — предметы безопасности, а не сама опасность."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-v16-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This old bridge is not ____, so the bus cannot go across it.",
+      "speakerId": "owen",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.22"
+      ],
+      "caption": "Учебная ситуация. Старый мост ненадёжен, поэтому автобус по нему не поедет.",
+      "exercise": {
+        "skill": "v16.22",
+        "correct": "pick-a0be14018ec2",
+        "feedback": "Прилагательное safe означает «безопасный». Ремень безопасности и шлем — существительные, они не подходят к конструкции is not ____.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e9872d10e36a",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a0be14018ec2",
+          "label": "safe",
+          "target": "practice-35-main-v16-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-73b8231a1ff2",
+          "label": "helmet",
+          "target": "practice-35-main-v16-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35",
+      "practice": {
+        "hint": "Такой, где нет опасности.",
+        "solution": {
+          "text": "This old bridge is not safe, so the bus cannot go across it.",
+          "translation": "Этот старый мост небезопасен, поэтому автобус не может по нему проехать.",
+          "explanation": "Прилагательное safe означает «безопасный». Ремень безопасности и шлем — существительные, они не подходят к конструкции is not ____."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-v16-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "A bicycle on this busy road with many fast cars is very ____.",
+      "speakerId": "lev",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.23"
+      ],
+      "caption": "Учебная ситуация. Велосипедная езда по оживлённой дороге вызывает тревогу.",
+      "exercise": {
+        "skill": "v16.23",
+        "correct": "pick-2229a9da06b0",
+        "feedback": "Прилагательное dangerous означает «опасный». Ремень безопасности и шлем — существительные, они не подходят к конструкции is very ____.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5cd1101d04f5",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4e0d4404112a",
+          "label": "helmet",
+          "target": "practice-35-main-v16-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2229a9da06b0",
+          "label": "dangerous",
+          "target": "practice-35-main-v16-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Такой, что может привести к беде.",
+        "solution": {
+          "text": "A bicycle on this busy road with many fast cars is very dangerous.",
+          "translation": "Велосипед на этой оживлённой дороге с множеством быстрых машин очень опасен.",
+          "explanation": "Прилагательное dangerous означает «опасный». Ремень безопасности и шлем — существительные, они не подходят к конструкции is very ____."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-v16-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "You cannot ____ your car here; this space is for buses only.",
+      "speakerId": "lev",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.24"
+      ],
+      "caption": "Учебная ситуация. Водителю объясняют, что место предназначено только для автобусов.",
+      "exercise": {
+        "skill": "v16.24",
+        "correct": "pick-74e4b55514ee",
+        "feedback": "Оставлять машину на месте стоянки — park. Шлем и ремень — предметы, их нельзя «парковать».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-74e4b55514ee",
+          "label": "park",
+          "target": "practice-35-main-v16-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-43d952d38f42",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-88e9e5c6d411",
+          "label": "helmet",
+          "target": "practice-35-main-v16-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Оставлять машину на стоянке.",
+        "solution": {
+          "text": "You cannot park your car here; this space is for buses only.",
+          "translation": "Здесь нельзя парковать машину; это место только для автобусов.",
+          "explanation": "Оставлять машину на месте стоянки — park. Шлем и ремень — предметы, их нельзя «парковать»."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-v16-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "For the weekend trip, we decided to ____ a car instead of taking the train.",
+      "speakerId": "lev",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.25"
+      ],
+      "caption": "Учебная ситуация. На выходные семья хочет взять машину на время вместо поезда.",
+      "exercise": {
+        "skill": "v16.25",
+        "correct": "pick-b59694fd5a2a",
+        "feedback": "Брать машину напрокат — hire. Ремень и шлем — предметы, их не берут напрокат как машину.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-b59694fd5a2a",
+          "label": "hire",
+          "target": "practice-35-main-v16-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b819c594dd44",
+          "label": "helmet",
+          "target": "practice-35-main-v16-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7b148f2ab862",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Брать машину напрокат за деньги.",
+        "solution": {
+          "text": "For the weekend trip, we decided to hire a car instead of taking the train.",
+          "translation": "На поездку на выходные мы решили взять машину напрокат вместо поезда.",
+          "explanation": "Брать машину напрокат — hire. Ремень и шлем — предметы, их не берут напрокат как машину."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-v16-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Our old car might ____ on the way, so we should check it before the trip.",
+      "speakerId": "owen",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.26"
+      ],
+      "caption": "Учебная ситуация. Перед поездкой на старой машине её советуют проверить.",
+      "exercise": {
+        "skill": "v16.26",
+        "correct": "pick-c33491333fd7",
+        "feedback": "Сломаться в пути о машине — break down. Ремень и шлем — предметы, они не «ломаются» в этом смысле.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f3df32bb8d17",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c33491333fd7",
+          "label": "break down",
+          "target": "practice-35-main-v16-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3b702493b84d",
+          "label": "helmet",
+          "target": "practice-35-main-v16-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35",
+      "practice": {
+        "hint": "Перестать работать о машине.",
+        "solution": {
+          "text": "Our old car might break down on the way, so we should check it before the trip.",
+          "translation": "Наша старая машина может сломаться в пути, поэтому нам стоит проверить её перед поездкой.",
+          "explanation": "Сломаться в пути о машине — break down. Ремень и шлем — предметы, они не «ломаются» в этом смысле."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-v16-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We need to stop at a gas station soon, or the bus will ____.",
+      "speakerId": "owen",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.27"
+      ],
+      "caption": "Учебная ситуация. Автобусу скоро понадобится заправка, иначе он не доедет.",
+      "exercise": {
+        "skill": "v16.27",
+        "correct": "pick-050ff529937e",
+        "feedback": "Израсходовать весь бензин — run out of gas. Шлем и ремень — предметы, они не связаны с бензином.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-050ff529937e",
+          "label": "run out of gas",
+          "target": "practice-35-main-v16-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-54ef9651ef9a",
+          "label": "helmet",
+          "target": "practice-35-main-v16-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-67fa3efccd35",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-35",
+      "practice": {
+        "hint": "Израсходовать весь бензин.",
+        "solution": {
+          "text": "We need to stop at a gas station soon, or the bus will run out of gas.",
+          "translation": "Нам скоро нужно остановиться на заправке, иначе у автобуса закончится бензин.",
+          "explanation": "Израсходовать весь бензин — run out of gas. Шлем и ремень — предметы, они не связаны с бензином."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-v16-28-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My neighbour has no car today, so I can ____ to the station.",
+      "speakerId": "lev",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v16.28"
+      ],
+      "caption": "Учебная ситуация. Разговор о том, как помочь человеку добраться до станции.",
+      "exercise": {
+        "skill": "v16.28",
+        "correct": "pick-089c9ade1d41",
+        "feedback": "Подвезти кого-то на машине — give somebody a lift. Шлем и ремень — предметы, они не выражают помощь с поездкой.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v16.28"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-089c9ade1d41",
+          "label": "give somebody a lift",
+          "target": "practice-35-main-g18-q8f1b0874-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fdf64d0cea76",
+          "label": "helmet",
+          "target": "practice-35-main-v16-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d846e213653e",
+          "label": "seat belt",
+          "target": "practice-35-main-v16-28-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Подвезти кого-то на своей машине.",
+        "solution": {
+          "text": "My neighbour has no car today, so I can give somebody a lift to the station.",
+          "translation": "У моего соседа сегодня нет машины, поэтому я могу подвезти кого-нибудь до станции.",
+          "explanation": "Подвезти кого-то на машине — give somebody a lift. Шлем и ремень — предметы, они не выражают помощь с поездкой."
+        }
+      }
+    },
+    {
+      "id": "practice-35-main-g18-q8f1b0874-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "A full bus was not as easy to turn ____ an empty one.",
+      "speakerId": "lev",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g18-q8f1b0874"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "The real danger was the lower bend. A full bus was not as easy to turn as an empty one.",
+        "translation": "Настоящая опасность была на нижнем повороте. Полный автобус поворачивал не так легко, как пустой.",
+        "explanation": "Модель сравнения равенства: not as + прилагательное + as. Это отрицает равенство. Than используется с отдельной сравнительной формой: easier than."
+      },
+      "exercise": {
+        "skill": "g18-q8f1b0874",
+        "correct": "option-0",
+        "feedback": "Модель сравнения равенства: not as + прилагательное + as. Это отрицает равенство. Than используется с отдельной сравнительной формой: easier than.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "as",
+          "target": "practice-35-main-g18-q8f1b0874-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "than",
+          "target": "practice-35-main-g18-q8f1b0874-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "from",
+          "target": "practice-35-main-g18-q8f1b0874-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-35-main-g18-q8f1b0874-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This bus is not ____ fast as the train, so the trip takes longer.",
+      "speakerId": "lev",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g18-q8f1b0874"
+      ],
+      "caption": "Учебная ситуация. Сравнивают скорость автобуса и поезда: поездка на автобусе дольше.",
+      "exercise": {
+        "skill": "g18-q8f1b0874",
+        "correct": "pick-5cb8f67ec893",
+        "feedback": "Конструкция not as … as показывает, что признак выражен слабее: not as fast as. С than и from эта конструкция не образуется.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g18-q8f1b0874"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5cb8f67ec893",
+          "label": "as",
+          "target": "u35-decision",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-97e5af98aa42",
+          "label": "than",
+          "target": "practice-35-main-g18-q8f1b0874-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-008b66d945b9",
+          "label": "from",
+          "target": "practice-35-main-g18-q8f1b0874-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Сравнение равенства: такой же …, как.",
+        "solution": {
+          "text": "This bus is not as fast as the train, so the trip takes longer.",
+          "translation": "Этот автобус не такой быстрый, как поезд, поэтому поездка занимает больше времени.",
+          "explanation": "Конструкция not as … as показывает, что признак выражен слабее: not as fast as. С than и from эта конструкция не образуется."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Оуэн ограничивает реконструкцию известными данными о единственном автобусе.",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-35",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v16.15",
+        "kind": "word",
+        "title": "seat belt",
+        "meaning": "ремень безопасности"
+      },
+      {
+        "key": "v16.16",
+        "kind": "word",
+        "title": "helmet",
+        "meaning": "шлем"
+      },
+      {
+        "key": "v16.17",
+        "kind": "word",
+        "title": "cycle lane",
+        "meaning": "велосипедная дорожка"
+      },
+      {
+        "key": "v16.18",
+        "kind": "word",
+        "title": "cyclist",
+        "meaning": "велосипедист"
+      },
+      {
+        "key": "v16.19",
+        "kind": "word",
+        "title": "speed",
+        "meaning": "скорость"
+      },
+      {
+        "key": "v16.20",
+        "kind": "word",
+        "title": "accident",
+        "meaning": "несчастный случай; авария"
+      },
+      {
+        "key": "v16.21",
+        "kind": "word",
+        "title": "danger",
+        "meaning": "опасность"
+      },
+      {
+        "key": "v16.22",
+        "kind": "word",
+        "title": "safe",
+        "meaning": "безопасный"
+      },
+      {
+        "key": "v16.23",
+        "kind": "word",
+        "title": "dangerous",
+        "meaning": "опасный; предупреждение на дороге"
+      },
+      {
+        "key": "v16.24",
+        "kind": "word",
+        "title": "park",
+        "meaning": "парковать автомобиль"
+      },
+      {
+        "key": "v16.25",
+        "kind": "word",
+        "title": "hire / rent",
+        "meaning": "нанимать; брать напрокат"
+      },
+      {
+        "key": "v16.26",
+        "kind": "word",
+        "title": "break down",
+        "meaning": "сломаться о машине"
+      },
+      {
+        "key": "v16.27",
+        "kind": "word",
+        "title": "run out of gas",
+        "meaning": "израсходовать весь бензин"
+      },
+      {
+        "key": "v16.28",
+        "kind": "word",
+        "title": "give somebody a lift",
+        "meaning": "подвезти кого-либо"
+      },
+      {
+        "key": "g18",
+        "kind": "grammar",
+        "title": "As … as — сравнение равенства",
+        "meaning": "As + прилагательное или наречие + as означает «такой же …, как» или «так же …, как». Отрицание not as … as показывает, что признак выражен слабее.",
+        "example": "The real danger was the lower bend. A full bus was not as easy to turn as an empty one."
+      },
+      {
+        "key": "g18-q8f1b0874",
+        "kind": "grammar",
+        "title": "As … as — сравнение равенства",
+        "meaning": "As + прилагательное или наречие + as означает «такой же …, как» или «так же …, как». Отрицание not as … as показывает, что признак выражен слабее.",
+        "example": "The real danger was the lower bend. A full bus was not as easy to turn as an empty one."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e35d.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e35d.a",
+      "story.route-f"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v16.15",
+        "prompt": "____ on. I will move us only as far as the gate.",
+        "answer": "Seat belt",
+        "wrong": [
+          "helmet",
+          "cycle lane"
+        ],
+        "feedback": "Восстановите выражение «ремень безопасности» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v16.16",
+        "prompt": "Even with a ____, that sounds dangerous.",
+        "answer": "helmet",
+        "wrong": [
+          "Seat belt",
+          "cycle lane"
+        ],
+        "feedback": "Восстановите выражение «шлем» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v16.17",
+        "prompt": "Dot drew it. The ____ was her idea too. No cyclist could fit beside a bus there.",
+        "answer": "cycle lane",
+        "wrong": [
+          "Seat belt",
+          "helmet"
+        ],
+        "feedback": "Восстановите выражение «велосипедная дорожка» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v16.18",
+        "prompt": "Dot drew it. The cycle lane was her idea too. No ____ could fit beside a bus there.",
+        "answer": "cyclist",
+        "wrong": [
+          "Seat belt",
+          "helmet"
+        ],
+        "feedback": "Восстановите выражение «велосипедист» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v16.19",
+        "prompt": "Could ____ make the difference? Or an accident?",
+        "answer": "speed",
+        "wrong": [
+          "Seat belt",
+          "helmet"
+        ],
+        "feedback": "Восстановите выражение «скорость» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v16.20",
+        "prompt": "Could speed make the difference? Or an ____?",
+        "answer": "accident",
+        "wrong": [
+          "Seat belt",
+          "helmet"
+        ],
+        "feedback": "Восстановите выражение «несчастный случай; авария» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v16.21",
+        "prompt": "The real ____ was the lower bend. A full bus was not as easy to turn as an empty one.",
+        "answer": "danger",
+        "wrong": [
+          "Seat belt",
+          "helmet"
+        ],
+        "feedback": "Восстановите выражение «опасность» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v16.22",
+        "prompt": "Not a ____ guess. We know the steps came back clean. We do not know the order yet.",
+        "answer": "safe",
+        "wrong": [
+          "Seat belt",
+          "helmet"
+        ],
+        "feedback": "Восстановите выражение «безопасный» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v16.23",
+        "prompt": "Even with a helmet, that sounds ____.",
+        "answer": "dangerous",
+        "wrong": [
+          "Seat belt",
+          "helmet"
+        ],
+        "feedback": "Восстановите выражение «опасный; предупреждение на дороге» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v16.24",
+        "prompt": "Where could they ____? Could they hire another vehicle?",
+        "answer": "park",
+        "wrong": [
+          "Seat belt",
+          "helmet"
+        ],
+        "feedback": "Восстановите выражение «парковать автомобиль» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v16.25",
+        "prompt": "Where could they park? Could they ____ another vehicle?",
+        "answer": "hire",
+        "wrong": [
+          "Seat belt",
+          "helmet"
+        ],
+        "feedback": "Восстановите выражение «нанимать; брать напрокат» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v16.26",
+        "prompt": "No second bus that night. This one did not ____ or run out of gas.",
+        "answer": "break down",
+        "wrong": [
+          "Seat belt",
+          "helmet"
+        ],
+        "feedback": "Восстановите выражение «сломаться о машине» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v16.27",
+        "prompt": "No second bus that night. This one did not break down or ____.",
+        "answer": "run out of gas",
+        "wrong": [
+          "Seat belt",
+          "helmet"
+        ],
+        "feedback": "Восстановите выражение «израсходовать весь бензин» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v16.28",
+        "prompt": "____—move someone else while those people waited.",
+        "answer": "Give somebody a lift",
+        "wrong": [
+          "Seat belt",
+          "helmet"
+        ],
+        "feedback": "Восстановите выражение «подвезти кого-либо» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g18-q8f1b0874",
+        "prompt": "A full bus was not as easy to turn ____ an empty one.",
+        "answer": "as",
+        "wrong": [
+          "than",
+          "from"
+        ],
+        "feedback": "Модель сравнения равенства: not as + прилагательное + as. Это отрицает равенство. Than используется с отдельной сравнительной формой: easier than.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r35-rain",
+    "contact": "owen",
+    "contactRole": "Депо",
+    "phoneContext": "Оуэн ограничивает реконструкцию известными данными о единственном автобусе.",
+    "openings": [
+      "One bus. A lower bend. Clean steps when it came back. The order is still missing.",
+      "One bus. A lower bend. Clean steps when it came back. The order is still missing."
+    ],
+    "reply": "Yes. A map can show a road, not a reason.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 35 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g18",
+        "title": "As … as — сравнение равенства",
+        "overview": "As + прилагательное или наречие + as означает «такой же …, как» или «так же …, как». Отрицание not as … as показывает, что признак выражен слабее.",
+        "sections": [
+          {
+            "title": "Основная модель",
+            "paragraphs": [
+              "Между двумя as нужна обычная, а не сравнительная форма. Первое as задаёт степень признака, второе вводит объект сравнения."
+            ],
+            "table": {
+              "headers": [
+                "Смысл",
+                "Шаблон",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Равенство признака",
+                  "as + прилагательное + as",
+                  "Dot was as tall as Owen."
+                ],
+                [
+                  "Признак выражен слабее",
+                  "not as + прилагательное + as",
+                  "This road isn’t as wide as that one."
+                ],
+                [
+                  "Равенство действия",
+                  "as + наречие + as",
+                  "Read as carefully as Mae."
+                ],
+                [
+                  "Максимально возможная степень",
+                  "as + слово + as possible",
+                  "Walk as slowly as possible."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Как читать отрицание",
+            "paragraphs": [
+              "The upper road isn’t as dangerous as the lower road означает, что верхняя дорога менее опасна. Not as не сообщает, что признак отсутствует совсем: дорога может оставаться опасной.",
+              "Сравни The rope is longer than the wire и The rope is as long as the wire. В первом случае длина разная, во втором одинаковая. Не смешивай than с двумя as."
+            ],
+            "examples": [
+              {
+                "en": "This wire is as long as the other one.",
+                "ru": "Этот провод такой же длинный, как другой."
+              },
+              {
+                "en": "The photo isn’t as clear as the original.",
+                "ru": "Фотография не такая чёткая, как оригинал."
+              },
+              {
+                "en": "Please speak as clearly as possible.",
+                "ru": "Пожалуйста, говорите как можно разборчивее."
+              }
+            ]
+          },
+          {
+            "title": "Равенство количества",
+            "paragraphs": [
+              "Для количества добавляется much с неисчисляемым или many с исчисляемым множественным: as much water as, as many pages as. Между as оказывается вся группа much water или many pages.",
+              "Если предмет уже назван, его можно заменить на one/ones: This key is as old as that one. Это позволяет сравнивать вещи, не повторяя одно существительное."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "She is as taller as Owen.",
+            "right": "She is as tall as Owen.",
+            "explanation": "Внутри as … as используется обычная форма tall."
+          },
+          {
+            "wrong": "This is as long than that one.",
+            "right": "This is as long as that one.",
+            "explanation": "Пара as … as не соединяется с than."
+          },
+          {
+            "wrong": "We have as much pages as Mae.",
+            "right": "We have as many pages as Mae.",
+            "explanation": "Pages можно посчитать, поэтому many."
+          }
+        ],
+        "recap": [
+          "Ты хочешь выразить равенство или отличие?",
+          "Оба as на месте, а форма слова обычная?",
+          "При количестве проверь many для счётных предметов и much для вещества."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-033-phone",
+      "version": "1.0.0",
+      "goal": "Оуэн ограничивает реконструкцию известными данными о единственном автобусе.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "Then we should look for the order before we choose a story.",
+              "translation": "Тогда стоит найти приказ, прежде чем выбирать объяснение.",
+              "response": [
+                {
+                  "text": "Yes. A map can show a road, not a reason.",
+                  "translation": "Да. Карта показывает дорогу, а не причину."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "One bus. A lower bend. Clean steps when it came back. The order is still missing.",
+        "translation": "Один автобус. Нижний поворот. Чистые ступеньки при возвращении. Приказа ещё нет."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Один автобус. Нижний поворот. Чистые ступеньки при возвращении. Приказа ещё нет.",
+        "Один автобус. Нижний поворот. Чистые ступеньки при возвращении. Приказа ещё нет."
+      ],
+      "replies": [
+        {
+          "text": "Then we should look for the order before we choose a story.",
+          "translation": "Тогда стоит найти приказ, прежде чем выбирать объяснение."
+        }
+      ],
+      "patterns": [
+        "Then we should look for the order before we choose a story.",
+        "Seat belt on. I will move us only as far as the gate.",
+        "I can hold the map. That hill has a face.",
+        "Dot drew it. The cycle lane was her idea too. No cyclist could fit beside a bus there.",
+        "Even with a helmet, that sounds dangerous.",
+        "The real danger was the lower bend. A full bus was not as easy to turn as an empty one.",
+        "Could speed make the difference? Or an accident?",
+        "Not a safe guess. We know the steps came back clean. We do not know the order yet.",
+        "Where could they park? Could they hire another vehicle?",
+        "No second bus that night. This one did not break down or run out of gas.",
+        "Give somebody a lift—move someone else while those people waited.",
+        "Perhaps. Somebody needed that bus somewhere else. We need to find who."
+      ]
+    }
+  }
+}

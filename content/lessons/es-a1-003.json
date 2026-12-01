@@ -1,0 +1,1011 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-003",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Чужая подпись",
+    "status": "draft",
+    "description": "Золотой груз · урок 3"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "person-b3b66a6d8",
+      "name": "Сотрудница",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "airport",
+      "path": "assets/new-courses/airport.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-c8caa0af70dfb9ec1e9ed21c",
+      "path": "assets/voices/es-a1/c8caa0af70dfb9ec1e9ed21c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-aeac76e3ae6718800a4fd68a",
+      "path": "assets/voices/es-a1/aeac76e3ae6718800a4fd68a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-33d0bd779d830971db3c34cf",
+      "path": "assets/voices/es-a1/33d0bd779d830971db3c34cf.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-89e6b8fe24c33f1a091631d8",
+      "path": "assets/voices/es-a1/89e6b8fe24c33f1a091631d8.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b9088fa3fc4f2e4993505388",
+      "path": "assets/voices/es-a1/b9088fa3fc4f2e4993505388.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-284c0dabcdb68baaa393382d",
+      "path": "assets/voices/es-a1/284c0dabcdb68baaa393382d.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7a6e32898a889c26eae99eff",
+      "path": "assets/voices/es-a1/7a6e32898a889c26eae99eff.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-79bd7bb22ae252e82912a995",
+      "path": "assets/voices/es-a1/79bd7bb22ae252e82912a995.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-79faa7bbb839b0bdc887f2cc",
+      "path": "assets/voices/es-a1/79faa7bbb839b0bdc887f2cc.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e5a8ee6ac24ada55156f14d6",
+      "path": "assets/voices/es-a1/e5a8ee6ac24ada55156f14d6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-bd3dc86ed76f52de485f7b0a",
+      "path": "assets/voices/es-a1/bd3dc86ed76f52de485f7b0a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a0cc36372c87c88f9a3e9e0b",
+      "path": "assets/voices/es-a1/a0cc36372c87c88f9a3e9e0b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-288c6b005f684b104c26b28b",
+      "path": "assets/voices/es-a1/288c6b005f684b104c26b28b.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g02",
+      "description": "Ser представляет человека и называет происхождение или профессию: soy, eres, es, somos, sois, son. Откуда — ser de; национальность — ser ruso/rusa. Перед обычным названием профессии после ser артикль обычно не нужен. Имя удобно сообщать готовой формулой Me llamo…; это не форма ser."
+    },
+    {
+      "id": "es.a1.v01.08",
+      "description": "пожалуйста (просьба)"
+    },
+    {
+      "id": "es.a1.v01.10",
+      "description": "большое спасибо"
+    },
+    {
+      "id": "es.a1.v01.11",
+      "description": "не за что"
+    },
+    {
+      "id": "es.a1.v01.12",
+      "description": "простите"
+    },
+    {
+      "id": "es.a1.v01.13",
+      "description": "извините (вежливое обращение)"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "На конверте нет обратного адреса. Сотрудница показывает сообщение от курьерской службы: доставку заказали заранее. Объяснение появляется по-русски. Значит, это не доказательство, что Денис сейчас в аэропорту. Никита возвращает женщине ручку, которую машинально сунул в карман.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-2",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-2",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-2",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-2",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Hasta luego.».",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Adiós.».",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perdón.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Perdón",
+          "note": "es.a1.v01.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-c8caa0af70dfb9ec1e9ed21c"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "De nada.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "De nada",
+          "note": "es.a1.v01.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b3b66a6d8",
+      "voiceId": "voice-aeac76e3ae6718800a4fd68a"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Muchas gracias.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Muchas gracias",
+          "note": "es.a1.v01.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-33d0bd779d830971db3c34cf"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hasta mañana.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b3b66a6d8",
+      "voiceId": "voice-89e6b8fe24c33f1a091631d8"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Nikita Orlov / Denis Safonov",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-b9088fa3fc4f2e4993505388",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "por favor",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "por favor",
+          "note": "es.a1.v01.08"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-284c0dabcdb68baaa393382d",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «пожалуйста (просьба)»\n____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-correct",
+          "label": "por favor",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "hola",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "Me llamo Ana.",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v01.08"
+      ],
+      "exercise": {
+        "skill": "es.a1.v01.08",
+        "correct": "word-task-0-correct",
+        "feedback": "por favor — пожалуйста (просьба). Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "muchas gracias",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "muchas gracias",
+          "note": "es.a1.v01.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-7a6e32898a889c26eae99eff",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «большое спасибо»\n____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-correct",
+          "label": "muchas gracias",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "hola",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "Me llamo Ana.",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v01.10"
+      ],
+      "exercise": {
+        "skill": "es.a1.v01.10",
+        "correct": "word-task-1-correct",
+        "feedback": "muchas gracias — большое спасибо. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "de nada",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "de nada",
+          "note": "es.a1.v01.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-79bd7bb22ae252e82912a995",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «не за что»\n____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-correct",
+          "label": "de nada",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "hola",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "Me llamo Ana.",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v01.11"
+      ],
+      "exercise": {
+        "skill": "es.a1.v01.11",
+        "correct": "word-task-2-correct",
+        "feedback": "de nada — не за что. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "perdón",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "perdón",
+          "note": "es.a1.v01.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-79faa7bbb839b0bdc887f2cc",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «простите»\n____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-correct",
+          "label": "perdón",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "hola",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "Me llamo Ana.",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v01.12"
+      ],
+      "exercise": {
+        "skill": "es.a1.v01.12",
+        "correct": "word-task-3-correct",
+        "feedback": "perdón — простите. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "disculpe",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "disculpe",
+          "note": "es.a1.v01.13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-4",
+          "label": "Далее",
+          "target": "word-task-4",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-e5a8ee6ac24ada55156f14d6",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «извините (вежливое обращение)»\n____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-4-correct",
+          "label": "disculpe",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-4-wrong-1",
+          "label": "hola",
+          "target": "word-task-4",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-4-wrong-2",
+          "label": "Me llamo Ana.",
+          "target": "word-task-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v01.13"
+      ],
+      "exercise": {
+        "skill": "es.a1.v01.13",
+        "correct": "word-task-4-correct",
+        "feedback": "disculpe — извините (вежливое обращение). Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Nikita ____ de Rusia",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Nikita ____ de Rusia",
+          "note": "es.a1.g02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "soy",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "es",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "eres",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a1.g02"
+      ],
+      "exercise": {
+        "skill": "es.a1.g02",
+        "correct": "grammar-correct",
+        "feedback": "es. Nikita можно заменить на él. Повторите полную фразу: Nikita es de Rusia.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Soy de Rusia. Soy ruso.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Soy de Rusia. Soy ruso.",
+          "note": "es.a1.g02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-bd3dc86ed76f52de485f7b0a",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Inés es restauradora. Somos amigos.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-a0cc36372c87c88f9a3e9e0b",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Доказывает ли доставка, что Денис здесь?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Нет. Конверт был заказан заранее.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Muchas gracias.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a1.choice-3": true
+          },
+          "journalEntry": "Конверт остаётся нераспечатанным до выхода."
+        },
+        {
+          "id": "decision-1",
+          "label": "Por favor.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a1.choice-3": false
+          },
+          "journalEntry": "Она даёт Никите сверить время заказа на экране."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "De nada.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "De nada",
+          "note": "es.a1.v01.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b3b66a6d8",
+      "voiceId": "voice-aeac76e3ae6718800a4fd68a"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Конверт остаётся нераспечатанным до выхода.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b3b66a6d8",
+      "voiceId": "voice-288c6b005f684b104c26b28b"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Она даёт Никите сверить время заказа на экране.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Поздоровайтесь, назовите себя и поблагодарите собеседника. Затем ответьте в короткой беседе.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g02",
+        "kind": "grammar",
+        "title": "Ser: имя, происхождение, профессия",
+        "meaning": "Ser представляет человека и называет происхождение или профессию: soy, eres, es, somos, sois, son. Откуда — ser de; национальность — ser ruso/rusa. Перед обычным названием профессии после ser артикль обычно не нужен. Имя удобно сообщать готовой формулой Me llamo…; это не форма ser.",
+        "example": "Soy de Rusia. Soy ruso."
+      },
+      {
+        "key": "es.a1.v01.08",
+        "kind": "word",
+        "title": "por favor",
+        "meaning": "пожалуйста (просьба)"
+      },
+      {
+        "key": "es.a1.v01.10",
+        "kind": "word",
+        "title": "muchas gracias",
+        "meaning": "большое спасибо"
+      },
+      {
+        "key": "es.a1.v01.11",
+        "kind": "word",
+        "title": "de nada",
+        "meaning": "не за что"
+      },
+      {
+        "key": "es.a1.v01.12",
+        "kind": "word",
+        "title": "perdón",
+        "meaning": "простите"
+      },
+      {
+        "key": "es.a1.v01.13",
+        "kind": "word",
+        "title": "disculpe",
+        "meaning": "извините (вежливое обращение)"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-3",
+    "openings": [
+      "Hola, Nikita.",
+      "Hola, Nikita."
+    ],
+    "contact": "person-b3b66a6d8",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Чужая подпись. Запись: Nikita Orlov / Denis Safonov. Подтверждённый ответ: Нет. Конверт был заказан заранее.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. ¿Otra pregunta?",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 3 завершён"
+    }
+  }
+}

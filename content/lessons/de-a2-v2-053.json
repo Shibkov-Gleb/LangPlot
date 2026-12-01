@@ -1,0 +1,1533 @@
+{
+  "schemaVersion": 5,
+  "manifest": {
+    "id": "langplot.de.a2.de-a2-v2-053",
+    "version": "1.0.0",
+    "title": "Вещь из пепла",
+    "language": "de",
+    "level": "A2",
+    "status": "draft",
+    "description": "Чужое завтра · переработанная редакция · урок 53"
+  },
+  "entrySceneId": "u115-arrival",
+  "characters": [
+    {
+      "id": "lena",
+      "name": "Лена",
+      "knownFacts": []
+    },
+    {
+      "id": "artjom",
+      "name": "Артём",
+      "knownFacts": []
+    },
+    {
+      "id": "michail",
+      "name": "Михаил",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "de.a2.v28.20",
+      "description": "ветка"
+    },
+    {
+      "id": "de.a2.v28.21",
+      "description": "трава"
+    },
+    {
+      "id": "de.a2.v28.22",
+      "description": "окружающая среда"
+    },
+    {
+      "id": "de.a2.v28.23",
+      "description": "мусор"
+    },
+    {
+      "id": "de.a2.v28.24",
+      "description": "мусорный контейнер"
+    },
+    {
+      "id": "de.a2.v28.25",
+      "description": "перерабатывать отходы"
+    },
+    {
+      "id": "de.a2.v28.26",
+      "description": "защищать окружающую среду"
+    },
+    {
+      "id": "de.a2.v28.27",
+      "description": "сортировать мусор"
+    },
+    {
+      "id": "de.a2.v28.28",
+      "description": "экономить воду и электричество"
+    },
+    {
+      "id": "de.a2.v34.19",
+      "description": "между; выбор пространственного отношения"
+    },
+    {
+      "id": "de.a2.v34.20",
+      "description": "поблизости"
+    },
+    {
+      "id": "de.a2.v34.22",
+      "description": "круглый; приблизительно по контексту"
+    },
+    {
+      "id": "de.a2.v34.23",
+      "description": "глубокий; глубоко"
+    },
+    {
+      "id": "de.a2.v37.07",
+      "description": "поднимать с поверхности"
+    },
+    {
+      "id": "de.a2.v24.08",
+      "description": "шахматы"
+    },
+    {
+      "id": "de.a2.v24.15",
+      "description": "рисовать линиями; чертить"
+    },
+    {
+      "id": "de.a2.v24.27",
+      "description": "пробовать что-то новое"
+    },
+    {
+      "id": "de.a2.v27.11",
+      "description": "озеро"
+    },
+    {
+      "id": "de.a2.v27.14",
+      "description": "пустыня"
+    },
+    {
+      "id": "de.a2.v27.17",
+      "description": "облако"
+    },
+    {
+      "id": "de.a2.v27.24",
+      "description": "гром"
+    },
+    {
+      "id": "de.a2.v28.07",
+      "description": "паук"
+    },
+    {
+      "id": "de.a2.g26.2",
+      "description": "Um обозначает вокруг/время, gegen — против/примерно ко времени. Trotz не вводится сюда как свободная A2-модель."
+    }
+  ],
+  "resources": [
+    {
+      "id": "bg-lab-after-fire",
+      "path": "assets/german/rework-2026/lab-after-fire.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-lena-2038-neutral",
+      "path": "assets/german/rework-2026/lena-2038-neutral.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-artjom-2038-neutral",
+      "path": "assets/german/rework-2026/artjom-2038-neutral.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-michail-2038-neutral",
+      "path": "assets/german/rework-2026/michail-2038-neutral.webp",
+      "mediaType": "image"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u115-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "На площадке сортируют разрешённые к выносу вещи. Артём держит обгоревшую деталь дольше, чем нужно для осмотра. Михаил не вырывает её и не обещает, что она пригодится.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "u115-memory-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u115-memory-check",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-check-0",
+          "label": "Продолжить",
+          "target": "u115-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a2.choice-114",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-check-1",
+          "label": "Продолжить",
+          "target": "u115-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a2.choice-114",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "u115-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Михаил делает помощь видимой и проверяемой. В памяти героя: «Ich lasse eine Notiz da.»",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "u115-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "u115-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Лена получает краткое подтверждение. В памяти героя: «Ich schicke dir eine Nachricht.»",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "u115-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "u115-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Das gehört nicht in die normale Mülltonne.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [
+        {
+          "text": "Mülltonne",
+          "note": "de.a2.v28.24"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "u115-line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u115-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ich wollte es behalten.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "u115-line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "artjom",
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u115-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dann lass es erst prüfen.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "u115-line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "michail",
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u115-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gut.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "u115-x0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "artjom",
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u115-x0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ich weiß nicht einmal, ob das noch von uns ist.",
+      "speakerId": "artjom",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-x1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u115-x1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dann lassen wir sie erst ansehen.",
+      "speakerId": "michail",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-x2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u115-x2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Du meinst, ich soll sie nicht mitnehmen.",
+      "speakerId": "artjom",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-x3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u115-x3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ich meine, du sollst wissen, was du mitnimmst.",
+      "speakerId": "michail",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-x4-word",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u115-x4-word",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Hier kommt nichts Unbekanntes in die normale ____.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "die Umwelt schützen",
+          "target": "u115-x4-word",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "Mülltonne",
+          "target": "u115-x4",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "recyceln",
+          "target": "u115-x4-word",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите слово в следующей реплике",
+      "objectiveIds": [
+        "de.a2.v28.24"
+      ],
+      "speakerId": "lena",
+      "exercise": {
+        "skill": "de.a2.v28.24",
+        "correct": "correct",
+        "feedback": "мусорный контейнер",
+        "review": false
+      }
+    },
+    {
+      "id": "u115-x4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hier kommt nichts Unbekanntes in die normale Mülltonne.",
+      "speakerId": "lena",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [
+        {
+          "text": "Mülltonne",
+          "note": "de.a2.v28.24"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-x5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u115-x5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sie stand genau neben dem Tisch, an dem wir gegessen haben.",
+      "speakerId": "artjom",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-x6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u115-x6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Du erinnerst dich an den Tisch, nicht nur an die Maschine.",
+      "speakerId": "michail",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-x7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u115-x7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ich dachte, das darf mich gerade nicht so traurig machen.",
+      "speakerId": "artjom",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-x8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u115-x8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Doch. Es war auch euer Alltag.",
+      "speakerId": "lena",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-x9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u115-x9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dann möchte ich ein Foto. Wenn es erlaubt ist.",
+      "speakerId": "artjom",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-x10",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u115-x10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ich frage. Du musst nicht noch eine Sache gleichzeitig tun.",
+      "speakerId": "michail",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-x11",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u115-x11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Und danach gehen wir?",
+      "speakerId": "artjom",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-x12",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u115-x12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Wenn du so weit bist. Nicht erst, wenn es sich gut anfühlt.",
+      "speakerId": "michail",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-x13",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u115-x13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gut. Das könnte sonst lange dauern.",
+      "speakerId": "artjom",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-document",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u115-document",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Freigegebener Abfall getrennt. Technische Teile nur nach Prüfung. Keine unbekannten Geräte mitnehmen.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-document",
+          "label": "Далее",
+          "target": "u115-reading-notes",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сортировка · прочитайте документ"
+    },
+    {
+      "id": "u115-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Wir lassen den Block prüfen.",
+          "target": "u115-answer-0",
+          "setFlags": {
+            "de.a2.choice-115": true
+          },
+          "journalEntry": "Артём не забирает неизвестный предмет домой."
+        },
+        {
+          "id": "decision-1",
+          "label": "Ein Foto reicht mir.",
+          "target": "u115-answer-1",
+          "setFlags": {
+            "de.a2.choice-115": false
+          },
+          "journalEntry": "Он сохраняет память без физического риска."
+        }
+      ],
+      "caption": "Сюжетное решение · языковые ошибки его не меняют"
+    },
+    {
+      "id": "u115-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dann entscheide ich später.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "u115-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u115-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Артём не забирает неизвестный предмет домой.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u115-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Das können wir jetzt machen.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "u115-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u115-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Он сохраняет память без физического риска.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Короткая пауза перед разговором.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь доступны на странице курса.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    },
+    {
+      "id": "u115-reading-notes",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Die Umwelt leidet unter dem Müll.\nWir können die Flaschen recyceln.\nWir können Wasser und Strom sparen.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [
+        {
+          "text": "Umwelt",
+          "note": "de.a2.v28.22"
+        },
+        {
+          "text": "recyceln",
+          "note": "de.a2.v28.25"
+        },
+        {
+          "text": "Wasser und Strom sparen",
+          "note": "de.a2.v28.28"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-practice-v28-20",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебные примеры для чтения · не факты биографии героев"
+    },
+    {
+      "id": "u115-practice-v28-20",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Der ____ liegt auf dem Weg.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "correct",
+          "label": "Ast",
+          "target": "u115-practice-v28-20-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-1",
+          "label": "Gras",
+          "target": "u115-practice-v28-20",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "Umwelt",
+          "target": "u115-practice-v28-20",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v28.20"
+      ],
+      "exercise": {
+        "skill": "de.a2.v28.20",
+        "correct": "correct",
+        "feedback": "ветка",
+        "review": false
+      }
+    },
+    {
+      "id": "u115-practice-v28-20-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Der Ast liegt auf dem Weg.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [
+        {
+          "text": "Ast",
+          "note": "de.a2.v28.20"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-practice-v28-21",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u115-practice-v28-21",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Das ____ ist nass.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "correct",
+          "label": "Gras",
+          "target": "u115-practice-v28-21-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-1",
+          "label": "Umwelt",
+          "target": "u115-practice-v28-21",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "Müll",
+          "target": "u115-practice-v28-21",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v28.21"
+      ],
+      "exercise": {
+        "skill": "de.a2.v28.21",
+        "correct": "correct",
+        "feedback": "трава",
+        "review": false
+      }
+    },
+    {
+      "id": "u115-practice-v28-21-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Das Gras ist nass.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [
+        {
+          "text": "Gras",
+          "note": "de.a2.v28.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-practice-v28-23",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u115-practice-v28-23",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Der ____ gehört nicht hierher.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "Mülltonne",
+          "target": "u115-practice-v28-23",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-1",
+          "label": "recyceln",
+          "target": "u115-practice-v28-23",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "Müll",
+          "target": "u115-practice-v28-23-read",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v28.23"
+      ],
+      "exercise": {
+        "skill": "de.a2.v28.23",
+        "correct": "correct",
+        "feedback": "мусор",
+        "review": false
+      }
+    },
+    {
+      "id": "u115-practice-v28-23-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Der Müll gehört nicht hierher.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [
+        {
+          "text": "Müll",
+          "note": "de.a2.v28.23"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-practice-v28-26",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u115-practice-v28-26",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Wir wollen ____.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "Müll trennen",
+          "target": "u115-practice-v28-26",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-1",
+          "label": "Wasser und Strom sparen",
+          "target": "u115-practice-v28-26",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "die Umwelt schützen",
+          "target": "u115-practice-v28-26-read",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v28.26"
+      ],
+      "exercise": {
+        "skill": "de.a2.v28.26",
+        "correct": "correct",
+        "feedback": "защищать окружающую среду",
+        "review": false
+      }
+    },
+    {
+      "id": "u115-practice-v28-26-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Wir wollen die Umwelt schützen.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [
+        {
+          "text": "die Umwelt schützen",
+          "note": "de.a2.v28.26"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-practice-v28-27",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u115-practice-v28-27",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Hier müssen wir ____.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "Ast",
+          "target": "u115-practice-v28-27",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "Müll trennen",
+          "target": "u115-practice-v28-27-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "Wasser und Strom sparen",
+          "target": "u115-practice-v28-27",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v28.27"
+      ],
+      "exercise": {
+        "skill": "de.a2.v28.27",
+        "correct": "correct",
+        "feedback": "сортировать мусор",
+        "review": false
+      }
+    },
+    {
+      "id": "u115-practice-v28-27-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Hier müssen wir Müll trennen.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [
+        {
+          "text": "Müll trennen",
+          "note": "de.a2.v28.27"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-grammar-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u115-grammar-check",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "Wir gehen um ____ Haus.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "dem",
+          "target": "u115-grammar-check",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-1",
+          "label": "—",
+          "target": "u115-grammar-check",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "das",
+          "target": "u115-grammar-check-read",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте конструкцию в учебной записи",
+      "objectiveIds": [
+        "de.a2.g26.2"
+      ],
+      "exercise": {
+        "skill": "de.a2.g26.2",
+        "correct": "correct",
+        "feedback": "Um обозначает вокруг/время, gegen — против/примерно ко времени. Trotz не вводится сюда как свободная A2-модель.",
+        "review": false
+      }
+    },
+    {
+      "id": "u115-grammar-check-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Wir gehen um das Haus.",
+      "resourceId": "bg-lab-after-fire",
+      "marks": [
+        {
+          "text": "Wir gehen um das Haus.",
+          "note": "de.a2.g26.2"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Полная конструкция"
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "de.a2.v28.20",
+        "kind": "word",
+        "title": "der Ast, ¨-e",
+        "meaning": "ветка",
+        "example": "Der Ast liegt auf dem Weg."
+      },
+      {
+        "key": "de.a2.v28.21",
+        "kind": "word",
+        "title": "das Gras (Sg.)",
+        "meaning": "трава",
+        "example": "Das Gras ist nass."
+      },
+      {
+        "key": "de.a2.v28.22",
+        "kind": "word",
+        "title": "die Umwelt (Sg.)†",
+        "meaning": "окружающая среда",
+        "example": "Die Umwelt leidet unter dem Müll."
+      },
+      {
+        "key": "de.a2.v28.23",
+        "kind": "word",
+        "title": "der Müll (Sg.)",
+        "meaning": "мусор",
+        "example": "Der Müll gehört nicht hierher."
+      },
+      {
+        "key": "de.a2.v28.24",
+        "kind": "word",
+        "title": "die Mülltonne, -n",
+        "meaning": "мусорный контейнер",
+        "example": "Die Mülltonne steht draußen."
+      },
+      {
+        "key": "de.a2.v28.25",
+        "kind": "word",
+        "title": "recyceln",
+        "meaning": "перерабатывать отходы",
+        "example": "Wir können die Flaschen recyceln."
+      },
+      {
+        "key": "de.a2.v28.26",
+        "kind": "word",
+        "title": "die Umwelt schützen",
+        "meaning": "защищать окружающую среду",
+        "example": "Wir wollen die Umwelt schützen."
+      },
+      {
+        "key": "de.a2.v28.27",
+        "kind": "word",
+        "title": "Müll trennen",
+        "meaning": "сортировать мусор",
+        "example": "Hier müssen wir Müll trennen."
+      },
+      {
+        "key": "de.a2.v28.28",
+        "kind": "word",
+        "title": "Wasser und Strom sparen",
+        "meaning": "экономить воду и электричество",
+        "example": "Wir können Wasser und Strom sparen."
+      },
+      {
+        "key": "de.a2.v34.19",
+        "kind": "word",
+        "title": "zwischen†",
+        "meaning": "между; выбор пространственного отношения",
+        "example": "Jan stand zwischen zwei Tischen."
+      },
+      {
+        "key": "de.a2.v34.20",
+        "kind": "word",
+        "title": "in der Nähe†",
+        "meaning": "поблизости",
+        "example": "Mara war in der Nähe."
+      },
+      {
+        "key": "de.a2.v34.22",
+        "kind": "word",
+        "title": "rund",
+        "meaning": "круглый; приблизительно по контексту",
+        "example": "Der Tisch ist rund."
+      },
+      {
+        "key": "de.a2.v34.23",
+        "kind": "word",
+        "title": "tief",
+        "meaning": "глубокий; глубоко",
+        "example": "Der Keller liegt tief."
+      },
+      {
+        "key": "de.a2.v37.07",
+        "kind": "word",
+        "title": "aufheben",
+        "meaning": "поднимать с поверхности",
+        "example": "Ich werde das Papier aufheben."
+      },
+      {
+        "key": "de.a2.v24.08",
+        "kind": "word",
+        "title": "das Schach (Sg.)",
+        "meaning": "шахматы",
+        "example": "Michail spielt gern Schach."
+      },
+      {
+        "key": "de.a2.v24.15",
+        "kind": "word",
+        "title": "zeichnen",
+        "meaning": "рисовать линиями; чертить",
+        "example": "Artjom möchte den Hof zeichnen."
+      },
+      {
+        "key": "de.a2.v24.27",
+        "kind": "word",
+        "title": "etwas Neues ausprobieren",
+        "meaning": "пробовать что-то новое",
+        "example": "Ich will etwas Neues ausprobieren."
+      },
+      {
+        "key": "de.a2.v27.11",
+        "kind": "word",
+        "title": "der See, -n",
+        "meaning": "озеро",
+        "example": "Der See liegt hinter dem Wald."
+      },
+      {
+        "key": "de.a2.v27.14",
+        "kind": "word",
+        "title": "die Wüste, -n",
+        "meaning": "пустыня",
+        "example": "Die Wüste ist nur auf der Karte."
+      },
+      {
+        "key": "de.a2.v27.17",
+        "kind": "word",
+        "title": "die Wolke, -n",
+        "meaning": "облако",
+        "example": "Eine dunkle Wolke kommt näher."
+      },
+      {
+        "key": "de.a2.v27.24",
+        "kind": "word",
+        "title": "der Donner (Sg.)",
+        "meaning": "гром",
+        "example": "Der Donner kommt später."
+      },
+      {
+        "key": "de.a2.v28.07",
+        "kind": "word",
+        "title": "die Spinne, -n",
+        "meaning": "паук",
+        "example": "Eine Spinne sitzt in der Ecke."
+      },
+      {
+        "key": "de.a2.g26.2",
+        "kind": "grammar",
+        "title": "Предлоги Akkusativ",
+        "meaning": "Um обозначает вокруг/время, gegen — против/примерно ко времени. Trotz не вводится сюда как свободная A2-модель.",
+        "example": "Wir gehen um das Haus."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "de.a2.choice-115",
+    "openings": [
+      "Welches Foto haben wir heute machen dürfen?",
+      "Was möchtest du nach dem Besuch nicht weiter besprechen?"
+    ],
+    "carryFlags": [
+      "de.a2.choice-1",
+      "de.a2.choice-2",
+      "de.a2.choice-3",
+      "de.a2.choice-4",
+      "de.a2.choice-5",
+      "de.a2.choice-6",
+      "de.a2.choice-7",
+      "de.a2.choice-8",
+      "de.a2.choice-9",
+      "de.a2.choice-10",
+      "de.a2.choice-11",
+      "de.a2.choice-12",
+      "de.a2.choice-13",
+      "de.a2.choice-14",
+      "de.a2.choice-15",
+      "de.a2.choice-16",
+      "de.a2.choice-17",
+      "de.a2.choice-18",
+      "de.a2.choice-19",
+      "de.a2.choice-20",
+      "de.a2.choice-21",
+      "de.a2.choice-22",
+      "de.a2.choice-23",
+      "de.a2.choice-24",
+      "de.a2.choice-25",
+      "de.a2.choice-26",
+      "de.a2.choice-27",
+      "de.a2.choice-28",
+      "de.a2.choice-29",
+      "de.a2.choice-30",
+      "de.a2.choice-31",
+      "de.a2.choice-32",
+      "de.a2.choice-33",
+      "de.a2.choice-34",
+      "de.a2.choice-35",
+      "de.a2.choice-36",
+      "de.a2.choice-37",
+      "de.a2.choice-38",
+      "de.a2.choice-39",
+      "de.a2.choice-40",
+      "de.a2.choice-41",
+      "de.a2.choice-42",
+      "de.a2.choice-43",
+      "de.a2.choice-44",
+      "de.a2.choice-45",
+      "de.a2.choice-46",
+      "de.a2.choice-47",
+      "de.a2.choice-48",
+      "de.a2.choice-49",
+      "de.a2.choice-50",
+      "de.a2.choice-51",
+      "de.a2.choice-52",
+      "de.a2.choice-53",
+      "de.a2.choice-54",
+      "de.a2.choice-55",
+      "de.a2.choice-56",
+      "de.a2.choice-57",
+      "de.a2.choice-58",
+      "de.a2.choice-59",
+      "de.a2.choice-60",
+      "de.a2.choice-61",
+      "de.a2.choice-62",
+      "de.a2.choice-63",
+      "de.a2.choice-64",
+      "de.a2.choice-65",
+      "de.a2.choice-66",
+      "de.a2.choice-67",
+      "de.a2.choice-68",
+      "de.a2.choice-69",
+      "de.a2.choice-70",
+      "de.a2.choice-71",
+      "de.a2.choice-72",
+      "de.a2.choice-73",
+      "de.a2.choice-74",
+      "de.a2.choice-75",
+      "de.a2.choice-76",
+      "de.a2.choice-77",
+      "de.a2.choice-78",
+      "de.a2.choice-79",
+      "de.a2.choice-80",
+      "de.a2.choice-81",
+      "de.a2.choice-82",
+      "de.a2.choice-83",
+      "de.a2.choice-84",
+      "de.a2.choice-85",
+      "de.a2.choice-86",
+      "de.a2.choice-87",
+      "de.a2.choice-88",
+      "de.a2.choice-89",
+      "de.a2.choice-90",
+      "de.a2.choice-91",
+      "de.a2.choice-92",
+      "de.a2.choice-93",
+      "de.a2.choice-94",
+      "de.a2.choice-95",
+      "de.a2.choice-96",
+      "de.a2.choice-97",
+      "de.a2.choice-98",
+      "de.a2.choice-99",
+      "de.a2.choice-100",
+      "de.a2.choice-101",
+      "de.a2.choice-102",
+      "de.a2.choice-103",
+      "de.a2.choice-104",
+      "de.a2.choice-105",
+      "de.a2.choice-106",
+      "de.a2.choice-107",
+      "de.a2.choice-108",
+      "de.a2.choice-109",
+      "de.a2.choice-110",
+      "de.a2.choice-111",
+      "de.a2.choice-112",
+      "de.a2.choice-113",
+      "de.a2.choice-114",
+      "story.route-f"
+    ],
+    "contact": "artjom",
+    "contactRole": "Личная переписка после сцены",
+    "phoneContext": "Продолжай этот личный разговор на естественном немецком A2. Достоверны только твои собственные реплики в сценах, явно переданные тебе документы и выбранное первое сообщение. Спроси о неизвестном; не раскрывай невидимый маршрут, чужие мысли или будущие события. Учебные примеры не являются фактами биографии. Допустимый текущий документ: Freigegebener Abfall getrennt. Technische Teile nur nach Prüfung. Keine unbekannten Geräte mitnehmen.",
+    "reply": "Gut. Heute muss aus dem Verlust noch kein Plan werden.",
+    "presentation": {
+      "location": "Линденфельд",
+      "time": "2038 год",
+      "duration": "10–15 минут",
+      "finishTitle": "Продолжение следует"
+    },
+    "initialFlags": {},
+    "exportFlags": [
+      "story.route-f",
+      "de.a2.choice-115"
+    ],
+    "settingVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "de.a2.v28.24",
+        "prompt": "Hier kommt nichts Unbekanntes in die normale ____.",
+        "answer": "Mülltonne",
+        "wrong": [
+          "die Umwelt schützen",
+          "recyceln"
+        ],
+        "feedback": "мусорный контейнер",
+        "caption": "Повторение в журнале текущего дела · Восстановите слово в следующей реплике"
+      },
+      {
+        "skill": "de.a2.v28.20",
+        "prompt": "Der ____ liegt auf dem Weg.",
+        "answer": "Ast",
+        "wrong": [
+          "Gras",
+          "Umwelt"
+        ],
+        "feedback": "ветка",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v28.21",
+        "prompt": "Das ____ ist nass.",
+        "answer": "Gras",
+        "wrong": [
+          "Umwelt",
+          "Müll"
+        ],
+        "feedback": "трава",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v28.23",
+        "prompt": "Der ____ gehört nicht hierher.",
+        "answer": "Müll",
+        "wrong": [
+          "Mülltonne",
+          "recyceln"
+        ],
+        "feedback": "мусор",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v28.26",
+        "prompt": "Wir wollen ____.",
+        "answer": "die Umwelt schützen",
+        "wrong": [
+          "Müll trennen",
+          "Wasser und Strom sparen"
+        ],
+        "feedback": "защищать окружающую среду",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v28.27",
+        "prompt": "Hier müssen wir ____.",
+        "answer": "Müll trennen",
+        "wrong": [
+          "Ast",
+          "Wasser und Strom sparen"
+        ],
+        "feedback": "сортировать мусор",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.g26.2",
+        "prompt": "Wir gehen um ____ Haus.",
+        "answer": "das",
+        "wrong": [
+          "dem",
+          "—"
+        ],
+        "feedback": "Um обозначает вокруг/время, gegen — против/примерно ко времени. Trotz не вводится сюда как свободная A2-модель.",
+        "caption": "Повторение в журнале текущего дела · Проверьте конструкцию в учебной записи"
+      }
+    ],
+    "phoneVariants": [],
+    "phoneMode": "live"
+  }
+}

@@ -1,0 +1,1005 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-100",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Повторение: «Магазин у рынка»",
+    "status": "draft",
+    "description": "Золотой груз · урок 100"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "person-4b04c51d7",
+      "name": "Продавец",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "seville",
+      "path": "assets/spanish/seville.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-4a4675bf49a8b2a0c8e4a899",
+      "path": "assets/voices/es-a1/4a4675bf49a8b2a0c8e4a899.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-09ddb6a09c0be4b950f392ab",
+      "path": "assets/voices/es-a1/09ddb6a09c0be4b950f392ab.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-963047cf7e36c9775123dd25",
+      "path": "assets/voices/es-a1/963047cf7e36c9775123dd25.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d52902ceb5e14130fbe2e713",
+      "path": "assets/voices/es-a1/d52902ceb5e14130fbe2e713.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-2eebe10cff939a2726b8e3f5",
+      "path": "assets/voices/es-a1/2eebe10cff939a2726b8e3f5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1c991f1e039023366b7448bb",
+      "path": "assets/voices/es-a1/1c991f1e039023366b7448bb.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-23809a98a6721e4a73ac6119",
+      "path": "assets/voices/es-a1/23809a98a6721e4a73ac6119.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f922b8bbdec501af30a8bea4",
+      "path": "assets/voices/es-a1/f922b8bbdec501af30a8bea4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a0947b053b7adce602c17532",
+      "path": "assets/voices/es-a1/a0947b053b7adce602c17532.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9771c61f783d58574de56177",
+      "path": "assets/voices/es-a1/9771c61f783d58574de56177.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c71c176e4559aceccb586947",
+      "path": "assets/voices/es-a1/c71c176e4559aceccb586947.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g12",
+      "description": "Este/esta/estos/estas — рядом с говорящим; ese/esa/esos/esas — дальше или рядом с собеседником; aquel/aquella/aquellos/aquellas — вдалеке. Согласуйте указательное слово с названием вещи. В наших сценах предметы показаны на изображении, поэтому расстояние видно."
+    },
+    {
+      "id": "es.a1.v18.19",
+      "description": "дешёвый"
+    },
+    {
+      "id": "es.a1.v18.20",
+      "description": "открытый"
+    },
+    {
+      "id": "es.a1.v18.21",
+      "description": "закрытый"
+    },
+    {
+      "id": "es.a1.v18.22",
+      "description": "продавать"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "В телефоне открыты два уже знакомых материала. Сегодня не нужно искать новую тайну: нужно проверить, что Никита действительно помнит и что может показать другому человеку. Материалы этой сверки: «Магазин у рынка» и «Подмена в коробке». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-99",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-99",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-99",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-99",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Necesito esta tela.».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Necesito una foto.».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Esta bolsa cuesta veinte euros.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-4b04c51d7",
+      "voiceId": "voice-4a4675bf49a8b2a0c8e4a899"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Funciona bien?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-09ddb6a09c0be4b950f392ab"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Esta caja está vacía.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-4b04c51d7",
+      "voiceId": "voice-963047cf7e36c9775123dd25"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Es de Bruno.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-4b04c51d7",
+      "voiceId": "voice-d52902ceb5e14130fbe2e713"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "20 euros / 10 euros / Tela nueva / Caja de Bruno",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-2eebe10cff939a2726b8e3f5",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "barato/a",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "barato/a",
+          "note": "es.a1.v18.19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-1c991f1e039023366b7448bb",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «дешёвый»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "la tienda",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "el supermercado",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "barato/a",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v18.19"
+      ],
+      "exercise": {
+        "skill": "es.a1.v18.19",
+        "correct": "word-task-0-correct",
+        "feedback": "barato/a — дешёвый. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "abierto/a",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "abierto/a",
+          "note": "es.a1.v18.20"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-23809a98a6721e4a73ac6119",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «открытый»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "la tienda",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "el supermercado",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "abierto/a",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v18.20"
+      ],
+      "exercise": {
+        "skill": "es.a1.v18.20",
+        "correct": "word-task-1-correct",
+        "feedback": "abierto/a — открытый. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "cerrado/a",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "cerrado/a",
+          "note": "es.a1.v18.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-f922b8bbdec501af30a8bea4",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «закрытый»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "la tienda",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "el supermercado",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "cerrado/a",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v18.21"
+      ],
+      "exercise": {
+        "skill": "es.a1.v18.21",
+        "correct": "word-task-2-correct",
+        "feedback": "cerrado/a — закрытый. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "vender",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "vender",
+          "note": "es.a1.v18.22"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-a0947b053b7adce602c17532",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «продавать»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "la tienda",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "el supermercado",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "vender",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v18.22"
+      ],
+      "exercise": {
+        "skill": "es.a1.v18.22",
+        "correct": "word-task-3-correct",
+        "feedback": "vender — продавать. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "О нескольких близких сумках",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "О нескольких близких сумках",
+          "note": "es.a1.g12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "estos bolsas",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "esa bolsas",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "estas bolsas",
+          "target": "model-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a1.g12"
+      ],
+      "exercise": {
+        "skill": "es.a1.g12",
+        "correct": "grammar-correct",
+        "feedback": "estas bolsas. Bolsas — женское множественное. Покажите на них и повторите всю группу.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Esta llave es pequeña.",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Esta llave es pequeña.",
+          "note": "es.a1.g12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-9771c61f783d58574de56177",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aquellas casas están lejos.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-c71c176e4559aceccb586947",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Что проверяет Никита помимо цены? Затем: Что позволяет проверить происхождение образца?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Застёжку и пригодность сумки к дороге. Затем: Подписанный пакет или фотография ткани в исходной упаковке.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Primero, este papel.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a1.choice-100": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "decision-1",
+          "label": "Primero, esta voz.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a1.choice-100": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g12",
+        "kind": "grammar",
+        "title": "Este/ese/aquel и формы числа",
+        "meaning": "Este/esta/estos/estas — рядом с говорящим; ese/esa/esos/esas — дальше или рядом с собеседником; aquel/aquella/aquellos/aquellas — вдалеке. Согласуйте указательное слово с названием вещи. В наших сценах предметы показаны на изображении, поэтому расстояние видно.",
+        "example": "Esta llave es pequeña."
+      },
+      {
+        "key": "es.a1.v18.19",
+        "kind": "word",
+        "title": "barato/a",
+        "meaning": "дешёвый"
+      },
+      {
+        "key": "es.a1.v18.20",
+        "kind": "word",
+        "title": "abierto/a",
+        "meaning": "открытый"
+      },
+      {
+        "key": "es.a1.v18.21",
+        "kind": "word",
+        "title": "cerrado/a",
+        "meaning": "закрытый"
+      },
+      {
+        "key": "es.a1.v18.22",
+        "kind": "word",
+        "title": "vender",
+        "meaning": "продавать"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-100",
+    "openings": [
+      "¿Qué dice la nota?",
+      "¿Qué dice la nota?"
+    ],
+    "contact": "person-4b04c51d7",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Магазин у рынка». Запись: 20 euros / 10 euros / Tela nueva / Caja de Bruno. Подтверждённый ответ: Застёжку и пригодность сумки к дороге. Затем: Подписанный пакет или фотография ткани в исходной упаковке.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. ¿Otra pregunta?",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "es.a1.choice-6",
+      "es.a1.choice-7",
+      "es.a1.choice-8",
+      "es.a1.choice-9",
+      "es.a1.choice-10",
+      "es.a1.choice-11",
+      "es.a1.choice-12",
+      "es.a1.choice-13",
+      "es.a1.choice-14",
+      "es.a1.choice-15",
+      "es.a1.choice-16",
+      "es.a1.choice-17",
+      "es.a1.choice-18",
+      "es.a1.choice-19",
+      "es.a1.choice-20",
+      "es.a1.choice-21",
+      "es.a1.choice-22",
+      "es.a1.choice-23",
+      "es.a1.choice-24",
+      "es.a1.choice-25",
+      "es.a1.choice-26",
+      "es.a1.choice-27",
+      "es.a1.choice-28",
+      "es.a1.choice-29",
+      "es.a1.choice-30",
+      "es.a1.choice-31",
+      "es.a1.choice-32",
+      "es.a1.choice-33",
+      "es.a1.choice-34",
+      "es.a1.choice-35",
+      "es.a1.choice-36",
+      "es.a1.choice-37",
+      "es.a1.choice-38",
+      "es.a1.choice-39",
+      "es.a1.choice-40",
+      "es.a1.choice-41",
+      "es.a1.choice-42",
+      "es.a1.choice-43",
+      "es.a1.choice-44",
+      "es.a1.choice-45",
+      "es.a1.choice-46",
+      "es.a1.choice-47",
+      "es.a1.choice-48",
+      "es.a1.choice-49",
+      "es.a1.choice-50",
+      "es.a1.choice-51",
+      "es.a1.choice-52",
+      "es.a1.choice-53",
+      "es.a1.choice-54",
+      "es.a1.choice-55",
+      "es.a1.choice-56",
+      "es.a1.choice-57",
+      "es.a1.choice-58",
+      "es.a1.choice-59",
+      "es.a1.choice-60",
+      "es.a1.choice-61",
+      "es.a1.choice-62",
+      "es.a1.choice-63",
+      "es.a1.choice-64",
+      "es.a1.choice-65",
+      "es.a1.choice-66",
+      "es.a1.choice-67",
+      "es.a1.choice-68",
+      "es.a1.choice-69",
+      "es.a1.choice-70",
+      "es.a1.choice-71",
+      "es.a1.choice-72",
+      "es.a1.choice-73",
+      "es.a1.choice-74",
+      "es.a1.choice-75",
+      "es.a1.choice-76",
+      "es.a1.choice-77",
+      "es.a1.choice-78",
+      "es.a1.choice-79",
+      "es.a1.choice-80",
+      "es.a1.choice-81",
+      "es.a1.choice-82",
+      "es.a1.choice-83",
+      "es.a1.choice-84",
+      "es.a1.choice-85",
+      "es.a1.choice-86",
+      "es.a1.choice-87",
+      "es.a1.choice-88",
+      "es.a1.choice-89",
+      "es.a1.choice-90",
+      "es.a1.choice-91",
+      "es.a1.choice-92",
+      "es.a1.choice-93",
+      "es.a1.choice-94",
+      "es.a1.choice-95",
+      "es.a1.choice-96",
+      "es.a1.choice-97",
+      "es.a1.choice-98",
+      "es.a1.choice-99",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 100 завершён"
+    }
+  }
+}

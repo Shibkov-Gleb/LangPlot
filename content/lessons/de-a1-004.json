@@ -1,0 +1,1073 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.de.a1.de-a1-004",
+    "version": "1.0.0",
+    "title": "До завтра",
+    "language": "de",
+    "level": "A1",
+    "status": "draft",
+    "description": "Первый день · урок 4"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "lena",
+      "name": "Лена",
+      "knownFacts": []
+    },
+    {
+      "id": "artjom",
+      "name": "Артём",
+      "knownFacts": []
+    },
+    {
+      "id": "person-d7fe06c27a",
+      "name": "Языковая практика",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "de.a1.v01.16",
+      "description": "хорошо; ладно"
+    },
+    {
+      "id": "de.a1.v01.18",
+      "description": "конечно"
+    },
+    {
+      "id": "de.a1.v01.19",
+      "description": "Как у тебя дела?"
+    },
+    {
+      "id": "de.a1.v01.20",
+      "description": "У меня всё хорошо, спасибо."
+    },
+    {
+      "id": "de.a1.v01.21",
+      "description": "Приятно познакомиться."
+    },
+    {
+      "id": "de.a1.v01.22",
+      "description": "До завтра."
+    },
+    {
+      "id": "de.a1.v01.09",
+      "description": "спасибо"
+    },
+    {
+      "id": "de.a1.v01.02",
+      "description": "доброе утро"
+    },
+    {
+      "id": "de.a1.v01.07",
+      "description": "пока"
+    },
+    {
+      "id": "de.a1.g18.1",
+      "description": "В вопросе с ответом ja/nein глагол идёт первым: Sind Sie …? Вопросительный знак не меняет форму глагола."
+    },
+    {
+      "id": "de.a1.listen",
+      "description": "Понимание реплик и порядка диалога"
+    }
+  ],
+  "resources": [
+    {
+      "id": "school",
+      "path": "assets/german/school.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-22104654da17641cf8154a8a",
+      "path": "assets/voices/de-a1/22104654da17641cf8154a8a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-31291fdc5be7c4bf2378ade1",
+      "path": "assets/voices/de-a1/31291fdc5be7c4bf2378ade1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-0f2204cd9be18c8386923aa5",
+      "path": "assets/voices/de-a1/0f2204cd9be18c8386923aa5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-fcc04fd25543ecbbf79e7bf5",
+      "path": "assets/voices/de-a1/fcc04fd25543ecbbf79e7bf5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-36c5a76642757cf6bbe47d56",
+      "path": "assets/voices/de-a1/36c5a76642757cf6bbe47d56.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-20988e178497a3a796994ad6",
+      "path": "assets/voices/de-a1/20988e178497a3a796994ad6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-af74938cf41e4aedb6e92cf5",
+      "path": "assets/voices/de-a1/af74938cf41e4aedb6e92cf5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9601a44bfff2ef24ca533982",
+      "path": "assets/voices/de-a1/9601a44bfff2ef24ca533982.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c24a4f39d06c187a7c9c9935",
+      "path": "assets/voices/de-a1/c24a4f39d06c187a7c9c9935.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d06c259052a0d3064a324a73",
+      "path": "assets/voices/de-a1/d06c259052a0d3064a324a73.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "За стеной закрывают кран. Лена приносит листок с несколькими приветствиями: утром Артёму нужно будет самому войти в школу. На слове «завтра» она останавливает ручку.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-check",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-check-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a1.choice-3",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-check-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a1.choice-3",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Лена несёт лёгкую сумку, оставляя Артёму чемодан. В памяти героя: «Vielen Dank.»",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Лена оставляет сумку у порога; Артём сам выбирает, где её поставить. В памяти героя: «Danke. Gute Nacht.»",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Wie geht es dir?",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "Wie geht es dir?",
+          "note": "de.a1.v01.19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "voiceId": "voice-22104654da17641cf8154a8a"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mir geht es gut, danke.",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "Mir geht es gut, danke.",
+          "note": "de.a1.v01.20"
+        },
+        {
+          "text": "danke",
+          "note": "de.a1.v01.09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "artjom",
+      "voiceId": "voice-31291fdc5be7c4bf2378ade1"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Okay?",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "Okay",
+          "note": "de.a1.v01.16"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "voiceId": "voice-0f2204cd9be18c8386923aa5"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Okay.",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "Okay",
+          "note": "de.a1.v01.16"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "listening",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "artjom",
+      "voiceId": "voice-fcc04fd25543ecbbf79e7bf5"
+    },
+    {
+      "id": "listening",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Вспомните диалог. Какая реплика звучит последней?",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "listening-correct",
+          "label": "«Okay.»",
+          "target": "document",
+          "setFlags": {}
+        },
+        {
+          "id": "listening-wrong-1",
+          "label": "«Wie geht es dir?»",
+          "target": "listening",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.listen"
+      ],
+      "caption": "Понимание диалога",
+      "exercise": {
+        "skill": "de.a1.listen",
+        "correct": "listening-correct",
+        "feedback": "Посмотрите порядок реплик в диалоге и попробуйте ещё раз.",
+        "review": false
+      }
+    },
+    {
+      "id": "document",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Freut mich. Bis morgen.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-document",
+          "label": "Далее",
+          "target": "pronunciation",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Листок Лены · прочитайте документ"
+    },
+    {
+      "id": "pronunciation",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Ü: губы как для «у», язык как для «и». В tschüs начальная группа звучит как «ч». Повторите tschüs — gut, различая гласные.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-pronunciation",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Звук и чтение · повторите реплики вслух"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Okay.",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "Okay",
+          "note": "de.a1.v01.16"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "vocab-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-fcc04fd25543ecbbf79e7bf5",
+      "caption": "Активное слово · okay"
+    },
+    {
+      "id": "vocab-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mara: ____.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-0-correct",
+          "label": "Okay",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-0-wrong-1",
+          "label": "Natürlich",
+          "target": "vocab-0",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-0-wrong-2",
+          "label": "Wie geht es dir?",
+          "target": "vocab-0",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.16"
+      ],
+      "caption": "Вставьте слово: хорошо; ладно.",
+      "exercise": {
+        "skill": "de.a1.v01.16",
+        "correct": "vocab-0-correct",
+        "feedback": "Подумайте о значении «хорошо; ладно». Правильная модель: Mara: Okay.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Natürlich.",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "Natürlich",
+          "note": "de.a1.v01.18"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "vocab-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-36c5a76642757cf6bbe47d56",
+      "caption": "Активное слово · natürlich"
+    },
+    {
+      "id": "vocab-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Lena: ____.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-1-wrong-0",
+          "label": "Wie geht es dir?",
+          "target": "vocab-1",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-1-wrong-1",
+          "label": "Mir geht es gut, danke.",
+          "target": "vocab-1",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-1-correct",
+          "label": "Natürlich",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.18"
+      ],
+      "caption": "Вставьте слово: конечно.",
+      "exercise": {
+        "skill": "de.a1.v01.18",
+        "correct": "vocab-1-correct",
+        "feedback": "Подумайте о значении «конечно». Правильная модель: Lena: Natürlich.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Wie geht es dir?",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "Wie geht es dir?",
+          "note": "de.a1.v01.19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "vocab-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-22104654da17641cf8154a8a",
+      "caption": "Активное слово · Wie geht es dir?"
+    },
+    {
+      "id": "vocab-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Lena: ____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-2-wrong-0",
+          "label": "Freut mich.",
+          "target": "vocab-2",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-2-correct",
+          "label": "Wie geht es dir?",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-2-wrong-2",
+          "label": "Mir geht es gut, danke.",
+          "target": "vocab-2",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.19"
+      ],
+      "caption": "Вставьте слово: Как у тебя дела?.",
+      "exercise": {
+        "skill": "de.a1.v01.19",
+        "correct": "vocab-2-correct",
+        "feedback": "Подумайте о значении «Как у тебя дела?». Правильная модель: Lena: Wie geht es dir?",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mir geht es gut, danke.",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "Mir geht es gut, danke.",
+          "note": "de.a1.v01.20"
+        },
+        {
+          "text": "danke",
+          "note": "de.a1.v01.09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "vocab-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-31291fdc5be7c4bf2378ade1",
+      "caption": "Активное слово · Mir geht es gut, danke."
+    },
+    {
+      "id": "vocab-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Artjom: ____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-3-correct",
+          "label": "Mir geht es gut, danke.",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-3-wrong-1",
+          "label": "Freut mich.",
+          "target": "vocab-3",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-3-wrong-2",
+          "label": "Bis morgen.",
+          "target": "vocab-3",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.20"
+      ],
+      "caption": "Вставьте слово: У меня всё хорошо, спасибо..",
+      "exercise": {
+        "skill": "de.a1.v01.20",
+        "correct": "vocab-3-correct",
+        "feedback": "Подумайте о значении «У меня всё хорошо, спасибо.». Правильная модель: Artjom: Mir geht es gut, danke.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Freut mich.",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "Freut mich.",
+          "note": "de.a1.v01.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-4",
+          "label": "Далее",
+          "target": "vocab-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-20988e178497a3a796994ad6",
+      "caption": "Активное слово · Freut mich."
+    },
+    {
+      "id": "vocab-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Emre: ____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-4-wrong-0",
+          "label": "Bis morgen.",
+          "target": "vocab-4",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-4-wrong-1",
+          "label": "Okay",
+          "target": "vocab-4",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-4-correct",
+          "label": "Freut mich.",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.21"
+      ],
+      "caption": "Вставьте слово: Приятно познакомиться..",
+      "exercise": {
+        "skill": "de.a1.v01.21",
+        "correct": "vocab-4-correct",
+        "feedback": "Подумайте о значении «Приятно познакомиться.». Правильная модель: Emre: Freut mich.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bis morgen.",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "Bis morgen.",
+          "note": "de.a1.v01.22"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-5",
+          "label": "Далее",
+          "target": "vocab-5",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-af74938cf41e4aedb6e92cf5",
+      "caption": "Активное слово · Bis morgen."
+    },
+    {
+      "id": "vocab-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sofia: ____",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-5-wrong-0",
+          "label": "Natürlich",
+          "target": "vocab-5",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-5-correct",
+          "label": "Bis morgen.",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-5-wrong-2",
+          "label": "Okay",
+          "target": "vocab-5",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.22"
+      ],
+      "caption": "Вставьте слово: До завтра..",
+      "exercise": {
+        "skill": "de.a1.v01.22",
+        "correct": "vocab-5-correct",
+        "feedback": "Подумайте о значении «До завтра.». Правильная модель: Sofia: Bis morgen.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ Sie hier?",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "Sie sind",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "Sind",
+          "target": "grammar-reply",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.g18.1"
+      ],
+      "caption": "Общий вопрос",
+      "exercise": {
+        "skill": "de.a1.g18.1",
+        "correct": "grammar-correct",
+        "feedback": "В вопросе с ответом ja/nein глагол идёт первым: Sind Sie …? Вопросительный знак не меняет форму глагола.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar-reply",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sind Sie hier?",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "Sind Sie hier?",
+          "note": "de.a1.g18.1"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-grammar-reply",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-9601a44bfff2ef24ca533982",
+      "caption": "Проверьте форму и повторите предложение целиком."
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Bis morgen.",
+          "target": "answer-0",
+          "setFlags": {
+            "de.a1.choice-4": true
+          },
+          "journalEntry": "Артём договаривается встретиться у входа."
+        },
+        {
+          "id": "decision-1",
+          "label": "Danke. Tschüs.",
+          "target": "answer-1",
+          "setFlags": {
+            "de.a1.choice-4": false
+          },
+          "journalEntry": "Он выбирает прийти сам; Лена оставляет ему нарисованную схему."
+        }
+      ],
+      "caption": "Сюжетное решение · языковые ошибки его не меняют"
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bis morgen, Artjom.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "voiceId": "voice-c24a4f39d06c187a7c9c9935"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Артём договаривается встретиться у входа.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "converge",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Tschüs.",
+      "resourceId": "school",
+      "marks": [
+        {
+          "text": "Tschüs",
+          "note": "de.a1.v01.07"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "voiceId": "voice-d06c259052a0d3064a324a73"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Он выбирает прийти сам; Лена оставляет ему нарисованную схему.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "converge",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "converge",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Сведения и ваш выбор записаны в журнале. Перед следующим шагом проверьте сообщения.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-converge",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Короткая пауза перед разговором.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь доступны на странице курса.",
+      "resourceId": "school",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "de.a1.v01.16",
+        "kind": "word",
+        "title": "okay",
+        "meaning": "хорошо; ладно",
+        "example": "Mara: Okay."
+      },
+      {
+        "key": "de.a1.v01.18",
+        "kind": "word",
+        "title": "natürlich",
+        "meaning": "конечно",
+        "example": "Lena: Natürlich."
+      },
+      {
+        "key": "de.a1.v01.19",
+        "kind": "word",
+        "title": "Wie geht es dir?",
+        "meaning": "Как у тебя дела?",
+        "example": "Lena: Wie geht es dir?"
+      },
+      {
+        "key": "de.a1.v01.20",
+        "kind": "word",
+        "title": "Mir geht es gut, danke.",
+        "meaning": "У меня всё хорошо, спасибо.",
+        "example": "Artjom: Mir geht es gut, danke."
+      },
+      {
+        "key": "de.a1.v01.21",
+        "kind": "word",
+        "title": "Freut mich.",
+        "meaning": "Приятно познакомиться.",
+        "example": "Emre: Freut mich."
+      },
+      {
+        "key": "de.a1.v01.22",
+        "kind": "word",
+        "title": "Bis morgen.",
+        "meaning": "До завтра.",
+        "example": "Sofia: Bis morgen."
+      },
+      {
+        "key": "de.a1.v01.09",
+        "kind": "word",
+        "title": "danke",
+        "meaning": "спасибо",
+        "example": "Artjom: Danke."
+      },
+      {
+        "key": "de.a1.v01.02",
+        "kind": "word",
+        "title": "guten Morgen",
+        "meaning": "доброе утро",
+        "example": "Mitarbeiterin: Guten Morgen."
+      },
+      {
+        "key": "de.a1.v01.07",
+        "kind": "word",
+        "title": "tschüs",
+        "meaning": "пока",
+        "example": "Lena: Tschüs."
+      },
+      {
+        "key": "de.a1.g18.1",
+        "kind": "grammar",
+        "title": "Общий вопрос",
+        "meaning": "В вопросе с ответом ja/nein глагол идёт первым: Sind Sie …? Вопросительный знак не меняет форму глагола.",
+        "example": "Sind Sie hier?"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "de.a1.choice-4",
+    "openings": [
+      "Wie geht es dir?",
+      "Wie geht es dir?"
+    ],
+    "carryFlags": [
+      "de.a1.choice-1",
+      "de.a1.choice-2",
+      "de.a1.choice-3",
+      "story.route-f"
+    ],
+    "contact": "lena",
+    "contactRole": "Сообщение или короткая записка",
+    "phoneContext": "Обсуждайте только увиденную сцену и документ «Листок Лены»: Freut mich. Bis morgen.\nВы знаете только произнесённое при вас и переданные вам сведения. Не раскрывайте будущие события. Учебные примеры не являются фактами сюжета.\nДва хода: ответьте на вопрос одной короткой репликой; затем уточните одну деталь показанного документа. Можно сказать, что ответа пока нет. Цель — сделать сведения понятными собеседнику, а не получить секретную улику.",
+    "reply": "Danke. Noch eine Frage?",
+    "presentation": {
+      "location": "Линденфельд · 2027",
+      "time": "Право на завтра",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 4 завершён"
+    },
+    "initialFlags": {},
+    "exportFlags": [
+      "story.route-f"
+    ],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": []
+  }
+}

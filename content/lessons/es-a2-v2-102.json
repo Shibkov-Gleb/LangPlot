@@ -1,0 +1,2610 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-102",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Кому достанется зеркало",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 102"
+  },
+  "entrySceneId": "u131-arrival",
+  "resources": [
+    {
+      "id": "setting-131",
+      "path": "assets/spanish-v2/cabinet.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-a4a39d2f210ea4caef2d289a",
+      "path": "assets/voices/es-a2-gemini/c5501714e95dcca0699cf355.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-vidal",
+      "path": "assets/spanish-v2/portrait-vidal.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-4d1dd211fff1cbdefa3d3a99",
+      "path": "assets/voices/es-a2-gemini/cbcea50b22f7580baa1b03c7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-bdf772a98318c67795f5d08e",
+      "path": "assets/voices/es-a2-gemini/a6219e72ad9cb8013d194a1a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "vidal",
+      "name": "Видаль",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g19",
+      "description": "Два дополнения и замена le/les на se"
+    },
+    {
+      "id": "es.a2.v34.10",
+      "description": "detrás"
+    },
+    {
+      "id": "es.a2.v34.11",
+      "description": "alrededor de"
+    },
+    {
+      "id": "es.a2.v34.12",
+      "description": "a través de"
+    },
+    {
+      "id": "es.a2.v34.13",
+      "description": "hacia"
+    },
+    {
+      "id": "es.a2.v34.14",
+      "description": "poner"
+    },
+    {
+      "id": "es.a2.v34.15",
+      "description": "quitar"
+    },
+    {
+      "id": "es.a2.v34.16",
+      "description": "mover"
+    },
+    {
+      "id": "es.a2.v34.17",
+      "description": "subir"
+    },
+    {
+      "id": "es.a2.v34.18",
+      "description": "bajar"
+    },
+    {
+      "id": "es.a2.g19-q4576849f",
+      "description": "Два дополнения и замена le/les на se"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u131-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Видаль просит передать рамку с отражениями ему лично. Никита предлагает только общий осмотр при свидетелях. Он знает, что рамка важна, но не знает всех причин интереса финансиста.",
+      "resourceId": "setting-131",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u131-next-arrival",
+          "label": "Далее",
+          "target": "u131-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u131-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-131",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u131-memory-known-0",
+          "label": "Продолжить",
+          "target": "u131-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-130",
+            "equals": true
+          }
+        },
+        {
+          "id": "u131-memory-known-1",
+          "label": "Продолжить",
+          "target": "u131-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-130",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u131-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-131",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u131-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u131-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-130",
+            "equals": true
+          }
+        },
+        {
+          "id": "u131-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u131-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-130",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u131-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Primero voy a revisar este documento.».",
+      "resourceId": "setting-131",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u131-next-memory-a",
+          "label": "Далее",
+          "target": "u131-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u131-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Primero quiero escuchar otra vez.».",
+      "resourceId": "setting-131",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u131-next-memory-b",
+          "label": "Далее",
+          "target": "u131-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u131-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-131",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u131-next-memory-neutral",
+          "label": "Далее",
+          "target": "u131-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u131-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Solicitud de Rafael Vidal / Original bajo registro",
+      "resourceId": "setting-131",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u131-next-artifact",
+          "label": "Далее",
+          "target": "practice-131-es-a2-v34-11-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-a4a39d2f210ea4caef2d289a"
+    },
+    {
+      "id": "u131-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Единоличный вывоз рамки, не возможность общего осмотра.",
+      "resourceId": "setting-131",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u131-next-meaning-check",
+          "label": "Далее",
+          "target": "u131-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u131-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-131",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u131-decision-0",
+          "label": "Se la mostramos aquí.",
+          "target": "u131-answer-0",
+          "setFlags": {
+            "es.a2.choice-131": true
+          },
+          "journalEntry": "Он видит отражение, но не получает единоличного доступа.",
+          "translation": "Мы покажем ей это здесь."
+        },
+        {
+          "id": "u131-decision-1",
+          "label": "Quiero registrar la solicitud.",
+          "target": "u131-answer-1",
+          "setFlags": {
+            "es.a2.choice-131": false
+          },
+          "journalEntry": "Позже Видаль не сможет отрицать свой интерес."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u131-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "De acuerdo.",
+      "resourceId": "setting-131",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u131-next-answer-0",
+          "label": "Далее",
+          "target": "u131-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "vidal",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-vidal",
+      "voiceId": "voice-4d1dd211fff1cbdefa3d3a99"
+    },
+    {
+      "id": "u131-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Он видит отражение, но не получает единоличного доступа.",
+      "resourceId": "setting-131",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u131-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u131-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La anoto.",
+      "resourceId": "setting-131",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u131-next-answer-1",
+          "label": "Далее",
+          "target": "u131-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-bdf772a98318c67795f5d08e"
+    },
+    {
+      "id": "u131-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Позже Видаль не сможет отрицать свой интерес.",
+      "resourceId": "setting-131",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u131-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u131-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Nikita, ¿puedo ver la pieza un momento? Quiero mirarla de cerca.",
+      "speakerId": "vidal",
+      "resourceId": "setting-131",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "u131-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, claro. Está aquí, sobre la mesa. Pero hay que tener cuidado: es frágil.",
+      "speakerId": "nikita",
+      "resourceId": "setting-131",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u131-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Veo que la has puesto con mucho esmero. ¿Y esas marcas de alrededor de la orilla?",
+      "speakerId": "vidal",
+      "resourceId": "setting-131",
+      "marks": [
+        {
+          "text": "alrededor de",
+          "note": "es.a2.v34.11"
+        },
+        {
+          "text": "puesto",
+          "note": "es.a2.v34.14"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.11",
+        "es.a2.v34.14"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "u131-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No estoy seguro. Quizá son del marco. Mejor no mover nada hasta que venga Inés.",
+      "speakerId": "nikita",
+      "resourceId": "setting-131",
+      "marks": [
+        {
+          "text": "mover",
+          "note": "es.a2.v34.16"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.16"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u131-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ya estoy aquí. ¿Qué pasa? ¿Habéis encontrado algo?",
+      "speakerId": "ines",
+      "resourceId": "setting-131",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u131-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Solo quería ver la pieza de cerca. Inés, ¿puedes quitar el polvo de detrás sin tocarla mucho?",
+      "speakerId": "vidal",
+      "resourceId": "setting-131",
+      "marks": [
+        {
+          "text": "detrás",
+          "note": "es.a2.v34.10"
+        },
+        {
+          "text": "quitar",
+          "note": "es.a2.v34.15"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.10",
+        "es.a2.v34.15"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "u131-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Puedo intentarlo, pero primero hay que registrar la pieza. El original no sale sin registro.",
+      "speakerId": "ines",
+      "resourceId": "setting-131",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u131-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entiendo. Pero necesito examinarla a través de la lámpara. La luz puede revelar detalles.",
+      "speakerId": "vidal",
+      "resourceId": "setting-131",
+      "marks": [
+        {
+          "text": "a través de",
+          "note": "es.a2.v34.12"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "u131-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Podemos hacerlo aquí, con todos presentes. Así nadie se la lleva sin que los demás lo vean.",
+      "speakerId": "nikita",
+      "resourceId": "setting-131",
+      "marks": [
+        {
+          "text": "se la lleva",
+          "note": "es.a2.g19"
+        }
+      ],
+      "introduces": [
+        "es.a2.g19"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u131-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y si la subimos un poco para ver mejor el borde inferior?",
+      "speakerId": "vidal",
+      "resourceId": "setting-131",
+      "marks": [
+        {
+          "text": "subimos",
+          "note": "es.a2.v34.17"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.17"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "u131-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, pero con cuidado. Yo la sostengo y tú miras. Luego la bajamos despacio.",
+      "speakerId": "ines",
+      "resourceId": "setting-131",
+      "marks": [
+        {
+          "text": "bajamos",
+          "note": "es.a2.v34.18"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.18"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u131-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "De acuerdo. ¿Puedes inclinarla hacia la ventana? Así la luz da de lleno.",
+      "speakerId": "vidal",
+      "resourceId": "setting-131",
+      "marks": [
+        {
+          "text": "hacia",
+          "note": "es.a2.v34.13"
+        }
+      ],
+      "introduces": [
+        "es.a2.v34.13"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "u131-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Espera, mejor no la movemos más. Ya hemos visto bastante por ahora.",
+      "speakerId": "nikita",
+      "resourceId": "setting-131",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u131-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Tienes razón. Pero, Nikita, démela a mí. Solo por un momento.",
+      "speakerId": "vidal",
+      "resourceId": "setting-131",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "u131-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Se la mostramos aquí, Vidal. No hace falta que te la lleves. Podemos seguir mirando entre todos.",
+      "speakerId": "nikita",
+      "resourceId": "setting-131",
+      "marks": [
+        {
+          "text": "Se la mostramos",
+          "note": "es.a2.g19"
+        },
+        {
+          "text": "te la lleves",
+          "note": "es.a2.g19"
+        }
+      ],
+      "introduces": [
+        "es.a2.g19",
+        "es.a2.g19"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-expanded-15",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u131-expanded-15",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Exacto. El original no sale sin registro. Y ahora mismo no está registrado para salir.",
+      "speakerId": "ines",
+      "resourceId": "setting-131",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-expanded-16",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u131-expanded-16",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entiendo. Está bien, la miramos aquí.",
+      "speakerId": "vidal",
+      "resourceId": "setting-131",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u131-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Veo que la has puesto con mucho esmero. ¿Y esas marcas de ____ la orilla?",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.11"
+      ],
+      "support": {
+        "model": "Veo que la has puesto con mucho esmero. ¿Y esas marcas de alrededor de la orilla?",
+        "translation": "Вижу, ты её положил с большим старанием. А эти отметины вокруг края?",
+        "explanation": "вокруг"
+      },
+      "id": "practice-131-es-a2-v34-11-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.11",
+        "correct": "option-0",
+        "feedback": "вокруг",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "mover",
+          "target": "practice-131-es-a2-v34-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-14-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Veo que la has puesto con mucho esmero. ¿Y esas marcas de ____ la orilla?",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.11"
+      ],
+      "support": {
+        "model": "Veo que la has puesto con mucho esmero. ¿Y esas marcas de alrededor de la orilla?",
+        "translation": "Вижу, ты её положил с большим старанием. А эти отметины вокруг края?",
+        "explanation": "вокруг"
+      },
+      "id": "practice-131-es-a2-v34-11-recall",
+      "caption": "Восстановите выражение: «вокруг»",
+      "exercise": {
+        "skill": "es.a2.v34.11",
+        "correct": "option-0",
+        "feedback": "вокруг",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.11"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "mover",
+          "target": "practice-131-es-a2-v34-11-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Veo que la has ____ con mucho esmero. ¿Y esas marcas de alrededor de la orilla?",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.14"
+      ],
+      "support": {
+        "model": "Veo que la has puesto con mucho esmero. ¿Y esas marcas de alrededor de la orilla?",
+        "translation": "Вижу, ты её положил с большим старанием. А эти отметины вокруг края?",
+        "explanation": "ставить; класть"
+      },
+      "id": "practice-131-es-a2-v34-14-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.14",
+        "correct": "option-0",
+        "feedback": "ставить; класть",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "mover",
+          "target": "practice-131-es-a2-v34-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Veo que la has ____ con mucho esmero. ¿Y esas marcas de alrededor de la orilla?",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.14"
+      ],
+      "support": {
+        "model": "Veo que la has puesto con mucho esmero. ¿Y esas marcas de alrededor de la orilla?",
+        "translation": "Вижу, ты её положил с большим старанием. А эти отметины вокруг края?",
+        "explanation": "ставить; класть"
+      },
+      "id": "practice-131-es-a2-v34-14-recall",
+      "caption": "Восстановите выражение: «ставить; класть»",
+      "exercise": {
+        "skill": "es.a2.v34.14",
+        "correct": "option-0",
+        "feedback": "ставить; класть",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "mover",
+          "target": "practice-131-es-a2-v34-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No estoy seguro. Quizá son del marco. Mejor no ____ nada hasta que venga Inés.",
+      "resourceId": "setting-131",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.16"
+      ],
+      "support": {
+        "model": "No estoy seguro. Quizá son del marco. Mejor no mover nada hasta que venga Inés.",
+        "translation": "Я не уверен. Может быть, от рамки. Лучше ничего не двигать, пока не придёт Инес.",
+        "explanation": "двигать"
+      },
+      "id": "practice-131-es-a2-v34-16-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.16",
+        "correct": "option-0",
+        "feedback": "двигать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "mover",
+          "target": "practice-131-es-a2-v34-10-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No estoy seguro. Quizá son del marco. Mejor no ____ nada hasta que venga Inés.",
+      "resourceId": "setting-131",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.16"
+      ],
+      "support": {
+        "model": "No estoy seguro. Quizá son del marco. Mejor no mover nada hasta que venga Inés.",
+        "translation": "Я не уверен. Может быть, от рамки. Лучше ничего не двигать, пока не придёт Инес.",
+        "explanation": "двигать"
+      },
+      "id": "practice-131-es-a2-v34-16-recall",
+      "caption": "Восстановите выражение: «двигать»",
+      "exercise": {
+        "skill": "es.a2.v34.16",
+        "correct": "option-0",
+        "feedback": "двигать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "mover",
+          "target": "practice-131-es-a2-v34-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Solo quería ver la pieza de cerca. Inés, ¿puedes quitar el polvo de ____ sin tocarla mucho?",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.10"
+      ],
+      "support": {
+        "model": "Solo quería ver la pieza de cerca. Inés, ¿puedes quitar el polvo de detrás sin tocarla mucho?",
+        "translation": "Я просто хотел рассмотреть деталь вблизи. Инес, можешь убрать пыль сзади, не трогая её сильно?",
+        "explanation": "сзади"
+      },
+      "id": "practice-131-es-a2-v34-10-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.10",
+        "correct": "option-0",
+        "feedback": "сзади",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "detrás",
+          "target": "practice-131-es-a2-v34-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-10-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-10-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Solo quería ver la pieza de cerca. Inés, ¿puedes quitar el polvo de ____ sin tocarla mucho?",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.10"
+      ],
+      "support": {
+        "model": "Solo quería ver la pieza de cerca. Inés, ¿puedes quitar el polvo de detrás sin tocarla mucho?",
+        "translation": "Я просто хотел рассмотреть деталь вблизи. Инес, можешь убрать пыль сзади, не трогая её сильно?",
+        "explanation": "сзади"
+      },
+      "id": "practice-131-es-a2-v34-10-recall",
+      "caption": "Восстановите выражение: «сзади»",
+      "exercise": {
+        "skill": "es.a2.v34.10",
+        "correct": "option-0",
+        "feedback": "сзади",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "detrás",
+          "target": "practice-131-es-a2-v34-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Solo quería ver la pieza de cerca. Inés, ¿puedes ____ el polvo de detrás sin tocarla mucho?",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.15"
+      ],
+      "support": {
+        "model": "Solo quería ver la pieza de cerca. Inés, ¿puedes quitar el polvo de detrás sin tocarla mucho?",
+        "translation": "Я просто хотел рассмотреть деталь вблизи. Инес, можешь убрать пыль сзади, не трогая её сильно?",
+        "explanation": "убирать; снимать"
+      },
+      "id": "practice-131-es-a2-v34-15-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.15",
+        "correct": "option-0",
+        "feedback": "убирать; снимать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "quitar",
+          "target": "practice-131-es-a2-v34-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Solo quería ver la pieza de cerca. Inés, ¿puedes ____ el polvo de detrás sin tocarla mucho?",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.15"
+      ],
+      "support": {
+        "model": "Solo quería ver la pieza de cerca. Inés, ¿puedes quitar el polvo de detrás sin tocarla mucho?",
+        "translation": "Я просто хотел рассмотреть деталь вблизи. Инес, можешь убрать пыль сзади, не трогая её сильно?",
+        "explanation": "убирать; снимать"
+      },
+      "id": "practice-131-es-a2-v34-15-recall",
+      "caption": "Восстановите выражение: «убирать; снимать»",
+      "exercise": {
+        "skill": "es.a2.v34.15",
+        "correct": "option-0",
+        "feedback": "убирать; снимать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "quitar",
+          "target": "practice-131-es-a2-v34-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entiendo. Pero necesito examinarla ____ la lámpara. La luz puede revelar detalles.",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.12"
+      ],
+      "support": {
+        "model": "Entiendo. Pero necesito examinarla a través de la lámpara. La luz puede revelar detalles.",
+        "translation": "Понимаю. Но мне нужно рассмотреть её через лампу. Свет может выявить детали.",
+        "explanation": "через; сквозь"
+      },
+      "id": "practice-131-es-a2-v34-12-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.12",
+        "correct": "option-0",
+        "feedback": "через; сквозь",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "a través de",
+          "target": "practice-131-es-a2-v34-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-12-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entiendo. Pero necesito examinarla ____ la lámpara. La luz puede revelar detalles.",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.12"
+      ],
+      "support": {
+        "model": "Entiendo. Pero necesito examinarla a través de la lámpara. La luz puede revelar detalles.",
+        "translation": "Понимаю. Но мне нужно рассмотреть её через лампу. Свет может выявить детали.",
+        "explanation": "через; сквозь"
+      },
+      "id": "practice-131-es-a2-v34-12-recall",
+      "caption": "Восстановите выражение: «через; сквозь»",
+      "exercise": {
+        "skill": "es.a2.v34.12",
+        "correct": "option-0",
+        "feedback": "через; сквозь",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "a través de",
+          "target": "practice-131-es-a2-v34-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-12-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y si la ____ un poco para ver mejor el borde inferior?",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.17"
+      ],
+      "support": {
+        "model": "¿Y si la subimos un poco para ver mejor el borde inferior?",
+        "translation": "А если мы её немного поднимем, чтобы лучше видеть нижний край?",
+        "explanation": "поднимать; подниматься"
+      },
+      "id": "practice-131-es-a2-v34-17-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.17",
+        "correct": "option-0",
+        "feedback": "поднимать; подниматься",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "subimos",
+          "target": "practice-131-es-a2-v34-18-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y si la ____ un poco para ver mejor el borde inferior?",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.17"
+      ],
+      "support": {
+        "model": "¿Y si la subimos un poco para ver mejor el borde inferior?",
+        "translation": "А если мы её немного поднимем, чтобы лучше видеть нижний край?",
+        "explanation": "поднимать; подниматься"
+      },
+      "id": "practice-131-es-a2-v34-17-recall",
+      "caption": "Восстановите выражение: «поднимать; подниматься»",
+      "exercise": {
+        "skill": "es.a2.v34.17",
+        "correct": "option-0",
+        "feedback": "поднимать; подниматься",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "subimos",
+          "target": "practice-131-es-a2-v34-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero con cuidado. Yo la sostengo y tú miras. Luego la ____ despacio.",
+      "resourceId": "setting-131",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.18"
+      ],
+      "support": {
+        "model": "Sí, pero con cuidado. Yo la sostengo y tú miras. Luego la bajamos despacio.",
+        "translation": "Да, но осторожно. Я её подержу, а ты смотри. Потом медленно опустим.",
+        "explanation": "опускать; спускаться"
+      },
+      "id": "practice-131-es-a2-v34-18-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.18",
+        "correct": "option-0",
+        "feedback": "опускать; спускаться",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "bajamos",
+          "target": "practice-131-es-a2-v34-13-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero con cuidado. Yo la sostengo y tú miras. Luego la ____ despacio.",
+      "resourceId": "setting-131",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.18"
+      ],
+      "support": {
+        "model": "Sí, pero con cuidado. Yo la sostengo y tú miras. Luego la bajamos despacio.",
+        "translation": "Да, но осторожно. Я её подержу, а ты смотри. Потом медленно опустим.",
+        "explanation": "опускать; спускаться"
+      },
+      "id": "practice-131-es-a2-v34-18-recall",
+      "caption": "Восстановите выражение: «опускать; спускаться»",
+      "exercise": {
+        "skill": "es.a2.v34.18",
+        "correct": "option-0",
+        "feedback": "опускать; спускаться",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "bajamos",
+          "target": "practice-131-es-a2-v34-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "De acuerdo. ¿Puedes inclinarla ____ la ventana? Así la luz da de lleno.",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.13"
+      ],
+      "support": {
+        "model": "De acuerdo. ¿Puedes inclinarla hacia la ventana? Así la luz da de lleno.",
+        "translation": "Хорошо. Можешь наклонить её к окну? Так свет падает прямо.",
+        "explanation": "по направлению к"
+      },
+      "id": "practice-131-es-a2-v34-13-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v34.13",
+        "correct": "option-0",
+        "feedback": "по направлению к",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "hacia",
+          "target": "practice-131-es-a2-g19-q4576849f-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-13-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "De acuerdo. ¿Puedes inclinarla ____ la ventana? Así la luz da de lleno.",
+      "resourceId": "setting-131",
+      "speakerId": "vidal",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v34.13"
+      ],
+      "support": {
+        "model": "De acuerdo. ¿Puedes inclinarla hacia la ventana? Así la luz da de lleno.",
+        "translation": "Хорошо. Можешь наклонить её к окну? Так свет падает прямо.",
+        "explanation": "по направлению к"
+      },
+      "id": "practice-131-es-a2-v34-13-recall",
+      "caption": "Восстановите выражение: «по направлению к»",
+      "exercise": {
+        "skill": "es.a2.v34.13",
+        "correct": "option-0",
+        "feedback": "по направлению к",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v34.13"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "hacia",
+          "target": "practice-131-es-a2-g19-q4576849f-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "alrededor de",
+          "target": "practice-131-es-a2-v34-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-131-es-a2-v34-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-vidal"
+    },
+    {
+      "id": "practice-131-es-a2-g19-q4576849f-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Le doy el papel a Mateo. Se lo doy.",
+      "caption": "Косвенное дополнение ставится перед прямым: me lo, te la, nos los. Le/les перед lo/la/los/las превращается в se: se lo doy a Mateo. Это se не означает возвратное действие. Род и число второго местоимения определяются передаваемой вещью.",
+      "resourceId": "setting-131",
+      "marks": [
+        {
+          "text": "Le doy el papel a Mateo. Se lo doy.",
+          "note": "es.a2.g19"
+        }
+      ],
+      "introduces": [
+        "es.a2.g19-q4576849f",
+        "es.a2.g19"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-131-es-a2-v34-11-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Даю ему карту",
+      "resourceId": "setting-131",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g19-q4576849f"
+      ],
+      "support": {
+        "model": "Le doy el papel a Mateo. Se lo doy.",
+        "translation": "Я отдаю роль Матео. Отдаю.",
+        "explanation": "Косвенное дополнение ставится перед прямым: me lo, te la, nos los. Le/les перед lo/la/los/las превращается в se: se lo doy a Mateo. Это se не означает возвратное действие. Род и число второго местоимения определяются передаваемой вещью."
+      },
+      "id": "practice-131-es-a2-g19-q4576849f-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g19-q4576849f",
+        "correct": "option-2",
+        "feedback": "Косвенное дополнение ставится перед прямым: me lo, te la, nos los. Le/les перед lo/la/los/las превращается в se: se lo doy a Mateo. Это se не означает возвратное действие. Род и число второго местоимения определяются передаваемой вещью.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g19-q4576849f"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "Se lo doy",
+          "target": "u131-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Lo se doy",
+          "target": "practice-131-es-a2-g19-q4576849f-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "Le lo doy",
+          "target": "practice-131-es-a2-g19-q4576849f-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-131",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Никиты письменное подтверждение, что рамку не будут выносить без регистрации.",
+      "resourceId": "setting-131",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-131",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g19",
+        "kind": "grammar",
+        "title": "Два дополнения и замена le/les на se",
+        "meaning": "Косвенное дополнение ставится перед прямым: me lo, te la, nos los. Le/les перед lo/la/los/las превращается в se: se lo doy a Mateo. Это se не означает возвратное действие. Род и число второго местоимения определяются передаваемой вещью.",
+        "example": "Le doy el papel a Mateo. Se lo doy."
+      },
+      {
+        "key": "es.a2.v34.10",
+        "kind": "word",
+        "title": "detrás",
+        "meaning": "сзади",
+        "example": "Solo quería ver la pieza de cerca. Inés, ¿puedes quitar el polvo de detrás sin tocarla mucho?"
+      },
+      {
+        "key": "es.a2.v34.11",
+        "kind": "word",
+        "title": "alrededor de",
+        "meaning": "вокруг",
+        "example": "Veo que la has puesto con mucho esmero. ¿Y esas marcas de alrededor de la orilla?"
+      },
+      {
+        "key": "es.a2.v34.12",
+        "kind": "word",
+        "title": "a través de",
+        "meaning": "через; сквозь",
+        "example": "Entiendo. Pero necesito examinarla a través de la lámpara. La luz puede revelar detalles."
+      },
+      {
+        "key": "es.a2.v34.13",
+        "kind": "word",
+        "title": "hacia",
+        "meaning": "по направлению к",
+        "example": "De acuerdo. ¿Puedes inclinarla hacia la ventana? Así la luz da de lleno."
+      },
+      {
+        "key": "es.a2.v34.14",
+        "kind": "word",
+        "title": "poner",
+        "meaning": "ставить; класть",
+        "example": "Veo que la has puesto con mucho esmero. ¿Y esas marcas de alrededor de la orilla?"
+      },
+      {
+        "key": "es.a2.v34.15",
+        "kind": "word",
+        "title": "quitar",
+        "meaning": "убирать; снимать",
+        "example": "Solo quería ver la pieza de cerca. Inés, ¿puedes quitar el polvo de detrás sin tocarla mucho?"
+      },
+      {
+        "key": "es.a2.v34.16",
+        "kind": "word",
+        "title": "mover",
+        "meaning": "двигать",
+        "example": "No estoy seguro. Quizá son del marco. Mejor no mover nada hasta que venga Inés."
+      },
+      {
+        "key": "es.a2.v34.17",
+        "kind": "word",
+        "title": "subir",
+        "meaning": "поднимать; подниматься",
+        "example": "¿Y si la subimos un poco para ver mejor el borde inferior?"
+      },
+      {
+        "key": "es.a2.v34.18",
+        "kind": "word",
+        "title": "bajar",
+        "meaning": "опускать; спускаться",
+        "example": "Sí, pero con cuidado. Yo la sostengo y tú miras. Luego la bajamos despacio."
+      },
+      {
+        "key": "es.a2.g19-q4576849f",
+        "kind": "grammar",
+        "title": "Два дополнения и замена le/les на se",
+        "meaning": "Косвенное дополнение ставится перед прямым: me lo, te la, nos los. Le/les перед lo/la/los/las превращается в se: se lo doy a Mateo. Это se не означает возвратное действие. Род и число второго местоимения определяются передаваемой вещью.",
+        "example": "Le doy el papel a Mateo. Se lo doy."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-131",
+    "openings": [
+      "Nikita, ¿puedes escribirme que la pieza no sale sin registro?",
+      "Nikita, ¿puedes escribirme que la pieza no sale sin registro?"
+    ],
+    "contact": "vidal",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Кому достанется зеркало. Запись: Solicitud de Rafael Vidal / Original bajo registro. Подтверждённый ответ: Единоличный вывоз рамки, не возможность общего осмотра.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Никиты письменное подтверждение, что рамку не будут выносить без регистрации.",
+    "reply": "Gracias. Así lo tengo claro.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "es.a2.choice-112",
+      "es.a2.choice-113",
+      "es.a2.choice-114",
+      "es.a2.choice-115",
+      "es.a2.choice-116",
+      "es.a2.choice-117",
+      "es.a2.choice-118",
+      "es.a2.choice-119",
+      "es.a2.choice-120",
+      "es.a2.choice-121",
+      "es.a2.choice-122",
+      "es.a2.choice-123",
+      "es.a2.choice-124",
+      "es.a2.choice-125",
+      "es.a2.choice-126",
+      "es.a2.choice-127",
+      "es.a2.choice-128",
+      "es.a2.choice-129",
+      "es.a2.choice-130",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-131",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v34.11",
+        "prompt": "Veo que la has puesto con mucho esmero. ¿Y esas marcas de ____ la orilla?",
+        "answer": "alrededor de",
+        "wrong": [
+          "puesto",
+          "mover"
+        ],
+        "feedback": "вокруг",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.14",
+        "prompt": "Veo que la has ____ con mucho esmero. ¿Y esas marcas de alrededor de la orilla?",
+        "answer": "puesto",
+        "wrong": [
+          "mover",
+          "alrededor de"
+        ],
+        "feedback": "ставить; класть",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.16",
+        "prompt": "No estoy seguro. Quizá son del marco. Mejor no ____ nada hasta que venga Inés.",
+        "answer": "mover",
+        "wrong": [
+          "puesto",
+          "alrededor de"
+        ],
+        "feedback": "двигать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.10",
+        "prompt": "Solo quería ver la pieza de cerca. Inés, ¿puedes quitar el polvo de ____ sin tocarla mucho?",
+        "answer": "detrás",
+        "wrong": [
+          "alrededor de",
+          "puesto"
+        ],
+        "feedback": "сзади",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.15",
+        "prompt": "Solo quería ver la pieza de cerca. Inés, ¿puedes ____ el polvo de detrás sin tocarla mucho?",
+        "answer": "quitar",
+        "wrong": [
+          "puesto",
+          "alrededor de"
+        ],
+        "feedback": "убирать; снимать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.12",
+        "prompt": "Entiendo. Pero necesito examinarla ____ la lámpara. La luz puede revelar detalles.",
+        "answer": "a través de",
+        "wrong": [
+          "puesto",
+          "alrededor de"
+        ],
+        "feedback": "через; сквозь",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.17",
+        "prompt": "¿Y si la ____ un poco para ver mejor el borde inferior?",
+        "answer": "subimos",
+        "wrong": [
+          "alrededor de",
+          "puesto"
+        ],
+        "feedback": "поднимать; подниматься",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.18",
+        "prompt": "Sí, pero con cuidado. Yo la sostengo y tú miras. Luego la ____ despacio.",
+        "answer": "bajamos",
+        "wrong": [
+          "puesto",
+          "alrededor de"
+        ],
+        "feedback": "опускать; спускаться",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v34.13",
+        "prompt": "De acuerdo. ¿Puedes inclinarla ____ la ventana? Así la luz da de lleno.",
+        "answer": "hacia",
+        "wrong": [
+          "alrededor de",
+          "puesto"
+        ],
+        "feedback": "по направлению к",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g19-q4576849f",
+        "prompt": "Даю ему карту\n____",
+        "answer": "Se lo doy",
+        "wrong": [
+          "Lo se doy",
+          "Le lo doy"
+        ],
+        "feedback": "Косвенное дополнение ставится перед прямым: me lo, te la, nos los. Le/les перед lo/la/los/las превращается в se: se lo doy a Mateo. Это se не означает возвратное действие. Род и число второго местоимения определяются передаваемой вещью.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 102 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g19",
+        "title": "Два местоимения вместе: me lo, te la и замена le/les на se",
+        "overview": "Когда в предложении одновременно заменяются адресат и прямой объект, используются два местоимения подряд. Косвенное местоимение (me, te, nos, os, le, les) стоит перед прямым (lo, la, los, las). Если косвенное имеет форму le или les, оно превращается в se: se lo, se la, se los, se las. Это se не возвратное и не означает «себя».",
+        "sections": [
+          {
+            "title": "Порядок двух местоимений",
+            "paragraphs": [
+              "Порядок фиксирован: сначала косвенное (кому?), затем прямое (что?). Me lo das «ты даёшь мне это», te la mando «я отправляю тебе её», nos los traen «нам их приносят». Обратный порядок *lo me недопустим.",
+              "Формы косвенного местоимения в этой позиции: me, te, nos, os для первого и второго лица; для третьего лица le/les превращаются в se. Прямое местоимение сохраняет род и число предмета: lo, la, los, las.",
+              "Род и число второго местоимения определяются передаваемой вещью, а не адресатом. Если речь о las llaves, то в паре будет ...las: Se las llevo a Inés. Если о el papel — ...lo: Se lo doy a Mateo."
+            ],
+            "examples": [
+              {
+                "en": "Me lo das, por favor.",
+                "ru": "Дай мне это, пожалуйста.",
+                "explanation": "me — адресат, lo — предмет мужского рода единственного числа."
+              },
+              {
+                "en": "Te la mando mañana.",
+                "ru": "Я отправлю тебе её завтра.",
+                "explanation": "te — адресат, la — предмет женского рода."
+              },
+              {
+                "en": "Nos los traen el lunes.",
+                "ru": "Нам их приносят в понедельник.",
+                "explanation": "nos — адресат, los — предметы мужского рода множественного числа."
+              },
+              {
+                "en": "Os las dejo aquí.",
+                "ru": "Я оставляю их вам здесь.",
+                "explanation": "os — адресат (vosotros, Испания), las — предметы женского рода множественного числа."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Адресат",
+                "Прямой объект",
+                "Пара",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "me",
+                  "lo/la/los/las",
+                  "me lo, me la, me los, me las",
+                  "Me lo das."
+                ],
+                [
+                  "te",
+                  "lo/la/los/las",
+                  "te lo, te la, te los, te las",
+                  "Te la mando."
+                ],
+                [
+                  "nos",
+                  "lo/la/los/las",
+                  "nos lo, nos la, nos los, nos las",
+                  "Nos los traen."
+                ],
+                [
+                  "os",
+                  "lo/la/los/las",
+                  "os lo, os la, os los, os las",
+                  "Os las dejo."
+                ],
+                [
+                  "le / les",
+                  "lo/la/los/las",
+                  "se lo, se la, se los, se las",
+                  "Se lo doy a Mateo."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Замена le/les на se",
+            "paragraphs": [
+              "Если косвенное местоимение третьего лица le или les стоит перед прямым lo/la/los/las, оно обязательно меняется на se. Le doy el papel a Mateo → Se lo doy. Las llaves son para Inés. Se las llevo. Формы *le lo, *les la в стандартном испанском не употребляются.",
+              "Это se не возвратное. Оно не значит «себя» и не указывает на подлежащее. Его единственная функция — избежать сочетания le/les с lo/la/los/las. Поэтому в предложении Se lo doy a Mateo подлежащее yo, адресат Mateo, а se — заменитель le.",
+              "Поскольку se не различает единственное и множественное число адресата, при необходимости адресат уточняется группой a + имя или a + местоимение: Se lo doy a Mateo; Se lo doy a mis amigos; Se lo doy a él / a ellos. Без уточнения смысл ясен из контекста."
+            ],
+            "examples": [
+              {
+                "en": "Le doy el papel a Mateo. Se lo doy.",
+                "ru": "Я даю бумагу Матео. Я её ему даю.",
+                "explanation": "le перед lo превращается в se; lo заменяет el papel."
+              },
+              {
+                "en": "Las llaves son para Inés. Se las llevo.",
+                "ru": "Ключи для Инес. Я их ей несу.",
+                "explanation": "le + las → se las; las заменяет las llaves."
+              },
+              {
+                "en": "Se lo explico a mis alumnos.",
+                "ru": "Я объясняю это своим ученикам.",
+                "explanation": "les + lo → se lo; адресат уточнён группой a mis alumnos."
+              },
+              {
+                "en": "¿Se lo dices a ella?",
+                "ru": "Ты ей это говоришь?",
+                "explanation": "в вопросе порядок se lo сохраняется."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Исходно",
+                "После замены",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "le lo",
+                  "se lo",
+                  "Le doy el papel → Se lo doy."
+                ],
+                [
+                  "le la",
+                  "se la",
+                  "Le mando la carta → Se la mando."
+                ],
+                [
+                  "les los",
+                  "se los",
+                  "Les traigo los libros → Se los traigo."
+                ],
+                [
+                  "les las",
+                  "se las",
+                  "Les llevo las llaves → Se las llevo."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Позиция с инфинитивом и отрицанием",
+            "paragraphs": [
+              "С личным глаголом оба местоимения стоят перед ним: Me lo das. No me lo das. ¿Te la mando? С отрицанием no ставится перед всей группой местоимений: No se lo doy.",
+              "С инфинитивом возможны две позиции: группа местоимений перед личным глаголом или присоединена к инфинитиву. Quiero dárselo и Se lo quiero dar. При присоединении к инфинитиву может появляться письменное ударение: dar + se + lo → dárselo; escribir + me + la → escribírmela. Ударение ставится по общим правилам, чтобы сохранить ударный слог инфинитива.",
+              "С конструкцией ir a + инфинитив: Se lo voy a dar / Voy a dárselo. Группа местоимений не разрывает конструкцию: не говорят voy se lo a dar."
+            ],
+            "examples": [
+              {
+                "en": "No se lo doy a Mateo.",
+                "ru": "Я не даю это Матео.",
+                "explanation": "отрицание no перед группой se lo."
+              },
+              {
+                "en": "Quiero dárselo hoy.",
+                "ru": "Я хочу дать ему это сегодня.",
+                "explanation": "местоимения присоединены к инфинитиву, появляется ударение dárselo."
+              },
+              {
+                "en": "Se lo quiero dar hoy.",
+                "ru": "Я хочу дать ему это сегодня.",
+                "explanation": "та же мысль с местоимениями перед личным глаголом."
+              },
+              {
+                "en": "Voy a dárselo mañana.",
+                "ru": "Я собираюсь дать ему это завтра.",
+                "explanation": "присоединение к инфинитиву в конструкции ir a + инфинитив."
+              }
+            ]
+          },
+          {
+            "title": "Смысловые ограничения и контексты",
+            "paragraphs": [
+              "Два местоимения вместе возможны только тогда, когда в ситуации действительно есть и адресат, и прямой объект. Если адресата нет, используется одно прямое местоимение: Lo compro «я это покупаю», а не *Me lo compro в значении «покупаю это» (хотя me lo compro может значить «покупаю это себе» — с возвратным дативом пользы).",
+              "Возвратное me/te/nos/os в паре может обозначать и адресата, и лицо, в чью пользу совершается действие: Me lo compro «я покупаю это себе». Контекст уточняет. На A2 достаточно понимать, что первое местоимение указывает на заинтересованное лицо.",
+              "В Латинской Америке и Испании конструкция se lo одинакова; различия касаются выбора ustedes/vosotros и, следовательно, les/os. В Испании при неформальном множественном адресате говорят Os lo doy, в Латинской Америке чаще Les lo doy → Se lo doy (с se, так как les + lo)."
+            ],
+            "examples": [
+              {
+                "en": "Me lo compro.",
+                "ru": "Я покупаю это себе.",
+                "explanation": "me указывает на лицо, в чью пользу покупка; lo — предмет."
+              },
+              {
+                "en": "Os lo doy.",
+                "ru": "Я даю это вам.",
+                "explanation": "неформальное множественное vosotros в Испании: os + lo."
+              },
+              {
+                "en": "Se lo doy a ustedes.",
+                "ru": "Я даю это вам.",
+                "explanation": "ustedes требует les, а les + lo → se lo."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Ситуация",
+                "Форма",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "есть адресат и предмет",
+                  "косв. + прямое",
+                  "Me lo das."
+                ],
+                [
+                  "адресат 3-го лица",
+                  "se + прямое",
+                  "Se lo doy a Mateo."
+                ],
+                [
+                  "адресат vosotros (Испания)",
+                  "os + прямое",
+                  "Os lo doy."
+                ],
+                [
+                  "адресат ustedes",
+                  "se + прямое",
+                  "Se lo doy a ustedes."
+                ]
+              ]
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Le lo doy a Mateo.",
+            "right": "Se lo doy a Mateo.",
+            "explanation": "Сочетание le + lo недопустимо; le перед прямым местоимением заменяется на se."
+          },
+          {
+            "wrong": "Lo me das.",
+            "right": "Me lo das.",
+            "explanation": "Порядок фиксирован: сначала косвенное (me), затем прямое (lo)."
+          },
+          {
+            "wrong": "Voy se lo a dar.",
+            "right": "Se lo voy a dar. / Voy a dárselo.",
+            "explanation": "Группа местоимений стоит перед личным глаголом или присоединяется к инфинитиву, но не разрывает конструкцию ir a + инфинитив."
+          }
+        ],
+        "recap": [
+          "Порядок двух местоимений: косвенное + прямое (me lo, te la, nos los, os las).",
+          "le/les перед lo/la/los/las обязательно превращается в se: se lo, se la, se los, se las.",
+          "Это se не возвратное; оно только заменяет le/les.",
+          "Род и число второго местоимения определяются предметом, а не адресатом.",
+          "При инфинитиве возможны две позиции: quiero dárselo и se lo quiero dar."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Nikita, ¿puedes escribirme que la pieza no sale sin registro?",
+        "translation": "Никита, можешь написать мне, что деталь не выносится без регистрации?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-102-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Никиты письменное подтверждение, что рамку не будут выносить без регистрации.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, te lo escribo ahora: la pieza no sale sin registro.",
+              "translation": "Да, пишу тебе сейчас: деталь не выносится без регистрации.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Gracias. Así lo tengo claro.",
+                  "translation": "Спасибо. Так мне ясно."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Claro. Te lo confirmo por escrito: sin registro no se la lleva nadie.",
+              "translation": "Конечно. Подтверждаю письменно: без регистрации её никто не забирает.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto. Queda claro.",
+                  "translation": "Отлично. Всё ясно."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, Nikita. Hasta luego.",
+              "translation": "Спасибо, Никита. До встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, Nikita. Hasta luego.",
+                  "translation": "Спасибо, Никита. До встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Никита, можешь написать мне, что деталь не выносится без регистрации?",
+        "Никита, можешь написать мне, что деталь не выносится без регистрации?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, te lo escribo ahora: la pieza no sale sin registro.",
+          "translation": "Да, пишу тебе сейчас: деталь не выносится без регистрации."
+        },
+        {
+          "text": "Claro. Te lo confirmo por escrito: sin registro no se la lleva nadie.",
+          "translation": "Конечно. Подтверждаю письменно: без регистрации её никто не забирает."
+        }
+      ],
+      "patterns": [
+        "Sí, te lo escribo ahora: la pieza no sale sin registro.",
+        "Claro. Te lo confirmo por escrito: sin registro no se la lleva nadie.",
+        "Nikita, ¿puedo ver la pieza un momento? Quiero mirarla de cerca.",
+        "Sí, claro. Está aquí, sobre la mesa. Pero hay que tener cuidado: es frágil.",
+        "Veo que la has puesto con mucho esmero. ¿Y esas marcas de alrededor de la orilla?",
+        "No estoy seguro. Quizá son del marco. Mejor no mover nada hasta que venga Inés.",
+        "Ya estoy aquí. ¿Qué pasa? ¿Habéis encontrado algo?",
+        "Solo quería ver la pieza de cerca. Inés, ¿puedes quitar el polvo de detrás sin tocarla mucho?",
+        "Puedo intentarlo, pero primero hay que registrar la pieza. El original no sale sin registro.",
+        "Entiendo. Pero necesito examinarla a través de la lámpara. La luz puede revelar detalles.",
+        "Podemos hacerlo aquí, con todos presentes. Así nadie se la lleva sin que los demás lo vean.",
+        "¿Y si la subimos un poco para ver mejor el borde inferior?",
+        "Sí, pero con cuidado. Yo la sostengo y tú miras. Luego la bajamos despacio.",
+        "De acuerdo. ¿Puedes inclinarla hacia la ventana? Así la luz da de lleno.",
+        "Espera, mejor no la movemos más. Ya hemos visto bastante por ahora.",
+        "Tienes razón. Pero, Nikita, démela a mí. Solo por un momento.",
+        "Se la mostramos aquí, Vidal. No hace falta que te la lleves. Podemos seguir mirando entre todos.",
+        "Exacto. El original no sale sin registro. Y ahora mismo no está registrado para salir.",
+        "Entiendo. Está bien, la miramos aquí."
+      ]
+    }
+  }
+}

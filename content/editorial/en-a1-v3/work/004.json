@@ -1,0 +1,364 @@
+{
+  "protocol": "contextual-intensive-v2",
+  "pass": 3,
+  "errors": [
+    "Correct grammar example/practice for a1.g03",
+    "Correct grammar example/practice for a1.g03"
+  ],
+  "draft": {
+    "title": "Заполнение карточки гостя: личные данные",
+    "units": [
+      {
+        "source": "9",
+        "segments": [
+          {
+            "id": "main",
+            "stage": "Хозяйка гостиницы кладёт карточку на закрытый чемодан. Илья пишет фамилию первой, но она показывает подписи полей. Он переставляет буквы сам. Оуэн ждёт у открытой двери микроавтобуса; со стоянки не видно ни одного жёлтого стула, и возвращаться искать их никто не предлагает.",
+            "lines": [
+              [
+                "person-2d27dec5",
+                "First name?",
+                "Имя?",
+                ""
+              ],
+              [
+                "ilya",
+                "Ilya.",
+                "Илья.",
+                ""
+              ],
+              [
+                "person-2d27dec5",
+                "Surname?",
+                "Фамилия?",
+                ""
+              ],
+              [
+                "ilya",
+                "Somov.",
+                "Сомов.",
+                ""
+              ],
+              [
+                "person-2d27dec5",
+                "Now let’s fill in the address. What’s your street?",
+                "Теперь заполним адрес. Какая у вас улица?",
+                ""
+              ],
+              [
+                "ilya",
+                "My street is Pushkina.",
+                "Моя улица — Пушкина.",
+                ""
+              ],
+              [
+                "person-2d27dec5",
+                "And the house number?",
+                "А номер дома?",
+                ""
+              ],
+              [
+                "ilya",
+                "House number is 15.",
+                "Номер дома — 15.",
+                ""
+              ],
+              [
+                "person-2d27dec5",
+                "Good. And the postcode?",
+                "Хорошо. А почтовый индекс?",
+                ""
+              ],
+              [
+                "ilya",
+                "Postcode is 12345.",
+                "Почтовый индекс — 12345.",
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "source": "10",
+        "segments": [
+          {
+            "id": "main",
+            "stage": "Илья переворачивает карточку: Анна выписала номер для связи на обороте. Хозяйка гостиницы показывает телефонный значок и поле почты. Цифры пока можно просто перенести, не произнося. Когда карточка заполнена, Оуэн жестом зовёт обратно: до города остался короткий участок дороги.",
+            "lines": [
+              [
+                "person-2d27dec5",
+                "Phone number?",
+                "Номер телефона?",
+                ""
+              ],
+              [
+                "ilya",
+                "My phone number is +7 999 123-45-67.",
+                "Мой номер телефона: +7 999 123-45-67.",
+                ""
+              ],
+              [
+                "person-2d27dec5",
+                "Email address?",
+                "Электронная почта?",
+                ""
+              ],
+              [
+                "ilya",
+                "I don’t have an email address. Sorry.",
+                "У меня нет электронной почты. Извините.",
+                ""
+              ],
+              [
+                "person-2d27dec5",
+                "Alright. And your age?",
+                "Хорошо. А ваш возраст?",
+                ""
+              ],
+              [
+                "ilya",
+                "I’m 32 years old.",
+                "Мне 32 года.",
+                ""
+              ],
+              [
+                "person-2d27dec5",
+                "Thank you for filling out the card. Everything is correct.",
+                "Спасибо за заполнение карточки. Всё верно.",
+                ""
+              ],
+              [
+                "ilya",
+                "You’re welcome.",
+                "Пожалуйста.",
+                ""
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "key": "a1.g03",
+        "source": "9",
+        "segment": "main",
+        "line": 1,
+        "surface": "Ilya: 'Ilya.'",
+        "practice": [
+          "ilya",
+          "My name is ____.",
+          "Моё имя — ____.",
+          "My name is Ilya.",
+          "My name am Ilya.",
+          "My name are Ilya.",
+          "Местоимение 'my' показывает принадлежность, а 'I' — указывает на говорящего."
+        ]
+      },
+      {
+        "key": "a1.g03",
+        "source": "10",
+        "segment": "main",
+        "line": 3,
+        "surface": "ilya: 'I don’t have an email address.'",
+        "practice": [
+          "ilya",
+          "____ don’t have a phone number.",
+          "У ____ нет номера телефона.",
+          "I don’t have a phone number.",
+          "He don’t have a phone number.",
+          "She don’t have a phone number.",
+          "Местоимение 'I' используется для обозначения самого говорящего."
+        ]
+      }
+    ],
+    "phone": {
+      "goal": "Илья подтверждает свои контактные данные для бронирования",
+      "opening": [
+        "Hello, this is the hotel. We need to confirm your phone number and age for the booking.",
+        "Здравствуйте, это гостиница. Нам нужно подтвердить ваш номер телефона и возраст для бронирования."
+      ],
+      "answers": [
+        [
+          "My phone number is +7 999 123-45-67. I’m 32 years old.",
+          "Мой номер телефона: +7 999 123-45-67. Мне 32 года.",
+          "Thank you for the confirmation. Your booking is ready.",
+          "Спасибо за подтверждение. Ваше бронирование готово."
+        ],
+        [
+          "I’ve already given my phone number and age when filling out the guest card.",
+          "Я уже сообщил свой номер телефона и возраст при заполнении карточки гостя.",
+          "I see. Let me check the card. Yes, everything is correct. Your booking is ready.",
+          "Понятно. Сейчас проверю карточку. Да, всё верно. Ваше бронирование готово."
+        ]
+      ],
+      "closing": [
+        "Thank you for your help.",
+        "Спасибо за помощь."
+      ]
+    },
+    "uses": [
+      {
+        "key": "a1.v02.01",
+        "source": "9",
+        "segment": "main",
+        "line": 0,
+        "surface": "name",
+        "practice": [
+          "person-2d27dec5",
+          "First ____?",
+          "Имя?",
+          "name",
+          "first name",
+          "surname",
+          "Восстановите выражение «имя; название» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v02.02",
+        "source": "9",
+        "segment": "main",
+        "line": 0,
+        "surface": "First name",
+        "practice": [
+          "person-2d27dec5",
+          "____?",
+          "Имя?",
+          "First name",
+          "name",
+          "surname",
+          "Восстановите выражение «имя (не фамилия)» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v02.03",
+        "source": "9",
+        "segment": "main",
+        "line": 2,
+        "surface": "Surname",
+        "practice": [
+          "person-2d27dec5",
+          "____?",
+          "Фамилия?",
+          "Surname",
+          "name",
+          "first name",
+          "Восстановите выражение «фамилия» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v02.04",
+        "source": "9",
+        "segment": "main",
+        "line": 4,
+        "surface": "address",
+        "practice": [
+          "person-2d27dec5",
+          "Now let’s fill in the ____. What’s your street?",
+          "Теперь заполним адрес. Какая у вас улица?",
+          "address",
+          "name",
+          "first name",
+          "Восстановите выражение «адрес» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v02.05",
+        "source": "9",
+        "segment": "main",
+        "line": 4,
+        "surface": "street",
+        "practice": [
+          "person-2d27dec5",
+          "Now let’s fill in the address. What’s your ____?",
+          "Теперь заполним адрес. Какая у вас улица?",
+          "street",
+          "name",
+          "first name",
+          "Восстановите выражение «улица» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v02.06",
+        "source": "9",
+        "segment": "main",
+        "line": 6,
+        "surface": "house number",
+        "practice": [
+          "person-2d27dec5",
+          "And the ____?",
+          "А номер дома?",
+          "house number",
+          "name",
+          "first name",
+          "Восстановите выражение «номер дома» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v02.07",
+        "source": "9",
+        "segment": "main",
+        "line": 8,
+        "surface": "postcode",
+        "practice": [
+          "person-2d27dec5",
+          "Good. And the ____?",
+          "Хорошо. А почтовый индекс?",
+          "postcode",
+          "name",
+          "first name",
+          "Восстановите выражение «почтовый индекс» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v02.08",
+        "source": "10",
+        "segment": "main",
+        "line": 0,
+        "surface": "Phone number",
+        "practice": [
+          "person-2d27dec5",
+          "____?",
+          "Номер телефона?",
+          "Phone number",
+          "name",
+          "first name",
+          "Восстановите выражение «номер телефона» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v02.09",
+        "source": "10",
+        "segment": "main",
+        "line": 2,
+        "surface": "Email address",
+        "practice": [
+          "person-2d27dec5",
+          "____?",
+          "Электронная почта?",
+          "Email address",
+          "name",
+          "first name",
+          "Восстановите выражение «адрес электронной почты» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v02.10",
+        "source": "10",
+        "segment": "main",
+        "line": 4,
+        "surface": "age",
+        "practice": [
+          "person-2d27dec5",
+          "Alright. And your ____?",
+          "Хорошо. А ваш возраст?",
+          "age",
+          "name",
+          "first name",
+          "Восстановите выражение «возраст» в знакомой реплике."
+        ]
+      }
+    ]
+  }
+}

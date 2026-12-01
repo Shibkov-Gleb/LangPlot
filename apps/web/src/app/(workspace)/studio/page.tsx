@@ -32,7 +32,7 @@ const stages = [
 ];
 export default function StudioPage() {
   const [brief, setBrief] = useState('');
-  const [language, setLanguage] = useState<'en' | 'de'>('en');
+  const [language, setLanguage] = useState<'en' | 'de' | 'es'>('en');
   const [level, setLevel] = useState('A1');
   const [jobs, setJobs] = useState<Job[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -196,9 +196,13 @@ export default function StudioPage() {
           <div className="form-row">
             <label className="field">
               Язык
-              <select value={language} onChange={(e) => setLanguage(e.target.value as 'en' | 'de')}>
+              <select
+                value={language}
+                onChange={(e) => setLanguage(e.target.value as 'en' | 'de' | 'es')}
+              >
                 <option value="en">Английский</option>
                 <option value="de">Немецкий</option>
+                <option value="es">Испанский</option>
               </select>
             </label>
             <label className="field">

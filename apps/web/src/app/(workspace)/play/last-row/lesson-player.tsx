@@ -32,13 +32,14 @@ import {
 import { Brand } from '@/components/brand';
 import { Dialog } from '@/components/dialog';
 import { TheoryPage } from '@/components/theory-page';
+import { GrammarDetails } from '@/components/grammar-details';
 import { StoryJournal } from '@/components/story-journal';
 import { StoryPrologue } from '@/components/story-prologue';
 import { StoryTabs } from '@/components/story-tabs';
 import { useProfile } from '@/components/workspace';
 import { api, body, ClientError, errorText } from '@/lib/api';
 import { coursePath, theoryPath } from '@/lib/course-paths';
-import { MaePhone } from './phone';
+import { MaePhone,HistoricalPhone } from './phone';
 import { RichLine, NoteCard, PaperTicket, LessonRecap } from './reading';
 import { useSceneSound } from './sound';
 import { useVoiceover } from './voiceover';
@@ -89,6 +90,7 @@ function Player({
   sound: boolean;
   toggleSound: () => void | Promise<void>;
 }) {
+  const [listenFirst, setListenFirst] = useState(false);
   const [play, setPlay] = useState<Play | null>(null),
     [runs, setRuns] = useState<Runs>([]),
     [course, setCourse] = useState<ReturnType<typeof RunList.parse>['course']>(),
@@ -98,6 +100,7 @@ function Player({
     [note, setNote] = useState<LessonNote | null>(null),
     [phoneReady, setPhoneReady] = useState(false);
   const [translatedScene, setTranslatedScene] = useState<string | null>(null);
+  const [fullRule, setFullRule] = useState<LessonNote | null>(null);
   const [relatedNotes, setRelatedNotes] = useState<LessonNote[]>([]);
   const [hoveredChoice, setHoveredChoice] = useState<string | null>(null);
   const [chatHistoryFor, setChatHistoryFor] = useState<string | null>(null);
@@ -108,7 +111,7 @@ function Player({
   const prologueLock = useRef(false);
   const exerciseContinueButton = useRef<HTMLButtonElement>(null);
   const sceneKey = play ? `${play.id}:${play.state.sceneId}` : '';
-  const translationOpen = translatedScene === sceneKey;
+  const translationOpen = translatedScene === sceneKey || (play?.view?.phoneSupport?.mode === 'guided' && play.view.layout === 'line' && translatedScene !== 'hide:' + sceneKey);
   const lock = useRef(false),
     loadRequest = useRef(0),
     opener = useRef<HTMLButtonElement | null>(null),
@@ -118,7 +121,7 @@ function Player({
       choiceId: string;
       requestId: string;
     } | null>(null);
-  const sceneSound = sound && screen === 'lesson' && !prologue?.required;
+  const sceneSound = sound && screen === 'lesson' && !prologue?.required && !fullRule;
   const armSound = useSceneSound(
     sceneSound,
     play?.state.sceneId,
@@ -159,7 +162,7 @@ function Player({
       if (request !== loadRequest.current) return;
       await refreshRuns();
       const intro =
-        slug === 'last-row'
+        res.play.prologueAvailable
           ? await api('/plays/' + res.play.id + '/prologue', PrologueResponse)
           : null;
       if (request !== loadRequest.current) return;
@@ -168,6 +171,10 @@ function Player({
       setPanel(null);
       setNote(null);
     } catch (e) {
+      if (e instanceof ClientError && e.code === 'EDITION_ARCHIVED') {
+        const saved = await api('/lessons/'+encodeURIComponent(slug)+'/runs',RunList);
+        if (saved.runs[0]) { window.location.replace('/archive/plays/'+saved.runs[0].id); return; }
+      }
       if (request === loadRequest.current) setError(errorText(e));
     }
   }, [refreshRuns, slug]);
@@ -332,7 +339,7 @@ function Player({
         e.defaultPrevented ||
         screen !== 'lesson' ||
         prologue?.required ||
-        panel ||
+        panel || fullRule ||
         note ||
         busy ||
         exerciseResult ||
@@ -361,11 +368,13 @@ function Player({
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [canAdvance, view, panel, note, busy, choose, screen, prologue?.required, exerciseResult]);
+  }, [canAdvance, view, panel, fullRule, note, busy, choose, screen, prologue?.required, exerciseResult]);
   const phaseIndex = view ? phases.findIndex((p) => p[0] === view.phase) : -1;
   const historical = !!play && runs.length > 0 && runs[0]?.id !== play.id;
   const gotTicket = play?.state.flags.kept;
-  const classic = slug === 'last-row';
+  const classic = slug === 'last-row'||view?.interaction==='last-row';
+  const companion = !classic && Boolean(view?.presentation);
+  const hideLine = companion && layout === 'line' && Boolean(view?.speech) && sound && listenFirst;
   const phaseLabel = (id: string, label: string) =>
     classic ? label : (chapterPhaseNames[id] ?? label);
   const contactName = view?.contact?.name ?? 'Мэй';
@@ -390,8 +399,13 @@ function Player({
           </Link>
         </div>
         <div className="lr-bar-right">
-          <span className="lr-level" lang="en">
-            {course?.language === 'de' ? 'Deutsch' : 'English'} <b>{course?.level}</b>
+          <span className="lr-level" lang={course?.language ?? 'en'}>
+            {course?.language === 'es'
+              ? 'Español'
+              : course?.language === 'de'
+                ? 'Deutsch'
+                : 'English'}{' '}
+            <b>{course?.level}</b>
           </span>
           <button
             className="lr-tool"
@@ -470,7 +484,7 @@ function Player({
                     {view.presentation?.time ?? 'Пятница, вечер'}
                   </div>
                   <h1>
-                    {slug === 'last-row' ? (
+                    {classic ? (
                       <>
                         Последний <em>ряд</em>
                       </>
@@ -488,7 +502,7 @@ function Player({
                       <ArrowRight size={16} />
                     </button>
                   ) : (
-                    <Link className="lr-theory-preview" href={theoryPath(slug)}>
+                    <Link className="lr-theory-preview" href={theoryPath(slug)+(play?'?playId='+encodeURIComponent(play.id):'')}>
                       <BookOpen size={18} />
                       <span>
                         Теория урока<small>Грамматика и лексика · можно изучить заранее</small>
@@ -513,32 +527,44 @@ function Player({
                 <section className="lr-messenger-stage" aria-label="Переписка с персонажем">
                   <header>
                     <span className="lr-location">
-                      <MessageCircle size={16} /> На связи {contactName}
+                      <MessageCircle size={16} /> {view.phoneMode==='history'?'Запись — ':'На связи '}{contactName}
                     </span>
-                    <h1>Продолжите разговор</h1>
+                    <h1>{view.phoneMode==='history'?'Сохранённый разговор':'Продолжите разговор'}</h1>
                     <p>
-                      Прочитайте сообщение и ответьте{' '}
-                      {play.language === 'de' ? 'по-немецки' : 'по-английски'} в телефоне ниже.
+                      {view.phoneMode==='history'?'Прочитайте датированную запись разговора':'Прочитайте сообщение и ответьте'}{' '}
+                      {play.language === 'es'
+                        ? 'по-испански'
+                        : play.language === 'de'
+                          ? 'по-немецки'
+                          : 'по-английски'}{' '}
+                      в телефоне ниже.
                     </p>
                     <p className="lr-messenger-topic">
-                      {view.contact?.context ??
+                      {view.phoneMode === 'history'
+                        ? 'Сопоставьте запись с событиями главы. После чтения завершите урок.'
+                        : view.phoneSupport
+                          ? view.phoneSupport.mode==='guided'
+                            ? 'Можно выбрать знакомый пример, изменить его или написать свой ответ.'
+                            : 'Ответьте своими словами. Перевод сообщения можно открыть прямо в телефоне.'
+                          : view.contact?.context ??
                         (gotTicket
                           ? 'Посмотрите время на билете и расскажите Мэй, что вы видите.'
                           : 'Расскажите Мэй, кому вы передали билет.')}
                     </p>
                   </header>
-                  <MaePhone
+                  {view.phoneMode==='history'&&view.phoneHistory?<HistoricalPhone history={view.phoneHistory} contact={view.contact} language={play.language}/>:<MaePhone
                     key={play.id}
                     playId={play.id}
                     readOnly={false}
                     onReady={setPhoneReady}
                     contact={view.contact}
                     practice={view.phonePractice}
+                    support={view.phoneSupport}
                     language={play.language}
-                  />
+                  />}
                   <footer>
                     <p role="status">
-                      {phoneReady
+                      {view.phoneMode==='history'?'Запись доступна для чтения. Можно завершить урок.':phoneReady
                         ? 'Можете продолжить переписку или завершить урок.'
                         : 'Отправьте сообщение и дождитесь ответа, чтобы завершить урок.'}
                     </p>
@@ -550,7 +576,7 @@ function Player({
                       )}
                       <button
                         className="lr-primary"
-                        disabled={!phoneReady || busy}
+                        disabled={(view.phoneMode!=='history'&&!phoneReady) || busy}
                         onClick={() => void choose('finish')}
                       >
                         Завершить урок <Check size={16} />
@@ -570,7 +596,9 @@ function Player({
                         : (view.presentation?.finishTitle ?? 'Конец смены')}
                     </h1>
                     <p>{view.text}</p>
-                    {view.studySummary && <LessonRecap summary={view.studySummary} />}
+                    {view.studySummary && (
+                      <LessonRecap summary={view.studySummary} language={play.language} />
+                    )}
                     {classic && gotTicket && (
                       <button className="lr-subtle" onClick={() => setPanel('ticket')}>
                         <Ticket size={16} /> Посмотреть билет
@@ -595,7 +623,7 @@ function Player({
                             Следующий урок <ArrowRight size={16} />
                           </Link>
                         )}
-                        {course?.number === 90 && (
+                        {course?.finale && (
                           <button
                             className="lr-subtle"
                             disabled={busy}
@@ -612,7 +640,7 @@ function Player({
                           {historical ? 'К текущему прохождению' : 'Пройти ещё раз'}{' '}
                           <RotateCcw size={16} />
                         </button>
-                        <Link className="lr-subtle" href={theoryPath(slug)}>
+                        <Link className="lr-subtle" href={theoryPath(slug)+(play?'?playId='+encodeURIComponent(play.id):'')}>
                           <BookOpen size={15} /> Теория урока
                         </Link>
                         <Link className="lr-subtle" href={back}>
@@ -643,16 +671,22 @@ function Player({
                       {layout === 'reading'
                         ? classic
                           ? 'Плакат Оуэна'
-                          : 'Документ'
+                          : course?.level === 'A1' || course?.level === 'B1'
+                            ? 'Чтение'
+                            : 'Документ'
                         : layout === 'choice'
                           ? classic
                             ? 'Судьба билета'
-                            : 'Решение Льва'
+                            : 'Решение'
                           : layout === 'task'
-                            ? view.phase === 'grammar'
-                              ? 'Реплика Льва · Грамматика'
+                            ? view.practiceHint ? 'Самостоятельная практика' : view.learningSupport
+                              ? view.learningSupport.mode === 'supported'
+                                ? 'Практика с опорой'
+                                : 'Самостоятельная практика'
+                              : view.phase === 'grammar'
+                              ? 'Грамматика'
                               : view.taskNumber
-                                ? 'Реплика Льва · Лексика'
+                                ? 'Лексика'
                                 : 'Журнал · Повторение'
                             : (view.speaker ?? 'Олдер-Свитч')}
                     </span>
@@ -673,7 +707,16 @@ function Player({
                         sound ? 'Прослушать реплику ещё раз' : 'Включите звук в верхней панели'
                       }
                     >
-                      <Volume2 size={15} /> Повторить реплику
+                      <Volume2 size={15} /> {hideLine ? 'Прослушать реплику' : 'Повторить реплику'}
+                    </button>
+                  )}
+                  {companion && view.speech && sound && (
+                    <button
+                      className="lr-subtle"
+                      aria-pressed={listenFirst}
+                      onClick={() => setListenFirst((hidden) => !hidden)}
+                    >
+                      {hideLine ? 'Показать текст' : 'Скрыть текст для аудирования'}
                     </button>
                   )}
                   {speechError && (
@@ -682,19 +725,26 @@ function Player({
                     </p>
                   )}
                   {view.caption && <p className="lr-caption">{view.caption}</p>}
-                  <p
-                    className="lr-speech"
-                    lang={layout === 'choice' ? 'ru' : 'en'}
-                    aria-live="polite"
-                  >
-                    <RichLine view={view} onNote={showNote} />
-                  </p>
-                  {layout === 'line' && (
+                  {view.speechPending && <p className="lr-caption">Озвучка этой реплики готовится.</p>}
+                  {!hideLine && (
+                    <p
+                      className="lr-speech"
+                      lang={/[а-яё]/i.test(view.text) ? 'ru' : play.language}
+                      aria-live="polite"
+                    >
+                      <RichLine view={view} onNote={showNote} />
+                    </p>
+                  )}
+                  {view.learningSupport && layout === 'task' && (
+                    view.learningSupport.mode === 'supported'
+                      ? <aside className="lr-learning-support" aria-label="Образец для первой практики"><strong>Попробуем вместе</strong><p lang={play.language}>{view.learningSupport.model}</p><p>{view.learningSupport.translation}</p><p>{view.learningSupport.explanation}</p><small>Это практика с опорой. Ответ не добавляется в список ошибок.</small></aside>
+                      : <details className="lr-learning-support"><summary>Вспомнить пример</summary><p lang={play.language}>{view.learningSupport.model}</p><p>{view.learningSupport.translation}</p><p>{view.learningSupport.explanation}</p></details>
+                  )}
+                  {view.practiceHint && layout==='task' && !exerciseResult && (
+                    <details key={sceneKey} className="lr-learning-support"><summary>Подсказка</summary><p>{view.practiceHint}</p></details>
+                  )}
+                  {!hideLine && layout === 'line' && (
                     <div className="lr-hint-tools">
-                      <span className="lr-mark-legend">
-                        <span>Лексика</span>
-                        <span>Грамматика</span>
-                      </span>
                       {view.grammarPreview?.map((rule) => (
                         <button
                           className="lr-rule-preview"
@@ -707,13 +757,13 @@ function Player({
                       ))}
                     </div>
                   )}
-                  {view.translation && (
+                  {!hideLine && view.translation && (
                     <div className="lr-translation">
                       <button
                         className="lr-subtle"
                         aria-expanded={translationOpen}
                         aria-controls="lr-sentence-translation"
-                        onClick={() => setTranslatedScene(translationOpen ? null : sceneKey)}
+                        onClick={() => setTranslatedScene(translationOpen ? 'hide:' + sceneKey : sceneKey)}
                       >
                         <Languages size={15} />{' '}
                         {translationOpen ? 'Скрыть перевод' : 'Перевести реплику'}
@@ -725,16 +775,29 @@ function Player({
                       )}
                     </div>
                   )}
-                  {note && <NoteCard note={note} related={relatedNotes} close={closeNote} />}
-                  {play.state.feedback && (
+                  {note && (
+                    <NoteCard
+                      note={note}
+                      related={relatedNotes}
+                      close={closeNote}
+                      language={play.language}
+                      onMore={setFullRule}
+                    />
+                  )}
+                  {view.answerExplanation && (
+                    <aside className={'lr-feedback'+(view.answerExplanation.correct?'':' is-incorrect')} id="lr-answer-feedback" role="status">
+                      {view.answerExplanation.correct?<Check size={15}/>:<X size={15}/>}<div><strong>{view.answerExplanation.correct?'Верно':'Разберём ответ'}</strong><p lang={play.language}>{view.answerExplanation.text}</p><p lang="ru">{view.answerExplanation.translation}</p><p>{view.answerExplanation.explanation}</p></div>
+                    </aside>
+                  )}
+                  {play.state.feedback && !view.answerExplanation && (
                     <div
-                      className={'lr-feedback' + (exerciseResult ? ' is-incorrect' : '')}
+                      className={'lr-feedback' + (exerciseResult && view.learningSupport?.mode !== 'supported' ? ' is-incorrect' : '')}
                       id="lr-answer-feedback"
                       role="status"
                     >
                       {exerciseResult ? <X size={15} /> : <Radio size={15} />}
                       <span>
-                        <strong>{exerciseResult ? 'Неверный ответ' : 'Подсказка'}</strong>{' '}
+                        <strong>{exerciseResult ? view.learningSupport?.mode === 'supported' ? 'Сравним с образцом' : 'Неверный ответ' : 'Подсказка'}</strong>{' '}
                         {play.state.feedback
                           .replace(/\btry again\b/gi, 'compare the answers')
                           .replace(/попробуйте ещ[её] раз/gi, 'сравните варианты')}
@@ -748,7 +811,7 @@ function Player({
                           key={`${play.id}:${play.state.sceneId}:${c.id}`}
                           className={[
                             hoveredChoice === `${sceneKey}:${c.id}` ? 'is-hovered' : '',
-                            exerciseResult?.selectedChoiceId === c.id ? 'is-incorrect' : '',
+                            exerciseResult?.selectedChoiceId === c.id && exerciseResult.correctChoiceId!==c.id && view.learningSupport?.mode !== 'supported' ? 'is-incorrect' : '',
                             exerciseResult?.correctChoiceId === c.id ? 'is-correct' : '',
                           ]
                             .filter(Boolean)
@@ -764,15 +827,16 @@ function Player({
                           onClick={() => void choose(c.id)}
                         >
                           <small>{two(i + 1)}</small>
-                          <span lang="en">{c.label}</span>
-                          {exerciseResult?.selectedChoiceId === c.id && (
+                          <span lang={play.language}>{c.label}</span>
+                          {layout === 'choice' && c.translation && <span className="lr-choice-translation" lang="ru">{c.translation}</span>}
+                          {exerciseResult?.selectedChoiceId === c.id && exerciseResult.correctChoiceId!==c.id && (
                             <span className="lr-answer-label">
-                              <X size={15} aria-hidden="true" /> Неверно
+                              {view.learningSupport?.mode === 'supported' ? <BookOpen size={15} aria-hidden="true" /> : <X size={15} aria-hidden="true" />} {view.learningSupport?.mode === 'supported' ? 'Сравните с образцом' : 'Неверно'}
                             </span>
                           )}
                           {exerciseResult?.correctChoiceId === c.id && (
                             <span className="lr-answer-label">
-                              <Check size={15} aria-hidden="true" /> Верный ответ
+                              <Check size={15} aria-hidden="true" /> {view.learningSupport?.mode === 'supported' ? 'По образцу' : 'Верный ответ'}
                             </span>
                           )}
                           {layout === 'choice' && <ArrowRight size={16} />}
@@ -846,9 +910,10 @@ function Player({
       </div>
       {screen === 'story' && play && (
         <div className="lr-story-panel" role="tabpanel" aria-label="Сюжет">
-          <StoryJournal endpoint={'/plays/' + play.id + '/story'} />
+          <StoryJournal endpoint={'/plays/' + play.id + '/story'} language={play.language} />
         </div>
       )}
+      {fullRule && play && <Dialog title={fullRule.title} className="lr-theory-dialog" onClose={() => setFullRule(null)}><GrammarDetails slug={slug} playId={play.id} note={fullRule} language={play.language} /></Dialog>}
       {panel === 'ticket' && (
         <Dialog title="Билет Льва" onClose={() => setPanel(null)}>
           <PaperTicket />
@@ -865,13 +930,13 @@ function Player({
           className="lr-chat-history"
           onClose={() => setChatHistoryFor(null)}
         >
-          <MaePhone
+          {view?.phoneMode==='history'&&view.phoneHistory?<HistoricalPhone history={view.phoneHistory} contact={view.contact} language={play.language}/>:<MaePhone
             playId={play.id}
             readOnly
             onReady={setPhoneReady}
             contact={view?.contact}
             language={play.language}
-          />
+          />}
         </Dialog>
       )}
       {panel === 'journal' && play && (
@@ -903,7 +968,7 @@ function Player({
               </button>
             )}
             {theoryOpen && (
-              <Link className="lr-log-link" href={theoryPath(slug)}>
+              <Link className="lr-log-link" href={theoryPath(slug)+(play?'?playId='+encodeURIComponent(play.id):'')}>
                 <BookOpen size={16} /> Теория урока <ChevronRight size={15} />
               </Link>
             )}

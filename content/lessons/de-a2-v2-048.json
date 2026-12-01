@@ -1,0 +1,1545 @@
+{
+  "schemaVersion": 5,
+  "manifest": {
+    "id": "langplot.de.a2.de-a2-v2-048",
+    "version": "1.0.0",
+    "title": "Красивая статья",
+    "language": "de",
+    "level": "A2",
+    "status": "draft",
+    "description": "Чужое завтра · переработанная редакция · урок 48"
+  },
+  "entrySceneId": "u105-arrival",
+  "characters": [
+    {
+      "id": "lena",
+      "name": "Лена",
+      "knownFacts": []
+    },
+    {
+      "id": "michail",
+      "name": "Михаил",
+      "knownFacts": []
+    },
+    {
+      "id": "artjom",
+      "name": "Артём",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "de.a2.v25.20",
+      "description": "автор"
+    },
+    {
+      "id": "de.a2.v25.21",
+      "description": "роман"
+    },
+    {
+      "id": "de.a2.v25.22",
+      "description": "стихотворение"
+    },
+    {
+      "id": "de.a2.v25.23",
+      "description": "журнал"
+    },
+    {
+      "id": "de.a2.v25.24",
+      "description": "статья; газетный материал"
+    },
+    {
+      "id": "de.a2.v25.25",
+      "description": "реклама"
+    },
+    {
+      "id": "de.a2.v25.26",
+      "description": "играть на музыкальном инструменте"
+    },
+    {
+      "id": "de.a2.v25.27",
+      "description": "ходить на концерт"
+    },
+    {
+      "id": "de.a2.v25.28",
+      "description": "смотреть передачу в интернете"
+    },
+    {
+      "id": "de.a2.v30.19",
+      "description": "наконец"
+    },
+    {
+      "id": "de.a2.v30.20",
+      "description": "внезапно"
+    },
+    {
+      "id": "de.a2.v30.22",
+      "description": "своевременно; до нужного момента"
+    },
+    {
+      "id": "de.a2.v30.23",
+      "description": "длиться"
+    },
+    {
+      "id": "de.a2.v31.11",
+      "description": "достаточно"
+    },
+    {
+      "id": "de.a2.v32.10",
+      "description": "следовать за; следовать указаниям"
+    },
+    {
+      "id": "de.a2.v33.06",
+      "description": "шанс"
+    },
+    {
+      "id": "de.a2.v33.17",
+      "description": "особенно; особый в склоняемой форме"
+    },
+    {
+      "id": "de.a2.v24.09",
+      "description": "карточная игра; колода"
+    },
+    {
+      "id": "de.a2.v24.11",
+      "description": "кроссворд"
+    },
+    {
+      "id": "de.a2.v24.14",
+      "description": "рисовать красками; заниматься живописью"
+    },
+    {
+      "id": "de.a2.v24.17",
+      "description": "вязать"
+    },
+    {
+      "id": "de.a2.v24.26",
+      "description": "проводить время за каким-либо занятием"
+    },
+    {
+      "id": "de.a2.v25.18",
+      "description": "главная роль"
+    },
+    {
+      "id": "de.a2.g21.2",
+      "description": "У отделяемого глагола: um anzurufen. Отрицание цели обычно nicht перед zu-группой. На A2 только прозрачные знакомые модели."
+    }
+  ],
+  "resources": [
+    {
+      "id": "bg-public-library",
+      "path": "assets/german/rework-2026/public-library.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-lena-2038-neutral",
+      "path": "assets/german/rework-2026/lena-2038-neutral.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-michail-2038-neutral",
+      "path": "assets/german/rework-2026/michail-2038-neutral.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-artjom-2038-neutral",
+      "path": "assets/german/rework-2026/artjom-2038-neutral.webp",
+      "mediaType": "image"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u105-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "В старой статье Михаила — история знакомого, использованная без согласия. Драматический эффект строился на узнаваемой детали. Михаил открывает черновик исправления; реальное письмо внешнему адресату игра не отправляет.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "u105-memory-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u105-memory-check",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-check-0",
+          "label": "Продолжить",
+          "target": "u105-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a2.choice-104",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-check-1",
+          "label": "Продолжить",
+          "target": "u105-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a2.choice-104",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "u105-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Лена получает собственное впечатление. В памяти героя: «Wir verraten das Ende nicht.»",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "u105-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "u105-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Они согласуют остановку, не прерывая чужой просмотр. В памяти героя: «Wir machen eine Teepause.»",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "u105-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "u105-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hat er das erlaubt?",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "u105-line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u105-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Nein. Ich dachte, die Botschaft ist wichtiger.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "u105-line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "michail",
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u105-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Für ihn war es sein Leben.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "u105-line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "artjom",
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u105-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ich muss das ändern.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "u105-x0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "michail",
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u105-x0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ich habe seinen Namen geändert.",
+      "speakerId": "michail",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-x1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u105-x1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aber seine Kollegen konnten ihn erkennen.",
+      "speakerId": "lena",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-x2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u105-x2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Er hat mir die Geschichte selbst erzählt.",
+      "speakerId": "michail",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-x3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u105-x3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dir. Nicht deinen Lesern.",
+      "speakerId": "artjom",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-x4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u105-x4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ich habe gedacht, damit helfe ich anderen.",
+      "speakerId": "michail",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-x5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u105-x5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vielleicht. Hast du ihn gefragt, was es ihn kostet?",
+      "speakerId": "lena",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-x6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u105-x6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Nein. Den Teil habe ich für ihn entschieden.",
+      "speakerId": "michail",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-x7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u105-x7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Was kannst du jetzt wirklich ändern?",
+      "speakerId": "artjom",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-x8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u105-x8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Die Seite korrigieren. Und fragen, ob er von mir hören will.",
+      "speakerId": "michail",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-x9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u105-x9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Nicht zuerst um Verzeihung für deine gute Absicht bitten.",
+      "speakerId": "lena",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-x10",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u105-x10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Im ersten Entwurf standen drei Absätze darüber.",
+      "speakerId": "michail",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-x11",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u105-x11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dann hast du jetzt Platz für seine Antwort.",
+      "speakerId": "artjom",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-x12",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u105-x12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Oder dafür, dass er nicht antwortet.",
+      "speakerId": "michail",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-x13",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u105-x13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ja. Die Korrektur musst du trotzdem selbst machen.",
+      "speakerId": "lena",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-document",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u105-document",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Persönliche Geschichte ohne Zustimmung benutzt. Korrektur und Kontakt zur betroffenen Person erforderlich.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-document",
+          "label": "Далее",
+          "target": "u105-reading-notes",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Заметка о публикации · прочитайте документ"
+    },
+    {
+      "id": "u105-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Ich nehme die persönlichen Einzelheiten heraus.",
+          "target": "u105-answer-0",
+          "setFlags": {
+            "de.a2.choice-105": true
+          },
+          "journalEntry": "Михаил готовит исправление, не скрывая сам факт нарушения."
+        },
+        {
+          "id": "decision-1",
+          "label": "Ich frage ihn zuerst, was er möchte.",
+          "target": "u105-answer-1",
+          "setFlags": {
+            "de.a2.choice-105": false
+          },
+          "journalEntry": "Он обращается к человеку и оставляет ему выбор; отправка за рамками игрового действия не автоматическая."
+        }
+      ],
+      "caption": "Сюжетное решение · языковые ошибки его не меняют"
+    },
+    {
+      "id": "u105-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Und du erklärst den Grund.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "u105-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u105-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Михаил готовит исправление, не скрывая сам факт нарушения.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u105-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dann hörst du auch ein Nein.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "u105-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u105-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Он обращается к человеку и оставляет ему выбор; отправка за рамками игрового действия не автоматическая.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Короткая пауза перед разговором.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь доступны на странице курса.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    },
+    {
+      "id": "u105-reading-notes",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Das Gedicht ist kurz.\nDie Werbung verspricht zu viel.\nHeute können wir eine Sendung im Internet ansehen.",
+      "resourceId": "bg-public-library",
+      "marks": [
+        {
+          "text": "Gedicht",
+          "note": "de.a2.v25.22"
+        },
+        {
+          "text": "Werbung",
+          "note": "de.a2.v25.25"
+        },
+        {
+          "text": "eine Sendung im Internet ansehen",
+          "note": "de.a2.v25.28"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-practice-v25-20",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебные примеры для чтения · не факты биографии героев"
+    },
+    {
+      "id": "u105-practice-v25-20",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Der ____ hat den Ort erfunden.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "Gedicht",
+          "target": "u105-practice-v25-20",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "Autor",
+          "target": "u105-practice-v25-20-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "Roman",
+          "target": "u105-practice-v25-20",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v25.20"
+      ],
+      "exercise": {
+        "skill": "de.a2.v25.20",
+        "correct": "correct",
+        "feedback": "автор",
+        "review": false
+      }
+    },
+    {
+      "id": "u105-practice-v25-20-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Der Autor hat den Ort erfunden.",
+      "resourceId": "bg-public-library",
+      "marks": [
+        {
+          "text": "Autor",
+          "note": "de.a2.v25.20"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-practice-v25-21",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u105-practice-v25-21",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Der ____ liegt bei Lena.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "Zeitschrift",
+          "target": "u105-practice-v25-21",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "Roman",
+          "target": "u105-practice-v25-21-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "Gedicht",
+          "target": "u105-practice-v25-21",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v25.21"
+      ],
+      "exercise": {
+        "skill": "de.a2.v25.21",
+        "correct": "correct",
+        "feedback": "роман",
+        "review": false
+      }
+    },
+    {
+      "id": "u105-practice-v25-21-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Der Roman liegt bei Lena.",
+      "resourceId": "bg-public-library",
+      "marks": [
+        {
+          "text": "Roman",
+          "note": "de.a2.v25.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-practice-v25-23",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u105-practice-v25-23",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Die ____ ist von gestern.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "correct",
+          "label": "Zeitschrift",
+          "target": "u105-practice-v25-23-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-1",
+          "label": "Artikel",
+          "target": "u105-practice-v25-23",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "Werbung",
+          "target": "u105-practice-v25-23",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v25.23"
+      ],
+      "exercise": {
+        "skill": "de.a2.v25.23",
+        "correct": "correct",
+        "feedback": "журнал",
+        "review": false
+      }
+    },
+    {
+      "id": "u105-practice-v25-23-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Die Zeitschrift ist von gestern.",
+      "resourceId": "bg-public-library",
+      "marks": [
+        {
+          "text": "Zeitschrift",
+          "note": "de.a2.v25.23"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-practice-v25-24",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u105-practice-v25-24",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Dieser ____ benutzt meine Geschichte.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "Instrument spielen",
+          "target": "u105-practice-v25-24",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "Artikel",
+          "target": "u105-practice-v25-24-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "Werbung",
+          "target": "u105-practice-v25-24",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v25.24"
+      ],
+      "exercise": {
+        "skill": "de.a2.v25.24",
+        "correct": "correct",
+        "feedback": "статья; газетный материал",
+        "review": false
+      }
+    },
+    {
+      "id": "u105-practice-v25-24-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Dieser Artikel benutzt meine Geschichte.",
+      "resourceId": "bg-public-library",
+      "marks": [
+        {
+          "text": "Artikel",
+          "note": "de.a2.v25.24"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-practice-v25-26",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u105-practice-v25-26",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Ich kann kein ____.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "ins Konzert gehen",
+          "target": "u105-practice-v25-26",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-1",
+          "label": "eine Sendung im Internet ansehen",
+          "target": "u105-practice-v25-26",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "Instrument spielen",
+          "target": "u105-practice-v25-26-read",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v25.26"
+      ],
+      "exercise": {
+        "skill": "de.a2.v25.26",
+        "correct": "correct",
+        "feedback": "играть на музыкальном инструменте",
+        "review": false
+      }
+    },
+    {
+      "id": "u105-practice-v25-26-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Ich kann kein Instrument spielen.",
+      "resourceId": "bg-public-library",
+      "marks": [
+        {
+          "text": "Instrument spielen",
+          "note": "de.a2.v25.26"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-practice-v25-27",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u105-practice-v25-27",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Wir wollten ____.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "correct",
+          "label": "ins Konzert gehen",
+          "target": "u105-practice-v25-27-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-1",
+          "label": "eine Sendung im Internet ansehen",
+          "target": "u105-practice-v25-27",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "Autor",
+          "target": "u105-practice-v25-27",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v25.27"
+      ],
+      "exercise": {
+        "skill": "de.a2.v25.27",
+        "correct": "correct",
+        "feedback": "ходить на концерт",
+        "review": false
+      }
+    },
+    {
+      "id": "u105-practice-v25-27-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Wir wollten ins Konzert gehen.",
+      "resourceId": "bg-public-library",
+      "marks": [
+        {
+          "text": "ins Konzert gehen",
+          "note": "de.a2.v25.27"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-grammar-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u105-grammar-check",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "Ich nehme das Telefon, um Lena ____.",
+      "resourceId": "bg-public-library",
+      "marks": [],
+      "choices": [
+        {
+          "id": "correct",
+          "label": "anzurufen",
+          "target": "u105-grammar-check-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-1",
+          "label": "zu anrufen",
+          "target": "u105-grammar-check",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "—",
+          "target": "u105-grammar-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте конструкцию в учебной записи",
+      "objectiveIds": [
+        "de.a2.g21.2"
+      ],
+      "exercise": {
+        "skill": "de.a2.g21.2",
+        "correct": "correct",
+        "feedback": "У отделяемого глагола: um anzurufen. Отрицание цели обычно nicht перед zu-группой. На A2 только прозрачные знакомые модели.",
+        "review": false
+      }
+    },
+    {
+      "id": "u105-grammar-check-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Ich nehme das Telefon, um Lena anzurufen.",
+      "resourceId": "bg-public-library",
+      "marks": [
+        {
+          "text": "Ich nehme das Telefon, um Lena anzurufen.",
+          "note": "de.a2.g21.2"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u105-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Полная конструкция"
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "de.a2.v25.20",
+        "kind": "word",
+        "title": "der Autor, -en / die Autorin, -nen",
+        "meaning": "автор",
+        "example": "Der Autor hat den Ort erfunden."
+      },
+      {
+        "key": "de.a2.v25.21",
+        "kind": "word",
+        "title": "der Roman, -e",
+        "meaning": "роман",
+        "example": "Der Roman liegt bei Lena."
+      },
+      {
+        "key": "de.a2.v25.22",
+        "kind": "word",
+        "title": "das Gedicht, -e",
+        "meaning": "стихотворение",
+        "example": "Das Gedicht ist kurz."
+      },
+      {
+        "key": "de.a2.v25.23",
+        "kind": "word",
+        "title": "die Zeitschrift, -en",
+        "meaning": "журнал",
+        "example": "Die Zeitschrift ist von gestern."
+      },
+      {
+        "key": "de.a2.v25.24",
+        "kind": "word",
+        "title": "der Artikel, -†",
+        "meaning": "статья; газетный материал",
+        "example": "Dieser Artikel benutzt meine Geschichte."
+      },
+      {
+        "key": "de.a2.v25.25",
+        "kind": "word",
+        "title": "die Werbung (Sg.)",
+        "meaning": "реклама",
+        "example": "Die Werbung verspricht zu viel."
+      },
+      {
+        "key": "de.a2.v25.26",
+        "kind": "word",
+        "title": "ein Instrument spielen",
+        "meaning": "играть на музыкальном инструменте",
+        "example": "Ich kann kein Instrument spielen."
+      },
+      {
+        "key": "de.a2.v25.27",
+        "kind": "word",
+        "title": "ins Konzert gehen",
+        "meaning": "ходить на концерт",
+        "example": "Wir wollten ins Konzert gehen."
+      },
+      {
+        "key": "de.a2.v25.28",
+        "kind": "word",
+        "title": "eine Sendung im Internet ansehen",
+        "meaning": "смотреть передачу в интернете",
+        "example": "Heute können wir eine Sendung im Internet ansehen."
+      },
+      {
+        "key": "de.a2.v30.19",
+        "kind": "word",
+        "title": "endlich",
+        "meaning": "наконец",
+        "example": "Die Antwort ist endlich da."
+      },
+      {
+        "key": "de.a2.v30.20",
+        "kind": "word",
+        "title": "plötzlich",
+        "meaning": "внезапно",
+        "example": "Dann war plötzlich das Licht aus."
+      },
+      {
+        "key": "de.a2.v30.22",
+        "kind": "word",
+        "title": "rechtzeitig",
+        "meaning": "своевременно; до нужного момента",
+        "example": "Die Warnung kam rechtzeitig."
+      },
+      {
+        "key": "de.a2.v30.23",
+        "kind": "word",
+        "title": "dauern†",
+        "meaning": "длиться",
+        "example": "Wie lange wird das dauern?"
+      },
+      {
+        "key": "de.a2.v31.11",
+        "kind": "word",
+        "title": "genug",
+        "meaning": "достаточно",
+        "example": "Wir haben genug Kopien."
+      },
+      {
+        "key": "de.a2.v32.10",
+        "kind": "word",
+        "title": "folgen + D",
+        "meaning": "следовать за; следовать указаниям",
+        "example": "Bitte folge mir nicht ohne Grund."
+      },
+      {
+        "key": "de.a2.v33.06",
+        "kind": "word",
+        "title": "die Chance, -n",
+        "meaning": "шанс",
+        "example": "Wir haben eine Chance."
+      },
+      {
+        "key": "de.a2.v33.17",
+        "kind": "word",
+        "title": "besonders",
+        "meaning": "особенно; особый в склоняемой форме",
+        "example": "Dieses Datum ist besonders wichtig."
+      },
+      {
+        "key": "de.a2.v24.09",
+        "kind": "word",
+        "title": "das Kartenspiel, -e",
+        "meaning": "карточная игра; колода",
+        "example": "Heute reicht ein Kartenspiel."
+      },
+      {
+        "key": "de.a2.v24.11",
+        "kind": "word",
+        "title": "das Kreuzworträtsel, -",
+        "meaning": "кроссворд",
+        "example": "Das Kreuzworträtsel ist von gestern."
+      },
+      {
+        "key": "de.a2.v24.14",
+        "kind": "word",
+        "title": "malen†",
+        "meaning": "рисовать красками; заниматься живописью",
+        "example": "Ich kann nicht gut malen."
+      },
+      {
+        "key": "de.a2.v24.17",
+        "kind": "word",
+        "title": "stricken",
+        "meaning": "вязать",
+        "example": "Die Nachbarin kann stricken."
+      },
+      {
+        "key": "de.a2.v24.26",
+        "kind": "word",
+        "title": "Zeit mit etwas verbringen",
+        "meaning": "проводить время за каким-либо занятием",
+        "example": "Ich möchte Zeit mit Freunden verbringen."
+      },
+      {
+        "key": "de.a2.v25.18",
+        "kind": "word",
+        "title": "die Hauptrolle, -n",
+        "meaning": "главная роль",
+        "example": "Sie spielt die Hauptrolle."
+      },
+      {
+        "key": "de.a2.g21.2",
+        "kind": "grammar",
+        "title": "Целевой инфинитив ограниченно",
+        "meaning": "У отделяемого глагола: um anzurufen. Отрицание цели обычно nicht перед zu-группой. На A2 только прозрачные знакомые модели.",
+        "example": "Ich nehme das Telefon, um Lena anzurufen."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "de.a2.choice-105",
+    "openings": [
+      "Was möchtest du in deiner Korrektur zuerst ändern?",
+      "Wessen Zustimmung fehlt dir für den persönlichen Teil?"
+    ],
+    "carryFlags": [
+      "de.a2.choice-1",
+      "de.a2.choice-2",
+      "de.a2.choice-3",
+      "de.a2.choice-4",
+      "de.a2.choice-5",
+      "de.a2.choice-6",
+      "de.a2.choice-7",
+      "de.a2.choice-8",
+      "de.a2.choice-9",
+      "de.a2.choice-10",
+      "de.a2.choice-11",
+      "de.a2.choice-12",
+      "de.a2.choice-13",
+      "de.a2.choice-14",
+      "de.a2.choice-15",
+      "de.a2.choice-16",
+      "de.a2.choice-17",
+      "de.a2.choice-18",
+      "de.a2.choice-19",
+      "de.a2.choice-20",
+      "de.a2.choice-21",
+      "de.a2.choice-22",
+      "de.a2.choice-23",
+      "de.a2.choice-24",
+      "de.a2.choice-25",
+      "de.a2.choice-26",
+      "de.a2.choice-27",
+      "de.a2.choice-28",
+      "de.a2.choice-29",
+      "de.a2.choice-30",
+      "de.a2.choice-31",
+      "de.a2.choice-32",
+      "de.a2.choice-33",
+      "de.a2.choice-34",
+      "de.a2.choice-35",
+      "de.a2.choice-36",
+      "de.a2.choice-37",
+      "de.a2.choice-38",
+      "de.a2.choice-39",
+      "de.a2.choice-40",
+      "de.a2.choice-41",
+      "de.a2.choice-42",
+      "de.a2.choice-43",
+      "de.a2.choice-44",
+      "de.a2.choice-45",
+      "de.a2.choice-46",
+      "de.a2.choice-47",
+      "de.a2.choice-48",
+      "de.a2.choice-49",
+      "de.a2.choice-50",
+      "de.a2.choice-51",
+      "de.a2.choice-52",
+      "de.a2.choice-53",
+      "de.a2.choice-54",
+      "de.a2.choice-55",
+      "de.a2.choice-56",
+      "de.a2.choice-57",
+      "de.a2.choice-58",
+      "de.a2.choice-59",
+      "de.a2.choice-60",
+      "de.a2.choice-61",
+      "de.a2.choice-62",
+      "de.a2.choice-63",
+      "de.a2.choice-64",
+      "de.a2.choice-65",
+      "de.a2.choice-66",
+      "de.a2.choice-67",
+      "de.a2.choice-68",
+      "de.a2.choice-69",
+      "de.a2.choice-70",
+      "de.a2.choice-71",
+      "de.a2.choice-72",
+      "de.a2.choice-73",
+      "de.a2.choice-74",
+      "de.a2.choice-75",
+      "de.a2.choice-76",
+      "de.a2.choice-77",
+      "de.a2.choice-78",
+      "de.a2.choice-79",
+      "de.a2.choice-80",
+      "de.a2.choice-81",
+      "de.a2.choice-82",
+      "de.a2.choice-83",
+      "de.a2.choice-84",
+      "de.a2.choice-85",
+      "de.a2.choice-86",
+      "de.a2.choice-87",
+      "de.a2.choice-88",
+      "de.a2.choice-89",
+      "de.a2.choice-90",
+      "de.a2.choice-91",
+      "de.a2.choice-92",
+      "de.a2.choice-93",
+      "de.a2.choice-94",
+      "de.a2.choice-95",
+      "de.a2.choice-96",
+      "de.a2.choice-97",
+      "de.a2.choice-98",
+      "de.a2.choice-99",
+      "de.a2.choice-100",
+      "de.a2.choice-101",
+      "de.a2.choice-102",
+      "de.a2.choice-103",
+      "de.a2.choice-104",
+      "story.route-f"
+    ],
+    "contact": "artjom",
+    "contactRole": "Личная переписка после сцены",
+    "phoneContext": "Продолжай этот личный разговор на естественном немецком A2. Достоверны только твои собственные реплики в сценах, явно переданные тебе документы и выбранное первое сообщение. Спроси о неизвестном; не раскрывай невидимый маршрут, чужие мысли или будущие события. Учебные примеры не являются фактами биографии. Допустимый текущий документ: Persönliche Geschichte ohne Zustimmung benutzt. Korrektur und Kontakt zur betroffenen Person erforderlich.",
+    "reply": "Die Korrektur gehört dir. Seine Antwort kannst du nicht vorwegnehmen.",
+    "presentation": {
+      "location": "Линденфельд",
+      "time": "2038 год",
+      "duration": "10–15 минут",
+      "finishTitle": "Продолжение следует"
+    },
+    "initialFlags": {},
+    "exportFlags": [
+      "story.route-f",
+      "de.a2.choice-105"
+    ],
+    "settingVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "de.a2.v25.20",
+        "prompt": "Der ____ hat den Ort erfunden.",
+        "answer": "Autor",
+        "wrong": [
+          "Gedicht",
+          "Roman"
+        ],
+        "feedback": "автор",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v25.21",
+        "prompt": "Der ____ liegt bei Lena.",
+        "answer": "Roman",
+        "wrong": [
+          "Zeitschrift",
+          "Gedicht"
+        ],
+        "feedback": "роман",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v25.23",
+        "prompt": "Die ____ ist von gestern.",
+        "answer": "Zeitschrift",
+        "wrong": [
+          "Artikel",
+          "Werbung"
+        ],
+        "feedback": "журнал",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v25.24",
+        "prompt": "Dieser ____ benutzt meine Geschichte.",
+        "answer": "Artikel",
+        "wrong": [
+          "Instrument spielen",
+          "Werbung"
+        ],
+        "feedback": "статья; газетный материал",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v25.26",
+        "prompt": "Ich kann kein ____.",
+        "answer": "Instrument spielen",
+        "wrong": [
+          "ins Konzert gehen",
+          "eine Sendung im Internet ansehen"
+        ],
+        "feedback": "играть на музыкальном инструменте",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v25.27",
+        "prompt": "Wir wollten ____.",
+        "answer": "ins Konzert gehen",
+        "wrong": [
+          "eine Sendung im Internet ansehen",
+          "Autor"
+        ],
+        "feedback": "ходить на концерт",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.g21.2",
+        "prompt": "Ich nehme das Telefon, um Lena ____.",
+        "answer": "anzurufen",
+        "wrong": [
+          "zu anrufen",
+          "—"
+        ],
+        "feedback": "У отделяемого глагола: um anzurufen. Отрицание цели обычно nicht перед zu-группой. На A2 только прозрачные знакомые модели.",
+        "caption": "Повторение в журнале текущего дела · Проверьте конструкцию в учебной записи"
+      }
+    ],
+    "phoneVariants": [],
+    "phoneMode": "live"
+  }
+}

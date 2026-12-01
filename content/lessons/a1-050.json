@@ -1,0 +1,999 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-050",
+    "version": "1.0.0",
+    "title": "Площадь без спешки",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 50"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-984aae5b5cf39f72bfbda5a6",
+      "path": "assets/voices/en-a1/984aae5b5cf39f72bfbda5a6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "yard",
+      "path": "assets/season/porch.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-9c6125bc2bf8d2e9b74e947b",
+      "path": "assets/voices/en-a1/9c6125bc2bf8d2e9b74e947b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-65987d8c56b03893cdcb0848",
+      "path": "assets/voices/en-a1/65987d8c56b03893cdcb0848.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-616a3389031c681e02113d40",
+      "path": "assets/voices/en-a1/616a3389031c681e02113d40.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8821cdf670ac1c3c7b508a72",
+      "path": "assets/voices/en-a1/8821cdf670ac1c3c7b508a72.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-aa31890b70705f8926a5d511",
+      "path": "assets/voices/en-a1/aa31890b70705f8926a5d511.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g30",
+      "description": "Место и направление"
+    },
+    {
+      "id": "a1.v15.01",
+      "description": "town centre"
+    },
+    {
+      "id": "a1.v15.02",
+      "description": "square"
+    },
+    {
+      "id": "a1.v15.03",
+      "description": "park"
+    },
+    {
+      "id": "a1.v15.04",
+      "description": "station"
+    },
+    {
+      "id": "a1.v15.05",
+      "description": "bus stop"
+    },
+    {
+      "id": "a1.v15.06",
+      "description": "airport"
+    },
+    {
+      "id": "a1.v16.22",
+      "description": "wait"
+    },
+    {
+      "id": "a1.v16.23",
+      "description": "A ticket to Berlin, please."
+    },
+    {
+      "id": "a1.v16.24",
+      "description": "Turn left."
+    },
+    {
+      "id": "a1.v16.25",
+      "description": "I go by bus."
+    },
+    {
+      "id": "a1.v16.26",
+      "description": "How do I get to the hotel?"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Оуэн ведёт Илью от конечной к небольшой площади. Отсюда видны парк и остановка, а аэропорт уже кажется частью другой жизни. Оуэн не проводит экскурсию целиком: показывает три места, которые понадобятся завтра. У Ильи появляется первый небольшой участок города, знакомый собственными ногами.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: В bag и back не добавляйте гласную после последнего звука. Произнесите медленно, затем в короткой фразе."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "The park is here.",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "park",
+          "note": "a1.v15.03"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-984aae5b5cf39f72bfbda5a6"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. The bus stop is there.",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "bus stop",
+          "note": "a1.v15.05"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "voiceId": "voice-9c6125bc2bf8d2e9b74e947b"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "A square?",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "square",
+          "note": "a1.v15.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-65987d8c56b03893cdcb0848"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "The town centre.",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "town centre",
+          "note": "a1.v15.01"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "voiceId": "voice-616a3389031c681e02113d40",
+      "caption": "В bag и back не добавляйте гласную после последнего звука. Произнесите медленно, затем в короткой фразе."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "I am going ____ the school.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "to",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "at",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "on",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Место и направление»",
+      "objectiveIds": [
+        "a1.g30"
+      ],
+      "exercise": {
+        "skill": "a1.g30",
+        "correct": "answer-0",
+        "feedback": "In — внутри, on — на поверхности, under — под, next to — рядом.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "town centre\nsquare\npark\nstation\nbus stop\nairport",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "town centre",
+          "note": "a1.v15.01"
+        },
+        {
+          "text": "square",
+          "note": "a1.v15.02"
+        },
+        {
+          "text": "park",
+          "note": "a1.v15.03"
+        },
+        {
+          "text": "station",
+          "note": "a1.v15.04"
+        },
+        {
+          "text": "bus stop",
+          "note": "a1.v15.05"
+        },
+        {
+          "text": "airport",
+          "note": "a1.v15.06"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "town centre",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "park",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "station",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: центр города",
+      "objectiveIds": [
+        "a1.v15.01"
+      ],
+      "exercise": {
+        "skill": "a1.v15.01",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "station",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "bus stop",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "square",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: площадь",
+      "objectiveIds": [
+        "a1.v15.02"
+      ],
+      "exercise": {
+        "skill": "a1.v15.02",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "airport",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "park",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "bus stop",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: парк",
+      "objectiveIds": [
+        "a1.v15.03"
+      ],
+      "exercise": {
+        "skill": "a1.v15.03",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "station",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "airport",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "bank",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: железнодорожная станция; вокзал",
+      "objectiveIds": [
+        "a1.v15.04"
+      ],
+      "exercise": {
+        "skill": "a1.v15.04",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "bank",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "post office",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "bus stop",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: остановка",
+      "objectiveIds": [
+        "a1.v15.05"
+      ],
+      "exercise": {
+        "skill": "a1.v15.05",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "pharmacy",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "airport",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "post office",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: аэропорт",
+      "objectiveIds": [
+        "a1.v15.06"
+      ],
+      "exercise": {
+        "skill": "a1.v15.06",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 6,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "wait",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "Turn left.",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I go by bus.",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: ждать",
+      "objectiveIds": [
+        "a1.v16.22"
+      ],
+      "exercise": {
+        "skill": "a1.v16.22",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I go by bus.",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "How do I get to the hotel?",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "A ticket to Berlin, please.",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Билет до Берлина, пожалуйста.",
+      "objectiveIds": [
+        "a1.v16.23"
+      ],
+      "exercise": {
+        "skill": "a1.v16.23",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "bus",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "Turn left.",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "How do I get to the hotel?",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Поверните налево.",
+      "objectiveIds": [
+        "a1.v16.24"
+      ],
+      "exercise": {
+        "skill": "a1.v16.24",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-10",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I go by bus.",
+          "target": "word-11",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "bus",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "train",
+          "target": "word-10",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Я еду на автобусе.",
+      "objectiveIds": [
+        "a1.v16.25"
+      ],
+      "exercise": {
+        "skill": "a1.v16.25",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 10,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-11",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "train",
+          "target": "word-11",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "tram",
+          "target": "word-11",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "How do I get to the hotel?",
+          "target": "your-answer",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Как пройти или доехать до отеля?",
+      "objectiveIds": [
+        "a1.v16.26"
+      ],
+      "exercise": {
+        "skill": "a1.v16.26",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 11,
+        "total": 11
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Назовите два ориентира, между которыми сейчас стоит герой.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "The square. The bus stop.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Here. Next to the square.",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "square",
+          "note": "a1.v15.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "voiceId": "voice-8821cdf670ac1c3c7b508a72"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "There. Near the square.",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "square",
+          "note": "a1.v15.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "voiceId": "voice-aa31890b70705f8926a5d511"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "The bus stop, please.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.50": true
+          },
+          "journalEntry": "Илья подходит к знаку и запоминает путь от гостиницы."
+        },
+        {
+          "id": "choose-b",
+          "label": "The park?",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.50": false
+          },
+          "journalEntry": "Оуэн показывает короткую дорожку через парк."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "С площади можно увидеть гостиницу; Илья пробует найти обратное направление сам.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g30",
+        "kind": "grammar",
+        "title": "Место и направление",
+        "meaning": "In — внутри, on — на поверхности, under — под, next to — рядом. To обозначает направление, from — исходное место; go home без to.",
+        "example": "I am going to the school."
+      },
+      {
+        "key": "a1.v15.01",
+        "kind": "word",
+        "title": "town centre",
+        "meaning": "центр города"
+      },
+      {
+        "key": "a1.v15.02",
+        "kind": "word",
+        "title": "square",
+        "meaning": "площадь"
+      },
+      {
+        "key": "a1.v15.03",
+        "kind": "word",
+        "title": "park",
+        "meaning": "парк"
+      },
+      {
+        "key": "a1.v15.04",
+        "kind": "word",
+        "title": "station",
+        "meaning": "железнодорожная станция; вокзал"
+      },
+      {
+        "key": "a1.v15.05",
+        "kind": "word",
+        "title": "bus stop",
+        "meaning": "остановка"
+      },
+      {
+        "key": "a1.v15.06",
+        "kind": "word",
+        "title": "airport",
+        "meaning": "аэропорт"
+      },
+      {
+        "key": "a1.v16.22",
+        "kind": "word",
+        "title": "wait",
+        "meaning": "ждать"
+      },
+      {
+        "key": "a1.v16.23",
+        "kind": "word",
+        "title": "A ticket to Berlin, please.",
+        "meaning": "Билет до Берлина, пожалуйста."
+      },
+      {
+        "key": "a1.v16.24",
+        "kind": "word",
+        "title": "Turn left.",
+        "meaning": "Поверните налево."
+      },
+      {
+        "key": "a1.v16.25",
+        "kind": "word",
+        "title": "I go by bus.",
+        "meaning": "Я еду на автобусе."
+      },
+      {
+        "key": "a1.v16.26",
+        "kind": "word",
+        "title": "How do I get to the hotel?",
+        "meaning": "Как пройти или доехать до отеля?"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.50",
+    "carryFlags": [
+      "a1.decision.49"
+    ],
+    "contact": "owen",
+    "contactRole": "Личный разговор",
+    "phoneContext": "Илья отвечает по известным фактам. Оуэн. Личный разговор на площади; показывает только ближайшие ориентиры. Учебная цель: Назовите два ориентира, между которыми сейчас стоит герой.",
+    "reply": "Thank you.",
+    "openings": [
+      "The bus stop?",
+      "The park or the square?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Центр Олдер-Свитча",
+      "time": "Июнь 2006 · первый ознакомительный рейс",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

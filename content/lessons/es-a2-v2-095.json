@@ -1,0 +1,2706 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-095",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Как он жил раньше",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 95"
+  },
+  "entrySceneId": "u122-arrival",
+  "resources": [
+    {
+      "id": "setting-122",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-da10207dd51fce320919a3ed",
+      "path": "assets/voices/es-a2-gemini/b69e2cc04b22fd37569b92ad.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-denis",
+      "path": "assets/spanish-v2/portrait-denis.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-b0174b80bbbeaab69042846e",
+      "path": "assets/voices/es-a2-gemini/65a00e3961f82243765fca62.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-dc000bcb6dd9d46d3eeb3bbb",
+      "path": "assets/voices/es-a2-gemini/5cf5952520e935d389a7e445.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "denis",
+      "name": "Денис",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g09",
+      "description": "Imperfecto: описание и привычка прошлого"
+    },
+    {
+      "id": "es.a2.v32.01",
+      "description": "seguir"
+    },
+    {
+      "id": "es.a2.v32.02",
+      "description": "dejar"
+    },
+    {
+      "id": "es.a2.v32.03",
+      "description": "empezar a"
+    },
+    {
+      "id": "es.a2.v32.04",
+      "description": "volver a"
+    },
+    {
+      "id": "es.a2.v32.05",
+      "description": "acabar de"
+    },
+    {
+      "id": "es.a2.v32.06",
+      "description": "tener que"
+    },
+    {
+      "id": "es.a2.v32.07",
+      "description": "hay que"
+    },
+    {
+      "id": "es.a2.v32.08",
+      "description": "intentar"
+    },
+    {
+      "id": "es.a2.v32.09",
+      "description": "conseguir"
+    },
+    {
+      "id": "es.a2.g09-qab4f00a3",
+      "description": "Imperfecto: описание и привычка прошлого"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u122-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Денис звонит из Испании. Никита слышит обычный шум пансиона и вспоминает, как раньше исчезал из связи по собственной воле. Теперь ему важно отличать старую привычку от нового состояния, а другу — не оправдывать каждый пропущенный звонок мистикой.",
+      "resourceId": "setting-122",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u122-next-arrival",
+          "label": "Далее",
+          "target": "u122-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u122-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-122",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u122-memory-known-0",
+          "label": "Продолжить",
+          "target": "u122-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-121",
+            "equals": true
+          }
+        },
+        {
+          "id": "u122-memory-known-1",
+          "label": "Продолжить",
+          "target": "u122-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-121",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u122-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-122",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u122-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u122-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-121",
+            "equals": true
+          }
+        },
+        {
+          "id": "u122-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u122-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-121",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u122-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Dejo el diario preparado.».",
+      "resourceId": "setting-122",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u122-next-memory-a",
+          "label": "Далее",
+          "target": "u122-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u122-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero una lista de comprobación.».",
+      "resourceId": "setting-122",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u122-next-memory-b",
+          "label": "Далее",
+          "target": "u122-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u122-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-122",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u122-next-memory-neutral",
+          "label": "Далее",
+          "target": "u122-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u122-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Antes / Ahora",
+      "resourceId": "setting-122",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u122-next-artifact",
+          "label": "Далее",
+          "target": "practice-122-es-a2-v32-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-da10207dd51fce320919a3ed"
+    },
+    {
+      "id": "u122-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Раньше Никита сам не отвечал; теперь теряет определённый пережитый час.",
+      "resourceId": "setting-122",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u122-next-meaning-check",
+          "label": "Далее",
+          "target": "u122-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u122-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-122",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u122-decision-0",
+          "label": "Quiero una hora fija.",
+          "target": "u122-answer-0",
+          "setFlags": {
+            "es.a2.choice-122": true
+          },
+          "journalEntry": "Старый друг получает понятный способ поддержки."
+        },
+        {
+          "id": "u122-decision-1",
+          "label": "Prefiero mensajes cortos.",
+          "target": "u122-answer-1",
+          "setFlags": {
+            "es.a2.choice-122": false
+          },
+          "journalEntry": "Связь не становится проверкой послушания."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u122-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La apunto.",
+      "resourceId": "setting-122",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u122-next-answer-0",
+          "label": "Далее",
+          "target": "u122-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "denis",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-denis",
+      "voiceId": "voice-b0174b80bbbeaab69042846e"
+    },
+    {
+      "id": "u122-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Старый друг получает понятный способ поддержки.",
+      "resourceId": "setting-122",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u122-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u122-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces te escribo.",
+      "resourceId": "setting-122",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u122-next-answer-1",
+          "label": "Далее",
+          "target": "u122-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "denis",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-denis",
+      "voiceId": "voice-dc000bcb6dd9d46d3eeb3bbb"
+    },
+    {
+      "id": "u122-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Связь не становится проверкой послушания.",
+      "resourceId": "setting-122",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u122-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u122-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Oye, Nikita, ¿estás en el patio? Se oye mucho ruido detrás de ti.",
+      "speakerId": "denis",
+      "resourceId": "setting-122",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-denis"
+    },
+    {
+      "id": "u122-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, estoy en el patio del pansion. Aquí siempre hay gente y alguien pone la radio.",
+      "speakerId": "nikita",
+      "resourceId": "setting-122",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u122-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Antes no contestabas durante días. Te llamaba y nada.",
+      "speakerId": "denis",
+      "resourceId": "setting-122",
+      "marks": [
+        {
+          "text": "llamaba",
+          "note": "es.a2.g09"
+        }
+      ],
+      "introduces": [
+        "es.a2.g09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-denis"
+    },
+    {
+      "id": "u122-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí. Era diferente. Entonces dejaba el teléfono en la habitación y salía.",
+      "speakerId": "nikita",
+      "resourceId": "setting-122",
+      "marks": [
+        {
+          "text": "Era",
+          "note": "es.a2.g09"
+        },
+        {
+          "text": "dejaba",
+          "note": "es.a2.g09"
+        },
+        {
+          "text": "salía",
+          "note": "es.a2.g09"
+        }
+      ],
+      "introduces": [
+        "es.a2.g09",
+        "es.a2.g09",
+        "es.a2.g09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u122-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ya. Y no era magia, ¿eh? Solo no querías hablar.",
+      "speakerId": "denis",
+      "resourceId": "setting-122",
+      "marks": [
+        {
+          "text": "era",
+          "note": "es.a2.g09"
+        }
+      ],
+      "introduces": [
+        "es.a2.g09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-denis"
+    },
+    {
+      "id": "u122-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bueno, a veces no quería. Pero ahora no es lo mismo, y no quiero seguir con esa costumbre.",
+      "speakerId": "nikita",
+      "resourceId": "setting-122",
+      "marks": [
+        {
+          "text": "seguir",
+          "note": "es.a2.v32.01"
+        },
+        {
+          "text": "quería",
+          "note": "es.a2.g09"
+        }
+      ],
+      "introduces": [
+        "es.a2.v32.01",
+        "es.a2.g09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u122-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Me alegro. Ahora podemos fijar una hora y no tener que llamar diez veces.",
+      "speakerId": "denis",
+      "resourceId": "setting-122",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-denis"
+    },
+    {
+      "id": "u122-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Me parece bien. ¿Te va bien a las siete?",
+      "speakerId": "nikita",
+      "resourceId": "setting-122",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u122-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "A las siete estoy con unos papeles, pero puedo dejar todo y llamarte.",
+      "speakerId": "denis",
+      "resourceId": "setting-122",
+      "marks": [
+        {
+          "text": "dejar",
+          "note": "es.a2.v32.02"
+        }
+      ],
+      "introduces": [
+        "es.a2.v32.02"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-denis"
+    },
+    {
+      "id": "u122-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No hace falta. Hay que ser tranquilos: empiezo a ordenar mis cosas y a las ocho estoy libre.",
+      "speakerId": "nikita",
+      "resourceId": "setting-122",
+      "marks": [
+        {
+          "text": "empiezo a",
+          "note": "es.a2.v32.03"
+        },
+        {
+          "text": "Hay que",
+          "note": "es.a2.v32.07"
+        }
+      ],
+      "introduces": [
+        "es.a2.v32.03",
+        "es.a2.v32.07"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u122-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vale. Y si no contestas, ¿qué hago? ¿Insisto o espero?",
+      "speakerId": "denis",
+      "resourceId": "setting-122",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-denis"
+    },
+    {
+      "id": "u122-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Intenta una vez más y luego espera. No quiero volver a desaparecer sin decir nada.",
+      "speakerId": "nikita",
+      "resourceId": "setting-122",
+      "marks": [
+        {
+          "text": "volver a",
+          "note": "es.a2.v32.04"
+        },
+        {
+          "text": "Intenta",
+          "note": "es.a2.v32.08"
+        }
+      ],
+      "introduces": [
+        "es.a2.v32.04",
+        "es.a2.v32.08"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u122-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "De acuerdo. Pero si consigo hablar contigo, no me digas que fue el teléfono.",
+      "speakerId": "denis",
+      "resourceId": "setting-122",
+      "marks": [
+        {
+          "text": "consigo",
+          "note": "es.a2.v32.09"
+        }
+      ],
+      "introduces": [
+        "es.a2.v32.09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-denis"
+    },
+    {
+      "id": "u122-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, no. Acabo de mirar la batería: está bien. El problema no es el teléfono.",
+      "speakerId": "nikita",
+      "resourceId": "setting-122",
+      "marks": [
+        {
+          "text": "Acabo de",
+          "note": "es.a2.v32.05"
+        },
+        {
+          "text": "batería",
+          "note": "es.a2.g09"
+        }
+      ],
+      "introduces": [
+        "es.a2.v32.05",
+        "es.a2.g09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u122-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto. Entonces a las ocho. Y no tengo que explicarte otra vez lo de las llamadas, ¿verdad?",
+      "speakerId": "denis",
+      "resourceId": "setting-122",
+      "marks": [
+        {
+          "text": "tengo que",
+          "note": "es.a2.v32.06"
+        }
+      ],
+      "introduces": [
+        "es.a2.v32.06"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-expanded-15",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-denis"
+    },
+    {
+      "id": "u122-expanded-15",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No. Lo entiendo. Hasta las ocho.",
+      "speakerId": "nikita",
+      "resourceId": "setting-122",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u122-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Bueno, a veces no quería. Pero ahora no es lo mismo, y no quiero ____ con esa costumbre.",
+      "resourceId": "setting-122",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.01"
+      ],
+      "support": {
+        "model": "Bueno, a veces no quería. Pero ahora no es lo mismo, y no quiero seguir con esa costumbre.",
+        "translation": "Ну, иногда не хотел. Но сейчас всё не так, и я не хочу продолжать эту привычку.",
+        "explanation": "продолжать; следовать"
+      },
+      "id": "practice-122-es-a2-v32-01-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v32.01",
+        "correct": "option-0",
+        "feedback": "продолжать; следовать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "empiezo a",
+          "target": "practice-122-es-a2-v32-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Bueno, a veces no quería. Pero ahora no es lo mismo, y no quiero ____ con esa costumbre.",
+      "resourceId": "setting-122",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.01"
+      ],
+      "support": {
+        "model": "Bueno, a veces no quería. Pero ahora no es lo mismo, y no quiero seguir con esa costumbre.",
+        "translation": "Ну, иногда не хотел. Но сейчас всё не так, и я не хочу продолжать эту привычку.",
+        "explanation": "продолжать; следовать"
+      },
+      "id": "practice-122-es-a2-v32-01-recall",
+      "caption": "Восстановите выражение: «продолжать; следовать»",
+      "exercise": {
+        "skill": "es.a2.v32.01",
+        "correct": "option-0",
+        "feedback": "продолжать; следовать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v32.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "empiezo a",
+          "target": "practice-122-es-a2-v32-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "A las siete estoy con unos papeles, pero puedo ____ todo y llamarte.",
+      "resourceId": "setting-122",
+      "speakerId": "denis",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.02"
+      ],
+      "support": {
+        "model": "A las siete estoy con unos papeles, pero puedo dejar todo y llamarte.",
+        "translation": "В семь я с бумагами, но могу всё оставить и позвонить тебе.",
+        "explanation": "оставлять; прекращать"
+      },
+      "id": "practice-122-es-a2-v32-02-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v32.02",
+        "correct": "option-0",
+        "feedback": "оставлять; прекращать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "empiezo a",
+          "target": "practice-122-es-a2-v32-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-denis"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "A las siete estoy con unos papeles, pero puedo ____ todo y llamarte.",
+      "resourceId": "setting-122",
+      "speakerId": "denis",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.02"
+      ],
+      "support": {
+        "model": "A las siete estoy con unos papeles, pero puedo dejar todo y llamarte.",
+        "translation": "В семь я с бумагами, но могу всё оставить и позвонить тебе.",
+        "explanation": "оставлять; прекращать"
+      },
+      "id": "practice-122-es-a2-v32-02-recall",
+      "caption": "Восстановите выражение: «оставлять; прекращать»",
+      "exercise": {
+        "skill": "es.a2.v32.02",
+        "correct": "option-0",
+        "feedback": "оставлять; прекращать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v32.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "empiezo a",
+          "target": "practice-122-es-a2-v32-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-denis"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No hace falta. Hay que ser tranquilos: ____ ordenar mis cosas y a las ocho estoy libre.",
+      "resourceId": "setting-122",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.03"
+      ],
+      "support": {
+        "model": "No hace falta. Hay que ser tranquilos: empiezo a ordenar mis cosas y a las ocho estoy libre.",
+        "translation": "Не нужно. Надо быть спокойными: я начинаю разбирать свои вещи, и в восемь я свободен.",
+        "explanation": "начинать делать"
+      },
+      "id": "practice-122-es-a2-v32-03-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v32.03",
+        "correct": "option-0",
+        "feedback": "начинать делать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "empiezo a",
+          "target": "practice-122-es-a2-v32-07-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No hace falta. Hay que ser tranquilos: ____ ordenar mis cosas y a las ocho estoy libre.",
+      "resourceId": "setting-122",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.03"
+      ],
+      "support": {
+        "model": "No hace falta. Hay que ser tranquilos: empiezo a ordenar mis cosas y a las ocho estoy libre.",
+        "translation": "Не нужно. Надо быть спокойными: я начинаю разбирать свои вещи, и в восемь я свободен.",
+        "explanation": "начинать делать"
+      },
+      "id": "practice-122-es-a2-v32-03-recall",
+      "caption": "Восстановите выражение: «начинать делать»",
+      "exercise": {
+        "skill": "es.a2.v32.03",
+        "correct": "option-0",
+        "feedback": "начинать делать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v32.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "empiezo a",
+          "target": "practice-122-es-a2-v32-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-03-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No hace falta. ____ ser tranquilos: empiezo a ordenar mis cosas y a las ocho estoy libre.",
+      "resourceId": "setting-122",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.07"
+      ],
+      "support": {
+        "model": "No hace falta. Hay que ser tranquilos: empiezo a ordenar mis cosas y a las ocho estoy libre.",
+        "translation": "Не нужно. Надо быть спокойными: я начинаю разбирать свои вещи, и в восемь я свободен.",
+        "explanation": "нужно (безлично)"
+      },
+      "id": "practice-122-es-a2-v32-07-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v32.07",
+        "correct": "option-0",
+        "feedback": "нужно (безлично)",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Hay que",
+          "target": "practice-122-es-a2-v32-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-07-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No hace falta. ____ ser tranquilos: empiezo a ordenar mis cosas y a las ocho estoy libre.",
+      "resourceId": "setting-122",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.07"
+      ],
+      "support": {
+        "model": "No hace falta. Hay que ser tranquilos: empiezo a ordenar mis cosas y a las ocho estoy libre.",
+        "translation": "Не нужно. Надо быть спокойными: я начинаю разбирать свои вещи, и в восемь я свободен.",
+        "explanation": "нужно (безлично)"
+      },
+      "id": "practice-122-es-a2-v32-07-recall",
+      "caption": "Восстановите выражение: «нужно (безлично)»",
+      "exercise": {
+        "skill": "es.a2.v32.07",
+        "correct": "option-0",
+        "feedback": "нужно (безлично)",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v32.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "Hay que",
+          "target": "practice-122-es-a2-v32-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-07-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Intenta una vez más y luego espera. No quiero ____ desaparecer sin decir nada.",
+      "resourceId": "setting-122",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.04"
+      ],
+      "support": {
+        "model": "Intenta una vez más y luego espera. No quiero volver a desaparecer sin decir nada.",
+        "translation": "Попробуй ещё раз, а потом подожди. Я не хочу снова исчезать, ничего не сказав.",
+        "explanation": "снова делать"
+      },
+      "id": "practice-122-es-a2-v32-04-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v32.04",
+        "correct": "option-0",
+        "feedback": "снова делать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "volver a",
+          "target": "practice-122-es-a2-v32-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Intenta una vez más y luego espera. No quiero ____ desaparecer sin decir nada.",
+      "resourceId": "setting-122",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.04"
+      ],
+      "support": {
+        "model": "Intenta una vez más y luego espera. No quiero volver a desaparecer sin decir nada.",
+        "translation": "Попробуй ещё раз, а потом подожди. Я не хочу снова исчезать, ничего не сказав.",
+        "explanation": "снова делать"
+      },
+      "id": "practice-122-es-a2-v32-04-recall",
+      "caption": "Восстановите выражение: «снова делать»",
+      "exercise": {
+        "skill": "es.a2.v32.04",
+        "correct": "option-0",
+        "feedback": "снова делать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v32.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "volver a",
+          "target": "practice-122-es-a2-v32-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ una vez más y luego espera. No quiero volver a desaparecer sin decir nada.",
+      "resourceId": "setting-122",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.08"
+      ],
+      "support": {
+        "model": "Intenta una vez más y luego espera. No quiero volver a desaparecer sin decir nada.",
+        "translation": "Попробуй ещё раз, а потом подожди. Я не хочу снова исчезать, ничего не сказав.",
+        "explanation": "пытаться"
+      },
+      "id": "practice-122-es-a2-v32-08-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v32.08",
+        "correct": "option-0",
+        "feedback": "пытаться",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Intenta",
+          "target": "practice-122-es-a2-v32-09-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ una vez más y luego espera. No quiero volver a desaparecer sin decir nada.",
+      "resourceId": "setting-122",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.08"
+      ],
+      "support": {
+        "model": "Intenta una vez más y luego espera. No quiero volver a desaparecer sin decir nada.",
+        "translation": "Попробуй ещё раз, а потом подожди. Я не хочу снова исчезать, ничего не сказав.",
+        "explanation": "пытаться"
+      },
+      "id": "practice-122-es-a2-v32-08-recall",
+      "caption": "Восстановите выражение: «пытаться»",
+      "exercise": {
+        "skill": "es.a2.v32.08",
+        "correct": "option-0",
+        "feedback": "пытаться",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v32.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Intenta",
+          "target": "practice-122-es-a2-v32-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "De acuerdo. Pero si ____ hablar contigo, no me digas que fue el teléfono.",
+      "resourceId": "setting-122",
+      "speakerId": "denis",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.09"
+      ],
+      "support": {
+        "model": "De acuerdo. Pero si consigo hablar contigo, no me digas que fue el teléfono.",
+        "translation": "Договорились. Но если мне удастся с тобой поговорить, не говори мне, что это был телефон.",
+        "explanation": "добиваться; суметь"
+      },
+      "id": "practice-122-es-a2-v32-09-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v32.09",
+        "correct": "option-0",
+        "feedback": "добиваться; суметь",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "consigo",
+          "target": "practice-122-es-a2-v32-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-09-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-denis"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "De acuerdo. Pero si ____ hablar contigo, no me digas que fue el teléfono.",
+      "resourceId": "setting-122",
+      "speakerId": "denis",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.09"
+      ],
+      "support": {
+        "model": "De acuerdo. Pero si consigo hablar contigo, no me digas que fue el teléfono.",
+        "translation": "Договорились. Но если мне удастся с тобой поговорить, не говори мне, что это был телефон.",
+        "explanation": "добиваться; суметь"
+      },
+      "id": "practice-122-es-a2-v32-09-recall",
+      "caption": "Восстановите выражение: «добиваться; суметь»",
+      "exercise": {
+        "skill": "es.a2.v32.09",
+        "correct": "option-0",
+        "feedback": "добиваться; суметь",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v32.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "consigo",
+          "target": "practice-122-es-a2-v32-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-denis"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, no. ____ mirar la batería: está bien. El problema no es el teléfono.",
+      "resourceId": "setting-122",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.05"
+      ],
+      "support": {
+        "model": "No, no. Acabo de mirar la batería: está bien. El problema no es el teléfono.",
+        "translation": "Нет, нет. Я только что посмотрел батарею: она в порядке. Проблема не в телефоне.",
+        "explanation": "только что сделать"
+      },
+      "id": "practice-122-es-a2-v32-05-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v32.05",
+        "correct": "option-0",
+        "feedback": "только что сделать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Acabo de",
+          "target": "practice-122-es-a2-v32-06-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, no. ____ mirar la batería: está bien. El problema no es el teléfono.",
+      "resourceId": "setting-122",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.05"
+      ],
+      "support": {
+        "model": "No, no. Acabo de mirar la batería: está bien. El problema no es el teléfono.",
+        "translation": "Нет, нет. Я только что посмотрел батарею: она в порядке. Проблема не в телефоне.",
+        "explanation": "только что сделать"
+      },
+      "id": "practice-122-es-a2-v32-05-recall",
+      "caption": "Восстановите выражение: «только что сделать»",
+      "exercise": {
+        "skill": "es.a2.v32.05",
+        "correct": "option-0",
+        "feedback": "только что сделать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v32.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Acabo de",
+          "target": "practice-122-es-a2-v32-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Perfecto. Entonces a las ocho. Y no ____ explicarte otra vez lo de las llamadas, ¿verdad?",
+      "resourceId": "setting-122",
+      "speakerId": "denis",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.06"
+      ],
+      "support": {
+        "model": "Perfecto. Entonces a las ocho. Y no tengo que explicarte otra vez lo de las llamadas, ¿verdad?",
+        "translation": "Отлично. Тогда в восемь. И мне не нужно снова объяснять тебе про звонки, верно?",
+        "explanation": "быть вынужденным; быть должным"
+      },
+      "id": "practice-122-es-a2-v32-06-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v32.06",
+        "correct": "option-0",
+        "feedback": "быть вынужденным; быть должным",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "tengo que",
+          "target": "practice-122-es-a2-g09-qab4f00a3-example",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-denis"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Perfecto. Entonces a las ocho. Y no ____ explicarte otra vez lo de las llamadas, ¿verdad?",
+      "resourceId": "setting-122",
+      "speakerId": "denis",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v32.06"
+      ],
+      "support": {
+        "model": "Perfecto. Entonces a las ocho. Y no tengo que explicarte otra vez lo de las llamadas, ¿verdad?",
+        "translation": "Отлично. Тогда в восемь. И мне не нужно снова объяснять тебе про звонки, верно?",
+        "explanation": "быть вынужденным; быть должным"
+      },
+      "id": "practice-122-es-a2-v32-06-recall",
+      "caption": "Восстановите выражение: «быть вынужденным; быть должным»",
+      "exercise": {
+        "skill": "es.a2.v32.06",
+        "correct": "option-0",
+        "feedback": "быть вынужденным; быть должным",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v32.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "tengo que",
+          "target": "practice-122-es-a2-g09-qab4f00a3-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "seguir",
+          "target": "practice-122-es-a2-v32-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "dejar",
+          "target": "practice-122-es-a2-v32-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-denis"
+    },
+    {
+      "id": "practice-122-es-a2-g09-qab4f00a3-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Раньше каждый вечер она играла: Cada tarde tocaba el piano",
+      "caption": "Imperfecto описывает фон, состояние и повторявшееся действие прошлого без указания его границы. Не переводите автоматически каждое русское «был» одной формой. Ayer estuvo aquí отмечает ограниченный визит; antes vivía aquí — прежнее положение дел.",
+      "resourceId": "setting-122",
+      "marks": [
+        {
+          "text": "Раньше каждый вечер она играла: Cada tarde tocaba el piano",
+          "note": "es.a2.g09"
+        }
+      ],
+      "introduces": [
+        "es.a2.g09-qab4f00a3",
+        "es.a2.g09"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-122-es-a2-v32-01-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Раньше каждый вечер она играла: Cada tarde ____ el piano",
+      "resourceId": "setting-122",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g09-qab4f00a3"
+      ],
+      "support": {
+        "model": "Раньше каждый вечер она играла: Cada tarde tocaba el piano",
+        "translation": "Раньше каждый вечер она играла: Каждый вечер она играла на пианино",
+        "explanation": "Imperfecto описывает фон, состояние и повторявшееся действие прошлого без указания его границы. Не переводите автоматически каждое русское «был» одной формой. Ayer estuvo aquí отмечает ограниченный визит; antes vivía aquí — прежнее положение дел."
+      },
+      "id": "practice-122-es-a2-g09-qab4f00a3-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g09-qab4f00a3",
+        "correct": "option-1",
+        "feedback": "Imperfecto описывает фон, состояние и повторявшееся действие прошлого без указания его границы. Не переводите автоматически каждое русское «был» одной формой. Ayer estuvo aquí отмечает ограниченный визит; antes vivía aquí — прежнее положение дел.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g09-qab4f00a3"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "tocará",
+          "target": "practice-122-es-a2-g09-qab4f00a3-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "tocaba",
+          "target": "u122-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "tocó una vez",
+          "target": "practice-122-es-a2-g09-qab4f00a3-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-122",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Дениса письменное подтверждение договорённости: в восемь он звонит один раз, а если Никита не ответит — ждёт.",
+      "resourceId": "setting-122",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-122",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g09",
+        "kind": "grammar",
+        "title": "Imperfecto: описание и привычка прошлого",
+        "meaning": "Imperfecto описывает фон, состояние и повторявшееся действие прошлого без указания его границы. Не переводите автоматически каждое русское «был» одной формой. Ayer estuvo aquí отмечает ограниченный визит; antes vivía aquí — прежнее положение дел.",
+        "example": "Antes Lucía vivía en esa casa."
+      },
+      {
+        "key": "es.a2.v32.01",
+        "kind": "word",
+        "title": "seguir",
+        "meaning": "продолжать; следовать",
+        "example": "Bueno, a veces no quería. Pero ahora no es lo mismo, y no quiero seguir con esa costumbre."
+      },
+      {
+        "key": "es.a2.v32.02",
+        "kind": "word",
+        "title": "dejar",
+        "meaning": "оставлять; прекращать",
+        "example": "A las siete estoy con unos papeles, pero puedo dejar todo y llamarte."
+      },
+      {
+        "key": "es.a2.v32.03",
+        "kind": "word",
+        "title": "empezar a",
+        "meaning": "начинать делать",
+        "example": "No hace falta. Hay que ser tranquilos: empiezo a ordenar mis cosas y a las ocho estoy libre."
+      },
+      {
+        "key": "es.a2.v32.04",
+        "kind": "word",
+        "title": "volver a",
+        "meaning": "снова делать",
+        "example": "Intenta una vez más y luego espera. No quiero volver a desaparecer sin decir nada."
+      },
+      {
+        "key": "es.a2.v32.05",
+        "kind": "word",
+        "title": "acabar de",
+        "meaning": "только что сделать",
+        "example": "No, no. Acabo de mirar la batería: está bien. El problema no es el teléfono."
+      },
+      {
+        "key": "es.a2.v32.06",
+        "kind": "word",
+        "title": "tener que",
+        "meaning": "быть вынужденным; быть должным",
+        "example": "Perfecto. Entonces a las ocho. Y no tengo que explicarte otra vez lo de las llamadas, ¿verdad?"
+      },
+      {
+        "key": "es.a2.v32.07",
+        "kind": "word",
+        "title": "hay que",
+        "meaning": "нужно (безлично)",
+        "example": "No hace falta. Hay que ser tranquilos: empiezo a ordenar mis cosas y a las ocho estoy libre."
+      },
+      {
+        "key": "es.a2.v32.08",
+        "kind": "word",
+        "title": "intentar",
+        "meaning": "пытаться",
+        "example": "Intenta una vez más y luego espera. No quiero volver a desaparecer sin decir nada."
+      },
+      {
+        "key": "es.a2.v32.09",
+        "kind": "word",
+        "title": "conseguir",
+        "meaning": "добиваться; суметь",
+        "example": "De acuerdo. Pero si consigo hablar contigo, no me digas que fue el teléfono."
+      },
+      {
+        "key": "es.a2.g09-qab4f00a3",
+        "kind": "grammar",
+        "title": "Imperfecto: описание и привычка прошлого",
+        "meaning": "Imperfecto описывает фон, состояние и повторявшееся действие прошлого без указания его границы. Не переводите автоматически каждое русское «был» одной формой. Ayer estuvo aquí отмечает ограниченный визит; antes vivía aquí — прежнее положение дел.",
+        "example": "Раньше каждый вечер она играла: Cada tarde tocaba el piano"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-122",
+    "openings": [
+      "Oye, para no confundirnos: ¿me escribes la hora y qué haces si no contesto?",
+      "Oye, para no confundirnos: ¿me escribes la hora y qué haces si no contesto?"
+    ],
+    "contact": "denis",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Как он жил раньше. Запись: Antes / Ahora. Подтверждённый ответ: Раньше Никита сам не отвечал; теперь теряет определённый пережитый час.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Дениса письменное подтверждение договорённости: в восемь он звонит один раз, а если Никита не ответит — ждёт.",
+    "reply": "Vale. A las ocho, una llamada. Si no contestas, espero.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "es.a2.choice-112",
+      "es.a2.choice-113",
+      "es.a2.choice-114",
+      "es.a2.choice-115",
+      "es.a2.choice-116",
+      "es.a2.choice-117",
+      "es.a2.choice-118",
+      "es.a2.choice-119",
+      "es.a2.choice-120",
+      "es.a2.choice-121",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-122",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v32.01",
+        "prompt": "Bueno, a veces no quería. Pero ahora no es lo mismo, y no quiero ____ con esa costumbre.",
+        "answer": "seguir",
+        "wrong": [
+          "empiezo a",
+          "dejar"
+        ],
+        "feedback": "продолжать; следовать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v32.02",
+        "prompt": "A las siete estoy con unos papeles, pero puedo ____ todo y llamarte.",
+        "answer": "dejar",
+        "wrong": [
+          "empiezo a",
+          "seguir"
+        ],
+        "feedback": "оставлять; прекращать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v32.03",
+        "prompt": "No hace falta. Hay que ser tranquilos: ____ ordenar mis cosas y a las ocho estoy libre.",
+        "answer": "empiezo a",
+        "wrong": [
+          "seguir",
+          "dejar"
+        ],
+        "feedback": "начинать делать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v32.07",
+        "prompt": "No hace falta. ____ ser tranquilos: empiezo a ordenar mis cosas y a las ocho estoy libre.",
+        "answer": "Hay que",
+        "wrong": [
+          "seguir",
+          "dejar"
+        ],
+        "feedback": "нужно (безлично)",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v32.04",
+        "prompt": "Intenta una vez más y luego espera. No quiero ____ desaparecer sin decir nada.",
+        "answer": "volver a",
+        "wrong": [
+          "dejar",
+          "seguir"
+        ],
+        "feedback": "снова делать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v32.08",
+        "prompt": "____ una vez más y luego espera. No quiero volver a desaparecer sin decir nada.",
+        "answer": "Intenta",
+        "wrong": [
+          "dejar",
+          "seguir"
+        ],
+        "feedback": "пытаться",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v32.09",
+        "prompt": "De acuerdo. Pero si ____ hablar contigo, no me digas que fue el teléfono.",
+        "answer": "consigo",
+        "wrong": [
+          "dejar",
+          "seguir"
+        ],
+        "feedback": "добиваться; суметь",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v32.05",
+        "prompt": "No, no. ____ mirar la batería: está bien. El problema no es el teléfono.",
+        "answer": "Acabo de",
+        "wrong": [
+          "seguir",
+          "dejar"
+        ],
+        "feedback": "только что сделать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v32.06",
+        "prompt": "Perfecto. Entonces a las ocho. Y no ____ explicarte otra vez lo de las llamadas, ¿verdad?",
+        "answer": "tengo que",
+        "wrong": [
+          "seguir",
+          "dejar"
+        ],
+        "feedback": "быть вынужденным; быть должным",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g09-qab4f00a3",
+        "prompt": "Раньше каждый вечер она играла: Cada tarde ____ el piano",
+        "answer": "tocaba",
+        "wrong": [
+          "tocará",
+          "tocó una vez"
+        ],
+        "feedback": "Imperfecto описывает фон, состояние и повторявшееся действие прошлого без указания его границы. Не переводите автоматически каждое русское «был» одной формой. Ayer estuvo aquí отмечает ограниченный визит; antes vivía aquí — прежнее положение дел.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 95 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g09",
+        "title": "Imperfecto: описание фона и привычного действия в прошлом",
+        "overview": "Pretérito imperfecto испанского языка обозначает действие в прошлом без указания на его начало или конец: фон повествования, описание состояния, возраста, погоды, внешности, а также регулярно повторявшееся действие («раньше», «каждый день», «обычно»). На уровне A2 важно не переводить механически русское «был/была/было» или глаголы несовершенного вида одной формой: imperfecto выбирается по смыслу (нет границы, повтор, фон), а не по русскому прошедшему времени.",
+        "sections": [
+          {
+            "title": "Значение: фон, состояние и привычка",
+            "paragraphs": [
+              "Imperfecto рисует «декорацию» прошлого: каким был человек, место, погода, обстоятельства. Событие, которое просто произошло и закончилось, imperfecto не выражает — для этого служит indefinido (см. тему G10).",
+              "Привычка и повтор в прошлом передаются imperfecto, особенно с маркерами antes, siempre, cada día, cada tarde, normalmente, todos los años, de niño/a. Маркер не обязателен, но он подсказывает выбор формы.",
+              "Русское «был» может соответствовать и imperfecto (era, estaba), и indefinido (fue, estuvo). Сравните: Ayer estuvo aquí — «вчера он был здесь» (ограниченный визит, событие); Antes vivía aquí — «раньше он жил здесь» (прежнее положение дел, без границы).",
+              "В описаниях в рассказе imperfecto часто идёт подряд: La casa era pequeña, tenía dos ventanas y olía a madera. Это не последовательность событий, а характеристика."
+            ],
+            "examples": [
+              {
+                "en": "Antes Lucía vivía en esa casa.",
+                "ru": "Раньше Лусия жила в том доме.",
+                "explanation": "Прежнее положение дел без указания границы — imperfecto vivía."
+              },
+              {
+                "en": "Cada tarde tocaba el piano.",
+                "ru": "Каждый вечер она играла на пианино.",
+                "explanation": "Регулярное повторявшееся действие; маркер cada tarde поддерживает imperfecto."
+              },
+              {
+                "en": "Cuando era niño, tenía miedo de los perros.",
+                "ru": "В детстве я боялся собак.",
+                "explanation": "Состояние и возраст в прошлом описываются imperfecto (era, tenía)."
+              },
+              {
+                "en": "Aquel día llovía y no había nadie en la calle.",
+                "ru": "В тот день шёл дождь, и на улице никого не было.",
+                "explanation": "Фон и обстановка — imperfecto llovía, había."
+              },
+              {
+                "en": "Normalmente desayunábamos juntos.",
+                "ru": "Обычно мы завтракали вместе.",
+                "explanation": "Привычка в прошлом; normalmente сигнализирует повтор."
+              },
+              {
+                "en": "De pequeña, mi hermana siempre cantaba en el coche.",
+                "ru": "В детстве моя сестра всегда пела в машине.",
+                "explanation": "Повтор с siempre и указанием периода детства."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Маркер",
+                "Значение",
+                "Типичная форма"
+              ],
+              "rows": [
+                [
+                  "antes",
+                  "раньше, прежде",
+                  "imperfecto (vivía, trabajaba)"
+                ],
+                [
+                  "siempre / nunca",
+                  "всегда / никогда (в прошлом)",
+                  "imperfecto (siempre cantaba)"
+                ],
+                [
+                  "cada día / cada tarde",
+                  "каждый день / вечер",
+                  "imperfecto (tocaba, iba)"
+                ],
+                [
+                  "normalmente / generalmente",
+                  "обычно",
+                  "imperfecto (desayunábamos)"
+                ],
+                [
+                  "de niño / de pequeño",
+                  "в детстве",
+                  "imperfecto (era, tenía)"
+                ],
+                [
+                  "todos los años",
+                  "каждый год",
+                  "imperfecto (viajábamos)"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Образование: правильные формы и шесть лиц",
+            "paragraphs": [
+              "У правильных глаголов imperfecto образуется от основы инфинитива: для -ar берём основу на -a- (habl- → hablaba), для -er и -ir — основу на -e- (com- → comía, viv- → vivía). Ударение в 1-м и 3-м лице единственного числа падает на слог перед окончанием: hablaba, comía, vivía.",
+              "Окончания -er и -ir совпадают. Запомните пары: -ía, -ías, -ía, -íamos, -íais, -ían. В Испании активно используется форма vosotros: hablabais, comíais, vivíais. В Латинской Америке vosotros обычно не употребляется; вместо него — ustedes с формой 3-го лица множественного числа: hablaban, comían, vivían.",
+              "Отрицание строится частицей no перед глаголом: No vivía allí. Вопрос — интонацией или с вопросительным словом: ¿Dónde vivías de niño? Формы одинаковы в утверждении, отрицании и вопросе."
+            ],
+            "examples": [
+              {
+                "en": "Yo hablaba poco en clase.",
+                "ru": "Я мало говорил на уроке.",
+                "explanation": "1-е лицо ед. ч. -ar: hablaba."
+              },
+              {
+                "en": "Tú comías muy despacio.",
+                "ru": "Ты ел очень медленно.",
+                "explanation": "2-е лицо ед. ч. -er: comías."
+              },
+              {
+                "en": "Nosotras vivíamos cerca del río.",
+                "ru": "Мы (женщины) жили near реки.",
+                "explanation": "1-е лицо мн. ч. -ir: vivíamos, ударение на í."
+              },
+              {
+                "en": "Vosotros hablabais en voz baja.",
+                "ru": "Вы (в Испании, мн. ч.) говорили тихо.",
+                "explanation": "Форма vosotros в Испании: hablabais."
+              },
+              {
+                "en": "Ustedes comían a las dos.",
+                "ru": "Вы (мн. ч., Лат. Америка / вежливо) ели в два.",
+                "explanation": "Ustedes использует форму 3-го лица мн. ч.: comían."
+              },
+              {
+                "en": "No vivía sola entonces.",
+                "ru": "Тогда она не жила одна.",
+                "explanation": "Отрицание no перед imperfecto."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Лицо",
+                "hablar (-ar)",
+                "comer (-er)",
+                "vivir (-ir)"
+              ],
+              "rows": [
+                [
+                  "yo",
+                  "hablaba",
+                  "comía",
+                  "vivía"
+                ],
+                [
+                  "tú",
+                  "hablabas",
+                  "comías",
+                  "vivías"
+                ],
+                [
+                  "él / ella / usted",
+                  "hablaba",
+                  "comía",
+                  "vivía"
+                ],
+                [
+                  "nosotros / nosotras",
+                  "hablábamos",
+                  "comíamos",
+                  "vivíamos"
+                ],
+                [
+                  "vosotros / vosotras (Испания)",
+                  "hablabais",
+                  "comíais",
+                  "vivíais"
+                ],
+                [
+                  "ellos / ellas / ustedes",
+                  "hablaban",
+                  "comían",
+                  "vivían"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Неправильные глаголы: ser, ir, ver и другие",
+            "paragraphs": [
+              "Неправильных глаголов в imperfecto всего три: ser, ir, ver. Остальные глаголы, включая tener, estar, hacer, poder, querer, saber, decir, образуются по общим правилам от инфинитива (tenía, estaba, hacía, podía, quería, sabía, decía).",
+              "Ser: era, eras, era, éramos, erais, eran. Ir: iba, ibas, iba, íbamos, ibais, iban. Ver: veía, veías, veía, veíamos, veíais, veían. Обратите внимание: формы ser и ir в 1-м и 3-м лице ед. ч. совпадают по звучанию с другими глаголами, но различаются по контексту.",
+              "Глагол hay в imperfecto имеет форму había (единственное и множественное число): Había mucha gente. Это безличная форма, она не изменяется по числам."
+            ],
+            "examples": [
+              {
+                "en": "Cuando era joven, iba al cine cada domingo.",
+                "ru": "Когда я был молод, я ходил в кино каждое воскресенье.",
+                "explanation": "era (ser) и iba (ir) — неправильные формы imperfecto."
+              },
+              {
+                "en": "Veíamos las estrellas desde el tejado.",
+                "ru": "Мы смотрели на звёзды с крыши.",
+                "explanation": "ver → veíamos, сохраняется e перед í."
+              },
+              {
+                "en": "Había muchos libros en la estantería.",
+                "ru": "На полке было много книг.",
+                "explanation": "hay → había, безличная форма, не меняется по числу."
+              },
+              {
+                "en": "Ella tenía un perro pequeño.",
+                "ru": "У неё была маленькая собака.",
+                "explanation": "tener правильный в imperfecto: tenía."
+              },
+              {
+                "en": "¿Qué hacías ayer por la tarde?",
+                "ru": "Что ты делал вчера днём?",
+                "explanation": "hacer → hacías; вопрос о занятии/фоне без границы."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Инфинитив",
+                "yo",
+                "tú",
+                "él/ella/usted",
+                "nosotros",
+                "vosotros (Испания)",
+                "ellos/ustedes"
+              ],
+              "rows": [
+                [
+                  "ser",
+                  "era",
+                  "eras",
+                  "era",
+                  "éramos",
+                  "erais",
+                  "eran"
+                ],
+                [
+                  "ir",
+                  "iba",
+                  "ibas",
+                  "iba",
+                  "íbamos",
+                  "ibais",
+                  "iban"
+                ],
+                [
+                  "ver",
+                  "veía",
+                  "veías",
+                  "veía",
+                  "veíamos",
+                  "veíais",
+                  "veían"
+                ],
+                [
+                  "tener",
+                  "tenía",
+                  "tenías",
+                  "tenía",
+                  "teníamos",
+                  "teníais",
+                  "tenían"
+                ],
+                [
+                  "hacer",
+                  "hacía",
+                  "hacías",
+                  "hacía",
+                  "hacíamos",
+                  "hacíais",
+                  "hacían"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Ограничения и типичные контексты",
+            "paragraphs": [
+              "Imperfecto не выражает однократное законченное событие. Фразу «вчера я написал письмо» нельзя передать как *Ayer escribía una carta, если речь идёт о завершённом действии; нужно Ayer escribí una carta. Imperfecto возможен, если подчёркивается процесс или привычка: Ayer, mientras escribía, sonó el teléfono.",
+              "С конкретным числом завершённых повторов imperfecto обычно не используется: «я звонил три раза» — llamé tres veces (indefinido), а не *llamaba tres veces, если имеется в виду ограниченное число раз. Imperfecto уместен при неопределённом повторе: Llamaba a su madre todos los días.",
+              "В вежливых формулах imperfecto смягчает просьбу: Quería preguntarte una cosa; ¿Podía pasar? Это не привычка, а вежливая дистанция.",
+              "Типичные контексты A2: рассказ о детстве, описание старого дома или города, воспоминания о привычках семьи, фон в короткой истории (погода, время, обстановка)."
+            ],
+            "examples": [
+              {
+                "en": "Ayer escribí una carta.",
+                "ru": "Вчера я написал письмо.",
+                "explanation": "Завершённое однократное действие — indefinido escribí, не imperfecto."
+              },
+              {
+                "en": "Ayer, mientras escribía, sonó el teléfono.",
+                "ru": "Вчера, пока я писал, зазвонил телефон.",
+                "explanation": "Процесс-фон escribía, событие sonó."
+              },
+              {
+                "en": "Llamé tres veces.",
+                "ru": "Я позвонил три раза.",
+                "explanation": "Ограниченное число повторов — indefinido llamé."
+              },
+              {
+                "en": "Quería preguntarte una cosa.",
+                "ru": "Я хотел спросить тебя кое о чём.",
+                "explanation": "Вежливая просьба, imperfecto смягчает."
+              },
+              {
+                "en": "De niño, mi familia viajaba cada verano.",
+                "ru": "В детстве моя семья ездила каждое лето.",
+                "explanation": "Привычка в прошлом с указанием периода."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Ситуация",
+                "Нужное время",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Однократное законченное событие",
+                  "indefinido",
+                  "Ayer llegó tarde."
+                ],
+                [
+                  "Фон, описание",
+                  "imperfecto",
+                  "La casa era grande."
+                ],
+                [
+                  "Привычка без границы",
+                  "imperfecto",
+                  "Cada día corría."
+                ],
+                [
+                  "Ограниченное число раз",
+                  "indefinido",
+                  "Corrí tres veces."
+                ],
+                [
+                  "Процесс + событие",
+                  "imperfecto + indefinido",
+                  "Leía cuando entró."
+                ]
+              ]
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Ayer vivía en un hotel.",
+            "right": "Ayer viví en un hotel.",
+            "explanation": "Однократное ограниченное пребывание «вчера» требует indefinido viví; imperfecto vivía означал бы прежнее положение дел или фон."
+          },
+          {
+            "wrong": "Antes viví en esa casa.",
+            "right": "Antes vivía en esa casa.",
+            "explanation": "С antes обычно выражается прежнее состояние без границы — imperfecto vivía. Viví звучало бы как законченный эпизод."
+          },
+          {
+            "wrong": "Llamaba tres veces.",
+            "right": "Llamé tres veces.",
+            "explanation": "Конкретное ограниченное число повторов требует indefinido; imperfecto llamaba подразумевает неопределённую привычку."
+          }
+        ],
+        "recap": [
+          "Imperfecto = фон, описание, состояние, привычка в прошлом без границы.",
+          "Окончания: -ar → -aba/-abas/-aba/-ábamos/-abais/-aban; -er/-ir → -ía/-ías/-ía/-íamos/-íais/-ían.",
+          "Неправильные: ser (era…), ir (iba…), ver (veía…); había — безличная форма.",
+          "Vosotros (hablabais) — Испания; ustedes (hablaban) — Латинская Америка и вежливая форма.",
+          "Однократное завершённое действие и ограниченное число повторов — indefinido, не imperfecto.",
+          "Маркеры antes, siempre, cada día, de niño поддерживают imperfecto."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Oye, para no confundirnos: ¿me escribes la hora y qué haces si no contesto?",
+        "translation": "Слушай, чтобы нам не путаться: напишешь мне время и что делать, если я не отвечу?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-095-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Дениса письменное подтверждение договорённости: в восемь он звонит один раз, а если Никита не ответит — ждёт.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, escribe: a las ocho, una llamada, y si no contesto, esperas.",
+              "translation": "Да, напиши: в восемь, один звонок, и если я не отвечу — ждёшь.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Vale. A las ocho, una llamada. Si no contestas, espero.",
+                  "translation": "Ладно. В восемь, один звонок. Если не ответишь, жду."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Mejor por escrito: a las ocho y solo una llamada. ¿De acuerdo?",
+              "translation": "Лучше письменно: в восемь и только один звонок. Согласен?",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "De acuerdo. A las ocho, una llamada. Espero si no contestas.",
+                  "translation": "Согласен. В восемь, один звонок. Жду, если не ответишь."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias. Hasta las ocho.",
+              "translation": "Спасибо. До восьми.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias. Hasta las ocho.",
+                  "translation": "Спасибо. До восьми."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Слушай, чтобы нам не путаться: напишешь мне время и что делать, если я не отвечу?",
+        "Слушай, чтобы нам не путаться: напишешь мне время и что делать, если я не отвечу?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, escribe: a las ocho, una llamada, y si no contesto, esperas.",
+          "translation": "Да, напиши: в восемь, один звонок, и если я не отвечу — ждёшь."
+        },
+        {
+          "text": "Mejor por escrito: a las ocho y solo una llamada. ¿De acuerdo?",
+          "translation": "Лучше письменно: в восемь и только один звонок. Согласен?"
+        }
+      ],
+      "patterns": [
+        "Sí, escribe: a las ocho, una llamada, y si no contesto, esperas.",
+        "Mejor por escrito: a las ocho y solo una llamada. ¿De acuerdo?",
+        "Oye, Nikita, ¿estás en el patio? Se oye mucho ruido detrás de ti.",
+        "Sí, estoy en el patio del pansion. Aquí siempre hay gente y alguien pone la radio.",
+        "Antes no contestabas durante días. Te llamaba y nada.",
+        "Sí. Era diferente. Entonces dejaba el teléfono en la habitación y salía.",
+        "Ya. Y no era magia, ¿eh? Solo no querías hablar.",
+        "Bueno, a veces no quería. Pero ahora no es lo mismo, y no quiero seguir con esa costumbre.",
+        "Me alegro. Ahora podemos fijar una hora y no tener que llamar diez veces.",
+        "Me parece bien. ¿Te va bien a las siete?",
+        "A las siete estoy con unos papeles, pero puedo dejar todo y llamarte.",
+        "No hace falta. Hay que ser tranquilos: empiezo a ordenar mis cosas y a las ocho estoy libre.",
+        "Vale. Y si no contestas, ¿qué hago? ¿Insisto o espero?",
+        "Intenta una vez más y luego espera. No quiero volver a desaparecer sin decir nada.",
+        "De acuerdo. Pero si consigo hablar contigo, no me digas que fue el teléfono.",
+        "No, no. Acabo de mirar la batería: está bien. El problema no es el teléfono.",
+        "Perfecto. Entonces a las ocho. Y no tengo que explicarte otra vez lo de las llamadas, ¿verdad?",
+        "No. Lo entiendo. Hasta las ocho."
+      ]
+    }
+  }
+}

@@ -24,7 +24,13 @@ function Discoveries({ rows }: { rows: Story['discoveries'] }) {
     </ul>
   );
 }
-export function StoryJournal({ endpoint }: { endpoint: string }) {
+export function StoryJournal({
+  endpoint,
+  language = 'en',
+}: {
+  endpoint: string;
+  language?: string;
+}) {
   const { data: story, error, reload } = useStudyResource(endpoint, StoryResponse);
   const [tab, setTab] = useState('now');
   const [background, setBackground] = useState(false);
@@ -168,7 +174,13 @@ export function StoryJournal({ endpoint }: { endpoint: string }) {
                         <span>
                           Урок {chapter.number}
                           {chapter.route &&
-                            (chapter.route === 'D' ? ' · Депо с Оуэном' : ' · Семьи с Нэлл')}
+                            (language !== 'en'
+                              ? chapter.route === 'D'
+                                ? ' · Основной маршрут'
+                                : ' · Альтернативный маршрут'
+                              : chapter.route === 'D'
+                                ? ' · Депо с Оуэном'
+                                : ' · Семьи с Нэлл')}
                           <strong>{chapter.title}</strong>
                         </span>
                         <span className="story-chapter-status">
@@ -184,9 +196,9 @@ export function StoryJournal({ endpoint }: { endpoint: string }) {
                         </p>
                         {!!chapter.decisions.length && (
                           <div className="story-decisions">
-                            <strong>Решение Льва</strong>
+                            <strong>Ваше решение</strong>
                             {chapter.decisions.map((choice) => (
-                              <p key={choice} lang="en">
+                              <p key={choice} lang={language}>
                                 {choice}
                               </p>
                             ))}
@@ -200,10 +212,10 @@ export function StoryJournal({ endpoint }: { endpoint: string }) {
                             {chapter.evidence.map((line) => (
                               <blockquote key={line.sceneId}>
                                 <strong>{line.speaker ?? 'Наблюдение'}</strong>
-                                <p lang={line.translation ? 'ru' : 'en'}>
+                                <p lang={line.translation ? 'ru' : language}>
                                   {line.translation ?? line.text}
                                 </p>
-                                {line.translation && <small lang="en">{line.text}</small>}
+                                {line.translation && <small lang={language}>{line.text}</small>}
                               </blockquote>
                             ))}
                           </details>
@@ -279,7 +291,7 @@ export function StoryJournal({ endpoint }: { endpoint: string }) {
                           <strong>
                             Урок {line.chapter} · {line.chapterTitle}
                           </strong>
-                          <p lang={line.translation ? 'ru' : 'en'}>
+                          <p lang={line.translation ? 'ru' : language}>
                             {line.translation ?? line.text}
                           </p>
                         </blockquote>

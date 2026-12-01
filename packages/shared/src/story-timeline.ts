@@ -35,7 +35,8 @@ export function selectStoryTimeline(
       (a, b) => b.number - a.number || b.createdAt.getTime() - a.createdAt.getTime(),
     )[0];
   const route = routeSource ? routeOf(routeSource) : 'D';
-  const samePath = (run: TimedStoryRun) => run.number <= 30 || routeOf(run) === route;
+  const firstRoute = Math.min(...runs.filter((run) => run.route).map((run) => run.number));
+  const samePath = (run: TimedStoryRun) => run.number < firstRoute || routeOf(run) === route;
   const frontier =
     selected ??
     runs
@@ -55,6 +56,6 @@ export function selectStoryTimeline(
   for (const run of previous) if (!chapters.has(run.number)) chapters.set(run.number, run);
   return {
     runs: [...chapters.values()].sort((a, b) => a.number - b.number).concat(frontier),
-    route: frontier.number >= 31 ? route : undefined,
+    route: frontier.number >= firstRoute ? route : undefined,
   };
 }

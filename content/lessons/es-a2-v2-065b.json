@@ -1,0 +1,3137 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-065b",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Резюме Матео",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 65"
+  },
+  "entrySceneId": "u83-arrival",
+  "resources": [
+    {
+      "id": "setting-83",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "setting-84",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-8bff1a68ac60a8ca87132a54",
+      "path": "assets/voices/es-a2-gemini/337ba541ec29fcc999912368.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mateo",
+      "path": "assets/spanish-v2/portrait-mateo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-366b93b15fcd052afc90b1ce",
+      "path": "assets/voices/es-a2-gemini/9cf05e57d3cf2986557cfb1e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-0e71c9cf4adeddbd1546e621",
+      "path": "assets/voices/es-a2-gemini/31f2fa3831b5c9ebf37c8f92.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-ff827941681c2d46611ca1b0",
+      "path": "assets/voices/es-a2-gemini/d5ac039ec52d08611c6a1171.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g05",
+      "description": "Indefinido: регулярные формы и законченный период"
+    },
+    {
+      "id": "es.a2.v22.01",
+      "description": "la oferta de trabajo"
+    },
+    {
+      "id": "es.a2.v22.02",
+      "description": "el puesto"
+    },
+    {
+      "id": "es.a2.v22.03",
+      "description": "el currículum"
+    },
+    {
+      "id": "es.a2.v22.04",
+      "description": "la entrevista"
+    },
+    {
+      "id": "es.a2.v22.05",
+      "description": "la experiencia laboral"
+    },
+    {
+      "id": "es.a2.v22.06",
+      "description": "la formación profesional"
+    },
+    {
+      "id": "es.a2.v22.07",
+      "description": "el empleado / la empleada"
+    },
+    {
+      "id": "es.a2.v22.08",
+      "description": "el dependiente / la dependienta"
+    },
+    {
+      "id": "es.a2.v22.09",
+      "description": "el funcionario / la funcionaria"
+    },
+    {
+      "id": "es.a2.g05-q488c7b33",
+      "description": "Indefinido: регулярные формы и законченный период"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u83-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Для договора нужны сведения о профессиональных ролях. Матео рассказывает, как начал работать и почему мечтает о собственной лодке. В строке о прежнем месте работы он слишком быстро переходит к следующей; Никита замечает это, но сначала проверяет факты нынешнего допуска.",
+      "resourceId": "setting-83",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u83-next-arrival",
+          "label": "Далее",
+          "target": "u83-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u83-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-83",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u83-memory-known-0",
+          "label": "Продолжить",
+          "target": "u83-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-82",
+            "equals": true
+          }
+        },
+        {
+          "id": "u83-memory-known-1",
+          "label": "Продолжить",
+          "target": "u83-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-82",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u83-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-83",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u83-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u83-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-82",
+            "equals": true
+          }
+        },
+        {
+          "id": "u83-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u83-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-82",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u83-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Prefiero la respuesta completa.».",
+      "resourceId": "setting-83",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u83-next-memory-a",
+          "label": "Далее",
+          "target": "u83-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u83-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero comprobar la confirmación.».",
+      "resourceId": "setting-83",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u83-next-memory-b",
+          "label": "Далее",
+          "target": "u83-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u83-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-83",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u83-next-memory-neutral",
+          "label": "Далее",
+          "target": "u83-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u83-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ayudante → Organizador",
+      "resourceId": "setting-83",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u83-next-artifact",
+          "label": "Далее",
+          "target": "practice-83-es-a2-v22-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-8bff1a68ac60a8ca87132a54"
+    },
+    {
+      "id": "u83-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Роли, даты и текущие полномочия, а не привлекательность рассказа.",
+      "resourceId": "setting-83",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u83-next-meaning-check",
+          "label": "Далее",
+          "target": "u83-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u83-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-83",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u83-decision-0",
+          "label": "Quiero las fechas exactas.",
+          "target": "u83-answer-0",
+          "setFlags": {
+            "es.a2.choice-83": true
+          },
+          "journalEntry": "Разговор остаётся проверяемым."
+        },
+        {
+          "id": "u83-decision-1",
+          "label": "Quiero entender tu tarea actual.",
+          "target": "u83-answer-1",
+          "setFlags": {
+            "es.a2.choice-83": false
+          },
+          "journalEntry": "Его роль не подменяет решения всех специалистов."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u83-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Las traigo.",
+      "resourceId": "setting-83",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u83-next-answer-0",
+          "label": "Далее",
+          "target": "u83-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-366b93b15fcd052afc90b1ce"
+    },
+    {
+      "id": "u83-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Разговор остаётся проверяемым.",
+      "resourceId": "setting-83",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u83-next-consequence-0",
+          "label": "Далее",
+          "target": "u84-arrival",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u83-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Organizo el trabajo.",
+      "resourceId": "setting-83",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u83-next-answer-1",
+          "label": "Далее",
+          "target": "u83-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-0e71c9cf4adeddbd1546e621"
+    },
+    {
+      "id": "u83-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Его роль не подменяет решения всех специалистов.",
+      "resourceId": "setting-83",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u83-next-consequence-1",
+          "label": "Далее",
+          "target": "u84-arrival",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u83-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mateo, para el contrato necesito revisar tu currículum.",
+      "speakerId": "nikita",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "currículum",
+          "note": "es.a2.v22.03"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.03"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u83-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Claro. Aquí está. Empecé como ayudante.",
+      "speakerId": "mateo",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "Empecé",
+          "note": "es.a2.g05"
+        }
+      ],
+      "introduces": [
+        "es.a2.g05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u83-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y cuándo cambiaste de puesto?",
+      "speakerId": "nikita",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "puesto",
+          "note": "es.a2.v22.02"
+        },
+        {
+          "text": "cambiaste",
+          "note": "es.a2.g05"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.02",
+        "es.a2.g05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u83-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hace tres años. Fue después de una entrevista interna.",
+      "speakerId": "mateo",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "entrevista",
+          "note": "es.a2.v22.04"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.04"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u83-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Necesitamos las fechas exactas. La experiencia laboral debe estar clara.",
+      "speakerId": "ines",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "experiencia laboral",
+          "note": "es.a2.v22.05"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u83-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, claro. También tengo formación profesional en mecánica.",
+      "speakerId": "mateo",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "formación profesional",
+          "note": "es.a2.v22.06"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.06"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u83-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien. ¿Y tu puesto actual cuál es?",
+      "speakerId": "nikita",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "puesto",
+          "note": "es.a2.v22.02"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u83-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ahora soy organizador. Antes trabajé como dependiente en una tienda.",
+      "speakerId": "mateo",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "dependiente",
+          "note": "es.a2.v22.08"
+        },
+        {
+          "text": "trabajé",
+          "note": "es.a2.g05"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.08",
+        "es.a2.g05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u83-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y recibiste alguna oferta de trabajo reciente?",
+      "speakerId": "ines",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "oferta de trabajo",
+          "note": "es.a2.v22.01"
+        },
+        {
+          "text": "recibiste",
+          "note": "es.a2.g05"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.01",
+        "es.a2.g05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u83-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, pero no la acepté. Prefiero seguir aquí.",
+      "speakerId": "mateo",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "acepté",
+          "note": "es.a2.g05"
+        }
+      ],
+      "introduces": [
+        "es.a2.g05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u83-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entiendo. ¿Y tus empleados actuales? ¿Trabajan bien?",
+      "speakerId": "nikita",
+      "resourceId": "setting-83",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u83-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, el empleado nuevo es muy responsable. La empleada anterior también era buena.",
+      "speakerId": "mateo",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "empleado",
+          "note": "es.a2.v22.07"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.07"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u83-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y tu hermano es funcionario?",
+      "speakerId": "ines",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "funcionario",
+          "note": "es.a2.v22.09"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u83-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, es funcionario en el ayuntamiento. Pero eso no tiene que ver con mi trabajo.",
+      "speakerId": "mateo",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "funcionario",
+          "note": "es.a2.v22.09"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u83-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "De acuerdo. Solo necesitamos confirmar los datos.",
+      "speakerId": "nikita",
+      "resourceId": "setting-83",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u83-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u84-arrival",
+      "layout": "reading",
+      "phase": "arrival",
+      "text": "В журнале остаётся свободная страница. Никита сначала записывает короткий итог без подсказки, затем отдельно сверяет слова, порядок и источник каждого утверждения. Материалы этой сверки: «Ошибку не стирают» и «Резюме Матео». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "setting-84",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u84-next-arrival",
+          "label": "Далее",
+          "target": "u84-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u84-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-84",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u84-memory-known-0",
+          "label": "Продолжить",
+          "target": "u84-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-83",
+            "equals": true
+          }
+        },
+        {
+          "id": "u84-memory-known-1",
+          "label": "Продолжить",
+          "target": "u84-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-83",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u84-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-84",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u84-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u84-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-83",
+            "equals": true
+          }
+        },
+        {
+          "id": "u84-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u84-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-83",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u84-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero las fechas exactas.».",
+      "resourceId": "setting-84",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u84-next-memory-a",
+          "label": "Далее",
+          "target": "u84-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u84-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero entender tu tarea actual.».",
+      "resourceId": "setting-84",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u84-next-memory-b",
+          "label": "Далее",
+          "target": "u84-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u84-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-84",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u84-next-memory-neutral",
+          "label": "Далее",
+          "target": "u84-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u84-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Primera evaluación / Nueva prueba / Ayudante → Organizador",
+      "resourceId": "setting-84",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u84-next-artifact",
+          "label": "Далее",
+          "target": "u84-meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-ff827941681c2d46611ca1b0"
+    },
+    {
+      "id": "u84-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Нужны причина изменения и содержание повторной проверки. Затем: Роли, даты и текущие полномочия, а не привлекательность рассказа.",
+      "resourceId": "setting-84",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u84-next-meaning-check",
+          "label": "Далее",
+          "target": "u84-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u84-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-84",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u84-decision-0",
+          "label": "Primero voy a revisar este documento.",
+          "target": "u84-answer-0",
+          "setFlags": {
+            "es.a2.choice-84": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "u84-decision-1",
+          "label": "Primero quiero escuchar otra vez.",
+          "target": "u84-answer-1",
+          "setFlags": {
+            "es.a2.choice-84": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u84-answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "setting-84",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u84-next-answer-0",
+          "label": "Далее",
+          "target": "u84-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u84-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "setting-84",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u84-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u84-answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "setting-84",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u84-next-answer-1",
+          "label": "Далее",
+          "target": "u84-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u84-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "setting-84",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u84-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u84-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Antes de escribir el resumen, dime: ¿han cambiado la evaluación?",
+      "speakerId": "nikita",
+      "resourceId": "setting-84",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u84-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u84-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, hay una nueva prueba. El documento está debajo de la carpeta.",
+      "speakerId": "mateo",
+      "resourceId": "setting-84",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u84-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u84-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y por qué la cambiaron? Necesitamos la causa.",
+      "speakerId": "ines",
+      "resourceId": "setting-84",
+      "marks": [
+        {
+          "text": "qué",
+          "note": "es.a2.g05"
+        },
+        {
+          "text": "cambiaron",
+          "note": "es.a2.g05"
+        }
+      ],
+      "introduces": [
+        "es.a2.g05",
+        "es.a2.g05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u84-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u84-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vale. Ahora revisemos el contenido de la nueva prueba.",
+      "speakerId": "nikita",
+      "resourceId": "setting-84",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u84-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u84-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Empecé como ayudante, pero luego cambié de puesto.",
+      "speakerId": "mateo",
+      "resourceId": "setting-84",
+      "marks": [
+        {
+          "text": "puesto",
+          "note": "es.a2.v22.02"
+        },
+        {
+          "text": "Empecé",
+          "note": "es.a2.g05"
+        },
+        {
+          "text": "cambié",
+          "note": "es.a2.g05"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.02",
+        "es.a2.g05",
+        "es.a2.g05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u84-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u84-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Necesitamos las fechas exactas, no solo el relato.",
+      "speakerId": "ines",
+      "resourceId": "setting-84",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u84-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u84-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí. Y también las funciones actuales. ¿Cuál es tu puesto ahora?",
+      "speakerId": "nikita",
+      "resourceId": "setting-84",
+      "marks": [
+        {
+          "text": "puesto",
+          "note": "es.a2.v22.02"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u84-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u84-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ahora soy organizador. Antes fui dependiente.",
+      "speakerId": "mateo",
+      "resourceId": "setting-84",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u84-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u84-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y tienes alguna oferta de trabajo pendiente?",
+      "speakerId": "ines",
+      "resourceId": "setting-84",
+      "marks": [
+        {
+          "text": "oferta de trabajo",
+          "note": "es.a2.v22.01"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.01"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u84-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u84-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, ninguna. Mi currículum está actualizado.",
+      "speakerId": "mateo",
+      "resourceId": "setting-84",
+      "marks": [
+        {
+          "text": "currículum",
+          "note": "es.a2.v22.03"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.03"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u84-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u84-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien. Entonces anoto: roles, fechas y permisos actuales.",
+      "speakerId": "nikita",
+      "resourceId": "setting-84",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u84-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u84-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Exacto. Eso es lo que importa, no lo atractivo del relato.",
+      "speakerId": "ines",
+      "resourceId": "setting-84",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u84-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u84-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto. Ya tengo todo para el resumen. Y también revisé tu entrevista anterior.",
+      "speakerId": "nikita",
+      "resourceId": "setting-84",
+      "marks": [
+        {
+          "text": "entrevista",
+          "note": "es.a2.v22.04"
+        },
+        {
+          "text": "revisé",
+          "note": "es.a2.g05"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.04",
+        "es.a2.g05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u84-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mateo, para el contrato necesito revisar tu ____.",
+      "resourceId": "setting-83",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.03"
+      ],
+      "support": {
+        "model": "Mateo, para el contrato necesito revisar tu currículum.",
+        "translation": "Матео, для договора мне нужно проверить твоё резюме.",
+        "explanation": "резюме"
+      },
+      "id": "practice-83-es-a2-v22-03-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.03",
+        "correct": "option-0",
+        "feedback": "резюме",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "entrevista",
+          "target": "practice-83-es-a2-v22-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mateo, para el contrato necesito revisar tu ____.",
+      "resourceId": "setting-83",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.03"
+      ],
+      "support": {
+        "model": "Mateo, para el contrato necesito revisar tu currículum.",
+        "translation": "Матео, для договора мне нужно проверить твоё резюме.",
+        "explanation": "резюме"
+      },
+      "id": "practice-83-es-a2-v22-03-recall",
+      "caption": "Восстановите выражение: «резюме»",
+      "exercise": {
+        "skill": "es.a2.v22.03",
+        "correct": "option-0",
+        "feedback": "резюме",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "entrevista",
+          "target": "practice-83-es-a2-v22-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y cuándo cambiaste de ____?",
+      "resourceId": "setting-83",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.02"
+      ],
+      "support": {
+        "model": "¿Y cuándo cambiaste de puesto?",
+        "translation": "А когда ты сменил должность?",
+        "explanation": "должность; рабочее место"
+      },
+      "id": "practice-83-es-a2-v22-02-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.02",
+        "correct": "option-0",
+        "feedback": "должность; рабочее место",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "entrevista",
+          "target": "practice-83-es-a2-v22-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y cuándo cambiaste de ____?",
+      "resourceId": "setting-83",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.02"
+      ],
+      "support": {
+        "model": "¿Y cuándo cambiaste de puesto?",
+        "translation": "А когда ты сменил должность?",
+        "explanation": "должность; рабочее место"
+      },
+      "id": "practice-83-es-a2-v22-02-recall",
+      "caption": "Восстановите выражение: «должность; рабочее место»",
+      "exercise": {
+        "skill": "es.a2.v22.02",
+        "correct": "option-0",
+        "feedback": "должность; рабочее место",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "entrevista",
+          "target": "practice-83-es-a2-v22-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Hace tres años. Fue después de una ____ interna.",
+      "resourceId": "setting-83",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.04"
+      ],
+      "support": {
+        "model": "Hace tres años. Fue después de una entrevista interna.",
+        "translation": "Три года назад. Это было после внутреннего собеседования.",
+        "explanation": "собеседование; интервью"
+      },
+      "id": "practice-83-es-a2-v22-04-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.04",
+        "correct": "option-0",
+        "feedback": "собеседование; интервью",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "entrevista",
+          "target": "practice-83-es-a2-v22-05-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Hace tres años. Fue después de una ____ interna.",
+      "resourceId": "setting-83",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.04"
+      ],
+      "support": {
+        "model": "Hace tres años. Fue después de una entrevista interna.",
+        "translation": "Три года назад. Это было после внутреннего собеседования.",
+        "explanation": "собеседование; интервью"
+      },
+      "id": "practice-83-es-a2-v22-04-recall",
+      "caption": "Восстановите выражение: «собеседование; интервью»",
+      "exercise": {
+        "skill": "es.a2.v22.04",
+        "correct": "option-0",
+        "feedback": "собеседование; интервью",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "entrevista",
+          "target": "practice-83-es-a2-v22-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Necesitamos las fechas exactas. La ____ debe estar clara.",
+      "resourceId": "setting-83",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.05"
+      ],
+      "support": {
+        "model": "Necesitamos las fechas exactas. La experiencia laboral debe estar clara.",
+        "translation": "Нам нужны точные даты. Опыт работы должен быть ясен.",
+        "explanation": "опыт работы"
+      },
+      "id": "practice-83-es-a2-v22-05-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.05",
+        "correct": "option-0",
+        "feedback": "опыт работы",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "experiencia laboral",
+          "target": "practice-83-es-a2-v22-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-05-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Necesitamos las fechas exactas. La ____ debe estar clara.",
+      "resourceId": "setting-83",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.05"
+      ],
+      "support": {
+        "model": "Necesitamos las fechas exactas. La experiencia laboral debe estar clara.",
+        "translation": "Нам нужны точные даты. Опыт работы должен быть ясен.",
+        "explanation": "опыт работы"
+      },
+      "id": "practice-83-es-a2-v22-05-recall",
+      "caption": "Восстановите выражение: «опыт работы»",
+      "exercise": {
+        "skill": "es.a2.v22.05",
+        "correct": "option-0",
+        "feedback": "опыт работы",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "experiencia laboral",
+          "target": "practice-83-es-a2-v22-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, claro. También tengo ____ en mecánica.",
+      "resourceId": "setting-83",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.06"
+      ],
+      "support": {
+        "model": "Sí, claro. También tengo formación profesional en mecánica.",
+        "translation": "Да, конечно. У меня также есть профессиональное образование по механике.",
+        "explanation": "профессиональное образование"
+      },
+      "id": "practice-83-es-a2-v22-06-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.06",
+        "correct": "option-0",
+        "feedback": "профессиональное образование",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "formación profesional",
+          "target": "practice-83-es-a2-v22-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-06-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, claro. También tengo ____ en mecánica.",
+      "resourceId": "setting-83",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.06"
+      ],
+      "support": {
+        "model": "Sí, claro. También tengo formación profesional en mecánica.",
+        "translation": "Да, конечно. У меня также есть профессиональное образование по механике.",
+        "explanation": "профессиональное образование"
+      },
+      "id": "practice-83-es-a2-v22-06-recall",
+      "caption": "Восстановите выражение: «профессиональное образование»",
+      "exercise": {
+        "skill": "es.a2.v22.06",
+        "correct": "option-0",
+        "feedback": "профессиональное образование",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "formación profesional",
+          "target": "practice-83-es-a2-v22-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Ahora soy organizador. Antes trabajé como ____ en una tienda.",
+      "resourceId": "setting-83",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.08"
+      ],
+      "support": {
+        "model": "Ahora soy organizador. Antes trabajé como dependiente en una tienda.",
+        "translation": "Сейчас я организатор. Раньше работал продавцом в магазине.",
+        "explanation": "продавец / продавщица в магазине"
+      },
+      "id": "practice-83-es-a2-v22-08-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.08",
+        "correct": "option-0",
+        "feedback": "продавец / продавщица в магазине",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "dependiente",
+          "target": "practice-83-es-a2-v22-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Ahora soy organizador. Antes trabajé como ____ en una tienda.",
+      "resourceId": "setting-83",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.08"
+      ],
+      "support": {
+        "model": "Ahora soy organizador. Antes trabajé como dependiente en una tienda.",
+        "translation": "Сейчас я организатор. Раньше работал продавцом в магазине.",
+        "explanation": "продавец / продавщица в магазине"
+      },
+      "id": "practice-83-es-a2-v22-08-recall",
+      "caption": "Восстановите выражение: «продавец / продавщица в магазине»",
+      "exercise": {
+        "skill": "es.a2.v22.08",
+        "correct": "option-0",
+        "feedback": "продавец / продавщица в магазине",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "dependiente",
+          "target": "practice-83-es-a2-v22-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y recibiste alguna ____ reciente?",
+      "resourceId": "setting-83",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.01"
+      ],
+      "support": {
+        "model": "¿Y recibiste alguna oferta de trabajo reciente?",
+        "translation": "А ты получал какое-нибудь предложение работы недавно?",
+        "explanation": "вакансия; предложение работы"
+      },
+      "id": "practice-83-es-a2-v22-01-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.01",
+        "correct": "option-0",
+        "feedback": "вакансия; предложение работы",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "oferta de trabajo",
+          "target": "practice-83-es-a2-v22-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y recibiste alguna ____ reciente?",
+      "resourceId": "setting-83",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.01"
+      ],
+      "support": {
+        "model": "¿Y recibiste alguna oferta de trabajo reciente?",
+        "translation": "А ты получал какое-нибудь предложение работы недавно?",
+        "explanation": "вакансия; предложение работы"
+      },
+      "id": "practice-83-es-a2-v22-01-recall",
+      "caption": "Восстановите выражение: «вакансия; предложение работы»",
+      "exercise": {
+        "skill": "es.a2.v22.01",
+        "correct": "option-0",
+        "feedback": "вакансия; предложение работы",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "oferta de trabajo",
+          "target": "practice-83-es-a2-v22-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-01-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, el ____ nuevo es muy responsable. La empleada anterior también era buena.",
+      "resourceId": "setting-83",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.07"
+      ],
+      "support": {
+        "model": "Sí, el empleado nuevo es muy responsable. La empleada anterior también era buena.",
+        "translation": "Да, новый работник очень ответственный. Прежняя работница тоже была хорошей.",
+        "explanation": "работник / работница"
+      },
+      "id": "practice-83-es-a2-v22-07-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.07",
+        "correct": "option-0",
+        "feedback": "работник / работница",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "empleado",
+          "target": "practice-83-es-a2-v22-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-07-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, el ____ nuevo es muy responsable. La empleada anterior también era buena.",
+      "resourceId": "setting-83",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.07"
+      ],
+      "support": {
+        "model": "Sí, el empleado nuevo es muy responsable. La empleada anterior también era buena.",
+        "translation": "Да, новый работник очень ответственный. Прежняя работница тоже была хорошей.",
+        "explanation": "работник / работница"
+      },
+      "id": "practice-83-es-a2-v22-07-recall",
+      "caption": "Восстановите выражение: «работник / работница»",
+      "exercise": {
+        "skill": "es.a2.v22.07",
+        "correct": "option-0",
+        "feedback": "работник / работница",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "empleado",
+          "target": "practice-83-es-a2-v22-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y tu hermano es ____?",
+      "resourceId": "setting-83",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.09"
+      ],
+      "support": {
+        "model": "¿Y tu hermano es funcionario?",
+        "translation": "А твой брат — государственный служащий?",
+        "explanation": "государственный служащий"
+      },
+      "id": "practice-83-es-a2-v22-09-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.09",
+        "correct": "option-0",
+        "feedback": "государственный служащий",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "funcionario",
+          "target": "practice-83-es-a2-g05-q488c7b33-example",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y tu hermano es ____?",
+      "resourceId": "setting-83",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.09"
+      ],
+      "support": {
+        "model": "¿Y tu hermano es funcionario?",
+        "translation": "А твой брат — государственный служащий?",
+        "explanation": "государственный служащий"
+      },
+      "id": "practice-83-es-a2-v22-09-recall",
+      "caption": "Восстановите выражение: «государственный служащий»",
+      "exercise": {
+        "skill": "es.a2.v22.09",
+        "correct": "option-0",
+        "feedback": "государственный служащий",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "puesto",
+          "target": "practice-83-es-a2-v22-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "currículum",
+          "target": "practice-83-es-a2-v22-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "funcionario",
+          "target": "practice-83-es-a2-g05-q488c7b33-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "practice-83-es-a2-g05-q488c7b33-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Ayer Lucía abrió la puerta",
+      "caption": "Indefinido для завершённых событий: hablar — hablé, hablaste, habló, hablamos, hablasteis, hablaron; comer — comí, comiste, comió, comimos, comisteis, comieron; vivir — viví, viviste, vivió, vivimos, vivisteis, vivieron. Акцент отличает habló от hablo. Временная отметка помогает отличить одинаковое hablamos настоящего и прошлого.",
+      "resourceId": "setting-83",
+      "marks": [
+        {
+          "text": "Ayer Lucía abrió la puerta",
+          "note": "es.a2.g05"
+        }
+      ],
+      "introduces": [
+        "es.a2.g05-q488c7b33",
+        "es.a2.g05"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-83-es-a2-v22-03-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Ayer Lucía ____ la puerta",
+      "resourceId": "setting-83",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g05-q488c7b33"
+      ],
+      "support": {
+        "model": "Ayer Lucía abrió la puerta",
+        "translation": "Вчера Лусия открыла дверь",
+        "explanation": "Indefinido для завершённых событий: hablar — hablé, hablaste, habló, hablamos, hablasteis, hablaron; comer — comí, comiste, comió, comimos, comisteis, comieron; vivir — viví, viviste, vivió, vivimos, vivisteis, vivieron. Акцент отличает habló от hablo. Временная отметка помогает отличить одинаковое hablamos настоящего и прошлого."
+      },
+      "id": "practice-83-es-a2-g05-q488c7b33-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g05-q488c7b33",
+        "correct": "option-1",
+        "feedback": "Indefinido для завершённых событий: hablar — hablé, hablaste, habló, hablamos, hablasteis, hablaron; comer — comí, comiste, comió, comimos, comisteis, comieron; vivir — viví, viviste, vivió, vivimos, vivisteis, vivieron. Акцент отличает habló от hablo. Временная отметка помогает отличить одинаковое hablamos настоящего и прошлого.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g05-q488c7b33"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "abrió",
+          "target": "u83-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "abrir",
+          "target": "practice-83-es-a2-g05-q488c7b33-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "abre mañana",
+          "target": "practice-83-es-a2-g05-q488c7b33-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-84",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Инес письменное подтверждение причины изменения оценки и содержания повторной проверки для итоговой записи.",
+      "resourceId": "setting-84",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-84",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g05",
+        "kind": "grammar",
+        "title": "Indefinido: регулярные формы и законченный период",
+        "meaning": "Indefinido для завершённых событий: hablar — hablé, hablaste, habló, hablamos, hablasteis, hablaron; comer — comí, comiste, comió, comimos, comisteis, comieron; vivir — viví, viviste, vivió, vivimos, vivisteis, vivieron. Акцент отличает habló от hablo. Временная отметка помогает отличить одинаковое hablamos настоящего и прошлого.",
+        "example": "Ayer entré por esa puerta."
+      },
+      {
+        "key": "es.a2.v22.01",
+        "kind": "word",
+        "title": "la oferta de trabajo",
+        "meaning": "вакансия; предложение работы",
+        "example": "¿Y tienes alguna oferta de trabajo pendiente?"
+      },
+      {
+        "key": "es.a2.v22.02",
+        "kind": "word",
+        "title": "el puesto",
+        "meaning": "должность; рабочее место",
+        "example": "Empecé como ayudante, pero luego cambié de puesto."
+      },
+      {
+        "key": "es.a2.v22.03",
+        "kind": "word",
+        "title": "el currículum",
+        "meaning": "резюме",
+        "example": "No, ninguna. Mi currículum está actualizado."
+      },
+      {
+        "key": "es.a2.v22.04",
+        "kind": "word",
+        "title": "la entrevista",
+        "meaning": "собеседование; интервью",
+        "example": "Perfecto. Ya tengo todo para el resumen. Y también revisé tu entrevista anterior."
+      },
+      {
+        "key": "es.a2.v22.05",
+        "kind": "word",
+        "title": "la experiencia laboral",
+        "meaning": "опыт работы",
+        "example": "Necesitamos las fechas exactas. La experiencia laboral debe estar clara."
+      },
+      {
+        "key": "es.a2.v22.06",
+        "kind": "word",
+        "title": "la formación profesional",
+        "meaning": "профессиональное образование",
+        "example": "Sí, claro. También tengo formación profesional en mecánica."
+      },
+      {
+        "key": "es.a2.v22.07",
+        "kind": "word",
+        "title": "el empleado / la empleada",
+        "meaning": "работник / работница",
+        "example": "Sí, el empleado nuevo es muy responsable. La empleada anterior también era buena."
+      },
+      {
+        "key": "es.a2.v22.08",
+        "kind": "word",
+        "title": "el dependiente / la dependienta",
+        "meaning": "продавец / продавщица в магазине",
+        "example": "Ahora soy organizador. Antes trabajé como dependiente en una tienda."
+      },
+      {
+        "key": "es.a2.v22.09",
+        "kind": "word",
+        "title": "el funcionario / la funcionaria",
+        "meaning": "государственный служащий",
+        "example": "¿Y tu hermano es funcionario?"
+      },
+      {
+        "key": "es.a2.g05-q488c7b33",
+        "kind": "grammar",
+        "title": "Indefinido: регулярные формы и законченный период",
+        "meaning": "Indefinido для завершённых событий: hablar — hablé, hablaste, habló, hablamos, hablasteis, hablaron; comer — comí, comiste, comió, comimos, comisteis, comieron; vivir — viví, viviste, vivió, vivimos, vivisteis, vivieron. Акцент отличает habló от hablo. Временная отметка помогает отличить одинаковое hablamos настоящего и прошлого.",
+        "example": "Ayer Lucía abrió la puerta"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-84",
+    "openings": [
+      "Nikita, necesito tu confirmación por escrito: ¿la causa del cambio y el contenido de la nueva prueba son los que hablamos?",
+      "Nikita, necesito tu confirmación por escrito: ¿la causa del cambio y el contenido de la nueva prueba son los que hablamos?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Ошибку не стирают». Запись: Primera evaluación / Nueva prueba / Ayudante → Organizador. Подтверждённый ответ: Нужны причина изменения и содержание повторной проверки. Затем: Роли, даты и текущие полномочия, а не привлекательность рассказа.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Инес письменное подтверждение причины изменения оценки и содержания повторной проверки для итоговой записи.",
+    "reply": "Gracias. Con esto puedo cerrar la nota.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "story.route-f",
+      "es.a2.choice-83"
+    ],
+    "exportFlags": [
+      "es.a2.choice-83",
+      "story.route-f",
+      "es.a2.choice-84"
+    ],
+    "initialFlags": {
+      "story.route-f": true
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v22.03",
+        "prompt": "Mateo, para el contrato necesito revisar tu ____.",
+        "answer": "currículum",
+        "wrong": [
+          "puesto",
+          "entrevista"
+        ],
+        "feedback": "резюме",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.02",
+        "prompt": "¿Y cuándo cambiaste de ____?",
+        "answer": "puesto",
+        "wrong": [
+          "entrevista",
+          "currículum"
+        ],
+        "feedback": "должность; рабочее место",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.04",
+        "prompt": "Hace tres años. Fue después de una ____ interna.",
+        "answer": "entrevista",
+        "wrong": [
+          "currículum",
+          "puesto"
+        ],
+        "feedback": "собеседование; интервью",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.05",
+        "prompt": "Necesitamos las fechas exactas. La ____ debe estar clara.",
+        "answer": "experiencia laboral",
+        "wrong": [
+          "puesto",
+          "currículum"
+        ],
+        "feedback": "опыт работы",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.06",
+        "prompt": "Sí, claro. También tengo ____ en mecánica.",
+        "answer": "formación profesional",
+        "wrong": [
+          "currículum",
+          "puesto"
+        ],
+        "feedback": "профессиональное образование",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.08",
+        "prompt": "Ahora soy organizador. Antes trabajé como ____ en una tienda.",
+        "answer": "dependiente",
+        "wrong": [
+          "puesto",
+          "currículum"
+        ],
+        "feedback": "продавец / продавщица в магазине",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.01",
+        "prompt": "¿Y recibiste alguna ____ reciente?",
+        "answer": "oferta de trabajo",
+        "wrong": [
+          "currículum",
+          "puesto"
+        ],
+        "feedback": "вакансия; предложение работы",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.07",
+        "prompt": "Sí, el ____ nuevo es muy responsable. La empleada anterior también era buena.",
+        "answer": "empleado",
+        "wrong": [
+          "puesto",
+          "currículum"
+        ],
+        "feedback": "работник / работница",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.09",
+        "prompt": "¿Y tu hermano es ____?",
+        "answer": "funcionario",
+        "wrong": [
+          "puesto",
+          "currículum"
+        ],
+        "feedback": "государственный служащий",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g05-q488c7b33",
+        "prompt": "Ayer Lucía ____ la puerta",
+        "answer": "abrió",
+        "wrong": [
+          "abrir",
+          "abre mañana"
+        ],
+        "feedback": "Indefinido для завершённых событий: hablar — hablé, hablaste, habló, hablamos, hablasteis, hablaron; comer — comí, comiste, comió, comimos, comisteis, comieron; vivir — viví, viviste, vivió, vivimos, vivisteis, vivieron. Акцент отличает habló от hablo. Временная отметка помогает отличить одинаковое hablamos настоящего и прошлого.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 65 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g05",
+        "title": "Pretérito indefinido: регулярные формы и законченный период",
+        "overview": "Используется для обозначения завершённых действий в прошлом, особенно с указанием конкретного времени или периода. В отличие от imperfecto, подчёркивает результат или факт завершения.",
+        "sections": [
+          {
+            "title": "Значение и контраст с другими прошедшими временами",
+            "paragraphs": [
+              "Pretérito indefinido (простое прошедшее) описывает действие как завершённое, часто с временной отметкой (ayer, la semana pasada, en 2020). Оно может выражать однократное действие или последовательность завершённых действий.",
+              "В отличие от imperfecto, которое описывает фон, привычные действия или состояние в прошлом, indefinido фокусируется на событии как на целом. Например: Ayer hablé con Ana (завершённое действие) vs. Cuando era niño, hablaba mucho (привычка).",
+              "В Испании и Латинской Америке употребление indefinido в целом совпадает, но в разговорной речи в Испании чаще используют pretérito perfecto (he hablado) для недавних событий, тогда как в Латинской Америке предпочитают indefinido даже для недавних действий."
+            ],
+            "examples": [
+              {
+                "en": "Ayer hablé con mi madre por teléfono.",
+                "ru": "Вчера я поговорил с мамой по телефону.",
+                "explanation": "Завершённое действие с временной отметкой ayer."
+              },
+              {
+                "en": "El año pasado viajamos a México.",
+                "ru": "В прошлом году мы ездили в Мексику.",
+                "explanation": "Завершённое событие в прошлом, указан период."
+              },
+              {
+                "en": "Comí una manzana y luego salí.",
+                "ru": "Я съел яблоко, а затем вышел.",
+                "explanation": "Последовательность завершённых действий."
+              }
+            ]
+          },
+          {
+            "title": "Образование правильных форм",
+            "paragraphs": [
+              "Для глаголов на -ar окончания: -é, -aste, -ó, -amos, -asteis, -aron. Для -er и -ir: -í, -iste, -ió, -imos, -isteis, -ieron.",
+              "Обратите внимание на графическое ударение в формах 1-го и 3-го лица единственного числа: hablé, habló; comí, comió; viví, vivió. В формах nosotros/as ударение не ставится: hablamos, comimos, vivimos.",
+              "Форма 1-го лица множественного числа совпадает с настоящим временем у глаголов на -ar (hablamos) и -ir (vivimos), но у -er отличается (comimos vs. comemos). Контекст или временная отметка помогают различить."
+            ],
+            "examples": [
+              {
+                "en": "Ayer hablé con el profesor.",
+                "ru": "Вчера я поговорил с преподавателем.",
+                "explanation": "1-е лицо ед.ч. глагола hablar: hablé (ударение на последний слог)."
+              },
+              {
+                "en": "¿Comiste paella en Valencia?",
+                "ru": "Ты ел паэлью в Валенсии?",
+                "explanation": "2-е лицо ед.ч. глагола comer: comiste."
+              },
+              {
+                "en": "Ellos vivieron en Madrid dos años.",
+                "ru": "Они жили в Мадриде два года.",
+                "explanation": "3-е лицо мн.ч. глагола vivir: vivieron."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Лицо",
+                "hablar",
+                "comer",
+                "vivir"
+              ],
+              "rows": [
+                [
+                  "yo",
+                  "hablé",
+                  "comí",
+                  "viví"
+                ],
+                [
+                  "tú",
+                  "hablaste",
+                  "comiste",
+                  "viviste"
+                ],
+                [
+                  "él/ella/usted",
+                  "habló",
+                  "comió",
+                  "vivió"
+                ],
+                [
+                  "nosotros/as",
+                  "hablamos",
+                  "comimos",
+                  "vivimos"
+                ],
+                [
+                  "vosotros/as",
+                  "hablasteis",
+                  "comisteis",
+                  "vivisteis"
+                ],
+                [
+                  "ellos/ellas/ustedes",
+                  "hablaron",
+                  "comieron",
+                  "vivieron"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Отрицание и вопрос",
+            "paragraphs": [
+              "Отрицание образуется с помощью no перед глаголом: No hablé con nadie. В вопросах порядок слов может быть прямым или с инверсией; вопросительные слова ставятся в начале: ¿Dónde compraste el libro?",
+              "В вопросах с tú/usted/vosotros/ustedes формы остаются теми же, но интонация или вопросительный знак указывают на вопрос."
+            ],
+            "examples": [
+              {
+                "en": "No comí nada en el desayuno.",
+                "ru": "Я ничего не ел на завтрак.",
+                "explanation": "Отрицание с no перед глаголом."
+              },
+              {
+                "en": "¿Hablaste con el director?",
+                "ru": "Ты поговорил с директором?",
+                "explanation": "Вопрос с прямым порядком слов, форма hablaste."
+              },
+              {
+                "en": "¿Vivieron ustedes en Barcelona?",
+                "ru": "Вы жили в Барселоне?",
+                "explanation": "Вопрос с ustedes, форма vivieron."
+              }
+            ]
+          },
+          {
+            "title": "Употребление с временными маркерами и в контексте",
+            "paragraphs": [
+              "Indefinido часто используется с маркерами: ayer, anteayer, anoche, la semana pasada, el mes pasado, el año pasado, hace dos días, en 2010, etc.",
+              "В повествовании indefinido продвигает сюжет, обозначая последовательные события. Imperfecto описывает фон. Например: Caminaba por la calle (фон) cuando vi a Juan (событие).",
+              "В Латинской Америке indefinido может употребляться даже с только что произошедшими событиями, где в Испании чаще используют pretérito perfecto: ¿Comiste ya? (LatAm) vs. ¿Has comido ya? (Esp.)."
+            ],
+            "examples": [
+              {
+                "en": "Anoche vi una película muy buena.",
+                "ru": "Вчера вечером я посмотрел очень хороший фильм.",
+                "explanation": "Маркер anoche указывает на завершённое действие."
+              },
+              {
+                "en": "En 2019 viajamos a Perú.",
+                "ru": "В 2019 году мы путешествовали по Перу.",
+                "explanation": "Конкретный год в прошлом."
+              },
+              {
+                "en": "Hace dos días compré un coche nuevo.",
+                "ru": "Два дня назад я купил новую машину.",
+                "explanation": "Маркер hace dos días."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Ayer hablo con mi amigo.",
+            "right": "Ayer hablé con mi amigo.",
+            "explanation": "В испанском для завершённого действия в прошлом нужно использовать indefinido, а не presente. Форма hablo — настоящее время."
+          },
+          {
+            "wrong": "El año pasado viajábamos a México.",
+            "right": "El año pasado viajamos a México.",
+            "explanation": "С конкретной временной отметкой (el año pasado) обычно используется indefinido для завершённого события, а не imperfecto, который описывал бы habitual action."
+          },
+          {
+            "wrong": "¿Comisteis paella? (обращение к одному человеку)",
+            "right": "¿Comiste paella?",
+            "explanation": "Форма comisteis соответствует vosotros (множественное число, Испания). Для одного собеседника (tú) используется comiste."
+          }
+        ],
+        "recap": [
+          "Indefinido обозначает завершённые действия в прошлом, часто с временными маркерами.",
+          "Окончания: -ar: -é, -aste, -ó, -amos, -asteis, -aron; -er/-ir: -í, -iste, -ió, -imos, -isteis, -ieron.",
+          "Ударение в 1-м и 3-м лице ед.ч. отличает формы (hablé/habló).",
+          "Форма nosotros/as у -ar и -ir совпадает с presente, различайте по контексту.",
+          "В Испании и Латинской Америке есть различия в выборе между indefinido и pretérito perfecto для недавних событий."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Nikita, necesito tu confirmación por escrito: ¿la causa del cambio y el contenido de la nueva prueba son los que hablamos?",
+        "translation": "Никита, мне нужно твоё письменное подтверждение: причина изменения и содержание новой проверки — те, о которых мы говорили?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-065b-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Инес письменное подтверждение причины изменения оценки и содержания повторной проверки для итоговой записи.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, es correcto. La causa es la que dijiste y el contenido es el de la nueva prueba.",
+              "translation": "Да, верно. Причина та, что ты сказал, и содержание — новой проверки.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Gracias. Con esto puedo cerrar la nota.",
+                  "translation": "Спасибо. С этим я могу закончить запись."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Confirmo: la causa y el contenido son los mismos que revisamos.",
+              "translation": "Подтверждаю: причина и содержание те же, что мы проверили.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto. Lo anoto y terminamos.",
+                  "translation": "Отлично. Записываю и заканчиваем."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, hasta luego.",
+              "translation": "Спасибо, до встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, hasta luego.",
+                  "translation": "Спасибо, до встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Никита, мне нужно твоё письменное подтверждение: причина изменения и содержание новой проверки — те, о которых мы говорили?",
+        "Никита, мне нужно твоё письменное подтверждение: причина изменения и содержание новой проверки — те, о которых мы говорили?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, es correcto. La causa es la que dijiste y el contenido es el de la nueva prueba.",
+          "translation": "Да, верно. Причина та, что ты сказал, и содержание — новой проверки."
+        },
+        {
+          "text": "Confirmo: la causa y el contenido son los mismos que revisamos.",
+          "translation": "Подтверждаю: причина и содержание те же, что мы проверили."
+        }
+      ],
+      "patterns": [
+        "Sí, es correcto. La causa es la que dijiste y el contenido es el de la nueva prueba.",
+        "Confirmo: la causa y el contenido son los mismos que revisamos.",
+        "Mateo, para el contrato necesito revisar tu currículum.",
+        "Claro. Aquí está. Empecé como ayudante.",
+        "¿Y cuándo cambiaste de puesto?",
+        "Hace tres años. Fue después de una entrevista interna.",
+        "Necesitamos las fechas exactas. La experiencia laboral debe estar clara.",
+        "Sí, claro. También tengo formación profesional en mecánica.",
+        "Bien. ¿Y tu puesto actual cuál es?",
+        "Ahora soy organizador. Antes trabajé como dependiente en una tienda.",
+        "¿Y recibiste alguna oferta de trabajo reciente?",
+        "Sí, pero no la acepté. Prefiero seguir aquí.",
+        "Entiendo. ¿Y tus empleados actuales? ¿Trabajan bien?",
+        "Sí, el empleado nuevo es muy responsable. La empleada anterior también era buena.",
+        "¿Y tu hermano es funcionario?",
+        "Sí, es funcionario en el ayuntamiento. Pero eso no tiene que ver con mi trabajo.",
+        "De acuerdo. Solo necesitamos confirmar los datos.",
+        "Antes de escribir el resumen, dime: ¿han cambiado la evaluación?",
+        "Sí, hay una nueva prueba. El documento está debajo de la carpeta.",
+        "¿Y por qué la cambiaron? Necesitamos la causa."
+      ]
+    }
+  }
+}

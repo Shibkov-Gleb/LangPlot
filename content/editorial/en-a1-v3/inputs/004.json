@@ -1,0 +1,275 @@
+{
+  "level": "A1",
+  "lesson": 4,
+  "purpose": "Илья заполняет карточку гостя: хозяйка показывает поля имени, фамилии, адреса, телефона и даты рождения, и он переносит свои данные без спешки.",
+  "lexicalTheme": "Личные данные в анкете",
+  "player": {
+    "id": "ilya",
+    "name": "Ilya",
+    "year": 2006,
+    "age": 32
+  },
+  "contact": {
+    "id": "person-2d27dec5",
+    "name": "Сотрудница"
+  },
+  "actors": [
+    {
+      "id": "person-2d27dec5",
+      "name": "Сотрудница"
+    },
+    {
+      "id": "ilya",
+      "name": "Илья"
+    }
+  ],
+  "characterLimits": [
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "description": "Приехал работать и постепенно учится обходиться без переводчика."
+    }
+  ],
+  "vocabulary": [
+    {
+      "key": "a1.v02.01",
+      "word": "name",
+      "meaning": "имя; название",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.02",
+      "word": "first name",
+      "meaning": "имя (не фамилия)",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.03",
+      "word": "surname",
+      "meaning": "фамилия",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.04",
+      "word": "address",
+      "meaning": "адрес",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.05",
+      "word": "street",
+      "meaning": "улица",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.06",
+      "word": "house number",
+      "meaning": "номер дома",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.07",
+      "word": "postcode",
+      "meaning": "почтовый индекс",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.08",
+      "word": "phone number",
+      "meaning": "номер телефона",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.09",
+      "word": "email address",
+      "meaning": "адрес электронной почты",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.10",
+      "word": "age",
+      "meaning": "возраст",
+      "status": "NEW"
+    }
+  ],
+  "grammar": [
+    {
+      "key": "a1.g03",
+      "kind": "grammar",
+      "title": "Личные местоимения",
+      "meaning": "Местоимение заменяет имя или существительное. It может обозначать вещь или животное, когда важен сам предмет. You подходит одному и нескольким собеседникам."
+    }
+  ],
+  "sources": [
+    {
+      "source": "9",
+      "title": "Две строчки",
+      "segments": [
+        {
+          "id": "main",
+          "stage": "Хозяйка гостиницы кладёт карточку на закрытый чемодан. Илья пишет фамилию первой, но она показывает подписи полей. Он переставляет буквы сам. Оуэн ждёт у открытой двери микроавтобуса; со стоянки не видно ни одного жёлтого стула, и возвращаться искать их никто не предлагает.",
+          "lines": [
+            {
+              "id": "line-1",
+              "speaker": "person-2d27dec5",
+              "text": "First name?",
+              "translation": "Имя?"
+            },
+            {
+              "id": "line-2",
+              "speaker": "ilya",
+              "text": "Ilya.",
+              "translation": "Илья."
+            },
+            {
+              "id": "line-3",
+              "speaker": "person-2d27dec5",
+              "text": "Surname?",
+              "translation": "Фамилия?"
+            },
+            {
+              "id": "line-4",
+              "speaker": "ilya",
+              "text": "Somov.",
+              "translation": "Сомов."
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "person-2d27dec5",
+          "name": "Сотрудница"
+        },
+        {
+          "id": "ilya",
+          "name": "Илья"
+        }
+      ],
+      "choices": [
+        {
+          "id": "decision",
+          "text": "Как поступит Илья?",
+          "answers": [
+            {
+              "text": "Ilya. Somov.",
+              "flags": {
+                "a1.decision.9": true
+              },
+              "target": "response-0"
+            },
+            {
+              "text": "Surname: Somov.",
+              "flags": {
+                "a1.decision.9": false
+              },
+              "target": "response-1"
+            }
+          ]
+        }
+      ],
+      "grammar": [
+        {
+          "key": "a1.g03",
+          "kind": "grammar",
+          "title": "Личные местоимения",
+          "meaning": "Местоимение заменяет имя или существительное. It может обозначать вещь или животное, когда важен сам предмет. You подходит одному и нескольким собеседникам."
+        }
+      ],
+      "originalTasks": [
+        {
+          "key": "a1.g03",
+          "prompt": "Anna and I are here. ____ are here.",
+          "answer": "We"
+        }
+      ],
+      "contact": "person-2d27dec5",
+      "contactRole": "Личный разговор"
+    },
+    {
+      "source": "10",
+      "title": "Номер на обороте",
+      "segments": [
+        {
+          "id": "main",
+          "stage": "Илья переворачивает адрес: Анна выписала номер для связи на обороте. Хозяйка гостиницы показывает телефонный значок и поле почты. Цифры пока можно просто перенести, не произнося. Когда карточка заполнена, Оуэн жестом зовёт обратно: до города остался короткий участок дороги.",
+          "lines": [
+            {
+              "id": "line-1",
+              "speaker": "person-2d27dec5",
+              "text": "Phone number?",
+              "translation": "Номер телефона?"
+            },
+            {
+              "id": "line-2",
+              "speaker": "ilya",
+              "text": "Phone number. Yes.",
+              "translation": "Номер телефона. Да."
+            },
+            {
+              "id": "line-3",
+              "speaker": "person-2d27dec5",
+              "text": "Email address?",
+              "translation": "Электронная почта?"
+            },
+            {
+              "id": "line-4",
+              "speaker": "ilya",
+              "text": "No. Sorry.",
+              "translation": "Нет. Извините."
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "person-2d27dec5",
+          "name": "Сотрудница"
+        },
+        {
+          "id": "ilya",
+          "name": "Илья"
+        }
+      ],
+      "choices": [
+        {
+          "id": "decision",
+          "text": "Как поступит Илья?",
+          "answers": [
+            {
+              "text": "Phone number, please.",
+              "flags": {
+                "a1.decision.10": true
+              },
+              "target": "response-0"
+            },
+            {
+              "text": "No email address.",
+              "flags": {
+                "a1.decision.10": false
+              },
+              "target": "response-1"
+            }
+          ]
+        }
+      ],
+      "grammar": [
+        {
+          "key": "a1.g03",
+          "kind": "grammar",
+          "title": "Личные местоимения",
+          "meaning": "Местоимение заменяет имя или существительное. It может обозначать вещь или животное, когда важен сам предмет. You подходит одному и нескольким собеседникам."
+        }
+      ],
+      "originalTasks": [
+        {
+          "key": "a1.g03",
+          "prompt": "Owen is here. ____ is here.",
+          "answer": "He"
+        }
+      ],
+      "contact": "person-2d27dec5",
+      "contactRole": "Короткий контакт"
+    }
+  ]
+}

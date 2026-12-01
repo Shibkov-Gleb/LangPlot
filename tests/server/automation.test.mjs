@@ -84,9 +84,13 @@ test('detects legacy production environments without reading the development fil
 test('requires a provider key before deployment, permits offline maintenance and rejects invalid origins', async () => {
   const root = await fixture('config');
   const file = await initialize(root, 'learn.example.ru');
-  await assert.rejects(configuration(root, { keyRequired: true }), /DEEPSEEK_API_KEY/);
+  await assert.rejects(configuration(root, { keyRequired: true }), /YANDEX_API_KEY/);
   assert.equal((await configuration(root)).project, 'langplot-production');
-  await patchEnv(file, { DEEPSEEK_API_KEY: 'test-secret', APP_TAG: 'release-1' });
+  await patchEnv(file, {
+    YANDEX_API_KEY: 'test-secret',
+    YANDEX_FOLDER_ID: 'b1g0o1gthcov14l97rcu',
+    APP_TAG: 'release-1',
+  });
   assert.equal((await configuration(root, { keyRequired: true })).raw.APP_TAG, 'release-1');
   await patchEnv(file, { WEB_ORIGIN: 'https://evil.example.ru' });
   await assert.rejects(configuration(root), /WEB_ORIGIN/);

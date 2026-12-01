@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 import path from 'node:path';
 const config: NextConfig = {
+  allowedDevOrigins: ['127.0.0.1'],
   output: process.env.NEXT_STANDALONE === '1' ? 'standalone' : undefined,
   outputFileTracingRoot: path.resolve(__dirname, '../..'),
   poweredByHeader: false,

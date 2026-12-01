@@ -1,0 +1,163 @@
+{
+  "inputHash": "3dd6743f723fa00aa6dede04992aa438820d1cb347367e37daaea319a2addfb4",
+  "pass": 5,
+  "issues": [
+    "Use actual expression behind (позади; за) naturally in dialogue.",
+    "Use actual expression station (железнодорожная станция; вокзал) naturally in dialogue.",
+    "В диалоге по источнику 49 фраза Марты «The bag is next to the suitcase again» не вполне соответствует авторской постановке, где акцент на освобождении нитки, а не на возвращении вещей в исходное положение.",
+    "В диалоге по источнику 50 Илья дважды уточняет расположение объектов (про остановку и про магазин), что создаёт избыточные вопросы; по условию один ответ должен закрывать цель без следующего вопроса.",
+    "В телефонном диалоге первый вопрос Марты («Ilya, is the red thread under the handle?») не соответствует исходной линии диалога из источника 49, где Марта сначала говорит о расположении чемодана и сумки, а потом задаёт вопрос про нитку."
+  ],
+  "script": {
+    "title": "Под ручкой и на площади",
+    "parts": [
+      {
+        "source": "49",
+        "id": "main",
+        "stage": "Марта поставила сумку рядом с конвертами; красная нитка спряталась под ручкой чемодана Ильи. Теперь он может объяснить расположение вещей точнее, чем просто here. Марта не выдёргивает сумку: сначала они вместе находят, где именно зацепилась нитка, и только потом разводят ручки.",
+        "lines": [
+          [
+            "marta",
+            "Ilya, your suitcase is next to my bag. Is the red thread on your handle?",
+            "Илья, твой чемодан рядом с моей сумкой. Красная нитка на твоей ручке?",
+            "Марта показывает на чемодан и на свою сумку."
+          ],
+          [
+            "ilya",
+            "Yes. The thread is under the handle. It is between the handle and the bag.",
+            "Да. Нитка под ручкой. Она между ручкой и сумкой.",
+            "Илья наклоняется и точно показывает место."
+          ],
+          [
+            "marta",
+            "Good. Don't pull the bag. First we look, then we move the handles.",
+            "Хорошо. Не тяни сумку. Сначала посмотрим, потом разведём ручки.",
+            "Марта придерживает сумку."
+          ],
+          [
+            "ilya",
+            "Okay. The thread is under the handle. Can you see it?",
+            "Ладно. Нитка под ручкой. Ты её видишь?",
+            "Илья медленно ведёт рукой."
+          ],
+          [
+            "marta",
+            "Yes, I see it. It is under the handle too. Wait, I move the bag a little.",
+            "Да, вижу. Она тоже под ручкой. Подожди, я немного сдвину сумку.",
+            "Марта осторожно двигает сумку."
+          ],
+          [
+            "ilya",
+            "Now the thread is free. Thank you. The bag is next to the suitcase again.",
+            "Теперь нитка свободна. Спасибо. Сумка снова рядом с чемоданом.",
+            "Илья проверяет, что нитка не зацепилась."
+          ],
+          [
+            "marta",
+            "Good. Your suitcase is next to my bag, and the thread is free. No pull, no problem.",
+            "Хорошо. Твой чемодан рядом с моей сумкой, а нитка свободна. Без рывка, без проблемы.",
+            "Марта улыбается и показывает на вещи."
+          ]
+        ]
+      },
+      {
+        "source": "50",
+        "id": "main",
+        "stage": "Оуэн ведёт Илью от конечной к небольшой площади. Отсюда видны парк и остановка, а аэропорт уже кажется частью другой жизни. Оуэн не проводит экскурсию целиком: показывает три места, которые понадобятся завтра. У Ильи появляется первый небольшой участок города, знакомый собственными ногами.",
+        "lines": [
+          [
+            "owen",
+            "Ilya, we are at the town centre now. This is the square. The park is in front of us.",
+            "Илья, мы сейчас в центре города. Это площадь. Парк перед нами.",
+            "Оуэн обводит рукой площадь."
+          ],
+          [
+            "ilya",
+            "I see the park. And the bus stop is next to the park, right?",
+            "Вижу парк. А остановка рядом с парком, верно?",
+            "Илья смотрит в сторону парка."
+          ],
+          [
+            "owen",
+            "Yes. The bus stop is between the park and the small shop.",
+            "Да. Остановка между парком и маленьким магазином.",
+            "Оуэн показывает на остановку и магазин."
+          ],
+          [
+            "ilya",
+            "And the shop is next to the bus stop?",
+            "А магазин рядом с остановкой?",
+            "Илья показывает на магазин."
+          ],
+          [
+            "owen",
+            "The airport is far. It is not here. Tomorrow you need the bus stop and the park.",
+            "Аэропорт далеко. Он не здесь. Завтра тебе нужны остановка и парк.",
+            "Оуэн говорит спокойно, без экскурсии."
+          ],
+          [
+            "ilya",
+            "Okay. The park is in front of the square, and the shop is next to the bus stop. I can remember that.",
+            "Ладно. Парк перед площадью, а магазин рядом с остановкой. Я могу это запомнить.",
+            "Илья повторяет про себя и смотрит на три места."
+          ],
+          [
+            "owen",
+            "Good. And the park is in front of the square. You know this small part of the city now.",
+            "Хорошо. А парк перед площадью. Теперь ты знаешь этот небольшой участок города.",
+            "Оуэн кивает."
+          ],
+          [
+            "ilya",
+            "Yes. Thank you, Owen. I can walk here tomorrow with my map.",
+            "Да. Спасибо, Оуэн. Завтра я смогу пройти здесь с картой.",
+            "Илья убирает карту в карман."
+          ]
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "key": "a1.g30",
+        "source": "49",
+        "segment": "main",
+        "line": 1,
+        "surface": "under the handle",
+        "practice": [
+          "ilya",
+          "The red thread is ____ the handle.",
+          "Красная нитка под ручкой.",
+          "under",
+          "next to",
+          "between",
+          "Выбери предлог места."
+        ]
+      }
+    ],
+    "phone": {
+      "goal": "Марта хочет убедиться, что Илья не тянет сумку, пока нитка зацеплена.",
+      "opening": [
+        "Ilya, is the red thread under the handle?",
+        "Илья, красная нитка под ручкой?"
+      ],
+      "answers": [
+        [
+          "Yes, it is under the handle.",
+          "Да, она под ручкой.",
+          "Okay. I wait.",
+          "Ладно. Я подожду."
+        ],
+        [
+          "Yes, it is between the handle and the bag.",
+          "Да, она между ручкой и сумкой.",
+          "Okay. I don't pull.",
+          "Ладно. Я не тяну."
+        ]
+      ],
+      "closing": [
+        "Okay. See you.",
+        "Ладно. Увидимся."
+      ]
+    }
+  }
+}

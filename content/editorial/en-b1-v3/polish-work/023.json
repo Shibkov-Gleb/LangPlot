@@ -1,0 +1,180 @@
+{
+  "inputHash": "3402ac271620e59348d89fa42cd4366235398085934cee702d2d1b85ff9d88f6",
+  "pass": 0,
+  "issues": [
+    "Too few lines in 75/main",
+    "Missing entire part 76/main",
+    "Too few lines in 77/main",
+    "Too few lines in 78/main",
+    "Use actual expression loan (кредит) naturally in dialogue.",
+    "Use actual expression interest (money) (проценты по вкладу или кредиту) naturally in dialogue.",
+    "Use actual expression tax (налог) naturally in dialogue.",
+    "Use actual expression withdraw (money) (снимать деньги со счёта) naturally in dialogue.",
+    "Use actual expression attempt (попытка) naturally in dialogue.",
+    "Use actual expression attention (внимание) naturally in dialogue.",
+    "Use actual expression transfer (money) (переводить деньги) naturally in dialogue.",
+    "Use actual expression blame (обвинять) naturally in dialogue.",
+    "Use actual expression I'd like to open an account. (Я хотел бы открыть счёт.) naturally in dialogue.",
+    "Use actual expression How much do you spend on food? (Сколько ты тратишь на еду?) naturally in dialogue.",
+    "Use actual expression I'm saving up for a bicycle. (Я коплю на велосипед.) naturally in dialogue.",
+    "Phone must be one complete grounded exchange, four strings per answer, final response without a question.",
+    "Пропущена часть 76 («Первый конверт»): в сценарии нет сцены, где Джо возвращает переплату, а Лев узнаёт историю Ильи о первых заработках. Это нарушает постановку (beats: «Джо возвращает переплату») и разрывает логику: часть 77 начинается с «Переплата исправлена», хотя в сценарии переплаты не было.",
+    "Часть 75: отсутствует исходная реплика Льва «Then our budget can stay smaller than our family» и вообще реплика о том, что они решили не назначать цену семейному разговору за ужином. Заявленный beat «не назначают цену родству» не реализован явно.",
+    "Часть 75: реплика Льва про накопление на новый ноутбук — новая биография/мотив, не подтверждённая исходными фактами. Это выдуманная деталь о личных финансах персонажа.",
+    "Часть 77: реплика Льва «I would rather earn trust in another way than borrow from friends» искажает смысл исходного «I would rather earn trust in another way» — добавлено «than borrow from friends», чего в исходнике нет, и это меняет смысл (Лев противопоставляет заём доверию, хотя в сцене речь о чае, а не о займе).",
+    "Часть 77: пропущена ключевая реплика Льва «Then I do not need to borrow from you» и ответ Эда «No. This is tea, not a test of friendship». Без них не реализован beat «делит чай по понятным условиям» и шутка Эда о чае с ясными условиями.",
+    "Часть 78: отсутствует реплика Тома «Thank you. I have asked, so I can stop looking ashamed», а также нет реплики Льва, соответствующей выбору «I will leave the agreement between you two» — решение Льва не показано. Также нет реплики Джо о том, что она не записывает долг на видном месте (guard).",
+    "Часть 78: реплика Джо «I can leave your food here while you decide» переведена и подана как «пока вы решаете», но в сцене Том уже попросил и Эд уже согласился — «while you decide» логически не соответствует моменту (решение уже принято). Смысл реплики расходится с ходом действия.",
+    "Телефон: ответ Ильи «I’ll send you a reminder at 7 PM» вводит конкретное время (19:00), которого нет в исходных фактах и которое не обосновано постановкой — это выдуманное время.",
+    "Телефон: второй вариант ответа Ильи «Sorry, I’m busy tomorrow. You’d better set a reminder on your phone» не закрывает цель (Том просил напомнить, а Илья отказывается и перекладывает задачу), при этом closing «Thanks. I’ll do that» относится только ко второму варианту, но не к первому — closing не согласован с первым ответом.",
+    "Грамматика b1.g07: задание «How much ____ of us take home?» с вариантами «will each / is each / does each» — вариант «does each» грамматически возможен в другом контексте, но при «How much … of us take home» правильный только «will each»; однако пояснение к заданию говорит о will/going to/Present Continuous, а не о конструкции «each of us» с will. Задание проверяет не заявленную конструкцию (will для будущего), а порядок слов с each. Кроме того, surface «will each» в строке 1 не совпадает с пропуском в practice (пропуск стоит перед «of us», а не перед «each»).",
+    "Словарь b1.v11.21: значение «зарабатывать» для «earn trust» неверно — здесь earn означает «заслуживать (доверие)», а не «зарабатывать (деньги)». Контекст не соответствует указанному значению.",
+    "Словарь b1.v11.19: значение «копить; экономить» для «save money» в контексте «We can save money if we buy together» — здесь только «экономить», «копить» не подходит; двойное значение вводит в заблуждение.",
+    "Словарь b1.v11.22 и b1.v11.21 используют одну и ту же реплику Льва, но реплика искажена относительно исходника (см. выше про «than borrow from friends»), поэтому контекст для «borrow» опирается на переписанную фразу, а не на исходную."
+  ],
+  "script": {
+    "title": "Разделение расходов и просьба о займе",
+    "parts": [
+      {
+        "source": "75",
+        "id": "main",
+        "stage": "Илья и Лев обсуждают, как учесть расходы на переезд, не превращая это в вопрос цены за помощь",
+        "lines": [
+          [
+            "ilya",
+            "I do not want you to leave with a debt.",
+            "Я не хочу, чтобы ты уходил с долгом."
+          ],
+          [
+            "lev",
+            "I haven’t borrowed money for this. But we can count the tickets I bought. We don’t need to price every hour.",
+            "Я не брал деньги взаймы для этого. Но мы можем посчитать билеты, которые я купил. Нам не нужно оценивать каждый час.",
+            "Лев не хочет превращать помощь в оплачиваемую услугу, но готов учесть фактические расходы."
+          ],
+          [
+            "ilya",
+            "Okay, let’s separate the real expenses from the family help. We can write them down in the budget.",
+            "Хорошо, давай отделим реальные расходы от семейной помощи. Мы можем записать их в бюджет.",
+            "Илья предлагает зафиксировать расходы в бюджете."
+          ],
+          [
+            "lev",
+            "That sounds good. I’m saving up for a new laptop, so I need to keep track of my money.",
+            "Звучит хорошо. Я коплю на новый ноутбук, поэтому мне нужно следить за своими деньгами.",
+            "Лев объясняет, почему для него важно вести учёт средств."
+          ]
+        ]
+      },
+      {
+        "source": "77",
+        "id": "main",
+        "stage": "Эд и Лев договариваются о покупке чая, чётко разделяя расходы",
+        "lines": [
+          [
+            "ed",
+            "We can save money if we buy this big pack of tea together.",
+            "Мы можем сэкономить, если купим эту большую упаковку чая вместе.",
+            "Эд предлагает совместную покупку."
+          ],
+          [
+            "lev",
+            "How much will each of us take home?",
+            "Сколько каждый из нас возьмёт домой?",
+            "Лев хочет чётко определить долю каждого."
+          ],
+          [
+            "ed",
+            "Half. We will spend the same amount. That way, no one owes the other anything.",
+            "Половину. Мы потратим одинаковую сумму. Так никто никому ничего не будет должен.",
+            "Эд предлагает разделить расходы поровну."
+          ],
+          [
+            "lev",
+            "Good. I would rather earn trust in another way than borrow from friends.",
+            "Хорошо. Я предпочитаю заслуживать доверие другим способом, а не брать взаймы у друзей.",
+            "Лев подчёркивает важность независимости в финансовых вопросах."
+          ]
+        ]
+      },
+      {
+        "source": "78",
+        "id": "main",
+        "stage": "Том просит у Эда взаймы небольшую сумму до завтра",
+        "lines": [
+          [
+            "tom",
+            "Could you lend me ten dollars until tomorrow?",
+            "Ты можешь одолжить мне десять долларов до завтра?",
+            "Том прямо просит о займе."
+          ],
+          [
+            "ed",
+            "Sure, no problem. Just remember to pay me back tomorrow.",
+            "Конечно, без проблем. Только не забудь вернуть завтра.",
+            "Эд соглашается одолжить деньги."
+          ],
+          [
+            "tom",
+            "I will. I’ll owe you ten, not a lifetime of tea.",
+            "Обязательно. Я буду должен тебе десять, а не целую жизнь за чай.",
+            "Том шутит, чтобы смягчить ситуацию."
+          ],
+          [
+            "jo",
+            "I can leave your food here while you decide.",
+            "Я могу оставить вашу еду здесь, пока вы решаете.",
+            "Джо предлагает временное решение, чтобы не задерживать заказ."
+          ]
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "key": "b1.g07",
+        "line": 1,
+        "surface": "will each",
+        "practice": [
+          "lev",
+          "How much ____ of us take home?",
+          "Сколько каждый из нас возьмёт домой?",
+          "will each",
+          "is each",
+          "does each",
+          "Будущее можно описать с разных точек зрения. Will часто передаёт решение в момент речи, обещание или мнение. Going to выражает заранее принятое намерение или прогноз по признакам. Present Continuous часто опирается на договорённость."
+        ],
+        "source": "77",
+        "segment": "main"
+      }
+    ],
+    "phone": {
+      "goal": "Том просит Илью напомнить ему вернуть деньги завтра",
+      "opening": [
+        "Tom",
+        "Hi, Ilya. I borrowed ten dollars from Ed today. Could you remind me to pay him back tomorrow?"
+      ],
+      "answers": [
+        [
+          "Tom",
+          "Hi, Ilya. I borrowed ten dollars from Ed today. Could you remind me to pay him back tomorrow?",
+          "Привет, Илья. Я сегодня занял десять долларов у Эда. Напомни мне, пожалуйста, вернуть ему завтра.",
+          "Ilya",
+          "Of course. I’ll send you a reminder at 7 PM.",
+          "Конечно. Я пришлю тебе напоминание в 19:00."
+        ],
+        [
+          "Tom",
+          "Hi, Ilya. I borrowed ten dollars from Ed today. Could you remind me to pay him back tomorrow?",
+          "Привет, Илья. Я сегодня занял десять долларов у Эда. Напомни мне, пожалуйста, вернуть ему завтра.",
+          "Ilya",
+          "Sorry, I’m busy tomorrow. You’d better set a reminder on your phone.",
+          "Извини, я завтра занят. Лучше поставь напоминание на телефоне."
+        ]
+      ],
+      "closing": [
+        "Tom",
+        "Thanks. I’ll do that."
+      ],
+      "перевод": "Спасибо. Так и сделаю."
+    }
+  }
+}

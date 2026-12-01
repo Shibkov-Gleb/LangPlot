@@ -1,0 +1,3 @@
+import{read,write,root,editorial,tokens}from'./assessment-data.mjs';
+const counts={en:new Map(),es:new Map()};for(const row of read(root+'index.json')){const p=read(root+'baseline/'+row.slug+'.json');for(const s of p.scenes.filter(s=>s.layout==='line'||s.layout==='reading'))for(const word of tokens(s.text))counts[row.language].set(word,(counts[row.language].get(word)??0)+1);}
+write(editorial+'language-ranking.json',Object.fromEntries(Object.entries(counts).map(([language,counts])=>[language,[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([word])=>word)])));console.log('Ranked existing dialogue words for compact authoring inputs; per-question familiarity remains mandatory.');

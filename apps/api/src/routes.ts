@@ -17,20 +17,28 @@ import {
   transition,
   lessonTransition,
   lessonActionChoice,
+  lessonPhoneMode,
   lessonScene,
   reviewSkills,
+  supportedExercise,
+  courseVocabularyRange,
 } from '@langplot/shared';
 import { registerAccountRoutes } from './admin-routes.js';
+import { registerMarketingRoutes } from './marketing-routes.js';
+import { registerSupportRoutes } from './support-routes.js';
 import { app } from './app.js';
 import { db } from './db.js';
 import { ApiError } from './errors.js';
 import { requireLessonPlayer } from './guest-lesson.js';
 import { profile, requireUser } from './session.js';
-import { ownedPlay, playDto } from './play-service.js';
+import { ownedPlay, playDto, assertMutablePlay } from './play-service.js';
 import { recordLessonAttempt, registerLessonRoutes } from './lesson-service.js';
+import{phoneCompleted}from'./phone-service.js';
 import { courses, readyLessons, courseDetails, readCourseHistory } from './course-catalog.js';
 import { myCourses } from './my-courses.js';
+import { withCourseReview } from './course-review.js';
 import { registerStoryRoutes } from './story-service.js';
+import { registerArchiveRoutes } from './archive-service.js';
 import { registerBillingRoutes } from './billing-routes.js';
 import { DashboardFilter } from '@langplot/shared';
 import { learnerProgress } from './learner-progress.js';
@@ -39,8 +47,11 @@ const json = (value: unknown) => value as Prisma.InputJsonValue;
 export function registerCoreRoutes() {
   registerBillingRoutes();
   registerAccountRoutes();
+  registerMarketingRoutes();
+  registerSupportRoutes();
   registerLessonRoutes();
   registerStoryRoutes();
+  registerArchiveRoutes();
   app.get('/api/catalog', async (req, res) => {
     const history = await readCourseHistory([...readyLessons.values()], req.user?.id);
     res.json(
@@ -56,7 +67,13 @@ export function registerCoreRoutes() {
             return {
               level,
               status: first ? 'available' : 'preparing',
-              course: { title: course.title, lessonCount: lessons.length },
+              course: {
+                title: course.title,
+                lessonCount: lessons.length,
+                vocabulary: courseVocabularyRange([...readyLessons.values()]
+                  .filter((lesson) => lesson.course === course)
+                  .map((lesson) => ({ route: lesson.route, notes: lesson.content.lesson.notes }))),
+              },
               lesson: first
                 ? {
                     slug: first.slug,
@@ -125,6 +142,7 @@ export function registerCoreRoutes() {
     const input = ActionInput.parse(req.body);
     const id = String(req.params.id);
     const current = await ownedPlay(id, req.user!.id, req.user!.role);
+    assertMutablePlay(current);
     const replay = await db.playEvent.findUnique({
       where: { playthroughId_requestId: { playthroughId: id, requestId: input.requestId } },
     });
@@ -144,8 +162,12 @@ export function registerCoreRoutes() {
         'REVISION_CONFLICT',
         'Сохранение изменилось в другой вкладке. Загрузите актуальную сцену.',
       );
-    const content = ContentPackage.parse(current.contentVersion.data),
-      state = GameState.parse(current.state);
+    const parsedContent = ContentPackage.parse(current.contentVersion.data);
+    const state = GameState.parse(current.state);
+    const content =
+      parsedContent.schemaVersion === 1
+        ? parsedContent
+        : withCourseReview(parsedContent, state.flags);
     try {
       const result = await db.$transaction(async (tx) => {
         let nextState;
@@ -155,12 +177,7 @@ export function registerCoreRoutes() {
           const choice = lessonActionChoice(content, state, input.choiceId);
           if (!scene || !choice)
             throw new ApiError(400, 'INVALID_CHOICE', 'Этот выбор недоступен в текущей сцене.');
-          const hasExchange =
-            scene.layout !== 'phone' ||
-            !!(await tx.chatExchange.findFirst({
-              where: { playthroughId: id, status: 'completed' },
-              select: { id: true },
-            }));
+          const hasExchange = scene.layout!=='phone'||await phoneCompleted(tx,id,content,state);
           if (!hasExchange)
             throw new ApiError(409, 'CHAT_REQUIRED', 'Сначала ответьте собеседнику.');
           const due =
@@ -189,7 +206,8 @@ export function registerCoreRoutes() {
           } catch {
             throw new ApiError(400, 'INVALID_CHOICE', 'Этот выбор недоступен в текущей сцене.');
           }
-          if (scene.exercise && !state.exerciseResult) {
+          if (scene.exercise && !state.exerciseResult && supportedExercise(content, state)) kind = 'guided-practice';
+          if (scene.exercise && !state.exerciseResult && !supportedExercise(content, state)) {
             kind = scene.exercise.review ? 'review' : 'exercise';
             await recordLessonAttempt(
               tx,
@@ -234,6 +252,7 @@ export function registerCoreRoutes() {
             correct:
               content.schemaVersion !== 1 &&
               !state.exerciseResult &&
+              !supportedExercise(content, state) &&
               lessonScene(content, state.sceneId)?.exercise
                 ? lessonScene(content, state.sceneId)!.exercise!.correct === input.choiceId
                 : null,

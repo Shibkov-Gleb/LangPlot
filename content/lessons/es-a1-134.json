@@ -1,0 +1,1037 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-134",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Повторение: «Слишком громкое сердце»",
+    "status": "draft",
+    "description": "Золотой груз · урок 134"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "cargo",
+      "path": "assets/spanish/cargo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-394199730f2cfb3089f62580",
+      "path": "assets/voices/es-a1/394199730f2cfb3089f62580.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-288c6b005f684b104c26b28b",
+      "path": "assets/voices/es-a1/288c6b005f684b104c26b28b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-0aefc9031ab184eb8304b668",
+      "path": "assets/voices/es-a1/0aefc9031ab184eb8304b668.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-cf88c80f33ac8f3ef766f00a",
+      "path": "assets/voices/es-a1/cf88c80f33ac8f3ef766f00a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-6b4196a6cb7ac06a170aa1f4",
+      "path": "assets/voices/es-a1/6b4196a6cb7ac06a170aa1f4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9187c546576904e88ea57344",
+      "path": "assets/voices/es-a1/9187c546576904e88ea57344.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-84e11288da35f4c89912652a",
+      "path": "assets/voices/es-a1/84e11288da35f4c89912652a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c63c5a1e5d6fe2af190256d3",
+      "path": "assets/voices/es-a1/c63c5a1e5d6fe2af190256d3.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4ad937399c33403535bb4f7f",
+      "path": "assets/voices/es-a1/4ad937399c33403535bb4f7f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d46d1b3bc90476fb601f21fa",
+      "path": "assets/voices/es-a1/d46d1b3bc90476fb601f21fa.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-2eecdbae1b167b8bf5757820",
+      "path": "assets/voices/es-a1/2eecdbae1b167b8bf5757820.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g26",
+      "description": "Перед существительным mucho/poco меняют род и число: mucha agua, pocos libros. Bastante/bastantes меняет число: bastante agua, bastantes libros. После глагола mucho не согласуется: trabajo mucho. Не путайте количество с интенсивностью признака: muy grande."
+    },
+    {
+      "id": "es.a1.v28.10",
+      "description": "идти (о дожде)"
+    },
+    {
+      "id": "es.a1.v28.11",
+      "description": "идти (о снеге)"
+    },
+    {
+      "id": "es.a1.v28.12",
+      "description": "дерево"
+    },
+    {
+      "id": "es.a1.v28.13",
+      "description": "цветок"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Телефон лежит экраном вниз. Сначала звучат знакомые голоса, затем открывается текст. Никита отмечает не всё подряд, а детали, от которых зависит смысл сообщения. Материалы этой сверки: «Слишком громкое сердце» и «Уровень воды». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-133",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-133",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-133",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-133",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «La entrada está arriba.».",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Necesitamos esperar.».",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Estoy nervioso.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-394199730f2cfb3089f62580"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-288c6b005f684b104c26b28b"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hay mucha agua.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-0aefc9031ab184eb8304b668"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Exacto.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-cf88c80f33ac8f3ef766f00a"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Un momento / Entrada arriba / Agua abajo",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-6b4196a6cb7ac06a170aa1f4",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "llover",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "llover",
+          "note": "es.a1.v28.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-9187c546576904e88ea57344",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «идти (о дожде)»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "el sol",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "llover",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "el tiempo",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v28.10"
+      ],
+      "exercise": {
+        "skill": "es.a1.v28.10",
+        "correct": "word-task-0-correct",
+        "feedback": "llover — идти (о дожде). Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "nevar",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "nevar",
+          "note": "es.a1.v28.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-84e11288da35f4c89912652a",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «идти (о снеге)»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "el sol",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "nevar",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "el tiempo",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v28.11"
+      ],
+      "exercise": {
+        "skill": "es.a1.v28.11",
+        "correct": "word-task-1-correct",
+        "feedback": "nevar — идти (о снеге). Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el árbol",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "el árbol",
+          "note": "es.a1.v28.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-c63c5a1e5d6fe2af190256d3",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «дерево»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "el sol",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "el árbol",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "el tiempo",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v28.12"
+      ],
+      "exercise": {
+        "skill": "es.a1.v28.12",
+        "correct": "word-task-2-correct",
+        "feedback": "el árbol — дерево. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la flor",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "la flor",
+          "note": "es.a1.v28.13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-4ad937399c33403535bb4f7f",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «цветок»\n____",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "el sol",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "la flor",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "el tiempo",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v28.13"
+      ],
+      "exercise": {
+        "skill": "es.a1.v28.13",
+        "correct": "word-task-3-correct",
+        "feedback": "la flor — цветок. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Мало воды",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "Мало воды",
+          "note": "es.a1.g26"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-correct",
+          "label": "poca agua",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "poco agua",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "pocas agua",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a1.g26"
+      ],
+      "exercise": {
+        "skill": "es.a1.g26",
+        "correct": "grammar-correct",
+        "feedback": "poca agua. Agua грамматически женского рода, несмотря на el agua в единственном числе.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hay poca agua.",
+      "resourceId": "cargo",
+      "marks": [
+        {
+          "text": "Hay poca agua.",
+          "note": "es.a1.g26"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-d46d1b3bc90476fb601f21fa",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Tenemos bastantes vasos.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-2eecdbae1b167b8bf5757820",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Какая просьба помогает Никите сохранить контроль? Затем: Какой вход выбирается?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Короткая пауза перед входом. Затем: Верхний; нижний не используется как рискованная альтернатива.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Primero, este papel.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a1.choice-134": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "decision-1",
+          "label": "Primero, esta voz.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a1.choice-134": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "cargo",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g26",
+        "kind": "grammar",
+        "title": "Mucho/poco/bastante и согласование количества",
+        "meaning": "Перед существительным mucho/poco меняют род и число: mucha agua, pocos libros. Bastante/bastantes меняет число: bastante agua, bastantes libros. После глагола mucho не согласуется: trabajo mucho. Не путайте количество с интенсивностью признака: muy grande.",
+        "example": "Hay poca agua."
+      },
+      {
+        "key": "es.a1.v28.10",
+        "kind": "word",
+        "title": "llover",
+        "meaning": "идти (о дожде)"
+      },
+      {
+        "key": "es.a1.v28.11",
+        "kind": "word",
+        "title": "nevar",
+        "meaning": "идти (о снеге)"
+      },
+      {
+        "key": "es.a1.v28.12",
+        "kind": "word",
+        "title": "el árbol",
+        "meaning": "дерево"
+      },
+      {
+        "key": "es.a1.v28.13",
+        "kind": "word",
+        "title": "la flor",
+        "meaning": "цветок"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-134",
+    "openings": [
+      "¿Qué dice la nota?",
+      "¿Qué dice la nota?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Слишком громкое сердце». Запись: Un momento / Entrada arriba / Agua abajo. Подтверждённый ответ: Короткая пауза перед входом. Затем: Верхний; нижний не используется как рискованная альтернатива.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. ¿Otra pregunta?",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "es.a1.choice-6",
+      "es.a1.choice-7",
+      "es.a1.choice-8",
+      "es.a1.choice-9",
+      "es.a1.choice-10",
+      "es.a1.choice-11",
+      "es.a1.choice-12",
+      "es.a1.choice-13",
+      "es.a1.choice-14",
+      "es.a1.choice-15",
+      "es.a1.choice-16",
+      "es.a1.choice-17",
+      "es.a1.choice-18",
+      "es.a1.choice-19",
+      "es.a1.choice-20",
+      "es.a1.choice-21",
+      "es.a1.choice-22",
+      "es.a1.choice-23",
+      "es.a1.choice-24",
+      "es.a1.choice-25",
+      "es.a1.choice-26",
+      "es.a1.choice-27",
+      "es.a1.choice-28",
+      "es.a1.choice-29",
+      "es.a1.choice-30",
+      "es.a1.choice-31",
+      "es.a1.choice-32",
+      "es.a1.choice-33",
+      "es.a1.choice-34",
+      "es.a1.choice-35",
+      "es.a1.choice-36",
+      "es.a1.choice-37",
+      "es.a1.choice-38",
+      "es.a1.choice-39",
+      "es.a1.choice-40",
+      "es.a1.choice-41",
+      "es.a1.choice-42",
+      "es.a1.choice-43",
+      "es.a1.choice-44",
+      "es.a1.choice-45",
+      "es.a1.choice-46",
+      "es.a1.choice-47",
+      "es.a1.choice-48",
+      "es.a1.choice-49",
+      "es.a1.choice-50",
+      "es.a1.choice-51",
+      "es.a1.choice-52",
+      "es.a1.choice-53",
+      "es.a1.choice-54",
+      "es.a1.choice-55",
+      "es.a1.choice-56",
+      "es.a1.choice-57",
+      "es.a1.choice-58",
+      "es.a1.choice-59",
+      "es.a1.choice-60",
+      "es.a1.choice-61",
+      "es.a1.choice-62",
+      "es.a1.choice-63",
+      "es.a1.choice-64",
+      "es.a1.choice-65",
+      "es.a1.choice-66",
+      "es.a1.choice-67",
+      "es.a1.choice-68",
+      "es.a1.choice-69",
+      "es.a1.choice-70",
+      "es.a1.choice-71",
+      "es.a1.choice-72",
+      "es.a1.choice-73",
+      "es.a1.choice-74",
+      "es.a1.choice-75",
+      "es.a1.choice-76",
+      "es.a1.choice-77",
+      "es.a1.choice-78",
+      "es.a1.choice-79",
+      "es.a1.choice-80",
+      "es.a1.choice-81",
+      "es.a1.choice-82",
+      "es.a1.choice-83",
+      "es.a1.choice-84",
+      "es.a1.choice-85",
+      "es.a1.choice-86",
+      "es.a1.choice-87",
+      "es.a1.choice-88",
+      "es.a1.choice-89",
+      "es.a1.choice-90",
+      "es.a1.choice-91",
+      "es.a1.choice-92",
+      "es.a1.choice-93",
+      "es.a1.choice-94",
+      "es.a1.choice-95",
+      "es.a1.choice-96",
+      "es.a1.choice-97",
+      "es.a1.choice-98",
+      "es.a1.choice-99",
+      "es.a1.choice-100",
+      "es.a1.choice-101",
+      "es.a1.choice-102",
+      "es.a1.choice-103",
+      "es.a1.choice-104",
+      "es.a1.choice-105",
+      "es.a1.choice-106",
+      "es.a1.choice-107",
+      "es.a1.choice-108",
+      "es.a1.choice-109",
+      "es.a1.choice-110",
+      "es.a1.choice-111",
+      "es.a1.choice-112",
+      "es.a1.choice-113",
+      "es.a1.choice-114",
+      "es.a1.choice-115",
+      "es.a1.choice-116",
+      "es.a1.choice-117",
+      "es.a1.choice-118",
+      "es.a1.choice-119",
+      "es.a1.choice-120",
+      "es.a1.choice-121",
+      "es.a1.choice-122",
+      "es.a1.choice-123",
+      "es.a1.choice-124",
+      "es.a1.choice-125",
+      "es.a1.choice-126",
+      "es.a1.choice-127",
+      "es.a1.choice-128",
+      "es.a1.choice-129",
+      "es.a1.choice-130",
+      "es.a1.choice-131",
+      "es.a1.choice-132",
+      "es.a1.choice-133",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 134 завершён"
+    }
+  }
+}

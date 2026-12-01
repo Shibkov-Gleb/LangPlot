@@ -40,11 +40,6 @@ const postgres = spawn(
   ['-D', data, '-h', '127.0.0.1', '-p', '55432'],
   { stdio: 'inherit', windowsHide: true },
 );
-const require = createRequire(import.meta.url);
-const { PrismaClient } = require('../apps/api/node_modules/@prisma/client');
-const db = new PrismaClient({
-  datasourceUrl: 'postgresql://langplot:langplot_local@127.0.0.1:55432/postgres',
-});
 let stopping = false;
 postgres.on('exit', (code) => {
   if (!stopping) process.exit(code ?? 1);
@@ -59,25 +54,9 @@ function stop() {
   } catch {
     postgres.kill();
   }
-  void db.$disconnect();
 }
 process.on('SIGINT', stop);
 process.on('SIGTERM', stop);
-let ready = false;
-for (let i = 0; i < 480; i++) {
-  try {
-    await db.$queryRawUnsafe('SELECT 1');
-    ready = true;
-    break;
-  } catch {
-    await new Promise((r) => setTimeout(r, 250));
-  }
-}
-if (!ready) {
-  postgres.kill();
-  throw new Error('PostgreSQL did not start. Check whether port 55432 is available.');
-}
-const result = await db.$queryRawUnsafe("SELECT 1 FROM pg_database WHERE datname='langplot'");
-if (!result.length) await db.$executeRawUnsafe('CREATE DATABASE langplot');
-await db.$disconnect();
-console.log('LangPlot PostgreSQL ready at 127.0.0.1:55432. Keep this terminal open.');
+const setup = spawn(process.execPath, [path.join(root,'scripts/local-postgres-init.mjs')], {stdio:'inherit',windowsHide:true});
+await new Promise((resolve,reject)=>{setup.on('error',reject);setup.on('exit',code=>code===0?resolve():reject(Error('Local database setup failed')));});
+console.log('LangPlot PostgreSQL ready at 127.0.0.1:55432.');

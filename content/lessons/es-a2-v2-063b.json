@@ -1,0 +1,2459 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-063b",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Ошибку не стирают",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 63"
+  },
+  "entrySceneId": "u81-arrival",
+  "resources": [
+    {
+      "id": "setting-81",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-50fd9ae7e85117e549113d79",
+      "path": "assets/voices/es-a2-gemini/964c8cd00d7c28cb9bb239fc.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mateo",
+      "path": "assets/spanish-v2/portrait-mateo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-e426b6d81a0ce030cd71f4b3",
+      "path": "assets/voices/es-a2-gemini/dc18f7b8907be2c2ff85728f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-98295ef8ed9429f860a50570",
+      "path": "assets/voices/es-a2-gemini/5e149f68b8c0e0c0c8bd4930.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-57c5c6e6b315f05214c9183e",
+      "path": "assets/voices/es-a2-gemini/e7451b5e3cc297bd111886c8.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-749b935c48657d8d867d367a",
+      "path": "assets/voices/es-a2-gemini/f663ced866f1c1b1ec88dd5a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3799f2bf8fd84b5422acbe2f",
+      "path": "assets/voices/es-a2-gemini/f13832d061ea5bc28228ae7b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-96dc1a8d6b29c247898b9dea",
+      "path": "assets/voices/es-a2-gemini/f43b1245f2358eb640bad230.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g04",
+      "description": "Perfecto: опыт, результат и региональное употребление"
+    },
+    {
+      "id": "es.a2.v21.10",
+      "description": "la hoja de respuestas"
+    },
+    {
+      "id": "es.a2.v21.11",
+      "description": "la comprensión de lectura"
+    },
+    {
+      "id": "es.a2.v21.12",
+      "description": "la comprensión auditiva"
+    },
+    {
+      "id": "es.a2.v21.13",
+      "description": "la expresión escrita"
+    },
+    {
+      "id": "es.a2.v21.14",
+      "description": "la expresión oral"
+    },
+    {
+      "id": "es.a2.v21.15",
+      "description": "elegir"
+    },
+    {
+      "id": "es.a2.v21.16",
+      "description": "marcar"
+    },
+    {
+      "id": "es.a2.v21.17",
+      "description": "completar"
+    },
+    {
+      "id": "es.a2.v21.18",
+      "description": "relacionar"
+    },
+    {
+      "id": "es.a2.g04-qb3c045cb",
+      "description": "Perfecto: опыт, результат и региональное употребление"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u81-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "В тренировочном журнале исправлена оценка Матео. Он хотел закрыть страницу ладонью, но убирает руку. Инес просит показать причину исправления, не только итоговый балл.",
+      "resourceId": "setting-81",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u81-next-arrival",
+          "label": "Далее",
+          "target": "u81-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u81-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-81",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u81-memory-known-0",
+          "label": "Продолжить",
+          "target": "u81-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-80",
+            "equals": true
+          }
+        },
+        {
+          "id": "u81-memory-known-1",
+          "label": "Продолжить",
+          "target": "u81-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-80",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u81-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-81",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u81-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u81-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-80",
+            "equals": true
+          }
+        },
+        {
+          "id": "u81-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u81-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-80",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u81-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero repetir mi tarea.».",
+      "resourceId": "setting-81",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u81-next-memory-a",
+          "label": "Далее",
+          "target": "u81-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u81-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero leer las instrucciones.».",
+      "resourceId": "setting-81",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u81-next-memory-b",
+          "label": "Далее",
+          "target": "u81-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u81-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-81",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u81-next-memory-neutral",
+          "label": "Далее",
+          "target": "u81-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u81-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Primera evaluación / Nueva prueba",
+      "resourceId": "setting-81",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u81-next-artifact",
+          "label": "Далее",
+          "target": "practice-81-es-a2-v21-10-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-50fd9ae7e85117e549113d79"
+    },
+    {
+      "id": "u81-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Нужны причина изменения и содержание повторной проверки.",
+      "resourceId": "setting-81",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u81-next-meaning-check",
+          "label": "Далее",
+          "target": "u81-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u81-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-81",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u81-decision-0",
+          "label": "Quiero ver las dos pruebas.",
+          "target": "u81-answer-0",
+          "setFlags": {
+            "es.a2.choice-81": true
+          },
+          "journalEntry": "Исправление имеет основание."
+        },
+        {
+          "id": "u81-decision-1",
+          "label": "Quiero leer el comentario.",
+          "target": "u81-answer-1",
+          "setFlags": {
+            "es.a2.choice-81": false
+          },
+          "journalEntry": "Вопрос о прошлом остаётся конкретным."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u81-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aquí están.",
+      "resourceId": "setting-81",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u81-next-answer-0",
+          "label": "Далее",
+          "target": "u81-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-e426b6d81a0ce030cd71f4b3"
+    },
+    {
+      "id": "u81-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Исправление имеет основание.",
+      "resourceId": "setting-81",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u81-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u81-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Es más útil que el número.",
+      "resourceId": "setting-81",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u81-next-answer-1",
+          "label": "Далее",
+          "target": "u81-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-98295ef8ed9429f860a50570"
+    },
+    {
+      "id": "u81-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Вопрос о прошлом остаётся конкретным.",
+      "resourceId": "setting-81",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u81-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u81-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Han cambiado la evaluación?",
+      "speakerId": "nikita",
+      "resourceId": "setting-81",
+      "marks": [
+        {
+          "text": "Han cambiado",
+          "note": "es.a2.g04"
+        }
+      ],
+      "introduces": [
+        "es.a2.g04"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita",
+      "voiceId": "voice-57c5c6e6b315f05214c9183e"
+    },
+    {
+      "id": "u81-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí. Después de otra prueba.",
+      "speakerId": "mateo",
+      "resourceId": "setting-81",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-749b935c48657d8d867d367a"
+    },
+    {
+      "id": "u81-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Has guardado la primera?",
+      "speakerId": "ines",
+      "resourceId": "setting-81",
+      "marks": [
+        {
+          "text": "Has guardado",
+          "note": "es.a2.g04"
+        }
+      ],
+      "introduces": [
+        "es.a2.g04"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-3799f2bf8fd84b5422acbe2f"
+    },
+    {
+      "id": "u81-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Está debajo.",
+      "speakerId": "mateo",
+      "resourceId": "setting-81",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-96dc1a8d6b29c247898b9dea"
+    },
+    {
+      "id": "u81-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Quiero ver la hoja de respuestas original. ¿La tienes?",
+      "speakerId": "nikita",
+      "resourceId": "setting-81",
+      "marks": [
+        {
+          "text": "hoja de respuestas",
+          "note": "es.a2.v21.10"
+        }
+      ],
+      "introduces": [
+        "es.a2.v21.10"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u81-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, pero está un poco arrugada. La usé para marcar las respuestas.",
+      "speakerId": "mateo",
+      "resourceId": "setting-81",
+      "marks": [
+        {
+          "text": "marcar",
+          "note": "es.a2.v21.16"
+        }
+      ],
+      "introduces": [
+        "es.a2.v21.16"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u81-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y la nueva prueba? ¿También tiene hoja de respuestas?",
+      "speakerId": "ines",
+      "resourceId": "setting-81",
+      "marks": [
+        {
+          "text": "hoja de respuestas",
+          "note": "es.a2.v21.10"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u81-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, pero solo completé la parte de comprensión de lectura.",
+      "speakerId": "mateo",
+      "resourceId": "setting-81",
+      "marks": [
+        {
+          "text": "comprensión de lectura",
+          "note": "es.a2.v21.11"
+        },
+        {
+          "text": "completé",
+          "note": "es.a2.v21.17"
+        }
+      ],
+      "introduces": [
+        "es.a2.v21.11",
+        "es.a2.v21.17"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u81-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y la comprensión auditiva? ¿La hiciste?",
+      "speakerId": "nikita",
+      "resourceId": "setting-81",
+      "marks": [
+        {
+          "text": "comprensión auditiva",
+          "note": "es.a2.v21.12"
+        }
+      ],
+      "introduces": [
+        "es.a2.v21.12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u81-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, esa parte no la hice. Solo elegí las opciones y relacioné las frases.",
+      "speakerId": "mateo",
+      "resourceId": "setting-81",
+      "marks": [
+        {
+          "text": "elegí",
+          "note": "es.a2.v21.15"
+        },
+        {
+          "text": "relacioné",
+          "note": "es.a2.v21.18"
+        }
+      ],
+      "introduces": [
+        "es.a2.v21.15",
+        "es.a2.v21.18"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u81-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces la expresión escrita y la expresión oral no están en la nueva prueba.",
+      "speakerId": "ines",
+      "resourceId": "setting-81",
+      "marks": [
+        {
+          "text": "expresión escrita",
+          "note": "es.a2.v21.13"
+        },
+        {
+          "text": "expresión oral",
+          "note": "es.a2.v21.14"
+        }
+      ],
+      "introduces": [
+        "es.a2.v21.13",
+        "es.a2.v21.14"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u81-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Exacto. Por eso la nota cambió. La primera prueba era más completa.",
+      "speakerId": "mateo",
+      "resourceId": "setting-81",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u81-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Puedo ver la primera hoja? Quiero comparar las marcas.",
+      "speakerId": "nikita",
+      "resourceId": "setting-81",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u81-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Claro, aquí está. Pero no entiendo por qué es importante.",
+      "speakerId": "mateo",
+      "resourceId": "setting-81",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u81-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Porque necesitamos la razón del cambio, no solo el resultado final.",
+      "speakerId": "ines",
+      "resourceId": "setting-81",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u81-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Quiero ver la ____ original. ¿La tienes?",
+      "resourceId": "setting-81",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.10"
+      ],
+      "support": {
+        "model": "Quiero ver la hoja de respuestas original. ¿La tienes?",
+        "translation": "Я хочу увидеть оригинальный бланк ответов. У тебя он есть?",
+        "explanation": "бланк ответов"
+      },
+      "id": "practice-81-es-a2-v21-10-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v21.10",
+        "correct": "option-0",
+        "feedback": "бланк ответов",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-10-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "comprensión de lectura",
+          "target": "practice-81-es-a2-v21-10-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Quiero ver la ____ original. ¿La tienes?",
+      "resourceId": "setting-81",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.10"
+      ],
+      "support": {
+        "model": "Quiero ver la hoja de respuestas original. ¿La tienes?",
+        "translation": "Я хочу увидеть оригинальный бланк ответов. У тебя он есть?",
+        "explanation": "бланк ответов"
+      },
+      "id": "practice-81-es-a2-v21-10-recall",
+      "caption": "Восстановите выражение: «бланк ответов»",
+      "exercise": {
+        "skill": "es.a2.v21.10",
+        "correct": "option-0",
+        "feedback": "бланк ответов",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v21.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "comprensión de lectura",
+          "target": "practice-81-es-a2-v21-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero está un poco arrugada. La usé para ____ las respuestas.",
+      "resourceId": "setting-81",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.16"
+      ],
+      "support": {
+        "model": "Sí, pero está un poco arrugada. La usé para marcar las respuestas.",
+        "translation": "Да, но он немного помят. Я использовал его, чтобы отмечать ответы.",
+        "explanation": "отмечать"
+      },
+      "id": "practice-81-es-a2-v21-16-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v21.16",
+        "correct": "option-0",
+        "feedback": "отмечать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "comprensión de lectura",
+          "target": "practice-81-es-a2-v21-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-11-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero está un poco arrugada. La usé para ____ las respuestas.",
+      "resourceId": "setting-81",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.16"
+      ],
+      "support": {
+        "model": "Sí, pero está un poco arrugada. La usé para marcar las respuestas.",
+        "translation": "Да, но он немного помят. Я использовал его, чтобы отмечать ответы.",
+        "explanation": "отмечать"
+      },
+      "id": "practice-81-es-a2-v21-16-recall",
+      "caption": "Восстановите выражение: «отмечать»",
+      "exercise": {
+        "skill": "es.a2.v21.16",
+        "correct": "option-0",
+        "feedback": "отмечать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v21.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "comprensión de lectura",
+          "target": "practice-81-es-a2-v21-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero solo completé la parte de ____.",
+      "resourceId": "setting-81",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.11"
+      ],
+      "support": {
+        "model": "Sí, pero solo completé la parte de comprensión de lectura.",
+        "translation": "Да, но я заполнил только часть по пониманию письменного текста.",
+        "explanation": "понимание письменного текста"
+      },
+      "id": "practice-81-es-a2-v21-11-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v21.11",
+        "correct": "option-0",
+        "feedback": "понимание письменного текста",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "comprensión de lectura",
+          "target": "practice-81-es-a2-v21-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-11-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero solo completé la parte de ____.",
+      "resourceId": "setting-81",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.11"
+      ],
+      "support": {
+        "model": "Sí, pero solo completé la parte de comprensión de lectura.",
+        "translation": "Да, но я заполнил только часть по пониманию письменного текста.",
+        "explanation": "понимание письменного текста"
+      },
+      "id": "practice-81-es-a2-v21-11-recall",
+      "caption": "Восстановите выражение: «понимание письменного текста»",
+      "exercise": {
+        "skill": "es.a2.v21.11",
+        "correct": "option-0",
+        "feedback": "понимание письменного текста",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v21.11"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "comprensión de lectura",
+          "target": "practice-81-es-a2-v21-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-11-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero solo ____ la parte de comprensión de lectura.",
+      "resourceId": "setting-81",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.17"
+      ],
+      "support": {
+        "model": "Sí, pero solo completé la parte de comprensión de lectura.",
+        "translation": "Да, но я заполнил только часть по пониманию письменного текста.",
+        "explanation": "заполнять; дополнять"
+      },
+      "id": "practice-81-es-a2-v21-17-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v21.17",
+        "correct": "option-0",
+        "feedback": "заполнять; дополнять",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "completé",
+          "target": "practice-81-es-a2-v21-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-17-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, pero solo ____ la parte de comprensión de lectura.",
+      "resourceId": "setting-81",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.17"
+      ],
+      "support": {
+        "model": "Sí, pero solo completé la parte de comprensión de lectura.",
+        "translation": "Да, но я заполнил только часть по пониманию письменного текста.",
+        "explanation": "заполнять; дополнять"
+      },
+      "id": "practice-81-es-a2-v21-17-recall",
+      "caption": "Восстановите выражение: «заполнять; дополнять»",
+      "exercise": {
+        "skill": "es.a2.v21.17",
+        "correct": "option-0",
+        "feedback": "заполнять; дополнять",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v21.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "completé",
+          "target": "practice-81-es-a2-v21-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y la ____? ¿La hiciste?",
+      "resourceId": "setting-81",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.12"
+      ],
+      "support": {
+        "model": "¿Y la comprensión auditiva? ¿La hiciste?",
+        "translation": "А понимание на слух? Ты его делал?",
+        "explanation": "понимание на слух"
+      },
+      "id": "practice-81-es-a2-v21-12-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v21.12",
+        "correct": "option-0",
+        "feedback": "понимание на слух",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "comprensión auditiva",
+          "target": "practice-81-es-a2-v21-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y la ____? ¿La hiciste?",
+      "resourceId": "setting-81",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.12"
+      ],
+      "support": {
+        "model": "¿Y la comprensión auditiva? ¿La hiciste?",
+        "translation": "А понимание на слух? Ты его делал?",
+        "explanation": "понимание на слух"
+      },
+      "id": "practice-81-es-a2-v21-12-recall",
+      "caption": "Восстановите выражение: «понимание на слух»",
+      "exercise": {
+        "skill": "es.a2.v21.12",
+        "correct": "option-0",
+        "feedback": "понимание на слух",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v21.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "comprensión auditiva",
+          "target": "practice-81-es-a2-v21-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-12-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, esa parte no la hice. Solo ____ las opciones y relacioné las frases.",
+      "resourceId": "setting-81",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.15"
+      ],
+      "support": {
+        "model": "No, esa parte no la hice. Solo elegí las opciones y relacioné las frases.",
+        "translation": "Нет, эту часть я не делал. Я только выбрал варианты и сопоставил фразы.",
+        "explanation": "выбирать"
+      },
+      "id": "practice-81-es-a2-v21-15-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v21.15",
+        "correct": "option-0",
+        "feedback": "выбирать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "elegí",
+          "target": "practice-81-es-a2-v21-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, esa parte no la hice. Solo ____ las opciones y relacioné las frases.",
+      "resourceId": "setting-81",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.15"
+      ],
+      "support": {
+        "model": "No, esa parte no la hice. Solo elegí las opciones y relacioné las frases.",
+        "translation": "Нет, эту часть я не делал. Я только выбрал варианты и сопоставил фразы.",
+        "explanation": "выбирать"
+      },
+      "id": "practice-81-es-a2-v21-15-recall",
+      "caption": "Восстановите выражение: «выбирать»",
+      "exercise": {
+        "skill": "es.a2.v21.15",
+        "correct": "option-0",
+        "feedback": "выбирать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v21.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "elegí",
+          "target": "practice-81-es-a2-v21-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, esa parte no la hice. Solo elegí las opciones y ____ las frases.",
+      "resourceId": "setting-81",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.18"
+      ],
+      "support": {
+        "model": "No, esa parte no la hice. Solo elegí las opciones y relacioné las frases.",
+        "translation": "Нет, эту часть я не делал. Я только выбрал варианты и сопоставил фразы.",
+        "explanation": "сопоставлять; связывать"
+      },
+      "id": "practice-81-es-a2-v21-18-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v21.18",
+        "correct": "option-0",
+        "feedback": "сопоставлять; связывать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "relacioné",
+          "target": "practice-81-es-a2-v21-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-18-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, esa parte no la hice. Solo elegí las opciones y ____ las frases.",
+      "resourceId": "setting-81",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.18"
+      ],
+      "support": {
+        "model": "No, esa parte no la hice. Solo elegí las opciones y relacioné las frases.",
+        "translation": "Нет, эту часть я не делал. Я только выбрал варианты и сопоставил фразы.",
+        "explanation": "сопоставлять; связывать"
+      },
+      "id": "practice-81-es-a2-v21-18-recall",
+      "caption": "Восстановите выражение: «сопоставлять; связывать»",
+      "exercise": {
+        "skill": "es.a2.v21.18",
+        "correct": "option-0",
+        "feedback": "сопоставлять; связывать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v21.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "relacioné",
+          "target": "practice-81-es-a2-v21-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entonces la ____ y la expresión oral no están en la nueva prueba.",
+      "resourceId": "setting-81",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.13"
+      ],
+      "support": {
+        "model": "Entonces la expresión escrita y la expresión oral no están en la nueva prueba.",
+        "translation": "Значит, письменной и устной речи в новой проверке нет.",
+        "explanation": "письменная речь"
+      },
+      "id": "practice-81-es-a2-v21-13-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v21.13",
+        "correct": "option-0",
+        "feedback": "письменная речь",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "expresión escrita",
+          "target": "practice-81-es-a2-v21-14-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entonces la ____ y la expresión oral no están en la nueva prueba.",
+      "resourceId": "setting-81",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.13"
+      ],
+      "support": {
+        "model": "Entonces la expresión escrita y la expresión oral no están en la nueva prueba.",
+        "translation": "Значит, письменной и устной речи в новой проверке нет.",
+        "explanation": "письменная речь"
+      },
+      "id": "practice-81-es-a2-v21-13-recall",
+      "caption": "Восстановите выражение: «письменная речь»",
+      "exercise": {
+        "skill": "es.a2.v21.13",
+        "correct": "option-0",
+        "feedback": "письменная речь",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v21.13"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "expresión escrita",
+          "target": "practice-81-es-a2-v21-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entonces la expresión escrita y la ____ no están en la nueva prueba.",
+      "resourceId": "setting-81",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.14"
+      ],
+      "support": {
+        "model": "Entonces la expresión escrita y la expresión oral no están en la nueva prueba.",
+        "translation": "Значит, письменной и устной речи в новой проверке нет.",
+        "explanation": "устная речь"
+      },
+      "id": "practice-81-es-a2-v21-14-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v21.14",
+        "correct": "option-0",
+        "feedback": "устная речь",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "expresión oral",
+          "target": "practice-81-es-a2-g04-qb3c045cb-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-14-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entonces la expresión escrita y la ____ no están en la nueva prueba.",
+      "resourceId": "setting-81",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v21.14"
+      ],
+      "support": {
+        "model": "Entonces la expresión escrita y la expresión oral no están en la nueva prueba.",
+        "translation": "Значит, письменной и устной речи в новой проверке нет.",
+        "explanation": "устная речь"
+      },
+      "id": "practice-81-es-a2-v21-14-recall",
+      "caption": "Восстановите выражение: «устная речь»",
+      "exercise": {
+        "skill": "es.a2.v21.14",
+        "correct": "option-0",
+        "feedback": "устная речь",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v21.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "hoja de respuestas",
+          "target": "practice-81-es-a2-v21-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "expresión oral",
+          "target": "practice-81-es-a2-g04-qb3c045cb-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "marcar",
+          "target": "practice-81-es-a2-v21-14-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "practice-81-es-a2-g04-qb3c045cb-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Выбранная модель незавершённой недели: Esta semana he hablado con Mateo",
+      "caption": "Perfecto связывает прошлое с текущим периодом, опытом или актуальным результатом: hoy, esta semana, alguna vez, todavía no. Indefinido часто относит событие к завершённому периоду: ayer. В Мексике и других странах завершённое сегодня событие нередко передают indefinido; это не ошибка. В задании указан выбранный контекст.",
+      "resourceId": "setting-81",
+      "marks": [
+        {
+          "text": "Выбранная модель незавершённой недели: Esta semana he hablado con Mateo",
+          "note": "es.a2.g04"
+        }
+      ],
+      "introduces": [
+        "es.a2.g04-qb3c045cb",
+        "es.a2.g04"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-81-es-a2-v21-10-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Выбранная модель незавершённой недели: Esta semana ____ con Mateo",
+      "resourceId": "setting-81",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g04-qb3c045cb"
+      ],
+      "support": {
+        "model": "Выбранная модель незавершённой недели: Esta semana he hablado con Mateo",
+        "translation": "Выбранная модель незавершённой недели: На этой неделе я говорил с Матео",
+        "explanation": "Perfecto связывает прошлое с текущим периодом, опытом или актуальным результатом: hoy, esta semana, alguna vez, todavía no. Indefinido часто относит событие к завершённому периоду: ayer. В Мексике и других странах завершённое сегодня событие нередко передают indefinido; это не ошибка. В задании указан выбранный контекст."
+      },
+      "id": "practice-81-es-a2-g04-qb3c045cb-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g04-qb3c045cb",
+        "correct": "option-0",
+        "feedback": "Perfecto связывает прошлое с текущим периодом, опытом или актуальным результатом: hoy, esta semana, alguna vez, todavía no. Indefinido часто относит событие к завершённому периоду: ayer. В Мексике и других странах завершённое сегодня событие нередко передают indefinido; это не ошибка. В задании указан выбранный контекст.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g04-qb3c045cb"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "hablar",
+          "target": "practice-81-es-a2-g04-qb3c045cb-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "he hablado",
+          "target": "u81-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "hablaba mañana",
+          "target": "practice-81-es-a2-g04-qb3c045cb-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-81",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Матео письменное подтверждение, что в новой проверке не было частей устной и письменной речи.",
+      "resourceId": "setting-81",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-81",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g04",
+        "kind": "grammar",
+        "title": "Perfecto: опыт, результат и региональное употребление",
+        "meaning": "Perfecto связывает прошлое с текущим периодом, опытом или актуальным результатом: hoy, esta semana, alguna vez, todavía no. Indefinido часто относит событие к завершённому периоду: ayer. В Мексике и других странах завершённое сегодня событие нередко передают indefinido; это не ошибка. В задании указан выбранный контекст.",
+        "example": "Esta semana he hablado con Mateo."
+      },
+      {
+        "key": "es.a2.v21.10",
+        "kind": "word",
+        "title": "la hoja de respuestas",
+        "meaning": "бланк ответов",
+        "example": "Quiero ver la hoja de respuestas original. ¿La tienes?"
+      },
+      {
+        "key": "es.a2.v21.11",
+        "kind": "word",
+        "title": "la comprensión de lectura",
+        "meaning": "понимание письменного текста",
+        "example": "Sí, pero solo completé la parte de comprensión de lectura."
+      },
+      {
+        "key": "es.a2.v21.12",
+        "kind": "word",
+        "title": "la comprensión auditiva",
+        "meaning": "понимание на слух",
+        "example": "¿Y la comprensión auditiva? ¿La hiciste?"
+      },
+      {
+        "key": "es.a2.v21.13",
+        "kind": "word",
+        "title": "la expresión escrita",
+        "meaning": "письменная речь",
+        "example": "Entonces la expresión escrita y la expresión oral no están en la nueva prueba."
+      },
+      {
+        "key": "es.a2.v21.14",
+        "kind": "word",
+        "title": "la expresión oral",
+        "meaning": "устная речь",
+        "example": "Entonces la expresión escrita y la expresión oral no están en la nueva prueba."
+      },
+      {
+        "key": "es.a2.v21.15",
+        "kind": "word",
+        "title": "elegir",
+        "meaning": "выбирать",
+        "example": "No, esa parte no la hice. Solo elegí las opciones y relacioné las frases."
+      },
+      {
+        "key": "es.a2.v21.16",
+        "kind": "word",
+        "title": "marcar",
+        "meaning": "отмечать",
+        "example": "Sí, pero está un poco arrugada. La usé para marcar las respuestas."
+      },
+      {
+        "key": "es.a2.v21.17",
+        "kind": "word",
+        "title": "completar",
+        "meaning": "заполнять; дополнять",
+        "example": "Sí, pero solo completé la parte de comprensión de lectura."
+      },
+      {
+        "key": "es.a2.v21.18",
+        "kind": "word",
+        "title": "relacionar",
+        "meaning": "сопоставлять; связывать",
+        "example": "No, esa parte no la hice. Solo elegí las opciones y relacioné las frases."
+      },
+      {
+        "key": "es.a2.g04-qb3c045cb",
+        "kind": "grammar",
+        "title": "Perfecto: опыт, результат и региональное употребление",
+        "meaning": "Perfecto связывает прошлое с текущим периодом, опытом или актуальным результатом: hoy, esta semana, alguna vez, todavía no. Indefinido часто относит событие к завершённому периоду: ayer. В Мексике и других странах завершённое сегодня событие нередко передают indefinido; это не ошибка. В задании указан выбранный контекст.",
+        "example": "Выбранная модель незавершённой недели: Esta semana he hablado con Mateo"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-81",
+    "openings": [
+      "Oye, ¿puedes escribirme en un mensaje que la nueva prueba no tiene expresión oral ni escrita?",
+      "Oye, ¿puedes escribirme en un mensaje que la nueva prueba no tiene expresión oral ni escrita?"
+    ],
+    "contact": "mateo",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Ошибку не стирают. Запись: Primera evaluación / Nueva prueba. Подтверждённый ответ: Нужны причина изменения и содержание повторной проверки.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Матео письменное подтверждение, что в новой проверке не было частей устной и письменной речи.",
+    "reply": "Vale, ya te lo he enviado. ¿Lo ves?",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-81",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": true
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v21.10",
+        "prompt": "Quiero ver la ____ original. ¿La tienes?",
+        "answer": "hoja de respuestas",
+        "wrong": [
+          "comprensión de lectura",
+          "marcar"
+        ],
+        "feedback": "бланк ответов",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v21.16",
+        "prompt": "Sí, pero está un poco arrugada. La usé para ____ las respuestas.",
+        "answer": "marcar",
+        "wrong": [
+          "hoja de respuestas",
+          "comprensión de lectura"
+        ],
+        "feedback": "отмечать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v21.11",
+        "prompt": "Sí, pero solo completé la parte de ____.",
+        "answer": "comprensión de lectura",
+        "wrong": [
+          "hoja de respuestas",
+          "marcar"
+        ],
+        "feedback": "понимание письменного текста",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v21.17",
+        "prompt": "Sí, pero solo ____ la parte de comprensión de lectura.",
+        "answer": "completé",
+        "wrong": [
+          "hoja de respuestas",
+          "marcar"
+        ],
+        "feedback": "заполнять; дополнять",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v21.12",
+        "prompt": "¿Y la ____? ¿La hiciste?",
+        "answer": "comprensión auditiva",
+        "wrong": [
+          "hoja de respuestas",
+          "marcar"
+        ],
+        "feedback": "понимание на слух",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v21.15",
+        "prompt": "No, esa parte no la hice. Solo ____ las opciones y relacioné las frases.",
+        "answer": "elegí",
+        "wrong": [
+          "marcar",
+          "hoja de respuestas"
+        ],
+        "feedback": "выбирать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v21.18",
+        "prompt": "No, esa parte no la hice. Solo elegí las opciones y ____ las frases.",
+        "answer": "relacioné",
+        "wrong": [
+          "hoja de respuestas",
+          "marcar"
+        ],
+        "feedback": "сопоставлять; связывать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v21.13",
+        "prompt": "Entonces la ____ y la expresión oral no están en la nueva prueba.",
+        "answer": "expresión escrita",
+        "wrong": [
+          "marcar",
+          "hoja de respuestas"
+        ],
+        "feedback": "письменная речь",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v21.14",
+        "prompt": "Entonces la expresión escrita y la ____ no están en la nueva prueba.",
+        "answer": "expresión oral",
+        "wrong": [
+          "hoja de respuestas",
+          "marcar"
+        ],
+        "feedback": "устная речь",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g04-qb3c045cb",
+        "prompt": "Выбранная модель незавершённой недели: Esta semana ____ con Mateo",
+        "answer": "he hablado",
+        "wrong": [
+          "hablar",
+          "hablaba mañana"
+        ],
+        "feedback": "Perfecto связывает прошлое с текущим периодом, опытом или актуальным результатом: hoy, esta semana, alguna vez, todavía no. Indefinido часто относит событие к завершённому периоду: ayer. В Мексике и других странах завершённое сегодня событие нередко передают indefinido; это не ошибка. В задании указан выбранный контекст.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 63 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g04",
+        "title": "Pretérito perfecto: опыт, результат и региональное употребление",
+        "overview": "Эта статья объясняет, когда pretérito perfecto выражает опыт, актуальный результат или событие в незавершённом периоде, и как выбор между perfecto и indefinido зависит от контекста и региона. В Испании perfecto частотен для сегодняшних событий; в Мексике и ряде стран Латинской Америки завершённые события чаще передают indefinido.",
+        "sections": [
+          {
+            "title": "Опыт и актуальный результат",
+            "paragraphs": [
+              "Perfecto используется для опыта без указания конкретного времени: ¿Has estado en Sevilla? — «Ты бывал в Севилье?». Ответ: Sí, he estado dos veces.",
+              "С наречиями alguna vez, nunca, ya, todavía no perfecto особенно частотен: Nunca he probado este plato. Todavía no he terminado.",
+              "Результат в настоящем: He perdido las llaves — «Я потерял ключи» (и сейчас их нет).",
+              "Если назван завершённый период, обычно используется indefinido: La semana pasada estuve en Sevilla."
+            ],
+            "examples": [
+              {
+                "en": "¿Has estado alguna vez en Sevilla?",
+                "ru": "Ты когда-нибудь был в Севилье?",
+                "explanation": "Опыт без указания конкретного времени; perfecto с alguna vez."
+              },
+              {
+                "en": "Nunca he probado este plato.",
+                "ru": "Я никогда не пробовал это блюдо.",
+                "explanation": "Опыт с отрицанием nunca; perfecto."
+              },
+              {
+                "en": "He perdido las llaves.",
+                "ru": "Я потерял ключи.",
+                "explanation": "Актуальный результат: ключей нет сейчас."
+              }
+            ]
+          },
+          {
+            "title": "Незавершённый период: hoy, esta semana",
+            "paragraphs": [
+              "Если период ещё продолжается, perfecto естественен: Hoy he trabajado mucho. Esta semana he hablado con Mateo.",
+              "В Испании это особенно последовательно: событие сегодняшнего дня передаётся perfecto.",
+              "В Мексике и ряде стран Латинской Америки завершённое сегодня событие нередко передают indefinido: Hoy trabajé mucho. Это региональная норма, а не ошибка.",
+              "Выбор зависит от контекста и региональной привычки; в учебном задании обычно указан выбранный контекст."
+            ],
+            "examples": [
+              {
+                "en": "Esta semana he hablado con Mateo.",
+                "ru": "На этой неделе я говорил с Матео.",
+                "explanation": "Неделя ещё не закончилась; perfecto в Испании."
+              },
+              {
+                "en": "Hoy he trabajado mucho.",
+                "ru": "Сегодня я много работал.",
+                "explanation": "День ещё продолжается; perfecto."
+              },
+              {
+                "en": "Hoy trabajé mucho.",
+                "ru": "Сегодня я много работал.",
+                "explanation": "Региональный вариант (Мексика и др.): завершённое сегодня событие в indefinido."
+              }
+            ]
+          },
+          {
+            "title": "Завершённый период: ayer, la semana pasada",
+            "paragraphs": [
+              "С указателями завершённого периода (ayer, anoche, la semana pasada, en 2020) обычно используется indefinido: Ayer hablé con Lucía. Anoche vi una película.",
+              "Perfecto с такими указателями в стандартном употреблении не рекомендуется, хотя в некоторых регионах возможны отклонения.",
+              "Если период не назван, выбор определяется смыслом: опыт или результат — perfecto; конкретное завершённое событие — indefinido."
+            ],
+            "examples": [
+              {
+                "en": "Ayer hablé con Lucía.",
+                "ru": "Вчера я говорил с Лусией.",
+                "explanation": "Завершённый период ayer → indefinido."
+              },
+              {
+                "en": "Anoche vi una película.",
+                "ru": "Вчера вечером я посмотрел фильм.",
+                "explanation": "Завершённый период anoche → indefinido."
+              }
+            ]
+          },
+          {
+            "title": "Региональные различия и ограничения",
+            "paragraphs": [
+              "В Испании perfecto широко используется для событий в пределах сегодняшнего дня и недавнего прошлого.",
+              "В Латинской Америке картина неоднородна: в Мексике и ряде стран Карибского бассейна indefinido вытесняет perfecto в разговорной речи; в других регионах perfecto употребителен.",
+              "Нельзя утверждать, что perfecto «только для Испании»: он используется и в Латинской Америке, но с иной частотностью.",
+              "Причастие с haber не изменяется: Ella ha escrito, а не *ha escrita."
+            ],
+            "examples": [
+              {
+                "en": "Esta mañana he desayunado en casa.",
+                "ru": "Сегодня утром я позавтракал дома.",
+                "explanation": "Типично для Испании; период esta mañana ещё связан с сегодняшним днём."
+              },
+              {
+                "en": "Esta mañana desayuné en casa.",
+                "ru": "Сегодня утром я позавтракал дома.",
+                "explanation": "Частый вариант в Мексике и ряде стран Латинской Америки."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Контекст",
+                "Испания",
+                "Мексика и ряд стран Лат. Америки"
+              ],
+              "rows": [
+                [
+                  "hoy (завершённое событие)",
+                  "Hoy he trabajado mucho.",
+                  "Hoy trabajé mucho."
+                ],
+                [
+                  "ayer",
+                  "Ayer hablé con Lucía.",
+                  "Ayer hablé con Lucía."
+                ],
+                [
+                  "опыт (alguna vez)",
+                  "¿Has estado en Sevilla?",
+                  "¿Has estado en Sevilla? / ¿Estuviste en Sevilla?"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Отрицание и вопрос",
+            "paragraphs": [
+              "Отрицание ставится перед haber: No he visto esa película.",
+              "Вопрос: ¿Has hablado con Mateo? ¿Han llegado ya?",
+              "С наречиями: ¿Ya has comido? / ¿Has comido ya? Оба порядка допустимы."
+            ],
+            "examples": [
+              {
+                "en": "No he visto esa película.",
+                "ru": "Я не видел этот фильм.",
+                "explanation": "Отрицание перед вспомогательным haber."
+              },
+              {
+                "en": "¿Ya has comido?",
+                "ru": "Ты уже поел?",
+                "explanation": "Вопрос с наречием ya перед haber."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Ayer he hablado con Lucía.",
+            "right": "Ayer hablé con Lucía.",
+            "explanation": "С завершённым указателем ayer в стандартном употреблении используется indefinido."
+          },
+          {
+            "wrong": "Ella ha escrita dos mensajes.",
+            "right": "Ella ha escrito dos mensajes.",
+            "explanation": "Причастие с haber не согласуется с подлежащим; escribir → escrito."
+          },
+          {
+            "wrong": "¿Has estado en Sevilla? — Sí, estuve dos veces. (как единственно верный вариант)",
+            "right": "¿Has estado en Sevilla? — Sí, he estado dos veces.",
+            "explanation": "Для опыта без указания времени естественен perfecto; indefinido возможен при акценте на конкретных завершённых поездках, но не является единственным вариантом."
+          }
+        ],
+        "recap": [
+          "Perfecto выражает опыт, актуальный результат и события в незавершённом периоде (hoy, esta semana).",
+          "С завершёнными указателями (ayer, anoche, la semana pasada) обычно используется indefinido.",
+          "В Испании perfecto частотен для сегодняшних событий; в Мексике и ряде стран Латинской Америки чаще используют indefinido.",
+          "Региональные различия — норма, а не ошибка; выбор зависит от контекста.",
+          "Причастие с haber не изменяется по роду и числу."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Oye, ¿puedes escribirme en un mensaje que la nueva prueba no tiene expresión oral ni escrita?",
+        "translation": "Слушай, можешь написать мне в сообщении, что в новой проверке нет устной и письменной речи?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-063b-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Матео письменное подтверждение, что в новой проверке не было частей устной и письменной речи.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, claro. Te lo escribo ahora.",
+              "translation": "Да, конечно. Сейчас напишу тебе это.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Vale, ya te lo he enviado. ¿Lo ves?",
+                  "translation": "Хорошо, уже отправил тебе. Видишь?"
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Es importante para comparar. ¿Me lo confirmas por escrito?",
+              "translation": "Это важно для сравнения. Подтвердишь мне это письменно?",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Hecho. Ahí lo tienes.",
+                  "translation": "Сделано. Вот, держи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, Mateo. Hasta luego.",
+              "translation": "Спасибо, Матео. До встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, Mateo. Hasta luego.",
+                  "translation": "Спасибо, Матео. До встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Слушай, можешь написать мне в сообщении, что в новой проверке нет устной и письменной речи?",
+        "Слушай, можешь написать мне в сообщении, что в новой проверке нет устной и письменной речи?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, claro. Te lo escribo ahora.",
+          "translation": "Да, конечно. Сейчас напишу тебе это."
+        },
+        {
+          "text": "Es importante para comparar. ¿Me lo confirmas por escrito?",
+          "translation": "Это важно для сравнения. Подтвердишь мне это письменно?"
+        }
+      ],
+      "patterns": [
+        "Sí, claro. Te lo escribo ahora.",
+        "Es importante para comparar. ¿Me lo confirmas por escrito?",
+        "¿Han cambiado la evaluación?",
+        "Sí. Después de otra prueba.",
+        "¿Has guardado la primera?",
+        "Está debajo.",
+        "Quiero ver la hoja de respuestas original. ¿La tienes?",
+        "Sí, pero está un poco arrugada. La usé para marcar las respuestas.",
+        "¿Y la nueva prueba? ¿También tiene hoja de respuestas?",
+        "Sí, pero solo completé la parte de comprensión de lectura.",
+        "¿Y la comprensión auditiva? ¿La hiciste?",
+        "No, esa parte no la hice. Solo elegí las opciones y relacioné las frases.",
+        "Entonces la expresión escrita y la expresión oral no están en la nueva prueba.",
+        "Exacto. Por eso la nota cambió. La primera prueba era más completa.",
+        "¿Puedo ver la primera hoja? Quiero comparar las marcas.",
+        "Claro, aquí está. Pero no entiendo por qué es importante.",
+        "Porque necesitamos la razón del cambio, no solo el resultado final."
+      ]
+    }
+  }
+}

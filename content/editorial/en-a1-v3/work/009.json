@@ -1,0 +1,282 @@
+{
+  "protocol": "contextual-intensive-v2",
+  "pass": 0,
+  "errors": [
+    "Expand 22/main to at least 8 meaningful lines.",
+    "Expand 23/main to at least 8 meaningful lines.",
+    "Expand 24/main to at least 8 meaningful lines.",
+    "Actually use a1.v04.24 Do you speak German? (Вы говорите по-немецки?) in dialogue. A synonym or a different word does not count.",
+    "Actually use a1.v04.23 I speak a little English. (Я немного говорю по-английски.) in dialogue. A synonym or a different word does not count.",
+    "Actually use a1.v04.12 Turkey (Турция) in dialogue. A synonym or a different word does not count.",
+    "Correct grammar example/practice for a1.g07"
+  ],
+  "draft": {
+    "title": "Изучение чисел и ориентирование в отеле",
+    "units": [
+      {
+        "source": "22",
+        "segments": [
+          {
+            "id": "main",
+            "stage": "Эллен провожает Илью по коридору отеля. На дверях номера от шести до десяти, и он шепчет их, чтобы удержать звучание. У девятой двери кто-то оставил цветок из салфетки. Комната Ильи следующая; он впервые находит нужное место по английскому ответу.",
+            "lines": [
+              [
+                "person-2d27dec5",
+                "Eight. Nine. Ten.",
+                "Восемь. Девять. Десять.",
+                ""
+              ],
+              [
+                "ilya",
+                "Ten?",
+                "Десять?",
+                ""
+              ],
+              [
+                "person-2d27dec5",
+                "Yes. Ten.",
+                "Да. Десять.",
+                ""
+              ],
+              [
+                "ilya",
+                "Thank you.",
+                "Спасибо.",
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "source": "23",
+        "segments": [
+          {
+            "id": "main",
+            "stage": "Хозяйка приносит схему местных отправлений: маленькие цифры обозначают места встречи, большие — рейсы. Илья чуть не принимает номер рейса за номер двери. Он кладёт жетон на нужную клетку и читает следующую строку отдельно. Завтра это пригодится на его первом ознакомительном рабочем выезде.",
+            "lines": [
+              [
+                "person-2d27dec5",
+                "Eleven. Twelve. Thirteen.",
+                "Одиннадцать. Двенадцать. Тринадцать.",
+                ""
+              ],
+              [
+                "ilya",
+                "Fourteen. Fifteen. Sixteen.",
+                "Четырнадцать. Пятнадцать. Шестнадцать.",
+                ""
+              ],
+              [
+                "person-2d27dec5",
+                "Twelve?",
+                "Двенадцать?",
+                ""
+              ],
+              [
+                "ilya",
+                "Yes. Twelve.",
+                "Да. Двенадцать.",
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "source": "24",
+        "segments": [
+          {
+            "id": "main",
+            "stage": "Илья снова берёт кружку Анны, уже использованную после приезда. На полотенце остаётся круглое влажное пятно. Хозяйка приносит ещё воды. Теперь он благодарит без паузы и желает спокойной ночи. Горный стул всё ещё тревожит, но рядом со схемой на завтра лежит обычная знакомая вещь.",
+            "lines": [
+              [
+                "person-2d27dec5",
+                "Hello, Ilya.",
+                "Привет, Илья.",
+                ""
+              ],
+              [
+                "ilya",
+                "Hello. Thank you.",
+                "Здравствуйте. Спасибо.",
+                ""
+              ],
+              [
+                "person-2d27dec5",
+                "You’re welcome.",
+                "Пожалуйста (ответ на благодарность).",
+                ""
+              ],
+              [
+                "ilya",
+                "Good night.",
+                "Спокойной ночи.",
+                ""
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "grammar": [
+      {
+        "key": "a1.g07",
+        "source": "22",
+        "segment": "main",
+        "line": 2,
+        "surface": "No, I am not Owen.",
+        "practice": [
+          "ilya",
+          "I ____ from Turkey.",
+          "Я не из Турции.",
+          "I am not from Turkey.",
+          "I not from Turkey",
+          "I am from not Turkey",
+          "Отрицание с глаголом be образуется добавлением not после am/is/are"
+        ]
+      }
+    ],
+    "phone": {
+      "goal": "Илья должен уточнить у Эллен номер рейса для завтрашнего выезда",
+      "opening": [
+        "Hello, Ellen. Can you tell me the flight number for tomorrow’s trip?",
+        "Привет, Эллен. Можете сказать номер рейса для завтрашнего выезда?"
+      ],
+      "answers": [
+        [
+          "Yes, it’s flight number fifteen.",
+          "Да, это рейс номер пятнадцать.",
+          "Thank you very much. Good night.",
+          "Большое спасибо. Спокойной ночи."
+        ],
+        [
+          "It’s flight number sixteen.",
+          "Это рейс номер шестнадцать.",
+          "Thanks. I’ll be ready.",
+          "Спасибо. Я буду готов.",
+          "Good night, Ilya.",
+          "Спокойной ночи, Илья."
+        ]
+      ],
+      "closing": [
+        "Good night.",
+        "Спокойной ночи."
+      ]
+    },
+    "uses": [
+      {
+        "key": "a1.v05.11",
+        "source": "22",
+        "segment": "main",
+        "line": 0,
+        "surface": "Ten",
+        "practice": [
+          "person-2d27dec5",
+          "Eight. Nine. ____.",
+          "Восемь. Девять. Десять.",
+          "Ten",
+          "eleven",
+          "twelve",
+          "Восстановите выражение «десять» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v05.12",
+        "source": "23",
+        "segment": "main",
+        "line": 0,
+        "surface": "Eleven",
+        "practice": [
+          "person-2d27dec5",
+          "____. Twelve. Thirteen.",
+          "Одиннадцать. Двенадцать. Тринадцать.",
+          "Eleven",
+          "ten",
+          "twelve",
+          "Восстановите выражение «одиннадцать» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v05.13",
+        "source": "23",
+        "segment": "main",
+        "line": 0,
+        "surface": "Twelve",
+        "practice": [
+          "person-2d27dec5",
+          "Eleven. ____. Thirteen.",
+          "Одиннадцать. Двенадцать. Тринадцать.",
+          "Twelve",
+          "ten",
+          "eleven",
+          "Восстановите выражение «двенадцать» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v05.14",
+        "source": "23",
+        "segment": "main",
+        "line": 0,
+        "surface": "Thirteen",
+        "practice": [
+          "person-2d27dec5",
+          "Eleven. Twelve. ____.",
+          "Одиннадцать. Двенадцать. Тринадцать.",
+          "Thirteen",
+          "ten",
+          "eleven",
+          "Восстановите выражение «тринадцать» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v05.15",
+        "source": "23",
+        "segment": "main",
+        "line": 1,
+        "surface": "Fourteen",
+        "practice": [
+          "ilya",
+          "____. Fifteen. Sixteen.",
+          "Четырнадцать. Пятнадцать. Шестнадцать.",
+          "Fourteen",
+          "ten",
+          "eleven",
+          "Восстановите выражение «четырнадцать» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v05.16",
+        "source": "23",
+        "segment": "main",
+        "line": 1,
+        "surface": "Fifteen",
+        "practice": [
+          "ilya",
+          "Fourteen. ____. Sixteen.",
+          "Четырнадцать. Пятнадцать. Шестнадцать.",
+          "Fifteen",
+          "ten",
+          "eleven",
+          "Восстановите выражение «пятнадцать» в знакомой реплике."
+        ]
+      },
+      {
+        "key": "a1.v05.17",
+        "source": "23",
+        "segment": "main",
+        "line": 1,
+        "surface": "Sixteen",
+        "practice": [
+          "ilya",
+          "Fourteen. Fifteen. ____.",
+          "Четырнадцать. Пятнадцать. Шестнадцать.",
+          "Sixteen",
+          "ten",
+          "eleven",
+          "Восстановите выражение «шестнадцать» в знакомой реплике."
+        ]
+      }
+    ]
+  }
+}

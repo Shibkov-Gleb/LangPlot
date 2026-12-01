@@ -1,0 +1,991 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-065",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Повторение: «Чистая рубашка»",
+    "status": "draft",
+    "description": "Золотой груз · урок 65"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "pilar",
+      "name": "Пилар",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "seville",
+      "path": "assets/spanish/seville.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-e93923f57349fa80e6013d58",
+      "path": "assets/voices/es-a1/e93923f57349fa80e6013d58.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9a851b6e8f236603c1109633",
+      "path": "assets/voices/es-a1/9a851b6e8f236603c1109633.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-6a89ad31ba841f626eb50b92",
+      "path": "assets/voices/es-a1/6a89ad31ba841f626eb50b92.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-5cd3b81961e4177fb1771905",
+      "path": "assets/voices/es-a1/5cd3b81961e4177fb1771905.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-097d3f8292bb59d351c36b00",
+      "path": "assets/voices/es-a1/097d3f8292bb59d351c36b00.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d3da24fc085f0ef3e2bfb5e9",
+      "path": "assets/voices/es-a1/d3da24fc085f0ef3e2bfb5e9.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-5f63534a44b8d19af17c8a29",
+      "path": "assets/voices/es-a1/5f63534a44b8d19af17c8a29.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-64745ba786970fc3b8595062",
+      "path": "assets/voices/es-a1/64745ba786970fc3b8595062.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-314f788331eba280dc39663b",
+      "path": "assets/voices/es-a1/314f788331eba280dc39663b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a2cddd89e7499c99e99e7e7f",
+      "path": "assets/voices/es-a1/a2cddd89e7499c99e99e7e7f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-83b57f26ee63d06988d6b65b",
+      "path": "assets/voices/es-a1/83b57f26ee63d06988d6b65b.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g21",
+      "description": "Время: es la una, son las dos; y cuarto, y media, menos cuarto. «В час» — a la una, «в два» — a las dos. El lunes — в понедельник; los lunes — по понедельникам. Дата: el tres de mayo; месяцы и дни пишутся со строчной буквы. En mayo, por la mañana."
+    },
+    {
+      "id": "es.a1.v06.01",
+      "description": "понедельник"
+    },
+    {
+      "id": "es.a1.v06.02",
+      "description": "вторник"
+    },
+    {
+      "id": "es.a1.v06.03",
+      "description": "среда"
+    },
+    {
+      "id": "es.a1.v06.04",
+      "description": "четверг"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Телефон лежит экраном вниз. Сначала звучат знакомые голоса, затем открывается текст. Никита отмечает не всё подряд, а детали, от которых зависит смысл сообщения. Материалы этой сверки: «Чистая рубашка» и «Календарь на холодильнике». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-64",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-64",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-64",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-64",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «El martes.».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «El lunes.».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Denis se viste aquí.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-e93923f57349fa80e6013d58"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Siempre.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-9a851b6e8f236603c1109633"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "El lunes, Denis. El martes, Bruno.",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "El lunes",
+          "note": "es.a1.v06.01"
+        },
+        {
+          "text": "El martes",
+          "note": "es.a1.v06.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-6a89ad31ba841f626eb50b92"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aquí está la fecha.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-5cd3b81961e4177fb1771905"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ropa preparada / Lunes: Denis / Martes: Bruno",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Lunes",
+          "note": "es.a1.v06.01"
+        },
+        {
+          "text": "Martes",
+          "note": "es.a1.v06.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-097d3f8292bb59d351c36b00",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el lunes",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "el lunes",
+          "note": "es.a1.v06.01"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-d3da24fc085f0ef3e2bfb5e9",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «понедельник»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "el miércoles",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "el lunes",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "el martes",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v06.01"
+      ],
+      "exercise": {
+        "skill": "es.a1.v06.01",
+        "correct": "word-task-0-correct",
+        "feedback": "el lunes — понедельник. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el martes",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "el martes",
+          "note": "es.a1.v06.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-5f63534a44b8d19af17c8a29",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «вторник»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "el miércoles",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "el martes",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "el lunes",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v06.02"
+      ],
+      "exercise": {
+        "skill": "es.a1.v06.02",
+        "correct": "word-task-1-correct",
+        "feedback": "el martes — вторник. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el miércoles",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "el miércoles",
+          "note": "es.a1.v06.03"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-64745ba786970fc3b8595062",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «среда»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "el martes",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "el miércoles",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "el lunes",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v06.03"
+      ],
+      "exercise": {
+        "skill": "es.a1.v06.03",
+        "correct": "word-task-2-correct",
+        "feedback": "el miércoles — среда. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el jueves",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "el jueves",
+          "note": "es.a1.v06.04"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-314f788331eba280dc39663b",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «четверг»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "el martes",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "el jueves",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "el lunes",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v06.04"
+      ],
+      "exercise": {
+        "skill": "es.a1.v06.04",
+        "correct": "word-task-3-correct",
+        "feedback": "el jueves — четверг. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Сейчас час",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Сейчас час",
+          "note": "es.a1.g21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "Es las una",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "Son la una",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "Es la una",
+          "target": "model-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a1.g21"
+      ],
+      "exercise": {
+        "skill": "es.a1.g21",
+        "correct": "grammar-correct",
+        "feedback": "Es la una. Для одного часа — единственное число. Для двух уже son las dos.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Son las ocho y media.",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Son las ocho y media.",
+          "note": "es.a1.g21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-a2cddd89e7499c99e99e7e7f",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La reunión es el tres de mayo, a las dos.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-83b57f26ee63d06988d6b65b",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Доказывает ли подготовленная одежда, что Денис собирался встретить друга? Затем: В один ли день сделаны две записи?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Она поддерживает эту версию, но не раскрывает причину исчезновения. Затем: Нет: Денис отмечен в понедельник, Бруно во вторник.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Primero, este papel.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a1.choice-65": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "decision-1",
+          "label": "Primero, esta voz.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a1.choice-65": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g21",
+        "kind": "grammar",
+        "title": "Часы, даты и предлоги времени",
+        "meaning": "Время: es la una, son las dos; y cuarto, y media, menos cuarto. «В час» — a la una, «в два» — a las dos. El lunes — в понедельник; los lunes — по понедельникам. Дата: el tres de mayo; месяцы и дни пишутся со строчной буквы. En mayo, por la mañana.",
+        "example": "Son las ocho y media."
+      },
+      {
+        "key": "es.a1.v06.01",
+        "kind": "word",
+        "title": "el lunes",
+        "meaning": "понедельник"
+      },
+      {
+        "key": "es.a1.v06.02",
+        "kind": "word",
+        "title": "el martes",
+        "meaning": "вторник"
+      },
+      {
+        "key": "es.a1.v06.03",
+        "kind": "word",
+        "title": "el miércoles",
+        "meaning": "среда"
+      },
+      {
+        "key": "es.a1.v06.04",
+        "kind": "word",
+        "title": "el jueves",
+        "meaning": "четверг"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-65",
+    "openings": [
+      "¿Qué dice la nota?",
+      "¿Qué dice la nota?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Чистая рубашка». Запись: Ropa preparada / Lunes: Denis / Martes: Bruno. Подтверждённый ответ: Она поддерживает эту версию, но не раскрывает причину исчезновения. Затем: Нет: Денис отмечен в понедельник, Бруно во вторник.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. ¿Otra pregunta?",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "es.a1.choice-6",
+      "es.a1.choice-7",
+      "es.a1.choice-8",
+      "es.a1.choice-9",
+      "es.a1.choice-10",
+      "es.a1.choice-11",
+      "es.a1.choice-12",
+      "es.a1.choice-13",
+      "es.a1.choice-14",
+      "es.a1.choice-15",
+      "es.a1.choice-16",
+      "es.a1.choice-17",
+      "es.a1.choice-18",
+      "es.a1.choice-19",
+      "es.a1.choice-20",
+      "es.a1.choice-21",
+      "es.a1.choice-22",
+      "es.a1.choice-23",
+      "es.a1.choice-24",
+      "es.a1.choice-25",
+      "es.a1.choice-26",
+      "es.a1.choice-27",
+      "es.a1.choice-28",
+      "es.a1.choice-29",
+      "es.a1.choice-30",
+      "es.a1.choice-31",
+      "es.a1.choice-32",
+      "es.a1.choice-33",
+      "es.a1.choice-34",
+      "es.a1.choice-35",
+      "es.a1.choice-36",
+      "es.a1.choice-37",
+      "es.a1.choice-38",
+      "es.a1.choice-39",
+      "es.a1.choice-40",
+      "es.a1.choice-41",
+      "es.a1.choice-42",
+      "es.a1.choice-43",
+      "es.a1.choice-44",
+      "es.a1.choice-45",
+      "es.a1.choice-46",
+      "es.a1.choice-47",
+      "es.a1.choice-48",
+      "es.a1.choice-49",
+      "es.a1.choice-50",
+      "es.a1.choice-51",
+      "es.a1.choice-52",
+      "es.a1.choice-53",
+      "es.a1.choice-54",
+      "es.a1.choice-55",
+      "es.a1.choice-56",
+      "es.a1.choice-57",
+      "es.a1.choice-58",
+      "es.a1.choice-59",
+      "es.a1.choice-60",
+      "es.a1.choice-61",
+      "es.a1.choice-62",
+      "es.a1.choice-63",
+      "es.a1.choice-64",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 65 завершён"
+    }
+  }
+}

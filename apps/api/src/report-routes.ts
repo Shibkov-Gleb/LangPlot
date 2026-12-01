@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { CrmFilter, ReportFilter, stageNames, roleNames, moscowDay } from '@langplot/shared';
 import { app } from './app.js';
 import { db } from './db.js';
+import { marketingAudience } from './marketing-preferences.js';
 
 import { ApiError } from './errors.js';
 import {
@@ -27,6 +28,11 @@ export async function studentQuery(
     demoKey: null,
     role: q.role,
     contactStage: q.stage,
+    ...(q.marketing === 'yes'
+      ? { AND: [marketingAudience] }
+      : q.marketing === 'no'
+        ? { NOT: marketingAudience }
+        : {}),
     ...(ids && { id: { in: ids } }),
     ...(q.due && { followUpAt: { lte: new Date(moscowDay(now)) } }),
     ...(q.search && { OR: [{ email: term }, { name: term }] }),

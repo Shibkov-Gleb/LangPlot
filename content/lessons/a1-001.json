@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-001",
+    "version": "1.0.0",
+    "title": "Первое слово",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 1"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "person-b1f70156",
+      "name": "Сотрудница",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-83c3de3113a04e1290e73f09",
+      "path": "assets/voices/en-a1/83c3de3113a04e1290e73f09.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "airport",
+      "path": "assets/new-courses/airport.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-23980fdd08493fd4dff7bb1d",
+      "path": "assets/voices/en-a1/23980fdd08493fd4dff7bb1d.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g01",
+      "description": "Подлежащее и сообщение"
+    },
+    {
+      "id": "a1.v01.01",
+      "description": "hello"
+    },
+    {
+      "id": "a1.v01.02",
+      "description": "good morning"
+    },
+    {
+      "id": "a1.v01.03",
+      "description": "good afternoon"
+    },
+    {
+      "id": "a1.v01.04",
+      "description": "good evening"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Илья останавливается у выхода из зала прилёта. В кармане адрес мастерской в Олдер-Свитче; английских слов он знает совсем мало. На скамье прислонена табличка SOMOV, но рядом никто не ждёт. Сотрудница справочного окна замечает, как он переводит взгляд с таблички на выход.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Сначала послушайте Hello целиком. Выдох слышен в начале; ударение на второй части. Повторите за голосом, затем самостоятельно."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Good afternoon.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Good afternoon",
+          "note": "a1.v01.03"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-83c3de3113a04e1290e73f09"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Good afternoon.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Good afternoon",
+          "note": "a1.v01.03"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-83c3de3113a04e1290e73f09"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hello.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Hello",
+          "note": "a1.v01.01"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-23980fdd08493fd4dff7bb1d"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hello.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Hello",
+          "note": "a1.v01.01"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-23980fdd08493fd4dff7bb1d",
+      "caption": "Сначала послушайте Hello целиком. Выдох слышен в начале; ударение на второй части. Повторите за голосом, затем самостоятельно."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "Выберите приветствие.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Hello.",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "Goodbye.",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Подлежащее и сообщение»",
+      "objectiveIds": [
+        "a1.g01"
+      ],
+      "exercise": {
+        "skill": "a1.g01",
+        "correct": "answer-0",
+        "feedback": "Приветствие и прощание могут быть целой репликой без отдельного подлежащего.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "hello\ngood morning\ngood afternoon\ngood evening",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "hello",
+          "note": "a1.v01.01"
+        },
+        {
+          "text": "good morning",
+          "note": "a1.v01.02"
+        },
+        {
+          "text": "good afternoon",
+          "note": "a1.v01.03"
+        },
+        {
+          "text": "good evening",
+          "note": "a1.v01.04"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "good evening",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "hello",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "good afternoon",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: здравствуйте; привет",
+      "objectiveIds": [
+        "a1.v01.01"
+      ],
+      "exercise": {
+        "skill": "a1.v01.01",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 4
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "good morning",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "good evening",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "good night",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: доброе утро",
+      "objectiveIds": [
+        "a1.v01.02"
+      ],
+      "exercise": {
+        "skill": "a1.v01.02",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 4
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "good night",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "goodbye",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "good afternoon",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: добрый день",
+      "objectiveIds": [
+        "a1.v01.03"
+      ],
+      "exercise": {
+        "skill": "a1.v01.03",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 4
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "bye",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "good evening",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "goodbye",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: добрый вечер",
+      "objectiveIds": [
+        "a1.v01.04"
+      ],
+      "exercise": {
+        "skill": "a1.v01.04",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 4
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Поздоровайтесь с сотрудницей сами. Можно выбрать нейтральное приветствие или приветствие для дневного времени.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Hello.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hello.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Hello",
+          "note": "a1.v01.01"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-23980fdd08493fd4dff7bb1d"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Good afternoon.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Good afternoon",
+          "note": "a1.v01.03"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-83c3de3113a04e1290e73f09"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "Hello.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.1": true
+          },
+          "journalEntry": "Илья начинает с короткого приветствия; сотрудница поворачивается к нему."
+        },
+        {
+          "id": "choose-b",
+          "label": "Good afternoon.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.1": false
+          },
+          "journalEntry": "Илья отвечает по времени суток; сотрудница освобождает край стойки."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Сотрудница освобождает край стойки для адреса и показывает соседнее окно: встречающий должен вернуться к табличке.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g01",
+        "kind": "grammar",
+        "title": "Подлежащее и сообщение",
+        "meaning": "Приветствие и прощание могут быть целой репликой без отдельного подлежащего. Услышьте образец и повторите его; построение полного сообщения начнётся в уроке 5.",
+        "example": "Hello."
+      },
+      {
+        "key": "a1.v01.01",
+        "kind": "word",
+        "title": "hello",
+        "meaning": "здравствуйте; привет"
+      },
+      {
+        "key": "a1.v01.02",
+        "kind": "word",
+        "title": "good morning",
+        "meaning": "доброе утро"
+      },
+      {
+        "key": "a1.v01.03",
+        "kind": "word",
+        "title": "good afternoon",
+        "meaning": "добрый день"
+      },
+      {
+        "key": "a1.v01.04",
+        "kind": "word",
+        "title": "good evening",
+        "meaning": "добрый вечер"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.1",
+    "carryFlags": [],
+    "contact": "person-b1f70156",
+    "contactRole": "Личный разговор",
+    "phoneContext": "Илья отвечает по известным фактам. Сотрудница. Короткое общение лицом к лицу. Она видит нового посетителя; имён ещё не знает. Учебная цель: Поздоровайтесь с сотрудницей сами. Можно выбрать нейтральное приветствие или приветствие для дневного времени.",
+    "reply": "Thank you.",
+    "openings": [
+      "Hello.",
+      "Good afternoon."
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Аэропорт, зал прилёта",
+      "time": "Июнь 2006 · день приезда",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

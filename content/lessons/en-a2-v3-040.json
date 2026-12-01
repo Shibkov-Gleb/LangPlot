@@ -1,0 +1,2172 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-040",
+    "version": "1.1.0",
+    "title": "Тёплая гайка",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 40"
+  },
+  "entrySceneId": "u42-arrival",
+  "resources": [
+    {
+      "id": "r42-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-42",
+      "path": "assets/season/depot.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-owen-42",
+      "path": "assets/last-row/owen.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-5772544f1b1bcac8fd415c0c",
+      "path": "assets/voices/en-a2-gemini/106be663ec9b2de7abb46c18.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3d11ffdf9af1c25e6ec4785f",
+      "path": "assets/voices/en-a2-gemini/5827451d0f7cbc07ebb5863f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-44347d1e0249b4e006d8dd67",
+      "path": "assets/voices/en-a2-gemini/1dda356224c99917f7ac1f92.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v37.15",
+      "description": "unpack"
+    },
+    {
+      "id": "v37.16",
+      "description": "wrap"
+    },
+    {
+      "id": "v37.17",
+      "description": "lock"
+    },
+    {
+      "id": "v37.18",
+      "description": "unlock"
+    },
+    {
+      "id": "v37.19",
+      "description": "switch"
+    },
+    {
+      "id": "v37.20",
+      "description": "press"
+    },
+    {
+      "id": "v37.21",
+      "description": "fill"
+    },
+    {
+      "id": "v37.22",
+      "description": "empty"
+    },
+    {
+      "id": "v37.23",
+      "description": "clean up"
+    },
+    {
+      "id": "v37.24",
+      "description": "throw away"
+    },
+    {
+      "id": "v37.25",
+      "description": "look for"
+    },
+    {
+      "id": "v37.26",
+      "description": "put something back"
+    },
+    {
+      "id": "v37.27",
+      "description": "leave something behind"
+    },
+    {
+      "id": "v37.28",
+      "description": "be careful with..."
+    },
+    {
+      "id": "g26",
+      "description": "Инфинитив цели — to + глагол"
+    },
+    {
+      "id": "g26-q1d5ef4ef",
+      "description": "Инфинитив цели — to + глагол"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u42-arrival",
+      "text": "Из решётки возвращается гайка, обмотанная полоской газеты. Металл тёплый. На бумаге нарисован прямоугольник без одного угла.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-42",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u42-next",
+          "label": "Дальше",
+          "target": "u42-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u42-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-42",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u42-choose-a",
+          "label": "Mark the stairway.",
+          "target": "u42-response-0-0",
+          "setFlags": {
+            "e42d.a": true,
+            "known.e42d.a": true
+          },
+          "journalEntry": "The stairway is in the missing corner.",
+          "translation": "Отметьте лестницу."
+        },
+        {
+          "id": "u42-choose-b",
+          "label": "Send the nut back.",
+          "target": "u42-response-1-0",
+          "setFlags": {
+            "e42d.a": false,
+            "known.e42d.a": true
+          },
+          "journalEntry": "Someone below has the warm nut again.",
+          "translation": "Отправь орех обратно."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u42-document-intro",
+      "text": "Tell me what the lower room's tool card says. I can send the nut back on the string.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-42",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u42-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-42",
+      "voiceId": "voice-5772544f1b1bcac8fd415c0c"
+    },
+    {
+      "id": "u42-response-0-0",
+      "text": "Use a short line. The wall covers the rest.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-42",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u42-next",
+          "label": "Дальше",
+          "target": "u42-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-42",
+      "voiceId": "voice-3d11ffdf9af1c25e6ec4785f"
+    },
+    {
+      "id": "u42-response-1-0",
+      "text": "Tie it well. Whoever is there needs a tool.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-42",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u42-next",
+          "label": "Дальше",
+          "target": "u42-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-42",
+      "voiceId": "voice-44347d1e0249b4e006d8dd67"
+    },
+    {
+      "id": "u42-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Someone sent a nut up. It is wrapped in newspaper.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "wrapped",
+          "note": "v37.16"
+        }
+      ],
+      "introduces": [
+        "v37.16",
+        "v37.16"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u42-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Unpack it over my hat. Do not throw away the paper.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "Unpack",
+          "note": "v37.15"
+        },
+        {
+          "text": "throw away",
+          "note": "v37.24"
+        }
+      ],
+      "introduces": [
+        "v37.15",
+        "v37.15",
+        "v37.24",
+        "v37.24"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-line-2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-42"
+    },
+    {
+      "id": "u42-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "A room with one corner missing. They used it to show us a way in.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "to show us a way in",
+          "note": "g26"
+        }
+      ],
+      "introduces": [
+        "g26",
+        "g26-q1d5ef4ef"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-line-3",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u42-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "That corner is a stairway. Be careful with the edge of the grate.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "Be careful with",
+          "note": "v37.28"
+        }
+      ],
+      "introduces": [
+        "v37.28",
+        "v37.28"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-42"
+    },
+    {
+      "id": "u42-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Can we switch the power off to unlock the side door?",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "unlock",
+          "note": "v37.18"
+        },
+        {
+          "text": "switch",
+          "note": "v37.19"
+        }
+      ],
+      "introduces": [
+        "v37.18",
+        "v37.18",
+        "v37.19",
+        "v37.19"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-line-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u42-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "No. Press it to stop the fan. Then put the cover back.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "Press",
+          "note": "v37.20"
+        },
+        {
+          "text": "put the cover back",
+          "note": "v37.26"
+        }
+      ],
+      "introduces": [
+        "v37.20",
+        "v37.20",
+        "v37.26",
+        "v37.26"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-expanded-main-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-42"
+    },
+    {
+      "id": "u42-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I can clean up the bits. Do we fill this box or empty it first?",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "fill",
+          "note": "v37.21"
+        },
+        {
+          "text": "empty",
+          "note": "v37.22"
+        },
+        {
+          "text": "clean up",
+          "note": "v37.23"
+        }
+      ],
+      "introduces": [
+        "v37.21",
+        "v37.21",
+        "v37.22",
+        "v37.22",
+        "v37.23",
+        "v37.23"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u42-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Empty it. We need space for the tools. Do not leave the light behind.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "leave the light behind",
+          "note": "v37.27"
+        }
+      ],
+      "introduces": [
+        "v37.27",
+        "v37.27"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-42"
+    },
+    {
+      "id": "u42-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I was looking for a name. This gives us a route.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "looking for",
+          "note": "v37.25"
+        }
+      ],
+      "introduces": [
+        "v37.25",
+        "v37.25"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u42-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Someone alive sent it. We can lock the top cover and go down.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "lock",
+          "note": "v37.17"
+        }
+      ],
+      "introduces": [
+        "v37.17",
+        "v37.17"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-42-main-v37-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-42"
+    },
+    {
+      "id": "practice-42-main-v37-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ it over my hat. Do not throw away the paper.",
+      "speakerId": "owen",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «распаковывать». Ищите подходящую форму.",
+      "support": {
+        "model": "Unpack it over my hat. Do not throw away the paper.",
+        "translation": "Разверни над моей кепкой. Бумагу не выбрасывай.",
+        "explanation": "Восстановите выражение «распаковывать» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v37.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «распаковывать» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "Unpack",
+          "target": "practice-42-main-v37-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "lock",
+          "target": "practice-42-main-v37-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-42"
+    },
+    {
+      "id": "practice-42-main-v37-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The parcel is on the table. Please ____ it now and put the paper in the bin.",
+      "speakerId": "owen",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.15"
+      ],
+      "caption": "Учебная ситуация. Посылка на столе; просьба вскрыть её и выбросить бумагу.",
+      "exercise": {
+        "skill": "v37.15",
+        "correct": "pick-f5f8a5c7f1b6",
+        "feedback": "После please нужен глагол в начальной форме; unpack значит «распаковывать», что подходит к посылке на столе.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-c4238dfb25ca",
+          "label": "lock",
+          "target": "practice-42-main-v37-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f5f8a5c7f1b6",
+          "label": "unpack",
+          "target": "practice-42-main-v37-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-360c615d4bc1",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-42",
+      "practice": {
+        "hint": "глагол означает «вскрыть упаковку»",
+        "solution": {
+          "text": "The parcel is on the table. Please unpack it now and put the paper in the bin.",
+          "translation": "Посылка на столе. Пожалуйста, распакуй её сейчас и положи бумагу в мусорное ведро.",
+          "explanation": "После please нужен глагол в начальной форме; unpack значит «распаковывать», что подходит к посылке на столе."
+        }
+      }
+    },
+    {
+      "id": "practice-42-main-v37-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Someone sent a nut up. It is ____ in newspaper.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «заворачивать; упаковывать в обёртку». Ищите подходящую форму.",
+      "support": {
+        "model": "Someone sent a nut up. It is wrapped in newspaper.",
+        "translation": "Кто-то прислал гайку наверх. Завёрнута в газету.",
+        "explanation": "Восстановите выражение «заворачивать; упаковывать в обёртку» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v37.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «заворачивать; упаковывать в обёртку» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "Unpack",
+          "target": "practice-42-main-v37-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "lock",
+          "target": "practice-42-main-v37-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-16-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-42-main-v37-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The gift is small and it is ____ in red paper.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.16"
+      ],
+      "caption": "Учебная ситуация. Маленький подарок в красной бумаге.",
+      "exercise": {
+        "skill": "v37.16",
+        "correct": "pick-d7fbcd0e34d2",
+        "feedback": "После is нужна форма причастия: wrapped означает «завёрнут», что естественно для подарка в бумаге.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1d8600464de3",
+          "label": "lock",
+          "target": "practice-42-main-v37-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-655adbedd892",
+          "label": "unpack",
+          "target": "practice-42-main-v37-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d7fbcd0e34d2",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "нужна форма со значением «завёрнут»",
+        "solution": {
+          "text": "The gift is small and it is wrapped in red paper.",
+          "translation": "Подарок маленький, и он завёрнут в красную бумагу.",
+          "explanation": "После is нужна форма причастия: wrapped означает «завёрнут», что естественно для подарка в бумаге."
+        }
+      }
+    },
+    {
+      "id": "practice-42-main-v37-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Before you go out, please ____ the front door.",
+      "speakerId": "owen",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.17"
+      ],
+      "caption": "Учебная ситуация. Просьба запереть входную дверь перед уходом.",
+      "exercise": {
+        "skill": "v37.17",
+        "correct": "pick-c495b6f0de70",
+        "feedback": "После please нужен глагол в начальной форме; lock the door — «запереть дверь».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-19de0d9544b3",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2557fed225b9",
+          "label": "unpack",
+          "target": "practice-42-main-v37-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c495b6f0de70",
+          "label": "lock",
+          "target": "practice-42-main-v37-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-42",
+      "practice": {
+        "hint": "глагол означает «запереть»",
+        "solution": {
+          "text": "Before you go out, please lock the front door.",
+          "translation": "Прежде чем выйти, пожалуйста, запри входную дверь.",
+          "explanation": "После please нужен глагол в начальной форме; lock the door — «запереть дверь»."
+        }
+      }
+    },
+    {
+      "id": "practice-42-main-v37-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My key is in my bag, so I can ____ the door now.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.18"
+      ],
+      "caption": "Учебная ситуация. Ключ в сумке, поэтому дверь можно открыть.",
+      "exercise": {
+        "skill": "v37.18",
+        "correct": "pick-0a1a8d020cdc",
+        "feedback": "После can нужен глагол в начальной форме; unlock значит «отпирать», и ключ делает это возможным.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-0a1a8d020cdc",
+          "label": "unlock",
+          "target": "practice-42-main-v37-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e9ba5abb64dc",
+          "label": "unpack",
+          "target": "practice-42-main-v37-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7d321638a761",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "глагол означает «отпереть»",
+        "solution": {
+          "text": "My key is in my bag, so I can unlock the door now.",
+          "translation": "Мой ключ в сумке, поэтому я могу отпереть дверь сейчас.",
+          "explanation": "После can нужен глагол в начальной форме; unlock значит «отпирать», и ключ делает это возможным."
+        }
+      }
+    },
+    {
+      "id": "practice-42-main-v37-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The room is dark. The ____ is next to the door, on the wall.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.19"
+      ],
+      "caption": "Учебная ситуация. Тёмная комната; на стене у двери есть приспособление для света.",
+      "exercise": {
+        "skill": "v37.19",
+        "correct": "pick-6eba41cbb84c",
+        "feedback": "Здесь нужно существительное: switch — «выключатель», который находится на стене у двери.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-785d0bf8f4ed",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e8a518aceb6f",
+          "label": "unpack",
+          "target": "practice-42-main-v37-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6eba41cbb84c",
+          "label": "switch",
+          "target": "practice-42-main-v37-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "существительное — приспособление для включения света",
+        "solution": {
+          "text": "The room is dark. The switch is next to the door, on the wall.",
+          "translation": "В комнате темно. Выключатель рядом с дверью, на стене.",
+          "explanation": "Здесь нужно существительное: switch — «выключатель», который находится на стене у двери."
+        }
+      }
+    },
+    {
+      "id": "practice-42-main-v37-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The button is red. ____ it to stop the machine.",
+      "speakerId": "owen",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.20"
+      ],
+      "caption": "Учебная ситуация. Красная кнопка; нужно остановить машину.",
+      "exercise": {
+        "skill": "v37.20",
+        "correct": "pick-dabb775c6fec",
+        "feedback": "В начале предложения нужен глагол в повелительной форме; press it — «нажми на неё».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-20cadf9bce87",
+          "label": "Unpack",
+          "target": "practice-42-main-v37-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a547e4cc556e",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-dabb775c6fec",
+          "label": "Press",
+          "target": "practice-42-main-v37-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-42",
+      "practice": {
+        "hint": "глагол означает «нажать»",
+        "solution": {
+          "text": "The button is red. Press it to stop the machine.",
+          "translation": "Кнопка красная. Нажми на неё, чтобы остановить машину.",
+          "explanation": "В начале предложения нужен глагол в повелительной форме; press it — «нажми на неё»."
+        }
+      }
+    },
+    {
+      "id": "practice-42-main-v37-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The bottle is empty. Please ____ it with water.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.21"
+      ],
+      "caption": "Учебная ситуация. Пустая бутылка; нужно налить в неё воду.",
+      "exercise": {
+        "skill": "v37.21",
+        "correct": "pick-b532ba5737c8",
+        "feedback": "После please нужен глагол в начальной форме; fill it with water — «наполни её водой».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-b532ba5737c8",
+          "label": "fill",
+          "target": "practice-42-main-v37-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-dd3e22b54e85",
+          "label": "unpack",
+          "target": "practice-42-main-v37-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-51cfb7fa4fe4",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "глагол означает «наполнить»",
+        "solution": {
+          "text": "The bottle is empty. Please fill it with water.",
+          "translation": "Бутылка пустая. Пожалуйста, наполни её водой.",
+          "explanation": "После please нужен глагол в начальной форме; fill it with water — «наполни её водой»."
+        }
+      }
+    },
+    {
+      "id": "practice-42-main-v37-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "There is no water in the glass. It is ____.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.22"
+      ],
+      "caption": "Учебная ситуация. В стакане нет воды.",
+      "exercise": {
+        "skill": "v37.22",
+        "correct": "pick-1a118ebbe7d3",
+        "feedback": "После is нужно прилагательное; empty — «пустой», что соответствует отсутствию воды.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-945d8d43c06a",
+          "label": "unpack",
+          "target": "practice-42-main-v37-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5058fb70cc1f",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1a118ebbe7d3",
+          "label": "empty",
+          "target": "practice-42-main-v37-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "прилагательное означает «пустой»",
+        "solution": {
+          "text": "There is no water in the glass. It is empty.",
+          "translation": "В стакане нет воды. Он пустой.",
+          "explanation": "После is нужно прилагательное; empty — «пустой», что соответствует отсутствию воды."
+        }
+      }
+    },
+    {
+      "id": "practice-42-main-v37-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The table is full of bits of paper. Please ____ before lunch.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.23"
+      ],
+      "caption": "Учебная ситуация. Стол в мастерской завален мелкими обрезками.",
+      "exercise": {
+        "skill": "v37.23",
+        "correct": "pick-8f63cb773656",
+        "feedback": "После please нужен глагол в начальной форме; clean up здесь значит «убрать, очистить» и подходит к обрезкам бумаги на столе.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8f63cb773656",
+          "label": "clean up",
+          "target": "practice-42-main-v37-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-901bfe0d3446",
+          "label": "unpack",
+          "target": "practice-42-main-v37-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9bfe844bcde5",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "фразовый глагол со значением «привести в порядок, убрать»",
+        "solution": {
+          "text": "The table is full of bits of paper. Please clean up before lunch.",
+          "translation": "Стол полон обрезков бумаги. Пожалуйста, убери до обеда.",
+          "explanation": "После please нужен глагол в начальной форме; clean up здесь значит «убрать, очистить» и подходит к обрезкам бумаги на столе."
+        }
+      }
+    },
+    {
+      "id": "practice-42-main-v37-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Please ____ this old box.",
+      "speakerId": "owen",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.24"
+      ],
+      "caption": "Учебная ситуация. Учебная просьба избавиться от ненужной пустой упаковки.",
+      "exercise": {
+        "skill": "v37.24",
+        "correct": "pick-0ba6d3bc684f",
+        "feedback": "Throw away — выбросить. Полное дополнение this old box может стоять после away; с местоимением порядок был бы throw it away. Unpack — распаковать, keep — оставить.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-520aea2f453c",
+          "label": "keep",
+          "target": "practice-42-main-v37-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c2f2a28ac64c",
+          "label": "unpack",
+          "target": "practice-42-main-v37-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0ba6d3bc684f",
+          "label": "throw away",
+          "target": "practice-42-main-v37-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-42",
+      "practice": {
+        "hint": "Сравните отправку вещи в мусор с распаковкой и хранением.",
+        "solution": {
+          "text": "Please throw away this old box.",
+          "translation": "Пожалуйста, выброси эту старую коробку.",
+          "explanation": "Throw away — выбросить. Полное дополнение this old box может стоять после away; с местоимением порядок был бы throw it away. Unpack — распаковать, keep — оставить."
+        }
+      }
+    },
+    {
+      "id": "practice-42-main-v37-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The box is open now. Please ____ on the shelf.",
+      "speakerId": "owen",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.26"
+      ],
+      "caption": "Учебная ситуация. Коробка открыта; крышку нужно вернуть на полку.",
+      "exercise": {
+        "skill": "v37.26",
+        "correct": "pick-7a6f2a2f1122",
+        "feedback": "После please нужна конструкция с глаголом; put the cover back значит «положи крышку обратно».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f2c53e83e9a3",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7a6f2a2f1122",
+          "label": "put the cover back",
+          "target": "practice-42-main-v37-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-486014d36805",
+          "label": "unpack",
+          "target": "practice-42-main-v37-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-42",
+      "practice": {
+        "hint": "нужно вернуть крышку на место",
+        "solution": {
+          "text": "The box is open now. Please put the cover back on the shelf.",
+          "translation": "Коробка теперь открыта. Пожалуйста, положи крышку обратно на полку.",
+          "explanation": "После please нужна конструкция с глаголом; put the cover back значит «положи крышку обратно»."
+        }
+      }
+    },
+    {
+      "id": "practice-42-main-v37-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We are going out of the workshop now. Do not ____ there.",
+      "speakerId": "owen",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.27"
+      ],
+      "caption": "Учебная ситуация. В мастерской заканчивают работу и уходят.",
+      "exercise": {
+        "skill": "v37.27",
+        "correct": "pick-a4e23ce135f8",
+        "feedback": "После do not нужен глагол в начальной форме; leave the light behind значит «оставить лампу при уходе», что подходит к ситуации выхода из мастерской.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-152629391d8f",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a4e23ce135f8",
+          "label": "leave the light behind",
+          "target": "practice-42-main-v37-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f4de89fb5691",
+          "label": "unpack",
+          "target": "practice-42-main-v37-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-42",
+      "practice": {
+        "hint": "фразовый глагол о том, что вещь осталась при уходе",
+        "solution": {
+          "text": "We are going out of the workshop now. Do not leave the light behind there.",
+          "translation": "Мы сейчас выходим из мастерской. Не оставляй лампу там.",
+          "explanation": "После do not нужен глагол в начальной форме; leave the light behind значит «оставить лампу при уходе», что подходит к ситуации выхода из мастерской."
+        }
+      }
+    },
+    {
+      "id": "practice-42-main-v37-28-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The glass is very thin. ____ it when you wash it.",
+      "speakerId": "owen",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.28"
+      ],
+      "caption": "Учебная ситуация. Тонкий стакан; предупреждение при мытье.",
+      "exercise": {
+        "skill": "v37.28",
+        "correct": "pick-b3b80378ba1e",
+        "feedback": "В начале предложения нужна повелительная форма; be careful with it — «будь осторожен с ним».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.28"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-976c5aeb5b22",
+          "label": "wrapped",
+          "target": "practice-42-main-v37-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b3b80378ba1e",
+          "label": "Be careful with",
+          "target": "practice-42-main-g26-q1d5ef4ef-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9e52df504684",
+          "label": "Unpack",
+          "target": "practice-42-main-v37-28-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-42",
+      "practice": {
+        "hint": "нужно предупредить об осторожности",
+        "solution": {
+          "text": "The glass is very thin. Be careful with it when you wash it.",
+          "translation": "Стакан очень тонкий. Будь осторожен с ним, когда моешь его.",
+          "explanation": "В начале предложения нужна повелительная форма; be careful with it — «будь осторожен с ним»."
+        }
+      }
+    },
+    {
+      "id": "practice-42-main-g26-q1d5ef4ef-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "They drew the room ____ us a way in.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g26-q1d5ef4ef"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "A room with one corner missing. They used it to show us a way in.",
+        "translation": "Комната без одного угла. Ею показали нам путь внутрь.",
+        "explanation": "Цель действия выражается to + основная форма: drew it to show us. Не ставим после to прошедшую форму showed."
+      },
+      "exercise": {
+        "skill": "g26-q1d5ef4ef",
+        "correct": "option-0",
+        "feedback": "Цель действия выражается to + основная форма: drew it to show us. Не ставим после to прошедшую форму showed.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "to showed",
+          "target": "practice-42-main-g26-q1d5ef4ef-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "to show",
+          "target": "practice-42-main-g26-q1d5ef4ef-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "for show",
+          "target": "practice-42-main-g26-q1d5ef4ef-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-42-main-g26-q1d5ef4ef-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The map is on the board. We use it ____ the children the way to the gate.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g26-q1d5ef4ef"
+      ],
+      "caption": "Учебная ситуация. Учебное задание о цели использования карты на доске.",
+      "exercise": {
+        "skill": "g26-q1d5ef4ef",
+        "correct": "pick-65e3cea98c60",
+        "feedback": "После use it нужна конструкция цели to + начальная форма глагола: to show — «чтобы показать». for show и to showed здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g26-q1d5ef4ef"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-33bf2a7e8cff",
+          "label": "for show",
+          "target": "practice-42-main-g26-q1d5ef4ef-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4019e9789ece",
+          "label": "to showed",
+          "target": "practice-42-main-g26-q1d5ef4ef-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-65e3cea98c60",
+          "label": "to show",
+          "target": "u42-decision",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "конструкция цели: частица и начальная форма глагола",
+        "solution": {
+          "text": "The map is on the board. We use it to show the children the way to the gate.",
+          "translation": "Карта на доске. Мы используем её, чтобы показать детям дорогу к воротам.",
+          "explanation": "После use it нужна конструкция цели to + начальная форма глагола: to show — «чтобы показать». for show и to showed здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Оуэн считает сообщение признаком живого собеседника, но не устанавливает личность по имени.",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v37.15",
+        "kind": "word",
+        "title": "unpack",
+        "meaning": "распаковывать"
+      },
+      {
+        "key": "v37.16",
+        "kind": "word",
+        "title": "wrap",
+        "meaning": "заворачивать; упаковывать в обёртку"
+      },
+      {
+        "key": "v37.17",
+        "kind": "word",
+        "title": "lock",
+        "meaning": "запирать; замок"
+      },
+      {
+        "key": "v37.18",
+        "kind": "word",
+        "title": "unlock",
+        "meaning": "отпирать"
+      },
+      {
+        "key": "v37.19",
+        "kind": "word",
+        "title": "switch",
+        "meaning": "выключатель; переключать"
+      },
+      {
+        "key": "v37.20",
+        "kind": "word",
+        "title": "press",
+        "meaning": "нажимать"
+      },
+      {
+        "key": "v37.21",
+        "kind": "word",
+        "title": "fill",
+        "meaning": "наполнять"
+      },
+      {
+        "key": "v37.22",
+        "kind": "word",
+        "title": "empty",
+        "meaning": "пустой; опустошать"
+      },
+      {
+        "key": "v37.23",
+        "kind": "word",
+        "title": "clean up",
+        "meaning": "убирать; очищать"
+      },
+      {
+        "key": "v37.24",
+        "kind": "word",
+        "title": "throw away",
+        "meaning": "выбрасывать"
+      },
+      {
+        "key": "v37.25",
+        "kind": "word",
+        "title": "look for",
+        "meaning": "искать что-либо"
+      },
+      {
+        "key": "v37.26",
+        "kind": "word",
+        "title": "put something back",
+        "meaning": "вернуть вещь на прежнее место"
+      },
+      {
+        "key": "v37.27",
+        "kind": "word",
+        "title": "leave something behind",
+        "meaning": "забыть вещь при уходе"
+      },
+      {
+        "key": "v37.28",
+        "kind": "word",
+        "title": "be careful with...",
+        "meaning": "быть осторожным с..."
+      },
+      {
+        "key": "g26",
+        "kind": "grammar",
+        "title": "Инфинитив цели — to + глагол",
+        "meaning": "To + начальная форма может отвечать на вопрос «зачем?». Эта короткая конструкция объясняет цель действия: I came to listen — я пришёл, чтобы послушать.",
+        "example": "A room with one corner missing. They used it to show us a way in."
+      },
+      {
+        "key": "g26-q1d5ef4ef",
+        "kind": "grammar",
+        "title": "Инфинитив цели — to + глагол",
+        "meaning": "To + начальная форма может отвечать на вопрос «зачем?». Эта короткая конструкция объясняет цель действия: I came to listen — я пришёл, чтобы послушать.",
+        "example": "A room with one corner missing. They used it to show us a way in."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e42d.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e42d.a",
+      "story.route-f"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v37.15",
+        "prompt": "____ it over my hat. Do not throw away the paper.",
+        "answer": "Unpack",
+        "wrong": [
+          "wrapped",
+          "lock"
+        ],
+        "feedback": "Восстановите выражение «распаковывать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.16",
+        "prompt": "Someone sent a nut up. It is ____ in newspaper.",
+        "answer": "wrapped",
+        "wrong": [
+          "Unpack",
+          "lock"
+        ],
+        "feedback": "Восстановите выражение «заворачивать; упаковывать в обёртку» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.17",
+        "prompt": "Someone alive sent it. We can ____ the top cover and go down.",
+        "answer": "lock",
+        "wrong": [
+          "Unpack",
+          "wrapped"
+        ],
+        "feedback": "Восстановите выражение «запирать; замок» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.18",
+        "prompt": "Can we switch the power off to ____ the side door?",
+        "answer": "unlock",
+        "wrong": [
+          "Unpack",
+          "wrapped"
+        ],
+        "feedback": "Восстановите выражение «отпирать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.19",
+        "prompt": "Can we ____ the power off to unlock the side door?",
+        "answer": "switch",
+        "wrong": [
+          "Unpack",
+          "wrapped"
+        ],
+        "feedback": "Восстановите выражение «выключатель; переключать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.20",
+        "prompt": "No. ____ it to stop the fan. Then put the cover back.",
+        "answer": "Press",
+        "wrong": [
+          "Unpack",
+          "wrapped"
+        ],
+        "feedback": "Восстановите выражение «нажимать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.21",
+        "prompt": "I can clean up the bits. Do we ____ this box or empty it first?",
+        "answer": "fill",
+        "wrong": [
+          "Unpack",
+          "wrapped"
+        ],
+        "feedback": "Восстановите выражение «наполнять» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.22",
+        "prompt": "I can clean up the bits. Do we fill this box or ____ it first?",
+        "answer": "empty",
+        "wrong": [
+          "Unpack",
+          "wrapped"
+        ],
+        "feedback": "Восстановите выражение «пустой; опустошать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.23",
+        "prompt": "I can ____ the bits. Do we fill this box or empty it first?",
+        "answer": "clean up",
+        "wrong": [
+          "Unpack",
+          "wrapped"
+        ],
+        "feedback": "Восстановите выражение «убирать; очищать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.24",
+        "prompt": "Unpack it over my hat. Do not ____ the paper.",
+        "answer": "throw away",
+        "wrong": [
+          "Unpack",
+          "wrapped"
+        ],
+        "feedback": "Восстановите выражение «выбрасывать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.25",
+        "prompt": "I was ____ a name. This gives us a route.",
+        "answer": "looking for",
+        "wrong": [
+          "Unpack",
+          "wrapped"
+        ],
+        "feedback": "Восстановите выражение «искать что-либо» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.26",
+        "prompt": "No. Press it to stop the fan. Then ____.",
+        "answer": "put the cover back",
+        "wrong": [
+          "Unpack",
+          "wrapped"
+        ],
+        "feedback": "Восстановите выражение «вернуть вещь на прежнее место» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.27",
+        "prompt": "Empty it. We need space for the tools. Do not ____.",
+        "answer": "leave the light behind",
+        "wrong": [
+          "Unpack",
+          "wrapped"
+        ],
+        "feedback": "Восстановите выражение «забыть вещь при уходе» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.28",
+        "prompt": "That corner is a stairway. ____ the edge of the grate.",
+        "answer": "Be careful with",
+        "wrong": [
+          "Unpack",
+          "wrapped"
+        ],
+        "feedback": "Восстановите выражение «быть осторожным с...» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g26-q1d5ef4ef",
+        "prompt": "They drew the room ____ us a way in.",
+        "answer": "to show",
+        "wrong": [
+          "for show",
+          "to showed"
+        ],
+        "feedback": "Цель действия выражается to + основная форма: drew it to show us. Не ставим после to прошедшую форму showed.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r42-rain",
+    "contact": "owen",
+    "contactRole": "Депо",
+    "phoneContext": "Оуэн считает сообщение признаком живого собеседника, но не устанавливает личность по имени.",
+    "openings": [
+      "The paper shows a stairway. Bring it with us; do not leave the light behind.",
+      "The paper shows a stairway. Bring it with us; do not leave the light behind."
+    ],
+    "reply": "Good. Stay where I can see you.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 42 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g26",
+        "title": "Инфинитив цели — to + глагол",
+        "overview": "To + начальная форма может отвечать на вопрос «зачем?». Эта короткая конструкция объясняет цель действия: I came to listen — я пришёл, чтобы послушать.",
+        "sections": [
+          {
+            "title": "Цель действия",
+            "paragraphs": [
+              "После основного действия добавь to + V1. В простых сценах подразумевается тот же исполнитель: I came to listen — пришёл я и слушать собираюсь тоже я.",
+              "Более полная форма in order to означает ту же цель и звучит формальнее. Для A2 достаточно уверенно строить короткую форму to read, to help, to check."
+            ],
+            "table": {
+              "headers": [
+                "Часть",
+                "Роль",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Основное действие",
+                  "Что сделал или что нужно",
+                  "I need the lamp"
+                ],
+                [
+                  "Цель",
+                  "Зачем",
+                  "to read the small word."
+                ],
+                [
+                  "Готовое предложение",
+                  "Действие + цель",
+                  "I need the lamp to read the small word."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Цель, причина и назначение",
+            "paragraphs": [
+              "To + V1 сообщает намерение. Because + подлежащее + глагол сообщает причину: I came because Mae called. Эти ответы могут быть связаны, но не взаимозаменяемы.",
+              "For + существительное описывает назначение: a lamp for the desk, a ticket for the bus. For + V-ing может описывать применение предмета: a tool for cutting wire. Для цели собственного действия выбирай I came to check, а не I came for check."
+            ],
+            "examples": [
+              {
+                "en": "I brought a lamp to read the report.",
+                "ru": "Я принёс лампу, чтобы прочитать отчёт."
+              },
+              {
+                "en": "I came because Mae asked me.",
+                "ru": "Я пришёл, потому что Мэй попросила меня."
+              },
+              {
+                "en": "We went outside to check the light.",
+                "ru": "Мы вышли на улицу, чтобы проверить свет."
+              }
+            ]
+          },
+          {
+            "title": "Отрицательная цель и другой исполнитель",
+            "paragraphs": [
+              "In order not to + V1 удобно выражает отрицательную цель: I spoke quietly in order not to wake him — я говорил тихо, чтобы не разбудить его. Не ставь don’t после to.",
+              "Если цель должна выполняться другим человеком, короткая конструкция может быть двусмысленна. На этом уровне лучше сказать прямо: I brought a lamp. You can read now. Сложные придаточные цели не обязательны для прохождения."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "I came for listen.",
+            "right": "I came to listen.",
+            "explanation": "Для цели действия нужен to + V1."
+          },
+          {
+            "wrong": "I need the lamp to reading.",
+            "right": "I need the lamp to read.",
+            "explanation": "После инфинитивного to начальная форма."
+          },
+          {
+            "wrong": "I came because to help.",
+            "right": "I came to help.",
+            "explanation": "Because вводит полное предложение о причине, а to — цель."
+          }
+        ],
+        "recap": [
+          "Отвечает ли фрагмент на «зачем»?",
+          "После to стоит V1?",
+          "Если это причина, используй because и полное предложение."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-040-phone",
+      "version": "1.0.0",
+      "goal": "Оуэн считает сообщение признаком живого собеседника, но не устанавливает личность по имени.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I have both. We can check the corner on the way down.",
+              "translation": "Оба предмета со мной. Можем проверить угол по пути вниз.",
+              "response": [
+                {
+                  "text": "Good. Stay where I can see you.",
+                  "translation": "Хорошо. Держись там, где я тебя вижу."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "The paper shows a stairway. Bring it with us; do not leave the light behind.",
+        "translation": "На бумаге лестница. Возьми её с нами; не забудь фонарь."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "На бумаге лестница. Возьми её с нами; не забудь фонарь.",
+        "На бумаге лестница. Возьми её с нами; не забудь фонарь."
+      ],
+      "replies": [
+        {
+          "text": "I have both. We can check the corner on the way down.",
+          "translation": "Оба предмета со мной. Можем проверить угол по пути вниз."
+        }
+      ],
+      "patterns": [
+        "I have both. We can check the corner on the way down.",
+        "Someone sent a nut up. It is wrapped in newspaper.",
+        "Unpack it over my hat. Do not throw away the paper.",
+        "A room with one corner missing. They used it to show us a way in.",
+        "That corner is a stairway. Be careful with the edge of the grate.",
+        "Can we switch the power off to unlock the side door?",
+        "No. Press it to stop the fan. Then put the cover back.",
+        "I can clean up the bits. Do we fill this box or empty it first?",
+        "Empty it. We need space for the tools. Do not leave the light behind.",
+        "I was looking for a name. This gives us a route.",
+        "Someone alive sent it. We can lock the top cover and go down."
+      ]
+    }
+  }
+}

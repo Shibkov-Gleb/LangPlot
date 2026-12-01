@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.b1.es-b1-097",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "B1",
+    "title": "Повторение: «Бронирование не совпало»",
+    "status": "draft",
+    "description": "Последняя казна · урок 97"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "person-c0b744cf1",
+      "name": "Сотрудник",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "treasury",
+      "path": "assets/spanish/treasury.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-748541ff46df2efd3dd3cc15",
+      "path": "assets/voices/es-b1/748541ff46df2efd3dd3cc15.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-bf2032e8960f9aa988978b36",
+      "path": "assets/voices/es-b1/bf2032e8960f9aa988978b36.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9baa39d10bff8fb408e080a6",
+      "path": "assets/voices/es-b1/9baa39d10bff8fb408e080a6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-6ecbce87f3c62606f5a61397",
+      "path": "assets/voices/es-b1/6ecbce87f3c62606f5a61397.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7d25b918a9db52b34c840dd9",
+      "path": "assets/voices/es-b1/7d25b918a9db52b34c840dd9.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-159ac5b34a4748883d865cd9",
+      "path": "assets/voices/es-b1/159ac5b34a4748883d865cd9.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4ed0cb98429646127bded6a8",
+      "path": "assets/voices/es-b1/4ed0cb98429646127bded6a8.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d176ff08c7f83c052a091c0a",
+      "path": "assets/voices/es-b1/d176ff08c7f83c052a091c0a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-fa68c7493b6ef9aa07d70b60",
+      "path": "assets/voices/es-b1/fa68c7493b6ef9aa07d70b60.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-75bff92a11424ed317f259ad",
+      "path": "assets/voices/es-b1/75bff92a11424ed317f259ad.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-91ba0760abe93eb8742ea7d9",
+      "path": "assets/voices/es-b1/91ba0760abe93eb8742ea7d9.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.b1.g40",
+      "description": "Связный рассказ называет участника до местоимения, разделяет факт и мнение и подходит адресату. В споре: entiendo lo que dices, pero…; уточнение: ¿quieres decir que…?; исправление: mejor dicho…; итог: en resumen…. Не выдавайте эти формулы за доказательство. Формальное письмо сохраняет usted, личная беседа — согласованное tú."
+    },
+    {
+      "id": "es.b1.v24.20",
+      "description": "продлевать пребывание"
+    },
+    {
+      "id": "es.b1.v24.21",
+      "description": "возвращать деньги"
+    },
+    {
+      "id": "es.b1.v24.22",
+      "description": "не соответствовать"
+    },
+    {
+      "id": "es.b1.v24.23",
+      "description": "заявлять претензию"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Никита перечитывает короткие записи без фотографий. Некоторые детали вспоминаются слишком уверенно. Изображения открываются только после первого ответа: догадку легче заметить, когда она уже названа. Материалы этой сверки: «Бронирование не совпало» и «Жалоба о реальной вещи». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-96",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-96",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-96",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-96",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero comprobarla también.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Acepto la otra sala con ese horario.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Preferiría una habitación donde podamos hablar sin ruido.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-748541ff46df2efd3dd3cc15"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Claro.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-c0b744cf1",
+      "voiceId": "voice-bf2032e8960f9aa988978b36"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entiendo que hay dificultades, pero necesitamos una conexión estable aquí.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-9baa39d10bff8fb408e080a6"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La acabamos de comprobar.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-c0b744cf1",
+      "voiceId": "voice-6ecbce87f3c62606f5a61397"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Habitación / Ruido / Alternativa / Problema concreto / Solución comprobada",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-7d25b918a9db52b34c840dd9",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "ampliar la estancia",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "ampliar la estancia",
+          "note": "es.b1.v24.20"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-159ac5b34a4748883d865cd9",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «продлевать пребывание»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "el alojamiento turístico",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "la casa rural",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "ampliar la estancia",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v24.20"
+      ],
+      "exercise": {
+        "skill": "es.b1.v24.20",
+        "correct": "word-task-0-correct",
+        "feedback": "ampliar la estancia — продлевать пребывание. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "reembolsar",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "reembolsar",
+          "note": "es.b1.v24.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-4ed0cb98429646127bded6a8",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «возвращать деньги»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "el alojamiento turístico",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "la casa rural",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "reembolsar",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v24.21"
+      ],
+      "exercise": {
+        "skill": "es.b1.v24.21",
+        "correct": "word-task-1-correct",
+        "feedback": "reembolsar — возвращать деньги. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "no corresponder a",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "no corresponder a",
+          "note": "es.b1.v24.22"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-d176ff08c7f83c052a091c0a",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «не соответствовать»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "el alojamiento turístico",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "la casa rural",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "no corresponder a",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v24.22"
+      ],
+      "exercise": {
+        "skill": "es.b1.v24.22",
+        "correct": "word-task-2-correct",
+        "feedback": "no corresponder a — не соответствовать. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "reclamar",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "reclamar",
+          "note": "es.b1.v24.23"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-fa68c7493b6ef9aa07d70b60",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «заявлять претензию»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "el alojamiento turístico",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "la casa rural",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "reclamar",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v24.23"
+      ],
+      "exercise": {
+        "skill": "es.b1.v24.23",
+        "correct": "word-task-3-correct",
+        "feedback": "reclamar — заявлять претензию. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Уточнить смысл",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Уточнить смысл",
+          "note": "es.b1.g40"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "¿Quieres decir la puerta abierta qué?",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "¿Dices quieres puerta?",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "¿Quieres decir que la puerta está abierta?",
+          "target": "model-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.b1.g40"
+      ],
+      "exercise": {
+        "skill": "es.b1.g40",
+        "correct": "grammar-correct",
+        "feedback": "¿Quieres decir que la puerta está abierta?. Формула уточняет сказанное; собеседник должен подтвердить или исправить вашу версию.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entiendo lo que dices, pero falta una prueba.",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Entiendo lo que dices, pero falta una prueba.",
+          "note": "es.b1.g40"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-75bff92a11424ed317f259ad",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mejor dicho, conocemos el resultado, no todo el proceso.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-91ba0760abe93eb8742ea7d9",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Какой критерий важен Никите? Затем: Что делает жалобу конструктивной?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Условия для спокойного разговора и согласованного журнала, не красивый вид. Затем: Точное описание сбоя и проверяемый результат вместо общего обвинения.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Prefiero comprobar primero el documento.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.b1.choice-97": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "decision-1",
+          "label": "Prefiero escuchar antes de leer la transcripción.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.b1.choice-97": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.b1.g40",
+        "kind": "grammar",
+        "title": "Референция, регистр и стратегии связной речи",
+        "meaning": "Связный рассказ называет участника до местоимения, разделяет факт и мнение и подходит адресату. В споре: entiendo lo que dices, pero…; уточнение: ¿quieres decir que…?; исправление: mejor dicho…; итог: en resumen…. Не выдавайте эти формулы за доказательство. Формальное письмо сохраняет usted, личная беседа — согласованное tú.",
+        "example": "Entiendo lo que dices, pero falta una prueba."
+      },
+      {
+        "key": "es.b1.v24.20",
+        "kind": "word",
+        "title": "ampliar la estancia",
+        "meaning": "продлевать пребывание"
+      },
+      {
+        "key": "es.b1.v24.21",
+        "kind": "word",
+        "title": "reembolsar",
+        "meaning": "возвращать деньги"
+      },
+      {
+        "key": "es.b1.v24.22",
+        "kind": "word",
+        "title": "no corresponder a",
+        "meaning": "не соответствовать"
+      },
+      {
+        "key": "es.b1.v24.23",
+        "kind": "word",
+        "title": "reclamar",
+        "meaning": "заявлять претензию"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.b1.choice-97",
+    "openings": [
+      "¿Qué está confirmado y qué falta comprobar?",
+      "¿Qué está confirmado y qué falta comprobar?"
+    ],
+    "contact": "person-c0b744cf1",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Бронирование не совпало». Запись: Habitación / Ruido / Alternativa / Problema concreto / Solución comprobada. Подтверждённый ответ: Условия для спокойного разговора и согласованного журнала, не красивый вид. Затем: Точное описание сбоя и проверяемый результат вместо общего обвинения.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "De acuerdo. Revisemos lo que está confirmado.",
+    "carryFlags": [
+      "es.b1.choice-1",
+      "es.b1.choice-2",
+      "es.b1.choice-3",
+      "es.b1.choice-4",
+      "es.b1.choice-5",
+      "es.b1.choice-6",
+      "es.b1.choice-7",
+      "es.b1.choice-8",
+      "es.b1.choice-9",
+      "es.b1.choice-10",
+      "es.b1.choice-11",
+      "es.b1.choice-12",
+      "es.b1.choice-13",
+      "es.b1.choice-14",
+      "es.b1.choice-15",
+      "es.b1.choice-16",
+      "es.b1.choice-17",
+      "es.b1.choice-18",
+      "es.b1.choice-19",
+      "es.b1.choice-20",
+      "es.b1.choice-21",
+      "es.b1.choice-22",
+      "es.b1.choice-23",
+      "es.b1.choice-24",
+      "es.b1.choice-25",
+      "es.b1.choice-26",
+      "es.b1.choice-27",
+      "es.b1.choice-28",
+      "es.b1.choice-29",
+      "es.b1.choice-30",
+      "es.b1.choice-31",
+      "es.b1.choice-32",
+      "es.b1.choice-33",
+      "es.b1.choice-34",
+      "es.b1.choice-35",
+      "es.b1.choice-36",
+      "es.b1.choice-37",
+      "es.b1.choice-38",
+      "es.b1.choice-39",
+      "es.b1.choice-40",
+      "es.b1.choice-41",
+      "es.b1.choice-42",
+      "es.b1.choice-43",
+      "es.b1.choice-44",
+      "es.b1.choice-45",
+      "es.b1.choice-46",
+      "es.b1.choice-47",
+      "es.b1.choice-48",
+      "es.b1.choice-49",
+      "es.b1.choice-50",
+      "es.b1.choice-51",
+      "es.b1.choice-52",
+      "es.b1.choice-53",
+      "es.b1.choice-54",
+      "es.b1.choice-55",
+      "es.b1.choice-56",
+      "es.b1.choice-57",
+      "es.b1.choice-58",
+      "es.b1.choice-59",
+      "es.b1.choice-60",
+      "es.b1.choice-61",
+      "es.b1.choice-62",
+      "es.b1.choice-63",
+      "es.b1.choice-64",
+      "es.b1.choice-65",
+      "es.b1.choice-66",
+      "es.b1.choice-67",
+      "es.b1.choice-68",
+      "es.b1.choice-69",
+      "es.b1.choice-70",
+      "es.b1.choice-71",
+      "es.b1.choice-72",
+      "es.b1.choice-73",
+      "es.b1.choice-74",
+      "es.b1.choice-75",
+      "es.b1.choice-76",
+      "es.b1.choice-77",
+      "es.b1.choice-78",
+      "es.b1.choice-79",
+      "es.b1.choice-80",
+      "es.b1.choice-81",
+      "es.b1.choice-82",
+      "es.b1.choice-83",
+      "es.b1.choice-84",
+      "es.b1.choice-85",
+      "es.b1.choice-86",
+      "es.b1.choice-87",
+      "es.b1.choice-88",
+      "es.b1.choice-89",
+      "es.b1.choice-90",
+      "es.b1.choice-91",
+      "es.b1.choice-92",
+      "es.b1.choice-93",
+      "es.b1.choice-94",
+      "es.b1.choice-95",
+      "es.b1.choice-96",
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Лима · горы",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 97 завершён"
+    }
+  }
+}

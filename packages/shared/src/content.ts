@@ -1,6 +1,10 @@
+// V8 compatibility: existing editions retain their original behavior.
 import { z } from 'zod';
 import { Language, Level, type ValidationReport } from './contracts';
 import { LessonNote, LessonPhase, Mark, SceneLayout } from './lesson-view';
+import { GrammarGuide } from './study-guide';
+import { validateLearningSequence } from './learning-sequence';
+import {PhoneFlow} from './phone-flow';
 const id = z
   .string()
   .regex(/^[a-z][a-z0-9._-]{0,79}$/, 'Используйте a–z, цифры, точку, дефис или подчёркивание.');
@@ -15,6 +19,10 @@ export const ResourcePath = z
     'Недопустимый путь ресурса.',
   );
 const condition = z.object({ flag: id, equals: z.boolean() }).strict();
+export const PracticeHelp = z.object({
+  hint: z.string().min(1).max(600),
+  solution: z.object({ text: z.string().min(1).max(1000), translation: z.string().min(1).max(1000), explanation: z.string().min(1).max(1500) }).strict(),
+}).strict();
 export const ContentPackageV1 = z
   .object({
     schemaVersion: z.literal(1),
@@ -88,6 +96,7 @@ const lessonScene = ContentPackageV1.shape.scenes.element.extend({
   marks: z.array(Mark).max(100).default([]),
   portraitId: id.optional(),
   cueId: id.optional(),
+  voiceId: id.optional(),
   dimLights: z.boolean().optional(),
   artifact: z.enum(['ticket', 'poster']).optional(),
   exercise: z
@@ -167,6 +176,7 @@ export const ContentPackageV4 = ContentPackageV3.extend({
             wrong: z.tuple([z.string().max(300), z.string().max(300)]),
             feedback: z.string().max(550),
             caption: z.string().max(600),
+            practice: PracticeHelp.optional(),
           })
           .strict(),
       )
@@ -189,10 +199,57 @@ export const ContentPackageV4 = ContentPackageV3.extend({
   }),
 });
 export type ContentPackageV4 = z.infer<typeof ContentPackageV4>;
+const historicalPhone=z.object({label:z.string().min(1),ownerName:z.string().min(1),messages:z.array(z.object({from:z.enum(['contact','player']),text:z.string().min(1),translation:z.string().min(1).optional()}).strict()).min(1).max(20)}).strict();
+export const ContentPackageV5=ContentPackageV4.extend({
+ schemaVersion:z.literal(5),
+ lesson:ContentPackageV4.shape.lesson.extend({
+  phoneMode:z.enum(['live','history']).default('live'),
+  phoneHistory:historicalPhone.optional(),
+  phoneVariants:ContentPackageV4.shape.lesson.shape.phoneVariants.removeDefault().element.extend({mode:z.enum(['live','history']).optional(),history:historicalPhone.optional()}).array().default([]),
+ }),
+});
+export type ContentPackageV5=z.infer<typeof ContentPackageV5>;
+export const ContentPackageV6 = ContentPackageV5.extend({
+  schemaVersion: z.literal(6),
+  scenes: z.array(lessonScene.extend({
+    introduces: z.array(id).default([]),
+    learningOnly: z.boolean().default(false),
+    choices: lessonScene.shape.choices.element.extend({ translation: z.string().max(500).optional() }).array().max(20),
+    support: z.object({ model: z.string().min(1), translation: z.string().min(1), explanation: z.string().min(1) }).strict().optional(),
+    exercise: lessonScene.shape.exercise.unwrap().extend({
+      mode: z.enum(['supported', 'recall']).default('recall'),
+      requires: z.array(id).default([]),
+    }).optional(),
+  })).max(1000),
+  lesson: ContentPackageV5.shape.lesson.extend({
+    assumedSkills: z.array(id).default([]),
+    grammarGuides: z.array(GrammarGuide).default([]),
+    phoneSupport: z.object({
+      mode: z.enum(['guided', 'free']),
+      openingTranslation: z.tuple([z.string(), z.string()]),
+      replies: z.array(z.object({ text: z.string().min(1), translation: z.string().min(1) }).strict()).max(6),
+      patterns: z.array(z.string()).max(20),
+    }).strict().optional(),
+  }),
+});
+export type ContentPackageV6 = z.infer<typeof ContentPackageV6>;
+export const ContentPackageV7=ContentPackageV6.extend({schemaVersion:z.literal(7),
+ scenes:z.array(ContentPackageV6.shape.scenes.element.extend({settingVariants:ContentPackageV4.shape.lesson.shape.settingVariants.optional(),location:z.string().optional(),time:z.string().optional(),practice:PracticeHelp.optional()})).max(1000),
+ lesson:ContentPackageV6.shape.lesson.extend({phoneFlow:PhoneFlow.optional(),phoneOpeningTranslations:z.array(z.object({text:z.string().min(1),translation:z.string().min(1)}).strict()).max(30).optional(),interaction:z.enum(['last-row']).optional()})});
+export type ContentPackageV7=z.infer<typeof ContentPackageV7>;
+export const ContentPackageV8=ContentPackageV7.extend({
+ schemaVersion:z.literal(8),
+ scenes:z.array(ContentPackageV7.shape.scenes.element.extend({practice:PracticeHelp.optional()})).max(1000),
+});
+export type ContentPackageV8=z.infer<typeof ContentPackageV8>;
 export const PlayablePackage = z.discriminatedUnion('schemaVersion', [
   ContentPackageV2,
   ContentPackageV3,
   ContentPackageV4,
+  ContentPackageV5,
+  ContentPackageV6,
+  ContentPackageV7,
+  ContentPackageV8,
 ]);
 export type PlayablePackage = z.infer<typeof PlayablePackage>;
 export const ContentPackage = z.discriminatedUnion('schemaVersion', [
@@ -200,6 +257,10 @@ export const ContentPackage = z.discriminatedUnion('schemaVersion', [
   ContentPackageV2,
   ContentPackageV3,
   ContentPackageV4,
+  ContentPackageV5,
+  ContentPackageV6,
+  ContentPackageV7,
+  ContentPackageV8,
 ]);
 export type ContentPackage = z.infer<typeof ContentPackage>;
 
@@ -250,8 +311,13 @@ export function validatePackage(
       if (!scenes.has(choice.target))
         errors.push(`${scene.id}/${choice.id}: цель перехода не найдена.`);
   }
+  if (!errors.length) errors.push(...validateLearningSequence(p));
   const visited = new Set<string>();
-  if (p.schemaVersion === 4) {
+  if((p.schemaVersion===5||(p.schemaVersion === 6 || (p.schemaVersion === 7 || p.schemaVersion === 8)))){
+    if(p.lesson.phoneMode==='history'&&!p.lesson.phoneHistory)errors.push('Для исторического телефона нужна сохранённая запись.');
+    for(const v of p.lesson.phoneVariants)if(v.mode==='history'&&!v.history&&!p.lesson.phoneHistory)errors.push('Для исторического варианта нужна запись.');
+  }
+  if ((p.schemaVersion === 4 || p.schemaVersion === 5 || (p.schemaVersion === 6 || (p.schemaVersion === 7 || p.schemaVersion === 8)))) {
     const skills = p.lesson.reviewTemplates.map((t) => t.skill);
     if (new Set(skills).size !== skills.length)
       errors.push('Повторяющиеся навыки в банке повторения.');
@@ -290,6 +356,19 @@ export function validatePackage(
         errors.push(s.id + ': ветвление должно проверять два значения одного флага.');
       }
       if (s.cueId && !sounds.has(s.cueId)) errors.push(s.id + ': звуковой эффект не найден.');
+      if (
+        s.voiceId &&
+        (!['line', 'reading'].includes(s.layout) ||
+          !p.resources.some(
+            (resource) =>
+              resource.id === s.voiceId &&
+              resource.mediaType === 'audio' &&
+              /^assets\/voices\/(?:en-(?:a1|a2|b1)(?:-gemini)?|(?:de|es)-(?:a1|a2|b1)(?:-gemini)?)\/[a-f0-9]{24}\.mp3$/.test(
+                resource.path,
+              ),
+          ))
+      )
+        errors.push(s.id + ': озвучка реплики не найдена.');
       if ((s.layout === 'end') !== s.terminal)
         errors.push(s.id + ': проверьте признак завершения.');
       if (
@@ -345,7 +424,7 @@ export function validatePackage(
 
 export function createDraft(
   brief: string,
-  language: 'en' | 'de',
+  language: 'en' | 'de' | 'es',
   level: z.infer<typeof Level>,
   packageId: string,
 ): ContentPackage {

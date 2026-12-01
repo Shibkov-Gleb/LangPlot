@@ -29,7 +29,7 @@ export function StoryPrologue({
     <section
       ref={section}
       className="story-prologue"
-      aria-label="Предыстория Последней переклички"
+      aria-label={'Предыстория · '+data.title}
       aria-busy={busy}
     >
       <div className="prologue-visual" key={page.id}>
@@ -40,7 +40,7 @@ export function StoryPrologue({
           fetchPriority="high"
         />
         <span className="prologue-course">
-          Последняя перекличка <small>Английский A2</small>
+          {data.title} <small>{data.courseLabel}</small>
         </span>
       </div>
       <div className="prologue-copy">

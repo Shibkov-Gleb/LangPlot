@@ -1,0 +1,955 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-038",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Неровный голос",
+    "status": "draft",
+    "description": "Золотой груз · урок 38"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "seville",
+      "path": "assets/spanish/seville.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-8a0b76b34c4907dd62330111",
+      "path": "assets/voices/es-a1/8a0b76b34c4907dd62330111.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f2479622a1f0e4ba6cef0ad1",
+      "path": "assets/voices/es-a1/f2479622a1f0e4ba6cef0ad1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-656b3c250db9ef3005094472",
+      "path": "assets/voices/es-a1/656b3c250db9ef3005094472.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1b3e20481f37e6760c8a95be",
+      "path": "assets/voices/es-a1/1b3e20481f37e6760c8a95be.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-87197a1cac2c1b9d1cce562b",
+      "path": "assets/voices/es-a1/87197a1cac2c1b9d1cce562b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-0f9f81e03d8e1cf5cc8c442f",
+      "path": "assets/voices/es-a1/0f9f81e03d8e1cf5cc8c442f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-676a7d2c57a2a2924ebd45dc",
+      "path": "assets/voices/es-a1/676a7d2c57a2a2924ebd45dc.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4c8d0933fa1dea0c855ab070",
+      "path": "assets/voices/es-a1/4c8d0933fa1dea0c855ab070.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a08d96c8bdc56d6394b99efe",
+      "path": "assets/voices/es-a1/a08d96c8bdc56d6394b99efe.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b54b57ddad6faaedf325d602",
+      "path": "assets/voices/es-a1/b54b57ddad6faaedf325d602.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-5ca5a7cd3e1b436eb4ae60ab",
+      "path": "assets/voices/es-a1/5ca5a7cd3e1b436eb4ae60ab.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ae2f9be33f7d05134cf84147",
+      "path": "assets/voices/es-a1/ae2f9be33f7d05134cf84147.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ffac5db8d3652f19beb27b5c",
+      "path": "assets/voices/es-a1/ffac5db8d3652f19beb27b5c.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g25",
+      "description": "После quiero, puedo, necesito второе действие остаётся инфинитивом: quiero hablar, puedo entrar, necesito comer. Не меняйте оба глагола по лицам. Отрицание перед личным глаголом: no puedo entrar. Вопрос ¿Puedo…? помогает попросить разрешение."
+    },
+    {
+      "id": "es.a1.v09.19",
+      "description": "довольный"
+    },
+    {
+      "id": "es.a1.v09.20",
+      "description": "грустный"
+    },
+    {
+      "id": "es.a1.v09.21",
+      "description": "уставший"
+    },
+    {
+      "id": "es.a1.v09.22",
+      "description": "спокойный"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Бруно охотно говорит о вещах и коротко отвечает о людях. Никита тренирует два вопроса перед зеркалом мастерской. Отражение обычное; магия ещё не действует на героя.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-37",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-37",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-37",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-37",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «¿Quieres café?».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «¿Estás bien?».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Dónde está Denis?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-8a0b76b34c4907dd62330111"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-f2479622a1f0e4ba6cef0ad1"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Puedo hablar con él?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-656b3c250db9ef3005094472"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Despacio.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-1b3e20481f37e6760c8a95be"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Dónde? / ¿Puedo…?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-87197a1cac2c1b9d1cce562b",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "contento/a",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "contento/a",
+          "note": "es.a1.v09.19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-0f9f81e03d8e1cf5cc8c442f",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «довольный»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "bajo/a",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "contento/a",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "alto/a",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v09.19"
+      ],
+      "exercise": {
+        "skill": "es.a1.v09.19",
+        "correct": "word-task-0-correct",
+        "feedback": "contento/a — довольный. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "triste",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "triste",
+          "note": "es.a1.v09.20"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-676a7d2c57a2a2924ebd45dc",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «грустный»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "bajo/a",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "triste",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "alto/a",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v09.20"
+      ],
+      "exercise": {
+        "skill": "es.a1.v09.20",
+        "correct": "word-task-1-correct",
+        "feedback": "triste — грустный. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "cansado/a",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "cansado/a",
+          "note": "es.a1.v09.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-4c8d0933fa1dea0c855ab070",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «уставший»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "bajo/a",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "cansado/a",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "alto/a",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v09.21"
+      ],
+      "exercise": {
+        "skill": "es.a1.v09.21",
+        "correct": "word-task-2-correct",
+        "feedback": "cansado/a — уставший. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "tranquilo/a",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "tranquilo/a",
+          "note": "es.a1.v09.22"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-a08d96c8bdc56d6394b99efe",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «спокойный»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "bajo/a",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "tranquilo/a",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "alto/a",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v09.22"
+      ],
+      "exercise": {
+        "skill": "es.a1.v09.22",
+        "correct": "word-task-3-correct",
+        "feedback": "tranquilo/a — спокойный. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Quiero ____",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Quiero ____",
+          "note": "es.a1.g25"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "habla",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "hablo",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "hablar",
+          "target": "model-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a1.g25"
+      ],
+      "exercise": {
+        "skill": "es.a1.g25",
+        "correct": "grammar-correct",
+        "feedback": "hablar. Лицо уже показано в quiero. Второй глагол сохраняет словарную форму.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Necesito hablar con Pilar.",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Necesito hablar con Pilar.",
+          "note": "es.a1.g25"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-b54b57ddad6faaedf325d602",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Puedo entrar? No puedo esperar.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-5ca5a7cd3e1b436eb4ae60ab",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Чем различаются вопросы?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Один спрашивает место, другой просит возможность поговорить.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "¿Dónde está Denis?",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a1.choice-38": true
+          },
+          "journalEntry": "Смысл остаётся прямым и спокойным."
+        },
+        {
+          "id": "decision-1",
+          "label": "¿Puedo hablar con él?",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a1.choice-38": false
+          },
+          "journalEntry": "Оба вопроса подходят, но делают разные действия."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Claro.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-ae2f9be33f7d05134cf84147"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Смысл остаётся прямым и спокойным.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "También.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-ffac5db8d3652f19beb27b5c"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Оба вопроса подходят, но делают разные действия.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g25",
+        "kind": "grammar",
+        "title": "Querer/poder/necesitar + infinitivo",
+        "meaning": "После quiero, puedo, necesito второе действие остаётся инфинитивом: quiero hablar, puedo entrar, necesito comer. Не меняйте оба глагола по лицам. Отрицание перед личным глаголом: no puedo entrar. Вопрос ¿Puedo…? помогает попросить разрешение.",
+        "example": "Necesito hablar con Pilar."
+      },
+      {
+        "key": "es.a1.v09.19",
+        "kind": "word",
+        "title": "contento/a",
+        "meaning": "довольный"
+      },
+      {
+        "key": "es.a1.v09.20",
+        "kind": "word",
+        "title": "triste",
+        "meaning": "грустный"
+      },
+      {
+        "key": "es.a1.v09.21",
+        "kind": "word",
+        "title": "cansado/a",
+        "meaning": "уставший"
+      },
+      {
+        "key": "es.a1.v09.22",
+        "kind": "word",
+        "title": "tranquilo/a",
+        "meaning": "спокойный"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-38",
+    "openings": [
+      "¿Qué dice la nota?",
+      "¿Qué dice la nota?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Неровный голос. Запись: ¿Dónde? / ¿Puedo…?. Подтверждённый ответ: Один спрашивает место, другой просит возможность поговорить.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. ¿Otra pregunta?",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "es.a1.choice-6",
+      "es.a1.choice-7",
+      "es.a1.choice-8",
+      "es.a1.choice-9",
+      "es.a1.choice-10",
+      "es.a1.choice-11",
+      "es.a1.choice-12",
+      "es.a1.choice-13",
+      "es.a1.choice-14",
+      "es.a1.choice-15",
+      "es.a1.choice-16",
+      "es.a1.choice-17",
+      "es.a1.choice-18",
+      "es.a1.choice-19",
+      "es.a1.choice-20",
+      "es.a1.choice-21",
+      "es.a1.choice-22",
+      "es.a1.choice-23",
+      "es.a1.choice-24",
+      "es.a1.choice-25",
+      "es.a1.choice-26",
+      "es.a1.choice-27",
+      "es.a1.choice-28",
+      "es.a1.choice-29",
+      "es.a1.choice-30",
+      "es.a1.choice-31",
+      "es.a1.choice-32",
+      "es.a1.choice-33",
+      "es.a1.choice-34",
+      "es.a1.choice-35",
+      "es.a1.choice-36",
+      "es.a1.choice-37",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 38 завершён"
+    }
+  }
+}

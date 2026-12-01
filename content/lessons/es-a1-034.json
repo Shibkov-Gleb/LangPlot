@@ -1,0 +1,951 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-034",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Один предмет и два",
+    "status": "draft",
+    "description": "Золотой груз · урок 34"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "pilar",
+      "name": "Пилар",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "seville",
+      "path": "assets/spanish/seville.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-ef1a36b220e6603b3b96b584",
+      "path": "assets/voices/es-a1/ef1a36b220e6603b3b96b584.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-eac1c5b5568660d9a3abc1e3",
+      "path": "assets/voices/es-a1/eac1c5b5568660d9a3abc1e3.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-eb0632a05ecf20af71a8134f",
+      "path": "assets/voices/es-a1/eb0632a05ecf20af71a8134f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1a0ff25df88c9b426bf2e31b",
+      "path": "assets/voices/es-a1/1a0ff25df88c9b426bf2e31b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8a53b161593830877cabebc2",
+      "path": "assets/voices/es-a1/8a53b161593830877cabebc2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-769c941d9f0908555c685cc3",
+      "path": "assets/voices/es-a1/769c941d9f0908555c685cc3.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ac76fdcce05b9bf380590141",
+      "path": "assets/voices/es-a1/ac76fdcce05b9bf380590141.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f1bcc8bc11f4ea9c2e9401b4",
+      "path": "assets/voices/es-a1/f1bcc8bc11f4ea9c2e9401b4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7f9c4f2c6225d8406e3f4e23",
+      "path": "assets/voices/es-a1/7f9c4f2c6225d8406e3f4e23.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f1a44ddb78e02df6bb3b5422",
+      "path": "assets/voices/es-a1/f1a44ddb78e02df6bb3b5422.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-930a9b38e91e083549956bb2",
+      "path": "assets/voices/es-a1/930a9b38e91e083549956bb2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f16a2a4a9abc20c496014707",
+      "path": "assets/voices/es-a1/f16a2a4a9abc20c496014707.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-dcb749d3d5c633fe46c46771",
+      "path": "assets/voices/es-a1/dcb749d3d5c633fe46c46771.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g09",
+      "description": "После гласной во множественном числе обычно добавляется -s: casa/casas. После согласной — -es: papel/papeles. Конечное z меняется на c: luz/luces. Одновременно меняются артикль и согласуемое прилагательное: la llave pequeña/las llaves pequeñas."
+    },
+    {
+      "id": "es.a1.v09.01",
+      "description": "высокий"
+    },
+    {
+      "id": "es.a1.v09.02",
+      "description": "низкий; невысокий"
+    },
+    {
+      "id": "es.a1.v09.03",
+      "description": "худой"
+    },
+    {
+      "id": "es.a1.v09.04",
+      "description": "полный; толстый"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Никита помогает Пилар убрать чашки. Она просит одну, он протягивает две. Исправление возникает из действия: число слышно в словах и видно на столе.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-33",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-33",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-33",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-33",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «No es él.».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «¿Tiene el pelo negro?».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Una taza.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-ef1a36b220e6603b3b96b584"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Dos tazas?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-eac1c5b5568660d9a3abc1e3"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No. Una.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-eb0632a05ecf20af71a8134f"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aquí está.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-1a0ff25df88c9b426bf2e31b"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Una taza / Dos tazas",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-8a53b161593830877cabebc2",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "alto/a",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "alto/a",
+          "note": "es.a1.v09.01"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-769c941d9f0908555c685cc3",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «высокий»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "bajo/a",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "delgado/a",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "alto/a",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v09.01"
+      ],
+      "exercise": {
+        "skill": "es.a1.v09.01",
+        "correct": "word-task-0-correct",
+        "feedback": "alto/a — высокий. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "bajo/a",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "bajo/a",
+          "note": "es.a1.v09.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-ac76fdcce05b9bf380590141",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «низкий; невысокий»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "alto/a",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "delgado/a",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "bajo/a",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v09.02"
+      ],
+      "exercise": {
+        "skill": "es.a1.v09.02",
+        "correct": "word-task-1-correct",
+        "feedback": "bajo/a — низкий; невысокий. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "delgado/a",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "delgado/a",
+          "note": "es.a1.v09.03"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-f1bcc8bc11f4ea9c2e9401b4",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «худой»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "alto/a",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "bajo/a",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "delgado/a",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v09.03"
+      ],
+      "exercise": {
+        "skill": "es.a1.v09.03",
+        "correct": "word-task-2-correct",
+        "feedback": "delgado/a — худой. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "gordo/a",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "gordo/a",
+          "note": "es.a1.v09.04"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-7f9c4f2c6225d8406e3f4e23",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «полный; толстый»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "alto/a",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "bajo/a",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "gordo/a",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v09.04"
+      ],
+      "exercise": {
+        "skill": "es.a1.v09.04",
+        "correct": "word-task-3-correct",
+        "feedback": "gordo/a — полный; толстый. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Множественное число la luz",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Множественное число la luz",
+          "note": "es.a1.g09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-correct",
+          "label": "las luces",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "los luces",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "las luz",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a1.g09"
+      ],
+      "exercise": {
+        "skill": "es.a1.g09",
+        "correct": "grammar-correct",
+        "feedback": "las luces. Сохраните женский род, замените z на c и добавьте -es.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hay dos papeles.",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Hay dos papeles.",
+          "note": "es.a1.g09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-f1a44ddb78e02df6bb3b5422",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Las luces están aquí.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-930a9b38e91e083549956bb2",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Что меняется во множественном числе?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Артикль или число и форма существительного.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Una taza.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a1.choice-34": true
+          },
+          "journalEntry": "Действие совпало с просьбой."
+        },
+        {
+          "id": "decision-1",
+          "label": "¿Una o dos?",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a1.choice-34": false
+          },
+          "journalEntry": "Вопрос заменяет догадку."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gracias.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-f16a2a4a9abc20c496014707"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Действие совпало с просьбой.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Una.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-dcb749d3d5c633fe46c46771"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Вопрос заменяет догадку.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g09",
+        "kind": "grammar",
+        "title": "Множественное число существительных",
+        "meaning": "После гласной во множественном числе обычно добавляется -s: casa/casas. После согласной — -es: papel/papeles. Конечное z меняется на c: luz/luces. Одновременно меняются артикль и согласуемое прилагательное: la llave pequeña/las llaves pequeñas.",
+        "example": "Hay dos papeles."
+      },
+      {
+        "key": "es.a1.v09.01",
+        "kind": "word",
+        "title": "alto/a",
+        "meaning": "высокий"
+      },
+      {
+        "key": "es.a1.v09.02",
+        "kind": "word",
+        "title": "bajo/a",
+        "meaning": "низкий; невысокий"
+      },
+      {
+        "key": "es.a1.v09.03",
+        "kind": "word",
+        "title": "delgado/a",
+        "meaning": "худой"
+      },
+      {
+        "key": "es.a1.v09.04",
+        "kind": "word",
+        "title": "gordo/a",
+        "meaning": "полный; толстый"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-34",
+    "openings": [
+      "¿Qué dice la nota?",
+      "¿Qué dice la nota?"
+    ],
+    "contact": "pilar",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Один предмет и два. Запись: Una taza / Dos tazas. Подтверждённый ответ: Артикль или число и форма существительного.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. ¿Otra pregunta?",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "es.a1.choice-6",
+      "es.a1.choice-7",
+      "es.a1.choice-8",
+      "es.a1.choice-9",
+      "es.a1.choice-10",
+      "es.a1.choice-11",
+      "es.a1.choice-12",
+      "es.a1.choice-13",
+      "es.a1.choice-14",
+      "es.a1.choice-15",
+      "es.a1.choice-16",
+      "es.a1.choice-17",
+      "es.a1.choice-18",
+      "es.a1.choice-19",
+      "es.a1.choice-20",
+      "es.a1.choice-21",
+      "es.a1.choice-22",
+      "es.a1.choice-23",
+      "es.a1.choice-24",
+      "es.a1.choice-25",
+      "es.a1.choice-26",
+      "es.a1.choice-27",
+      "es.a1.choice-28",
+      "es.a1.choice-29",
+      "es.a1.choice-30",
+      "es.a1.choice-31",
+      "es.a1.choice-32",
+      "es.a1.choice-33",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 34 завершён"
+    }
+  }
+}

@@ -8,23 +8,40 @@ import {
   MessagesResponse,
   OkResponse,
   phoneOpening,
+  lessonPhoneMode,
+  ConversationMemory,
+  matchPhoneReply,advancePhone,phoneIntentReply,phoneReplies,phoneProgress,
 } from '@langplot/shared';
-import { createCharacterChat, DeepSeekChatProvider, LocalChatProvider } from '@langplot/agents';
+import {
+  createCharacterChat,
+  DeepSeekChatProvider,
+  LocalChatProvider,
+  YandexChatProvider,
+} from '@langplot/agents';
 import { app } from './app.js';
 import { db } from './db.js';
 import { config } from './config.js';
 import { ApiError } from './errors.js';
-import { ownedPlay } from './play-service.js';
+import { ownedPlay, assertMutablePlay } from './play-service.js';
 import { requireLessonPlayer } from './guest-lesson.js';
 import { characterContext } from './chat-context.js';
 import { storyMemory } from './chat-memory.js';
+import { chatLearningProfile } from './chat-learning-profile.js';
+import{phoneSession,phoneView}from'./phone-service.js';
+import{archivedPackageIds}from'./course-catalog.js';
 
 const controllers = new Map<string, { attempt: number; controller: AbortController }>();
 const key = process.env.DEEPSEEK_API_KEY || process.env.DEEPSEEK_API;
 const chain = createCharacterChat(
-  config.CHAT_PROVIDER === 'deepseek' && key
-    ? new DeepSeekChatProvider(key, config.DEEPSEEK_MODEL)
-    : new LocalChatProvider(),
+  config.CHAT_PROVIDER === 'yandex'
+    ? new YandexChatProvider(
+        process.env.YANDEX_API_KEY!,
+        config.YANDEX_FOLDER_ID!,
+        config.YANDEX_MODEL,
+      )
+    : config.CHAT_PROVIDER === 'deepseek' && key
+      ? new DeepSeekChatProvider(key, config.DEEPSEEK_MODEL)
+      : new LocalChatProvider(),
 );
 export function exchangeDto(message: ChatExchange) {
   const result = ChatResult.safeParse(message.result);
@@ -39,8 +56,12 @@ export function exchangeDto(message: ChatExchange) {
         : message.reply
           ? [message.reply]
           : [],
+    translations: result.success ? result.data.translations ?? [] : [],
+    suggestedReplies: result.success ? result.data.suggestedReplies ?? [] : [],
     status: message.status,
     errorCode: message.errorCode,
+    source:message.source as 'script'|'llm'|'legacy',
+    ...(message.input&&typeof message.input==='object'&&!Array.isArray(message.input)?{replyId:(message.input as Record<string,unknown>).replyId,phoneRevision:(message.input as Record<string,unknown>).phoneRevision}:{}),
     createdAt: message.createdAt.toISOString(),
   };
 }
@@ -64,12 +85,16 @@ export function registerChatRoutes() {
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       take: 100,
     });
-    res.json(MessagesResponse.parse({ opening, messages: messages.reverse().map(exchangeDto) }));
+    const phone=content.schemaVersion!==1&&!archivedPackageIds.has(content.manifest.id)?await phoneView(play.id,content,GameState.parse(play.state)):undefined;
+    res.json(MessagesResponse.parse({ opening, messages: messages.reverse().map(exchangeDto),phone }));
   });
   app.post('/api/plays/:id/messages', requireLessonPlayer, async (req, res) => {
     const input = ChatInput.parse(req.body);
     const play = await ownedPlay(String(req.params.id), req.user!.id, req.user!.role);
+    assertMutablePlay(play);
     const bound = ContentPackage.parse(play.contentVersion.data);
+    if(bound.schemaVersion!==1&&lessonPhoneMode(bound,GameState.parse(play.state))==='history')
+      throw new ApiError(409,'CHAT_READ_ONLY','Это сохранённая запись. Новые сообщения в неё не отправляются.');
     const identity = { playthroughId: play.id, requestId: input.requestId };
     const claimed = await db.$transaction(async (tx) => {
       const [row] = await tx.$queryRaw<
@@ -83,6 +108,7 @@ export function registerChatRoutes() {
       });
       if (existing && existing.text !== input.text)
         throw new ApiError(409, 'IDEMPOTENCY_CONFLICT', 'Идентификатор сообщения уже использован.');
+      if(existing?.input&&JSON.stringify(ChatInput.parse(existing.input))!==JSON.stringify(input))throw new ApiError(409,'IDEMPOTENCY_CONFLICT','Параметры сообщения уже сохранены.');
       if (existing?.status === 'completed' || existing?.status === 'pending')
         return { exchange: existing, state, run: false };
       if (bound.schemaVersion !== 1) {
@@ -91,23 +117,38 @@ export function registerChatRoutes() {
         if (state.sceneId !== bound.lesson.phone)
           throw new ApiError(409, 'LESSON_FINISHED', 'Эта переписка завершена.');
       }
-      if (config.CHAT_PROVIDER === 'none' || (config.CHAT_PROVIDER === 'deepseek' && !key))
-        throw new ApiError(503, 'MODEL_NOT_CONFIGURED', 'Модель переписки не настроена.');
       if (await tx.chatExchange.findFirst({ where: { playthroughId: play.id, status: 'pending' } }))
         throw new ApiError(409, 'CHAT_BUSY', 'Собеседник ещё отвечает на предыдущее сообщение.');
+      const phone=bound.schemaVersion!==1?await phoneSession(tx,play.id,bound,state):undefined;
+      if(phone&&input.phoneRevision!==undefined&&input.phoneRevision!==phone.session.revision)throw new ApiError(409,'PHONE_CHANGED','Разговор уже продолжился. Обновите сообщения.');
+      const scripted=phone?matchPhoneReply(phone.session,input.text,state.flags,input.replyId):undefined;
+      if(input.replyId&&!scripted)throw new ApiError(409,'PHONE_REPLY_CHANGED','Этот готовый ответ изменён или уже недоступен.');
+      if(phone&&scripted){
+        const next=advancePhone(phone.session,scripted),result={reply:scripted.response.map(r=>r.text).join('\n\n'),messages:scripted.response.map(r=>r.text),translations:scripted.response.map(r=>r.translation),suggestedReplies:[],intent:'message',observations:[],suggestedFlags:{}};
+        const exchange=existing
+          ?await tx.chatExchange.update({where:{id:existing.id},data:{text:input.text,input:json(input),source:'script',status:'completed',reply:result.reply,result:json(result),errorCode:null,attempt:{increment:1}}})
+          :await tx.chatExchange.create({data:{...identity,text:input.text,input:json(input),source:'script',status:'completed',reply:result.reply,result:json(result)}});
+        await tx.phoneProgress.update({where:{id:phone.row.id},data:{state:json(next)}});
+        const old=await tx.conversationMemory.findUnique({where:{playthroughId_contactId:{playthroughId:play.id,contactId:phone.contactId}}});
+        const memory=ConversationMemory.safeParse(old?.state),stateMemory={version:1,facts:[...(memory.success?memory.data.facts:[]).slice(-31),{key:'report:'+exchange.id,value:input.text.slice(0,400),kind:'reported',sourceTurnId:exchange.id,quote:input.text.slice(0,500)}],answeredQuestions:memory.success?memory.data.answeredQuestions:[],closed:scripted.intent==='goodbye'};
+        await tx.conversationMemory.upsert({where:{playthroughId_contactId:{playthroughId:play.id,contactId:phone.contactId}},create:{playthroughId:play.id,contactId:phone.contactId,state:json(stateMemory),lastExchangeId:exchange.id},update:{state:json(stateMemory),lastExchangeId:exchange.id}});
+        return{exchange,state,run:false};
+      }
+      if (config.CHAT_PROVIDER === 'none' || (config.CHAT_PROVIDER === 'deepseek' && !key))
+        throw new ApiError(503, 'MODEL_NOT_CONFIGURED', 'Модель переписки не настроена. Можно выбрать готовый ответ.');
       const exchange = existing
         ? await tx.chatExchange.update({
             where: { id: existing.id },
             data: { status: 'pending', errorCode: null, attempt: { increment: 1 } },
           })
-        : await tx.chatExchange.create({ data: { ...identity, text: input.text } });
+        : await tx.chatExchange.create({ data: { ...identity, text: input.text,input:json(input),source:'llm' } });
       return { exchange, state, run: true };
     });
     const exchange = claimed.exchange;
     if (!claimed.run) {
       res
         .status(exchange.status === 'pending' ? 202 : 200)
-        .json(ChatResponse.parse({ exchange: exchangeDto(exchange) }));
+        .json(ChatResponse.parse({ exchange: exchangeDto(exchange),phone:bound.schemaVersion!==1?await phoneView(play.id,bound,claimed.state):undefined }));
       return;
     }
     const attempt = exchange.attempt;
@@ -115,20 +156,28 @@ export function registerChatRoutes() {
     controllers.set(exchange.id, { attempt, controller });
     const signal = AbortSignal.any([
       controller.signal,
-      // Finish with a readable retry state before the same-origin proxy's 30s timeout.
-      AbortSignal.timeout(config.CHAT_PROVIDER === 'deepseek' ? 24000 : 8000),
+      AbortSignal.timeout(['deepseek', 'yandex'].includes(config.CHAT_PROVIDER) ? 55000 : 8000),
     ]);
     const onClose = () => {
       if (!res.writableEnded) controller.abort();
     };
     res.on('close', onClose);
+    // Pending exchanges are polled by the messenger. Do not hold the HTTP
+    // connection through memory extraction, generation and review.
+    if (['deepseek', 'yandex'].includes(config.CHAT_PROVIDER))
+      res.status(202).json(ChatResponse.parse({exchange:exchangeDto(exchange)}));
     try {
+      const character = characterContext(bound, claimed.state);
+      const flow=bound.schemaVersion!==1?await db.$transaction(tx=>phoneSession(tx,play.id,bound,claimed.state)):undefined;
+      const contactId = character.character?.id ?? 'contact';
+      const savedMemory = await db.conversationMemory.findUnique({where:{playthroughId_contactId:{playthroughId:play.id,contactId}}});
+      const memory = ConversationMemory.safeParse(savedMemory?.state);
       const history = await db.chatExchange.findMany({
         where: { playthroughId: play.id, status: 'completed' },
         orderBy: { updatedAt: 'desc' },
-        take: 10,
+        take: savedMemory ? 10 : 500,
       });
-      const result = await chain.invoke(
+      let result = await chain.invoke(
         {
           ...characterContext(
             bound,
@@ -146,7 +195,12 @@ export function registerChatRoutes() {
                   .join(' '),
             ),
           ),
-          history: history.reverse().map((m) => ({ text: m.text, reply: m.reply! })),
+          memoryHistory: [...history].reverse().map(m=>({id:m.id,text:m.text,reply:m.reply!})),
+          memory: memory.success ? memory.data : undefined,
+          turnId: exchange.id,
+          learningProfile: bound.schemaVersion === 1 ? undefined : await chatLearningProfile(bound,claimed.state,play.userId),
+          phone:flow?{goal:phoneProgress(flow.session,claimed.state.flags).goal,completed:flow.session.completed,step:flow.session.stepId,replies:phoneReplies(flow.session,claimed.state.flags).map(r=>({intent:r.intent,text:r.text}))}:undefined,
+          history: history.reverse().slice(-10).map((m) => ({ text: m.text, reply: m.reply! })),
           text: input.text,
           retry: attempt > 1,
         },
@@ -169,6 +223,18 @@ export function registerChatRoutes() {
           data: { status: 'completed', reply: result.reply, result: json(result), errorCode: null },
         });
         if (!changed.count) return;
+        if(flow){
+          const saved=await tx.phoneProgress.findUniqueOrThrow({where:{id:flow.row.id}}),currentPhone=(await import('@langplot/shared')).PhoneSession.parse(saved.state);
+          if(currentPhone.revision===flow.session.revision){
+            const reply=phoneIntentReply(currentPhone,result.phoneIntent,input.text,claimed.state.flags);
+            if(reply){result={...result,reply:reply.response.map(r=>r.text).join('\n\n'),messages:reply.response.map(r=>r.text),translations:reply.response.map(r=>r.translation)};await tx.chatExchange.update({where:{id:exchange.id},data:{reply:result.reply,result:json(result)}});await tx.phoneProgress.update({where:{id:saved.id},data:{state:json(advancePhone(currentPhone,reply))}});}
+          }
+        }
+        if (result.memory) await tx.conversationMemory.upsert({
+          where:{playthroughId_contactId:{playthroughId:play.id,contactId}},
+          create:{playthroughId:play.id,contactId,state:json(result.memory),lastExchangeId:exchange.id},
+          update:{state:json(result.memory),lastExchangeId:exchange.id},
+        });
         if (bound.schemaVersion === 1 || result.observations.length)
           await tx.learningAttempt.create({
             data: {
@@ -220,11 +286,16 @@ export function registerChatRoutes() {
       if (controllers.get(exchange.id)?.attempt === attempt) controllers.delete(exchange.id);
       res.off('close', onClose);
     }
-    const saved = await db.chatExchange.findUniqueOrThrow({ where: { id: exchange.id } });
-    if (!res.destroyed) res.json(ChatResponse.parse({ exchange: exchangeDto(saved) }));
+    // Remote providers already returned 202. The run may have been removed
+    // while the model was working; do not write a second HTTP response.
+    if(res.destroyed||res.headersSent)return;
+    const saved = await db.chatExchange.findUnique({ where: { id: exchange.id } });
+    if(!saved)throw new ApiError(404,'PLAY_NOT_FOUND','Прохождение уже удалено.');
+    res.json(ChatResponse.parse({ exchange: exchangeDto(saved),phone:bound.schemaVersion!==1?await phoneView(play.id,bound,claimed.state):undefined }));
   });
   app.post('/api/plays/:id/messages/:requestId/cancel', requireLessonPlayer, async (req, res) => {
     const play = await ownedPlay(String(req.params.id), req.user!.id, req.user!.role);
+    assertMutablePlay(play);
     const exchange = await db.chatExchange.findUnique({
       where: {
         playthroughId_requestId: {

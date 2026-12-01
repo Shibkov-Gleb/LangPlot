@@ -1,0 +1,2087 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-036",
+    "version": "1.1.0",
+    "title": "Дверь под объявлениями",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 36"
+  },
+  "entrySceneId": "u38-arrival",
+  "resources": [
+    {
+      "id": "r38-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-38",
+      "path": "assets/season/depot.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-owen-38",
+      "path": "assets/last-row/owen.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-22b8c2a1974c869082dcdc3b",
+      "path": "assets/voices/en-a2-gemini/47d3ed988626c7c49009c054.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7cd4953e147b0733708c5bf1",
+      "path": "assets/voices/en-a2-gemini/f1b4f69f1eb7e5a95239da3c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-62aae8cc511571a2729479ae",
+      "path": "assets/voices/en-a2-gemini/d59d623dddad8657ad320320.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v22.16",
+      "description": "secretary"
+    },
+    {
+      "id": "v22.17",
+      "description": "cleaner"
+    },
+    {
+      "id": "v22.18",
+      "description": "police officer"
+    },
+    {
+      "id": "v22.19",
+      "description": "firefighter"
+    },
+    {
+      "id": "v22.20",
+      "description": "job advertisement"
+    },
+    {
+      "id": "v22.21",
+      "description": "application"
+    },
+    {
+      "id": "v22.22",
+      "description": "apply for"
+    },
+    {
+      "id": "v22.23",
+      "description": "interview"
+    },
+    {
+      "id": "v22.24",
+      "description": "CV / résumé"
+    },
+    {
+      "id": "v22.25",
+      "description": "look for a job"
+    },
+    {
+      "id": "v22.26",
+      "description": "work full-time / part-time"
+    },
+    {
+      "id": "v22.27",
+      "description": "be unemployed"
+    },
+    {
+      "id": "g28",
+      "description": "Who, which, that, where — определительные придаточные"
+    },
+    {
+      "id": "g28-q2f2dafa7",
+      "description": "Who, which, that, where — определительные придаточные"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u38-arrival",
+      "text": "У раздевалки набор школьной команды, листок о группе туристов и объявление о работе наклеены одно поверх другого. Под ними план помещения с красной нижней дверью.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-38",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u38-next",
+          "label": "Дальше",
+          "target": "u38-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u38-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-38",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u38-choose-a",
+          "label": "Lift the job notice carefully.",
+          "target": "u38-response-0-0",
+          "setFlags": {
+            "e38d.a": true,
+            "known.e38d.a": true
+          },
+          "journalEntry": "The old map is still on the wall.",
+          "translation": "Аккуратно поднимайте уведомление о работе."
+        },
+        {
+          "id": "u38-choose-b",
+          "label": "Trace the lower room instead.",
+          "target": "u38-response-1-0",
+          "setFlags": {
+            "e38d.a": false,
+            "known.e38d.a": true
+          },
+          "journalEntry": "My drawing shows the lower desk.",
+          "translation": "Вместо этого отследите нижнюю комнату."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u38-document-intro",
+      "text": "Read the old job ad before you lift it. The map is thin under there.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-38",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u38-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-38",
+      "voiceId": "voice-22b8c2a1974c869082dcdc3b"
+    },
+    {
+      "id": "u38-response-0-0",
+      "text": "Leave the tape on the wall. The map is thin.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-38",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u38-next",
+          "label": "Дальше",
+          "target": "u38-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-38",
+      "voiceId": "voice-7cd4953e147b0733708c5bf1"
+    },
+    {
+      "id": "u38-response-1-0",
+      "text": "Mark the door in red. That's how I remember it.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-38",
+      "marks": [
+        {
+          "text": "That",
+          "note": "g28"
+        }
+      ],
+      "choices": [
+        {
+          "id": "u38-next",
+          "label": "Дальше",
+          "target": "u38-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-38",
+      "voiceId": "voice-62aae8cc511571a2729479ae"
+    },
+    {
+      "id": "u38-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "This job advertisement covers the red door on the plan.",
+      "resourceId": "background-38",
+      "marks": [
+        {
+          "text": "job advertisement",
+          "note": "v22.20"
+        }
+      ],
+      "introduces": [
+        "v22.20",
+        "v22.20"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u38-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u38-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "For a cleaner. We need someone who can work part-time.",
+      "resourceId": "background-38",
+      "marks": [
+        {
+          "text": "cleaner",
+          "note": "v22.17"
+        },
+        {
+          "text": "part-time",
+          "note": "v22.26"
+        },
+        {
+          "text": "someone who can work part-time",
+          "note": "g28"
+        }
+      ],
+      "introduces": [
+        "v22.17",
+        "v22.17",
+        "v22.26",
+        "v22.26",
+        "g28",
+        "g28-q2f2dafa7"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u38-line-2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-38"
+    },
+    {
+      "id": "u38-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Not the secretary job below it?",
+      "resourceId": "background-38",
+      "marks": [
+        {
+          "text": "secretary",
+          "note": "v22.16"
+        }
+      ],
+      "introduces": [
+        "v22.16",
+        "v22.16"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u38-line-3",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u38-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Old. That application is closed. We share the wall with the town club.",
+      "resourceId": "background-38",
+      "marks": [
+        {
+          "text": "application",
+          "note": "v22.21"
+        }
+      ],
+      "introduces": [
+        "v22.21",
+        "v22.21"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u38-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-38"
+    },
+    {
+      "id": "u38-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Did you apply for a job here when you were young?",
+      "resourceId": "background-38",
+      "marks": [
+        {
+          "text": "apply for",
+          "note": "v22.22"
+        }
+      ],
+      "introduces": [
+        "v22.22",
+        "v22.22"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u38-line-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u38-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Yes. A very short CV. I was unemployed and looking for a job, with no stories for the interview.",
+      "resourceId": "background-38",
+      "marks": [
+        {
+          "text": "interview",
+          "note": "v22.23"
+        },
+        {
+          "text": "CV",
+          "note": "v22.24"
+        },
+        {
+          "text": "looking for a job",
+          "note": "v22.25"
+        },
+        {
+          "text": "was unemployed",
+          "note": "v22.27"
+        }
+      ],
+      "introduces": [
+        "v22.23",
+        "v22.23",
+        "v22.24",
+        "v22.24",
+        "v22.25",
+        "v22.25",
+        "v22.27",
+        "v22.27"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u38-line-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-38"
+    },
+    {
+      "id": "u38-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Now you work full-time. And know every door.",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u38-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u38-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "I helped build the wall in front of that one. It led to the lower desk.",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u38-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-38"
+    },
+    {
+      "id": "u38-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Could a police officer or firefighter get in from the other side?",
+      "resourceId": "background-38",
+      "marks": [
+        {
+          "text": "police officer",
+          "note": "v22.18"
+        },
+        {
+          "text": "firefighter",
+          "note": "v22.19"
+        }
+      ],
+      "introduces": [
+        "v22.18",
+        "v22.18",
+        "v22.19",
+        "v22.19"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u38-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u38-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Not through this wall. But a person inside could still call on the old wire.",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u38-expanded-main-10",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-38"
+    },
+    {
+      "id": "u38-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Then we need the wire, and a way to reach that door.",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-38-main-v22-16-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-38-main-v22-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Not the ____ job below it?",
+      "speakerId": "lev",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «секретарь». Ищите подходящую форму.",
+      "support": {
+        "model": "Not the secretary job below it?",
+        "translation": "Не секретарь из объявления ниже?",
+        "explanation": "Восстановите выражение «секретарь» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v22.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «секретарь» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "police officer",
+          "target": "practice-38-main-v22-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "secretary",
+          "target": "practice-38-main-v22-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-16-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-38-main-v22-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In this practice office, the person ____ answers the phone and writes the letters is on holiday this week.",
+      "speakerId": "lev",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.16"
+      ],
+      "caption": "Учебная ситуация. Представьте офис, где один сотрудник отвечает на звонки и пишет письма.",
+      "exercise": {
+        "skill": "v22.16",
+        "correct": "pick-dd8b82c09c1e",
+        "feedback": "Секретарь отвечает на звонки и пишет письма; уборщик и полицейский этого не делают.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v22.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-dd8b82c09c1e",
+          "label": "secretary",
+          "target": "practice-38-main-v22-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f84fd55de993",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8642844b49cd",
+          "label": "police officer",
+          "target": "practice-38-main-v22-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Речь о сотруднике, который ведёт переписку и отвечает на звонки.",
+        "solution": {
+          "text": "In this practice office, the person secretary answers the phone and writes the letters is on holiday this week.",
+          "translation": "В этом учебном офисе секретарь, который отвечает на телефон и пишет письма, на этой неделе в отпуске.",
+          "explanation": "Секретарь отвечает на звонки и пишет письма; уборщик и полицейский этого не делают."
+        }
+      }
+    },
+    {
+      "id": "practice-38-main-v22-17-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "For a ____. We need someone who can work part-time.",
+      "speakerId": "owen",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.17"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «уборщик, уборщица». Ищите подходящую форму.",
+      "support": {
+        "model": "For a cleaner. We need someone who can work part-time.",
+        "translation": "Ищем уборщика. Нужен человек, который может работать неполный день.",
+        "explanation": "Восстановите выражение «уборщик, уборщица» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v22.17",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «уборщик, уборщица» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "secretary",
+          "target": "practice-38-main-v22-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "police officer",
+          "target": "practice-38-main-v22-17-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-38"
+    },
+    {
+      "id": "practice-38-main-v22-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In this practice hotel, a ____ washes the floors and cleans the rooms every morning.",
+      "speakerId": "owen",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.17"
+      ],
+      "caption": "Учебная ситуация. Представьте гостиницу, где утром моют полы и убирают номера.",
+      "exercise": {
+        "skill": "v22.17",
+        "correct": "pick-9323f63ebd5a",
+        "feedback": "Уборщик моет полы и убирает комнаты; секретарь и полицейский выполняют другую работу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v22.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-efd1039a72b7",
+          "label": "police officer",
+          "target": "practice-38-main-v22-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9323f63ebd5a",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5ade1f95ea10",
+          "label": "secretary",
+          "target": "practice-38-main-v22-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-38",
+      "practice": {
+        "hint": "Человек, который моет и убирает помещения.",
+        "solution": {
+          "text": "In this practice hotel, a cleaner washes the floors and cleans the rooms every morning.",
+          "translation": "В этой учебной гостинице уборщик моет полы и убирает номера каждое утро.",
+          "explanation": "Уборщик моет полы и убирает комнаты; секретарь и полицейский выполняют другую работу."
+        }
+      }
+    },
+    {
+      "id": "practice-38-main-v22-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In this practice story, a ____ in uniform stands near the bank and helps people when there is an accident.",
+      "speakerId": "lev",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.18"
+      ],
+      "caption": "Учебная ситуация. Представьте человека в форме, который стоит у банка и помогает при происшествии.",
+      "exercise": {
+        "skill": "v22.18",
+        "correct": "pick-9baa7b8afedf",
+        "feedback": "Полицейский носит форму и помогает при происшествиях; секретарь и уборщик так не работают.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v22.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-9baa7b8afedf",
+          "label": "police officer",
+          "target": "practice-38-main-v22-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-42b84f62130a",
+          "label": "secretary",
+          "target": "practice-38-main-v22-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e7ad1f4e146e",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Человек в форме, который следит за порядком на улице.",
+        "solution": {
+          "text": "In this practice story, a police officer in uniform stands near the bank and helps people when there is an accident.",
+          "translation": "В этой учебной истории полицейский в форме стоит у банка и помогает людям, когда случается происшествие.",
+          "explanation": "Полицейский носит форму и помогает при происшествиях; секретарь и уборщик так не работают."
+        }
+      }
+    },
+    {
+      "id": "practice-38-main-v22-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "A police officer and a ____ came to our school today to talk about safety.",
+      "speakerId": "lev",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.19"
+      ],
+      "caption": "Учебная ситуация. В школе сегодня гости, которые рассказывают о безопасности.",
+      "exercise": {
+        "skill": "v22.19",
+        "correct": "pick-a37f862f6095",
+        "feedback": "Слово firefighter означает «пожарный» и подходит по смыслу: в школу пришли полицейский и пожарный говорить о безопасности.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v22.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a37f862f6095",
+          "label": "firefighter",
+          "target": "practice-38-main-v22-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-90f4f9054dab",
+          "label": "secretary",
+          "target": "practice-38-main-v22-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-31de52421008",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "человек, чья работа — тушить пожары",
+        "solution": {
+          "text": "A police officer and a firefighter came to our school today to talk about safety.",
+          "translation": "Полицейский и пожарный пришли сегодня в нашу школу, чтобы поговорить о безопасности.",
+          "explanation": "Слово firefighter означает «пожарный» и подходит по смыслу: в школу пришли полицейский и пожарный говорить о безопасности."
+        }
+      }
+    },
+    {
+      "id": "practice-38-main-v22-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In this practice exercise, a ____ on the wall says the shop needs a new assistant.",
+      "speakerId": "lev",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.20"
+      ],
+      "caption": "Учебная ситуация. Представьте объявление на стене магазина о новом сотруднике.",
+      "exercise": {
+        "skill": "v22.20",
+        "correct": "pick-52d7f117032f",
+        "feedback": "Объявление о работе сообщает о свободной должности; секретарь и уборщик — это люди, а не текст.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v22.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-bb2541cc8a42",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ac58b277bb09",
+          "label": "secretary",
+          "target": "practice-38-main-v22-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-52d7f117032f",
+          "label": "job advertisement",
+          "target": "practice-38-main-v22-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Текст на стене, где сообщают о свободной должности.",
+        "solution": {
+          "text": "In this practice exercise, a job advertisement on the wall says the shop needs a new assistant.",
+          "translation": "В этом учебном упражнении объявление о работе на стене сообщает, что магазину нужен новый помощник.",
+          "explanation": "Объявление о работе сообщает о свободной должности; секретарь и уборщик — это люди, а не текст."
+        }
+      }
+    },
+    {
+      "id": "practice-38-main-v22-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In this practice office, the manager reads my ____ and then calls me about the job.",
+      "speakerId": "owen",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.21"
+      ],
+      "caption": "Учебная ситуация. Представьте офис, где руководитель читает документ кандидата и потом звонит ему.",
+      "exercise": {
+        "skill": "v22.21",
+        "correct": "pick-1175c6b133fc",
+        "feedback": "Заявку читают при приёме на работу; секретарь и уборщик — это профессии, а не документ.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v22.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-9b737ecde5dd",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-dd7516a1c298",
+          "label": "secretary",
+          "target": "practice-38-main-v22-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1175c6b133fc",
+          "label": "application",
+          "target": "practice-38-main-v22-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-38",
+      "practice": {
+        "hint": "Документ, который подают при поиске работы.",
+        "solution": {
+          "text": "In this practice office, the manager reads my application and then calls me about the job.",
+          "translation": "В этом учебном офисе менеджер читает мою заявку и потом звонит мне насчёт работы.",
+          "explanation": "Заявку читают при приёме на работу; секретарь и уборщик — это профессии, а не документ."
+        }
+      }
+    },
+    {
+      "id": "practice-38-main-v22-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "When I was young, I wanted to ____ a job at the hotel near my house.",
+      "speakerId": "lev",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.22"
+      ],
+      "caption": "Учебная ситуация. Говорим о желании устроиться на работу в юности.",
+      "exercise": {
+        "skill": "v22.22",
+        "correct": "pick-3e4964310e69",
+        "feedback": "Apply for a job — «подавать заявку на работу»; после wanted to нужен глагол, и по смыслу подходит именно apply for.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v22.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-fbeec898acd3",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8c5365882e00",
+          "label": "secretary",
+          "target": "practice-38-main-v22-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3e4964310e69",
+          "label": "apply for",
+          "target": "practice-38-main-v22-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "нужно словосочетание со значением «подать заявку на работу»",
+        "solution": {
+          "text": "When I was young, I wanted to apply for a job at the hotel near my house.",
+          "translation": "Когда я был молодым, я хотел подать заявку на работу в отеле рядом с моим домом.",
+          "explanation": "Apply for a job — «подавать заявку на работу»; после wanted to нужен глагол, и по смыслу подходит именно apply for."
+        }
+      }
+    },
+    {
+      "id": "practice-38-main-v22-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My sister has a short ____ at the office tomorrow morning.",
+      "speakerId": "owen",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.23"
+      ],
+      "caption": "Учебная ситуация. У сестры завтра утром встреча по поводу работы в офисе.",
+      "exercise": {
+        "skill": "v22.23",
+        "correct": "pick-8b245c268191",
+        "feedback": "Interview — «собеседование»; short interview в офисе естественно описывает встречу с кандидатом.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v22.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8b245c268191",
+          "label": "interview",
+          "target": "practice-38-main-v22-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e65a5e0ff16f",
+          "label": "secretary",
+          "target": "practice-38-main-v22-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d8b5c56fbdbd",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-38",
+      "practice": {
+        "hint": "короткая встреча, где задают вопросы кандидату",
+        "solution": {
+          "text": "My sister has a short interview at the office tomorrow morning.",
+          "translation": "У моей сестры завтра утром короткое собеседование в офисе.",
+          "explanation": "Interview — «собеседование»; short interview в офисе естественно описывает встречу с кандидатом."
+        }
+      }
+    },
+    {
+      "id": "practice-38-main-v22-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In this practice office, I write my ____ with my name, my address and my jobs.",
+      "speakerId": "owen",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.24"
+      ],
+      "caption": "Учебная ситуация. Представьте документ, где указаны имя, адрес и места работы.",
+      "exercise": {
+        "skill": "v22.24",
+        "correct": "pick-566f01f91c1d",
+        "feedback": "Резюме содержит имя, адрес и места работы; секретарь и уборщик — это люди.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v22.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-62c95d084146",
+          "label": "secretary",
+          "target": "practice-38-main-v22-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b3dc2b17f64b",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-566f01f91c1d",
+          "label": "CV",
+          "target": "practice-38-main-v22-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-38",
+      "practice": {
+        "hint": "Документ о себе для работодателя.",
+        "solution": {
+          "text": "In this practice office, I write my CV with my name, my address and my jobs.",
+          "translation": "В этом учебном офисе я пишу своё резюме со своим именем, своим адресом и своими местами работы.",
+          "explanation": "Резюме содержит имя, адрес и места работы; секретарь и уборщик — это люди."
+        }
+      }
+    },
+    {
+      "id": "practice-38-main-v22-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Ben is unemployed and he is ____ in the town center this week.",
+      "speakerId": "owen",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.25"
+      ],
+      "caption": "Учебная ситуация. Бен сейчас без работы и занят её поиском в центре города.",
+      "exercise": {
+        "skill": "v22.25",
+        "correct": "pick-ca6c8bee2433",
+        "feedback": "Look for a job — «искать работу»; после is нужна форма looking for a job, и она согласуется с unemployed.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v22.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e263a8fb1061",
+          "label": "secretary",
+          "target": "practice-38-main-v22-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ca6c8bee2433",
+          "label": "looking for a job",
+          "target": "practice-38-main-v22-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-81afc0598696",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-38",
+      "practice": {
+        "hint": "нужно словосочетание со значением «искать работу»",
+        "solution": {
+          "text": "Ben is unemployed and he is looking for a job in the town center this week.",
+          "translation": "Бен безработный, и на этой неделе он ищет работу в центре города.",
+          "explanation": "Look for a job — «искать работу»; после is нужна форма looking for a job, и она согласуется с unemployed."
+        }
+      }
+    },
+    {
+      "id": "practice-38-main-v22-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In this practice café, Anna works only in the morning, so her job is ____.",
+      "speakerId": "owen",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.26"
+      ],
+      "caption": "Учебная ситуация. Представьте кафе, где сотрудница работает только утром.",
+      "exercise": {
+        "skill": "v22.26",
+        "correct": "pick-414883ee2d80",
+        "feedback": "Работа только утром — это неполная занятость; секретарь и уборщик — это профессии.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v22.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-2dbeacf0f36b",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-414883ee2d80",
+          "label": "part-time",
+          "target": "practice-38-main-v22-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9fd2bcb0c30d",
+          "label": "secretary",
+          "target": "practice-38-main-v22-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-38",
+      "practice": {
+        "hint": "Работа не на весь день.",
+        "solution": {
+          "text": "In this practice café, Anna works only in the morning, so her job is part-time.",
+          "translation": "В этом учебном кафе Анна работает только утром, поэтому её работа неполная.",
+          "explanation": "Работа только утром — это неполная занятость; секретарь и уборщик — это профессии."
+        }
+      }
+    },
+    {
+      "id": "practice-38-main-v22-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In this practice story, my uncle ____ for six months, so he had no money for the bus.",
+      "speakerId": "owen",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v22.27"
+      ],
+      "caption": "Учебная ситуация. Представьте родственника, который полгода не имел работы и денег.",
+      "exercise": {
+        "skill": "v22.27",
+        "correct": "pick-4a9a391b9621",
+        "feedback": "«Был безработным» значит не имел работы; секретарь и уборщик — это профессии, а не состояние.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v22.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a5e72c9b94ea",
+          "label": "cleaner",
+          "target": "practice-38-main-v22-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2038c75c16a2",
+          "label": "secretary",
+          "target": "practice-38-main-v22-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4a9a391b9621",
+          "label": "was unemployed",
+          "target": "practice-38-main-g28-q2f2dafa7-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-38",
+      "practice": {
+        "hint": "Не иметь работы в течение какого-то времени.",
+        "solution": {
+          "text": "In this practice story, my uncle was unemployed for six months, so he had no money for the bus.",
+          "translation": "В этой учебной истории мой дядя был безработным шесть месяцев, поэтому у него не было денег на автобус.",
+          "explanation": "«Был безработным» значит не имел работы; секретарь и уборщик — это профессии, а не состояние."
+        }
+      }
+    },
+    {
+      "id": "practice-38-main-g28-q2f2dafa7-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We need someone ____ can work part-time.",
+      "speakerId": "lev",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g28-q2f2dafa7"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "For a cleaner. We need someone who can work part-time.",
+        "translation": "Ищем уборщика. Нужен человек, который может работать неполный день.",
+        "explanation": "Who связывает человека с его действием. Where относится к месту, when — ко времени. Здесь поясняем, какой человек нужен."
+      },
+      "exercise": {
+        "skill": "g28-q2f2dafa7",
+        "correct": "option-0",
+        "feedback": "Who связывает человека с его действием. Where относится к месту, when — ко времени. Здесь поясняем, какой человек нужен.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "when",
+          "target": "practice-38-main-g28-q2f2dafa7-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "who",
+          "target": "practice-38-main-g28-q2f2dafa7-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "where",
+          "target": "practice-38-main-g28-q2f2dafa7-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-38-main-g28-q2f2dafa7-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In this practice office, the woman ____ has the key to the red door is my aunt.",
+      "speakerId": "lev",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g28-q2f2dafa7"
+      ],
+      "caption": "Учебная ситуация. Представьте женщину, у которой есть ключ от красной двери.",
+      "exercise": {
+        "skill": "g28-q2f2dafa7",
+        "correct": "pick-c7035e018d19",
+        "feedback": "Придаточная часть о человеке вводится словом «who»; «when» относится ко времени, «where» — к месту.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g28-q2f2dafa7"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6bc240e0f7da",
+          "label": "where",
+          "target": "practice-38-main-g28-q2f2dafa7-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-42d5f1d24d39",
+          "label": "when",
+          "target": "practice-38-main-g28-q2f2dafa7-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c7035e018d19",
+          "label": "who",
+          "target": "u38-decision",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Слово связывает человека с придаточной частью о нём.",
+        "solution": {
+          "text": "In this practice office, the woman who has the key to the red door is my aunt.",
+          "translation": "В этом учебном офисе женщина, у которой есть ключ от красной двери, — моя тётя.",
+          "explanation": "Придаточная часть о человеке вводится словом «who»; «when» относится ко времени, «where» — к месту."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Оуэн связывает закрытую дверь с нижней диспетчерской; не обещает, что за ней Мэй.",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-38",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v22.16",
+        "kind": "word",
+        "title": "secretary",
+        "meaning": "секретарь"
+      },
+      {
+        "key": "v22.17",
+        "kind": "word",
+        "title": "cleaner",
+        "meaning": "уборщик, уборщица"
+      },
+      {
+        "key": "v22.18",
+        "kind": "word",
+        "title": "police officer",
+        "meaning": "полицейский"
+      },
+      {
+        "key": "v22.19",
+        "kind": "word",
+        "title": "firefighter",
+        "meaning": "пожарный"
+      },
+      {
+        "key": "v22.20",
+        "kind": "word",
+        "title": "job advertisement",
+        "meaning": "объявление о работе"
+      },
+      {
+        "key": "v22.21",
+        "kind": "word",
+        "title": "application",
+        "meaning": "заявка; заявление при поиске работы"
+      },
+      {
+        "key": "v22.22",
+        "kind": "word",
+        "title": "apply for",
+        "meaning": "подавать заявку на работу"
+      },
+      {
+        "key": "v22.23",
+        "kind": "word",
+        "title": "interview",
+        "meaning": "собеседование; проводить интервью"
+      },
+      {
+        "key": "v22.24",
+        "kind": "word",
+        "title": "CV / résumé",
+        "meaning": "резюме"
+      },
+      {
+        "key": "v22.25",
+        "kind": "word",
+        "title": "look for a job",
+        "meaning": "искать работу"
+      },
+      {
+        "key": "v22.26",
+        "kind": "word",
+        "title": "work full-time / part-time",
+        "meaning": "работать полный / неполный день"
+      },
+      {
+        "key": "v22.27",
+        "kind": "word",
+        "title": "be unemployed",
+        "meaning": "быть безработным"
+      },
+      {
+        "key": "g28",
+        "kind": "grammar",
+        "title": "Who, which, that, where — определительные придаточные",
+        "meaning": "Короткая придаточная часть объясняет, о каком человеке, предмете или месте говорится. Она идёт сразу после существительного: the person who has the key.",
+        "example": "For a cleaner. We need someone who can work part-time."
+      },
+      {
+        "key": "g28-q2f2dafa7",
+        "kind": "grammar",
+        "title": "Who, which, that, where — определительные придаточные",
+        "meaning": "Короткая придаточная часть объясняет, о каком человеке, предмете или месте говорится. Она идёт сразу после существительного: the person who has the key.",
+        "example": "For a cleaner. We need someone who can work part-time."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e38d.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e38d.a",
+      "story.route-f"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v22.16",
+        "prompt": "Not the ____ job below it?",
+        "answer": "secretary",
+        "wrong": [
+          "cleaner",
+          "police officer"
+        ],
+        "feedback": "Восстановите выражение «секретарь» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v22.17",
+        "prompt": "For a ____. We need someone who can work part-time.",
+        "answer": "cleaner",
+        "wrong": [
+          "secretary",
+          "police officer"
+        ],
+        "feedback": "Восстановите выражение «уборщик, уборщица» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v22.18",
+        "prompt": "Could a ____ or firefighter get in from the other side?",
+        "answer": "police officer",
+        "wrong": [
+          "secretary",
+          "cleaner"
+        ],
+        "feedback": "Восстановите выражение «полицейский» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v22.19",
+        "prompt": "Could a police officer or ____ get in from the other side?",
+        "answer": "firefighter",
+        "wrong": [
+          "secretary",
+          "cleaner"
+        ],
+        "feedback": "Восстановите выражение «пожарный» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v22.20",
+        "prompt": "This ____ covers the red door on the plan.",
+        "answer": "job advertisement",
+        "wrong": [
+          "secretary",
+          "cleaner"
+        ],
+        "feedback": "Восстановите выражение «объявление о работе» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v22.21",
+        "prompt": "Old. That ____ is closed. We share the wall with the town club.",
+        "answer": "application",
+        "wrong": [
+          "secretary",
+          "cleaner"
+        ],
+        "feedback": "Восстановите выражение «заявка; заявление при поиске работы» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v22.22",
+        "prompt": "Did you ____ a job here when you were young?",
+        "answer": "apply for",
+        "wrong": [
+          "secretary",
+          "cleaner"
+        ],
+        "feedback": "Восстановите выражение «подавать заявку на работу» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v22.23",
+        "prompt": "Yes. A very short CV. I was unemployed and looking for a job, with no stories for the ____.",
+        "answer": "interview",
+        "wrong": [
+          "secretary",
+          "cleaner"
+        ],
+        "feedback": "Восстановите выражение «собеседование; проводить интервью» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v22.24",
+        "prompt": "Yes. A very short ____. I was unemployed and looking for a job, with no stories for the interview.",
+        "answer": "CV",
+        "wrong": [
+          "secretary",
+          "cleaner"
+        ],
+        "feedback": "Восстановите выражение «резюме» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v22.25",
+        "prompt": "Yes. A very short CV. I was unemployed and ____, with no stories for the interview.",
+        "answer": "looking for a job",
+        "wrong": [
+          "secretary",
+          "cleaner"
+        ],
+        "feedback": "Восстановите выражение «искать работу» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v22.26",
+        "prompt": "For a cleaner. We need someone who can work ____.",
+        "answer": "part-time",
+        "wrong": [
+          "secretary",
+          "cleaner"
+        ],
+        "feedback": "Восстановите выражение «работать полный / неполный день» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v22.27",
+        "prompt": "Yes. A very short CV. I ____ and looking for a job, with no stories for the interview.",
+        "answer": "was unemployed",
+        "wrong": [
+          "secretary",
+          "cleaner"
+        ],
+        "feedback": "Восстановите выражение «быть безработным» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g28-q2f2dafa7",
+        "prompt": "We need someone ____ can work part-time.",
+        "answer": "who",
+        "wrong": [
+          "where",
+          "when"
+        ],
+        "feedback": "Who связывает человека с его действием. Where относится к месту, when — ко времени. Здесь поясняем, какой человек нужен.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r38-rain",
+    "contact": "owen",
+    "contactRole": "Депо",
+    "phoneContext": "Оуэн связывает закрытую дверь с нижней диспетчерской; не обещает, что за ней Мэй.",
+    "openings": [
+      "The old wire goes to the lower desk. The wall does not tell us who is inside.",
+      "The old wire goes to the lower desk. The wall does not tell us who is inside."
+    ],
+    "reply": "Good. Bring a light too.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 38 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g28",
+        "title": "Who, which, that, where — определительные придаточные",
+        "overview": "Короткая придаточная часть объясняет, о каком человеке, предмете или месте говорится. Она идёт сразу после существительного: the person who has the key.",
+        "sections": [
+          {
+            "title": "Какое слово выбрать",
+            "paragraphs": [
+              "В этом блоке используются простые уточняющие придаточные без запятых: уточнение помогает понять, какой именно предмет или человек нужен."
+            ],
+            "table": {
+              "headers": [
+                "Что уточняется",
+                "Слово",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Человек",
+                  "who / that",
+                  "the woman who has the key"
+                ],
+                [
+                  "Предмет или животное",
+                  "which / that",
+                  "the box that is on the desk"
+                ],
+                [
+                  "Место, где происходит действие",
+                  "where",
+                  "the room where we met"
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Порядок слов и роль местоимения",
+            "paragraphs": [
+              "В the person who called местоимение who само выполняет роль подлежащего: это человек позвонил. Не добавляй he после who. Вопросительного порядка слов здесь нет.",
+              "В the note that I found подлежащее — I, а that обозначает найденную записку, то есть дополнение. Если местоимение — дополнение, в коротком разговорном определении его иногда опускают: the note I found. Если оно подлежащее, так делать нельзя."
+            ],
+            "examples": [
+              {
+                "en": "Jo is the person who saw the bus.",
+                "ru": "Джо — человек, который видел автобус."
+              },
+              {
+                "en": "This is the key that opens the door.",
+                "ru": "Это ключ, который открывает дверь."
+              },
+              {
+                "en": "Show me the room where you waited.",
+                "ru": "Покажи мне комнату, где ты ждал."
+              },
+              {
+                "en": "This is the note I found.",
+                "ru": "Это записка, которую я нашёл."
+              }
+            ]
+          },
+          {
+            "title": "Согласование и границы",
+            "paragraphs": [
+              "Глагол после who/that согласуется с определяемым словом: the person who lives here, the people who live here. Не путай where и which: the room where we met — в комнате встретились; the room that has two doors — сама комната имеет две двери.",
+              "Дополнительные замечания с запятыми и сложные формы whom/whose выходят за базовую задачу этого блока. На A2 важно узнавать короткое уточнение и понимать, к какому существительному оно относится."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "The girl who she drew the bus is here.",
+            "right": "The girl who drew the bus is here.",
+            "explanation": "Who уже является подлежащим; she дублирует его."
+          },
+          {
+            "wrong": "This is the key where opens the door.",
+            "right": "This is the key that opens the door.",
+            "explanation": "Ключ — предмет, а не место действия."
+          },
+          {
+            "wrong": "The person who live here is away.",
+            "right": "The person who lives here is away.",
+            "explanation": "Person — единственное число, поэтому lives."
+          }
+        ],
+        "recap": [
+          "Какое существительное уточняет придаточная часть?",
+          "Нужны who для человека, which/that для вещи или where для места действия?",
+          "Не продублировано ли подлежащее и согласован ли глагол?"
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-036-phone",
+      "version": "1.0.0",
+      "goal": "Оуэн связывает закрытую дверь с нижней диспетчерской; не обещает, что за ней Мэй.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "Then we can test the wire before we break anything.",
+              "translation": "Тогда можем проверить провод, прежде чем что-то ломать.",
+              "response": [
+                {
+                  "text": "Good. Bring a light too.",
+                  "translation": "Хорошо. Возьми ещё фонарь."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "The old wire goes to the lower desk. The wall does not tell us who is inside.",
+        "translation": "Старый провод идёт к нижней диспетчерской. Стена не говорит, кто внутри."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Старый провод идёт к нижней диспетчерской. Стена не говорит, кто внутри.",
+        "Старый провод идёт к нижней диспетчерской. Стена не говорит, кто внутри."
+      ],
+      "replies": [
+        {
+          "text": "Then we can test the wire before we break anything.",
+          "translation": "Тогда можем проверить провод, прежде чем что-то ломать."
+        }
+      ],
+      "patterns": [
+        "Then we can test the wire before we break anything.",
+        "This job advertisement covers the red door on the plan.",
+        "For a cleaner. We need someone who can work part-time.",
+        "Not the secretary job below it?",
+        "Old. That application is closed. We share the wall with the town club.",
+        "Did you apply for a job here when you were young?",
+        "Yes. A very short CV. I was unemployed and looking for a job, with no stories for the interview.",
+        "Now you work full-time. And know every door.",
+        "I helped build the wall in front of that one. It led to the lower desk.",
+        "Could a police officer or firefighter get in from the other side?",
+        "Not through this wall. But a person inside could still call on the old wire.",
+        "Then we need the wire, and a way to reach that door."
+      ]
+    }
+  }
+}

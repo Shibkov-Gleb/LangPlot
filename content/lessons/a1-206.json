@@ -1,0 +1,983 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-206",
+    "version": "1.0.0",
+    "title": "Подарок без обязательства",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 206"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "ada",
+      "name": "Ада",
+      "knownFacts": []
+    },
+    {
+      "id": "luis",
+      "name": "Луис",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-70fd4f3a046946a7a0f2a71a",
+      "path": "assets/voices/en-a1/70fd4f3a046946a7a0f2a71a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "house",
+      "path": "assets/season/family.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-7a3274a1270876a8d1b7b9b4",
+      "path": "assets/voices/en-a1/7a3274a1270876a8d1b7b9b4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8bb0c70e9bc3d02b98ac4c47",
+      "path": "assets/voices/en-a1/8bb0c70e9bc3d02b98ac4c47.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-599c6126baa757d9f0bf4989",
+      "path": "assets/voices/en-a1/599c6126baa757d9f0bf4989.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e8dabac7f01335a5096db0a2",
+      "path": "assets/voices/en-a1/e8dabac7f01335a5096db0a2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3c3dbe7be55ed5814073409b",
+      "path": "assets/voices/en-a1/3c3dbe7be55ed5814073409b.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g32",
+      "description": "Соединить мысли"
+    },
+    {
+      "id": "a1.v30.01",
+      "description": "party"
+    },
+    {
+      "id": "a1.v30.02",
+      "description": "celebration"
+    },
+    {
+      "id": "a1.v30.03",
+      "description": "present (gift)"
+    },
+    {
+      "id": "a1.v30.04",
+      "description": "invitation"
+    },
+    {
+      "id": "a1.v19.20",
+      "description": "help (v)"
+    },
+    {
+      "id": "a1.v19.21",
+      "description": "What do you do?"
+    },
+    {
+      "id": "a1.v19.22",
+      "description": "I work in an office."
+    },
+    {
+      "id": "a1.v19.23",
+      "description": "I work from nine to five."
+    },
+    {
+      "id": "a1.v19.24",
+      "description": "I'm looking for a job."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "На столе появляется небольшой подарок: прочная новая ручка для сумки, которую можно пришить когда угодно. Никто не требует выбросить старую красную починку. Илья помогает подписать открытку именами тех, кто пожелал участвовать. Марта ещё не пришла, и у каждого есть маленькое полезное дело.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "previous-known",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Назовите своё имя по буквам. Партнёр записывает; затем сравните запись и исправьте одну букву, если нужно."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Here is her invitation.",
+      "resourceId": "house",
+      "marks": [
+        {
+          "text": "invitation",
+          "note": "a1.v30.04"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "luis",
+      "voiceId": "voice-70fd4f3a046946a7a0f2a71a"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "And this is a present for Marta.",
+      "resourceId": "house",
+      "marks": [
+        {
+          "text": "present",
+          "note": "a1.v30.03"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-7a3274a1270876a8d1b7b9b4"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "A little celebration.",
+      "resourceId": "house",
+      "marks": [
+        {
+          "text": "celebration",
+          "note": "a1.v30.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ada",
+      "voiceId": "voice-8bb0c70e9bc3d02b98ac4c47"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Is this a party?",
+      "resourceId": "house",
+      "marks": [
+        {
+          "text": "party",
+          "note": "a1.v30.01"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "voiceId": "voice-599c6126baa757d9f0bf4989",
+      "caption": "Назовите своё имя по буквам. Партнёр записывает; затем сравните запись и исправьте одну букву, если нужно."
+    },
+    {
+      "id": "previous-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья принимает приглашение; в 206 помогает подготовить небольшую встречу.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-0",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья предлагает помощь заранее; в 206 приходит расставить чашки.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-1",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-choice-0",
+          "label": "Продолжить",
+          "target": "previous-0",
+          "condition": {
+            "flag": "a1.decision.205",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-choice-1",
+          "label": "Продолжить",
+          "target": "previous-1",
+          "condition": {
+            "flag": "a1.decision.205",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-known-0",
+          "label": "Продолжить",
+          "target": "previous-choice",
+          "condition": {
+            "flag": "known.a1.decision.205",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-known-1",
+          "label": "Продолжить",
+          "target": "line-1",
+          "condition": {
+            "flag": "known.a1.decision.205",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "I am here ____ I want to help.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "because",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "or",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "but",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Соединить мысли»",
+      "objectiveIds": [
+        "a1.g32"
+      ],
+      "exercise": {
+        "skill": "a1.g32",
+        "correct": "answer-0",
+        "feedback": "And добавляет, but противопоставляет, or предлагает выбор, because называет причину.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "party\ncelebration\npresent (gift)\ninvitation",
+      "resourceId": "house",
+      "marks": [
+        {
+          "text": "party",
+          "note": "a1.v30.01"
+        },
+        {
+          "text": "celebration",
+          "note": "a1.v30.02"
+        },
+        {
+          "text": "present (gift)",
+          "note": "a1.v30.03"
+        },
+        {
+          "text": "invitation",
+          "note": "a1.v30.04"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "party",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "present (gift)",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "invitation",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: вечеринка",
+      "objectiveIds": [
+        "a1.v30.01"
+      ],
+      "exercise": {
+        "skill": "a1.v30.01",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "invitation",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "Christmas",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "celebration",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: праздник; торжество",
+      "objectiveIds": [
+        "a1.v30.02"
+      ],
+      "exercise": {
+        "skill": "a1.v30.02",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Easter",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "present (gift)",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "Christmas",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: подарок",
+      "objectiveIds": [
+        "a1.v30.03"
+      ],
+      "exercise": {
+        "skill": "a1.v30.03",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "invitation",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "Easter",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "New Year",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: приглашение",
+      "objectiveIds": [
+        "a1.v30.04"
+      ],
+      "exercise": {
+        "skill": "a1.v30.04",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I work in an office.",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I work from nine to five.",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "help (v)",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: помогать",
+      "objectiveIds": [
+        "a1.v19.20"
+      ],
+      "exercise": {
+        "skill": "a1.v19.20",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 5,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I'm looking for a job.",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "What do you do?",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I work from nine to five.",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Кто вы по профессии?",
+      "objectiveIds": [
+        "a1.v19.21"
+      ],
+      "exercise": {
+        "skill": "a1.v19.21",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I work in an office.",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I'm looking for a job.",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "job",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Я работаю в офисе.",
+      "objectiveIds": [
+        "a1.v19.22"
+      ],
+      "exercise": {
+        "skill": "a1.v19.22",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "job",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "work (n)",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I work from nine to five.",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Я работаю с девяти до пяти.",
+      "objectiveIds": [
+        "a1.v19.23"
+      ],
+      "exercise": {
+        "skill": "a1.v19.23",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 9
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "office",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I'm looking for a job.",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "work (n)",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Я ищу работу.",
+      "objectiveIds": [
+        "a1.v19.24"
+      ],
+      "exercise": {
+        "skill": "a1.v19.24",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 9
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Назовите получателя подарка и повод встречи простыми словами.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "This present is for Marta. We meet here today.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. Next to the cups.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ada",
+      "voiceId": "voice-e8dabac7f01335a5096db0a2"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Good. You know her bag.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ada",
+      "voiceId": "voice-3c3dbe7be55ed5814073409b"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "I can put it on the table.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.206": true
+          },
+          "journalEntry": "Илья ставит подарок на виду; в 207 Марта замечает его при входе."
+        },
+        {
+          "id": "choose-b",
+          "label": "I can give it to her.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.206": false
+          },
+          "journalEntry": "Илья берёт подарок для вручения; в 207 встречает Марту у двери."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ada"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Марта приходит, а разговор неожиданно начинается с обычных праздников.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g32",
+        "kind": "grammar",
+        "title": "Соединить мысли",
+        "meaning": "And добавляет, but противопоставляет, or предлагает выбор, because называет причину. После because нужна законченная мысль.",
+        "example": "I am here because I want to help."
+      },
+      {
+        "key": "a1.v30.01",
+        "kind": "word",
+        "title": "party",
+        "meaning": "вечеринка"
+      },
+      {
+        "key": "a1.v30.02",
+        "kind": "word",
+        "title": "celebration",
+        "meaning": "праздник; торжество"
+      },
+      {
+        "key": "a1.v30.03",
+        "kind": "word",
+        "title": "present (gift)",
+        "meaning": "подарок"
+      },
+      {
+        "key": "a1.v30.04",
+        "kind": "word",
+        "title": "invitation",
+        "meaning": "приглашение"
+      },
+      {
+        "key": "a1.v19.20",
+        "kind": "word",
+        "title": "help (v)",
+        "meaning": "помогать"
+      },
+      {
+        "key": "a1.v19.21",
+        "kind": "word",
+        "title": "What do you do?",
+        "meaning": "Кто вы по профессии?"
+      },
+      {
+        "key": "a1.v19.22",
+        "kind": "word",
+        "title": "I work in an office.",
+        "meaning": "Я работаю в офисе."
+      },
+      {
+        "key": "a1.v19.23",
+        "kind": "word",
+        "title": "I work from nine to five.",
+        "meaning": "Я работаю с девяти до пяти."
+      },
+      {
+        "key": "a1.v19.24",
+        "kind": "word",
+        "title": "I'm looking for a job.",
+        "meaning": "Я ищу работу."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.206",
+    "carryFlags": [
+      "a1.decision.205"
+    ],
+    "contact": "ada",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Ада, лично. Знает, что подарок не должен заставлять Марту отказываться от любимой вещи. Учебная цель: Назовите получателя подарка и повод встречи простыми словами.",
+    "reply": "Thank you.",
+    "openings": [
+      "Is this present for Marta?",
+      "Where can I put it?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Кухня Луиса",
+      "time": "День прощальной встречи",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

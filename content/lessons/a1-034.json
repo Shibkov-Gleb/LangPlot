@@ -1,0 +1,950 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-034",
+    "version": "1.0.0",
+    "title": "Один билет",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 34"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "marta",
+      "name": "Марта",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-e8880fe3c14fc1a6e6de3ee9",
+      "path": "assets/voices/en-a1/e8880fe3c14fc1a6e6de3ee9.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "stop",
+      "path": "assets/last-row/arrival.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-3f2cf7922fa4aed29fb30dab",
+      "path": "assets/voices/en-a1/3f2cf7922fa4aed29fb30dab.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ab904ed447b191b854e4767d",
+      "path": "assets/voices/en-a1/ab904ed447b191b854e4767d.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e74fd7725ef24dcebc56afe7",
+      "path": "assets/voices/en-a1/e74fd7725ef24dcebc56afe7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-14e96b95347f0f2b145a175b",
+      "path": "assets/voices/en-a1/14e96b95347f0f2b145a175b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e09ee45f914da947c6247fb5",
+      "path": "assets/voices/en-a1/e09ee45f914da947c6247fb5.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g18",
+      "description": "Первое упоминание"
+    },
+    {
+      "id": "a1.v16.06",
+      "description": "taxi"
+    },
+    {
+      "id": "a1.v16.07",
+      "description": "bicycle"
+    },
+    {
+      "id": "a1.v16.08",
+      "description": "plane"
+    },
+    {
+      "id": "a1.v16.09",
+      "description": "ticket"
+    },
+    {
+      "id": "a1.v16.10",
+      "description": "platform"
+    },
+    {
+      "id": "a1.v05.07",
+      "description": "six"
+    },
+    {
+      "id": "a1.v05.08",
+      "description": "seven"
+    },
+    {
+      "id": "a1.v05.09",
+      "description": "eight"
+    },
+    {
+      "id": "a1.v05.10",
+      "description": "nine"
+    },
+    {
+      "id": "a1.v05.11",
+      "description": "ten"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "На остановке к автобусу подъезжает такси. Оуэн открывает дверь и проверяет билет Ильи, пока Марта растирает пальцами старую нитку. Илья видит рядом велосипед, привязанный к стойке, и почти забывает отдать бумагу. Оуэн ждёт, улыбаясь краем рта.",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Прочтите две знакомые фразы. В сообщении голос обычно идёт вниз; вопрос-переспрос можно произнести с подъёмом."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. A bicycle.",
+      "resourceId": "stop",
+      "marks": [
+        {
+          "text": "bicycle",
+          "note": "a1.v16.07"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-e8880fe3c14fc1a6e6de3ee9"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "A bicycle?",
+      "resourceId": "stop",
+      "marks": [
+        {
+          "text": "bicycle",
+          "note": "a1.v16.07"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-3f2cf7922fa4aed29fb30dab"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "My ticket.",
+      "resourceId": "stop",
+      "marks": [
+        {
+          "text": "ticket",
+          "note": "a1.v16.09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-ab904ed447b191b854e4767d"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Your ticket, please.",
+      "resourceId": "stop",
+      "marks": [
+        {
+          "text": "ticket",
+          "note": "a1.v16.09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "voiceId": "voice-e74fd7725ef24dcebc56afe7",
+      "caption": "Прочтите две знакомые фразы. В сообщении голос обычно идёт вниз; вопрос-переспрос можно произнести с подъёмом."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "I have ____ bag.",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "two",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "a",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "an",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Первое упоминание»",
+      "objectiveIds": [
+        "a1.g18"
+      ],
+      "exercise": {
+        "skill": "a1.g18",
+        "correct": "answer-1",
+        "feedback": "A/an ставится перед одним исчисляемым предметом.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "taxi\nbicycle\nplane\nticket\nplatform",
+      "resourceId": "stop",
+      "marks": [
+        {
+          "text": "taxi",
+          "note": "a1.v16.06"
+        },
+        {
+          "text": "bicycle",
+          "note": "a1.v16.07"
+        },
+        {
+          "text": "plane",
+          "note": "a1.v16.08"
+        },
+        {
+          "text": "ticket",
+          "note": "a1.v16.09"
+        },
+        {
+          "text": "platform",
+          "note": "a1.v16.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "ticket",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "taxi",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "plane",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: такси",
+      "objectiveIds": [
+        "a1.v16.06"
+      ],
+      "exercise": {
+        "skill": "a1.v16.06",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "bicycle",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "ticket",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "platform",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: велосипед",
+      "objectiveIds": [
+        "a1.v16.07"
+      ],
+      "exercise": {
+        "skill": "a1.v16.07",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "platform",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "map",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "plane",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: самолёт",
+      "objectiveIds": [
+        "a1.v16.08"
+      ],
+      "exercise": {
+        "skill": "a1.v16.08",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "road",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "ticket",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "map",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: проездной билет",
+      "objectiveIds": [
+        "a1.v16.09"
+      ],
+      "exercise": {
+        "skill": "a1.v16.09",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "platform",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "road",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "left",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: путь; платформа по номеру пути",
+      "objectiveIds": [
+        "a1.v16.10"
+      ],
+      "exercise": {
+        "skill": "a1.v16.10",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "eight",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "nine",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "six",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: шесть",
+      "objectiveIds": [
+        "a1.v05.07"
+      ],
+      "exercise": {
+        "skill": "a1.v05.07",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "ten",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "seven",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "nine",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: семь",
+      "objectiveIds": [
+        "a1.v05.08"
+      ],
+      "exercise": {
+        "skill": "a1.v05.08",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "eight",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "ten",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "eleven",
+          "target": "word-8",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: восемь",
+      "objectiveIds": [
+        "a1.v05.09"
+      ],
+      "exercise": {
+        "skill": "a1.v05.09",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "eleven",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "twelve",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "nine",
+          "target": "word-10",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: девять",
+      "objectiveIds": [
+        "a1.v05.10"
+      ],
+      "exercise": {
+        "skill": "a1.v05.10",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-10",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "thirteen",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "ten",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "twelve",
+          "target": "word-10",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: десять",
+      "objectiveIds": [
+        "a1.v05.11"
+      ],
+      "exercise": {
+        "skill": "a1.v05.11",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 10,
+        "total": 10
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Передайте билет и назовите транспорт, который привлёк внимание героя.",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "My ticket. A bicycle.",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Your ticket. Thank you.",
+      "resourceId": "stop",
+      "marks": [
+        {
+          "text": "ticket",
+          "note": "a1.v16.09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-14e96b95347f0f2b145a175b"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. My bicycle.",
+      "resourceId": "stop",
+      "marks": [
+        {
+          "text": "bicycle",
+          "note": "a1.v16.07"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-e09ee45f914da947c6247fb5"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "My ticket, please.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.34": true
+          },
+          "journalEntry": "Оуэн возвращает билет после проверки."
+        },
+        {
+          "id": "choose-b",
+          "label": "A bicycle?",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.34": false
+          },
+          "journalEntry": "Пассажир рядом подтверждает владение велосипедом; Илья возвращается к билету."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Когда дверь закрывается, Илья кладёт проверенный билет под фотографию.",
+      "resourceId": "stop",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g18",
+        "kind": "grammar",
+        "title": "Первое упоминание",
+        "meaning": "A/an ставится перед одним исчисляемым предметом. Выбор зависит от звука следующего слова: a bag, an apple.",
+        "example": "I have a bag."
+      },
+      {
+        "key": "a1.v16.06",
+        "kind": "word",
+        "title": "taxi",
+        "meaning": "такси"
+      },
+      {
+        "key": "a1.v16.07",
+        "kind": "word",
+        "title": "bicycle",
+        "meaning": "велосипед"
+      },
+      {
+        "key": "a1.v16.08",
+        "kind": "word",
+        "title": "plane",
+        "meaning": "самолёт"
+      },
+      {
+        "key": "a1.v16.09",
+        "kind": "word",
+        "title": "ticket",
+        "meaning": "проездной билет"
+      },
+      {
+        "key": "a1.v16.10",
+        "kind": "word",
+        "title": "platform",
+        "meaning": "путь; платформа по номеру пути"
+      },
+      {
+        "key": "a1.v05.07",
+        "kind": "word",
+        "title": "six",
+        "meaning": "шесть"
+      },
+      {
+        "key": "a1.v05.08",
+        "kind": "word",
+        "title": "seven",
+        "meaning": "семь"
+      },
+      {
+        "key": "a1.v05.09",
+        "kind": "word",
+        "title": "eight",
+        "meaning": "восемь"
+      },
+      {
+        "key": "a1.v05.10",
+        "kind": "word",
+        "title": "nine",
+        "meaning": "девять"
+      },
+      {
+        "key": "a1.v05.11",
+        "kind": "word",
+        "title": "ten",
+        "meaning": "десять"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.34",
+    "carryFlags": [
+      "a1.decision.33"
+    ],
+    "contact": "marta",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Марта. Устный обмен во время стоянки; видит билет и велосипед. Учебная цель: Передайте билет и назовите транспорт, который привлёк внимание героя.",
+    "reply": "Thank you.",
+    "openings": [
+      "Your ticket?",
+      "A taxi?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Промежуточная остановка",
+      "time": "Июнь 2006 · первый ознакомительный рейс",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

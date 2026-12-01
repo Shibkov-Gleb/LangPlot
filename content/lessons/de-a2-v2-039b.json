@@ -1,0 +1,1450 @@
+{
+  "schemaVersion": 5,
+  "manifest": {
+    "id": "langplot.de.a2.de-a2-v2-039b",
+    "version": "1.0.0",
+    "title": "Последний проход",
+    "language": "de",
+    "level": "A2",
+    "status": "draft",
+    "description": "Чужое завтра · переработанная редакция · урок 39"
+  },
+  "entrySceneId": "u85-arrival",
+  "characters": [
+    {
+      "id": "mara",
+      "name": "Мара",
+      "knownFacts": []
+    },
+    {
+      "id": "michail",
+      "name": "Михаил",
+      "knownFacts": []
+    },
+    {
+      "id": "lena",
+      "name": "Лена",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "de.a2.v30.19",
+      "description": "наконец"
+    },
+    {
+      "id": "de.a2.v30.20",
+      "description": "внезапно"
+    },
+    {
+      "id": "de.a2.v30.21",
+      "description": "пунктуальный; точно вовремя"
+    },
+    {
+      "id": "de.a2.v30.22",
+      "description": "своевременно; до нужного момента"
+    },
+    {
+      "id": "de.a2.v30.23",
+      "description": "длиться"
+    },
+    {
+      "id": "de.a2.v30.24",
+      "description": "как можно скорее"
+    },
+    {
+      "id": "de.a2.v30.25",
+      "description": "перенести назначенную встречу"
+    },
+    {
+      "id": "de.a2.v30.26",
+      "description": "планировать заранее"
+    },
+    {
+      "id": "de.a2.v20.20",
+      "description": "грамматика"
+    },
+    {
+      "id": "de.a2.v20.21",
+      "description": "словарный запас"
+    },
+    {
+      "id": "de.a2.v20.23",
+      "description": "перевод"
+    },
+    {
+      "id": "de.a2.v20.24",
+      "description": "переводить на другой язык"
+    },
+    {
+      "id": "de.a2.v20.27",
+      "description": "делать записи"
+    },
+    {
+      "id": "de.a2.v21.15",
+      "description": "готовиться к чему-либо"
+    },
+    {
+      "id": "de.a2.v22.12",
+      "description": "фотограф"
+    },
+    {
+      "id": "de.a2.v22.18",
+      "description": "заявка на работу; пакет документов"
+    },
+    {
+      "id": "de.a2.v39.19",
+      "description": "контактные данные"
+    },
+    {
+      "id": "de.a2.v29.12",
+      "description": "кабель"
+    },
+    {
+      "id": "de.a2.v29.15",
+      "description": "пароль"
+    },
+    {
+      "id": "de.a2.v29.18",
+      "description": "подключение; связь"
+    },
+    {
+      "id": "de.a2.v29.27",
+      "description": "включить / выключить"
+    },
+    {
+      "id": "de.a2.v30.17",
+      "description": "ещё; всё ещё"
+    },
+    {
+      "id": "de.a2.g25.2",
+      "description": "Seit — начиная с момента и до сих пор; часто Präsens: seit einem Jahr. Aus — изнутри/происхождение, von — от источника."
+    }
+  ],
+  "resources": [
+    {
+      "id": "bg-lake-bank-rain",
+      "path": "assets/german/rework-2026/lake-bank-rain.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-mara-neutral",
+      "path": "assets/german/a1-v2/mara-neutral.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-michail-2038-neutral",
+      "path": "assets/german/rework-2026/michail-2038-neutral.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-lena-2038-neutral",
+      "path": "assets/german/rework-2026/lena-2038-neutral.webp",
+      "mediaType": "image"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u85-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Мара раскладывает три подписанные карточки для ещё не прибывших людей. Михаил собирается попросить дополнительную встречу, но видит, что свободной карточки нет.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "u85-memory-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u85-memory-check",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-check-0",
+          "label": "Продолжить",
+          "target": "u85-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a2.choice-84",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-check-1",
+          "label": "Продолжить",
+          "target": "u85-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a2.choice-84",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "u85-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Данные камеры и слова Мары не сливаются в один источник. В памяти героя: «Wir behalten die Zeiten getrennt.»",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "u85-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "u85-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Следствие подтверждает погрешность записи. В памяти героя: «Wir fragen nach der Genauigkeit der Uhr.»",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "u85-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "u85-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Danach ist dieser Weg zu.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "u85-line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mara",
+      "portraitId": "portrait-mara-neutral"
+    },
+    {
+      "id": "u85-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Kann man einfach noch einmal kommen?",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [
+        {
+          "text": "noch",
+          "note": "de.a2.v30.17"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "u85-line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "michail",
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u85-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Nicht ohne neue Vorbereitung.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "u85-line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mara",
+      "portraitId": "portrait-mara-neutral"
+    },
+    {
+      "id": "u85-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dann melden wir alles jetzt.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "u85-x0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u85-x0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ich wollte eine Person selbst fragen.",
+      "speakerId": "michail",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-x1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u85-x1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Das würde einen zusätzlichen Weg brauchen.",
+      "speakerId": "mara",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-x2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mara-neutral"
+    },
+    {
+      "id": "u85-x2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Und für diese drei wartet schon jemand?",
+      "speakerId": "michail",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-x3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u85-x3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ja. Sie sollen nicht auf eine neue Reise von dir warten.",
+      "speakerId": "mara",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-x4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mara-neutral"
+    },
+    {
+      "id": "u85-x4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Wir können die Fragen schriftlich übergeben.",
+      "speakerId": "lena",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-x5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u85-x5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dann nehme ich die langsamere Antwort.",
+      "speakerId": "michail",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-x6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u85-x6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ich verspreche dir trotzdem nicht, dass jeder antworten kann.",
+      "speakerId": "mara",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-x7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mara-neutral"
+    },
+    {
+      "id": "u85-x7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Schreib das dazu. Auch das ist eine Antwort auf meinen Plan.",
+      "speakerId": "michail",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-x8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u85-x8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Und wir melden das Zeitfenster jetzt.",
+      "speakerId": "lena",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-x9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u85-x9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bevor es nur noch eine alte Nachricht ist.",
+      "speakerId": "mara",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [
+        {
+          "text": "noch",
+          "note": "de.a2.v30.17"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-document",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mara-neutral"
+    },
+    {
+      "id": "u85-document",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Letztes Fenster an diesem Ort. Weitere Anreise braucht neue Koordinaten und Technik. Personen zuerst sichern.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-document",
+          "label": "Далее",
+          "target": "u85-reading-notes",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Подтверждение · прочитайте документ"
+    },
+    {
+      "id": "u85-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Wir melden den Termin sofort.",
+          "target": "u85-answer-0",
+          "setFlags": {
+            "de.a2.choice-85": true
+          },
+          "journalEntry": "Информация поступает следствию без задержки."
+        },
+        {
+          "id": "decision-1",
+          "label": "Wir lassen zwei Menschen die Zeit lesen.",
+          "target": "u85-answer-1",
+          "setFlags": {
+            "de.a2.choice-85": false
+          },
+          "journalEntry": "Двойная сверка защищает от ошибки чтения."
+        }
+      ],
+      "caption": "Сюжетное решение · языковые ошибки его не меняют"
+    },
+    {
+      "id": "u85-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mit dem gesamten Plan.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "u85-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u85-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Информация поступает следствию без задержки.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u85-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dann melden wir gemeinsam.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "u85-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u85-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Двойная сверка защищает от ошибки чтения.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Короткая пауза перед разговором.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь доступны на странице курса.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    },
+    {
+      "id": "u85-reading-notes",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Wir sind pünktlich gekommen.\nBitte antworte so bald wie möglich.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [
+        {
+          "text": "pünktlich",
+          "note": "de.a2.v30.21"
+        },
+        {
+          "text": "so bald wie möglich",
+          "note": "de.a2.v30.24"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-practice-v30-19",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебные примеры для чтения · не факты биографии героев"
+    },
+    {
+      "id": "u85-practice-v30-19",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Die Antwort ist ____ da.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "correct",
+          "label": "endlich",
+          "target": "u85-practice-v30-19-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-1",
+          "label": "plötzlich",
+          "target": "u85-practice-v30-19",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "pünktlich",
+          "target": "u85-practice-v30-19",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v30.19"
+      ],
+      "exercise": {
+        "skill": "de.a2.v30.19",
+        "correct": "correct",
+        "feedback": "наконец",
+        "review": false
+      }
+    },
+    {
+      "id": "u85-practice-v30-19-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Die Antwort ist endlich da.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [
+        {
+          "text": "endlich",
+          "note": "de.a2.v30.19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-practice-v30-20",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u85-practice-v30-20",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Dann war ____ das Licht aus.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "rechtzeitig",
+          "target": "u85-practice-v30-20",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "plötzlich",
+          "target": "u85-practice-v30-20-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "pünktlich",
+          "target": "u85-practice-v30-20",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v30.20"
+      ],
+      "exercise": {
+        "skill": "de.a2.v30.20",
+        "correct": "correct",
+        "feedback": "внезапно",
+        "review": false
+      }
+    },
+    {
+      "id": "u85-practice-v30-20-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Dann war plötzlich das Licht aus.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [
+        {
+          "text": "plötzlich",
+          "note": "de.a2.v30.20"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-practice-v30-22",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u85-practice-v30-22",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Die Warnung kam ____.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "so bald wie möglich",
+          "target": "u85-practice-v30-22",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "rechtzeitig",
+          "target": "u85-practice-v30-22-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "dauern",
+          "target": "u85-practice-v30-22",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v30.22"
+      ],
+      "exercise": {
+        "skill": "de.a2.v30.22",
+        "correct": "correct",
+        "feedback": "своевременно; до нужного момента",
+        "review": false
+      }
+    },
+    {
+      "id": "u85-practice-v30-22-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Die Warnung kam rechtzeitig.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [
+        {
+          "text": "rechtzeitig",
+          "note": "de.a2.v30.22"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-practice-v30-23",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u85-practice-v30-23",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Wie lange wird das ____?",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "correct",
+          "label": "dauern",
+          "target": "u85-practice-v30-23-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-1",
+          "label": "so bald wie möglich",
+          "target": "u85-practice-v30-23",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "einen Termin verschieben",
+          "target": "u85-practice-v30-23",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v30.23"
+      ],
+      "exercise": {
+        "skill": "de.a2.v30.23",
+        "correct": "correct",
+        "feedback": "длиться",
+        "review": false
+      }
+    },
+    {
+      "id": "u85-practice-v30-23-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Wie lange wird das dauern?",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [
+        {
+          "text": "dauern",
+          "note": "de.a2.v30.23"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-practice-v30-25",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u85-practice-v30-25",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Wir müssen ____.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "endlich",
+          "target": "u85-practice-v30-25",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "einen Termin verschieben",
+          "target": "u85-practice-v30-25-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "im Voraus planen",
+          "target": "u85-practice-v30-25",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v30.25"
+      ],
+      "exercise": {
+        "skill": "de.a2.v30.25",
+        "correct": "correct",
+        "feedback": "перенести назначенную встречу",
+        "review": false
+      }
+    },
+    {
+      "id": "u85-practice-v30-25-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Wir müssen einen Termin verschieben.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [
+        {
+          "text": "einen Termin verschieben",
+          "note": "de.a2.v30.25"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-practice-v30-26",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u85-practice-v30-26",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Nicht alles lässt sich ____.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "endlich",
+          "target": "u85-practice-v30-26",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-1",
+          "label": "plötzlich",
+          "target": "u85-practice-v30-26",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "im Voraus planen",
+          "target": "u85-practice-v30-26-read",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Учебная запись · восстановите фразу; она не добавляет фактов в дело",
+      "objectiveIds": [
+        "de.a2.v30.26"
+      ],
+      "exercise": {
+        "skill": "de.a2.v30.26",
+        "correct": "correct",
+        "feedback": "планировать заранее",
+        "review": false
+      }
+    },
+    {
+      "id": "u85-practice-v30-26-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Nicht alles lässt sich im Voraus planen.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [
+        {
+          "text": "im Voraus planen",
+          "note": "de.a2.v30.26"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-grammar-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте восстановленную фразу"
+    },
+    {
+      "id": "u85-grammar-check",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "Ich wohne seit ____ Jahr hier.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "ein",
+          "target": "u85-grammar-check",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-1",
+          "label": "—",
+          "target": "u85-grammar-check",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "einem",
+          "target": "u85-grammar-check-read",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте конструкцию в учебной записи",
+      "objectiveIds": [
+        "de.a2.g25.2"
+      ],
+      "exercise": {
+        "skill": "de.a2.g25.2",
+        "correct": "correct",
+        "feedback": "Seit — начиная с момента и до сих пор; часто Präsens: seit einem Jahr. Aus — изнутри/происхождение, von — от источника.",
+        "review": false
+      }
+    },
+    {
+      "id": "u85-grammar-check-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Ich wohne seit einem Jahr hier.",
+      "resourceId": "bg-lake-bank-rain",
+      "marks": [
+        {
+          "text": "Ich wohne seit einem Jahr hier.",
+          "note": "de.a2.g25.2"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Полная конструкция"
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "de.a2.v30.19",
+        "kind": "word",
+        "title": "endlich",
+        "meaning": "наконец",
+        "example": "Die Antwort ist endlich da."
+      },
+      {
+        "key": "de.a2.v30.20",
+        "kind": "word",
+        "title": "plötzlich",
+        "meaning": "внезапно",
+        "example": "Dann war plötzlich das Licht aus."
+      },
+      {
+        "key": "de.a2.v30.21",
+        "kind": "word",
+        "title": "pünktlich†",
+        "meaning": "пунктуальный; точно вовремя",
+        "example": "Wir sind pünktlich gekommen."
+      },
+      {
+        "key": "de.a2.v30.22",
+        "kind": "word",
+        "title": "rechtzeitig",
+        "meaning": "своевременно; до нужного момента",
+        "example": "Die Warnung kam rechtzeitig."
+      },
+      {
+        "key": "de.a2.v30.23",
+        "kind": "word",
+        "title": "dauern†",
+        "meaning": "длиться",
+        "example": "Wie lange wird das dauern?"
+      },
+      {
+        "key": "de.a2.v30.24",
+        "kind": "word",
+        "title": "so bald wie möglich",
+        "meaning": "как можно скорее",
+        "example": "Bitte antworte so bald wie möglich."
+      },
+      {
+        "key": "de.a2.v30.25",
+        "kind": "word",
+        "title": "einen Termin verschieben",
+        "meaning": "перенести назначенную встречу",
+        "example": "Wir müssen einen Termin verschieben."
+      },
+      {
+        "key": "de.a2.v30.26",
+        "kind": "word",
+        "title": "im Voraus planen",
+        "meaning": "планировать заранее",
+        "example": "Nicht alles lässt sich im Voraus planen."
+      },
+      {
+        "key": "de.a2.v20.20",
+        "kind": "word",
+        "title": "die Grammatik, -en",
+        "meaning": "грамматика",
+        "example": "Die Grammatik hat ihm geholfen."
+      },
+      {
+        "key": "de.a2.v20.21",
+        "kind": "word",
+        "title": "der Wortschatz (Sg.)†",
+        "meaning": "словарный запас",
+        "example": "Sein Wortschatz wurde größer."
+      },
+      {
+        "key": "de.a2.v20.23",
+        "kind": "word",
+        "title": "die Übersetzung, -en",
+        "meaning": "перевод",
+        "example": "Diese Übersetzung ist zu frei."
+      },
+      {
+        "key": "de.a2.v20.24",
+        "kind": "word",
+        "title": "übersetzen",
+        "meaning": "переводить на другой язык",
+        "example": "Kannst du das übersetzen?"
+      },
+      {
+        "key": "de.a2.v20.27",
+        "kind": "word",
+        "title": "sich Notizen machen",
+        "meaning": "делать записи",
+        "example": "Ich möchte mir Notizen machen."
+      },
+      {
+        "key": "de.a2.v21.15",
+        "kind": "word",
+        "title": "sich vorbereiten auf + A",
+        "meaning": "готовиться к чему-либо",
+        "example": "Wir müssen uns auf das Gespräch vorbereiten."
+      },
+      {
+        "key": "de.a2.v22.12",
+        "kind": "word",
+        "title": "der Fotograf, -en / die Fotografin, -nen",
+        "meaning": "фотограф",
+        "example": "Die Fotografin fragt nach Erlaubnis."
+      },
+      {
+        "key": "de.a2.v22.18",
+        "kind": "word",
+        "title": "die Bewerbung, -en",
+        "meaning": "заявка на работу; пакет документов",
+        "example": "Jan schreibt eine Bewerbung."
+      },
+      {
+        "key": "de.a2.v39.19",
+        "kind": "word",
+        "title": "die Kontaktdaten (Pl.)",
+        "meaning": "контактные данные",
+        "example": "Die Kontaktdaten geben wir nur der Polizei."
+      },
+      {
+        "key": "de.a2.v29.12",
+        "kind": "word",
+        "title": "das Kabel, -",
+        "meaning": "кабель",
+        "example": "Das Kabel wurde entfernt."
+      },
+      {
+        "key": "de.a2.v29.15",
+        "kind": "word",
+        "title": "das Passwort, ¨-er",
+        "meaning": "пароль",
+        "example": "Das Passwort bleibt privat."
+      },
+      {
+        "key": "de.a2.v29.18",
+        "kind": "word",
+        "title": "die Verbindung, -en†",
+        "meaning": "подключение; связь",
+        "example": "Die Verbindung ist unterbrochen."
+      },
+      {
+        "key": "de.a2.v29.27",
+        "kind": "word",
+        "title": "einschalten / ausschalten",
+        "meaning": "включить / выключить",
+        "example": "Erst einschalten, später wieder ausschalten."
+      },
+      {
+        "key": "de.a2.v30.17",
+        "kind": "word",
+        "title": "noch†",
+        "meaning": "ещё; всё ещё",
+        "example": "Er ist noch im Büro."
+      },
+      {
+        "key": "de.a2.g25.2",
+        "kind": "grammar",
+        "title": "Предлоги Dativ",
+        "meaning": "Seit — начиная с момента и до сих пор; часто Präsens: seit einem Jahr. Aus — изнутри/происхождение, von — от источника.",
+        "example": "Ich wohne seit einem Jahr hier."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "de.a2.choice-85",
+    "openings": [
+      "Welche drei Ankünfte müssen wir noch berücksichtigen?",
+      "Welche Frage können wir schriftlich weitergeben?"
+    ],
+    "carryFlags": [
+      "de.a2.choice-1",
+      "de.a2.choice-2",
+      "de.a2.choice-3",
+      "de.a2.choice-4",
+      "de.a2.choice-5",
+      "de.a2.choice-6",
+      "de.a2.choice-7",
+      "de.a2.choice-8",
+      "de.a2.choice-9",
+      "de.a2.choice-10",
+      "de.a2.choice-11",
+      "de.a2.choice-12",
+      "de.a2.choice-13",
+      "de.a2.choice-14",
+      "de.a2.choice-15",
+      "de.a2.choice-16",
+      "de.a2.choice-17",
+      "de.a2.choice-18",
+      "de.a2.choice-19",
+      "de.a2.choice-20",
+      "de.a2.choice-21",
+      "de.a2.choice-22",
+      "de.a2.choice-23",
+      "de.a2.choice-24",
+      "de.a2.choice-25",
+      "de.a2.choice-26",
+      "de.a2.choice-27",
+      "de.a2.choice-28",
+      "de.a2.choice-29",
+      "de.a2.choice-30",
+      "de.a2.choice-31",
+      "de.a2.choice-32",
+      "de.a2.choice-33",
+      "de.a2.choice-34",
+      "de.a2.choice-35",
+      "de.a2.choice-36",
+      "de.a2.choice-37",
+      "de.a2.choice-38",
+      "de.a2.choice-39",
+      "de.a2.choice-40",
+      "de.a2.choice-41",
+      "de.a2.choice-42",
+      "de.a2.choice-43",
+      "de.a2.choice-44",
+      "de.a2.choice-45",
+      "de.a2.choice-46",
+      "de.a2.choice-47",
+      "de.a2.choice-48",
+      "de.a2.choice-49",
+      "de.a2.choice-50",
+      "de.a2.choice-51",
+      "de.a2.choice-52",
+      "de.a2.choice-53",
+      "de.a2.choice-54",
+      "de.a2.choice-55",
+      "de.a2.choice-56",
+      "de.a2.choice-57",
+      "de.a2.choice-58",
+      "de.a2.choice-59",
+      "de.a2.choice-60",
+      "de.a2.choice-61",
+      "de.a2.choice-62",
+      "de.a2.choice-63",
+      "de.a2.choice-64",
+      "de.a2.choice-65",
+      "de.a2.choice-66",
+      "de.a2.choice-67",
+      "de.a2.choice-68",
+      "de.a2.choice-69",
+      "de.a2.choice-70",
+      "de.a2.choice-71",
+      "de.a2.choice-72",
+      "de.a2.choice-73",
+      "de.a2.choice-74",
+      "de.a2.choice-75",
+      "de.a2.choice-76",
+      "de.a2.choice-77",
+      "de.a2.choice-78",
+      "de.a2.choice-79",
+      "de.a2.choice-80",
+      "de.a2.choice-81",
+      "de.a2.choice-82",
+      "de.a2.choice-83",
+      "de.a2.choice-84",
+      "story.route-f"
+    ],
+    "contact": "lena",
+    "contactRole": "Личная переписка после сцены",
+    "phoneContext": "Продолжай этот личный разговор на естественном немецком A2. Достоверны только твои собственные реплики в сценах, явно переданные тебе документы и выбранное первое сообщение. Спроси о неизвестном; не раскрывай невидимый маршрут, чужие мысли или будущие события. Учебные примеры не являются фактами биографии. Допустимый текущий документ: Letztes Fenster an diesem Ort. Weitere Anreise braucht neue Koordinaten und Technik. Personen zuerst sichern.",
+    "reply": "Die Menschen kommen vor dem zusätzlichen Versuch.",
+    "presentation": {
+      "location": "Линденфельд",
+      "time": "2038 год",
+      "duration": "10–15 минут",
+      "finishTitle": "Продолжение следует"
+    },
+    "initialFlags": {
+      "story.route-f": true
+    },
+    "exportFlags": [
+      "story.route-f",
+      "de.a2.choice-85"
+    ],
+    "settingVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "de.a2.v30.19",
+        "prompt": "Die Antwort ist ____ da.",
+        "answer": "endlich",
+        "wrong": [
+          "plötzlich",
+          "pünktlich"
+        ],
+        "feedback": "наконец",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v30.20",
+        "prompt": "Dann war ____ das Licht aus.",
+        "answer": "plötzlich",
+        "wrong": [
+          "rechtzeitig",
+          "pünktlich"
+        ],
+        "feedback": "внезапно",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v30.22",
+        "prompt": "Die Warnung kam ____.",
+        "answer": "rechtzeitig",
+        "wrong": [
+          "so bald wie möglich",
+          "dauern"
+        ],
+        "feedback": "своевременно; до нужного момента",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v30.23",
+        "prompt": "Wie lange wird das ____?",
+        "answer": "dauern",
+        "wrong": [
+          "so bald wie möglich",
+          "einen Termin verschieben"
+        ],
+        "feedback": "длиться",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v30.25",
+        "prompt": "Wir müssen ____.",
+        "answer": "einen Termin verschieben",
+        "wrong": [
+          "endlich",
+          "im Voraus planen"
+        ],
+        "feedback": "перенести назначенную встречу",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.v30.26",
+        "prompt": "Nicht alles lässt sich ____.",
+        "answer": "im Voraus planen",
+        "wrong": [
+          "endlich",
+          "plötzlich"
+        ],
+        "feedback": "планировать заранее",
+        "caption": "Повторение в журнале текущего дела · Учебная запись · восстановите фразу; она не добавляет фактов в дело"
+      },
+      {
+        "skill": "de.a2.g25.2",
+        "prompt": "Ich wohne seit ____ Jahr hier.",
+        "answer": "einem",
+        "wrong": [
+          "ein",
+          "—"
+        ],
+        "feedback": "Seit — начиная с момента и до сих пор; часто Präsens: seit einem Jahr. Aus — изнутри/происхождение, von — от источника.",
+        "caption": "Повторение в журнале текущего дела · Проверьте конструкцию в учебной записи"
+      }
+    ],
+    "phoneVariants": [],
+    "phoneMode": "live"
+  }
+}

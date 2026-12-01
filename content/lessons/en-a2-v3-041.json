@@ -1,0 +1,2234 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-041",
+    "version": "1.1.0",
+    "title": "Воскресенье, полдень",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 41"
+  },
+  "entrySceneId": "u43-arrival",
+  "resources": [
+    {
+      "id": "r43-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-43",
+      "path": "assets/english-v2/office-canopy.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-owen-43",
+      "path": "assets/last-row/owen.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-37ec188f08d66fd5ea6f8511",
+      "path": "assets/voices/en-a2-gemini/1732182b9b44c4613d7e2abe.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8e2363a0aeebb86e9545dc6f",
+      "path": "assets/voices/en-a2-gemini/9efd1aeeb1f426e56335548c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f3605853f65c39753b2acff9",
+      "path": "assets/voices/en-a2-gemini/925961506c3f46b53694bb65.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v30.15",
+      "description": "weekly"
+    },
+    {
+      "id": "v30.16",
+      "description": "monthly"
+    },
+    {
+      "id": "v30.17",
+      "description": "regular"
+    },
+    {
+      "id": "v30.18",
+      "description": "regularly"
+    },
+    {
+      "id": "v30.19",
+      "description": "immediately"
+    },
+    {
+      "id": "v30.20",
+      "description": "recently"
+    },
+    {
+      "id": "v30.21",
+      "description": "already"
+    },
+    {
+      "id": "v30.22",
+      "description": "yet"
+    },
+    {
+      "id": "v30.23",
+      "description": "still"
+    },
+    {
+      "id": "v30.24",
+      "description": "finally"
+    },
+    {
+      "id": "v30.25",
+      "description": "suddenly"
+    },
+    {
+      "id": "v30.26",
+      "description": "on time / in time"
+    },
+    {
+      "id": "v30.27",
+      "description": "at least / at most"
+    },
+    {
+      "id": "v30.28",
+      "description": "as soon as possible"
+    },
+    {
+      "id": "g12",
+      "description": "Present Simple — будущее по расписанию"
+    },
+    {
+      "id": "g12-q7039a06f",
+      "description": "Present Simple — будущее по расписанию"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u43-arrival",
+      "text": "Запасная лестница прогнила. Оуэн срывает со стены рекламу сноса, под ней люк. В объявлении ошибочно назван понедельник. На доске мелом написано SUNDAY, BLACK OUT AT NOON.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-43",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u43-next",
+          "label": "Дальше",
+          "target": "u43-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u43-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-43",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u43-choose-a",
+          "label": "Hold Owen's belt.",
+          "target": "u43-response-0-0",
+          "setFlags": {
+            "e43d.a": true,
+            "known.e43d.a": true
+          },
+          "journalEntry": "I followed Owen's pace on the stairs.",
+          "translation": "Держите ремень Оуэна."
+        },
+        {
+          "id": "u43-choose-b",
+          "label": "Go first with the light.",
+          "target": "u43-response-1-0",
+          "setFlags": {
+            "e43d.a": false,
+            "known.e43d.a": true
+          },
+          "journalEntry": "I showed Owen the broken step.",
+          "translation": "Начни с света."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u43-document-intro",
+      "text": "Read the shutdown schedule. We need the time before we go below.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-43",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u43-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-43",
+      "voiceId": "voice-37ec188f08d66fd5ea6f8511"
+    },
+    {
+      "id": "u43-response-0-0",
+      "text": "Not too tight. If I stop, you stop.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-43",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u43-next",
+          "label": "Дальше",
+          "target": "u43-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-43",
+      "voiceId": "voice-8e2363a0aeebb86e9545dc6f"
+    },
+    {
+      "id": "u43-response-1-0",
+      "text": "Light the third step for me. I can't see it from here.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-43",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u43-next",
+          "label": "Дальше",
+          "target": "u43-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-43",
+      "voiceId": "voice-f3605853f65c39753b2acff9"
+    },
+    {
+      "id": "u43-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "The weekly notice says Monday. The chalk says Sunday.",
+      "resourceId": "background-43",
+      "marks": [
+        {
+          "text": "weekly",
+          "note": "v30.15"
+        }
+      ],
+      "introduces": [
+        "v30.15",
+        "v30.15"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u43-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u43-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "There seems to be a mistake in the printed one. The old desk loses power tomorrow at noon.",
+      "resourceId": "background-43",
+      "marks": [
+        {
+          "text": "The old desk loses power tomorrow at noon",
+          "note": "g12"
+        }
+      ],
+      "introduces": [
+        "g12",
+        "g12-q7039a06f"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u43-line-2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-43"
+    },
+    {
+      "id": "u43-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Is that the regular monthly power check?",
+      "resourceId": "background-43",
+      "marks": [
+        {
+          "text": "monthly",
+          "note": "v30.16"
+        },
+        {
+          "text": "regular",
+          "note": "v30.17"
+        }
+      ],
+      "introduces": [
+        "v30.16",
+        "v30.16",
+        "v30.17",
+        "v30.17"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u43-line-3",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u43-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "No. They are closing the line. We regularly check the top rooms, not this one.",
+      "resourceId": "background-43",
+      "marks": [
+        {
+          "text": "regularly",
+          "note": "v30.18"
+        }
+      ],
+      "introduces": [
+        "v30.18",
+        "v30.18"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u43-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-43"
+    },
+    {
+      "id": "u43-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "We have already found a way down. Have you checked the steps yet?",
+      "resourceId": "background-43",
+      "marks": [
+        {
+          "text": "already",
+          "note": "v30.21"
+        },
+        {
+          "text": "yet",
+          "note": "v30.22"
+        }
+      ],
+      "introduces": [
+        "v30.21",
+        "v30.21",
+        "v30.22",
+        "v30.22"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u43-expanded-main-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u43-expanded-main-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Recently. Number three is still rotten. Mae found that out last winter.",
+      "resourceId": "background-43",
+      "marks": [
+        {
+          "text": "Recently",
+          "note": "v30.20"
+        },
+        {
+          "text": "still",
+          "note": "v30.23"
+        }
+      ],
+      "introduces": [
+        "v30.20",
+        "v30.20",
+        "v30.23",
+        "v30.23"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u43-expanded-main-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-43"
+    },
+    {
+      "id": "u43-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Then we can go immediately, but not suddenly drop through the floor.",
+      "resourceId": "background-43",
+      "marks": [
+        {
+          "text": "immediately",
+          "note": "v30.19"
+        },
+        {
+          "text": "suddenly",
+          "note": "v30.25"
+        }
+      ],
+      "introduces": [
+        "v30.19",
+        "v30.19",
+        "v30.25",
+        "v30.25"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u43-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u43-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "At least three good steps first. At most one person on each.",
+      "resourceId": "background-43",
+      "marks": [
+        {
+          "text": "At least",
+          "note": "v30.27"
+        }
+      ],
+      "introduces": [
+        "v30.27",
+        "v30.27"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u43-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-43"
+    },
+    {
+      "id": "u43-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Finally, a rule I can see. We need to get there in time.",
+      "resourceId": "background-43",
+      "marks": [
+        {
+          "text": "Finally",
+          "note": "v30.24"
+        },
+        {
+          "text": "in time",
+          "note": "v30.26"
+        }
+      ],
+      "introduces": [
+        "v30.24",
+        "v30.24",
+        "v30.26",
+        "v30.26"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u43-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u43-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "As soon as possible. Not as fast as possible. Hold the rail.",
+      "resourceId": "background-43",
+      "marks": [
+        {
+          "text": "As soon as possible",
+          "note": "v30.28"
+        }
+      ],
+      "introduces": [
+        "v30.28",
+        "v30.28"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-43-main-v30-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-43"
+    },
+    {
+      "id": "practice-43-main-v30-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ notice says Monday. The chalk says Sunday.",
+      "speakerId": "lev",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «еженедельный; еженедельно». Ищите подходящую форму.",
+      "support": {
+        "model": "The weekly notice says Monday. The chalk says Sunday.",
+        "translation": "В еженедельном объявлении понедельник. Мелом написано воскресенье.",
+        "explanation": "Восстановите выражение «еженедельный; еженедельно» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v30.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «еженедельный; еженедельно» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "monthly",
+          "target": "practice-43-main-v30-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "regular",
+          "target": "practice-43-main-v30-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "weekly",
+          "target": "practice-43-main-v30-15-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-43-main-v30-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This notice comes out once a week, so it is a ____ notice.",
+      "speakerId": "lev",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.15"
+      ],
+      "caption": "Учебная ситуация. В магазине на двери висит объявление; рядом подпись, как часто оно выходит.",
+      "exercise": {
+        "skill": "v30.15",
+        "correct": "pick-e09f06dda6f7",
+        "feedback": "«Weekly» значит «еженедельный»: once a week прямо указывает на раз в неделю. «Monthly» — раз в месяц, это противоречит once a week; «regular» значит «обычный, регулярный» и не называет недельный ритм.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e09f06dda6f7",
+          "label": "weekly",
+          "target": "practice-43-main-v30-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-822e3e09aed4",
+          "label": "regular",
+          "target": "practice-43-main-v30-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fc410fd06518",
+          "label": "monthly",
+          "target": "practice-43-main-v30-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Объявление выходит раз в неделю.",
+        "solution": {
+          "text": "This notice comes out once a week, so it is a weekly notice.",
+          "translation": "Это объявление выходит раз в неделю, поэтому это еженедельное объявление.",
+          "explanation": "«Weekly» значит «еженедельный»: once a week прямо указывает на раз в неделю. «Monthly» — раз в месяц, это противоречит once a week; «regular» значит «обычный, регулярный» и не называет недельный ритм."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-v30-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Is that the regular ____ power check?",
+      "speakerId": "lev",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «ежемесячный; ежемесячно». Ищите подходящую форму.",
+      "support": {
+        "model": "Is that the regular monthly power check?",
+        "translation": "Это обычная ежемесячная проверка электричества?",
+        "explanation": "Восстановите выражение «ежемесячный; ежемесячно» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v30.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «ежемесячный; ежемесячно» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "weekly",
+          "target": "practice-43-main-v30-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "regular",
+          "target": "practice-43-main-v30-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "monthly",
+          "target": "practice-43-main-v30-16-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-43-main-v30-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The magazine comes once a month, so it is a ____ magazine.",
+      "speakerId": "lev",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.16"
+      ],
+      "caption": "Учебная ситуация. В киоске говорят о журнале.",
+      "exercise": {
+        "skill": "v30.16",
+        "correct": "pick-75cfd7ed00b5",
+        "feedback": "«Monthly» значит «ежемесячный», что совпадает с выходом раз в месяц. «Weekly» — раз в неделю, а «regular» не называет период.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-31b332be92de",
+          "label": "weekly",
+          "target": "practice-43-main-v30-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cd7b1a77868e",
+          "label": "regular",
+          "target": "practice-43-main-v30-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-75cfd7ed00b5",
+          "label": "monthly",
+          "target": "practice-43-main-v30-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Журнал выходит раз в месяц.",
+        "solution": {
+          "text": "The magazine comes once a month, so it is a monthly magazine.",
+          "translation": "Журнал выходит раз в месяц, поэтому это ежемесячный журнал.",
+          "explanation": "«Monthly» значит «ежемесячный», что совпадает с выходом раз в месяц. «Weekly» — раз в неделю, а «regular» не называет период."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-v30-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My sister goes to the same café every morning; she is a ____ customer there.",
+      "speakerId": "lev",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.17"
+      ],
+      "caption": "Учебная ситуация. Друг рассказывает о привычке сестры.",
+      "exercise": {
+        "skill": "v30.17",
+        "correct": "pick-079c747de1db",
+        "feedback": "«Regular» значит «постоянный, регулярный» и подходит к человеку с привычным графиком. «Weekly» и «monthly» называют конкретную периодичность, которой здесь нет.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-079c747de1db",
+          "label": "regular",
+          "target": "practice-43-main-v30-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e05ea70e95c0",
+          "label": "monthly",
+          "target": "practice-43-main-v30-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-734643b8f336",
+          "label": "weekly",
+          "target": "practice-43-main-v30-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Она ходит туда постоянно, по обычному графику.",
+        "solution": {
+          "text": "My sister goes to the same café every morning; she is a regular customer there.",
+          "translation": "Моя сестра ходит в одно и то же кафе каждое утро; она постоянный посетитель там.",
+          "explanation": "«Regular» значит «постоянный, регулярный» и подходит к человеку с привычным графиком. «Weekly» и «monthly» называют конкретную периодичность, которой здесь нет."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-v30-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The bus comes ____ — every morning at seven and every evening at six.",
+      "speakerId": "owen",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.18"
+      ],
+      "caption": "Учебная ситуация. Расписание автобуса на остановке у дома.",
+      "exercise": {
+        "skill": "v30.18",
+        "correct": "pick-897035ff0b03",
+        "feedback": "«Regularly» значит «регулярно, постоянно» и подходит к расписанию с повторами каждое утро и каждый вечер. «Weekly» и «monthly» называют конкретную периодичность — раз в неделю или раз в месяц, что не совпадает с ежедневным расписанием.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-fb183683a2af",
+          "label": "weekly",
+          "target": "practice-43-main-v30-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-897035ff0b03",
+          "label": "regularly",
+          "target": "practice-43-main-v30-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c99ad4ec1964",
+          "label": "monthly",
+          "target": "practice-43-main-v30-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-43",
+      "practice": {
+        "hint": "Наречие говорит о повторяющемся действии без пропусков.",
+        "solution": {
+          "text": "The bus comes regularly — every morning at seven and every evening at six.",
+          "translation": "Автобус приходит регулярно — каждое утро в семь и каждый вечер в шесть.",
+          "explanation": "«Regularly» значит «регулярно, постоянно» и подходит к расписанию с повторами каждое утро и каждый вечер. «Weekly» и «monthly» называют конкретную периодичность — раз в неделю или раз в месяц, что не совпадает с ежедневным расписанием."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-v30-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The soup is very hot and the plate is full, so please move it ____.",
+      "speakerId": "lev",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.19"
+      ],
+      "caption": "Учебная ситуация. На кухне просят быстро убрать горячую тарелку.",
+      "exercise": {
+        "skill": "v30.19",
+        "correct": "pick-ecd5c1249093",
+        "feedback": "«Immediately» значит «немедленно», что логично для горячей тарелки. «Monthly» и «weekly» говорят о периодичности и здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ecd5c1249093",
+          "label": "immediately",
+          "target": "practice-43-main-v30-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4debd1124eb7",
+          "label": "weekly",
+          "target": "practice-43-main-v30-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-87153ca460bc",
+          "label": "monthly",
+          "target": "practice-43-main-v30-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Нужно сделать это прямо сейчас, без промедления.",
+        "solution": {
+          "text": "The soup is very hot and the plate is full, so please move it immediately.",
+          "translation": "Суп очень горячий, а тарелка полная, поэтому, пожалуйста, убери её немедленно.",
+          "explanation": "«Immediately» значит «немедленно», что логично для горячей тарелки. «Monthly» и «weekly» говорят о периодичности и здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-v30-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ I started a new job at the bakery, and I like it a lot.",
+      "speakerId": "owen",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.20"
+      ],
+      "caption": "Учебная ситуация. Знакомый рассказывает о перемене в своей жизни.",
+      "exercise": {
+        "skill": "v30.20",
+        "correct": "pick-10f63e3ac6cd",
+        "feedback": "«Recently» значит «недавно» и хорошо сочетается с началом новой работы. «Weekly» и «monthly» указывают на частоту, а не на недавнее прошлое.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-16fe39a03049",
+          "label": "monthly",
+          "target": "practice-43-main-v30-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-10f63e3ac6cd",
+          "label": "Recently",
+          "target": "practice-43-main-v30-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-83267694feab",
+          "label": "weekly",
+          "target": "practice-43-main-v30-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-43",
+      "practice": {
+        "hint": "Событие случилось незадолго до настоящего момента.",
+        "solution": {
+          "text": "Recently I started a new job at the bakery, and I like it a lot.",
+          "translation": "Недавно я начал новую работу в пекарне, и она мне очень нравится.",
+          "explanation": "«Recently» значит «недавно» и хорошо сочетается с началом новой работы. «Weekly» и «monthly» указывают на частоту, а не на недавнее прошлое."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-v30-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Don't buy more bread — we have ____ got three loaves at home.",
+      "speakerId": "lev",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.21"
+      ],
+      "caption": "Учебная ситуация. Перед походом в магазин напоминают о хлебе дома.",
+      "exercise": {
+        "skill": "v30.21",
+        "correct": "pick-881e2ed2a4c4",
+        "feedback": "«Already» значит «уже» и подчёркивает, что хлеб есть раньше, чем ожидалось. «Weekly» и «monthly» здесь не выражают эту мысль.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-54b0248ce672",
+          "label": "weekly",
+          "target": "practice-43-main-v30-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-881e2ed2a4c4",
+          "label": "already",
+          "target": "practice-43-main-v30-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e9530eb104c0",
+          "label": "monthly",
+          "target": "practice-43-main-v30-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Хлеб уже есть, покупать ещё не нужно.",
+        "solution": {
+          "text": "Don't buy more bread — we have already got three loaves at home.",
+          "translation": "Не покупай больше хлеба — у нас уже есть три буханки дома.",
+          "explanation": "«Already» значит «уже» и подчёркивает, что хлеб есть раньше, чем ожидалось. «Weekly» и «monthly» здесь не выражают эту мысль."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-v30-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Have you finished your homework ____?",
+      "speakerId": "lev",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.22"
+      ],
+      "caption": "Учебная ситуация. Мама спрашивает ребёнка о домашнем задании.",
+      "exercise": {
+        "skill": "v30.22",
+        "correct": "pick-245a42e2042e",
+        "feedback": "«Yet» в вопросе значит «уже» и спрашивает о результате к настоящему моменту. «Weekly» и «monthly» не подходят к такому вопросу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-81e9013b399d",
+          "label": "weekly",
+          "target": "practice-43-main-v30-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-bf896914bd34",
+          "label": "monthly",
+          "target": "practice-43-main-v30-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-245a42e2042e",
+          "label": "yet",
+          "target": "practice-43-main-v30-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Вопрос о том, сделано ли это к настоящему моменту.",
+        "solution": {
+          "text": "Have you finished your homework yet?",
+          "translation": "Ты уже сделал домашнее задание?",
+          "explanation": "«Yet» в вопросе значит «уже» и спрашивает о результате к настоящему моменту. «Weekly» и «monthly» не подходят к такому вопросу."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-v30-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The milk smells bad, but it is ____ in the fridge, so don't drink it.",
+      "speakerId": "owen",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.23"
+      ],
+      "caption": "Учебная ситуация. На кухне предупреждают о старом молоке.",
+      "exercise": {
+        "skill": "v30.23",
+        "correct": "pick-c9e1996e37c4",
+        "feedback": "«Still» значит «всё ещё» и показывает, что молоко продолжает быть в холодильнике. «Weekly» и «monthly» не передают это значение.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-c9e1996e37c4",
+          "label": "still",
+          "target": "practice-43-main-v30-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-14eda00bb794",
+          "label": "monthly",
+          "target": "practice-43-main-v30-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1a1b8d45c876",
+          "label": "weekly",
+          "target": "practice-43-main-v30-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-43",
+      "practice": {
+        "hint": "Молоко продолжает оставаться там до сих пор.",
+        "solution": {
+          "text": "The milk smells bad, but it is still in the fridge, so don't drink it.",
+          "translation": "Молоко пахнет плохо, но оно всё ещё в холодильнике, так что не пей его.",
+          "explanation": "«Still» значит «всё ещё» и показывает, что молоко продолжает быть в холодильнике. «Weekly» и «monthly» не передают это значение."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-v30-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We waited for the bus for an hour; ____ it arrived.",
+      "speakerId": "lev",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.24"
+      ],
+      "caption": "Учебная ситуация. Друзья долго ждали автобус на остановке.",
+      "exercise": {
+        "skill": "v30.24",
+        "correct": "pick-e6f8deaa96b7",
+        "feedback": "«Finally» значит «наконец» и отмечает конец долгого ожидания. «Weekly» и «monthly» говорят о частоте и здесь неуместны.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-79aa09a98bd9",
+          "label": "monthly",
+          "target": "practice-43-main-v30-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3d6757a9b252",
+          "label": "weekly",
+          "target": "practice-43-main-v30-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e6f8deaa96b7",
+          "label": "finally",
+          "target": "practice-43-main-v30-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Действие завершилось после долгого ожидания.",
+        "solution": {
+          "text": "We waited for the bus for an hour; finally it arrived.",
+          "translation": "Мы ждали автобус целый час; наконец он приехал.",
+          "explanation": "«Finally» значит «наконец» и отмечает конец долгого ожидания. «Weekly» и «monthly» говорят о частоте и здесь неуместны."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-v30-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We were talking in the garden when ____ it started to rain.",
+      "speakerId": "lev",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.25"
+      ],
+      "caption": "Учебная ситуация. Разговор в саду, и погода неожиданно изменилась.",
+      "exercise": {
+        "skill": "v30.25",
+        "correct": "pick-24a072f76b25",
+        "feedback": "«Suddenly» значит «внезапно» и подходит к неожиданному началу дождя. «Weekly» и «monthly» указывают на периодичность и здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6ddc3c042c0d",
+          "label": "weekly",
+          "target": "practice-43-main-v30-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-24a072f76b25",
+          "label": "suddenly",
+          "target": "practice-43-main-v30-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b809d47059f6",
+          "label": "monthly",
+          "target": "practice-43-main-v30-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Дождь начался неожиданно, без предупреждения.",
+        "solution": {
+          "text": "We were talking in the garden when suddenly it started to rain.",
+          "translation": "Мы разговаривали в саду, когда внезапно начался дождь.",
+          "explanation": "«Suddenly» значит «внезапно» и подходит к неожиданному началу дождя. «Weekly» и «monthly» указывают на периодичность и здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-v30-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The film starts at eight, so let's leave now to be there ____.",
+      "speakerId": "lev",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.26"
+      ],
+      "caption": "Учебная ситуация. Друзья собираются в кино и обсуждают время выхода.",
+      "exercise": {
+        "skill": "v30.26",
+        "correct": "pick-1142690c478e",
+        "feedback": "«In time» значит «успеть до нужного момента», что важно перед началом фильма. «Monthly» и «weekly» здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1142690c478e",
+          "label": "in time",
+          "target": "practice-43-main-v30-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-38a002d09697",
+          "label": "weekly",
+          "target": "practice-43-main-v30-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2f7413b6553c",
+          "label": "monthly",
+          "target": "practice-43-main-v30-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Нужно успеть до начала, а не строго по расписанию.",
+        "solution": {
+          "text": "The film starts at eight, so let's leave now to be there in time.",
+          "translation": "Фильм начинается в восемь, так что давай выйдем сейчас, чтобы успеть туда вовремя.",
+          "explanation": "«In time» значит «успеть до нужного момента», что важно перед началом фильма. «Monthly» и «weekly» здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-v30-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "There are only two chairs, but ____ four people are coming.",
+      "speakerId": "owen",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.27"
+      ],
+      "caption": "Учебная ситуация. Хозяйка считает гостей и мебель перед встречей.",
+      "exercise": {
+        "skill": "v30.27",
+        "correct": "pick-cc3653ddf551",
+        "feedback": "«At least» значит «по крайней мере» и называет минимальное число гостей. «Weekly» и «monthly» не выражают количество.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3de8716988fa",
+          "label": "weekly",
+          "target": "practice-43-main-v30-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cc3653ddf551",
+          "label": "at least",
+          "target": "practice-43-main-v30-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-398b42670245",
+          "label": "monthly",
+          "target": "practice-43-main-v30-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-43",
+      "practice": {
+        "hint": "Нужно назвать минимальное количество людей.",
+        "solution": {
+          "text": "There are only two chairs, but at least four people are coming.",
+          "translation": "Есть только два стула, но придут по крайней мере четыре человека.",
+          "explanation": "«At least» значит «по крайней мере» и называет минимальное число гостей. «Weekly» и «monthly» не выражают количество."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-v30-28-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Please call the doctor ____ — your cough is getting worse.",
+      "speakerId": "owen",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v30.28"
+      ],
+      "caption": "Учебная ситуация. Родственник просит не откладывать звонок врачу.",
+      "exercise": {
+        "skill": "v30.28",
+        "correct": "pick-64fc8ff588d2",
+        "feedback": "«As soon as possible» значит «как можно скорее» и подходит к просьбе не медлить. «Monthly» и «weekly» говорят о частоте.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v30.28"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-2fb9616fe665",
+          "label": "monthly",
+          "target": "practice-43-main-v30-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fb8729341536",
+          "label": "weekly",
+          "target": "practice-43-main-v30-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-64fc8ff588d2",
+          "label": "as soon as possible",
+          "target": "practice-43-main-g12-q7039a06f-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-43",
+      "practice": {
+        "hint": "Нужно сделать это как можно раньше.",
+        "solution": {
+          "text": "Please call the doctor as soon as possible — your cough is getting worse.",
+          "translation": "Пожалуйста, позвони врачу как можно скорее — твой кашель усиливается.",
+          "explanation": "«As soon as possible» значит «как можно скорее» и подходит к просьбе не медлить. «Monthly» и «weekly» говорят о частоте."
+        }
+      }
+    },
+    {
+      "id": "practice-43-main-g12-q7039a06f-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The old desk ____ power tomorrow at noon. It is scheduled.",
+      "speakerId": "lev",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g12-q7039a06f"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "There seems to be a mistake in the printed one. The old desk loses power tomorrow at noon.",
+        "translation": "Похоже, в печатном ошибка. Завтра в полдень нижнюю диспетчерскую обесточат.",
+        "explanation": "Present Simple может обозначать будущее по установленному расписанию: loses power tomorrow. С desk, как с it, добавляем -s."
+      },
+      "exercise": {
+        "skill": "g12-q7039a06f",
+        "correct": "option-0",
+        "feedback": "Present Simple может обозначать будущее по установленному расписанию: loses power tomorrow. С desk, как с it, добавляем -s.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "is lose",
+          "target": "practice-43-main-g12-q7039a06f-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "loses",
+          "target": "practice-43-main-g12-q7039a06f-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "losing",
+          "target": "practice-43-main-g12-q7039a06f-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-43-main-g12-q7039a06f-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The train ____ at eight tomorrow.",
+      "speakerId": "lev",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g12-q7039a06f"
+      ],
+      "caption": "Учебная ситуация. Учебное чтение расписания отправлений.",
+      "exercise": {
+        "skill": "g12-q7039a06f",
+        "correct": "pick-87d511c1eb1e",
+        "feedback": "В расписании будущее передаётся Present Simple: the train leaves. После подлежащего единственного числа нужна форма с окончанием; leaving без вспомогательного глагола не образует сказуемое.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g12-q7039a06f"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-db16a18b6971",
+          "label": "leaving",
+          "target": "practice-43-main-g12-q7039a06f-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4384efe11229",
+          "label": "leave",
+          "target": "practice-43-main-g12-q7039a06f-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-87d511c1eb1e",
+          "label": "leaves",
+          "target": "u43-decision",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Для будущего по расписанию вспомните простое настоящее и форму третьего лица.",
+        "solution": {
+          "text": "The train leaves at eight tomorrow.",
+          "translation": "Поезд отправляется завтра в восемь.",
+          "explanation": "В расписании будущее передаётся Present Simple: the train leaves. После подлежащего единственного числа нужна форма с окончанием; leaving без вспомогательного глагола не образует сказуемое."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Оуэн подтверждает срок отключения и ограничение лестницы; не отправляет Льва бежать.",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-43",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v30.15",
+        "kind": "word",
+        "title": "weekly",
+        "meaning": "еженедельный; еженедельно"
+      },
+      {
+        "key": "v30.16",
+        "kind": "word",
+        "title": "monthly",
+        "meaning": "ежемесячный; ежемесячно"
+      },
+      {
+        "key": "v30.17",
+        "kind": "word",
+        "title": "regular",
+        "meaning": "регулярный; постоянный"
+      },
+      {
+        "key": "v30.18",
+        "kind": "word",
+        "title": "regularly",
+        "meaning": "регулярно"
+      },
+      {
+        "key": "v30.19",
+        "kind": "word",
+        "title": "immediately",
+        "meaning": "немедленно"
+      },
+      {
+        "key": "v30.20",
+        "kind": "word",
+        "title": "recently",
+        "meaning": "недавно"
+      },
+      {
+        "key": "v30.21",
+        "kind": "word",
+        "title": "already",
+        "meaning": "уже"
+      },
+      {
+        "key": "v30.22",
+        "kind": "word",
+        "title": "yet",
+        "meaning": "ещё в отрицании; уже в вопросе"
+      },
+      {
+        "key": "v30.23",
+        "kind": "word",
+        "title": "still",
+        "meaning": "всё ещё"
+      },
+      {
+        "key": "v30.24",
+        "kind": "word",
+        "title": "finally",
+        "meaning": "наконец; в заключение"
+      },
+      {
+        "key": "v30.25",
+        "kind": "word",
+        "title": "suddenly",
+        "meaning": "внезапно"
+      },
+      {
+        "key": "v30.26",
+        "kind": "word",
+        "title": "on time / in time",
+        "meaning": "вовремя по расписанию / успеть до момента"
+      },
+      {
+        "key": "v30.27",
+        "kind": "word",
+        "title": "at least / at most",
+        "meaning": "по крайней мере / не более"
+      },
+      {
+        "key": "v30.28",
+        "kind": "word",
+        "title": "as soon as possible",
+        "meaning": "как можно скорее"
+      },
+      {
+        "key": "g12",
+        "kind": "grammar",
+        "title": "Present Simple — будущее по расписанию",
+        "meaning": "Для рейсов, занятий, открытий и других событий по установленному расписанию используется Present Simple, даже если событие произойдёт завтра. Говорящий сообщает время в программе или графике.",
+        "example": "There seems to be a mistake in the printed one. The old desk loses power tomorrow at noon."
+      },
+      {
+        "key": "g12-q7039a06f",
+        "kind": "grammar",
+        "title": "Present Simple — будущее по расписанию",
+        "meaning": "Для рейсов, занятий, открытий и других событий по установленному расписанию используется Present Simple, даже если событие произойдёт завтра. Говорящий сообщает время в программе или графике.",
+        "example": "There seems to be a mistake in the printed one. The old desk loses power tomorrow at noon."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e43d.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e43d.a",
+      "story.route-f"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v30.15",
+        "prompt": "The ____ notice says Monday. The chalk says Sunday.",
+        "answer": "weekly",
+        "wrong": [
+          "monthly",
+          "regular"
+        ],
+        "feedback": "Восстановите выражение «еженедельный; еженедельно» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v30.16",
+        "prompt": "Is that the regular ____ power check?",
+        "answer": "monthly",
+        "wrong": [
+          "weekly",
+          "regular"
+        ],
+        "feedback": "Восстановите выражение «ежемесячный; ежемесячно» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v30.17",
+        "prompt": "Is that the ____ monthly power check?",
+        "answer": "regular",
+        "wrong": [
+          "weekly",
+          "monthly"
+        ],
+        "feedback": "Восстановите выражение «регулярный; постоянный» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v30.18",
+        "prompt": "No. They are closing the line. We ____ check the top rooms, not this one.",
+        "answer": "regularly",
+        "wrong": [
+          "weekly",
+          "monthly"
+        ],
+        "feedback": "Восстановите выражение «регулярно» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v30.19",
+        "prompt": "Then we can go ____, but not suddenly drop through the floor.",
+        "answer": "immediately",
+        "wrong": [
+          "weekly",
+          "monthly"
+        ],
+        "feedback": "Восстановите выражение «немедленно» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v30.20",
+        "prompt": "____. Number three is still rotten. Mae found that out last winter.",
+        "answer": "Recently",
+        "wrong": [
+          "weekly",
+          "monthly"
+        ],
+        "feedback": "Восстановите выражение «недавно» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v30.21",
+        "prompt": "We have ____ found a way down. Have you checked the steps yet?",
+        "answer": "already",
+        "wrong": [
+          "weekly",
+          "monthly"
+        ],
+        "feedback": "Восстановите выражение «уже» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v30.22",
+        "prompt": "We have already found a way down. Have you checked the steps ____?",
+        "answer": "yet",
+        "wrong": [
+          "weekly",
+          "monthly"
+        ],
+        "feedback": "Восстановите выражение «ещё в отрицании; уже в вопросе» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v30.23",
+        "prompt": "Recently. Number three is ____ rotten. Mae found that out last winter.",
+        "answer": "still",
+        "wrong": [
+          "weekly",
+          "monthly"
+        ],
+        "feedback": "Восстановите выражение «всё ещё» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v30.24",
+        "prompt": "____, a rule I can see. We need to get there in time.",
+        "answer": "Finally",
+        "wrong": [
+          "weekly",
+          "monthly"
+        ],
+        "feedback": "Восстановите выражение «наконец; в заключение» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v30.25",
+        "prompt": "Then we can go immediately, but not ____ drop through the floor.",
+        "answer": "suddenly",
+        "wrong": [
+          "weekly",
+          "monthly"
+        ],
+        "feedback": "Восстановите выражение «внезапно» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v30.26",
+        "prompt": "Finally, a rule I can see. We need to get there ____.",
+        "answer": "in time",
+        "wrong": [
+          "weekly",
+          "monthly"
+        ],
+        "feedback": "Восстановите выражение «вовремя по расписанию / успеть до момента» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v30.27",
+        "prompt": "____ three good steps first. At most one person on each.",
+        "answer": "At least",
+        "wrong": [
+          "weekly",
+          "monthly"
+        ],
+        "feedback": "Восстановите выражение «по крайней мере / не более» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v30.28",
+        "prompt": "____. Not as fast as possible. Hold the rail.",
+        "answer": "As soon as possible",
+        "wrong": [
+          "weekly",
+          "monthly"
+        ],
+        "feedback": "Восстановите выражение «как можно скорее» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g12-q7039a06f",
+        "prompt": "The old desk ____ power tomorrow at noon. It is scheduled.",
+        "answer": "loses",
+        "wrong": [
+          "losing",
+          "is lose"
+        ],
+        "feedback": "Present Simple может обозначать будущее по установленному расписанию: loses power tomorrow. С desk, как с it, добавляем -s.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r43-rain",
+    "contact": "owen",
+    "contactRole": "Депо",
+    "phoneContext": "Оуэн подтверждает срок отключения и ограничение лестницы; не отправляет Льва бежать.",
+    "openings": [
+      "Sunday at noon. We have tonight. Remember the third step.",
+      "Sunday at noon. We have tonight. Remember the third step."
+    ],
+    "reply": "Good. I am right behind you.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Нижняя диспетчерская",
+      "time": "Суббота, день и вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 43 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g12",
+        "title": "Present Simple — будущее по расписанию",
+        "overview": "Для рейсов, занятий, открытий и других событий по установленному расписанию используется Present Simple, даже если событие произойдёт завтра. Говорящий сообщает время в программе или графике.",
+        "sections": [
+          {
+            "title": "Как распознать расписание",
+            "paragraphs": [
+              "The bus leaves at six tomorrow — информация из расписания. This lesson starts on Monday — событие в программе. Слова tomorrow и next week сами по себе не требуют will.",
+              "Сравни расписание The bus leaves at six и личную договорённость We are leaving at six. Форма показывает, на чём основан план."
+            ],
+            "examples": [
+              {
+                "en": "The first bus leaves at six tomorrow.",
+                "ru": "Первый автобус отправляется завтра в шесть."
+              },
+              {
+                "en": "The ticket office opens at eight.",
+                "ru": "Билетная касса открывается в восемь."
+              },
+              {
+                "en": "What time does the train arrive?",
+                "ru": "Во сколько прибывает поезд?",
+                "explanation": "Вопрос о времени из расписания."
+              }
+            ]
+          },
+          {
+            "title": "Формы Present Simple",
+            "paragraphs": [
+              "В утверждении у he/she/it и единственного числа существительного нужен -s/-es. После does/doesn’t возвращается начальная форма."
+            ],
+            "table": {
+              "headers": [
+                "Форма",
+                "Пример",
+                "Что проверить"
+              ],
+              "rows": [
+                [
+                  "Утверждение",
+                  "The bus leaves at six.",
+                  "Bus — единственное число, поэтому leaves."
+                ],
+                [
+                  "Множественное число",
+                  "The buses leave at six.",
+                  "Окончания -s у leave нет."
+                ],
+                [
+                  "Отрицание",
+                  "The office doesn’t open on Sunday.",
+                  "После doesn’t — open."
+                ],
+                [
+                  "Общий вопрос",
+                  "Does the bus stop here?",
+                  "Does перед подлежащим."
+                ],
+                [
+                  "Вопрос о времени",
+                  "What time does the bus leave?",
+                  "Вопросительное выражение в начале."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Время и дни в реплике",
+            "paragraphs": [
+              "At используется с часами: at six, at 6:10 PM. On — с днями и датами: on Monday. С tomorrow, today, next Monday дополнительный предлог обычно не нужен.",
+              "В Where does the bus stop? слово stop — глагол «останавливаться». В the bus stop это часть названия «автобусная остановка». Смотри на роль слова в предложении."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "The bus leave at six.",
+            "right": "The bus leaves at six.",
+            "explanation": "У единственного bus глагол в утверждении получает -s."
+          },
+          {
+            "wrong": "What time does it leaves?",
+            "right": "What time does it leave?",
+            "explanation": "После does нужен V1."
+          },
+          {
+            "wrong": "The bus leaves at tomorrow.",
+            "right": "The bus leaves tomorrow.",
+            "explanation": "Перед tomorrow предлог at не ставится."
+          }
+        ],
+        "recap": [
+          "Источник времени — расписание?",
+          "В утверждении проверено -s/-es у единственного числа?",
+          "В вопросе есть does/do и начальная форма?"
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-041-phone",
+      "version": "1.0.0",
+      "goal": "Оуэн подтверждает срок отключения и ограничение лестницы; не отправляет Льва бежать.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I can stay on the checked steps and hold the rail.",
+              "translation": "Могу идти по проверенным ступенькам и держаться за перила.",
+              "response": [
+                {
+                  "text": "Good. I am right behind you.",
+                  "translation": "Хорошо. Я сразу за тобой."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "Sunday at noon. We have tonight. Remember the third step.",
+        "translation": "В воскресенье в полдень. Эта ночь у нас есть. Помни про третью ступеньку."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "В воскресенье в полдень. Эта ночь у нас есть. Помни про третью ступеньку.",
+        "В воскресенье в полдень. Эта ночь у нас есть. Помни про третью ступеньку."
+      ],
+      "replies": [
+        {
+          "text": "I can stay on the checked steps and hold the rail.",
+          "translation": "Могу идти по проверенным ступенькам и держаться за перила."
+        }
+      ],
+      "patterns": [
+        "I can stay on the checked steps and hold the rail.",
+        "The weekly notice says Monday. The chalk says Sunday.",
+        "There seems to be a mistake in the printed one. The old desk loses power tomorrow at noon.",
+        "Is that the regular monthly power check?",
+        "No. They are closing the line. We regularly check the top rooms, not this one.",
+        "We have already found a way down. Have you checked the steps yet?",
+        "Recently. Number three is still rotten. Mae found that out last winter.",
+        "Then we can go immediately, but not suddenly drop through the floor.",
+        "At least three good steps first. At most one person on each.",
+        "Finally, a rule I can see. We need to get there in time.",
+        "As soon as possible. Not as fast as possible. Hold the rail."
+      ]
+    }
+  }
+}

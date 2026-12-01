@@ -20,6 +20,16 @@ const response = (content: unknown) =>
   );
 afterEach(() => vi.unstubAllGlobals());
 describe('DeepSeek character messenger', () => {
+  it('acknowledges learner-led German after the goal without rejecting pronoun inflection',async()=>{
+    vi.stubGlobal('fetch',vi.fn().mockResolvedValueOnce(response({messages:['Du suchst noch ein Café.'],translations:['Ты всё ещё ищешь кафе.'],suggestedReplies:[],intent:'message',factsUsed:[]})).mockResolvedValueOnce(response({allowed:true})));
+    const r=await new DeepSeekChatProvider('key').respond({...context,language:'de',level:'A1',text:'Ich suche noch ein Café.',history:[{text:'Ich bin Artjom.',reply:'Danke, Artjom.'}],learningProfile:{mode:'guided',vocabulary:[],grammar:[],patterns:['Hallo.','Ich bin Artjom.']},phone:{goal:'Представьтесь.',completed:true,step:'done',replies:[]}});
+    expect(r.reply).toBe('Du suchst noch ein Café.');
+  });
+  it('never falls back to a greeting after an unsafe reply to a farewell',async()=>{
+    vi.stubGlobal('fetch',vi.fn().mockResolvedValueOnce(response({messages:['Hallo. Wie schmeckt das Essen?'],intent:'question',factsUsed:[]})).mockResolvedValueOnce(response({allowed:true})));
+    const r=await new DeepSeekChatProvider('key').respond({...context,language:'de',level:'A1',text:'Tschüss.',history:[{text:'Ich suche ein Café.',reply:'Verstanden.'}],memory:{version:1,facts:[],answeredQuestions:[],closed:true},learningProfile:{mode:'guided',vocabulary:[],grammar:[],patterns:['Hallo.','Ich bin Artjom.']},phone:{goal:'Представьтесь.',completed:true,step:'done',replies:[]}});
+    expect(r.reply).toBe('Tschüs!');expect(r.reply).not.toContain('?');
+  });
   it('repairs a valid JSON answer with an invalid message structure before displaying it', async () => {
     const fetch = vi
       .fn()

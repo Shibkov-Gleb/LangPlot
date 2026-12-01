@@ -1,0 +1,935 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-154",
+    "version": "1.0.0",
+    "title": "Вещь остаётся работать",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 154"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "marta",
+      "name": "Марта",
+      "knownFacts": []
+    },
+    {
+      "id": "person-87b23d66",
+      "name": "Сосед",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-e1eedf6b63eee1d9f1c3338a",
+      "path": "assets/voices/en-a1/e1eedf6b63eee1d9f1c3338a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "house",
+      "path": "assets/season/family.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-03b01b9d9c8dfd07c15361e7",
+      "path": "assets/voices/en-a1/03b01b9d9c8dfd07c15361e7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b7427feb58cdfd9bda684f84",
+      "path": "assets/voices/en-a1/b7427feb58cdfd9bda684f84.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e99e1cdc2727949902823ca9",
+      "path": "assets/voices/en-a1/e99e1cdc2727949902823ca9.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1d7d7031cee5841ef8fb49a5",
+      "path": "assets/voices/en-a1/1d7d7031cee5841ef8fb49a5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-41ba5ff5cc8d1b895a6ec252",
+      "path": "assets/voices/en-a1/41ba5ff5cc8d1b895a6ec252.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g29",
+      "description": "Сколько"
+    },
+    {
+      "id": "a1.v13.17",
+      "description": "buy"
+    },
+    {
+      "id": "a1.v13.18",
+      "description": "sell"
+    },
+    {
+      "id": "a1.v13.19",
+      "description": "pay"
+    },
+    {
+      "id": "a1.v13.20",
+      "description": "cost"
+    },
+    {
+      "id": "a1.v13.21",
+      "description": "open (adj)"
+    },
+    {
+      "id": "a1.v11.28",
+      "description": "chocolate"
+    },
+    {
+      "id": "a1.v11.29",
+      "description": "I eat fruit every day."
+    },
+    {
+      "id": "a1.v11.30",
+      "description": "Do you like fish?"
+    },
+    {
+      "id": "a1.v11.31",
+      "description": "A kilo of potatoes, please."
+    },
+    {
+      "id": "a1.v11.32",
+      "description": "I don't eat meat."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Марта разбирает вещи для переезда. Небольшую полку она предлагает соседу: в доме Розы для неё нет места. Илья помогает перенести полку к двери и спрашивает, сколько она стоит. Марта назначает простую цену, а сосед сразу находит ей применение в своей кухне.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Прочтите две знакомые фразы. В сообщении голос обычно идёт вниз; вопрос-переспрос можно произнести с подъёмом."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. I can pay now.",
+      "resourceId": "house",
+      "marks": [
+        {
+          "text": "pay",
+          "note": "a1.v13.19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-87b23d66",
+      "voiceId": "voice-e1eedf6b63eee1d9f1c3338a"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Do you want to buy it?",
+      "resourceId": "house",
+      "marks": [
+        {
+          "text": "buy",
+          "note": "a1.v13.17"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-03b01b9d9c8dfd07c15361e7"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. It costs five.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-b7427feb58cdfd9bda684f84"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Do you sell this shelf?",
+      "resourceId": "house",
+      "marks": [
+        {
+          "text": "sell",
+          "note": "a1.v13.18"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-87b23d66",
+      "voiceId": "voice-e99e1cdc2727949902823ca9",
+      "caption": "Прочтите две знакомые фразы. В сообщении голос обычно идёт вниз; вопрос-переспрос можно произнести с подъёмом."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "How ____ tickets?",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "a",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "many",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "much",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Сколько»",
+      "objectiveIds": [
+        "a1.g29"
+      ],
+      "exercise": {
+        "skill": "a1.g29",
+        "correct": "answer-1",
+        "feedback": "How many — о считаемых предметах; how much — о веществе или цене.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "buy\nsell\npay\ncost\nopen (adj)",
+      "resourceId": "house",
+      "marks": [
+        {
+          "text": "buy",
+          "note": "a1.v13.17"
+        },
+        {
+          "text": "sell",
+          "note": "a1.v13.18"
+        },
+        {
+          "text": "pay",
+          "note": "a1.v13.19"
+        },
+        {
+          "text": "cost",
+          "note": "a1.v13.20"
+        },
+        {
+          "text": "open (adj)",
+          "note": "a1.v13.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "cost",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "buy",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "pay",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: покупать",
+      "objectiveIds": [
+        "a1.v13.17"
+      ],
+      "exercise": {
+        "skill": "a1.v13.17",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "sell",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "cost",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "open (adj)",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: продавать",
+      "objectiveIds": [
+        "a1.v13.18"
+      ],
+      "exercise": {
+        "skill": "a1.v13.18",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "open (adj)",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "closed",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "pay",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: платить; оплачивать",
+      "objectiveIds": [
+        "a1.v13.19"
+      ],
+      "exercise": {
+        "skill": "a1.v13.19",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "How much is it?",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "cost",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "closed",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: стоить",
+      "objectiveIds": [
+        "a1.v13.20"
+      ],
+      "exercise": {
+        "skill": "a1.v13.20",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "open (adj)",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "How much is it?",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "Can I pay by card?",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: открытый (магазин)",
+      "objectiveIds": [
+        "a1.v13.21"
+      ],
+      "exercise": {
+        "skill": "a1.v13.21",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Do you like fish?",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "A kilo of potatoes, please.",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "chocolate",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: шоколад",
+      "objectiveIds": [
+        "a1.v11.28"
+      ],
+      "exercise": {
+        "skill": "a1.v11.28",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I don't eat meat.",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I eat fruit every day.",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "A kilo of potatoes, please.",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Я ем фрукты каждый день.",
+      "objectiveIds": [
+        "a1.v11.29"
+      ],
+      "exercise": {
+        "skill": "a1.v11.29",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Do you like fish?",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I don't eat meat.",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "food",
+          "target": "word-8",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Ты любишь рыбу?",
+      "objectiveIds": [
+        "a1.v11.30"
+      ],
+      "exercise": {
+        "skill": "a1.v11.30",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "food",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "bread",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "A kilo of potatoes, please.",
+          "target": "word-10",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Килограмм картофеля, пожалуйста.",
+      "objectiveIds": [
+        "a1.v11.31"
+      ],
+      "exercise": {
+        "skill": "a1.v11.31",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-10",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "butter",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I don't eat meat.",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "bread",
+          "target": "word-10",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Я не ем мясо.",
+      "objectiveIds": [
+        "a1.v11.32"
+      ],
+      "exercise": {
+        "skill": "a1.v11.32",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 10,
+        "total": 10
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Спросите цену выбранной вещи.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "How much does this shelf cost?",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Thank you. It is heavy.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-1d7d7031cee5841ef8fb49a5"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Good. We can carry it.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-41ba5ff5cc8d1b895a6ec252"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "I can carry it to the door.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.154": true
+          },
+          "journalEntry": "Илья помогает с полкой; в 155 у Марты освобождается место для чемодана."
+        },
+        {
+          "id": "choose-b",
+          "label": "I can open the door.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.154": false
+          },
+          "journalEntry": "Илья держит дверь для двоих; в 155 возвращается в уже свободную комнату."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Свободное место делает будущий отъезд впервые по-настоящему видимым.",
+      "resourceId": "house",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g29",
+        "kind": "grammar",
+        "title": "Сколько",
+        "meaning": "How many — о считаемых предметах; how much — о веществе или цене. A lot of подходит обоим типам.",
+        "example": "How many tickets?"
+      },
+      {
+        "key": "a1.v13.17",
+        "kind": "word",
+        "title": "buy",
+        "meaning": "покупать"
+      },
+      {
+        "key": "a1.v13.18",
+        "kind": "word",
+        "title": "sell",
+        "meaning": "продавать"
+      },
+      {
+        "key": "a1.v13.19",
+        "kind": "word",
+        "title": "pay",
+        "meaning": "платить; оплачивать"
+      },
+      {
+        "key": "a1.v13.20",
+        "kind": "word",
+        "title": "cost",
+        "meaning": "стоить"
+      },
+      {
+        "key": "a1.v13.21",
+        "kind": "word",
+        "title": "open (adj)",
+        "meaning": "открытый (магазин)"
+      },
+      {
+        "key": "a1.v11.28",
+        "kind": "word",
+        "title": "chocolate",
+        "meaning": "шоколад"
+      },
+      {
+        "key": "a1.v11.29",
+        "kind": "word",
+        "title": "I eat fruit every day.",
+        "meaning": "Я ем фрукты каждый день."
+      },
+      {
+        "key": "a1.v11.30",
+        "kind": "word",
+        "title": "Do you like fish?",
+        "meaning": "Ты любишь рыбу?"
+      },
+      {
+        "key": "a1.v11.31",
+        "kind": "word",
+        "title": "A kilo of potatoes, please.",
+        "meaning": "Килограмм картофеля, пожалуйста."
+      },
+      {
+        "key": "a1.v11.32",
+        "kind": "word",
+        "title": "I don't eat meat.",
+        "meaning": "Я не ем мясо."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.154",
+    "carryFlags": [
+      "a1.decision.153"
+    ],
+    "contact": "marta",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Марта, лично. Хочет передать нужную вещь человеку, который будет ею пользоваться. Учебная цель: Спросите цену выбранной вещи.",
+    "reply": "Thank you.",
+    "openings": [
+      "This shelf costs five. Do you want it?",
+      "This shelf costs five. Do you want it?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Дом Марты",
+      "time": "Через несколько дней",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

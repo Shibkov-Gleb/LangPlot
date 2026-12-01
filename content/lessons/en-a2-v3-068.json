@@ -1,0 +1,2102 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-068",
+    "version": "1.1.0",
+    "title": "Один жилет, одна бригада",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 68"
+  },
+  "entrySceneId": "u65-arrival",
+  "resources": [
+    {
+      "id": "r65-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-65",
+      "path": "assets/season/hall.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-nell-65",
+      "path": "assets/first-act/nell.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-jo-65",
+      "path": "assets/first-act/jo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ruth-65",
+      "path": "assets/first-act/ruth.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-3b0ab16a986f24efdc2ec0ec",
+      "path": "assets/voices/en-a2-gemini/09aec779081d290953b8ade6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-fc71e04c71339e0c6dc3b3cf",
+      "path": "assets/voices/en-a2-gemini/7ebc2f8c4ea34729f5ef0fac.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f26dd58b77da8cb9a8d37a07",
+      "path": "assets/voices/en-a2-gemini/b9862521fcf7fbd0ec519eba.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v09.14",
+      "description": "wooden"
+    },
+    {
+      "id": "v09.15",
+      "description": "metal"
+    },
+    {
+      "id": "v09.16",
+      "description": "gold"
+    },
+    {
+      "id": "v09.17",
+      "description": "silver"
+    },
+    {
+      "id": "v09.18",
+      "description": "soft"
+    },
+    {
+      "id": "v09.19",
+      "description": "hard"
+    },
+    {
+      "id": "v09.20",
+      "description": "thick"
+    },
+    {
+      "id": "v09.21",
+      "description": "thin"
+    },
+    {
+      "id": "v09.22",
+      "description": "tight"
+    },
+    {
+      "id": "v09.23",
+      "description": "be made of..."
+    },
+    {
+      "id": "v09.24",
+      "description": "suit somebody"
+    },
+    {
+      "id": "v09.25",
+      "description": "a pair of..."
+    },
+    {
+      "id": "g19",
+      "description": "Too и enough — слишком и достаточно"
+    },
+    {
+      "id": "g19-qba2ed15d",
+      "description": "Too и enough — слишком и достаточно"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u65-arrival",
+      "text": "В штабе остался один сигнальный жилет. Нэлл пришивает к нему полоску нового светоотражателя. Под лампой старый и новый отражают свет разными оттенками.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-65",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u65-next",
+          "label": "Дальше",
+          "target": "u65-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер"
+    },
+    {
+      "id": "u65-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-65",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u65-choose-a",
+          "label": "Get the back exit ready.",
+          "target": "u65-response-0-0",
+          "setFlags": {
+            "e65.a": true,
+            "known.e65.a": true
+          },
+          "journalEntry": "Nell's crew prepared the second exit.",
+          "translation": "Подготовьте задний выход."
+        },
+        {
+          "id": "u65-choose-b",
+          "label": "Send the crew to the school roof.",
+          "target": "u65-response-1-0",
+          "setFlags": {
+            "e65.a": false,
+            "known.e65.a": true
+          },
+          "journalEntry": "The children have a dry room at school.",
+          "translation": "Отправьте команду на крышу школы."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер"
+    },
+    {
+      "id": "u65-document-intro",
+      "text": "Tell the second crew what is in this kit. They have to feel the right rope in the dark.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-65",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u65-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-nell-65",
+      "voiceId": "voice-3b0ab16a986f24efdc2ec0ec"
+    },
+    {
+      "id": "u65-response-0-0",
+      "text": "I'll fix the rope. When a light goes out, the rope stays.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-65",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u65-next",
+          "label": "Дальше",
+          "target": "u65-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-nell-65",
+      "voiceId": "voice-fc71e04c71339e0c6dc3b3cf"
+    },
+    {
+      "id": "u65-response-1-0",
+      "text": "We'll put the cots under a dry roof. The back steps will have to wait.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-65",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u65-next",
+          "label": "Дальше",
+          "target": "u65-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-jo-65",
+      "voiceId": "voice-f26dd58b77da8cb9a8d37a07"
+    },
+    {
+      "id": "u65-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "The old strip looks gold. The new one is silver under this light.",
+      "resourceId": "background-65",
+      "marks": [
+        {
+          "text": "gold",
+          "note": "v09.16"
+        },
+        {
+          "text": "silver",
+          "note": "v09.17"
+        }
+      ],
+      "introduces": [
+        "v09.16",
+        "v09.16",
+        "v09.17",
+        "v09.17"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u65-line-1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-65"
+    },
+    {
+      "id": "u65-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Is it made of metal? It feels soft.",
+      "resourceId": "background-65",
+      "marks": [
+        {
+          "text": "metal",
+          "note": "v09.15"
+        },
+        {
+          "text": "soft",
+          "note": "v09.18"
+        }
+      ],
+      "introduces": [
+        "v09.15",
+        "v09.15",
+        "v09.18",
+        "v09.18"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u65-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u65-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "It is made of coated cloth. The hard clip is metal. Keep it away from that wooden edge.",
+      "resourceId": "background-65",
+      "marks": [
+        {
+          "text": "wooden",
+          "note": "v09.14"
+        },
+        {
+          "text": "hard",
+          "note": "v09.19"
+        },
+        {
+          "text": "is made of",
+          "note": "v09.23"
+        }
+      ],
+      "introduces": [
+        "v09.14",
+        "v09.14",
+        "v09.19",
+        "v09.19",
+        "v09.23",
+        "v09.23"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u65-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-65"
+    },
+    {
+      "id": "u65-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "The thick coat will not fit under that tight belt. A thin layer can.",
+      "resourceId": "background-65",
+      "marks": [
+        {
+          "text": "thick",
+          "note": "v09.20"
+        },
+        {
+          "text": "thin",
+          "note": "v09.21"
+        },
+        {
+          "text": "tight",
+          "note": "v09.22"
+        }
+      ],
+      "introduces": [
+        "v09.20",
+        "v09.20",
+        "v09.21",
+        "v09.21",
+        "v09.22",
+        "v09.22"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u65-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-65"
+    },
+    {
+      "id": "u65-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Does orange suit me? I know that is not the main question.",
+      "resourceId": "background-65",
+      "marks": [
+        {
+          "text": "suit me",
+          "note": "v09.24"
+        }
+      ],
+      "introduces": [
+        "v09.24",
+        "v09.24"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u65-expanded-main-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u65-expanded-main-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "It suits anyone we need to see. Bring a pair of gloves too.",
+      "resourceId": "background-65",
+      "marks": [
+        {
+          "text": "pair of",
+          "note": "v09.25"
+        }
+      ],
+      "introduces": [
+        "v09.25",
+        "v09.25"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u65-expanded-main-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-65"
+    },
+    {
+      "id": "u65-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "We have one crew before the rain. The school roof needs work. Children need dry rooms under it tonight.",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u65-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-65"
+    },
+    {
+      "id": "u65-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "The back exit needs a rope and a light. It is not ready enough for a fast return.",
+      "resourceId": "background-65",
+      "marks": [
+        {
+          "text": "not ready enough for a fast return",
+          "note": "g19"
+        }
+      ],
+      "introduces": [
+        "g19",
+        "g19-qba2ed15d"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u65-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-65"
+    },
+    {
+      "id": "u65-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ruth",
+      "text": "Choose where the crew goes. I will send whoever I can spare to the other job.",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u65-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-65"
+    },
+    {
+      "id": "u65-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Can you promise the other job will be ready in time?",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u65-expanded-main-10",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u65-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ruth",
+      "text": "No. I can tell you who will be there. That is what I know.",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-65-main-v09-14-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-65"
+    },
+    {
+      "id": "practice-65-main-v09-14-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It is made of coated cloth. The hard clip is metal. Keep it away from that ____ edge.",
+      "speakerId": "nell",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.14"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «деревянный». Ищите подходящую форму.",
+      "support": {
+        "model": "It is made of coated cloth. The hard clip is metal. Keep it away from that wooden edge.",
+        "translation": "Из ткани с покрытием. Твёрдый зажим металлический. Не прижимай к тому деревянному краю.",
+        "explanation": "Восстановите выражение «деревянный» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v09.14",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «деревянный» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "wooden",
+          "target": "practice-65-main-v09-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "metal",
+          "target": "practice-65-main-v09-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "gold",
+          "target": "practice-65-main-v09-14-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-65"
+    },
+    {
+      "id": "practice-65-main-v09-14-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The shelf in the hall is ____, not plastic.",
+      "speakerId": "nell",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.14"
+      ],
+      "caption": "Учебная ситуация. На занятии обсуждают материалы: полка в прихожей сделана из дерева.",
+      "exercise": {
+        "skill": "v09.14",
+        "correct": "pick-9e9c09a489fe",
+        "feedback": "Прилагательное wooden называет материал «деревянный» и подходит к слову shelf; gold и metal здесь не описывают материал полки в нужном смысле.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v09.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-9e9c09a489fe",
+          "label": "wooden",
+          "target": "practice-65-main-v09-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cf3c899c62cc",
+          "label": "gold",
+          "target": "practice-65-main-v09-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4223ae2a9efe",
+          "label": "metal",
+          "target": "practice-65-main-v09-14-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-65",
+      "practice": {
+        "hint": "материал из дерева",
+        "solution": {
+          "text": "The shelf in the hall is wooden, not plastic.",
+          "translation": "Полка в прихожей деревянная, а не пластиковая.",
+          "explanation": "Прилагательное wooden называет материал «деревянный» и подходит к слову shelf; gold и metal здесь не описывают материал полки в нужном смысле."
+        }
+      }
+    },
+    {
+      "id": "practice-65-main-v09-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Is it made of ____? It feels soft.",
+      "speakerId": "lev",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «металл». Ищите подходящую форму.",
+      "support": {
+        "model": "Is it made of metal? It feels soft.",
+        "translation": "Она из металла? На ощупь мягкая.",
+        "explanation": "Восстановите выражение «металл» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v09.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «металл» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "metal",
+          "target": "practice-65-main-v09-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "wooden",
+          "target": "practice-65-main-v09-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "gold",
+          "target": "practice-65-main-v09-15-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-65-main-v09-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This old key is ____, so it is heavy.",
+      "speakerId": "lev",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.15"
+      ],
+      "caption": "Учебная ситуация. На занятии сравнивают материалы: старый ключ тяжёлый, потому что он из металла.",
+      "exercise": {
+        "skill": "v09.15",
+        "correct": "pick-7c5a622238f3",
+        "feedback": "Metal — «металл, металлический»; тяжёлый ключ естественно сделан из металла, а wooden и gold не подходят к этому описанию.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v09.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-02599a0c4e33",
+          "label": "wooden",
+          "target": "practice-65-main-v09-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7c5a622238f3",
+          "label": "metal",
+          "target": "practice-65-main-v09-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a5e4c00c1cc6",
+          "label": "gold",
+          "target": "practice-65-main-v09-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "материал, из которого делают ключи",
+        "solution": {
+          "text": "This old key is metal, so it is heavy.",
+          "translation": "Этот старый ключ металлический, поэтому он тяжёлый.",
+          "explanation": "Metal — «металл, металлический»; тяжёлый ключ естественно сделан из металла, а wooden и gold не подходят к этому описанию."
+        }
+      }
+    },
+    {
+      "id": "practice-65-main-v09-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Her ring is ____, and it looks very expensive.",
+      "speakerId": "nell",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.16"
+      ],
+      "caption": "Учебная ситуация. На занятии говорят о материалах украшений: кольцо дорогое и жёлтого цвета.",
+      "exercise": {
+        "skill": "v09.16",
+        "correct": "pick-a49480f9d076",
+        "feedback": "Gold — «золото, золотой»; дорогое жёлтое кольцо естественно золотое, тогда как wooden и metal не передают этот материал.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v09.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-da968b0f6b75",
+          "label": "metal",
+          "target": "practice-65-main-v09-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-975f98ef1add",
+          "label": "wooden",
+          "target": "practice-65-main-v09-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a49480f9d076",
+          "label": "gold",
+          "target": "practice-65-main-v09-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-65",
+      "practice": {
+        "hint": "дорогой жёлтый металл",
+        "solution": {
+          "text": "Her ring is gold, and it looks very expensive.",
+          "translation": "Её кольцо золотое, и оно выглядит очень дорого.",
+          "explanation": "Gold — «золото, золотой»; дорогое жёлтое кольцо естественно золотое, тогда как wooden и metal не передают этот материал."
+        }
+      }
+    },
+    {
+      "id": "practice-65-main-v09-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My old ring is gold, but this new ring is ____.",
+      "speakerId": "nell",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.17"
+      ],
+      "caption": "Учебная ситуация. На занятии сравнивают два кольца: старое золотое, а новое из другого светлого металла.",
+      "exercise": {
+        "skill": "v09.17",
+        "correct": "pick-f15a7054032a",
+        "feedback": "Silver — «серебро, серебряный»: новое кольцо из светлого драгоценного металла противопоставлено золотому. Wooden и metal не называют этот конкретный материал.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v09.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e243aff00794",
+          "label": "metal",
+          "target": "practice-65-main-v09-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f15a7054032a",
+          "label": "silver",
+          "target": "practice-65-main-v09-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c0999f3f662e",
+          "label": "wooden",
+          "target": "practice-65-main-v09-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-65",
+      "practice": {
+        "hint": "светлый драгоценный металл, не золото",
+        "solution": {
+          "text": "My old ring is gold, but this new ring is silver.",
+          "translation": "Моё старое кольцо золотое, но это новое кольцо серебряное.",
+          "explanation": "Silver — «серебро, серебряный»: новое кольцо из светлого драгоценного металла противопоставлено золотому. Wooden и metal не называют этот конкретный материал."
+        }
+      }
+    },
+    {
+      "id": "practice-65-main-v09-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This pillow is very ____, so I can sleep well.",
+      "speakerId": "lev",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.18"
+      ],
+      "caption": "Учебная ситуация. На занятии описывают подушку, на которой удобно спать.",
+      "exercise": {
+        "skill": "v09.18",
+        "correct": "pick-e1df1fcf7534",
+        "feedback": "Soft — «мягкий»; на мягкой подушке удобно спать, а wooden и metal не описывают её качество.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v09.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e1df1fcf7534",
+          "label": "soft",
+          "target": "practice-65-main-v09-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8637872977aa",
+          "label": "metal",
+          "target": "practice-65-main-v09-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d6579e32d52c",
+          "label": "wooden",
+          "target": "practice-65-main-v09-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "приятный на ощупь, не твёрдый",
+        "solution": {
+          "text": "This pillow is very soft, so I can sleep well.",
+          "translation": "Эта подушка очень мягкая, поэтому я могу хорошо спать.",
+          "explanation": "Soft — «мягкий»; на мягкой подушке удобно спать, а wooden и metal не описывают её качество."
+        }
+      }
+    },
+    {
+      "id": "practice-65-main-v09-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This bed is very ____, so I cannot sleep well on it.",
+      "speakerId": "nell",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.19"
+      ],
+      "caption": "Учебная ситуация. На занятии описывают кровать, на которой плохо спится, потому что она не мягкая.",
+      "exercise": {
+        "skill": "v09.19",
+        "correct": "pick-fe3b599d120e",
+        "feedback": "Hard — «твёрдый, жёсткий»: именно жёсткость мешает спать. Wooden и metal называют материал, а не качество кровати.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v09.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8fdc43f4d593",
+          "label": "metal",
+          "target": "practice-65-main-v09-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fe3b599d120e",
+          "label": "hard",
+          "target": "practice-65-main-v09-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a02c05ff9add",
+          "label": "wooden",
+          "target": "practice-65-main-v09-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-65",
+      "practice": {
+        "hint": "не мягкий, жёсткий",
+        "solution": {
+          "text": "This bed is very hard, so I cannot sleep well on it.",
+          "translation": "Эта кровать очень жёсткая, поэтому я плохо на ней сплю.",
+          "explanation": "Hard — «твёрдый, жёсткий»: именно жёсткость мешает спать. Wooden и metal называют материал, а не качество кровати."
+        }
+      }
+    },
+    {
+      "id": "practice-65-main-v09-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In winter I wear a ____ sweater over my shirt.",
+      "speakerId": "jo",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.20"
+      ],
+      "caption": "Учебная ситуация. На занятии обсуждают зимнюю одежду: свитер надевают поверх рубашки.",
+      "exercise": {
+        "skill": "v09.20",
+        "correct": "pick-791fe1b99d23",
+        "feedback": "Thick — «толстый»; зимний свитер поверх рубашки естественно толстый, а wooden и metal не описывают одежду.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v09.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-791fe1b99d23",
+          "label": "thick",
+          "target": "practice-65-main-v09-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fe35586b11fb",
+          "label": "wooden",
+          "target": "practice-65-main-v09-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a9ef854f6a83",
+          "label": "metal",
+          "target": "practice-65-main-v09-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-65",
+      "practice": {
+        "hint": "тёплый, плотный по толщине",
+        "solution": {
+          "text": "In winter I wear a thick sweater over my shirt.",
+          "translation": "Зимой я ношу толстый свитер поверх рубашки.",
+          "explanation": "Thick — «толстый»; зимний свитер поверх рубашки естественно толстый, а wooden и metal не описывают одежду."
+        }
+      }
+    },
+    {
+      "id": "practice-65-main-v09-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In summer she wears a ____ jacket, and it is not warm.",
+      "speakerId": "jo",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.21"
+      ],
+      "caption": "Учебная ситуация. На занятии говорят о летней куртке, в которой не жарко.",
+      "exercise": {
+        "skill": "v09.21",
+        "correct": "pick-7147bcdb2a80",
+        "feedback": "Thin — «тонкий»; лёгкая летняя куртка тонкая, а wooden и metal не подходят к одежде.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v09.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a4c010aa44d4",
+          "label": "wooden",
+          "target": "practice-65-main-v09-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7147bcdb2a80",
+          "label": "thin",
+          "target": "practice-65-main-v09-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f04f08e1cd78",
+          "label": "metal",
+          "target": "practice-65-main-v09-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-65",
+      "practice": {
+        "hint": "лёгкий по толщине материала",
+        "solution": {
+          "text": "In summer she wears a thin jacket, and it is not warm.",
+          "translation": "Летом она носит тонкую куртку, и в ней не тепло.",
+          "explanation": "Thin — «тонкий»; лёгкая летняя куртка тонкая, а wooden и metal не подходят к одежде."
+        }
+      }
+    },
+    {
+      "id": "practice-65-main-v09-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "These shoes are too ____ for me, so my feet hurt.",
+      "speakerId": "jo",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.22"
+      ],
+      "caption": "Учебная ситуация. На занятии говорят об обуви, которая жмёт и натирает.",
+      "exercise": {
+        "skill": "v09.22",
+        "correct": "pick-fed1ff577570",
+        "feedback": "Tight — «тесный»; тесная обувь причиняет боль, а wooden и metal не описывают размер и посадку.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v09.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-fed1ff577570",
+          "label": "tight",
+          "target": "practice-65-main-v09-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d66cc5b5b233",
+          "label": "wooden",
+          "target": "practice-65-main-v09-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-752d92b7e04e",
+          "label": "metal",
+          "target": "practice-65-main-v09-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-65",
+      "practice": {
+        "hint": "тесный, жмёт",
+        "solution": {
+          "text": "These shoes are too tight for me, so my feet hurt.",
+          "translation": "Эти туфли слишком тесные для меня, поэтому у меня болят ноги.",
+          "explanation": "Tight — «тесный»; тесная обувь причиняет боль, а wooden и metal не описывают размер и посадку."
+        }
+      }
+    },
+    {
+      "id": "practice-65-main-v09-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This table ____ wood, so it is very heavy.",
+      "speakerId": "nell",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.23"
+      ],
+      "caption": "Учебная ситуация. На занятии описывают стол и его материал.",
+      "exercise": {
+        "skill": "v09.23",
+        "correct": "pick-3c6a8f0d42b4",
+        "feedback": "Конструкция is made of называет материал, из которого сделан предмет; metal и wooden не образуют здесь нужную форму с подлежащим this table.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v09.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-bca410787a37",
+          "label": "metal",
+          "target": "practice-65-main-v09-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3c6a8f0d42b4",
+          "label": "is made of",
+          "target": "practice-65-main-v09-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9d6e718b4cb0",
+          "label": "wooden",
+          "target": "practice-65-main-v09-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-65",
+      "practice": {
+        "hint": "выражение о материале предмета",
+        "solution": {
+          "text": "This table is made of wood, so it is very heavy.",
+          "translation": "Этот стол сделан из дерева, поэтому он очень тяжёлый.",
+          "explanation": "Конструкция is made of называет материал, из которого сделан предмет; metal и wooden не образуют здесь нужную форму с подлежащим this table."
+        }
+      }
+    },
+    {
+      "id": "practice-65-main-v09-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Does this green hat ____? I want to buy it.",
+      "speakerId": "lev",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.24"
+      ],
+      "caption": "Учебная ситуация. На занятии примеряют шляпу и спрашивают, идёт ли она человеку.",
+      "exercise": {
+        "skill": "v09.24",
+        "correct": "pick-8590807450e5",
+        "feedback": "Suit me значит «идёт мне» по цвету или фасону; metal и wooden не являются глаголом и не подходят к вопросу о шляпе.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v09.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8590807450e5",
+          "label": "suit me",
+          "target": "practice-65-main-v09-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2ff3c824fbb4",
+          "label": "wooden",
+          "target": "practice-65-main-v09-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4a3616d41b7a",
+          "label": "metal",
+          "target": "practice-65-main-v09-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "идти по цвету или фасону",
+        "solution": {
+          "text": "Does this green hat suit me? I want to buy it.",
+          "translation": "Мне идёт эта зелёная шляпа? Я хочу её купить.",
+          "explanation": "Suit me значит «идёт мне» по цвету или фасону; metal и wooden не являются глаголом и не подходят к вопросу о шляпе."
+        }
+      }
+    },
+    {
+      "id": "practice-65-main-v09-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It is cold outside, so take a ____ gloves with you.",
+      "speakerId": "nell",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "v09.25"
+      ],
+      "caption": "Учебная ситуация. На занятии собирают вещи на прогулку в холодную погоду.",
+      "exercise": {
+        "skill": "v09.25",
+        "correct": "pick-120910906516",
+        "feedback": "A pair of gloves — «пара перчаток»; pair of связывает число и предмет, а metal и wooden здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v09.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-be0cdc306abd",
+          "label": "metal",
+          "target": "practice-65-main-v09-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c0e33387d3ab",
+          "label": "wooden",
+          "target": "practice-65-main-v09-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-120910906516",
+          "label": "pair of",
+          "target": "practice-65-main-g19-qba2ed15d-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-65",
+      "practice": {
+        "hint": "выражение для двух предметов сразу",
+        "solution": {
+          "text": "It is cold outside, so take a pair of gloves with you.",
+          "translation": "На улице холодно, поэтому возьми с собой пару перчаток.",
+          "explanation": "A pair of gloves — «пара перчаток»; pair of связывает число и предмет, а metal и wooden здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-65-main-g19-qba2ed15d-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The exit is not ready ____ for a fast return.",
+      "speakerId": "lev",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "g19-qba2ed15d"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "The back exit needs a rope and a light. It is not ready enough for a fast return.",
+        "translation": "У заднего выхода нужны верёвка и фонарь. Для быстрого возвращения он недостаточно готов.",
+        "explanation": "Enough после прилагательного: ready enough. Too перед прилагательным означает избыток: too dangerous. Many используется с исчисляемыми предметами, не с ready."
+      },
+      "exercise": {
+        "skill": "g19-qba2ed15d",
+        "correct": "option-0",
+        "feedback": "Enough после прилагательного: ready enough. Too перед прилагательным означает избыток: too dangerous. Many используется с исчисляемыми предметами, не с ready.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "enough",
+          "target": "practice-65-main-g19-qba2ed15d-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "too",
+          "target": "practice-65-main-g19-qba2ed15d-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "many",
+          "target": "practice-65-main-g19-qba2ed15d-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-65-main-g19-qba2ed15d-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We have ____ time to finish the test, so we can check our answers.",
+      "speakerId": "lev",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "g19-qba2ed15d"
+      ],
+      "caption": "Учебная ситуация. На занятии обсуждают, что времени на проверку ответов хватает.",
+      "exercise": {
+        "skill": "g19-qba2ed15d",
+        "correct": "pick-2689127e8155",
+        "feedback": "Enough значит «достаточно» и стоит перед существительным time; many не сочетается с неисчисляемым time, а too дало бы значение «слишком много», что противоречит второй части.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g19-qba2ed15d"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-71959e621316",
+          "label": "too",
+          "target": "practice-65-main-g19-qba2ed15d-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2689127e8155",
+          "label": "enough",
+          "target": "u65-decision",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6759274e8cb7",
+          "label": "many",
+          "target": "practice-65-main-g19-qba2ed15d-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "достаточно, хватает",
+        "solution": {
+          "text": "We have enough time to finish the test, so we can check our answers.",
+          "translation": "У нас достаточно времени, чтобы закончить тест, поэтому мы можем проверить ответы.",
+          "explanation": "Enough значит «достаточно» и стоит перед существительным time; many не сочетается с неисчисляемым time, а too дало бы значение «слишком много», что противоречит второй части."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Рут сохраняет выбранное распределение единственной бригады; не обещает готовность второго места.",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-65",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v09.14",
+        "kind": "word",
+        "title": "wooden",
+        "meaning": "деревянный"
+      },
+      {
+        "key": "v09.15",
+        "kind": "word",
+        "title": "metal",
+        "meaning": "металл"
+      },
+      {
+        "key": "v09.16",
+        "kind": "word",
+        "title": "gold",
+        "meaning": "золото; золотой"
+      },
+      {
+        "key": "v09.17",
+        "kind": "word",
+        "title": "silver",
+        "meaning": "серебро; серебряный"
+      },
+      {
+        "key": "v09.18",
+        "kind": "word",
+        "title": "soft",
+        "meaning": "мягкий"
+      },
+      {
+        "key": "v09.19",
+        "kind": "word",
+        "title": "hard",
+        "meaning": "твёрдый, жёсткий"
+      },
+      {
+        "key": "v09.20",
+        "kind": "word",
+        "title": "thick",
+        "meaning": "толстый; густой"
+      },
+      {
+        "key": "v09.21",
+        "kind": "word",
+        "title": "thin",
+        "meaning": "тонкий о материале"
+      },
+      {
+        "key": "v09.22",
+        "kind": "word",
+        "title": "tight",
+        "meaning": "тесный; плотно прилегающий"
+      },
+      {
+        "key": "v09.23",
+        "kind": "word",
+        "title": "be made of...",
+        "meaning": "быть сделанным из..."
+      },
+      {
+        "key": "v09.24",
+        "kind": "word",
+        "title": "suit somebody",
+        "meaning": "идти человеку о цвете или фасоне"
+      },
+      {
+        "key": "v09.25",
+        "kind": "word",
+        "title": "a pair of...",
+        "meaning": "пара предметов; одна вещь с двумя частями"
+      },
+      {
+        "key": "g19",
+        "kind": "grammar",
+        "title": "Too и enough — слишком и достаточно",
+        "meaning": "Too показывает избыток, который часто мешает действию. Enough показывает достаточность. Положение enough зависит от того, относится оно к признаку или к существительному.",
+        "example": "The back exit needs a rope and a light. It is not ready enough for a fast return."
+      },
+      {
+        "key": "g19-qba2ed15d",
+        "kind": "grammar",
+        "title": "Too и enough — слишком и достаточно",
+        "meaning": "Too показывает избыток, который часто мешает действию. Enough показывает достаточность. Положение enough зависит от того, относится оно к признаку или к существительному.",
+        "example": "The back exit needs a rope and a light. It is not ready enough for a fast return."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e65.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e65.a"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v09.14",
+        "prompt": "It is made of coated cloth. The hard clip is metal. Keep it away from that ____ edge.",
+        "answer": "wooden",
+        "wrong": [
+          "metal",
+          "gold"
+        ],
+        "feedback": "Восстановите выражение «деревянный» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v09.15",
+        "prompt": "Is it made of ____? It feels soft.",
+        "answer": "metal",
+        "wrong": [
+          "wooden",
+          "gold"
+        ],
+        "feedback": "Восстановите выражение «металл» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v09.16",
+        "prompt": "The old strip looks ____. The new one is silver under this light.",
+        "answer": "gold",
+        "wrong": [
+          "wooden",
+          "metal"
+        ],
+        "feedback": "Восстановите выражение «золото; золотой» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v09.17",
+        "prompt": "The old strip looks gold. The new one is ____ under this light.",
+        "answer": "silver",
+        "wrong": [
+          "wooden",
+          "metal"
+        ],
+        "feedback": "Восстановите выражение «серебро; серебряный» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v09.18",
+        "prompt": "Is it made of metal? It feels ____.",
+        "answer": "soft",
+        "wrong": [
+          "wooden",
+          "metal"
+        ],
+        "feedback": "Восстановите выражение «мягкий» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v09.19",
+        "prompt": "It is made of coated cloth. The ____ clip is metal. Keep it away from that wooden edge.",
+        "answer": "hard",
+        "wrong": [
+          "wooden",
+          "metal"
+        ],
+        "feedback": "Восстановите выражение «твёрдый, жёсткий» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v09.20",
+        "prompt": "The ____ coat will not fit under that tight belt. A thin layer can.",
+        "answer": "thick",
+        "wrong": [
+          "wooden",
+          "metal"
+        ],
+        "feedback": "Восстановите выражение «толстый; густой» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v09.21",
+        "prompt": "The thick coat will not fit under that tight belt. A ____ layer can.",
+        "answer": "thin",
+        "wrong": [
+          "wooden",
+          "metal"
+        ],
+        "feedback": "Восстановите выражение «тонкий о материале» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v09.22",
+        "prompt": "The thick coat will not fit under that ____ belt. A thin layer can.",
+        "answer": "tight",
+        "wrong": [
+          "wooden",
+          "metal"
+        ],
+        "feedback": "Восстановите выражение «тесный; плотно прилегающий» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v09.23",
+        "prompt": "It ____ coated cloth. The hard clip is metal. Keep it away from that wooden edge.",
+        "answer": "is made of",
+        "wrong": [
+          "wooden",
+          "metal"
+        ],
+        "feedback": "Восстановите выражение «быть сделанным из...» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v09.24",
+        "prompt": "Does orange ____? I know that is not the main question.",
+        "answer": "suit me",
+        "wrong": [
+          "wooden",
+          "metal"
+        ],
+        "feedback": "Восстановите выражение «идти человеку о цвете или фасоне» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v09.25",
+        "prompt": "It suits anyone we need to see. Bring a ____ gloves too.",
+        "answer": "pair of",
+        "wrong": [
+          "wooden",
+          "metal"
+        ],
+        "feedback": "Восстановите выражение «пара предметов; одна вещь с двумя частями» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g19-qba2ed15d",
+        "prompt": "The exit is not ready ____ for a fast return.",
+        "answer": "enough",
+        "wrong": [
+          "too",
+          "many"
+        ],
+        "feedback": "Enough после прилагательного: ready enough. Too перед прилагательным означает избыток: too dangerous. Many используется с исчисляемыми предметами, не с ready.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r65-rain",
+    "contact": "ruth",
+    "contactRole": "Спасательная служба",
+    "phoneContext": "Рут сохраняет выбранное распределение единственной бригады; не обещает готовность второго места.",
+    "openings": [
+      "I have sent the crew where you chose. I am checking who can work at the other place.",
+      "I have sent the crew where you chose. I am checking who can work at the other place."
+    ],
+    "reply": "Good. I will give you names, not a promise I cannot keep.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Верхняя школа",
+      "time": "Воскресенье, вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 65 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g19",
+        "title": "Too и enough — слишком и достаточно",
+        "overview": "Too показывает избыток, который часто мешает действию. Enough показывает достаточность. Положение enough зависит от того, относится оно к признаку или к существительному.",
+        "sections": [
+          {
+            "title": "Порядок слов",
+            "paragraphs": [
+              "Too ставится перед прилагательным или наречием. Enough идёт после прилагательного/наречия, но перед существительным."
+            ],
+            "table": {
+              "headers": [
+                "Шаблон",
+                "Пример",
+                "Значение"
+              ],
+              "rows": [
+                [
+                  "too + прилагательное",
+                  "The gap is too narrow.",
+                  "Проём слишком узкий."
+                ],
+                [
+                  "прилагательное + enough",
+                  "The chain is long enough.",
+                  "Цепочка достаточно длинная."
+                ],
+                [
+                  "наречие + enough",
+                  "He spoke clearly enough.",
+                  "Он говорил достаточно понятно."
+                ],
+                [
+                  "enough + существительное",
+                  "We have enough time.",
+                  "У нас достаточно времени."
+                ],
+                [
+                  "not + прилагательное + enough",
+                  "It isn’t warm enough.",
+                  "Недостаточно тепло."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Для кого и для какого действия",
+            "paragraphs": [
+              "For + человек/предмет уточняет, кому мешает избыток или для кого чего-то достаточно. To + глагол обозначает действие, которое возможно или невозможно.",
+              "Too heavy to carry означает, что нести мешает чрезмерный вес. Light enough to carry означает, что веса достаточно мало, чтобы нести. В этих сочетаниях не требуется повторять it после carry, если предмет уже подлежащее."
+            ],
+            "examples": [
+              {
+                "en": "The shoes are too small for me.",
+                "ru": "Эта обувь слишком мала для меня."
+              },
+              {
+                "en": "The chain isn’t long enough to reach the hook.",
+                "ru": "Цепочка недостаточно длинная, чтобы достать до крючка."
+              },
+              {
+                "en": "We have enough light to read.",
+                "ru": "У нас достаточно света, чтобы читать."
+              }
+            ]
+          },
+          {
+            "title": "Too much, too many и very",
+            "paragraphs": [
+              "Для избыточного количества используй too much + неисчисляемое и too many + исчисляемое множественное: too much water, too many people. Enough подходит к обоим типам: enough water, enough people.",
+              "Very усиливает признак без обязательной проблемы: very cold — очень холодно. Too cold — слишком холодно для определённой цели. В конце I want one too слово too означает «тоже» — это другое употребление."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "The chain is enough long.",
+            "right": "The chain is long enough.",
+            "explanation": "После прилагательного enough ставится справа."
+          },
+          {
+            "wrong": "We have enough times to wait.",
+            "right": "We have enough time to wait.",
+            "explanation": "Time в значении запаса времени неисчисляемое; times означает отдельные разы."
+          },
+          {
+            "wrong": "There are too much people.",
+            "right": "There are too many people.",
+            "explanation": "People — исчисляемое множественное."
+          }
+        ],
+        "recap": [
+          "Это избыток или достаточность?",
+          "Enough стоит после признака, но перед существительным?",
+          "Если указан результат, проверь to + V1 и подходящее for."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-068-phone",
+      "version": "1.0.0",
+      "goal": "Рут сохраняет выбранное распределение единственной бригады; не обещает готовность второго места.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "Tell me when you know. I will not write it as ready yet.",
+              "translation": "Скажите, когда узнаете. Пока не буду записывать, что там готово.",
+              "response": [
+                {
+                  "text": "Good. I will give you names, not a promise I cannot keep.",
+                  "translation": "Хорошо. Назову людей, а не дам обещание, которого не могу выполнить."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "I have sent the crew where you chose. I am checking who can work at the other place.",
+        "translation": "Отправила бригаду туда, куда вы выбрали. Проверяю, кто сможет работать на другом месте."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Отправила бригаду туда, куда вы выбрали. Проверяю, кто сможет работать на другом месте.",
+        "Отправила бригаду туда, куда вы выбрали. Проверяю, кто сможет работать на другом месте."
+      ],
+      "replies": [
+        {
+          "text": "Tell me when you know. I will not write it as ready yet.",
+          "translation": "Скажите, когда узнаете. Пока не буду записывать, что там готово."
+        }
+      ],
+      "patterns": [
+        "Tell me when you know. I will not write it as ready yet.",
+        "The old strip looks gold. The new one is silver under this light.",
+        "Is it made of metal? It feels soft.",
+        "It is made of coated cloth. The hard clip is metal. Keep it away from that wooden edge.",
+        "The thick coat will not fit under that tight belt. A thin layer can.",
+        "Does orange suit me? I know that is not the main question.",
+        "It suits anyone we need to see. Bring a pair of gloves too.",
+        "We have one crew before the rain. The school roof needs work. Children need dry rooms under it tonight.",
+        "The back exit needs a rope and a light. It is not ready enough for a fast return.",
+        "Choose where the crew goes. I will send whoever I can spare to the other job.",
+        "Can you promise the other job will be ready in time?",
+        "No. I can tell you who will be there. That is what I know."
+      ]
+    }
+  }
+}

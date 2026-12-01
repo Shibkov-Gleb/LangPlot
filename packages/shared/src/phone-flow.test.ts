@@ -1,0 +1,4 @@
+import{it,expect}from'vitest';import{matchPhoneReply,phoneIntentReply,PhoneSession}from'./phone-flow';import{readFileSync}from'node:fs';
+const flows=JSON.parse(readFileSync(new URL('../../../content/courses/phone-flows.json',import.meta.url),'utf8'));const flow=Object.values(flows)[0];
+it('distinguishes an edited meaning from harmless formatting',()=>{const s=PhoneSession.parse({flow,stepId:'start',revision:0,completed:false});expect(matchPhoneReply(s,'HALLO, LENA. ICH BIN ARTJOM!')?.id).toBe('answer-0');expect(matchPhoneReply(s,'Hallo, Lena. Ich bin nicht Artjom.')).toBeUndefined();});
+it('does not accept a model intent from another step or after completion',()=>{const s=PhoneSession.parse({flow,stepId:'confirm',revision:1,completed:false});expect(phoneIntentReply(s,'unknown','Ja.')).toBeUndefined();expect(phoneIntentReply(s,'confirm-name','Nein.')).toBeUndefined();expect(phoneIntentReply({...s,completed:true},'confirm','Ja.')).toBeUndefined();});

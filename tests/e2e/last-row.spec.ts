@@ -77,7 +77,8 @@ test('Последний ряд: обе ветки, сохранение, под
       page.getByRole('heading', { name: 'Первый урок откроет вашу коллекцию' }),
     ).toBeVisible();
     await page.goto('/dashboard');
-    await page.getByRole('button', { name: 'Начать учиться' }).click();
+    await page.getByRole('button', { name: 'Подробнее: Английский A2', exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Открыть курс', exact: true }).click();
     await expect(page).toHaveURL(/\/courses\/en\/a2$/);
     await expect(page.locator('.course-lessons > li')).toHaveCount(90);
     await expect(page.getByRole('link', { name: 'Теория урока', exact: true })).toHaveCount(1);

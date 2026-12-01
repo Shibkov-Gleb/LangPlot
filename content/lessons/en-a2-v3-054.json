@@ -1,0 +1,2250 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-054",
+    "version": "1.1.0",
+    "title": "Адреса обычного города",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 54"
+  },
+  "entrySceneId": "u93-arrival",
+  "resources": [
+    {
+      "id": "r93-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-93",
+      "path": "assets/season/hall.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-jo-93",
+      "path": "assets/first-act/jo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-nell-93",
+      "path": "assets/first-act/nell.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v14.15",
+      "description": "factory"
+    },
+    {
+      "id": "v14.16",
+      "description": "building"
+    },
+    {
+      "id": "v14.17",
+      "description": "castle"
+    },
+    {
+      "id": "v14.18",
+      "description": "church"
+    },
+    {
+      "id": "v14.19",
+      "description": "mosque"
+    },
+    {
+      "id": "v14.20",
+      "description": "cathedral"
+    },
+    {
+      "id": "v14.21",
+      "description": "tourist information"
+    },
+    {
+      "id": "v14.22",
+      "description": "hairdresser's"
+    },
+    {
+      "id": "v14.23",
+      "description": "laundry"
+    },
+    {
+      "id": "v14.24",
+      "description": "opening hours"
+    },
+    {
+      "id": "v14.25",
+      "description": "closed"
+    },
+    {
+      "id": "v14.26",
+      "description": "ask for directions"
+    },
+    {
+      "id": "v14.27",
+      "description": "go straight on"
+    },
+    {
+      "id": "v14.28",
+      "description": "turn left / turn right"
+    },
+    {
+      "id": "g28",
+      "description": "Who, which, that, where — определительные придаточные"
+    },
+    {
+      "id": "g28-qf054dce2",
+      "description": "Who, which, that, where — определительные придаточные"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u93-arrival",
+      "text": "Стол у школьного входа. Джо оставляет для гостей мотеля понятную схему города: где постирать вещи, куда обратиться утром, какие двери уже закрыты. Под прозрачной плёнкой лежат детские фотографии из поездок. Лев помогает отделить схему от выставки, не выбрасывая чужие работы.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-93",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u93-next",
+          "label": "Дальше",
+          "target": "u93-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u93-interlude-choice",
+      "text": "Как поможет Лев?",
+      "phase": "dialogue",
+      "layout": "choice",
+      "resourceId": "background-93",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u93-choose-0",
+          "label": "I’ll mark the laundry turn.",
+          "translation": "Отмечу поворот к прачечной.",
+          "target": "u93-interlude-response-0",
+          "setFlags": {
+            "interlude.93": true,
+            "known.interlude.93": true
+          }
+        },
+        {
+          "id": "u93-choose-1",
+          "label": "I’ll write the opening hours.",
+          "translation": "Запишу часы работы.",
+          "target": "u93-interlude-response-1",
+          "setFlags": {
+            "interlude.93": false,
+            "known.interlude.93": true
+          }
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u93-interlude-response-0",
+      "text": "Стрелка к прачечной становится заметнее. Джо кладёт рядом чистое полотенце для вернувшейся семьи.",
+      "phase": "dialogue",
+      "layout": "reading",
+      "resourceId": "background-93",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u93-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u93-interlude-response-1",
+      "text": "Лев крупно подписывает время открытия. Джо добавляет, где гости могут спросить дорогу до этого часа.",
+      "phase": "dialogue",
+      "layout": "reading",
+      "resourceId": "background-93",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u93-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u93-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Guests need the town plan. Can you move those travel photos above it?",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-callback-92-known",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-93"
+    },
+    {
+      "id": "u93-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "The castle first? It covers the factory on the plan.",
+      "resourceId": "background-93",
+      "marks": [
+        {
+          "text": "factory",
+          "note": "v14.15"
+        },
+        {
+          "text": "castle",
+          "note": "v14.17"
+        }
+      ],
+      "introduces": [
+        "v14.15",
+        "v14.15",
+        "v14.17",
+        "v14.17"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u93-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Yes. The factory is a real building people use as a landmark. The castle is a child’s holiday photo.",
+      "resourceId": "background-93",
+      "marks": [
+        {
+          "text": "building",
+          "note": "v14.16"
+        }
+      ],
+      "introduces": [
+        "v14.16",
+        "v14.16"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-93"
+    },
+    {
+      "id": "u93-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "This church photo has a name on the back. Can I leave it with the class work?",
+      "resourceId": "background-93",
+      "marks": [
+        {
+          "text": "church",
+          "note": "v14.18"
+        }
+      ],
+      "introduces": [
+        "v14.18",
+        "v14.18"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u93-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Please. The cathedral beside it is from another family’s trip. Keep the names with the pictures.",
+      "resourceId": "background-93",
+      "marks": [
+        {
+          "text": "cathedral",
+          "note": "v14.20"
+        }
+      ],
+      "introduces": [
+        "v14.20",
+        "v14.20"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-line-5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-93"
+    },
+    {
+      "id": "u93-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "And the mosque? The paper is coming off. I can hold it while you fix the corner.",
+      "resourceId": "background-93",
+      "marks": [
+        {
+          "text": "mosque",
+          "note": "v14.19"
+        }
+      ],
+      "introduces": [
+        "v14.19",
+        "v14.19"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-line-6",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u93-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Thank you. Now we can see the plan. Tourist information is here, by the square.",
+      "resourceId": "background-93",
+      "marks": [
+        {
+          "text": "Tourist information",
+          "note": "v14.21"
+        }
+      ],
+      "introduces": [
+        "v14.21",
+        "v14.21"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-93"
+    },
+    {
+      "id": "u93-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Do the opening hours say it is closed tomorrow?",
+      "resourceId": "background-93",
+      "marks": [
+        {
+          "text": "opening hours",
+          "note": "v14.24"
+        },
+        {
+          "text": "closed",
+          "note": "v14.25"
+        }
+      ],
+      "introduces": [
+        "v14.24",
+        "v14.24",
+        "v14.25",
+        "v14.25"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-expanded-main-8",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u93-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Until ten. Guests can ask for directions at my desk before then.",
+      "resourceId": "background-93",
+      "marks": [
+        {
+          "text": "ask for directions",
+          "note": "v14.26"
+        }
+      ],
+      "introduces": [
+        "v14.26",
+        "v14.26"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-93"
+    },
+    {
+      "id": "u93-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "The laundry is where they can wash their clothes? Near the hairdresser’s?",
+      "resourceId": "background-93",
+      "marks": [
+        {
+          "text": "hairdresser’s",
+          "note": "v14.22"
+        },
+        {
+          "text": "laundry",
+          "note": "v14.23"
+        },
+        {
+          "text": "where they can wash their clothes",
+          "note": "g28"
+        }
+      ],
+      "introduces": [
+        "v14.22",
+        "v14.22",
+        "v14.23",
+        "v14.23",
+        "g28",
+        "g28-qf054dce2"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-expanded-main-10",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u93-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Yes. Go straight on from the hotel, then turn left. No need to cross the old road.",
+      "resourceId": "background-93",
+      "marks": [
+        {
+          "text": "Go straight on",
+          "note": "v14.27"
+        },
+        {
+          "text": "turn left",
+          "note": "v14.28"
+        }
+      ],
+      "introduces": [
+        "v14.27",
+        "v14.27",
+        "v14.28",
+        "v14.28"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-expanded-main-11",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-93"
+    },
+    {
+      "id": "u93-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Turn right for the new road. Write both turns clearly.",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-expanded-main-12",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-93"
+    },
+    {
+      "id": "u93-expanded-main-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I can add an arrow for each. A picture and a direction do different jobs here.",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-93-main-v14-15-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "phase": "dialogue",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "id": "u93-callback-92-known",
+      "layout": "branch",
+      "text": "Продолжить",
+      "choices": [
+        {
+          "id": "known",
+          "label": "Продолжить",
+          "target": "u93-callback-92-state",
+          "condition": {
+            "flag": "known.interlude.92",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "unknown",
+          "label": "Продолжить",
+          "target": "u93-line-1",
+          "condition": {
+            "flag": "known.interlude.92",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "phase": "dialogue",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "id": "u93-callback-92-state",
+      "layout": "branch",
+      "text": "Продолжить",
+      "choices": [
+        {
+          "id": "state-0",
+          "label": "Продолжить",
+          "target": "u93-callback-92-a",
+          "condition": {
+            "flag": "interlude.92",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "state-1",
+          "label": "Продолжить",
+          "target": "u93-callback-92-b",
+          "condition": {
+            "flag": "interlude.92",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "phase": "dialogue",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "id": "u93-callback-92-a",
+      "layout": "reading",
+      "text": "Подписи, сохранённые Львом, помогают Нэлл вернуть фотографии к работам их владельцев. Ей не нужно гадать по изображению.",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "phase": "dialogue",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "id": "u93-callback-92-b",
+      "layout": "reading",
+      "text": "Коробка, помеченная Львом для класса, остаётся закрытой для посетителей. Нэлл вешает над схемой только уже разрешённые фотографии.",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u93-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-93-main-v14-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The castle first? It covers the ____ on the plan.",
+      "speakerId": "lev",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «фабрика, завод». Ищите подходящую форму.",
+      "support": {
+        "model": "The castle first? It covers the factory on the plan.",
+        "translation": "Сначала замок? Закрывает фабрику на схеме.",
+        "explanation": "Восстановите выражение «фабрика, завод» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v14.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «фабрика, завод» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "castle",
+          "target": "practice-93-main-v14-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "factory",
+          "target": "practice-93-main-v14-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "building",
+          "target": "practice-93-main-v14-15-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-93-main-v14-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The sign on the gate says ____, so my dad works there and makes cars.",
+      "speakerId": "lev",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.15"
+      ],
+      "caption": "Учебная ситуация. На воротах крупного здания есть табличка; нужно понять, что это за место.",
+      "exercise": {
+        "skill": "v14.15",
+        "correct": "pick-40ecd45bf5f0",
+        "feedback": "«Factory» — фабрика, завод, где производят машины. «Castle» — замок, «church» — церковь; там машины не делают, поэтому они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-43131f9a130b",
+          "label": "castle",
+          "target": "practice-93-main-v14-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-40ecd45bf5f0",
+          "label": "factory",
+          "target": "practice-93-main-v14-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ff3caf662f4e",
+          "label": "church",
+          "target": "practice-93-main-v14-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Здесь делают машины; на табличке — название такого места.",
+        "solution": {
+          "text": "The sign on the gate says factory, so my dad works there and makes cars.",
+          "translation": "На табличке у ворот написано «фабрика», поэтому мой папа работает там и делает машины.",
+          "explanation": "«Factory» — фабрика, завод, где производят машины. «Castle» — замок, «church» — церковь; там машины не делают, поэтому они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-v14-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yes. The factory is a real ____ people use as a landmark. The castle is a child’s holiday photo.",
+      "speakerId": "jo",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «здание; строительный объект». Ищите подходящую форму.",
+      "support": {
+        "model": "Yes. The factory is a real building people use as a landmark. The castle is a child’s holiday photo.",
+        "translation": "Да. Фабрика — настоящее здание, которое используют как ориентир. Замок на детском фото из поездки.",
+        "explanation": "Восстановите выражение «здание; строительный объект» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v14.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «здание; строительный объект» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "castle",
+          "target": "practice-93-main-v14-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "building",
+          "target": "practice-93-main-v14-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "factory",
+          "target": "practice-93-main-v14-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-93"
+    },
+    {
+      "id": "practice-93-main-v14-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Our school is in an old ____ with a red roof.",
+      "speakerId": "jo",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.16"
+      ],
+      "caption": "Учебная ситуация. Описываем, где находится школа.",
+      "exercise": {
+        "skill": "v14.16",
+        "correct": "pick-6c2027ad930f",
+        "feedback": "«Building» — здание, подходит для школы. «Castle» — замок, «factory» — фабрика; это не обычные места для школы.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6c2027ad930f",
+          "label": "building",
+          "target": "practice-93-main-v14-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-11beb57dccc6",
+          "label": "factory",
+          "target": "practice-93-main-v14-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d92710409253",
+          "label": "castle",
+          "target": "practice-93-main-v14-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-93",
+      "practice": {
+        "hint": "Сооружение с крышей и стенами.",
+        "solution": {
+          "text": "Our school is in an old building with a red roof.",
+          "translation": "Наша школа находится в старом здании с красной крышей.",
+          "explanation": "«Building» — здание, подходит для школы. «Castle» — замок, «factory» — фабрика; это не обычные места для школы."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-v14-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The old ____ is next to the river, and tourists take photos there.",
+      "speakerId": "lev",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.17"
+      ],
+      "caption": "Учебная ситуация. Представь, что ты гуляешь по городу и видишь старинное здание у реки.",
+      "exercise": {
+        "skill": "v14.17",
+        "correct": "pick-889e94b136f2",
+        "feedback": "«Castle» — это замок, старинное сооружение, которое часто посещают туристы. «Factory» — фабрика, а «building» — просто здание; в данном контексте они не подходят, потому что речь идёт именно о замке.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d40c498937e6",
+          "label": "factory",
+          "target": "practice-93-main-v14-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c068d43b79ad",
+          "label": "building",
+          "target": "practice-93-main-v14-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-889e94b136f2",
+          "label": "castle",
+          "target": "practice-93-main-v14-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Старинное каменное сооружение, куда приходят туристы.",
+        "solution": {
+          "text": "The old castle is next to the river, and tourists take photos there.",
+          "translation": "Старый замок находится рядом с рекой, и туристы фотографируют там.",
+          "explanation": "«Castle» — это замок, старинное сооружение, которое часто посещают туристы. «Factory» — фабрика, а «building» — просто здание; в данном контексте они не подходят, потому что речь идёт именно о замке."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-v14-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "On the map, the ____ is the building with a cross on the roof.",
+      "speakerId": "lev",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.18"
+      ],
+      "caption": "Учебная ситуация. Рассматриваем карту города и ищем одно здание по примете.",
+      "exercise": {
+        "skill": "v14.18",
+        "correct": "pick-fd2be9b56bab",
+        "feedback": "«Church» — церковь, и крест на крыше помогает узнать именно её. «Factory» — фабрика, «house» — жилой дом; крест на крыше для них не характерен.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-2066854c867c",
+          "label": "house",
+          "target": "practice-93-main-v14-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fd2be9b56bab",
+          "label": "church",
+          "target": "practice-93-main-v14-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-dc1d4c4f4945",
+          "label": "factory",
+          "target": "practice-93-main-v14-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Здание, где люди молятся; здесь его узнают по кресту на крыше.",
+        "solution": {
+          "text": "On the map, the church is the building with a cross on the roof.",
+          "translation": "На карте церковь — это здание с крестом на крыше.",
+          "explanation": "«Church» — церковь, и крест на крыше помогает узнать именно её. «Factory» — фабрика, «house» — жилой дом; крест на крыше для них не характерен."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-v14-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ on our street is a building with a tall door; it is not a factory.",
+      "speakerId": "lev",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.19"
+      ],
+      "caption": "Учебная ситуация. На прогулке по улице показывают здание, куда приходят молиться.",
+      "exercise": {
+        "skill": "v14.19",
+        "correct": "pick-4f33a59d3924",
+        "feedback": "По смыслу это место молитвы, а не производство, поэтому подходит mosque — мечеть. Factory — фабрика, исключено словом «not»; building — слишком общее слово, оно не называет место молитвы.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f915dc59b2d8",
+          "label": "factory",
+          "target": "practice-93-main-v14-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4f33a59d3924",
+          "label": "mosque",
+          "target": "practice-93-main-v14-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a1290184c849",
+          "label": "building",
+          "target": "practice-93-main-v14-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Здание для молитвы, а не для производства.",
+        "solution": {
+          "text": "The mosque on our street is a building with a tall door; it is not a factory.",
+          "translation": "Мечеть на нашей улице — это здание с высокой дверью; это не фабрика.",
+          "explanation": "По смыслу это место молитвы, а не производство, поэтому подходит mosque — мечеть. Factory — фабрика, исключено словом «not»; building — слишком общее слово, оно не называет место молитвы."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-v14-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The old ____ is near the town square, and people go there on Sunday.",
+      "speakerId": "nell",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.20"
+      ],
+      "caption": "Учебная ситуация. На карте города отмечен большой храм рядом с центральной площадью.",
+      "exercise": {
+        "skill": "v14.20",
+        "correct": "pick-ceb186aa7668",
+        "feedback": "«Cathedral» — собор, большой главный храм; люди ходят туда по воскресеньям, и он стоит у городской площади. «Factory» — фабрика, «hotel» — гостиница: в них не ходят по воскресеньям как в храм.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-439776085dff",
+          "label": "factory",
+          "target": "practice-93-main-v14-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ceb186aa7668",
+          "label": "cathedral",
+          "target": "practice-93-main-v14-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-dae73ecaff5b",
+          "label": "hotel",
+          "target": "practice-93-main-v14-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-93",
+      "practice": {
+        "hint": "Большой главный храм города.",
+        "solution": {
+          "text": "The old cathedral is near the town square, and people go there on Sunday.",
+          "translation": "Старый собор находится рядом с городской площадью, и люди ходят туда по воскресеньям.",
+          "explanation": "«Cathedral» — собор, большой главный храм; люди ходят туда по воскресеньям, и он стоит у городской площади. «Factory» — фабрика, «hotel» — гостиница: в них не ходят по воскресеньям как в храм."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-v14-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We need a map, so let's go to ____ first.",
+      "speakerId": "jo",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.21"
+      ],
+      "caption": "Учебная ситуация. Мы приехали в новый город и ищем карту.",
+      "exercise": {
+        "skill": "v14.21",
+        "correct": "pick-242ea6bbc9d8",
+        "feedback": "«Tourist information» — туристическая справочная служба, где можно взять карту. «Factory» и «building» не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-242ea6bbc9d8",
+          "label": "tourist information",
+          "target": "practice-93-main-v14-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-043baf52ad11",
+          "label": "building",
+          "target": "practice-93-main-v14-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-99ae3f9d37d6",
+          "label": "factory",
+          "target": "practice-93-main-v14-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-93",
+      "practice": {
+        "hint": "Место, где туристам дают информацию.",
+        "solution": {
+          "text": "We need a map, so let's go to tourist information first.",
+          "translation": "Нам нужна карта, поэтому давайте сначала пойдём в туристическую справочную службу.",
+          "explanation": "«Tourist information» — туристическая справочная служба, где можно взять карту. «Factory» и «building» не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-v14-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "She is at the ____ now, so her hair will be short soon.",
+      "speakerId": "lev",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.22"
+      ],
+      "caption": "Учебная ситуация. Подруга пошла стричься.",
+      "exercise": {
+        "skill": "v14.22",
+        "correct": "pick-f25eb76e3334",
+        "feedback": "«Hairdresser’s» — парикмахерская, где стригут волосы. «Factory» и «building» не связаны со стрижкой.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d56e867eea8d",
+          "label": "building",
+          "target": "practice-93-main-v14-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f25eb76e3334",
+          "label": "hairdresser’s",
+          "target": "practice-93-main-v14-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-78f1c824f3a7",
+          "label": "factory",
+          "target": "practice-93-main-v14-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Место, где стригут волосы.",
+        "solution": {
+          "text": "She is at the hairdresser’s now, so her hair will be short soon.",
+          "translation": "Она сейчас в парикмахерской, так что скоро у неё будут короткие волосы.",
+          "explanation": "«Hairdresser’s» — парикмахерская, где стригут волосы. «Factory» и «building» не связаны со стрижкой."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-v14-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My shirt is dirty, so I must go to the ____.",
+      "speakerId": "lev",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.23"
+      ],
+      "caption": "Учебная ситуация. Нужно постирать одежду.",
+      "exercise": {
+        "skill": "v14.23",
+        "correct": "pick-90dc643aec0d",
+        "feedback": "«Laundry» — прачечная, место для стирки. «Building» и «factory» не передают этот смысл.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-90dc643aec0d",
+          "label": "laundry",
+          "target": "practice-93-main-v14-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7193d32d2861",
+          "label": "factory",
+          "target": "practice-93-main-v14-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-39b6d82e9045",
+          "label": "building",
+          "target": "practice-93-main-v14-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Место, где стирают бельё.",
+        "solution": {
+          "text": "My shirt is dirty, so I must go to the laundry.",
+          "translation": "Моя рубашка грязная, поэтому мне нужно пойти в прачечную.",
+          "explanation": "«Laundry» — прачечная, место для стирки. «Building» и «factory» не передают этот смысл."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-v14-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The shop is open from nine to six; these are its ____.",
+      "speakerId": "lev",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.24"
+      ],
+      "caption": "Учебная ситуация. Уточняем, когда работает магазин.",
+      "exercise": {
+        "skill": "v14.24",
+        "correct": "pick-5c28b6b9af14",
+        "feedback": "«Opening hours» — часы работы. «Factory» и «building» не называют время работы.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7c60ccdef4f3",
+          "label": "factory",
+          "target": "practice-93-main-v14-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5c28b6b9af14",
+          "label": "opening hours",
+          "target": "practice-93-main-v14-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-77b8abf768fb",
+          "label": "building",
+          "target": "practice-93-main-v14-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Время, когда место открыто.",
+        "solution": {
+          "text": "The shop is open from nine to six; these are its opening hours.",
+          "translation": "Магазин открыт с девяти до шести; это его часы работы.",
+          "explanation": "«Opening hours» — часы работы. «Factory» и «building» не называют время работы."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-v14-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It is Sunday, so the bank is ____ today.",
+      "speakerId": "lev",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.25"
+      ],
+      "caption": "Учебная ситуация. Сегодня воскресенье, банк не работает.",
+      "exercise": {
+        "skill": "v14.25",
+        "correct": "pick-83ce3398556b",
+        "feedback": "«Closed» — закрытый, неработающий. «Factory» и «building» — существительные и не подходят по смыслу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-83ce3398556b",
+          "label": "closed",
+          "target": "practice-93-main-v14-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b38e9c474755",
+          "label": "factory",
+          "target": "practice-93-main-v14-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e9324d4dd2b3",
+          "label": "building",
+          "target": "practice-93-main-v14-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Не работает в этот день.",
+        "solution": {
+          "text": "It is Sunday, so the bank is closed today.",
+          "translation": "Сегодня воскресенье, поэтому банк сегодня закрыт.",
+          "explanation": "«Closed» — закрытый, неработающий. «Factory» и «building» — существительные и не подходят по смыслу."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-v14-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We don't know the way, so let's ____ at the hotel.",
+      "speakerId": "jo",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.26"
+      ],
+      "caption": "Учебная ситуация. Мы не знаем дорогу и хотим спросить у персонала.",
+      "exercise": {
+        "skill": "v14.26",
+        "correct": "pick-6d2103a580ab",
+        "feedback": "«Ask for directions» — спросить дорогу. «Building» и «factory» — существительные, они не подходят к «let's».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f970560fe133",
+          "label": "factory",
+          "target": "practice-93-main-v14-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-71b47abf85ba",
+          "label": "building",
+          "target": "practice-93-main-v14-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6d2103a580ab",
+          "label": "ask for directions",
+          "target": "practice-93-main-v14-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-93",
+      "practice": {
+        "hint": "Спросить, как пройти.",
+        "solution": {
+          "text": "We don't know the way, so let's ask for directions at the hotel.",
+          "translation": "Мы не знаем дорогу, поэтому давайте спросим дорогу в отеле.",
+          "explanation": "«Ask for directions» — спросить дорогу. «Building» и «factory» — существительные, они не подходят к «let's»."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-v14-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "From the station, ____ for two minutes and you will see the park.",
+      "speakerId": "jo",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.27"
+      ],
+      "caption": "Учебная ситуация. Объясняем путь от станции.",
+      "exercise": {
+        "skill": "v14.27",
+        "correct": "pick-27b2c7bc3923",
+        "feedback": "«Go straight on» — идти прямо, это указание пути. «Factory» и «building» не являются командами движения.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-27b2c7bc3923",
+          "label": "go straight on",
+          "target": "practice-93-main-v14-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-75965ec259da",
+          "label": "factory",
+          "target": "practice-93-main-v14-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f9ce41ef2bb0",
+          "label": "building",
+          "target": "practice-93-main-v14-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-93",
+      "practice": {
+        "hint": "Двигаться вперёд, не поворачивая.",
+        "solution": {
+          "text": "From the station, go straight on for two minutes and you will see the park.",
+          "translation": "От станции идите прямо две минуты, и вы увидите парк.",
+          "explanation": "«Go straight on» — идти прямо, это указание пути. «Factory» и «building» не являются командами движения."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-v14-28-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "At the corner, ____ and the museum is on your right.",
+      "speakerId": "jo",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v14.28"
+      ],
+      "caption": "Учебная ситуация. Объясняем, как дойти до музея.",
+      "exercise": {
+        "skill": "v14.28",
+        "correct": "pick-7c6bbe8016a1",
+        "feedback": "«Turn left» — повернуть налево, это указание пути. «Factory» и «building» — существительные и не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v14.28"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-9e6b8953344f",
+          "label": "building",
+          "target": "practice-93-main-v14-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0e190b1b948f",
+          "label": "factory",
+          "target": "practice-93-main-v14-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7c6bbe8016a1",
+          "label": "turn left",
+          "target": "practice-93-main-g28-qf054dce2-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-93",
+      "practice": {
+        "hint": "Повернуть в левую сторону.",
+        "solution": {
+          "text": "At the corner, turn left and the museum is on your right.",
+          "translation": "На углу поверните налево, и музей будет справа от вас.",
+          "explanation": "«Turn left» — повернуть налево, это указание пути. «Factory» и «building» — существительные и не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-93-main-g28-qf054dce2-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The laundry is ____ they can wash their clothes.",
+      "speakerId": "lev",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "g28-qf054dce2"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "The laundry is where they can wash their clothes? Near the hairdresser’s?",
+        "translation": "Прачечная — где можно постирать одежду? Возле парикмахерской?",
+        "explanation": "Where связывает место с действием в нём. Who относится к человеку, when — ко времени. Порядок внутри пояснения обычный: they can wash."
+      },
+      "exercise": {
+        "skill": "g28-qf054dce2",
+        "correct": "option-0",
+        "feedback": "Where связывает место с действием в нём. Who относится к человеку, when — ко времени. Порядок внутри пояснения обычный: they can wash.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "where",
+          "target": "practice-93-main-g28-qf054dce2-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "who",
+          "target": "practice-93-main-g28-qf054dce2-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "when",
+          "target": "practice-93-main-g28-qf054dce2-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-93-main-g28-qf054dce2-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This is the park ____ we play football on Sundays.",
+      "speakerId": "lev",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "g28-qf054dce2"
+      ],
+      "caption": "Учебная ситуация. Ты показываешь другу место, где вы обычно играете в футбол.",
+      "exercise": {
+        "skill": "g28-qf054dce2",
+        "correct": "pick-3d475e08b152",
+        "feedback": "«Where» относится к месту (park). «Who» используется для людей, а «when» — для времени, поэтому здесь они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g28-qf054dce2"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f138725b01b3",
+          "label": "who",
+          "target": "practice-93-main-g28-qf054dce2-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-67520d753824",
+          "label": "when",
+          "target": "practice-93-main-g28-qf054dce2-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3d475e08b152",
+          "label": "where",
+          "target": "u93-interlude-choice",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Слово для места в придаточной части.",
+        "solution": {
+          "text": "This is the park where we play football on Sundays.",
+          "translation": "Это парк, где мы играем в футбол по воскресеньям.",
+          "explanation": "«Where» относится к месту (park). «Who» используется для людей, а «when» — для времени, поэтому здесь они не подходят."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Джо пользуется публичной городской схемой; закрытый семейный маршрут на неё не переносится.",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-93",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v14.15",
+        "kind": "word",
+        "title": "factory",
+        "meaning": "фабрика, завод"
+      },
+      {
+        "key": "v14.16",
+        "kind": "word",
+        "title": "building",
+        "meaning": "здание; строительный объект"
+      },
+      {
+        "key": "v14.17",
+        "kind": "word",
+        "title": "castle",
+        "meaning": "замок"
+      },
+      {
+        "key": "v14.18",
+        "kind": "word",
+        "title": "church",
+        "meaning": "церковь"
+      },
+      {
+        "key": "v14.19",
+        "kind": "word",
+        "title": "mosque",
+        "meaning": "мечеть"
+      },
+      {
+        "key": "v14.20",
+        "kind": "word",
+        "title": "cathedral",
+        "meaning": "собор"
+      },
+      {
+        "key": "v14.21",
+        "kind": "word",
+        "title": "tourist information",
+        "meaning": "туристическая справочная служба"
+      },
+      {
+        "key": "v14.22",
+        "kind": "word",
+        "title": "hairdresser's",
+        "meaning": "парикмахерская"
+      },
+      {
+        "key": "v14.23",
+        "kind": "word",
+        "title": "laundry",
+        "meaning": "прачечная; стирка"
+      },
+      {
+        "key": "v14.24",
+        "kind": "word",
+        "title": "opening hours",
+        "meaning": "часы работы"
+      },
+      {
+        "key": "v14.25",
+        "kind": "word",
+        "title": "closed",
+        "meaning": "закрытый, неработающий"
+      },
+      {
+        "key": "v14.26",
+        "kind": "word",
+        "title": "ask for directions",
+        "meaning": "спросить дорогу"
+      },
+      {
+        "key": "v14.27",
+        "kind": "word",
+        "title": "go straight on",
+        "meaning": "идти прямо"
+      },
+      {
+        "key": "v14.28",
+        "kind": "word",
+        "title": "turn left / turn right",
+        "meaning": "повернуть налево / направо"
+      },
+      {
+        "key": "g28",
+        "kind": "grammar",
+        "title": "Who, which, that, where — определительные придаточные",
+        "meaning": "Короткая придаточная часть объясняет, о каком человеке, предмете или месте говорится. Она идёт сразу после существительного: the person who has the key.",
+        "example": "The laundry is where they can wash their clothes? Near the hairdresser’s?"
+      },
+      {
+        "key": "g28-qf054dce2",
+        "kind": "grammar",
+        "title": "Who, which, that, where — определительные придаточные",
+        "meaning": "Короткая придаточная часть объясняет, о каком человеке, предмете или месте говорится. Она идёт сразу после существительного: the person who has the key.",
+        "example": "The laundry is where they can wash their clothes? Near the hairdresser’s?"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "interlude.93",
+    "carryFlags": [
+      "interlude.92"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "interlude.93"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v14.15",
+        "prompt": "The castle first? It covers the ____ on the plan.",
+        "answer": "factory",
+        "wrong": [
+          "building",
+          "castle"
+        ],
+        "feedback": "Восстановите выражение «фабрика, завод» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v14.16",
+        "prompt": "Yes. The factory is a real ____ people use as a landmark. The castle is a child’s holiday photo.",
+        "answer": "building",
+        "wrong": [
+          "factory",
+          "castle"
+        ],
+        "feedback": "Восстановите выражение «здание; строительный объект» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v14.17",
+        "prompt": "The ____ first? It covers the factory on the plan.",
+        "answer": "castle",
+        "wrong": [
+          "factory",
+          "building"
+        ],
+        "feedback": "Восстановите выражение «замок» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v14.18",
+        "prompt": "This ____ photo has a name on the back. Can I leave it with the class work?",
+        "answer": "church",
+        "wrong": [
+          "factory",
+          "building"
+        ],
+        "feedback": "Восстановите выражение «церковь» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v14.19",
+        "prompt": "And the ____? The paper is coming off. I can hold it while you fix the corner.",
+        "answer": "mosque",
+        "wrong": [
+          "factory",
+          "building"
+        ],
+        "feedback": "Восстановите выражение «мечеть» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v14.20",
+        "prompt": "Please. The ____ beside it is from another family’s trip. Keep the names with the pictures.",
+        "answer": "cathedral",
+        "wrong": [
+          "factory",
+          "building"
+        ],
+        "feedback": "Восстановите выражение «собор» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v14.21",
+        "prompt": "Thank you. Now we can see the plan. ____ is here, by the square.",
+        "answer": "Tourist information",
+        "wrong": [
+          "factory",
+          "building"
+        ],
+        "feedback": "Восстановите выражение «туристическая справочная служба» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v14.22",
+        "prompt": "The laundry is where they can wash their clothes? Near the ____?",
+        "answer": "hairdresser’s",
+        "wrong": [
+          "factory",
+          "building"
+        ],
+        "feedback": "Восстановите выражение «парикмахерская» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v14.23",
+        "prompt": "The ____ is where they can wash their clothes? Near the hairdresser’s?",
+        "answer": "laundry",
+        "wrong": [
+          "factory",
+          "building"
+        ],
+        "feedback": "Восстановите выражение «прачечная; стирка» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v14.24",
+        "prompt": "Do the ____ say it is closed tomorrow?",
+        "answer": "opening hours",
+        "wrong": [
+          "factory",
+          "building"
+        ],
+        "feedback": "Восстановите выражение «часы работы» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v14.25",
+        "prompt": "Do the opening hours say it is ____ tomorrow?",
+        "answer": "closed",
+        "wrong": [
+          "factory",
+          "building"
+        ],
+        "feedback": "Восстановите выражение «закрытый, неработающий» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v14.26",
+        "prompt": "Until ten. Guests can ____ at my desk before then.",
+        "answer": "ask for directions",
+        "wrong": [
+          "factory",
+          "building"
+        ],
+        "feedback": "Восстановите выражение «спросить дорогу» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v14.27",
+        "prompt": "Yes. ____ from the hotel, then turn left. No need to cross the old road.",
+        "answer": "Go straight on",
+        "wrong": [
+          "factory",
+          "building"
+        ],
+        "feedback": "Восстановите выражение «идти прямо» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v14.28",
+        "prompt": "Yes. Go straight on from the hotel, then ____. No need to cross the old road.",
+        "answer": "turn left",
+        "wrong": [
+          "factory",
+          "building"
+        ],
+        "feedback": "Восстановите выражение «повернуть налево / направо» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g28-qf054dce2",
+        "prompt": "The laundry is ____ they can wash their clothes.",
+        "answer": "where",
+        "wrong": [
+          "who",
+          "when"
+        ],
+        "feedback": "Where связывает место с действием в нём. Who относится к человеку, when — ко времени. Порядок внутри пояснения обычный: they can wash.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r93-rain",
+    "contact": "jo",
+    "contactRole": "Кафе",
+    "phoneContext": "Джо пользуется публичной городской схемой; закрытый семейный маршрут на неё не переносится.",
+    "openings": [
+      "The photos are safe, and the guests can see the town plan. Thank you.",
+      "The photos are safe, and the guests can see the town plan. Thank you."
+    ],
+    "reply": "Yes. I want them to know which door to knock on.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Верхняя школа",
+      "time": "Поздний вечер субботы",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 52 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g28",
+        "title": "Who, which, that, where — определительные придаточные",
+        "overview": "Короткая придаточная часть объясняет, о каком человеке, предмете или месте говорится. Она идёт сразу после существительного: the person who has the key.",
+        "sections": [
+          {
+            "title": "Какое слово выбрать",
+            "paragraphs": [
+              "В этом блоке используются простые уточняющие придаточные без запятых: уточнение помогает понять, какой именно предмет или человек нужен."
+            ],
+            "table": {
+              "headers": [
+                "Что уточняется",
+                "Слово",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Человек",
+                  "who / that",
+                  "the woman who has the key"
+                ],
+                [
+                  "Предмет или животное",
+                  "which / that",
+                  "the box that is on the desk"
+                ],
+                [
+                  "Место, где происходит действие",
+                  "where",
+                  "the room where we met"
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Порядок слов и роль местоимения",
+            "paragraphs": [
+              "В the person who called местоимение who само выполняет роль подлежащего: это человек позвонил. Не добавляй he после who. Вопросительного порядка слов здесь нет.",
+              "В the note that I found подлежащее — I, а that обозначает найденную записку, то есть дополнение. Если местоимение — дополнение, в коротком разговорном определении его иногда опускают: the note I found. Если оно подлежащее, так делать нельзя."
+            ],
+            "examples": [
+              {
+                "en": "Jo is the person who saw the bus.",
+                "ru": "Джо — человек, который видел автобус."
+              },
+              {
+                "en": "This is the key that opens the door.",
+                "ru": "Это ключ, который открывает дверь."
+              },
+              {
+                "en": "Show me the room where you waited.",
+                "ru": "Покажи мне комнату, где ты ждал."
+              },
+              {
+                "en": "This is the note I found.",
+                "ru": "Это записка, которую я нашёл."
+              }
+            ]
+          },
+          {
+            "title": "Согласование и границы",
+            "paragraphs": [
+              "Глагол после who/that согласуется с определяемым словом: the person who lives here, the people who live here. Не путай where и which: the room where we met — в комнате встретились; the room that has two doors — сама комната имеет две двери.",
+              "Дополнительные замечания с запятыми и сложные формы whom/whose выходят за базовую задачу этого блока. На A2 важно узнавать короткое уточнение и понимать, к какому существительному оно относится."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "The girl who she drew the bus is here.",
+            "right": "The girl who drew the bus is here.",
+            "explanation": "Who уже является подлежащим; she дублирует его."
+          },
+          {
+            "wrong": "This is the key where opens the door.",
+            "right": "This is the key that opens the door.",
+            "explanation": "Ключ — предмет, а не место действия."
+          },
+          {
+            "wrong": "The person who live here is away.",
+            "right": "The person who lives here is away.",
+            "explanation": "Person — единственное число, поэтому lives."
+          }
+        ],
+        "recap": [
+          "Какое существительное уточняет придаточная часть?",
+          "Нужны who для человека, which/that для вещи или where для места действия?",
+          "Не продублировано ли подлежащее и согласован ли глагол?"
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-054-phone",
+      "version": "1.0.0",
+      "goal": "Джо пользуется публичной городской схемой; закрытый семейный маршрут на неё не переносится.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "They can ask you before they take the old road.",
+              "translation": "Прежде чем идти на старую дорогу, смогут спросить у тебя.",
+              "response": [
+                {
+                  "text": "Yes. I want them to know which door to knock on.",
+                  "translation": "Да. Хочу, чтобы знали, в какую дверь постучать."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "The photos are safe, and the guests can see the town plan. Thank you.",
+        "translation": "Фотографии в безопасности, а гости видят схему города. Спасибо."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Фотографии в безопасности, а гости видят схему города. Спасибо.",
+        "Фотографии в безопасности, а гости видят схему города. Спасибо."
+      ],
+      "replies": [
+        {
+          "text": "They can ask you before they take the old road.",
+          "translation": "Прежде чем идти на старую дорогу, смогут спросить у тебя."
+        }
+      ],
+      "patterns": [
+        "They can ask you before they take the old road.",
+        "Guests need the town plan. Can you move those travel photos above it?",
+        "The castle first? It covers the factory on the plan.",
+        "Yes. The factory is a real building people use as a landmark. The castle is a child’s holiday photo.",
+        "This church photo has a name on the back. Can I leave it with the class work?",
+        "Please. The cathedral beside it is from another family’s trip. Keep the names with the pictures.",
+        "And the mosque? The paper is coming off. I can hold it while you fix the corner.",
+        "Thank you. Now we can see the plan. Tourist information is here, by the square.",
+        "Do the opening hours say it is closed tomorrow?",
+        "Until ten. Guests can ask for directions at my desk before then.",
+        "The laundry is where they can wash their clothes? Near the hairdresser’s?",
+        "Yes. Go straight on from the hotel, then turn left. No need to cross the old road.",
+        "Turn right for the new road. Write both turns clearly.",
+        "I can add an arrow for each. A picture and a direction do different jobs here."
+      ]
+    }
+  }
+}

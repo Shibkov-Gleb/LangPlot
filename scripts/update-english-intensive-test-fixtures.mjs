@@ -1,0 +1,4 @@
+import fs from'node:fs';
+const p='tests/api/english-editions.test.ts';let s=fs.readFileSync(p,'utf8');
+s=s.replace(/en-a1-v2/g,'en-a1-v3').replace(/en-a2-v2/g,'en-a2-v3').replace(/en-b1-v2/g,'en-b1-v3').replace("['a1',163],['a2',82],['b1',138]","['a1',70],['a2',86],['b1',89]").replace("it('labels incomplete audio as preview and keeps complete topics and prologues'","it('serves complete intensive editions with topics and prologues'").replace("expect(r.data.preview).toContain('озвучки');","expect(r.data.edition).toContain('intensive');");
+s=s.replace("const row=await seed('en-b1-v3-001',{},'u1-line-1');","const content=read('content/lessons/en-b1-v3-089.json');const missing=content.scenes.find((s:any)=>s.layout==='line'&&!s.voiceId);const row=await seed('en-b1-v3-089',{},missing.id);");fs.writeFileSync(p,s);

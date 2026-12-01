@@ -2,6 +2,7 @@ import type { NextFunction, Request, Response } from 'express';
 import type { Prisma, User } from '@prisma/client';
 import { db } from './db.js';
 import { ApiError } from './errors.js';
+import{currentLastRow}from'./course-catalog.js';
 
 export const guestPrefix = 'guest-lesson:';
 export const guestSlug = 'last-row';
@@ -22,12 +23,12 @@ export async function requireLessonPlayer(req: Request, _res: Response, next: Ne
     throw new ApiError(401, 'UNAUTHENTICATED', 'Откройте первый урок или войдите в аккаунт.');
   const allowed =
     req.params.slug !== undefined
-      ? req.params.slug === guestSlug
+      ? req.params.slug === guestSlug||req.params.slug===currentLastRow().slug
       : await db.playthrough.findFirst({
           where: {
             id: String(req.params.id),
             userId: guest.id,
-            contentVersion: { packageId: 'langplot.en.a2.last-row' },
+            contentVersion: { packageId:{in:['langplot.en.a2.last-row',currentLastRow().content.manifest.id]} },
           },
           select: { id: true },
         });
@@ -66,12 +67,12 @@ export async function mergeGuest(tx: Prisma.TransactionClient, guest: User, acco
   }
   await tx.learningAttempt.updateMany({ where: { userId: guest.id }, data: { userId: accountId } });
   for (const progress of await tx.courseOnboarding.findMany({ where: { userId: guest.id } })) {
-    const key = { userId: accountId, language: progress.language, level: progress.level };
+    const key = { userId: accountId, language: progress.language, level: progress.level, edition:progress.edition };
     const existing = await tx.courseOnboarding.findUnique({
-      where: { userId_language_level: key },
+      where: { userId_language_level_edition: key },
     });
     await tx.courseOnboarding.upsert({
-      where: { userId_language_level: key },
+      where: { userId_language_level_edition: key },
       create: { ...key, page: progress.page, completedAt: progress.completedAt },
       update: {
         ...(!existing?.completedAt ? { page: Math.max(existing?.page ?? 0, progress.page) } : {}),

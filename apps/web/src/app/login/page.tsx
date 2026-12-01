@@ -4,7 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight, LoaderCircle } from 'lucide-react';
-import { ProfileResponse, SessionResponse } from '@langplot/shared';
+import { ProfileResponse, SessionResponse, LEGAL_VERSION } from '@langplot/shared';
+import { AccountConsents, MarketingChoices } from '@/components/legal-consents';
 import { trackVisit } from '@/components/visit';
 import { Brand } from '@/components/brand';
 import { api, body, errorText } from '@/lib/api';
@@ -72,6 +73,11 @@ export default function LoginPage() {
           : {
               ...credentials,
               name: fields.get('name'),
+              termsAccepted: fields.get('termsAccepted') === 'on',
+              personalDataConsent: fields.get('personalDataConsent') === 'on',
+              legalVersion: LEGAL_VERSION,
+              marketingDataConsent: fields.get('marketingDataConsent') === 'on',
+              advertisingConsent: fields.get('advertisingConsent') === 'on',
               ...(mode === 'owner' ? { token: invite } : {}),
             };
       await trackVisit();
@@ -85,7 +91,7 @@ export default function LoginPage() {
       const target = destination(),
         course = target.match(/^\/courses\/(en|de)\/(a1|a2|b1|b2|c1|c2)$/);
       const language = course?.[1] ?? new URLSearchParams(window.location.search).get('language');
-      if (language === 'en' || language === 'de')
+      if (language === 'en' || language === 'de' || language === 'es')
         await api('/profile/selection', ProfileResponse, {
           method: 'PUT',
           body: body({
@@ -190,6 +196,12 @@ export default function LoginPage() {
                 </label>
                 {mode === 'login' && (
                   <Link className="auth-forgot-link" href="/forgot-password">Забыли пароль?</Link>
+                )}
+                {register && (
+                  <>
+                    <AccountConsents />
+                    {mode !== 'owner' && <MarketingChoices />}
+                  </>
                 )}
                 {error && (
                   <p role="alert" className="error-box">

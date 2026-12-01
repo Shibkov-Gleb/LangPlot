@@ -1,0 +1,2270 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-016",
+    "version": "1.1.0",
+    "title": "Рукав вместо кармана",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 16"
+  },
+  "entrySceneId": "u17-arrival",
+  "resources": [
+    {
+      "id": "r17-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-17",
+      "path": "assets/english-v2/plain-kitchen.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-jo-17",
+      "path": "assets/first-act/jo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-e71940c2b78d5f24bee794cf",
+      "path": "assets/voices/en-a2-gemini/57d8e9a3ac2e0bbd77f61245.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4dacdafc1e13fbf46460daf4",
+      "path": "assets/voices/en-a2-gemini/5ec31de9b32b23980a63c4a6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-89afb07a6faf0b20e648b0e5",
+      "path": "assets/voices/en-a2-gemini/045a0282ea2bc1efa1af8665.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v08.01",
+      "description": "clothing"
+    },
+    {
+      "id": "v08.02",
+      "description": "outfit"
+    },
+    {
+      "id": "v08.03",
+      "description": "suit"
+    },
+    {
+      "id": "v08.04",
+      "description": "uniform"
+    },
+    {
+      "id": "v08.05",
+      "description": "coat"
+    },
+    {
+      "id": "v08.06",
+      "description": "raincoat"
+    },
+    {
+      "id": "v08.07",
+      "description": "jeans"
+    },
+    {
+      "id": "v08.08",
+      "description": "trousers / pants"
+    },
+    {
+      "id": "v08.09",
+      "description": "shorts"
+    },
+    {
+      "id": "v08.10",
+      "description": "tights"
+    },
+    {
+      "id": "v08.11",
+      "description": "underwear"
+    },
+    {
+      "id": "v08.12",
+      "description": "pyjamas / pajamas"
+    },
+    {
+      "id": "v08.13",
+      "description": "trainers / sneakers"
+    },
+    {
+      "id": "v08.14",
+      "description": "boots"
+    },
+    {
+      "id": "g17",
+      "description": "Степени сравнения прилагательных и наречий"
+    },
+    {
+      "id": "g17-q2f96f68f",
+      "description": "Степени сравнения прилагательных и наречий"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u17-arrival",
+      "text": "Джо достаёт из шкафа пиджак отца. Свободный рукав зашит изнутри яркой ниткой. Оказывается, Луис подкладывал туда записки, когда забывал сумку.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-17",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u17-next",
+          "label": "Дальше",
+          "target": "u17-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u17-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-17",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u17-choose-a",
+          "label": "Give Jo the note.",
+          "target": "u17-response-0-0",
+          "setFlags": {
+            "e17.a": true,
+            "known.e17.a": true
+          },
+          "journalEntry": "Jo read her father's note first.",
+          "translation": "Передай Джо записку."
+        },
+        {
+          "id": "u17-choose-b",
+          "label": "Ask her to read it here.",
+          "target": "u17-response-1-0",
+          "setFlags": {
+            "e17.a": false,
+            "known.e17.a": true
+          },
+          "journalEntry": "Jo read the number with me beside her.",
+          "translation": "Попроси её прочитать его здесь."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u17-document-intro",
+      "text": "Read Dad's old clothing list while I hold up his jacket.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-17",
+      "marks": [
+        {
+          "text": "clothing",
+          "note": "v08.01"
+        }
+      ],
+      "choices": [
+        {
+          "id": "u17-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-jo-17",
+      "voiceId": "voice-e71940c2b78d5f24bee794cf"
+    },
+    {
+      "id": "u17-response-0-0",
+      "text": "Let me have five minutes with his handwriting.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-17",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u17-next",
+          "label": "Дальше",
+          "target": "u17-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-jo-17",
+      "voiceId": "voice-4dacdafc1e13fbf46460daf4"
+    },
+    {
+      "id": "u17-response-1-0",
+      "text": "Here, with me. You can stay on that side of the table.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-17",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u17-next",
+          "label": "Дальше",
+          "target": "u17-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-jo-17",
+      "voiceId": "voice-89afb07a6faf0b20e648b0e5"
+    },
+    {
+      "id": "u17-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Dad’s suit. Not his best outfit, but he wore it everywhere.",
+      "resourceId": "background-17",
+      "marks": [
+        {
+          "text": "outfit",
+          "note": "v08.02"
+        },
+        {
+          "text": "suit",
+          "note": "v08.03"
+        }
+      ],
+      "introduces": [
+        "v08.02",
+        "v08.02",
+        "v08.03",
+        "v08.03"
+      ],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u17-line-1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17"
+    },
+    {
+      "id": "u17-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Even at work? Not a uniform?",
+      "resourceId": "background-17",
+      "marks": [
+        {
+          "text": "uniform",
+          "note": "v08.04"
+        }
+      ],
+      "introduces": [
+        "v08.04",
+        "v08.04"
+      ],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u17-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u17-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "His work clothing was an old coat over jeans. This jacket was for people he wanted to impress.",
+      "resourceId": "background-17",
+      "marks": [
+        {
+          "text": "clothing",
+          "note": "v08.01"
+        },
+        {
+          "text": "coat",
+          "note": "v08.05"
+        },
+        {
+          "text": "jeans",
+          "note": "v08.07"
+        }
+      ],
+      "introduces": [
+        "v08.01",
+        "v08.01",
+        "v08.05",
+        "v08.05",
+        "v08.07",
+        "v08.07"
+      ],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u17-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17"
+    },
+    {
+      "id": "u17-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "What is sewn inside the sleeve? A pocket?",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u17-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u17-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Yes. He liked it better than the pockets in his pants. Put your hand in.",
+      "resourceId": "background-17",
+      "marks": [
+        {
+          "text": "pants",
+          "note": "v08.08"
+        }
+      ],
+      "introduces": [
+        "v08.08",
+        "v08.08"
+      ],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u17-line-5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17"
+    },
+    {
+      "id": "u17-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Paper. A list, and a phone number.",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u17-line-6",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u17-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Don’t read the list aloud. He wrote down underwear and pajamas too.",
+      "resourceId": "background-17",
+      "marks": [
+        {
+          "text": "underwear",
+          "note": "v08.11"
+        },
+        {
+          "text": "pajamas",
+          "note": "v08.12"
+        }
+      ],
+      "introduces": [
+        "v08.11",
+        "v08.11",
+        "v08.12",
+        "v08.12"
+      ],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u17-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17"
+    },
+    {
+      "id": "u17-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "And shorts, tights, sneakers, boots. Was he buying for you?",
+      "resourceId": "background-17",
+      "marks": [
+        {
+          "text": "shorts",
+          "note": "v08.09"
+        },
+        {
+          "text": "tights",
+          "note": "v08.10"
+        },
+        {
+          "text": "sneakers",
+          "note": "v08.13"
+        },
+        {
+          "text": "boots",
+          "note": "v08.14"
+        }
+      ],
+      "introduces": [
+        "v08.09",
+        "v08.09",
+        "v08.10",
+        "v08.10",
+        "v08.13",
+        "v08.13",
+        "v08.14",
+        "v08.14"
+      ],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u17-expanded-main-8",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u17-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "For the school play. A box of spare things. There is even a raincoat on the list.",
+      "resourceId": "background-17",
+      "marks": [
+        {
+          "text": "raincoat",
+          "note": "v08.06"
+        }
+      ],
+      "introduces": [
+        "v08.06",
+        "v08.06"
+      ],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u17-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17"
+    },
+    {
+      "id": "u17-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "The sleeve is longer than my hand. I can reach the whole note.",
+      "resourceId": "background-17",
+      "marks": [
+        {
+          "text": "longer than my hand",
+          "note": "g17"
+        }
+      ],
+      "introduces": [
+        "g17",
+        "g17-q2f96f68f"
+      ],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u17-expanded-main-10",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u17-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "He used my birthday in his phone number for years. Does it still end that way?",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u17-expanded-main-11",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17"
+    },
+    {
+      "id": "u17-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "It ends in four. I can let you read the rest.",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u17-expanded-main-12",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u17-expanded-main-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Then he changed it. There are things I never asked him.",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-17-main-v08-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17"
+    },
+    {
+      "id": "practice-17-main-v08-01-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "His work ____ was an old coat over jeans. This jacket was for people he wanted to impress.",
+      "speakerId": "jo",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.01"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «одежда как категория, неисчисляемое». Ищите подходящую форму.",
+      "support": {
+        "model": "His work clothing was an old coat over jeans. This jacket was for people he wanted to impress.",
+        "translation": "На работу надевал старое пальто поверх джинсов. Этот пиджак — к людям, на которых хотел произвести впечатление.",
+        "explanation": "Восстановите выражение «одежда как категория, неисчисляемое» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v08.01",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «одежда как категория, неисчисляемое» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "outfit",
+          "target": "practice-17-main-v08-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "suit",
+          "target": "practice-17-main-v08-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "clothing",
+          "target": "practice-17-main-v08-01-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17"
+    },
+    {
+      "id": "practice-17-main-v08-01-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The shop sells food, books and warm ____ for the winter.",
+      "speakerId": "jo",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.01"
+      ],
+      "caption": "Учебная ситуация. В универмаге смотрим на разные отделы и перечисляем, что там продаётся.",
+      "exercise": {
+        "skill": "v08.01",
+        "correct": "pick-28906d8acbc3",
+        "feedback": "«Clothing» — неисчисляемое существительное, оно называет одежду как категорию в целом и подходит к обобщающему перечню товаров. «Outfit» и «coat» — исчисляемые: они называют один комплект или одно пальто, и без артикля в такой обобщающий перечень не встают.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-12ae97025e0e",
+          "label": "outfit",
+          "target": "practice-17-main-v08-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8c510c364321",
+          "label": "coat",
+          "target": "practice-17-main-v08-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-28906d8acbc3",
+          "label": "clothing",
+          "target": "practice-17-main-v08-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17",
+      "practice": {
+        "hint": "Неисчисляемое существительное: одежда как общая категория, а не один комплект или одна вещь.",
+        "solution": {
+          "text": "The shop sells food, books and warm clothing for the winter.",
+          "translation": "Магазин продаёт еду, книги и тёплую одежду на зиму.",
+          "explanation": "«Clothing» — неисчисляемое существительное, оно называет одежду как категорию в целом и подходит к обобщающему перечню товаров. «Outfit» и «coat» — исчисляемые: они называют один комплект или одно пальто, и без артикля в такой обобщающий перечень не встают."
+        }
+      }
+    },
+    {
+      "id": "practice-17-main-v08-02-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Dad’s suit. Not his best ____, but he wore it everywhere.",
+      "speakerId": "jo",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.02"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «комплект одежды». Ищите подходящую форму.",
+      "support": {
+        "model": "Dad’s suit. Not his best outfit, but he wore it everywhere.",
+        "translation": "Папин костюм. Не самый лучший наряд, но носил повсюду.",
+        "explanation": "Восстановите выражение «комплект одежды» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v08.02",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «комплект одежды» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "outfit",
+          "target": "practice-17-main-v08-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "clothing",
+          "target": "practice-17-main-v08-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "suit",
+          "target": "practice-17-main-v08-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17"
+    },
+    {
+      "id": "practice-17-main-v08-02-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "For the party she wants one ____, not two different ones.",
+      "speakerId": "jo",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.02"
+      ],
+      "caption": "Учебная ситуация. Выбор наряда на праздник.",
+      "exercise": {
+        "skill": "v08.02",
+        "correct": "pick-f2d9bdcf85c3",
+        "feedback": "«Outfit» — исчисляемое существительное со значением «комплект одежды»; после «one» и в паре с «two different ones» оно подходит. «Clothing» неисчисляемое, а «coat» — одно пальто, не комплект.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f2d9bdcf85c3",
+          "label": "outfit",
+          "target": "practice-17-main-v08-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e369f2dbbc67",
+          "label": "coat",
+          "target": "practice-17-main-v08-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-19ce4679d427",
+          "label": "clothing",
+          "target": "practice-17-main-v08-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17",
+      "practice": {
+        "hint": "Комплект одежды, подобранный вместе.",
+        "solution": {
+          "text": "For the party she wants one outfit, not two different ones.",
+          "translation": "На праздник она хочет один комплект одежды, а не два разных.",
+          "explanation": "«Outfit» — исчисляемое существительное со значением «комплект одежды»; после «one» и в паре с «two different ones» оно подходит. «Clothing» неисчисляемое, а «coat» — одно пальто, не комплект."
+        }
+      }
+    },
+    {
+      "id": "practice-17-main-v08-03-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "He wears a dark ____ to work every day.",
+      "speakerId": "jo",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.03"
+      ],
+      "caption": "Учебная ситуация. Мужчина каждый день ходит на работу в одном и том же виде одежды.",
+      "exercise": {
+        "skill": "v08.03",
+        "correct": "pick-3a457b4a5334",
+        "feedback": "«Suit» — костюм, пиджак с брюками из одной ткани; после «a dark» это исчисляемое существительное в единственном числе.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3a457b4a5334",
+          "label": "suit",
+          "target": "practice-17-main-v08-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e940106a0854",
+          "label": "outfit",
+          "target": "practice-17-main-v08-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-75e527bc8dd0",
+          "label": "coat",
+          "target": "practice-17-main-v08-03-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17",
+      "practice": {
+        "hint": "Пиджак и брюки из одной ткани.",
+        "solution": {
+          "text": "He wears a dark suit to work every day.",
+          "translation": "Он каждый день ходит на работу в тёмном костюме.",
+          "explanation": "«Suit» — костюм, пиджак с брюками из одной ткани; после «a dark» это исчисляемое существительное в единственном числе."
+        }
+      }
+    },
+    {
+      "id": "practice-17-main-v08-04-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The nurse is in her white ____ at the hospital.",
+      "speakerId": "lev",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.04"
+      ],
+      "caption": "Учебная ситуация. Медсестра на работе в специальной одежде.",
+      "exercise": {
+        "skill": "v08.04",
+        "correct": "pick-fc49b6155d1d",
+        "feedback": "«Uniform» — форменная одежда; в больнице у медсестры именно форма, и после «her white» слово стоит в единственном числе.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ae31ae8fbeed",
+          "label": "suit",
+          "target": "practice-17-main-v08-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fc49b6155d1d",
+          "label": "uniform",
+          "target": "practice-17-main-v08-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fd6601dcc7c2",
+          "label": "coat",
+          "target": "practice-17-main-v08-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Специальная одежда для работы.",
+        "solution": {
+          "text": "The nurse is in her white uniform at the hospital.",
+          "translation": "Медсестра в больнице в своей белой форме.",
+          "explanation": "«Uniform» — форменная одежда; в больнице у медсестры именно форма, и после «her white» слово стоит в единственном числе."
+        }
+      }
+    },
+    {
+      "id": "practice-17-main-v08-05-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It is cold and wet outside, so he needs a warm ____ over his jeans.",
+      "speakerId": "jo",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.05"
+      ],
+      "caption": "Учебная ситуация. Собираются выходить в холодную сырую погоду.",
+      "exercise": {
+        "skill": "v08.05",
+        "correct": "pick-d60d6310b652",
+        "feedback": "«Coat» — исчисляемое существительное, верхняя одежда; после «a warm» нужно одно исчисляемое слово, и пальто носят поверх джинсов. «Outfit» — комплект, а «clothing» неисчисляемое и не сочетается с «a».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d60d6310b652",
+          "label": "coat",
+          "target": "practice-17-main-v08-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-db222375e7f7",
+          "label": "outfit",
+          "target": "practice-17-main-v08-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c8f9ea186cd2",
+          "label": "clothing",
+          "target": "practice-17-main-v08-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17",
+      "practice": {
+        "hint": "Верхняя одежда от холода, поверх джинсов.",
+        "solution": {
+          "text": "It is cold and wet outside, so he needs a warm coat over his jeans.",
+          "translation": "На улице холодно и сыро, поэтому ему нужно тёплое пальто поверх джинсов.",
+          "explanation": "«Coat» — исчисляемое существительное, верхняя одежда; после «a warm» нужно одно исчисляемое слово, и пальто носят поверх джинсов. «Outfit» — комплект, а «clothing» неисчисляемое и не сочетается с «a»."
+        }
+      }
+    },
+    {
+      "id": "practice-17-main-v08-06-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It is raining, so put on your ____ before you go outside.",
+      "speakerId": "jo",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.06"
+      ],
+      "caption": "Учебная ситуация. Перед выходом на улицу в дождливую погоду.",
+      "exercise": {
+        "skill": "v08.06",
+        "correct": "pick-082e89296f2c",
+        "feedback": "«Raincoat» — это плащ, дождевик, он защищает от дождя. «Outfit» — комплект одежды, а «clothing» — одежда вообще; ни то, ни другое не надевают специально от дождя.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-082e89296f2c",
+          "label": "raincoat",
+          "target": "practice-17-main-v08-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-846764a99046",
+          "label": "clothing",
+          "target": "practice-17-main-v08-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4e5033c98fb9",
+          "label": "outfit",
+          "target": "practice-17-main-v08-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17",
+      "practice": {
+        "hint": "Верхняя одежда, которая не пропускает воду.",
+        "solution": {
+          "text": "It is raining, so put on your raincoat before you go outside.",
+          "translation": "Идёт дождь, поэтому надень свой плащ, прежде чем выйти на улицу.",
+          "explanation": "«Raincoat» — это плащ, дождевик, он защищает от дождя. «Outfit» — комплект одежды, а «clothing» — одежда вообще; ни то, ни другое не надевают специально от дождя."
+        }
+      }
+    },
+    {
+      "id": "practice-17-main-v08-07-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "These blue ____ are too long for me.",
+      "speakerId": "jo",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.07"
+      ],
+      "caption": "Учебная ситуация. Примерка брюк из денима: они оказались длинными.",
+      "exercise": {
+        "skill": "v08.07",
+        "correct": "pick-909b54f1bb4f",
+        "feedback": "«Jeans» — джинсы, слово употребляется только во множественном числе и согласуется с «these» и «are».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-c25d0fab1aa5",
+          "label": "shorts",
+          "target": "practice-17-main-v08-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c379c2ce96cd",
+          "label": "tights",
+          "target": "practice-17-main-v08-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-909b54f1bb4f",
+          "label": "jeans",
+          "target": "practice-17-main-v08-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17",
+      "practice": {
+        "hint": "Брюки из денима, слово всегда во множественном числе.",
+        "solution": {
+          "text": "These blue jeans are too long for me.",
+          "translation": "Эти синие джинсы мне слишком длинные.",
+          "explanation": "«Jeans» — джинсы, слово употребляется только во множественном числе и согласуется с «these» и «are»."
+        }
+      }
+    },
+    {
+      "id": "practice-17-main-v08-09-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In summer he wears ____ and a t-shirt.",
+      "speakerId": "lev",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.09"
+      ],
+      "caption": "Учебная ситуация. Летом человек выбирает лёгкую одежду.",
+      "exercise": {
+        "skill": "v08.09",
+        "correct": "pick-1f0a5548efef",
+        "feedback": "«Shorts» — шорты, слово только во множественном числе; летом с футболкой логично носят шорты.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1f0a5548efef",
+          "label": "shorts",
+          "target": "practice-17-main-v08-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-db1fb8a3f3e3",
+          "label": "trousers",
+          "target": "practice-17-main-v08-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cd0b06e0be43",
+          "label": "jeans",
+          "target": "practice-17-main-v08-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Короткие брюки для жары.",
+        "solution": {
+          "text": "In summer he wears shorts and a t-shirt.",
+          "translation": "Летом он носит шорты и футболку.",
+          "explanation": "«Shorts» — шорты, слово только во множественном числе; летом с футболкой логично носят шорты."
+        }
+      }
+    },
+    {
+      "id": "practice-17-main-v08-10-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "She wears warm ____ under her skirt in winter.",
+      "speakerId": "lev",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.10"
+      ],
+      "caption": "Учебная ситуация. Зимой под юбку надевают тёплую одежду для ног.",
+      "exercise": {
+        "skill": "v08.10",
+        "correct": "pick-ecca4760d0da",
+        "feedback": "«Tights» — колготки, слово только во множественном числе; под юбку зимой надевают именно колготки.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ecca4760d0da",
+          "label": "tights",
+          "target": "practice-17-main-v08-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b6970d704afe",
+          "label": "socks",
+          "target": "practice-17-main-v08-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c519ce95b3c5",
+          "label": "jeans",
+          "target": "practice-17-main-v08-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Тёплое трикотажное бельё для ног.",
+        "solution": {
+          "text": "She wears warm tights under her skirt in winter.",
+          "translation": "Зимой она носит тёплые колготки под юбкой.",
+          "explanation": "«Tights» — колготки, слово только во множественном числе; под юбку зимой надевают именно колготки."
+        }
+      }
+    },
+    {
+      "id": "practice-17-main-v08-11-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In the shop she asks for ____ and socks, but not for a jacket.",
+      "speakerId": "jo",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.11"
+      ],
+      "caption": "Учебная ситуация. Покупка базовых вещей в магазине.",
+      "exercise": {
+        "skill": "v08.11",
+        "correct": "pick-3f464ce3758c",
+        "feedback": "«Underwear» — неисчисляемое существительное, нижнее бельё; оно стоит без артикля рядом с «socks». «Coat» и «outfit» исчисляемые и обозначают верхнюю одежду или комплект, а не бельё.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.11"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3f464ce3758c",
+          "label": "underwear",
+          "target": "practice-17-main-v08-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cb70a34aeb1a",
+          "label": "outfit",
+          "target": "practice-17-main-v08-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0a9cbe459c39",
+          "label": "coat",
+          "target": "practice-17-main-v08-11-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17",
+      "practice": {
+        "hint": "Нижнее бельё, неисчисляемое существительное.",
+        "solution": {
+          "text": "In the shop she asks for underwear and socks, but not for a jacket.",
+          "translation": "В магазине она просит нижнее бельё и носки, но не куртку.",
+          "explanation": "«Underwear» — неисчисляемое существительное, нижнее бельё; оно стоит без артикля рядом с «socks». «Coat» и «outfit» исчисляемые и обозначают верхнюю одежду или комплект, а не бельё."
+        }
+      }
+    },
+    {
+      "id": "practice-17-main-v08-12-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The children are in their ____ and ready for bed.",
+      "speakerId": "jo",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.12"
+      ],
+      "caption": "Учебная ситуация. Дети уже переоделись перед сном.",
+      "exercise": {
+        "skill": "v08.12",
+        "correct": "pick-19cbfe7f7941",
+        "feedback": "«Pajamas» — пижама, слово употребляется во множественном числе; перед сном дети надевают пижаму.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-4e65e9d01c33",
+          "label": "jeans",
+          "target": "practice-17-main-v08-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-19cbfe7f7941",
+          "label": "pajamas",
+          "target": "practice-17-main-v08-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d2c6cf940ba2",
+          "label": "shorts",
+          "target": "practice-17-main-v08-12-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-17",
+      "practice": {
+        "hint": "Одежда для сна.",
+        "solution": {
+          "text": "The children are in their pajamas and ready for bed.",
+          "translation": "Дети в своих пижамах и готовы ко сну.",
+          "explanation": "«Pajamas» — пижама, слово употребляется во множественном числе; перед сном дети надевают пижаму."
+        }
+      }
+    },
+    {
+      "id": "practice-17-main-v08-13-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "For running in the park he puts on ____, not boots.",
+      "speakerId": "lev",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.13"
+      ],
+      "caption": "Учебная ситуация. Спортивная прогулка в парке.",
+      "exercise": {
+        "skill": "v08.13",
+        "correct": "pick-be5707157621",
+        "feedback": "«Sneakers» — кроссовки, слово во множественном числе; для бега подходит спортивная обувь, и оно противопоставлено «boots». «Coat» и «outfit» — не обувь.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.13"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-888057848736",
+          "label": "coat",
+          "target": "practice-17-main-v08-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-be5707157621",
+          "label": "sneakers",
+          "target": "practice-17-main-v08-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d374a5e167f7",
+          "label": "outfit",
+          "target": "practice-17-main-v08-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Спортивная обувь для бега, множественное число.",
+        "solution": {
+          "text": "For running in the park he puts on sneakers, not boots.",
+          "translation": "Для бега в парке он надевает кроссовки, а не ботинки.",
+          "explanation": "«Sneakers» — кроссовки, слово во множественном числе; для бега подходит спортивная обувь, и оно противопоставлено «boots». «Coat» и «outfit» — не обувь."
+        }
+      }
+    },
+    {
+      "id": "practice-17-main-v08-14-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In the rain she wears her tall ____.",
+      "speakerId": "lev",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v08.14"
+      ],
+      "caption": "Учебная ситуация. В дождливую погоду надевают высокую обувь.",
+      "exercise": {
+        "skill": "v08.14",
+        "correct": "pick-d06e35a27a05",
+        "feedback": "«Boots» — сапоги, слово во множественном числе; определение «tall» указывает на высокую обувь.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v08.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d06e35a27a05",
+          "label": "boots",
+          "target": "practice-17-main-g17-q2f96f68f-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3e0d61c72d07",
+          "label": "shoes",
+          "target": "practice-17-main-v08-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-28464d532807",
+          "label": "sneakers",
+          "target": "practice-17-main-v08-14-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Высокая обувь, слово во множественном числе.",
+        "solution": {
+          "text": "In the rain she wears her tall boots.",
+          "translation": "В дождь она носит свои высокие сапоги.",
+          "explanation": "«Boots» — сапоги, слово во множественном числе; определение «tall» указывает на высокую обувь."
+        }
+      }
+    },
+    {
+      "id": "practice-17-main-g17-q2f96f68f-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The sleeve is ____ than my hand.",
+      "speakerId": "lev",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g17-q2f96f68f"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "The sleeve is longer than my hand. I can reach the whole note.",
+        "translation": "Рукав длиннее моей кисти. Могу достать всю записку.",
+        "explanation": "Для сравнения двух вещей: long → longer + than. Longest — превосходная степень при сравнении с группой, обычно the longest. После than здесь нужна сравнительная форма."
+      },
+      "exercise": {
+        "skill": "g17-q2f96f68f",
+        "correct": "option-0",
+        "feedback": "Для сравнения двух вещей: long → longer + than. Longest — превосходная степень при сравнении с группой, обычно the longest. После than здесь нужна сравнительная форма.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "longer",
+          "target": "practice-17-main-g17-q2f96f68f-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "long",
+          "target": "practice-17-main-g17-q2f96f68f-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "the longest",
+          "target": "practice-17-main-g17-q2f96f68f-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-17-main-g17-q2f96f68f-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This street is short, but that street is much ____.",
+      "speakerId": "lev",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g17-q2f96f68f"
+      ],
+      "caption": "Учебная ситуация. Сравниваем две улицы по длине.",
+      "exercise": {
+        "skill": "g17-q2f96f68f",
+        "correct": "pick-f7db1825deca",
+        "feedback": "При сравнении двух улиц после much нужна сравнительная форма: long → longer. Форма long не выражает сравнение, а tall означает «высокий» и не подходит к длине улицы.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g17-q2f96f68f"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f7db1825deca",
+          "label": "longer",
+          "target": "u17-decision",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6c1c23ef9218",
+          "label": "tall",
+          "target": "practice-17-main-g17-q2f96f68f-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-86b123f8a5ee",
+          "label": "long",
+          "target": "practice-17-main-g17-q2f96f68f-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Нужна сравнительная форма прилагательного со значением «длинный».",
+        "solution": {
+          "text": "This street is short, but that street is much longer.",
+          "translation": "Эта улица короткая, а та улица намного длиннее.",
+          "explanation": "При сравнении двух улиц после much нужна сравнительная форма: long → longer. Форма long не выражает сравнение, а tall означает «высокий» и не подходит к длине улицы."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Джо получает право прочитать личную записку отца прежде расследования.",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-17",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v08.01",
+        "kind": "word",
+        "title": "clothing",
+        "meaning": "одежда как категория, неисчисляемое"
+      },
+      {
+        "key": "v08.02",
+        "kind": "word",
+        "title": "outfit",
+        "meaning": "комплект одежды"
+      },
+      {
+        "key": "v08.03",
+        "kind": "word",
+        "title": "suit",
+        "meaning": "костюм"
+      },
+      {
+        "key": "v08.04",
+        "kind": "word",
+        "title": "uniform",
+        "meaning": "форменная одежда"
+      },
+      {
+        "key": "v08.05",
+        "kind": "word",
+        "title": "coat",
+        "meaning": "пальто; верхняя одежда"
+      },
+      {
+        "key": "v08.06",
+        "kind": "word",
+        "title": "raincoat",
+        "meaning": "плащ, дождевик"
+      },
+      {
+        "key": "v08.07",
+        "kind": "word",
+        "title": "jeans",
+        "meaning": "джинсы"
+      },
+      {
+        "key": "v08.08",
+        "kind": "word",
+        "title": "trousers / pants",
+        "meaning": "брюки, британский / американский вариант"
+      },
+      {
+        "key": "v08.09",
+        "kind": "word",
+        "title": "shorts",
+        "meaning": "шорты"
+      },
+      {
+        "key": "v08.10",
+        "kind": "word",
+        "title": "tights",
+        "meaning": "колготки"
+      },
+      {
+        "key": "v08.11",
+        "kind": "word",
+        "title": "underwear",
+        "meaning": "нижнее бельё"
+      },
+      {
+        "key": "v08.12",
+        "kind": "word",
+        "title": "pyjamas / pajamas",
+        "meaning": "пижама"
+      },
+      {
+        "key": "v08.13",
+        "kind": "word",
+        "title": "trainers / sneakers",
+        "meaning": "кроссовки"
+      },
+      {
+        "key": "v08.14",
+        "kind": "word",
+        "title": "boots",
+        "meaning": "сапоги; ботинки"
+      },
+      {
+        "key": "g17",
+        "kind": "grammar",
+        "title": "Степени сравнения прилагательных и наречий",
+        "meaning": "Сравнительная степень сопоставляет два объекта или состояния, превосходная выделяет один среди группы. Форму выбирают по слову: shorter, more careful, the best.",
+        "example": "The sleeve is longer than my hand. I can reach the whole note."
+      },
+      {
+        "key": "g17-q2f96f68f",
+        "kind": "grammar",
+        "title": "Степени сравнения прилагательных и наречий",
+        "meaning": "Сравнительная степень сопоставляет два объекта или состояния, превосходная выделяет один среди группы. Форму выбирают по слову: shorter, more careful, the best.",
+        "example": "The sleeve is longer than my hand. I can reach the whole note."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e17.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e17.a"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v08.01",
+        "prompt": "His work ____ was an old coat over jeans. This jacket was for people he wanted to impress.",
+        "answer": "clothing",
+        "wrong": [
+          "outfit",
+          "suit"
+        ],
+        "feedback": "Восстановите выражение «одежда как категория, неисчисляемое» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.02",
+        "prompt": "Dad’s suit. Not his best ____, but he wore it everywhere.",
+        "answer": "outfit",
+        "wrong": [
+          "clothing",
+          "suit"
+        ],
+        "feedback": "Восстановите выражение «комплект одежды» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.03",
+        "prompt": "Dad’s ____. Not his best outfit, but he wore it everywhere.",
+        "answer": "suit",
+        "wrong": [
+          "clothing",
+          "outfit"
+        ],
+        "feedback": "Восстановите выражение «костюм» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.04",
+        "prompt": "Even at work? Not a ____?",
+        "answer": "uniform",
+        "wrong": [
+          "clothing",
+          "outfit"
+        ],
+        "feedback": "Восстановите выражение «форменная одежда» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.05",
+        "prompt": "His work clothing was an old ____ over jeans. This jacket was for people he wanted to impress.",
+        "answer": "coat",
+        "wrong": [
+          "clothing",
+          "outfit"
+        ],
+        "feedback": "Восстановите выражение «пальто; верхняя одежда» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.06",
+        "prompt": "For the school play. A box of spare things. There is even a ____ on the list.",
+        "answer": "raincoat",
+        "wrong": [
+          "clothing",
+          "outfit"
+        ],
+        "feedback": "Восстановите выражение «плащ, дождевик» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.07",
+        "prompt": "His work clothing was an old coat over ____. This jacket was for people he wanted to impress.",
+        "answer": "jeans",
+        "wrong": [
+          "clothing",
+          "outfit"
+        ],
+        "feedback": "Восстановите выражение «джинсы» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.08",
+        "prompt": "Yes. He liked it better than the pockets in his ____. Put your hand in.",
+        "answer": "pants",
+        "wrong": [
+          "clothing",
+          "outfit"
+        ],
+        "feedback": "Восстановите выражение «брюки, британский / американский вариант» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.09",
+        "prompt": "And ____, tights, sneakers, boots. Was he buying for you?",
+        "answer": "shorts",
+        "wrong": [
+          "clothing",
+          "outfit"
+        ],
+        "feedback": "Восстановите выражение «шорты» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.10",
+        "prompt": "And shorts, ____, sneakers, boots. Was he buying for you?",
+        "answer": "tights",
+        "wrong": [
+          "clothing",
+          "outfit"
+        ],
+        "feedback": "Восстановите выражение «колготки» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.11",
+        "prompt": "Don’t read the list aloud. He wrote down ____ and pajamas too.",
+        "answer": "underwear",
+        "wrong": [
+          "clothing",
+          "outfit"
+        ],
+        "feedback": "Восстановите выражение «нижнее бельё» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.12",
+        "prompt": "Don’t read the list aloud. He wrote down underwear and ____ too.",
+        "answer": "pajamas",
+        "wrong": [
+          "clothing",
+          "outfit"
+        ],
+        "feedback": "Восстановите выражение «пижама» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.13",
+        "prompt": "And shorts, tights, ____, boots. Was he buying for you?",
+        "answer": "sneakers",
+        "wrong": [
+          "clothing",
+          "outfit"
+        ],
+        "feedback": "Восстановите выражение «кроссовки» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v08.14",
+        "prompt": "And shorts, tights, sneakers, ____. Was he buying for you?",
+        "answer": "boots",
+        "wrong": [
+          "clothing",
+          "outfit"
+        ],
+        "feedback": "Восстановите выражение «сапоги; ботинки» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g17-q2f96f68f",
+        "prompt": "The sleeve is ____ than my hand.",
+        "answer": "longer",
+        "wrong": [
+          "long",
+          "the longest"
+        ],
+        "feedback": "Для сравнения двух вещей: long → longer + than. Longest — превосходная степень при сравнении с группой, обычно the longest. После than здесь нужна сравнительная форма.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r17-rain",
+    "contact": "jo",
+    "contactRole": "Кафе",
+    "phoneContext": "Джо получает право прочитать личную записку отца прежде расследования.",
+    "openings": [
+      "I want to read Dad’s list myself. The little things matter too.",
+      "I want to read Dad’s list myself. The little things matter too."
+    ],
+    "reply": "Thank you. I can tell you which part is useful for Mae.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Кафе и кухня Джо",
+      "time": "Суббота, день и вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 17 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g17",
+        "title": "Степени сравнения прилагательных и наречий",
+        "overview": "Сравнительная степень сопоставляет два объекта или состояния, превосходная выделяет один среди группы. Форму выбирают по слову: shorter, more careful, the best.",
+        "sections": [
+          {
+            "title": "Как образовать степень",
+            "paragraphs": [
+              "Короткие прилагательные обычно получают -er/-est. Длинные чаще используют more/most. У двухсложных слов возможны особенности, поэтому незнакомую форму полезно запоминать целиком.",
+              "Конечная e даёт только -r/-st: nice → nicer → nicest. Согласная + y меняется на i: heavy → heavier → heaviest. У некоторых коротких слов согласная удваивается: big → bigger → biggest."
+            ],
+            "table": {
+              "headers": [
+                "Тип",
+                "Исходная форма",
+                "Сравнительная",
+                "Превосходная"
+              ],
+              "rows": [
+                [
+                  "Короткое слово",
+                  "short",
+                  "shorter",
+                  "the shortest"
+                ],
+                [
+                  "Слово на -y",
+                  "heavy",
+                  "heavier",
+                  "the heaviest"
+                ],
+                [
+                  "Длинное слово",
+                  "careful",
+                  "more careful",
+                  "the most careful"
+                ],
+                [
+                  "Неправильная форма",
+                  "good / well",
+                  "better",
+                  "the best"
+                ],
+                [
+                  "Неправильная форма",
+                  "bad / badly",
+                  "worse",
+                  "the worst"
+                ],
+                [
+                  "Количество",
+                  "much / many",
+                  "more",
+                  "the most"
+                ],
+                [
+                  "Количество",
+                  "little",
+                  "less",
+                  "the least"
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Как соединить сравниваемое",
+            "paragraphs": [
+              "Than означает «чем»: This sleeve is heavier than that one. Для превосходной степени перед прилагательным обычно нужен the: the shortest path. После притяжательного слова the не добавляется: my best friend.",
+              "Much и a little усиливают или смягчают сравнение: much better, a little worse. Very обычно не ставится перед сравнительной формой; для обычного прилагательного подходит very good."
+            ],
+            "examples": [
+              {
+                "en": "This road is safer than the lower road.",
+                "ru": "Эта дорога безопаснее нижней."
+              },
+              {
+                "en": "This is the shortest of the three paths.",
+                "ru": "Это самая короткая из трёх троп."
+              },
+              {
+                "en": "The view is a little worse from here.",
+                "ru": "Отсюда видно немного хуже."
+              }
+            ]
+          },
+          {
+            "title": "Прилагательное или наречие",
+            "paragraphs": [
+              "Good описывает человека или предмет: a good driver. Well описывает действие: He drives well. В сравнении обе формы становятся better: a better driver / He drives better.",
+              "Для большинства наречий на -ly используются more/most: more carefully. У fast — faster, у hard — harder. Не складывай more и -er в одной форме. Far имеет варианты farther/further; для расстояния в американском английском часто встречается farther."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "This is more heavier.",
+            "right": "This is heavier.",
+            "explanation": "Один способ образования степени, без двойного more + -er."
+          },
+          {
+            "wrong": "It is the most short path.",
+            "right": "It is the shortest path.",
+            "explanation": "У short обычная краткая форма the shortest."
+          },
+          {
+            "wrong": "This is better that the old one.",
+            "right": "This is better than the old one.",
+            "explanation": "Для сравнения нужен than, а не that."
+          }
+        ],
+        "recap": [
+          "Сравниваются два объекта или выбирается один из группы?",
+          "Нужны -er/-est, more/most или особая форма?",
+          "Проверь than в сравнении и the в превосходной степени."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-016-phone",
+      "version": "1.0.0",
+      "goal": "Джо получает право прочитать личную записку отца прежде расследования.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "Of course. I do not need to read it aloud.",
+              "translation": "Конечно. Мне не нужно читать его вслух.",
+              "response": [
+                {
+                  "text": "Thank you. I can tell you which part is useful for Mae.",
+                  "translation": "Спасибо. Смогу сказать, какая часть полезна для поисков Мэй."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "I want to read Dad’s list myself. The little things matter too.",
+        "translation": "Хочу сама прочитать папин список. Мелочи тоже важны."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Хочу сама прочитать папин список. Мелочи тоже важны.",
+        "Хочу сама прочитать папин список. Мелочи тоже важны."
+      ],
+      "replies": [
+        {
+          "text": "Of course. I do not need to read it aloud.",
+          "translation": "Конечно. Мне не нужно читать его вслух."
+        }
+      ],
+      "patterns": [
+        "Of course. I do not need to read it aloud.",
+        "Dad’s suit. Not his best outfit, but he wore it everywhere.",
+        "Even at work? Not a uniform?",
+        "His work clothing was an old coat over jeans. This jacket was for people he wanted to impress.",
+        "What is sewn inside the sleeve? A pocket?",
+        "Yes. He liked it better than the pockets in his pants. Put your hand in.",
+        "Paper. A list, and a phone number.",
+        "Don’t read the list aloud. He wrote down underwear and pajamas too.",
+        "And shorts, tights, sneakers, boots. Was he buying for you?",
+        "For the school play. A box of spare things. There is even a raincoat on the list.",
+        "The sleeve is longer than my hand. I can reach the whole note.",
+        "He used my birthday in his phone number for years. Does it still end that way?",
+        "It ends in four. I can let you read the rest.",
+        "Then he changed it. There are things I never asked him."
+      ]
+    }
+  }
+}

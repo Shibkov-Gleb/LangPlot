@@ -34,7 +34,8 @@ export default function StudentsPage() {
     [stage, setStage] = useState(incoming.get('stage') ?? ''),
     [due, setDue] = useState(incoming.get('due') === 'true'),
     [page, setPage] = useState(Math.max(1, Number(incoming.get('page')) || 1)),
-    [segment, setSegment] = useState(incoming.get('segment') ?? '');
+    [segment, setSegment] = useState(incoming.get('segment') ?? ''),
+    [marketing, setMarketing] = useState(incoming.get('marketing') ?? '');
   const { user } = useProfile();
   const qs = new URLSearchParams();
   for (const key of ['from', 'to', 'source', 'variant']) {
@@ -46,6 +47,7 @@ export default function StudentsPage() {
   if (stage) qs.set('stage', stage);
   if (due) qs.set('due', 'true');
   if (segment) qs.set('segment', segment);
+  if (marketing) qs.set('marketing', marketing);
   if (page > 1) qs.set('page', String(page));
   const query = qs.toString();
   const [error, setError] = useState(''),
@@ -141,6 +143,18 @@ export default function StudentsPage() {
           </span>
         </header>
         <div className="crm-filters">
+          <select
+            aria-label="Рекламная рассылка"
+            value={marketing}
+            onChange={(e) => {
+              setMarketing(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="">Рассылка: все</option>
+            <option value="yes">Согласились на рекламу</option>
+            <option value="no">Без согласия на рекламу</option>
+          </select>
           <select
             aria-label="Учебный сегмент"
             value={segment}
@@ -241,6 +255,7 @@ export default function StudentsPage() {
                 <tr>
                   <th>Имя и почта</th>
                   <th>Доступ</th>
+                  <th>Рекламная рассылка</th>
                   <th>Контакт</th>
                   <th>Последний вход</th>
                 </tr>
@@ -261,6 +276,7 @@ export default function StudentsPage() {
                       </Link>
                     </td>
                     <td>{roleNames[u.role]}</td>
+                    <td>{u.marketingSubscribed ? 'Согласие получено' : 'Не подписан'}</td>
                     <td>
                       {stageNames[u.stage]}
                       {u.followUp && <small>{date(u.followUp)}</small>}

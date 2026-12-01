@@ -1,0 +1,990 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-140",
+    "version": "1.0.0",
+    "title": "Яблоко для дороги",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 140"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "jo",
+      "name": "Джо",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    },
+    {
+      "id": "marta",
+      "name": "Марта",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-4faa7c618478caf10c2139a1",
+      "path": "assets/voices/en-a1/4faa7c618478caf10c2139a1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "yard",
+      "path": "assets/season/porch.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-35cb0c3d7b4b72d5cfaf9769",
+      "path": "assets/voices/en-a1/35cb0c3d7b4b72d5cfaf9769.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-57474437b982a7a8ba4d3c82",
+      "path": "assets/voices/en-a1/57474437b982a7a8ba4d3c82.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3631b73452d08a845639127e",
+      "path": "assets/voices/en-a1/3631b73452d08a845639127e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-32bcfce4e93514ead0761c1c",
+      "path": "assets/voices/en-a1/32bcfce4e93514ead0761c1c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-22050fab514a2195d6a5d335",
+      "path": "assets/voices/en-a1/22050fab514a2195d6a5d335.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g27",
+      "description": "Счёт и вещество"
+    },
+    {
+      "id": "a1.v11.17",
+      "description": "fruit"
+    },
+    {
+      "id": "a1.v11.18",
+      "description": "apple"
+    },
+    {
+      "id": "a1.v11.19",
+      "description": "banana"
+    },
+    {
+      "id": "a1.v11.20",
+      "description": "orange (fruit)"
+    },
+    {
+      "id": "a1.v11.21",
+      "description": "lemon"
+    },
+    {
+      "id": "a1.v11.06",
+      "description": "meat"
+    },
+    {
+      "id": "a1.v11.07",
+      "description": "chicken (food)"
+    },
+    {
+      "id": "a1.v11.08",
+      "description": "fish (food)"
+    },
+    {
+      "id": "a1.v11.09",
+      "description": "rice"
+    },
+    {
+      "id": "a1.v11.10",
+      "description": "pasta"
+    },
+    {
+      "id": "a1.v11.11",
+      "description": "potato"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Джо встречает Илью в магазине и уверенно выбирает самое большое яблоко. Марта ищет фрукты, которые удобно взять на дальний маршрут. Она замечает лимон в руке Ильи и объясняет жестом, что целиком его обычно не едят. Джо смеётся первой, но затем сама помогает.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: В bag и back не добавляйте гласную после последнего звука. Произнесите медленно, затем в короткой фразе."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "And a lemon for home.",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "lemon",
+          "note": "a1.v11.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-4faa7c618478caf10c2139a1"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "An orange for me, please.",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "orange",
+          "note": "a1.v11.20"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-35cb0c3d7b4b72d5cfaf9769"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. And this banana is small.",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "banana",
+          "note": "a1.v11.19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-57474437b982a7a8ba4d3c82"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "This apple is big.",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "apple",
+          "note": "a1.v11.18"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "voiceId": "voice-3631b73452d08a845639127e",
+      "caption": "В bag и back не добавляйте гласную после последнего звука. Произнесите медленно, затем в короткой фразе."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "Two ____ of water, please.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "glasses",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "glass",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "waters",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Счёт и вещество»",
+      "objectiveIds": [
+        "a1.g27"
+      ],
+      "exercise": {
+        "skill": "a1.g27",
+        "correct": "answer-0",
+        "feedback": "Исчисляемое можно посчитать: an egg, two eggs.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "fruit\napple\nbanana\norange (fruit)\nlemon",
+      "resourceId": "yard",
+      "marks": [
+        {
+          "text": "fruit",
+          "note": "a1.v11.17"
+        },
+        {
+          "text": "apple",
+          "note": "a1.v11.18"
+        },
+        {
+          "text": "banana",
+          "note": "a1.v11.19"
+        },
+        {
+          "text": "orange (fruit)",
+          "note": "a1.v11.20"
+        },
+        {
+          "text": "lemon",
+          "note": "a1.v11.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "fruit",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "banana",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "orange (fruit)",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: фрукты",
+      "objectiveIds": [
+        "a1.v11.17"
+      ],
+      "exercise": {
+        "skill": "a1.v11.17",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "orange (fruit)",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "lemon",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "apple",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: яблоко",
+      "objectiveIds": [
+        "a1.v11.18"
+      ],
+      "exercise": {
+        "skill": "a1.v11.18",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "soup",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "banana",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "lemon",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: банан",
+      "objectiveIds": [
+        "a1.v11.19"
+      ],
+      "exercise": {
+        "skill": "a1.v11.19",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "orange (fruit)",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "soup",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "salt",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: апельсин",
+      "objectiveIds": [
+        "a1.v11.20"
+      ],
+      "exercise": {
+        "skill": "a1.v11.20",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "salt",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "pepper",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "lemon",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: лимон",
+      "objectiveIds": [
+        "a1.v11.21"
+      ],
+      "exercise": {
+        "skill": "a1.v11.21",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "rice",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "meat",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "fish (food)",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: мясо",
+      "objectiveIds": [
+        "a1.v11.06"
+      ],
+      "exercise": {
+        "skill": "a1.v11.06",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "chicken (food)",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "rice",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "pasta",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: курятина; цыплёнок",
+      "objectiveIds": [
+        "a1.v11.07"
+      ],
+      "exercise": {
+        "skill": "a1.v11.07",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "pasta",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "potato",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "fish (food)",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: рыба (еда)",
+      "objectiveIds": [
+        "a1.v11.08"
+      ],
+      "exercise": {
+        "skill": "a1.v11.08",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "tomato",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "rice",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "potato",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: рис",
+      "objectiveIds": [
+        "a1.v11.09"
+      ],
+      "exercise": {
+        "skill": "a1.v11.09",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-10",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "pasta",
+          "target": "word-11",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "tomato",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "carrot",
+          "target": "word-10",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: макаронные изделия",
+      "objectiveIds": [
+        "a1.v11.10"
+      ],
+      "exercise": {
+        "skill": "a1.v11.10",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 10,
+        "total": 11
+      }
+    },
+    {
+      "id": "word-11",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "carrot",
+          "target": "word-11",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "onion",
+          "target": "word-11",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "potato",
+          "target": "your-answer",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: картофель; картофелина",
+      "objectiveIds": [
+        "a1.v11.11"
+      ],
+      "exercise": {
+        "skill": "a1.v11.11",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 11,
+        "total": 11
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Скажите, какой фрукт берёте с собой, а какой оставляете дома.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "An apple for me. A lemon for home.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Thank you!",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "voiceId": "voice-32bcfce4e93514ead0761c1c"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. I can carry it.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "voiceId": "voice-22050fab514a2195d6a5d335"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "This apple is for you.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.140": true
+          },
+          "journalEntry": "Илья отдаёт яблоко Джо; в 141 девочка приходит помочь с угощением."
+        },
+        {
+          "id": "choose-b",
+          "label": "Help me with this bag.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.140": false
+          },
+          "journalEntry": "Джо помогает донести фрукты; в 141 они вместе заходят на кухню Луиса."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "На кухне Луиса уже готовят угощение для Дот.",
+      "resourceId": "yard",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g27",
+        "kind": "grammar",
+        "title": "Счёт и вещество",
+        "meaning": "Исчисляемое можно посчитать: an egg, two eggs. Water, bread, rice в значении вещества не употребляются с a; количество передаётся мерой.",
+        "example": "Two glasses of water, please."
+      },
+      {
+        "key": "a1.v11.17",
+        "kind": "word",
+        "title": "fruit",
+        "meaning": "фрукты"
+      },
+      {
+        "key": "a1.v11.18",
+        "kind": "word",
+        "title": "apple",
+        "meaning": "яблоко"
+      },
+      {
+        "key": "a1.v11.19",
+        "kind": "word",
+        "title": "banana",
+        "meaning": "банан"
+      },
+      {
+        "key": "a1.v11.20",
+        "kind": "word",
+        "title": "orange (fruit)",
+        "meaning": "апельсин"
+      },
+      {
+        "key": "a1.v11.21",
+        "kind": "word",
+        "title": "lemon",
+        "meaning": "лимон"
+      },
+      {
+        "key": "a1.v11.06",
+        "kind": "word",
+        "title": "meat",
+        "meaning": "мясо"
+      },
+      {
+        "key": "a1.v11.07",
+        "kind": "word",
+        "title": "chicken (food)",
+        "meaning": "курятина; цыплёнок"
+      },
+      {
+        "key": "a1.v11.08",
+        "kind": "word",
+        "title": "fish (food)",
+        "meaning": "рыба (еда)"
+      },
+      {
+        "key": "a1.v11.09",
+        "kind": "word",
+        "title": "rice",
+        "meaning": "рис"
+      },
+      {
+        "key": "a1.v11.10",
+        "kind": "word",
+        "title": "pasta",
+        "meaning": "макаронные изделия"
+      },
+      {
+        "key": "a1.v11.11",
+        "kind": "word",
+        "title": "potato",
+        "meaning": "картофель; картофелина"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.140",
+    "carryFlags": [
+      "a1.decision.139"
+    ],
+    "contact": "jo",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Джо, лично. Знает названия продуктов лучше Ильи и охотно помогает без насмешки. Учебная цель: Скажите, какой фрукт берёте с собой, а какой оставляете дома.",
+    "reply": "Thank you.",
+    "openings": [
+      "Do you like bananas?",
+      "Is this an apple or an orange?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Фруктовый прилавок",
+      "time": "Август, утро",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

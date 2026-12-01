@@ -1,0 +1,2230 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-046",
+    "version": "1.1.0",
+    "title": "Столик у окна",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 46"
+  },
+  "entrySceneId": "u97-arrival",
+  "resources": [
+    {
+      "id": "r97-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-97",
+      "path": "assets/first-act/diner.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-jo-97",
+      "path": "assets/first-act/jo.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "review.measure",
+      "description": "meter"
+    },
+    {
+      "id": "v12.15",
+      "description": "tip"
+    },
+    {
+      "id": "v12.16",
+      "description": "table reservation"
+    },
+    {
+      "id": "v12.17",
+      "description": "takeaway / takeout"
+    },
+    {
+      "id": "v12.18",
+      "description": "eat out"
+    },
+    {
+      "id": "v12.19",
+      "description": "soft drink"
+    },
+    {
+      "id": "v12.20",
+      "description": "sparkling water"
+    },
+    {
+      "id": "v12.21",
+      "description": "still water"
+    },
+    {
+      "id": "v12.22",
+      "description": "juice"
+    },
+    {
+      "id": "v12.23",
+      "description": "cup of..."
+    },
+    {
+      "id": "v12.24",
+      "description": "glass of..."
+    },
+    {
+      "id": "v12.25",
+      "description": "full"
+    },
+    {
+      "id": "v12.26",
+      "description": "Could we have the bill, please?"
+    },
+    {
+      "id": "v12.27",
+      "description": "I'd like to book a table for two."
+    },
+    {
+      "id": "v12.28",
+      "description": "Is service included?"
+    },
+    {
+      "id": "g16",
+      "description": "Вежливые просьбы, разрешение и предложения"
+    },
+    {
+      "id": "g16-qa15f18b5",
+      "description": "Вежливые просьбы, разрешение и предложения"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u97-arrival",
+      "text": "Кафе Джо, тот же вечер. Сотрудники возвращаются с дороги небольшими группами. Джо поручает Льву записать один заказ и уточнить столик для двух гостей. В соседней комнате Мэй готовится поговорить с Оуэном; пока Лев может дать ей эти несколько минут. Мера заботы сегодня — обычная вода и свободный стул.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-97",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u97-next",
+          "label": "Дальше",
+          "target": "u97-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u97-interlude-choice",
+      "text": "Как поможет Лев?",
+      "phase": "dialogue",
+      "layout": "choice",
+      "resourceId": "background-97",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u97-choose-0",
+          "label": "I’ll check the reservation time.",
+          "translation": "Уточню время брони.",
+          "target": "u97-interlude-response-0",
+          "setFlags": {
+            "interlude.97": true,
+            "known.interlude.97": true
+          }
+        },
+        {
+          "id": "u97-choose-1",
+          "label": "I’ll check the service charge.",
+          "translation": "Уточню плату за обслуживание.",
+          "target": "u97-interlude-response-1",
+          "setFlags": {
+            "interlude.97": false,
+            "known.interlude.97": true
+          }
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u97-interlude-response-0",
+      "text": "Лев сверяет время, прежде чем освобождать стол. Джо не приходится торопить гостей заранее.",
+      "phase": "dialogue",
+      "layout": "reading",
+      "resourceId": "background-97",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u97-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u97-interlude-response-1",
+      "text": "Лев проверяет счёт с Джо. Посетитель получает понятную сумму до оплаты.",
+      "phase": "dialogue",
+      "layout": "reading",
+      "resourceId": "background-97",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u97-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u97-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Two people want to eat out. The message says, “I’d like to book a table for two.”",
+      "resourceId": "background-97",
+      "marks": [
+        {
+          "text": "eat out",
+          "note": "v12.18"
+        },
+        {
+          "text": "I’d like to book a table for two",
+          "note": "v12.27"
+        }
+      ],
+      "introduces": [
+        "v12.18",
+        "v12.18",
+        "v12.27",
+        "v12.27"
+      ],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u97-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u97-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Then write a table reservation, not a room booking. What time?",
+      "resourceId": "background-97",
+      "marks": [
+        {
+          "text": "table reservation",
+          "note": "v12.16"
+        }
+      ],
+      "introduces": [
+        "v12.16",
+        "v12.16"
+      ],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u97-line-2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-97"
+    },
+    {
+      "id": "u97-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Six. Can they have a takeaway instead if the road is closed?",
+      "resourceId": "background-97",
+      "marks": [
+        {
+          "text": "takeaway",
+          "note": "v12.17"
+        }
+      ],
+      "introduces": [
+        "v12.17",
+        "v12.17"
+      ],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u97-line-3",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u97-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Takeout is fine. We can pack it when they come, not leave it cold.",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u97-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-97"
+    },
+    {
+      "id": "u97-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "For this table, a soft drink and a glass of juice. Is the glass full?",
+      "resourceId": "background-97",
+      "marks": [
+        {
+          "text": "soft drink",
+          "note": "v12.19"
+        },
+        {
+          "text": "juice",
+          "note": "v12.22"
+        },
+        {
+          "text": "glass of",
+          "note": "v12.24"
+        },
+        {
+          "text": "full",
+          "note": "v12.25"
+        }
+      ],
+      "introduces": [
+        "v12.19",
+        "v12.19",
+        "v12.22",
+        "v12.22",
+        "v12.24",
+        "v12.24",
+        "v12.25",
+        "v12.25"
+      ],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u97-line-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u97-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Nearly. Leave space at the top. Ask still water or sparkling water for the other one.",
+      "resourceId": "background-97",
+      "marks": [
+        {
+          "text": "sparkling water",
+          "note": "v12.20"
+        },
+        {
+          "text": "still water",
+          "note": "v12.21"
+        }
+      ],
+      "introduces": [
+        "v12.20",
+        "v12.20",
+        "v12.21",
+        "v12.21"
+      ],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u97-line-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-97"
+    },
+    {
+      "id": "u97-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "And a cup of tea. I can take all three if I move this chair.",
+      "resourceId": "background-97",
+      "marks": [
+        {
+          "text": "cup of",
+          "note": "v12.23"
+        }
+      ],
+      "introduces": [
+        "v12.23",
+        "v12.23"
+      ],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u97-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u97-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Leave a meter between the chair and the door. People need to get through.",
+      "resourceId": "background-97",
+      "marks": [
+        {
+          "text": "meter",
+          "note": "review.measure"
+        }
+      ],
+      "introduces": [
+        "review.measure",
+        "review.measure"
+      ],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u97-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-97"
+    },
+    {
+      "id": "u97-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "The other guest asked, “Could we have the bill, please?”",
+      "resourceId": "background-97",
+      "marks": [
+        {
+          "text": "Could we have the bill, please",
+          "note": "v12.26"
+        },
+        {
+          "text": "Could we have the bill, please?",
+          "note": "g16"
+        }
+      ],
+      "introduces": [
+        "v12.26",
+        "v12.26",
+        "g16",
+        "g16-qa15f18b5"
+      ],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u97-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u97-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Here. This bill includes service. The line is at the bottom.",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u97-expanded-main-10",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-97"
+    },
+    {
+      "id": "u97-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Is service included? I can ask that before I add a tip.",
+      "resourceId": "background-97",
+      "marks": [
+        {
+          "text": "tip",
+          "note": "v12.15"
+        },
+        {
+          "text": "Is service included",
+          "note": "v12.28"
+        }
+      ],
+      "introduces": [
+        "v12.15",
+        "v12.15",
+        "v12.28",
+        "v12.28"
+      ],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u97-expanded-main-11",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u97-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Yes. On this one, it is. Read the real bill, not a rule about every café.",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u97-expanded-main-12",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-97"
+    },
+    {
+      "id": "u97-expanded-main-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Then I can confirm the time for two people and bring these drinks.",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-97-main-review-measure-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-97-main-review-measure-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Leave a ____ between the chair and the door. People need to get through.",
+      "speakerId": "jo",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "review.measure"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «метр, единица длины». Ищите подходящую форму.",
+      "support": {
+        "model": "Leave a meter between the chair and the door. People need to get through.",
+        "translation": "Оставь метр между стулом и дверью. Людям нужен проход.",
+        "explanation": "Восстановите выражение «метр, единица длины» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "review.measure",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «метр, единица длины» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "tip",
+          "target": "practice-97-main-review-measure-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "table reservation",
+          "target": "practice-97-main-review-measure-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "meter",
+          "target": "practice-97-main-review-measure-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-97"
+    },
+    {
+      "id": "practice-97-main-review-measure-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The sofa is very close to the wall. Please leave one ____ between them.",
+      "speakerId": "jo",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "review.measure"
+      ],
+      "caption": "Учебная ситуация. Ты помогаешь расставить мебель в комнате.",
+      "exercise": {
+        "skill": "review.measure",
+        "correct": "pick-60043984d7ca",
+        "feedback": "«Meter» — единица длины; в предложении нужно расстояние между диваном и стеной, поэтому подходит именно «meter».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "review.measure"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-991977aadcd3",
+          "label": "table reservation",
+          "target": "practice-97-main-review-measure-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-60043984d7ca",
+          "label": "meter",
+          "target": "practice-97-main-v12-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4159989f86d4",
+          "label": "tip",
+          "target": "practice-97-main-review-measure-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-97",
+      "practice": {
+        "hint": "Единица длины, примерно как один шаг.",
+        "solution": {
+          "text": "The sofa is very close to the wall. Please leave one meter between them.",
+          "translation": "Диван стоит очень близко к стене. Пожалуйста, оставь один метр между ними.",
+          "explanation": "«Meter» — единица длины; в предложении нужно расстояние между диваном и стеной, поэтому подходит именно «meter»."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Is service included? I can ask that before I add a ____.",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «чаевые». Ищите подходящую форму.",
+      "support": {
+        "model": "Is service included? I can ask that before I add a tip.",
+        "translation": "Обслуживание включено? Могу спросить это, прежде чем оставлять чаевые.",
+        "explanation": "Восстановите выражение «чаевые» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v12.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «чаевые» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "tip",
+          "target": "practice-97-main-v12-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "meter",
+          "target": "practice-97-main-v12-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "table reservation",
+          "target": "practice-97-main-v12-15-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-97-main-v12-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The waiter was very friendly, so we left a ____ on the table.",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.15"
+      ],
+      "caption": "Учебная ситуация. Ты обедаешь в кафе и хочешь поблагодарить официанта деньгами.",
+      "exercise": {
+        "skill": "v12.15",
+        "correct": "pick-4ba90ad9c00c",
+        "feedback": "«Tip» — это чаевые, деньги официанту; по смыслу предложения на столе оставляют именно чаевые.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a0ac43655830",
+          "label": "table reservation",
+          "target": "practice-97-main-v12-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8c1f6fc5ca2f",
+          "label": "meter",
+          "target": "practice-97-main-v12-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4ba90ad9c00c",
+          "label": "tip",
+          "target": "practice-97-main-v12-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Деньги, которые оставляют официанту сверх счёта.",
+        "solution": {
+          "text": "The waiter was very friendly, so we left a tip on the table.",
+          "translation": "Официант был очень приветливым, поэтому мы оставили чаевые на столе.",
+          "explanation": "«Tip» — это чаевые, деньги официанту; по смыслу предложения на столе оставляют именно чаевые."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The restaurant is always full on Friday evening, so I made a ____ for eight o'clock.",
+      "speakerId": "jo",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.16"
+      ],
+      "caption": "Учебная ситуация. Ты хочешь поужинать в ресторане в пятницу вечером, а там всегда много людей.",
+      "exercise": {
+        "skill": "v12.16",
+        "correct": "pick-a0395459d4c0",
+        "feedback": "«Table reservation» — предварительное бронирование столика; в занятом ресторане на вечер заранее делают именно бронь столика.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-210c1c6bc55c",
+          "label": "tip",
+          "target": "practice-97-main-v12-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-016448340933",
+          "label": "meter",
+          "target": "practice-97-main-v12-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a0395459d4c0",
+          "label": "table reservation",
+          "target": "practice-97-main-v12-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-97",
+      "practice": {
+        "hint": "Заранее договориться, что столик будет за тобой.",
+        "solution": {
+          "text": "The restaurant is always full on Friday evening, so I made a table reservation for eight o'clock.",
+          "translation": "В пятницу вечером ресторан всегда полон, поэтому я сделал бронирование столика на восемь часов.",
+          "explanation": "«Table reservation» — предварительное бронирование столика; в занятом ресторане на вечер заранее делают именно бронь столика."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We are late for the film, so let's get a ____ and eat at home.",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.17"
+      ],
+      "caption": "Учебная ситуация. Вы опаздываете в кино и хотите поесть дома.",
+      "exercise": {
+        "skill": "v12.17",
+        "correct": "pick-61c5ceee7300",
+        "feedback": "«Takeaway» — еда навынос; если вы едите дома, её забирают из заведения.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-11eb86c1093d",
+          "label": "meter",
+          "target": "practice-97-main-v12-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-61c5ceee7300",
+          "label": "takeaway",
+          "target": "practice-97-main-v12-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1ac4465835d4",
+          "label": "tip",
+          "target": "practice-97-main-v12-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Еда, которую забирают с собой из кафе.",
+        "solution": {
+          "text": "We are late for the film, so let's get a takeaway and eat at home.",
+          "translation": "Мы опаздываем на фильм, поэтому давай возьмём еду навынос и поедим дома.",
+          "explanation": "«Takeaway» — еда навынос; если вы едите дома, её забирают из заведения."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It is my birthday, and I do not want to cook, so I want to ____ at a nice restaurant.",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.18"
+      ],
+      "caption": "Учебная ситуация. На день рождения ты не хочешь готовить.",
+      "exercise": {
+        "skill": "v12.18",
+        "correct": "pick-6854c581462e",
+        "feedback": "«Eat out» значит есть вне дома, в заведении; здесь речь именно о походе в ресторан вместо готовки.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-766cb1a92454",
+          "label": "meter",
+          "target": "practice-97-main-v12-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-80b533a43eb0",
+          "label": "tip",
+          "target": "practice-97-main-v12-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6854c581462e",
+          "label": "eat out",
+          "target": "practice-97-main-v12-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Пойти поесть в кафе или ресторан, а не дома.",
+        "solution": {
+          "text": "It is my birthday, and I do not want to cook, so I want to eat out at a nice restaurant.",
+          "translation": "У меня день рождения, и я не хочу готовить, поэтому я хочу поесть в хорошем ресторане.",
+          "explanation": "«Eat out» значит есть вне дома, в заведении; здесь речь именно о походе в ресторан вместо готовки."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The children don't drink coffee, so they would like a ____ with their lunch.",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.19"
+      ],
+      "caption": "Учебная ситуация. Дети обедают и не пьют кофе.",
+      "exercise": {
+        "skill": "v12.19",
+        "correct": "pick-9d359d6e346f",
+        "feedback": "«Soft drink» — безалкогольный напиток; детям к обеду подходит именно такой напиток.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-9e9a2ddf47b4",
+          "label": "meter",
+          "target": "practice-97-main-v12-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-63829bb3cdfa",
+          "label": "tip",
+          "target": "practice-97-main-v12-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9d359d6e346f",
+          "label": "soft drink",
+          "target": "practice-97-main-v12-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Напиток без алкоголя, например лимонад.",
+        "solution": {
+          "text": "The children don't drink coffee, so they would like a soft drink with their lunch.",
+          "translation": "Дети не пьют кофе, поэтому к обеду они хотели бы безалкогольный напиток.",
+          "explanation": "«Soft drink» — безалкогольный напиток; детям к обеду подходит именно такой напиток."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "At the café, Anna asks for still water, and Ben asks for ____.",
+      "speakerId": "jo",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.20"
+      ],
+      "caption": "Учебная ситуация. Учебный диалог о заказе напитков в кафе.",
+      "exercise": {
+        "skill": "v12.20",
+        "correct": "pick-ff282c77d7f5",
+        "feedback": "«Sparkling water» — это газированная вода, то есть вода с пузырьками; она противопоставлена воде без газа.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-0d6568374f7b",
+          "label": "tip",
+          "target": "practice-97-main-v12-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ff282c77d7f5",
+          "label": "sparkling water",
+          "target": "practice-97-main-v12-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-bec8a05998ce",
+          "label": "meter",
+          "target": "practice-97-main-v12-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-97",
+      "practice": {
+        "hint": "вид воды с пузырьками",
+        "solution": {
+          "text": "At the café, Anna asks for still water, and Ben asks for sparkling water.",
+          "translation": "В кафе Анна просит воду без газа, а Бен просит газированную воду.",
+          "explanation": "«Sparkling water» — это газированная вода, то есть вода с пузырьками; она противопоставлена воде без газа."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "He never drinks anything with gas, so he always asks for ____.",
+      "speakerId": "jo",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.21"
+      ],
+      "caption": "Учебная ситуация. Твой знакомый никогда не пьёт напитки с газом.",
+      "exercise": {
+        "skill": "v12.21",
+        "correct": "pick-d14e1a55874e",
+        "feedback": "«Still water» — негазированная вода; человек, который не пьёт напитки с газом, просит именно воду без газа.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-cdb9f52fd14c",
+          "label": "meter",
+          "target": "practice-97-main-v12-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c65d1da3078e",
+          "label": "tip",
+          "target": "practice-97-main-v12-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d14e1a55874e",
+          "label": "still water",
+          "target": "practice-97-main-v12-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-97",
+      "practice": {
+        "hint": "Вода без газа.",
+        "solution": {
+          "text": "He never drinks anything with gas, so he always asks for still water.",
+          "translation": "Он никогда не пьёт ничего с газом, поэтому всегда просит негазированную воду.",
+          "explanation": "«Still water» — негазированная вода; человек, который не пьёт напитки с газом, просит именно воду без газа."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "For breakfast the little girl wants a glass of orange ____.",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.22"
+      ],
+      "caption": "Учебная ситуация. Девочка хочет что-то попить на завтрак.",
+      "exercise": {
+        "skill": "v12.22",
+        "correct": "pick-74b3c854d98f",
+        "feedback": "«Juice» — сок; апельсиновый напиток в стакане — это сок.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-14afcfaf10a0",
+          "label": "meter",
+          "target": "practice-97-main-v12-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c4dc81763bee",
+          "label": "tip",
+          "target": "practice-97-main-v12-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-74b3c854d98f",
+          "label": "juice",
+          "target": "practice-97-main-v12-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Напиток из фруктов, например из апельсинов.",
+        "solution": {
+          "text": "For breakfast the little girl wants a glass of orange juice.",
+          "translation": "На завтрак девочка хочет стакан апельсинового сока.",
+          "explanation": "«Juice» — сок; апельсиновый напиток в стакане — это сок."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It's cold outside, so I would like a ____ hot tea.",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.23"
+      ],
+      "caption": "Учебная ситуация. На улице холодно, и ты хочешь согреться.",
+      "exercise": {
+        "skill": "v12.23",
+        "correct": "pick-daef90f41778",
+        "feedback": "«Cup of» — чашка чего-либо; горячий чай наливают в чашку, поэтому нужна конструкция «cup of».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-062170da9604",
+          "label": "tip",
+          "target": "practice-97-main-v12-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-738cce6cd649",
+          "label": "meter",
+          "target": "practice-97-main-v12-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-daef90f41778",
+          "label": "cup of",
+          "target": "practice-97-main-v12-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Небольшой сосуд для чая.",
+        "solution": {
+          "text": "It's cold outside, so I would like a cup of hot tea.",
+          "translation": "На улице холодно, поэтому я хотел бы чашку горячего чая.",
+          "explanation": "«Cup of» — чашка чего-либо; горячий чай наливают в чашку, поэтому нужна конструкция «cup of»."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The meal is very hot, so please bring me a ____ cold water.",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.24"
+      ],
+      "caption": "Учебная ситуация. Еда очень острая, и тебе хочется попить.",
+      "exercise": {
+        "skill": "v12.24",
+        "correct": "pick-34889d0c0f31",
+        "feedback": "«Glass of» — стакан чего-либо; холодную воду подают в стакане, поэтому подходит «glass of».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d63cd96a5749",
+          "label": "tip",
+          "target": "practice-97-main-v12-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-34889d0c0f31",
+          "label": "glass of",
+          "target": "practice-97-main-v12-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b12ac5ed02eb",
+          "label": "meter",
+          "target": "practice-97-main-v12-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Сосуд для воды, который держат в руке.",
+        "solution": {
+          "text": "The meal is very hot, so please bring me a glass of cold water.",
+          "translation": "Еда очень острая, поэтому, пожалуйста, принеси мне стакан холодной воды.",
+          "explanation": "«Glass of» — стакан чего-либо; холодную воду подают в стакане, поэтому подходит «glass of»."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "No dessert for me, thank you — I'm ____ after that big dinner.",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.25"
+      ],
+      "caption": "Учебная ситуация. Ты только что плотно поужинал и отказываешься от десерта.",
+      "exercise": {
+        "skill": "v12.25",
+        "correct": "pick-b555d5770a2d",
+        "feedback": "«Full» здесь значит «сытый»; после плотного ужина человек отказывается от десерта, потому что уже сыт.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-92c248698639",
+          "label": "tip",
+          "target": "practice-97-main-v12-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a323852cb569",
+          "label": "meter",
+          "target": "practice-97-main-v12-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b555d5770a2d",
+          "label": "full",
+          "target": "practice-97-main-v12-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Больше не хочется есть.",
+        "solution": {
+          "text": "No dessert for me, thank you — I'm full after that big dinner.",
+          "translation": "Десерт мне не нужен, спасибо — я сыт после такого большого ужина.",
+          "explanation": "«Full» здесь значит «сытый»; после плотного ужина человек отказывается от десерта, потому что уже сыт."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We finished our meal and want to pay. You say to the waiter: “____?”",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.26"
+      ],
+      "caption": "Учебная ситуация. Вы закончили есть и хотите оплатить.",
+      "exercise": {
+        "skill": "v12.26",
+        "correct": "pick-6e3773914f29",
+        "feedback": "«Could we have the bill, please?» — вежливая просьба принести счёт; она уместна, когда нужно оплатить еду.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6d4acb378a3e",
+          "label": "tip",
+          "target": "practice-97-main-v12-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6e3773914f29",
+          "label": "Could we have the bill, please",
+          "target": "practice-97-main-v12-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0a8f9a5255c2",
+          "label": "meter",
+          "target": "practice-97-main-v12-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Вежливая просьба принести счёт.",
+        "solution": {
+          "text": "We finished our meal and want to pay. You say to the waiter: “Could we have the bill, please?”",
+          "translation": "Мы закончили есть и хотим заплатить. Вы говорите официанту: «Можно нам счёт, пожалуйста?»",
+          "explanation": "«Could we have the bill, please?» — вежливая просьба принести счёт; она уместна, когда нужно оплатить еду."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "You and your sister want to eat at the restaurant tonight. You call and say: “____”",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.27"
+      ],
+      "caption": "Учебная ситуация. Вы с сестрой хотите поужинать в ресторане сегодня вечером, и вы звоните, чтобы заказать столик.",
+      "exercise": {
+        "skill": "v12.27",
+        "correct": "pick-8c0220ffc89a",
+        "feedback": "«I’d like to book a table for two» — вежливая фраза для заказа столика на двоих; она подходит к ситуации звонка в ресторан.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8c0220ffc89a",
+          "label": "I’d like to book a table for two",
+          "target": "practice-97-main-v12-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-603d2b010f6a",
+          "label": "tip",
+          "target": "practice-97-main-v12-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7e6534e016ae",
+          "label": "meter",
+          "target": "practice-97-main-v12-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "вежливая просьба заказать столик на двоих",
+        "solution": {
+          "text": "You and your sister want to eat at the restaurant tonight. You call and say: “I’d like to book a table for two”",
+          "translation": "Я хотел бы заказать столик на двоих.",
+          "explanation": "«I’d like to book a table for two» — вежливая фраза для заказа столика на двоих; она подходит к ситуации звонка в ресторан."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-v12-28-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Before you pay, you want to know if the price covers the waiter's work. You ask: “____?”",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v12.28"
+      ],
+      "caption": "Учебная ситуация. Учебный вопрос об оплате в ресторане.",
+      "exercise": {
+        "skill": "v12.28",
+        "correct": "pick-4b327e13c2a2",
+        "feedback": "«Is service included?» — вопрос о том, включено ли обслуживание в цену; он уместен перед оплатой счёта.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v12.28"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-4b327e13c2a2",
+          "label": "Is service included",
+          "target": "practice-97-main-g16-qa15f18b5-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7595c755acb3",
+          "label": "meter",
+          "target": "practice-97-main-v12-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-14fb99de7031",
+          "label": "tip",
+          "target": "practice-97-main-v12-28-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Вопрос о том, входит ли обслуживание в счёт.",
+        "solution": {
+          "text": "Before you pay, you want to know if the price covers the waiter's work. You ask: “Is service included?”",
+          "translation": "Перед оплатой ты хочешь узнать, входит ли обслуживание в цену. Ты спрашиваешь: «Обслуживание включено?»",
+          "explanation": "«Is service included?» — вопрос о том, включено ли обслуживание в цену; он уместен перед оплатой счёта."
+        }
+      }
+    },
+    {
+      "id": "practice-97-main-g16-qa15f18b5-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ we have the bill, please?",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "g16-qa15f18b5"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "The other guest asked, “Could we have the bill, please?”",
+        "translation": "Другой гость спросил: «Можно нам счёт, пожалуйста?»",
+        "explanation": "Could we + основная форма — вежливая просьба. Здесь have означает получить счёт; to после модального глагола не ставим."
+      },
+      "exercise": {
+        "skill": "g16-qa15f18b5",
+        "correct": "option-0",
+        "feedback": "Could we + основная форма — вежливая просьба. Здесь have означает получить счёт; to после модального глагола не ставим.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "Must to",
+          "target": "practice-97-main-g16-qa15f18b5-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Could",
+          "target": "practice-97-main-g16-qa15f18b5-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "Are",
+          "target": "practice-97-main-g16-qa15f18b5-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-97-main-g16-qa15f18b5-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The bag is heavy. ____ you carry it for me, please?",
+      "speakerId": "lev",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "g16-qa15f18b5"
+      ],
+      "caption": "Учебная ситуация. Сумка тяжёлая, и ты просишь другого человека помочь.",
+      "exercise": {
+        "skill": "g16-qa15f18b5",
+        "correct": "pick-f8f50718917c",
+        "feedback": "«Could you…?» — вежливая просьба к другому человеку что-то сделать; здесь просят донести тяжёлую сумку.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g16-qa15f18b5"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f8f50718917c",
+          "label": "Could",
+          "target": "u97-interlude-choice",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4d7378e7248d",
+          "label": "Must to",
+          "target": "practice-97-main-g16-qa15f18b5-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ef86e687e56d",
+          "label": "Are",
+          "target": "practice-97-main-g16-qa15f18b5-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Вежливая просьба к другому человеку что-то сделать.",
+        "solution": {
+          "text": "The bag is heavy. Could you carry it for me, please?",
+          "translation": "Сумка тяжёлая. Не мог бы ты донести её для меня, пожалуйста?",
+          "explanation": "«Could you…?» — вежливая просьба к другому человеку что-то сделать; здесь просят донести тяжёлую сумку."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Джо проверяет конкретный столик на двоих, не задаёт оценку еды до того, как гости поели.",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-97",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "review.measure",
+        "kind": "word",
+        "title": "meter",
+        "meaning": "метр, единица длины"
+      },
+      {
+        "key": "v12.15",
+        "kind": "word",
+        "title": "tip",
+        "meaning": "чаевые"
+      },
+      {
+        "key": "v12.16",
+        "kind": "word",
+        "title": "table reservation",
+        "meaning": "предварительное бронирование столика"
+      },
+      {
+        "key": "v12.17",
+        "kind": "word",
+        "title": "takeaway / takeout",
+        "meaning": "еда навынос"
+      },
+      {
+        "key": "v12.18",
+        "kind": "word",
+        "title": "eat out",
+        "meaning": "есть вне дома, в заведении"
+      },
+      {
+        "key": "v12.19",
+        "kind": "word",
+        "title": "soft drink",
+        "meaning": "безалкогольный напиток"
+      },
+      {
+        "key": "v12.20",
+        "kind": "word",
+        "title": "sparkling water",
+        "meaning": "газированная вода"
+      },
+      {
+        "key": "v12.21",
+        "kind": "word",
+        "title": "still water",
+        "meaning": "негазированная вода"
+      },
+      {
+        "key": "v12.22",
+        "kind": "word",
+        "title": "juice",
+        "meaning": "сок; выбор напитка при заказе"
+      },
+      {
+        "key": "v12.23",
+        "kind": "word",
+        "title": "cup of...",
+        "meaning": "чашка чего-либо"
+      },
+      {
+        "key": "v12.24",
+        "kind": "word",
+        "title": "glass of...",
+        "meaning": "стакан; бокал чего-либо"
+      },
+      {
+        "key": "v12.25",
+        "kind": "word",
+        "title": "full",
+        "meaning": "сытый; заполненный"
+      },
+      {
+        "key": "v12.26",
+        "kind": "word",
+        "title": "Could we have the bill, please?",
+        "meaning": "Можно нам счёт, пожалуйста?"
+      },
+      {
+        "key": "v12.27",
+        "kind": "word",
+        "title": "I'd like to book a table for two.",
+        "meaning": "Я хотел бы заказать столик на двоих."
+      },
+      {
+        "key": "v12.28",
+        "kind": "word",
+        "title": "Is service included?",
+        "meaning": "Обслуживание включено?"
+      },
+      {
+        "key": "g16",
+        "kind": "grammar",
+        "title": "Вежливые просьбы, разрешение и предложения",
+        "meaning": "Выбирай конструкцию по тому, кто должен действовать. Could you…? просит другого сделать что-то; May I…? спрашивает разрешение для себя; Would you like…? предлагает что-то собеседнику.",
+        "example": "The other guest asked, “Could we have the bill, please?”"
+      },
+      {
+        "key": "g16-qa15f18b5",
+        "kind": "grammar",
+        "title": "Вежливые просьбы, разрешение и предложения",
+        "meaning": "Выбирай конструкцию по тому, кто должен действовать. Could you…? просит другого сделать что-то; May I…? спрашивает разрешение для себя; Would you like…? предлагает что-то собеседнику.",
+        "example": "The other guest asked, “Could we have the bill, please?”"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "interlude.97",
+    "carryFlags": [],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "interlude.97"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "review.measure",
+        "prompt": "Leave a ____ between the chair and the door. People need to get through.",
+        "answer": "meter",
+        "wrong": [
+          "tip",
+          "table reservation"
+        ],
+        "feedback": "Восстановите выражение «метр, единица длины» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.15",
+        "prompt": "Is service included? I can ask that before I add a ____.",
+        "answer": "tip",
+        "wrong": [
+          "meter",
+          "table reservation"
+        ],
+        "feedback": "Восстановите выражение «чаевые» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.16",
+        "prompt": "Then write a ____, not a room booking. What time?",
+        "answer": "table reservation",
+        "wrong": [
+          "meter",
+          "tip"
+        ],
+        "feedback": "Восстановите выражение «предварительное бронирование столика» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.17",
+        "prompt": "Six. Can they have a ____ instead if the road is closed?",
+        "answer": "takeaway",
+        "wrong": [
+          "meter",
+          "tip"
+        ],
+        "feedback": "Восстановите выражение «еда навынос» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.18",
+        "prompt": "Two people want to ____. The message says, “I’d like to book a table for two.”",
+        "answer": "eat out",
+        "wrong": [
+          "meter",
+          "tip"
+        ],
+        "feedback": "Восстановите выражение «есть вне дома, в заведении» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.19",
+        "prompt": "For this table, a ____ and a glass of juice. Is the glass full?",
+        "answer": "soft drink",
+        "wrong": [
+          "meter",
+          "tip"
+        ],
+        "feedback": "Восстановите выражение «безалкогольный напиток» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.20",
+        "prompt": "Nearly. Leave space at the top. Ask still water or ____ for the other one.",
+        "answer": "sparkling water",
+        "wrong": [
+          "meter",
+          "tip"
+        ],
+        "feedback": "Восстановите выражение «газированная вода» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.21",
+        "prompt": "Nearly. Leave space at the top. Ask ____ or sparkling water for the other one.",
+        "answer": "still water",
+        "wrong": [
+          "meter",
+          "tip"
+        ],
+        "feedback": "Восстановите выражение «негазированная вода» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.22",
+        "prompt": "For this table, a soft drink and a glass of ____. Is the glass full?",
+        "answer": "juice",
+        "wrong": [
+          "meter",
+          "tip"
+        ],
+        "feedback": "Восстановите выражение «сок; выбор напитка при заказе» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.23",
+        "prompt": "And a ____ tea. I can take all three if I move this chair.",
+        "answer": "cup of",
+        "wrong": [
+          "meter",
+          "tip"
+        ],
+        "feedback": "Восстановите выражение «чашка чего-либо» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.24",
+        "prompt": "For this table, a soft drink and a ____ juice. Is the glass full?",
+        "answer": "glass of",
+        "wrong": [
+          "meter",
+          "tip"
+        ],
+        "feedback": "Восстановите выражение «стакан; бокал чего-либо» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.25",
+        "prompt": "For this table, a soft drink and a glass of juice. Is the glass ____?",
+        "answer": "full",
+        "wrong": [
+          "meter",
+          "tip"
+        ],
+        "feedback": "Восстановите выражение «сытый; заполненный» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.26",
+        "prompt": "The other guest asked, “____?”",
+        "answer": "Could we have the bill, please",
+        "wrong": [
+          "meter",
+          "tip"
+        ],
+        "feedback": "Восстановите выражение «Можно нам счёт, пожалуйста?» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.27",
+        "prompt": "Two people want to eat out. The message says, “____.”",
+        "answer": "I’d like to book a table for two",
+        "wrong": [
+          "meter",
+          "tip"
+        ],
+        "feedback": "Восстановите выражение «Я хотел бы заказать столик на двоих.» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v12.28",
+        "prompt": "____? I can ask that before I add a tip.",
+        "answer": "Is service included",
+        "wrong": [
+          "meter",
+          "tip"
+        ],
+        "feedback": "Восстановите выражение «Обслуживание включено?» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g16-qa15f18b5",
+        "prompt": "____ we have the bill, please?",
+        "answer": "Could",
+        "wrong": [
+          "Are",
+          "Must to"
+        ],
+        "feedback": "Could we + основная форма — вежливая просьба. Здесь have означает получить счёт; to после модального глагола не ставим.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r97-rain",
+    "contact": "jo",
+    "contactRole": "Кафе",
+    "phoneContext": "Джо проверяет конкретный столик на двоих, не задаёт оценку еды до того, как гости поели.",
+    "openings": [
+      "I have the table for two at six. Can you keep the way to the door clear?",
+      "I have the table for two at six. Can you keep the way to the door clear?"
+    ],
+    "reply": "Thank you. I will put the reservation on the table.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Столик у окна в кафе Джо",
+      "time": "Поздний вечер субботы",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 52 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g16",
+        "title": "Вежливые просьбы, разрешение и предложения",
+        "overview": "Выбирай конструкцию по тому, кто должен действовать. Could you…? просит другого сделать что-то; May I…? спрашивает разрешение для себя; Would you like…? предлагает что-то собеседнику.",
+        "sections": [
+          {
+            "title": "Кто делает действие",
+            "paragraphs": [
+              "Вежливость создаётся и формой, и спокойным тоном. Please обычно ставится в начале или конце просьбы. Can you…? также подходит в повседневном общении; could часто звучит мягче."
+            ],
+            "table": {
+              "headers": [
+                "Цель",
+                "Шаблон",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Попросить другого",
+                  "Could you + V1, please?",
+                  "Could you read this, please?"
+                ],
+                [
+                  "Получить разрешение",
+                  "May I / Could I + V1?",
+                  "May I sit here?"
+                ],
+                [
+                  "Предложить предмет",
+                  "Would you like + существительное?",
+                  "Would you like some tea?"
+                ],
+                [
+                  "Пригласить к действию",
+                  "Would you like to + V1?",
+                  "Would you like to sit down?"
+                ],
+                [
+                  "Вежливо выразить желание",
+                  "I’d like + существительное / to + V1",
+                  "I’d like a ticket. / I’d like to leave."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Как ответить",
+            "paragraphs": [
+              "На просьбу: Sure. / Of course. / Sorry, I can’t right now. На запрос разрешения: Yes, you can. / Of course. Для отказа полезно короткое объяснение: Sorry, that seat is taken.",
+              "На Would you like some tea? отвечай Yes, please или No, thank you. На приглашение Would you like to come? подходит I’d love to. Не обязательно копировать вспомогательный глагол в каждом разговорном ответе."
+            ],
+            "examples": [
+              {
+                "en": "Could you read my line back to me, please?",
+                "ru": "Не могли бы вы прочесть мне мою строку вслух?"
+              },
+              {
+                "en": "May we turn the power off now?",
+                "ru": "Можно нам сейчас отключить питание?"
+              },
+              {
+                "en": "Would you like a seat by the window?",
+                "ru": "Хотите сесть у окна?"
+              },
+              {
+                "en": "I’d like to check the time.",
+                "ru": "Я хотел бы проверить время."
+              }
+            ]
+          },
+          {
+            "title": "Различай просьбу и предложение",
+            "paragraphs": [
+              "Would you like me to help? предлагает мою помощь: «Хотите, я помогу?» Could you help me? просит помощи у собеседника. В обоих случаях за вежливой формой важно увидеть направление действия.",
+              "Would like не равно like: Do you like tea? спрашивает о предпочтении вообще, Would you like some tea? предлагает чай сейчас. После would like to нужна начальная форма, а не -ing."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Would like you a chair?",
+            "right": "Would you like a chair?",
+            "explanation": "В вопросе would ставится перед you."
+          },
+          {
+            "wrong": "Could you to read it?",
+            "right": "Could you read it?",
+            "explanation": "После could нужен V1 без to."
+          },
+          {
+            "wrong": "I’d like checking it.",
+            "right": "I’d like to check it.",
+            "explanation": "После would like для действия используется to + V1."
+          }
+        ],
+        "recap": [
+          "Кто должен действовать — я или собеседник?",
+          "Предлагаю предмет или действие? Для действия после would like нужен to.",
+          "Проверь порядок слов в вопросе и подходящий вежливый ответ."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-046-phone",
+      "version": "1.0.0",
+      "goal": "Джо проверяет конкретный столик на двоих, не задаёт оценку еды до того, как гости поели.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "Yes. I can move the chair and leave a meter for people to pass.",
+              "translation": "Да. Могу передвинуть стул и оставить людям метр для прохода.",
+              "response": [
+                {
+                  "text": "Thank you. I will put the reservation on the table.",
+                  "translation": "Спасибо. Положу на столик табличку с бронью."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "I have the table for two at six. Can you keep the way to the door clear?",
+        "translation": "У меня записан столик на двоих в шесть. Можешь оставить свободным проход к двери?"
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "У меня записан столик на двоих в шесть. Можешь оставить свободным проход к двери?",
+        "У меня записан столик на двоих в шесть. Можешь оставить свободным проход к двери?"
+      ],
+      "replies": [
+        {
+          "text": "Yes. I can move the chair and leave a meter for people to pass.",
+          "translation": "Да. Могу передвинуть стул и оставить людям метр для прохода."
+        }
+      ],
+      "patterns": [
+        "Yes. I can move the chair and leave a meter for people to pass.",
+        "Two people want to eat out. The message says, “I’d like to book a table for two.”",
+        "Then write a table reservation, not a room booking. What time?",
+        "Six. Can they have a takeaway instead if the road is closed?",
+        "Takeout is fine. We can pack it when they come, not leave it cold.",
+        "For this table, a soft drink and a glass of juice. Is the glass full?",
+        "Nearly. Leave space at the top. Ask still water or sparkling water for the other one.",
+        "And a cup of tea. I can take all three if I move this chair.",
+        "Leave a meter between the chair and the door. People need to get through.",
+        "The other guest asked, “Could we have the bill, please?”",
+        "Here. This bill includes service. The line is at the bottom.",
+        "Is service included? I can ask that before I add a tip.",
+        "Yes. On this one, it is. Read the real bill, not a rule about every café.",
+        "Then I can confirm the time for two people and bring these drinks."
+      ]
+    }
+  }
+}

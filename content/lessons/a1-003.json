@@ -1,0 +1,620 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-003",
+    "version": "1.0.0",
+    "title": "Адрес под стеклом",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 3"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "person-b1f70156",
+      "name": "Сотрудница",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-614311e04c9abdb8892ebe65",
+      "path": "assets/voices/en-a1/614311e04c9abdb8892ebe65.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "airport",
+      "path": "assets/new-courses/airport.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-e57556bff786eeac0b3ea999",
+      "path": "assets/voices/en-a1/e57556bff786eeac0b3ea999.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-005d41afd7fd6cc4d79870f1",
+      "path": "assets/voices/en-a1/005d41afd7fd6cc4d79870f1.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g01",
+      "description": "Подлежащее и сообщение"
+    },
+    {
+      "id": "a1.v01.08",
+      "description": "please"
+    },
+    {
+      "id": "a1.v01.09",
+      "description": "thank you"
+    },
+    {
+      "id": "a1.v01.10",
+      "description": "thanks a lot"
+    },
+    {
+      "id": "a1.v01.11",
+      "description": "you're welcome"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Новая сотрудница прижимает адрес прозрачной пластиной, чтобы он не скользил. Илья тянется за маршрутным листком, затем вспоминает первое полезное слово из разговорника. Рядом ждут люди, но сотрудница не забирает листок: она даёт ему договорить без спешки.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: В please произнесите согласные вместе; не добавляйте между ними отдельную гласную."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "You’re welcome.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "You’re welcome",
+          "note": "a1.v01.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-614311e04c9abdb8892ebe65"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Thank you.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Thank you",
+          "note": "a1.v01.09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-e57556bff786eeac0b3ea999"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Please.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Please",
+          "note": "a1.v01.08"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-005d41afd7fd6cc4d79870f1"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Please.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Please",
+          "note": "a1.v01.08"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-005d41afd7fd6cc4d79870f1",
+      "caption": "В please произнесите согласные вместе; не добавляйте между ними отдельную гласную."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "Выберите вежливую просьбу.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Please.",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "Goodbye.",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Подлежащее и сообщение»",
+      "objectiveIds": [
+        "a1.g01"
+      ],
+      "exercise": {
+        "skill": "a1.g01",
+        "correct": "answer-0",
+        "feedback": "Приветствие и прощание могут быть целой репликой без отдельного подлежащего.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "please\nthank you\nthanks a lot\nyou're welcome",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "please",
+          "note": "a1.v01.08"
+        },
+        {
+          "text": "thank you",
+          "note": "a1.v01.09"
+        },
+        {
+          "text": "thanks a lot",
+          "note": "a1.v01.10"
+        },
+        {
+          "text": "you're welcome",
+          "note": "a1.v01.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "thanks a lot",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "you're welcome",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "please",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: пожалуйста (просьба)",
+      "objectiveIds": [
+        "a1.v01.08"
+      ],
+      "exercise": {
+        "skill": "a1.v01.08",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 4
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "sorry",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "thank you",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "you're welcome",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: спасибо",
+      "objectiveIds": [
+        "a1.v01.09"
+      ],
+      "exercise": {
+        "skill": "a1.v01.09",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 4
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "thanks a lot",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "sorry",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "excuse me",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: большое спасибо",
+      "objectiveIds": [
+        "a1.v01.10"
+      ],
+      "exercise": {
+        "skill": "a1.v01.10",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 4
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "excuse me",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "yes",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "you're welcome",
+          "target": "your-answer",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: пожалуйста (ответ на благодарность)",
+      "objectiveIds": [
+        "a1.v01.11"
+      ],
+      "exercise": {
+        "skill": "a1.v01.11",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 4
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Попросите показанный маршрутный листок одним вежливым словом, затем поблагодарите.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Please. Thank you.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "You’re welcome.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "You’re welcome",
+          "note": "a1.v01.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-614311e04c9abdb8892ebe65"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "You’re welcome.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "You’re welcome",
+          "note": "a1.v01.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-614311e04c9abdb8892ebe65"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "Thank you.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.3": true
+          },
+          "journalEntry": "Илья берёт один листок; на следующем шаге он лежит поверх адреса."
+        },
+        {
+          "id": "choose-b",
+          "label": "Thanks a lot.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.3": false
+          },
+          "journalEntry": "Илья благодарит тепло; сотрудница разглаживает для него угол листка."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Илья узнаёт название города на маршрутном листке и сохраняет адрес рядом с ним.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g01",
+        "kind": "grammar",
+        "title": "Подлежащее и сообщение",
+        "meaning": "Приветствие и прощание могут быть целой репликой без отдельного подлежащего. Услышьте образец и повторите его; построение полного сообщения начнётся в уроке 5.",
+        "example": "Please. Thank you."
+      },
+      {
+        "key": "a1.v01.08",
+        "kind": "word",
+        "title": "please",
+        "meaning": "пожалуйста (просьба)"
+      },
+      {
+        "key": "a1.v01.09",
+        "kind": "word",
+        "title": "thank you",
+        "meaning": "спасибо"
+      },
+      {
+        "key": "a1.v01.10",
+        "kind": "word",
+        "title": "thanks a lot",
+        "meaning": "большое спасибо"
+      },
+      {
+        "key": "a1.v01.11",
+        "kind": "word",
+        "title": "you're welcome",
+        "meaning": "пожалуйста (ответ на благодарность)"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.3",
+    "carryFlags": [
+      "a1.decision.2"
+    ],
+    "contact": "person-b1f70156",
+    "contactRole": "Личный разговор",
+    "phoneContext": "Илья отвечает по известным фактам. Сотрудница. Лицом к лицу; помогает получить бумагу, ещё не обсуждает маршрут словами. Учебная цель: Попросите показанный маршрутный листок одним вежливым словом, затем поблагодарите.",
+    "reply": "Thank you.",
+    "openings": [
+      "You’re welcome.",
+      "You’re welcome."
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Справочное окно",
+      "time": "Июнь 2006 · день приезда",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

@@ -7,15 +7,21 @@ import {
   OkResponse,
   type Exchange,
   type ChatPractice,
+  type PhoneProgress,normalizePhoneText,
 } from '@langplot/shared';
 import { api, body, errorText } from '@/lib/api';
+import type {LessonView} from '@langplot/shared';
+export function HistoricalPhone({history,contact,language='de'}:{language?:'en'|'de'|'es';history:NonNullable<LessonView['phoneHistory']>;contact?:LessonView['contact']}){
+ return <section className="lr-phone" id="mae-phone" tabIndex={-1} aria-label="Сохранённый разговор"><div className="lr-phone-status"><span>СОХРАНЁННАЯ БЕСЕДА</span><Clock3 size={13}/></div><header><span className="lr-avatar">{(contact?.name??'А')[0]}</span><div><strong>{contact?.name??'Сохранённая беседа'}</strong><small>{history.label}</small></div></header><div className="lr-thread" role="log" aria-label="Историческая запись">{history.messages.map((message,i)=><p className={'lr-bubble '+(message.from==='player'?'outgoing':'incoming')} key={i} lang={language}>{message.text}{message.translation&&<details className="lr-message-translation"><summary>Перевод</summary><span lang="ru">{message.translation}</span></details>}<span className="lr-message-meta">{message.from==='player'?history.ownerName:contact?.name}</span></p>)}</div><p className="lr-caption">Это запись прежнего разговора. Новые сообщения не отправляются.</p></section>;
+}
 interface Props {
   playId: string;
   readOnly: boolean;
   onReady: (ready: boolean) => void;
   contact?: { name: string; role: string; context: string };
   practice?: ChatPractice;
-  language?: 'en' | 'de';
+  language?: 'en' | 'de' | 'es';
+  support?: LessonView['phoneSupport'];
 }
 const replyLines = (message: Exchange) =>
   message.replies.length ? message.replies : message.reply ? [message.reply] : [];
@@ -25,14 +31,20 @@ const failureText: Record<string, string> = {
   INTERRUPTED: 'Ответ прервался. Можно отправить сообщение повторно.',
   CANCELLED: 'Ожидание остановлено.',
 };
-export function MaePhone({ playId, readOnly, onReady, contact, practice, language = 'en' }: Props) {
+export function MaePhone({ playId, readOnly, onReady, contact, practice, support, language = 'en' }: Props) {
   const name = contact?.name ?? 'Мэй';
   const [opening, setOpening] = useState('');
   const [messages, setMessages] = useState<Exchange[]>([]);
+  const [phone,setPhone]=useState<PhoneProgress>();
+  const [selectedReply,setSelectedReply]=useState<{id:string;text:string}>();
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [reload, setReload] = useState(0);
+  const [translations, setTranslations] = useState<Set<string>>(new Set());
+  const toggleTranslation = (key: string) => setTranslations(previous => { const next = new Set(previous); if(next.has(key))next.delete(key);else next.add(key);return next; });
+  const lastReply = messages.filter(m=>m.status==='completed').at(-1);
+  const examples = phone?phone.replies:lastReply ? lastReply.suggestedReplies : support?.replies ?? [];
   const [revealing, setRevealing] = useState<{ id: string; count: number } | null>(null);
   const lock = useRef(false);
   const request = useRef<AbortController | null>(null);
@@ -47,6 +59,7 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, languag
       .then((r) => {
         setOpening(r.opening ?? '');
         setMessages(r.messages);
+        setPhone(r.phone);
       })
       .catch((e) => {
         if (!controller.signal.aborted) setError(errorText(e));
@@ -55,8 +68,8 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, languag
   }, [playId, reload]);
   useEffect(() => () => request.current?.abort(), [playId]);
   useEffect(() => {
-    onReady(!typing && messages.some((m) => m.status === 'completed'));
-  }, [messages, onReady, typing]);
+    onReady(!typing && (phone?phone.completed:messages.some((m) => m.status === 'completed')));
+  }, [messages, onReady, typing,phone]);
   useEffect(() => {
     if (!pending || busy) return;
     const controller = new AbortController();
@@ -70,6 +83,7 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, languag
         });
         if (controller.signal.aborted) return;
         setMessages(r.messages);
+        setPhone(r.phone);
         const completed = r.messages.find(
           (m) => m.requestId === pending.requestId && m.status === 'completed',
         );
@@ -133,20 +147,26 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, languag
       text: value,
       reply: null,
       replies: [],
+      translations: [],
+      suggestedReplies: [],
       status: 'pending',
       errorCode: null,
       createdAt: previous?.createdAt ?? new Date().toISOString(),
+      source:previous?.source??'legacy',
+      replyId:previous?.replyId??(selectedReply&&normalizePhoneText(selectedReply.text)===normalizePhoneText(value)?selectedReply.id:undefined),
+      phoneRevision:previous?.phoneRevision??phone?.revision,
     };
     update(message);
     if (!previous) setText('');
     try {
       const result = await api('/plays/' + playId + '/messages', ChatResponse, {
         method: 'POST',
-        body: body({ requestId: message.requestId, text: value }),
+        body: body({ requestId: message.requestId, text: value,replyId:message.replyId,phoneRevision:message.phoneRevision }),
         signal: controller.signal,
       });
       if (controller.signal.aborted) return;
       update(result.exchange);
+      setPhone(result.phone??phone);setSelectedReply(undefined);
       if (result.exchange.status === 'completed')
         setRevealing({ id: result.exchange.id, count: 0 });
     } catch (e) {
@@ -172,6 +192,7 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, languag
       request.current?.abort();
       const current = await api('/plays/' + playId + '/messages', MessagesResponse);
       setMessages(current.messages);
+      setPhone(current.phone);
       const completed = current.messages.find(
         (m) => m.requestId === pending.requestId && m.status === 'completed',
       );
@@ -184,7 +205,13 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, languag
   return (
     <section className="lr-phone" id="mae-phone" tabIndex={-1} aria-label={'Телефон ' + name}>
       <div className="lr-phone-status">
-        <span>ALDER SWITCH</span>
+        <span>
+          {language === 'es'
+            ? 'CUADERNO DE VIAJE'
+            : language === 'de'
+              ? 'LINDENFELD'
+              : 'ALDER SWITCH'}
+        </span>
         <Signal size={13} />
       </div>
       <header>
@@ -194,6 +221,7 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, languag
           <small>{contact?.role ?? 'Диспетчерская'}</small>
         </div>
       </header>
+      {phone&&<p className="lr-phone-goal" role="status">{phone.completed?'Задача разговора выполнена. Можно завершить урок или продолжить общение.':phone.goal}</p>}
       <div
         ref={log}
         className="lr-thread"
@@ -204,6 +232,7 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, languag
         {opening && (
           <p className="lr-bubble incoming" lang={language}>
             {opening}
+            {support?.openingTranslation && <><button className="lr-chat-translate" type="button" onClick={()=>toggleTranslation('opening')}>Перевод</button>{translations.has('opening')&&<span className="lr-chat-translation" lang="ru">{support.openingTranslation}</span>}</>}
           </p>
         )}
         {!opening && !error && <LoaderCircle size={18} className="spin" />}
@@ -230,6 +259,7 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, languag
               .map((line, i) => (
                 <p className="lr-bubble incoming" key={i} lang={language}>
                   {line}
+                  {m.translations[i] && <><button className="lr-chat-translate" type="button" onClick={()=>toggleTranslation(m.id+':'+i)}>Перевод</button>{translations.has(m.id+':'+i)&&<span className="lr-chat-translation" lang="ru">{m.translations[i]}</span>}</>}
                 </p>
               ))}
             {(m.status === 'failed' || m.status === 'cancelled') && (
@@ -259,6 +289,7 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, languag
       )}
       {!readOnly && (
         <>
+          {!!examples.length && <details className="lr-phone-practice lr-phone-examples" open={support?.mode==='guided'?true:undefined}><summary>Помочь с ответом</summary><p>Выберите знакомую фразу и при желании измените её. Можно написать свой ответ.</p>{examples.map((example,i)=><button type="button" key={i} onClick={()=>{setText(example.text);setSelectedReply('id'in example?{id:String(example.id),text:example.text}:undefined);input.current?.focus();}}><span lang={language}>{example.text}</span><small lang="ru">{example.translation}</small></button>)}</details>}
           {practice && (
             <details className="lr-phone-practice">
               <summary>
@@ -297,7 +328,13 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, languag
               rows={1}
               aria-label={contact ? 'Сообщение — ' + name : 'Сообщение Мэй'}
               lang={language}
-              placeholder={language === 'de' ? 'Ответить по-немецки…' : 'Ответить по-английски…'}
+              placeholder={
+                language === 'es'
+                  ? 'Ответить по-испански…'
+                  : language === 'de'
+                    ? 'Ответить по-немецки…'
+                    : 'Ответить по-английски…'
+              }
               maxLength={2000}
               value={text}
               onChange={(e) => setText(e.target.value)}

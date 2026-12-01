@@ -1,4 +1,11 @@
-export function LanguageFlag({ language }: { language: 'en' | 'de' }) {
+export function LanguageFlag({ language }: { language: 'en' | 'de' | 'es' }) {
+  if (language === 'es')
+    return (
+      <svg className="language-flag" viewBox="0 0 60 40" role="img" aria-label="Флаг Испании">
+        <rect width="60" height="40" fill="#aa182c" />
+        <rect y="10" width="60" height="20" fill="#f8c946" />
+      </svg>
+    );
   return language === 'en' ? (
     <svg className="language-flag" viewBox="0 0 60 40" role="img" aria-label="Флаг Великобритании">
       <rect width="60" height="40" fill="#163b78" />

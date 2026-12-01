@@ -1,0 +1,2209 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-057",
+    "version": "1.1.0",
+    "title": "Чужие три слова",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 57"
+  },
+  "entrySceneId": "u53-arrival",
+  "resources": [
+    {
+      "id": "r53-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-53",
+      "path": "assets/season/depot.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-owen-53",
+      "path": "assets/last-row/owen.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v18.15",
+      "description": "throat"
+    },
+    {
+      "id": "v18.16",
+      "description": "neck"
+    },
+    {
+      "id": "v18.17",
+      "description": "tooth, teeth"
+    },
+    {
+      "id": "v18.18",
+      "description": "back"
+    },
+    {
+      "id": "v18.28",
+      "description": "have a pain in..."
+    },
+    {
+      "id": "a2.voice.breathe",
+      "description": "breathe"
+    },
+    {
+      "id": "a2.voice.swallow",
+      "description": "swallow"
+    },
+    {
+      "id": "a2.voice.shiver",
+      "description": "shiver"
+    },
+    {
+      "id": "a2.voice.shake",
+      "description": "shake"
+    },
+    {
+      "id": "a2.voice.echo",
+      "description": "echo"
+    },
+    {
+      "id": "a2.voice.let-go",
+      "description": "let go"
+    },
+    {
+      "id": "a2.voice.own-name",
+      "description": "own name"
+    },
+    {
+      "id": "a2.voice.lip",
+      "description": "lip"
+    },
+    {
+      "id": "g02",
+      "description": "Past Continuous — процесс в прошлом"
+    },
+    {
+      "id": "g02-q688ca52c",
+      "description": "Past Continuous — процесс в прошлом"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u53-arrival",
+      "text": "Воскресное утро. Оуэн моет автобус. Услышав имя Дот из заднего ряда, он машинально отозвался за неё. Хочет попросить Льва убрать сумку из прохода. С губ у него срывается «Three safe below» чужим низким голосом, хотя рация лежит на крыше. Шланг в его руке сам собой разворачивается в сторону открытой двери.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-53",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u53-next",
+          "label": "Дальше",
+          "target": "u53-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро"
+    },
+    {
+      "id": "u53-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-53",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u53-choose-a",
+          "label": "Ask him to say his name.",
+          "target": "u53-response-0-0",
+          "setFlags": {
+            "e53.a": true,
+            "known.e53.a": true
+          },
+          "journalEntry": "Owen said his own name by the bus.",
+          "translation": "Попроси его произнести его имя."
+        },
+        {
+          "id": "u53-choose-b",
+          "label": "Ask him to feel the wheel.",
+          "target": "u53-response-1-0",
+          "setFlags": {
+            "e53.a": false,
+            "known.e53.a": true
+          },
+          "journalEntry": "Owen felt the wheel and let the hose go.",
+          "translation": "Попроси его почувствовать колесо."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро"
+    },
+    {
+      "id": "u53-document-intro",
+      "text": "Read my notes about my body back to me. I can tell you what I felt.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-53",
+      "marks": [
+        {
+          "text": "back",
+          "note": "v18.18"
+        }
+      ],
+      "choices": [
+        {
+          "id": "u53-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "portraitId": "portrait-owen-53"
+    },
+    {
+      "id": "u53-response-0-0",
+      "text": "Owen Kerr. That fits again.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-53",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u53-next",
+          "label": "Дальше",
+          "target": "u53-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "portraitId": "portrait-owen-53"
+    },
+    {
+      "id": "u53-response-1-0",
+      "text": "It's warm. My hand is cold. I can tell which is mine.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-53",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u53-next",
+          "label": "Дальше",
+          "target": "u53-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "portraitId": "portrait-owen-53"
+    },
+    {
+      "id": "u53-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Move your—Three safe below.",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u53-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Губы сначала неподвижны. Низкий чужой голос произносит три слова. Шланг поворачивается к двери.",
+      "portraitId": "portrait-owen-53"
+    },
+    {
+      "id": "u53-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Owen. Your own name. Can you tell me your own name?",
+      "resourceId": "background-53",
+      "marks": [
+        {
+          "text": "own name",
+          "note": "a2.voice.own-name"
+        }
+      ],
+      "introduces": [
+        "a2.voice.own-name",
+        "a2.voice.own-name"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u53-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u53-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Owen Kerr. I was trying to say “Move your bag.”",
+      "resourceId": "background-53",
+      "marks": [
+        {
+          "text": "I was trying to say",
+          "note": "g02"
+        }
+      ],
+      "introduces": [
+        "g02",
+        "g02-q688ca52c"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u53-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53"
+    },
+    {
+      "id": "u53-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Let go of the hose. I can hold it.",
+      "resourceId": "background-53",
+      "marks": [
+        {
+          "text": "Let go",
+          "note": "a2.voice.let-go"
+        }
+      ],
+      "introduces": [
+        "a2.voice.let-go",
+        "a2.voice.let-go"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u53-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u53-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "I cannot. My thumb is shaking. My neck is cold.",
+      "resourceId": "background-53",
+      "marks": [
+        {
+          "text": "neck",
+          "note": "v18.16"
+        },
+        {
+          "text": "shaking",
+          "note": "a2.voice.shake"
+        }
+      ],
+      "introduces": [
+        "v18.16",
+        "v18.16",
+        "a2.voice.shake",
+        "a2.voice.shake"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u53-expanded-main-5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53"
+    },
+    {
+      "id": "u53-expanded-main-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I am beside you. Breathe slowly if you can.",
+      "resourceId": "background-53",
+      "marks": [
+        {
+          "text": "Breathe",
+          "note": "a2.voice.breathe"
+        }
+      ],
+      "introduces": [
+        "a2.voice.breathe",
+        "a2.voice.breathe"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u53-expanded-main-6",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u53-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Cold water in my mouth. I cannot swallow. My teeth feel wrong.",
+      "resourceId": "background-53",
+      "marks": [
+        {
+          "text": "teeth",
+          "note": "v18.17"
+        },
+        {
+          "text": "swallow",
+          "note": "a2.voice.swallow"
+        }
+      ],
+      "introduces": [
+        "v18.17",
+        "v18.17",
+        "a2.voice.swallow",
+        "a2.voice.swallow"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u53-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53"
+    },
+    {
+      "id": "u53-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Is that an echo from the speaker? The radio is on the roof.",
+      "resourceId": "background-53",
+      "marks": [
+        {
+          "text": "echo",
+          "note": "a2.voice.echo"
+        }
+      ],
+      "introduces": [
+        "a2.voice.echo",
+        "a2.voice.echo"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u53-expanded-main-8",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u53-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "No. In my throat. My lips said it before I wanted to speak.",
+      "resourceId": "background-53",
+      "marks": [
+        {
+          "text": "throat",
+          "note": "v18.15"
+        },
+        {
+          "text": "lips",
+          "note": "a2.voice.lip"
+        }
+      ],
+      "introduces": [
+        "v18.15",
+        "v18.15",
+        "a2.voice.lip",
+        "a2.voice.lip"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u53-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53"
+    },
+    {
+      "id": "u53-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "You are starting to shiver. Do you have a pain in your back too?",
+      "resourceId": "background-53",
+      "marks": [
+        {
+          "text": "back",
+          "note": "v18.18"
+        },
+        {
+          "text": "have a pain in",
+          "note": "v18.28"
+        },
+        {
+          "text": "shiver",
+          "note": "a2.voice.shiver"
+        }
+      ],
+      "introduces": [
+        "v18.18",
+        "v18.18",
+        "v18.28",
+        "v18.28",
+        "a2.voice.shiver",
+        "a2.voice.shiver"
+      ],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u53-expanded-main-10",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u53-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "No. Only the cold. I answered for Dot when I heard her name. Then I lost my hand.",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u53-expanded-main-11",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53"
+    },
+    {
+      "id": "u53-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I have the hose now. You said your name. We can ask someone to stay with you.",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u53-expanded-main-12",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u53-expanded-main-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Ask me mine next time too. Not anybody else’s.",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-53-main-v18-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53"
+    },
+    {
+      "id": "practice-53-main-v18-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "No. In my ____. My lips said it before I wanted to speak.",
+      "speakerId": "owen",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "v18.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «горло». Ищите подходящую форму.",
+      "support": {
+        "model": "No. In my throat. My lips said it before I wanted to speak.",
+        "translation": "Нет. В горле. Губы сказали, прежде чем захотел говорить.",
+        "explanation": "Восстановите выражение «горло» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v18.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «горло» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "throat",
+          "target": "practice-53-main-v18-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "neck",
+          "target": "practice-53-main-v18-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "teeth",
+          "target": "practice-53-main-v18-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53"
+    },
+    {
+      "id": "practice-53-main-v18-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I have a bad cold and my ____ hurts when I speak.",
+      "speakerId": "owen",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "v18.15"
+      ],
+      "caption": "Учебная ситуация. В поликлинике ты жалуешься врачу на простуду.",
+      "exercise": {
+        "skill": "v18.15",
+        "correct": "pick-8800df25309d",
+        "feedback": "«Throat» — это горло; при простуде оно болит, когда человек говорит. «Neck» — шея, «teeth» — зубы; с глаголом «hurts» в этом контексте они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v18.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7433b844a0db",
+          "label": "neck",
+          "target": "practice-53-main-v18-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8800df25309d",
+          "label": "throat",
+          "target": "practice-53-main-v18-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4e9de9b78cd4",
+          "label": "teeth",
+          "target": "practice-53-main-v18-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53",
+      "practice": {
+        "hint": "Часть тела, через которую проходит воздух и пища.",
+        "solution": {
+          "text": "I have a bad cold and my throat hurts when I speak.",
+          "translation": "У меня сильная простуда, и моё горло болит, когда я говорю.",
+          "explanation": "«Throat» — это горло; при простуде оно болит, когда человек говорит. «Neck» — шея, «teeth» — зубы; с глаголом «hurts» в этом контексте они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-53-main-v18-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I cannot. My thumb is shaking. My ____ is cold.",
+      "speakerId": "owen",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "v18.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «шея; место боли». Ищите подходящую форму.",
+      "support": {
+        "model": "I cannot. My thumb is shaking. My neck is cold.",
+        "translation": "Не могу. Большой палец дрожит. Шея холодная.",
+        "explanation": "Восстановите выражение «шея; место боли» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v18.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «шея; место боли» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "neck",
+          "target": "practice-53-main-v18-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "throat",
+          "target": "practice-53-main-v18-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "teeth",
+          "target": "practice-53-main-v18-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53"
+    },
+    {
+      "id": "practice-53-main-v18-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My ____ is cold because my coat is open at the top.",
+      "speakerId": "owen",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "v18.16"
+      ],
+      "caption": "Учебная ситуация. Ты говоришь о верхней части тела, которая мёрзнет, когда воротник расстёгнут.",
+      "exercise": {
+        "skill": "v18.16",
+        "correct": "pick-44396edbfba0",
+        "feedback": "«Neck» — это шея, которая находится у воротника и может мёрзнуть. «Teeth» — зубы, «hands» — руки; они не находятся у воротника.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v18.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a9a53de62a7f",
+          "label": "hands",
+          "target": "practice-53-main-v18-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-44396edbfba0",
+          "label": "neck",
+          "target": "practice-53-main-v18-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3eab7624536a",
+          "label": "teeth",
+          "target": "practice-53-main-v18-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53",
+      "practice": {
+        "hint": "Часть тела между головой и плечами.",
+        "solution": {
+          "text": "My neck is cold because my coat is open at the top.",
+          "translation": "Моя шея холодная, потому что моё пальто расстёгнуто сверху.",
+          "explanation": "«Neck» — это шея, которая находится у воротника и может мёрзнуть. «Teeth» — зубы, «hands» — руки; они не находятся у воротника."
+        }
+      }
+    },
+    {
+      "id": "practice-53-main-v18-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I cannot eat this soup because my ____ hurt.",
+      "speakerId": "owen",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "v18.17"
+      ],
+      "caption": "Учебная ситуация. Ты не можешь есть суп из-за боли во рту.",
+      "exercise": {
+        "skill": "v18.17",
+        "correct": "pick-2683828e8403",
+        "feedback": "«Teeth» — это зубы, которые болят при еде. «Hands» — руки, «neck» — шея; они не мешают есть суп.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v18.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-0d6f03f1646a",
+          "label": "hands",
+          "target": "practice-53-main-v18-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2683828e8403",
+          "label": "teeth",
+          "target": "practice-53-main-v18-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5534d4baa918",
+          "label": "neck",
+          "target": "practice-53-main-v18-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53",
+      "practice": {
+        "hint": "Их чистят щёткой.",
+        "solution": {
+          "text": "I cannot eat this soup because my teeth hurt.",
+          "translation": "Я не могу есть этот суп, потому что мои зубы болят.",
+          "explanation": "«Teeth» — это зубы, которые болят при еде. «Hands» — руки, «neck» — шея; они не мешают есть суп."
+        }
+      }
+    },
+    {
+      "id": "practice-53-main-v18-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My ____ hurts after I sit all day on a hard chair.",
+      "speakerId": "lev",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "v18.18"
+      ],
+      "caption": "Учебная ситуация. Ты весь день просидел на жёстком стуле и теперь жалуешься на боль.",
+      "exercise": {
+        "skill": "v18.18",
+        "correct": "pick-af7d364259e7",
+        "feedback": "«Back» — это спина; от долгого сидения на жёстком стуле болит именно она. «Throat» — горло, «neck» — шея; они не болят от сидения на стуле.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v18.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-af7d364259e7",
+          "label": "back",
+          "target": "practice-53-main-v18-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7aa371af813d",
+          "label": "throat",
+          "target": "practice-53-main-v18-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8fa21523dbf6",
+          "label": "neck",
+          "target": "practice-53-main-v18-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Задняя часть тела от плеч до талии.",
+        "solution": {
+          "text": "My back hurts after I sit all day on a hard chair.",
+          "translation": "У меня болит спина после того, как я весь день сижу на жёстком стуле.",
+          "explanation": "«Back» — это спина; от долгого сидения на жёстком стуле болит именно она. «Throat» — горло, «neck» — шея; они не болят от сидения на стуле."
+        }
+      }
+    },
+    {
+      "id": "practice-53-main-v18-28-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I ____ my back when I sit for a long time.",
+      "speakerId": "lev",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "v18.28"
+      ],
+      "caption": "Учебная ситуация. Ты говоришь о боли в спине от долгого сидения.",
+      "exercise": {
+        "skill": "v18.28",
+        "correct": "pick-a670e59b453a",
+        "feedback": "«Have a pain in» — испытывать боль в какой-то части тела. «Throat» и «neck» — это части тела, а не выражение боли.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v18.28"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-be8fd24127dc",
+          "label": "throat",
+          "target": "practice-53-main-v18-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a670e59b453a",
+          "label": "have a pain in",
+          "target": "practice-53-main-a2-voice-breathe-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cf728496bc28",
+          "label": "neck",
+          "target": "practice-53-main-v18-28-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Выражение со словом «боль».",
+        "solution": {
+          "text": "I have a pain in my back when I sit for a long time.",
+          "translation": "У меня болит спина, когда я долго сижу.",
+          "explanation": "«Have a pain in» — испытывать боль в какой-то части тела. «Throat» и «neck» — это части тела, а не выражение боли."
+        }
+      }
+    },
+    {
+      "id": "practice-53-main-a2-voice-breathe-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ slowly and try to stay calm.",
+      "speakerId": "lev",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "a2.voice.breathe"
+      ],
+      "caption": "Учебная ситуация. Ты советуешь человеку успокоиться и подышать ровно.",
+      "exercise": {
+        "skill": "a2.voice.breathe",
+        "correct": "pick-c9e987dadb2b",
+        "feedback": "«Breathe» — дышать, это глагол-совет в начале предложения. «Throat» и «neck» — существительные, они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.voice.breathe"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7ebf06d0bd8d",
+          "label": "neck",
+          "target": "practice-53-main-a2-voice-breathe-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c9e987dadb2b",
+          "label": "Breathe",
+          "target": "practice-53-main-a2-voice-swallow-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3ca79bc240df",
+          "label": "throat",
+          "target": "practice-53-main-a2-voice-breathe-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Глагол, связанный с воздухом и лёгкими.",
+        "solution": {
+          "text": "Breathe slowly and try to stay calm.",
+          "translation": "Дыши медленно и постарайся оставаться спокойным.",
+          "explanation": "«Breathe» — дышать, это глагол-совет в начале предложения. «Throat» и «neck» — существительные, они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-53-main-a2-voice-swallow-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I cannot ____ this big piece of bread without water.",
+      "speakerId": "owen",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "a2.voice.swallow"
+      ],
+      "caption": "Учебная ситуация. Учебное описание затруднения при приёме пищи",
+      "exercise": {
+        "skill": "a2.voice.swallow",
+        "correct": "pick-b4b3d7f4dc04",
+        "feedback": "«Swallow» — глотать, это действие с куском хлеба. «Throat» и «neck» — части тела, они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.voice.swallow"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-00af918e5a3d",
+          "label": "neck",
+          "target": "practice-53-main-a2-voice-swallow-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ba9c200d3e30",
+          "label": "throat",
+          "target": "practice-53-main-a2-voice-swallow-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b4b3d7f4dc04",
+          "label": "swallow",
+          "target": "practice-53-main-a2-voice-shiver-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53",
+      "practice": {
+        "hint": "Действие, когда пища идёт в горло.",
+        "solution": {
+          "text": "I cannot swallow this big piece of bread without water.",
+          "translation": "Я не могу проглотить этот большой кусок хлеба без воды.",
+          "explanation": "«Swallow» — глотать, это действие с куском хлеба. «Throat» и «neck» — части тела, они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-53-main-a2-voice-shiver-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I ____ when I go outside without a coat in winter.",
+      "speakerId": "lev",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "a2.voice.shiver"
+      ],
+      "caption": "Учебная ситуация. Ты говоришь о своей реакции на холод.",
+      "exercise": {
+        "skill": "a2.voice.shiver",
+        "correct": "pick-c1ff5bdaad3c",
+        "feedback": "«Shiver» — дрожать от холода. «Throat» и «neck» — части тела, они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.voice.shiver"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3be995c6a690",
+          "label": "throat",
+          "target": "practice-53-main-a2-voice-shiver-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-97ed86ee8b7d",
+          "label": "neck",
+          "target": "practice-53-main-a2-voice-shiver-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c1ff5bdaad3c",
+          "label": "shiver",
+          "target": "practice-53-main-a2-voice-shake-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Дрожать от холода.",
+        "solution": {
+          "text": "I shiver when I go outside without a coat in winter.",
+          "translation": "Я дрожу, когда выхожу на улицу без пальто зимой.",
+          "explanation": "«Shiver» — дрожать от холода. «Throat» и «neck» — части тела, они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-53-main-a2-voice-shake-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My hands are ____ because I am very nervous.",
+      "speakerId": "owen",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "a2.voice.shake"
+      ],
+      "caption": "Учебная ситуация. Ты нервничаешь, и руки дрожат.",
+      "exercise": {
+        "skill": "a2.voice.shake",
+        "correct": "pick-7dcd50ce6f3e",
+        "feedback": "«Shaking» — дрожать, трястись (о руках). «Throat» и «neck» — существительные, они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.voice.shake"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7dcd50ce6f3e",
+          "label": "shaking",
+          "target": "practice-53-main-a2-voice-echo-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5085f44389f9",
+          "label": "throat",
+          "target": "practice-53-main-a2-voice-shake-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a82dd6bfce4d",
+          "label": "neck",
+          "target": "practice-53-main-a2-voice-shake-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53",
+      "practice": {
+        "hint": "Форма глагола «трястись».",
+        "solution": {
+          "text": "My hands are shaking because I am very nervous.",
+          "translation": "Мои руки дрожат, потому что я очень нервничаю.",
+          "explanation": "«Shaking» — дрожать, трястись (о руках). «Throat» и «neck» — существительные, они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-53-main-a2-voice-echo-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In the empty hall, I hear an ____ of my voice.",
+      "speakerId": "lev",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "a2.voice.echo"
+      ],
+      "caption": "Учебная ситуация. Учебное описание звука в пустом помещении",
+      "exercise": {
+        "skill": "a2.voice.echo",
+        "correct": "pick-4d8e52b2ac85",
+        "feedback": "«Echo» — эхо, повторяющийся звук. «Throat» и «neck» — части тела, они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.voice.echo"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-4d8e52b2ac85",
+          "label": "echo",
+          "target": "practice-53-main-a2-voice-let-go-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d7d527dc9fc3",
+          "label": "throat",
+          "target": "practice-53-main-a2-voice-echo-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-21a50cc7bcfb",
+          "label": "neck",
+          "target": "practice-53-main-a2-voice-echo-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Повторяющийся звук в пустом помещении.",
+        "solution": {
+          "text": "In the empty hall, I hear an echo of my voice.",
+          "translation": "В пустом зале я слышу эхо своего голоса.",
+          "explanation": "«Echo» — эхо, повторяющийся звук. «Throat» и «neck» — части тела, они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-53-main-a2-voice-let-go-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ of my hand and step back.",
+      "speakerId": "lev",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "a2.voice.let-go"
+      ],
+      "caption": "Учебная ситуация. Ты просишь кого-то отпустить твою руку.",
+      "exercise": {
+        "skill": "a2.voice.let-go",
+        "correct": "pick-ef6221a909cf",
+        "feedback": "«Let go» — отпустить. «Throat» и «neck» — существительные, они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.voice.let-go"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ef6221a909cf",
+          "label": "Let go",
+          "target": "practice-53-main-a2-voice-own-name-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c9b36ac9869f",
+          "label": "neck",
+          "target": "practice-53-main-a2-voice-let-go-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2c968374bc01",
+          "label": "throat",
+          "target": "practice-53-main-a2-voice-let-go-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Перестать держать.",
+        "solution": {
+          "text": "Let go of my hand and step back.",
+          "translation": "Отпусти мою руку и отойди назад.",
+          "explanation": "«Let go» — отпустить. «Throat» и «neck» — существительные, они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-53-main-a2-voice-own-name-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Can you write your ____ on this form?",
+      "speakerId": "lev",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "a2.voice.own-name"
+      ],
+      "caption": "Учебная ситуация. Ты просишь кого-то написать имя в форме.",
+      "exercise": {
+        "skill": "a2.voice.own-name",
+        "correct": "pick-a425b1fbfc87",
+        "feedback": "«Own name» — собственное имя. «Neck» и «throat» — части тела, они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.voice.own-name"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-9c20fe8b3dfc",
+          "label": "throat",
+          "target": "practice-53-main-a2-voice-own-name-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a425b1fbfc87",
+          "label": "own name",
+          "target": "practice-53-main-a2-voice-lip-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c4823bb6a83a",
+          "label": "neck",
+          "target": "practice-53-main-a2-voice-own-name-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Как тебя зовут, твоё личное имя.",
+        "solution": {
+          "text": "Can you write your own name on this form?",
+          "translation": "Ты можешь написать своё собственное имя в этой форме?",
+          "explanation": "«Own name» — собственное имя. «Neck» и «throat» — части тела, они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-53-main-a2-voice-lip-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My ____ are dry because it is very cold.",
+      "speakerId": "owen",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "a2.voice.lip"
+      ],
+      "caption": "Учебная ситуация. На улице холодно, и у тебя сохнут губы.",
+      "exercise": {
+        "skill": "a2.voice.lip",
+        "correct": "pick-1aa0b8f61ff9",
+        "feedback": "«Lips» — губы, они могут сохнуть на холоде. «Neck» — шея, «throat» — горло; они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.voice.lip"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-726558dab124",
+          "label": "neck",
+          "target": "practice-53-main-a2-voice-lip-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a1beafb8edd4",
+          "label": "throat",
+          "target": "practice-53-main-a2-voice-lip-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1aa0b8f61ff9",
+          "label": "lips",
+          "target": "practice-53-main-g02-q688ca52c-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-53",
+      "practice": {
+        "hint": "Их две, ими целуют.",
+        "solution": {
+          "text": "My lips are dry because it is very cold.",
+          "translation": "Мои губы сухие, потому что очень холодно.",
+          "explanation": "«Lips» — губы, они могут сохнуть на холоде. «Neck» — шея, «throat» — горло; они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-53-main-g02-q688ca52c-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I ____ to say “Move your bag” when the other words came out.",
+      "speakerId": "lev",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "g02-q688ca52c"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "Owen Kerr. I was trying to say “Move your bag.”",
+        "translation": "Оуэн Керр. Пытался сказать: «Убери сумку».",
+        "explanation": "Was trying — процесс в прошлом: was + -ing. Он описывает намеренное действие Оуэна на фоне случившегося, не объясняя источник чужих слов."
+      },
+      "exercise": {
+        "skill": "g02-q688ca52c",
+        "correct": "option-0",
+        "feedback": "Was trying — процесс в прошлом: was + -ing. Он описывает намеренное действие Оуэна на фоне случившегося, не объясняя источник чужих слов.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "trying",
+          "target": "practice-53-main-g02-q688ca52c-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "was trying",
+          "target": "practice-53-main-g02-q688ca52c-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "am try",
+          "target": "practice-53-main-g02-q688ca52c-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-53-main-g02-q688ca52c-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "At eight yesterday evening, I ____ to call my friend, but the line was busy.",
+      "speakerId": "lev",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "objectiveIds": [
+        "g02-q688ca52c"
+      ],
+      "caption": "Учебная ситуация. Вчера в восемь вечера ты пытался позвонить другу.",
+      "exercise": {
+        "skill": "g02-q688ca52c",
+        "correct": "pick-8778df5eec45",
+        "feedback": "«Was trying» — Past Continuous, показывает процесс в конкретный момент в прошлом. «Am try» — настоящее время, «trying» — без вспомогательного глагола, они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g02-q688ca52c"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a9d23bc729ed",
+          "label": "am try",
+          "target": "practice-53-main-g02-q688ca52c-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3205a71666ca",
+          "label": "trying",
+          "target": "practice-53-main-g02-q688ca52c-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8778df5eec45",
+          "label": "was trying",
+          "target": "u53-decision",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Процесс в конкретный момент в прошлом.",
+        "solution": {
+          "text": "At eight yesterday evening, I was trying to call my friend, but the line was busy.",
+          "translation": "Вчера в восемь вечера я пытался позвонить другу, но линия была занята.",
+          "explanation": "«Was trying» — Past Continuous, показывает процесс в конкретный момент в прошлом. «Am try» — настоящее время, «trying» — без вспомогательного глагола, они не подходят."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Оуэн описывает потерю контроля, не получает медицинское или мистическое объяснение от бота.",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-53",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v18.15",
+        "kind": "word",
+        "title": "throat",
+        "meaning": "горло"
+      },
+      {
+        "key": "v18.16",
+        "kind": "word",
+        "title": "neck",
+        "meaning": "шея; место боли"
+      },
+      {
+        "key": "v18.17",
+        "kind": "word",
+        "title": "tooth, teeth",
+        "meaning": "зуб; зубы"
+      },
+      {
+        "key": "v18.18",
+        "kind": "word",
+        "title": "back",
+        "meaning": "спина; место боли"
+      },
+      {
+        "key": "v18.28",
+        "kind": "word",
+        "title": "have a pain in...",
+        "meaning": "испытывать боль в..."
+      },
+      {
+        "key": "a2.voice.breathe",
+        "kind": "word",
+        "title": "breathe",
+        "meaning": "дышать"
+      },
+      {
+        "key": "a2.voice.swallow",
+        "kind": "word",
+        "title": "swallow",
+        "meaning": "глотать"
+      },
+      {
+        "key": "a2.voice.shiver",
+        "kind": "word",
+        "title": "shiver",
+        "meaning": "дрожать от холода или страха"
+      },
+      {
+        "key": "a2.voice.shake",
+        "kind": "word",
+        "title": "shake",
+        "meaning": "дрожать; трясти"
+      },
+      {
+        "key": "a2.voice.echo",
+        "kind": "word",
+        "title": "echo",
+        "meaning": "эхо; повторяющийся звук"
+      },
+      {
+        "key": "a2.voice.let-go",
+        "kind": "word",
+        "title": "let go",
+        "meaning": "отпустить"
+      },
+      {
+        "key": "a2.voice.own-name",
+        "kind": "word",
+        "title": "own name",
+        "meaning": "собственное имя"
+      },
+      {
+        "key": "a2.voice.lip",
+        "kind": "word",
+        "title": "lip",
+        "meaning": "губа"
+      },
+      {
+        "key": "g02",
+        "kind": "grammar",
+        "title": "Past Continuous — процесс в прошлом",
+        "meaning": "Past Continuous показывает действие изнутри: оно уже происходило в выбранный момент прошлого. Важен процесс в тот момент, а не факт его завершения.",
+        "example": "Owen Kerr. I was trying to say “Move your bag.”"
+      },
+      {
+        "key": "g02-q688ca52c",
+        "kind": "grammar",
+        "title": "Past Continuous — процесс в прошлом",
+        "meaning": "Past Continuous показывает действие изнутри: оно уже происходило в выбранный момент прошлого. Важен процесс в тот момент, а не факт его завершения.",
+        "example": "Owen Kerr. I was trying to say “Move your bag.”"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e53.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e53.a"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v18.15",
+        "prompt": "No. In my ____. My lips said it before I wanted to speak.",
+        "answer": "throat",
+        "wrong": [
+          "neck",
+          "teeth"
+        ],
+        "feedback": "Восстановите выражение «горло» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v18.16",
+        "prompt": "I cannot. My thumb is shaking. My ____ is cold.",
+        "answer": "neck",
+        "wrong": [
+          "throat",
+          "teeth"
+        ],
+        "feedback": "Восстановите выражение «шея; место боли» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v18.17",
+        "prompt": "Cold water in my mouth. I cannot swallow. My ____ feel wrong.",
+        "answer": "teeth",
+        "wrong": [
+          "throat",
+          "neck"
+        ],
+        "feedback": "Восстановите выражение «зуб; зубы» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v18.18",
+        "prompt": "You are starting to shiver. Do you have a pain in your ____ too?",
+        "answer": "back",
+        "wrong": [
+          "throat",
+          "neck"
+        ],
+        "feedback": "Восстановите выражение «спина; место боли» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v18.28",
+        "prompt": "You are starting to shiver. Do you ____ your back too?",
+        "answer": "have a pain in",
+        "wrong": [
+          "throat",
+          "neck"
+        ],
+        "feedback": "Восстановите выражение «испытывать боль в...» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.voice.breathe",
+        "prompt": "I am beside you. ____ slowly if you can.",
+        "answer": "Breathe",
+        "wrong": [
+          "throat",
+          "neck"
+        ],
+        "feedback": "Восстановите выражение «дышать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.voice.swallow",
+        "prompt": "Cold water in my mouth. I cannot ____. My teeth feel wrong.",
+        "answer": "swallow",
+        "wrong": [
+          "throat",
+          "neck"
+        ],
+        "feedback": "Восстановите выражение «глотать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.voice.shiver",
+        "prompt": "You are starting to ____. Do you have a pain in your back too?",
+        "answer": "shiver",
+        "wrong": [
+          "throat",
+          "neck"
+        ],
+        "feedback": "Восстановите выражение «дрожать от холода или страха» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.voice.shake",
+        "prompt": "I cannot. My thumb is ____. My neck is cold.",
+        "answer": "shaking",
+        "wrong": [
+          "throat",
+          "neck"
+        ],
+        "feedback": "Восстановите выражение «дрожать; трясти» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.voice.echo",
+        "prompt": "Is that an ____ from the speaker? The radio is on the roof.",
+        "answer": "echo",
+        "wrong": [
+          "throat",
+          "neck"
+        ],
+        "feedback": "Восстановите выражение «эхо; повторяющийся звук» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.voice.let-go",
+        "prompt": "____ of the hose. I can hold it.",
+        "answer": "Let go",
+        "wrong": [
+          "throat",
+          "neck"
+        ],
+        "feedback": "Восстановите выражение «отпустить» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.voice.own-name",
+        "prompt": "Owen. Your ____. Can you tell me your own name?",
+        "answer": "own name",
+        "wrong": [
+          "throat",
+          "neck"
+        ],
+        "feedback": "Восстановите выражение «собственное имя» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.voice.lip",
+        "prompt": "No. In my throat. My ____ said it before I wanted to speak.",
+        "answer": "lips",
+        "wrong": [
+          "throat",
+          "neck"
+        ],
+        "feedback": "Восстановите выражение «губа» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g02-q688ca52c",
+        "prompt": "I ____ to say “Move your bag” when the other words came out.",
+        "answer": "was trying",
+        "wrong": [
+          "am try",
+          "trying"
+        ],
+        "feedback": "Was trying — процесс в прошлом: was + -ing. Он описывает намеренное действие Оуэна на фоне случившегося, не объясняя источник чужих слов.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r53-rain",
+    "contact": "owen",
+    "contactRole": "Депо",
+    "phoneContext": "Оуэн описывает потерю контроля, не получает медицинское или мистическое объяснение от бота.",
+    "openings": [
+      "Owen Kerr. I want to see my name in my own message.",
+      "Owen Kerr. I want to see my name in my own message."
+    ],
+    "reply": "Good. Stay nearby a little longer, please.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Двор депо",
+      "time": "Воскресенье, утро",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 53 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g02",
+        "title": "Past Continuous — процесс в прошлом",
+        "overview": "Past Continuous показывает действие изнутри: оно уже происходило в выбранный момент прошлого. Важен процесс в тот момент, а не факт его завершения.",
+        "sections": [
+          {
+            "title": "Процесс в определённый момент",
+            "paragraphs": [
+              "At six yesterday, at that moment и when you called задают точку, в которую мы как будто заглядываем. Не обязательно знать, когда действие началось и закончилось.",
+              "Два одновременных процесса могут соединяться while. Само по себе длительное действие не требует Continuous: I worked all day сообщает законченный факт, I was working at six показывает процесс в шесть."
+            ],
+            "examples": [
+              {
+                "en": "At six, Owen was checking the seats.",
+                "ru": "В шесть Оуэн проверял сиденья."
+              },
+              {
+                "en": "While I was reading, Mae was writing.",
+                "ru": "Пока я читал, Мэй писала."
+              }
+            ]
+          },
+          {
+            "title": "Как построить предложение",
+            "paragraphs": [
+              "Выбери was или were по подлежащему, затем прибавь -ing к смысловому глаголу. В вопросе was/were перемещается перед подлежащим."
+            ],
+            "table": {
+              "headers": [
+                "Подлежащее / форма",
+                "Схема",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "I, he, she, it",
+                  "was + V-ing",
+                  "Ilya was listening."
+                ],
+                [
+                  "You, we, they",
+                  "were + V-ing",
+                  "They were waiting."
+                ],
+                [
+                  "Отрицание",
+                  "wasn’t / weren’t + V-ing",
+                  "We weren’t talking."
+                ],
+                [
+                  "Вопрос",
+                  "Was/Were + подлежащее + V-ing?",
+                  "Was he driving?"
+                ],
+                [
+                  "Короткий ответ",
+                  "Yes, … was/were. / No, … wasn’t/weren’t.",
+                  "Yes, he was."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Форма -ing и границы употребления",
+            "paragraphs": [
+              "Чаще всего просто прибавляй -ing: read → reading. Конечная немая e обычно исчезает: make → making. В коротких ударных словах согласная может удваиваться: sit → sitting, run → running. Lie меняется на lying.",
+              "Know, want, need, like в обычных значениях описывают состояние. В учебных сценах выбирай I knew the name или I wanted to leave, даже если речь о конкретном моменте прошлого."
+            ],
+            "examples": [
+              {
+                "en": "I knew his name, but I wasn’t listening.",
+                "ru": "Я знал его имя, но не слушал.",
+                "explanation": "Знание — состояние; слушание — процесс."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "He was check the seats.",
+            "right": "He was checking the seats.",
+            "explanation": "После was в Continuous нужна форма -ing."
+          },
+          {
+            "wrong": "They was waiting.",
+            "right": "They were waiting.",
+            "explanation": "С they используется were."
+          },
+          {
+            "wrong": "Did you were listening?",
+            "right": "Were you listening?",
+            "explanation": "Вопрос уже строится с were; did не добавляется."
+          }
+        ],
+        "recap": [
+          "Назван момент прошлого, в который действие шло?",
+          "Выбери was/were по подлежащему.",
+          "Проверь -ing у смыслового глагола и отсутствие лишнего did."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-057-phone",
+      "version": "1.0.0",
+      "goal": "Оуэн описывает потерю контроля, не получает медицинское или мистическое объяснение от бота.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I can see it. You are writing to me now.",
+              "translation": "Вижу. Сейчас ты пишешь мне.",
+              "response": [
+                {
+                  "text": "Good. Stay nearby a little longer, please.",
+                  "translation": "Хорошо. Побудь поблизости ещё немного, пожалуйста."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "Owen Kerr. I want to see my name in my own message.",
+        "translation": "Оуэн Керр. Хочу увидеть своё имя в собственном сообщении."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Оуэн Керр. Хочу увидеть своё имя в собственном сообщении.",
+        "Оуэн Керр. Хочу увидеть своё имя в собственном сообщении."
+      ],
+      "replies": [
+        {
+          "text": "I can see it. You are writing to me now.",
+          "translation": "Вижу. Сейчас ты пишешь мне."
+        }
+      ],
+      "patterns": [
+        "I can see it. You are writing to me now.",
+        "Move your—Three safe below.",
+        "Owen. Your own name. Can you tell me your own name?",
+        "Owen Kerr. I was trying to say “Move your bag.”",
+        "Let go of the hose. I can hold it.",
+        "I cannot. My thumb is shaking. My neck is cold.",
+        "I am beside you. Breathe slowly if you can.",
+        "Cold water in my mouth. I cannot swallow. My teeth feel wrong.",
+        "Is that an echo from the speaker? The radio is on the roof.",
+        "No. In my throat. My lips said it before I wanted to speak.",
+        "You are starting to shiver. Do you have a pain in your back too?",
+        "No. Only the cold. I answered for Dot when I heard her name. Then I lost my hand.",
+        "I have the hose now. You said your name. We can ask someone to stay with you.",
+        "Ask me mine next time too. Not anybody else’s."
+      ]
+    }
+  }
+}

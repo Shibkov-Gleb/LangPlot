@@ -1,0 +1,1067 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.de.a1.de-a1-003",
+    "version": "1.0.0",
+    "title": "Поздний свет",
+    "language": "de",
+    "level": "A1",
+    "status": "draft",
+    "description": "Первый день · урок 3"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "lena",
+      "name": "Лена",
+      "knownFacts": []
+    },
+    {
+      "id": "artjom",
+      "name": "Артём",
+      "knownFacts": []
+    },
+    {
+      "id": "person-d7fe06c27a",
+      "name": "Языковая практика",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "de.a1.v01.04",
+      "description": "добрый вечер"
+    },
+    {
+      "id": "de.a1.v01.05",
+      "description": "спокойной ночи"
+    },
+    {
+      "id": "de.a1.v01.07",
+      "description": "пока"
+    },
+    {
+      "id": "de.a1.v01.10",
+      "description": "большое спасибо"
+    },
+    {
+      "id": "de.a1.v01.11",
+      "description": "пожалуйста (ответ на благодарность)"
+    },
+    {
+      "id": "de.a1.v01.17",
+      "description": "добро пожаловать"
+    },
+    {
+      "id": "de.a1.v01.08",
+      "description": "пожалуйста (просьба)"
+    },
+    {
+      "id": "de.a1.v01.15",
+      "description": "нет"
+    },
+    {
+      "id": "de.a1.v01.13",
+      "description": "извините (обращение)"
+    },
+    {
+      "id": "de.a1.g17.1",
+      "description": "В утверждении личная форма глагола занимает вторую смысловую позицию: Ich bin Artjom. Первой позицией может быть несколько слов."
+    },
+    {
+      "id": "de.a1.listen",
+      "description": "Понимание реплик и порядка диалога"
+    }
+  ],
+  "resources": [
+    {
+      "id": "city",
+      "path": "assets/german/lindenfeld.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-c11cdb466b43dfda2d574f08",
+      "path": "assets/voices/de-a1/c11cdb466b43dfda2d574f08.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e41fb7af9a76a49fcb3bc159",
+      "path": "assets/voices/de-a1/e41fb7af9a76a49fcb3bc159.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-92a062352d2e896f3ec7bc61",
+      "path": "assets/voices/de-a1/92a062352d2e896f3ec7bc61.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-27d0dd791c1d87ea2f33a307",
+      "path": "assets/voices/de-a1/27d0dd791c1d87ea2f33a307.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d06c259052a0d3064a324a73",
+      "path": "assets/voices/de-a1/d06c259052a0d3064a324a73.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-934a67f19c2afa81256d210e",
+      "path": "assets/voices/de-a1/934a67f19c2afa81256d210e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-af8a9cd0c6c9fcb4165d932f",
+      "path": "assets/voices/de-a1/af8a9cd0c6c9fcb4165d932f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b423f58a57ba63cd8359eea0",
+      "path": "assets/voices/de-a1/b423f58a57ba63cd8359eea0.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "К вечеру Артём добирается до Линденфельда. Лена встречает его у входа в общежитие, придерживая дверь ногой. Он невольно ищет взглядом женщину из аэропорта.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-check",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-check-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a1.choice-2",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-check-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a1.choice-2",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Артём просит сотрудницу повторить обращение. В памяти героя: «Entschuldigen Sie.»",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Он заканчивает разговор и сохраняет запись с чужим именем. В памяти героя: «Auf Wiedersehen.»",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Guten Abend.",
+      "resourceId": "city",
+      "marks": [
+        {
+          "text": "Guten Abend",
+          "note": "de.a1.v01.04"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "voiceId": "voice-c11cdb466b43dfda2d574f08"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Guten Abend.",
+      "resourceId": "city",
+      "marks": [
+        {
+          "text": "Guten Abend",
+          "note": "de.a1.v01.04"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "artjom",
+      "voiceId": "voice-c11cdb466b43dfda2d574f08"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Willkommen!",
+      "resourceId": "city",
+      "marks": [
+        {
+          "text": "Willkommen",
+          "note": "de.a1.v01.17"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "voiceId": "voice-e41fb7af9a76a49fcb3bc159"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vielen Dank.",
+      "resourceId": "city",
+      "marks": [
+        {
+          "text": "Vielen Dank",
+          "note": "de.a1.v01.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "listening",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "artjom",
+      "voiceId": "voice-92a062352d2e896f3ec7bc61"
+    },
+    {
+      "id": "listening",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Вспомните диалог. В каком порядке прозвучали эти две реплики?",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "listening-wrong-0",
+          "label": "«Vielen Dank. → Guten Abend.»",
+          "target": "listening",
+          "setFlags": {}
+        },
+        {
+          "id": "listening-correct",
+          "label": "«Guten Abend. → Vielen Dank.»",
+          "target": "document",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.listen"
+      ],
+      "caption": "Понимание диалога",
+      "exercise": {
+        "skill": "de.a1.listen",
+        "correct": "listening-correct",
+        "feedback": "Посмотрите порядок реплик в диалоге и попробуйте ещё раз.",
+        "review": false
+      }
+    },
+    {
+      "id": "document",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Lena. Willkommen, Artjom!",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-document",
+          "label": "Далее",
+          "target": "pronunciation",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Записка у двери · прочитайте документ"
+    },
+    {
+      "id": "pronunciation",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Sch в schön — один звук, похожий на «ш». Ö: округлите губы как для «о», положение языка приблизьте к «э». Не заменяйте schön словом schon.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-pronunciation",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Звук и чтение · повторите реплики вслух"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Guten Abend.",
+      "resourceId": "city",
+      "marks": [
+        {
+          "text": "Guten Abend",
+          "note": "de.a1.v01.04"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "vocab-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-c11cdb466b43dfda2d574f08",
+      "caption": "Активное слово · guten Abend"
+    },
+    {
+      "id": "vocab-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Lena: ____.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-0-correct",
+          "label": "Guten Abend",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-0-wrong-1",
+          "label": "Gute Nacht",
+          "target": "vocab-0",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-0-wrong-2",
+          "label": "Tschüs",
+          "target": "vocab-0",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.04"
+      ],
+      "caption": "Вставьте слово: добрый вечер.",
+      "exercise": {
+        "skill": "de.a1.v01.04",
+        "correct": "vocab-0-correct",
+        "feedback": "Подумайте о значении «добрый вечер». Правильная модель: Lena: Guten Abend.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gute Nacht.",
+      "resourceId": "city",
+      "marks": [
+        {
+          "text": "Gute Nacht",
+          "note": "de.a1.v01.05"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "vocab-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-27d0dd791c1d87ea2f33a307",
+      "caption": "Активное слово · gute Nacht"
+    },
+    {
+      "id": "vocab-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Emre: ____.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-1-wrong-0",
+          "label": "Tschüs",
+          "target": "vocab-1",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-1-wrong-1",
+          "label": "Vielen Dank",
+          "target": "vocab-1",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-1-correct",
+          "label": "Gute Nacht",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.05"
+      ],
+      "caption": "Вставьте слово: спокойной ночи.",
+      "exercise": {
+        "skill": "de.a1.v01.05",
+        "correct": "vocab-1-correct",
+        "feedback": "Подумайте о значении «спокойной ночи». Правильная модель: Emre: Gute Nacht.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Tschüs.",
+      "resourceId": "city",
+      "marks": [
+        {
+          "text": "Tschüs",
+          "note": "de.a1.v01.07"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "vocab-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-d06c259052a0d3064a324a73",
+      "caption": "Активное слово · tschüs"
+    },
+    {
+      "id": "vocab-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Lena: ____.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-2-wrong-0",
+          "label": "Bitte schön",
+          "target": "vocab-2",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-2-correct",
+          "label": "Tschüs",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-2-wrong-2",
+          "label": "Vielen Dank",
+          "target": "vocab-2",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.07"
+      ],
+      "caption": "Вставьте слово: пока.",
+      "exercise": {
+        "skill": "de.a1.v01.07",
+        "correct": "vocab-2-correct",
+        "feedback": "Подумайте о значении «пока». Правильная модель: Lena: Tschüs.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vielen Dank.",
+      "resourceId": "city",
+      "marks": [
+        {
+          "text": "Vielen Dank",
+          "note": "de.a1.v01.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "vocab-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-92a062352d2e896f3ec7bc61",
+      "caption": "Активное слово · vielen Dank"
+    },
+    {
+      "id": "vocab-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sofia: ____.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-3-correct",
+          "label": "Vielen Dank",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-3-wrong-1",
+          "label": "Bitte schön",
+          "target": "vocab-3",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-3-wrong-2",
+          "label": "Willkommen",
+          "target": "vocab-3",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.10"
+      ],
+      "caption": "Вставьте слово: большое спасибо.",
+      "exercise": {
+        "skill": "de.a1.v01.10",
+        "correct": "vocab-3-correct",
+        "feedback": "Подумайте о значении «большое спасибо». Правильная модель: Sofia: Vielen Dank.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bitte schön.",
+      "resourceId": "city",
+      "marks": [
+        {
+          "text": "Bitte schön",
+          "note": "de.a1.v01.11"
+        },
+        {
+          "text": "Bitte",
+          "note": "de.a1.v01.08"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-4",
+          "label": "Далее",
+          "target": "vocab-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-934a67f19c2afa81256d210e",
+      "caption": "Активное слово · bitte schön"
+    },
+    {
+      "id": "vocab-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mitarbeiterin: ____.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-4-wrong-0",
+          "label": "Willkommen",
+          "target": "vocab-4",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-4-wrong-1",
+          "label": "Guten Abend",
+          "target": "vocab-4",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-4-correct",
+          "label": "Bitte schön",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.11"
+      ],
+      "caption": "Вставьте слово: пожалуйста (ответ на благодарность).",
+      "exercise": {
+        "skill": "de.a1.v01.11",
+        "correct": "vocab-4-correct",
+        "feedback": "Подумайте о значении «пожалуйста (ответ на благодарность)». Правильная модель: Mitarbeiterin: Bitte schön.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Willkommen.",
+      "resourceId": "city",
+      "marks": [
+        {
+          "text": "Willkommen",
+          "note": "de.a1.v01.17"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-5",
+          "label": "Далее",
+          "target": "vocab-5",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-af8a9cd0c6c9fcb4165d932f",
+      "caption": "Активное слово · willkommen"
+    },
+    {
+      "id": "vocab-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sofia: ____.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-5-wrong-0",
+          "label": "Gute Nacht",
+          "target": "vocab-5",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-5-correct",
+          "label": "Willkommen",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-5-wrong-2",
+          "label": "Guten Abend",
+          "target": "vocab-5",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.17"
+      ],
+      "caption": "Вставьте слово: добро пожаловать.",
+      "exercise": {
+        "skill": "de.a1.v01.17",
+        "correct": "vocab-5-correct",
+        "feedback": "Подумайте о значении «добро пожаловать». Правильная модель: Sofia: Willkommen.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Ich ____ hier.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "grammar-correct",
+          "label": "bin",
+          "target": "grammar-reply",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "hier bin",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.g17.1"
+      ],
+      "caption": "Позиция V2",
+      "exercise": {
+        "skill": "de.a1.g17.1",
+        "correct": "grammar-correct",
+        "feedback": "В утверждении личная форма глагола занимает вторую смысловую позицию: Ich bin Artjom. Первой позицией может быть несколько слов.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar-reply",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ich bin hier.",
+      "resourceId": "city",
+      "marks": [
+        {
+          "text": "Ich bin hier.",
+          "note": "de.a1.g17.1"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-grammar-reply",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-b423f58a57ba63cd8359eea0",
+      "caption": "Проверьте форму и повторите предложение целиком."
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Vielen Dank.",
+          "target": "answer-0",
+          "setFlags": {
+            "de.a1.choice-3": true
+          },
+          "journalEntry": "Лена несёт лёгкую сумку, оставляя Артёму чемодан."
+        },
+        {
+          "id": "decision-1",
+          "label": "Danke. Gute Nacht.",
+          "target": "answer-1",
+          "setFlags": {
+            "de.a1.choice-3": false
+          },
+          "journalEntry": "Лена оставляет сумку у порога; Артём сам выбирает, где её поставить."
+        }
+      ],
+      "caption": "Сюжетное решение · языковые ошибки его не меняют"
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bitte schön.",
+      "resourceId": "city",
+      "marks": [
+        {
+          "text": "Bitte schön",
+          "note": "de.a1.v01.11"
+        },
+        {
+          "text": "Bitte",
+          "note": "de.a1.v01.08"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "voiceId": "voice-934a67f19c2afa81256d210e"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Лена несёт лёгкую сумку, оставляя Артёму чемодан.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "converge",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gute Nacht.",
+      "resourceId": "city",
+      "marks": [
+        {
+          "text": "Gute Nacht",
+          "note": "de.a1.v01.05"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "voiceId": "voice-27d0dd791c1d87ea2f33a307"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Лена оставляет сумку у порога; Артём сам выбирает, где её поставить.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "converge",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "converge",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Сведения и ваш выбор записаны в журнале. Перед следующим шагом проверьте сообщения.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-converge",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Короткая пауза перед разговором.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь доступны на странице курса.",
+      "resourceId": "city",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "de.a1.v01.04",
+        "kind": "word",
+        "title": "guten Abend",
+        "meaning": "добрый вечер",
+        "example": "Lena: Guten Abend."
+      },
+      {
+        "key": "de.a1.v01.05",
+        "kind": "word",
+        "title": "gute Nacht",
+        "meaning": "спокойной ночи",
+        "example": "Emre: Gute Nacht."
+      },
+      {
+        "key": "de.a1.v01.07",
+        "kind": "word",
+        "title": "tschüs",
+        "meaning": "пока",
+        "example": "Lena: Tschüs."
+      },
+      {
+        "key": "de.a1.v01.10",
+        "kind": "word",
+        "title": "vielen Dank",
+        "meaning": "большое спасибо",
+        "example": "Sofia: Vielen Dank."
+      },
+      {
+        "key": "de.a1.v01.11",
+        "kind": "word",
+        "title": "bitte schön",
+        "meaning": "пожалуйста (ответ на благодарность)",
+        "example": "Mitarbeiterin: Bitte schön."
+      },
+      {
+        "key": "de.a1.v01.17",
+        "kind": "word",
+        "title": "willkommen",
+        "meaning": "добро пожаловать",
+        "example": "Sofia: Willkommen."
+      },
+      {
+        "key": "de.a1.v01.08",
+        "kind": "word",
+        "title": "bitte",
+        "meaning": "пожалуйста (просьба)",
+        "example": "Artjom: Bitte."
+      },
+      {
+        "key": "de.a1.v01.15",
+        "kind": "word",
+        "title": "nein",
+        "meaning": "нет",
+        "example": "Artjom: Nein."
+      },
+      {
+        "key": "de.a1.v01.13",
+        "kind": "word",
+        "title": "entschuldigen Sie",
+        "meaning": "извините (обращение)",
+        "example": "Artjom: Entschuldigen Sie."
+      },
+      {
+        "key": "de.a1.g17.1",
+        "kind": "grammar",
+        "title": "Позиция V2",
+        "meaning": "В утверждении личная форма глагола занимает вторую смысловую позицию: Ich bin Artjom. Первой позицией может быть несколько слов.",
+        "example": "Ich bin hier."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "de.a1.choice-3",
+    "openings": [
+      "Guten Abend. Alles okay?",
+      "Guten Abend. Alles okay?"
+    ],
+    "carryFlags": [
+      "de.a1.choice-1",
+      "de.a1.choice-2",
+      "story.route-f"
+    ],
+    "contact": "lena",
+    "contactRole": "Сообщение или короткая записка",
+    "phoneContext": "Обсуждайте только увиденную сцену и документ «Записка у двери»: Lena. Willkommen, Artjom!\nВы знаете только произнесённое при вас и переданные вам сведения. Не раскрывайте будущие события. Учебные примеры не являются фактами сюжета.\nДва хода: ответьте на вопрос одной короткой репликой; затем уточните одну деталь показанного документа. Можно сказать, что ответа пока нет. Цель — сделать сведения понятными собеседнику, а не получить секретную улику.",
+    "reply": "Danke. Noch eine Frage?",
+    "presentation": {
+      "location": "Линденфельд · 2027",
+      "time": "Право на завтра",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 3 завершён"
+    },
+    "initialFlags": {},
+    "exportFlags": [
+      "story.route-f"
+    ],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": []
+  }
+}

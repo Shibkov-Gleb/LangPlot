@@ -1,0 +1,2541 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-108",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Адресат исправления",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 108"
+  },
+  "entrySceneId": "u138-arrival",
+  "resources": [
+    {
+      "id": "setting-138",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-6a6c6c90201e7ec3f8b2d10f",
+      "path": "assets/voices/es-a2-gemini/3d9d4b7d9da0b77099c58909.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-04c071bcf2aa1f67f4fb7a9a",
+      "path": "assets/voices/es-a2-gemini/f8f97450755501bf9404073b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-lucia",
+      "path": "assets/spanish-v2/portrait-lucia.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-22680db5b586ceb7a6fd309e",
+      "path": "assets/voices/es-a2-gemini/abbb6d272d2b9de39b7b15c2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "lucia",
+      "name": "Лусия",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g18",
+      "description": "Le/les, адресат и personal a"
+    },
+    {
+      "id": "es.a2.v36.10",
+      "description": "el documento de identidad"
+    },
+    {
+      "id": "es.a2.v36.11",
+      "description": "la fotocopia"
+    },
+    {
+      "id": "es.a2.v36.12",
+      "description": "la solicitud"
+    },
+    {
+      "id": "es.a2.v36.13",
+      "description": "el trámite"
+    },
+    {
+      "id": "es.a2.v36.14",
+      "description": "la ventanilla"
+    },
+    {
+      "id": "es.a2.v36.15",
+      "description": "la firma"
+    },
+    {
+      "id": "es.a2.v36.16",
+      "description": "el original"
+    },
+    {
+      "id": "es.a2.v36.17",
+      "description": "la copia"
+    },
+    {
+      "id": "es.a2.v36.18",
+      "description": "rellenar"
+    },
+    {
+      "id": "es.a2.g18-q3d2aa73a",
+      "description": "Le/les, адресат и personal a"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u138-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Никита составляет письмо тем, кто получил первоначальное обвинение. Важно не разослать личные сведения всем подряд, а исправить именно ту ошибку, которая распространилась. Инес помогает назвать адресатов.",
+      "resourceId": "setting-138",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u138-next-arrival",
+          "label": "Далее",
+          "target": "u138-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u138-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-138",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u138-memory-known-0",
+          "label": "Продолжить",
+          "target": "u138-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-137",
+            "equals": true
+          }
+        },
+        {
+          "id": "u138-memory-known-1",
+          "label": "Продолжить",
+          "target": "u138-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-137",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u138-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-138",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u138-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u138-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-137",
+            "equals": true
+          }
+        },
+        {
+          "id": "u138-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u138-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-137",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u138-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero leer cada número.».",
+      "resourceId": "setting-138",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u138-next-memory-a",
+          "label": "Далее",
+          "target": "u138-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u138-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero comparar el total primero.».",
+      "resourceId": "setting-138",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u138-next-memory-b",
+          "label": "Далее",
+          "target": "u138-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u138-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-138",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u138-next-memory-neutral",
+          "label": "Далее",
+          "target": "u138-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u138-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Corrección a los destinatarios originales",
+      "resourceId": "setting-138",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u138-next-artifact",
+          "label": "Далее",
+          "target": "practice-138-es-a2-v36-10-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-6a6c6c90201e7ec3f8b2d10f"
+    },
+    {
+      "id": "u138-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Тем, кому было направлено обвинение; это не обязательно публичная рассылка.",
+      "resourceId": "setting-138",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u138-next-meaning-check",
+          "label": "Далее",
+          "target": "u138-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u138-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-138",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u138-decision-0",
+          "label": "Les envío las pruebas relevantes.",
+          "target": "u138-answer-0",
+          "setFlags": {
+            "es.a2.choice-138": true
+          },
+          "journalEntry": "Лишние личные сведения исключены."
+        },
+        {
+          "id": "u138-decision-1",
+          "label": "Quiero incluir la declaración de Lucía.",
+          "target": "u138-answer-1",
+          "setFlags": {
+            "es.a2.choice-138": false
+          },
+          "journalEntry": "Она не перекладывает исправление только на Никиту."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u138-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sin datos privados.",
+      "resourceId": "setting-138",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u138-next-answer-0",
+          "label": "Далее",
+          "target": "u138-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-04c071bcf2aa1f67f4fb7a9a"
+    },
+    {
+      "id": "u138-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Лишние личные сведения исключены.",
+      "resourceId": "setting-138",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u138-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u138-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La firmo.",
+      "resourceId": "setting-138",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u138-next-answer-1",
+          "label": "Далее",
+          "target": "u138-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lucia",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-lucia",
+      "voiceId": "voice-22680db5b586ceb7a6fd309e"
+    },
+    {
+      "id": "u138-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Она не перекладывает исправление только на Никиту.",
+      "resourceId": "setting-138",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u138-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u138-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Tengo que enviar la corrección a las mismas personas que recibieron la acusación.",
+      "speakerId": "nikita",
+      "resourceId": "setting-138",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита раскладывает бумаги.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u138-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, pero no a todo el mundo. Solo a los destinatarios originales.",
+      "speakerId": "ines",
+      "resourceId": "setting-138",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес проверяет список.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u138-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Claro. Y en la carta les explico las pruebas.",
+      "speakerId": "nikita",
+      "resourceId": "setting-138",
+      "marks": [
+        {
+          "text": "les explico",
+          "note": "es.a2.g18"
+        }
+      ],
+      "introduces": [
+        "es.a2.g18"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u138-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yo puedo firmar mi parte. Mi firma ya está en el documento de identidad, así que no hay problema.",
+      "speakerId": "lucia",
+      "resourceId": "setting-138",
+      "marks": [
+        {
+          "text": "documento de identidad",
+          "note": "es.a2.v36.10"
+        },
+        {
+          "text": "firma",
+          "note": "es.a2.v36.15"
+        }
+      ],
+      "introduces": [
+        "es.a2.v36.10",
+        "es.a2.v36.15"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Лусия достаёт удостоверение.",
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "u138-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto. Necesito una fotocopia de tu documento de identidad para el archivo.",
+      "speakerId": "nikita",
+      "resourceId": "setting-138",
+      "marks": [
+        {
+          "text": "fotocopia",
+          "note": "es.a2.v36.11"
+        },
+        {
+          "text": "documento de identidad",
+          "note": "es.a2.v36.10"
+        }
+      ],
+      "introduces": [
+        "es.a2.v36.11"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u138-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Y también la solicitud de corrección. Hay que rellenar este formulario.",
+      "speakerId": "ines",
+      "resourceId": "setting-138",
+      "marks": [
+        {
+          "text": "solicitud",
+          "note": "es.a2.v36.12"
+        },
+        {
+          "text": "rellenar",
+          "note": "es.a2.v36.18"
+        }
+      ],
+      "introduces": [
+        "es.a2.v36.12",
+        "es.a2.v36.18"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес протягивает бланк.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u138-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Este es el trámite? ¿O hay otro paso en la ventanilla?",
+      "speakerId": "nikita",
+      "resourceId": "setting-138",
+      "marks": [
+        {
+          "text": "trámite",
+          "note": "es.a2.v36.13"
+        },
+        {
+          "text": "ventanilla",
+          "note": "es.a2.v36.14"
+        }
+      ],
+      "introduces": [
+        "es.a2.v36.13",
+        "es.a2.v36.14"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u138-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Es el trámite completo. En la ventanilla solo revisan los papeles.",
+      "speakerId": "ines",
+      "resourceId": "setting-138",
+      "marks": [
+        {
+          "text": "trámite",
+          "note": "es.a2.v36.13"
+        },
+        {
+          "text": "ventanilla",
+          "note": "es.a2.v36.14"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u138-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Necesitas el original o basta con la copia?",
+      "speakerId": "lucia",
+      "resourceId": "setting-138",
+      "marks": [
+        {
+          "text": "original",
+          "note": "es.a2.v36.16"
+        },
+        {
+          "text": "copia",
+          "note": "es.a2.v36.17"
+        }
+      ],
+      "introduces": [
+        "es.a2.v36.16",
+        "es.a2.v36.17"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "u138-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Con la copia es suficiente, pero tráeme el original para verificarlo.",
+      "speakerId": "nikita",
+      "resourceId": "setting-138",
+      "marks": [
+        {
+          "text": "original",
+          "note": "es.a2.v36.16"
+        },
+        {
+          "text": "copia",
+          "note": "es.a2.v36.17"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u138-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aquí tienes. Y mi firma ya está puesta.",
+      "speakerId": "lucia",
+      "resourceId": "setting-138",
+      "marks": [
+        {
+          "text": "firma",
+          "note": "es.a2.v36.15"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Лусия подписывает заявление.",
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "u138-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gracias. Ahora solo falta que yo firme la carta y la envíe.",
+      "speakerId": "nikita",
+      "resourceId": "setting-138",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u138-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No olvides poner la fecha y el nombre de cada destinatario.",
+      "speakerId": "ines",
+      "resourceId": "setting-138",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u138-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Lo haré. Así la corrección llegará solo a quienes deben recibirla.",
+      "speakerId": "nikita",
+      "resourceId": "setting-138",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u138-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yo puedo firmar mi parte. Mi firma ya está en el ____, así que no hay problema.",
+      "resourceId": "setting-138",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.10"
+      ],
+      "support": {
+        "model": "Yo puedo firmar mi parte. Mi firma ya está en el documento de identidad, así que no hay problema.",
+        "translation": "Я могу подписать свою часть. Моя подпись уже есть в удостоверении личности, так что проблем нет.",
+        "explanation": "удостоверение личности"
+      },
+      "id": "practice-138-es-a2-v36-10-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.10",
+        "correct": "option-0",
+        "feedback": "удостоверение личности",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-10-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fotocopia",
+          "target": "practice-138-es-a2-v36-10-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yo puedo firmar mi parte. Mi firma ya está en el ____, así que no hay problema.",
+      "resourceId": "setting-138",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.10"
+      ],
+      "support": {
+        "model": "Yo puedo firmar mi parte. Mi firma ya está en el documento de identidad, así que no hay problema.",
+        "translation": "Я могу подписать свою часть. Моя подпись уже есть в удостоверении личности, так что проблем нет.",
+        "explanation": "удостоверение личности"
+      },
+      "id": "practice-138-es-a2-v36-10-recall",
+      "caption": "Восстановите выражение: «удостоверение личности»",
+      "exercise": {
+        "skill": "es.a2.v36.10",
+        "correct": "option-0",
+        "feedback": "удостоверение личности",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fotocopia",
+          "target": "practice-138-es-a2-v36-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yo puedo ____r mi parte. Mi firma ya está en el documento de identidad, así que no hay problema.",
+      "resourceId": "setting-138",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.15"
+      ],
+      "support": {
+        "model": "Yo puedo firmar mi parte. Mi firma ya está en el documento de identidad, así que no hay problema.",
+        "translation": "Я могу подписать свою часть. Моя подпись уже есть в удостоверении личности, так что проблем нет.",
+        "explanation": "подпись"
+      },
+      "id": "practice-138-es-a2-v36-15-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.15",
+        "correct": "option-0",
+        "feedback": "подпись",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fotocopia",
+          "target": "practice-138-es-a2-v36-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yo puedo ____r mi parte. Mi firma ya está en el documento de identidad, así que no hay problema.",
+      "resourceId": "setting-138",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.15"
+      ],
+      "support": {
+        "model": "Yo puedo firmar mi parte. Mi firma ya está en el documento de identidad, así que no hay problema.",
+        "translation": "Я могу подписать свою часть. Моя подпись уже есть в удостоверении личности, так что проблем нет.",
+        "explanation": "подпись"
+      },
+      "id": "practice-138-es-a2-v36-15-recall",
+      "caption": "Восстановите выражение: «подпись»",
+      "exercise": {
+        "skill": "es.a2.v36.15",
+        "correct": "option-0",
+        "feedback": "подпись",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fotocopia",
+          "target": "practice-138-es-a2-v36-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Perfecto. Necesito una ____ de tu documento de identidad para el archivo.",
+      "resourceId": "setting-138",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.11"
+      ],
+      "support": {
+        "model": "Perfecto. Necesito una fotocopia de tu documento de identidad para el archivo.",
+        "translation": "Отлично. Мне нужна ксерокопия твоего удостоверения личности для архива.",
+        "explanation": "ксерокопия"
+      },
+      "id": "practice-138-es-a2-v36-11-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.11",
+        "correct": "option-0",
+        "feedback": "ксерокопия",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "fotocopia",
+          "target": "practice-138-es-a2-v36-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-11-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Perfecto. Necesito una ____ de tu documento de identidad para el archivo.",
+      "resourceId": "setting-138",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.11"
+      ],
+      "support": {
+        "model": "Perfecto. Necesito una fotocopia de tu documento de identidad para el archivo.",
+        "translation": "Отлично. Мне нужна ксерокопия твоего удостоверения личности для архива.",
+        "explanation": "ксерокопия"
+      },
+      "id": "practice-138-es-a2-v36-11-recall",
+      "caption": "Восстановите выражение: «ксерокопия»",
+      "exercise": {
+        "skill": "es.a2.v36.11",
+        "correct": "option-0",
+        "feedback": "ксерокопия",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.11"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "fotocopia",
+          "target": "practice-138-es-a2-v36-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-11-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y también la ____ de corrección. Hay que rellenar este formulario.",
+      "resourceId": "setting-138",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.12"
+      ],
+      "support": {
+        "model": "Y también la solicitud de corrección. Hay que rellenar este formulario.",
+        "translation": "И ещё заявление об исправлении. Нужно заполнить этот бланк.",
+        "explanation": "заявление; запрос"
+      },
+      "id": "practice-138-es-a2-v36-12-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.12",
+        "correct": "option-0",
+        "feedback": "заявление; запрос",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "solicitud",
+          "target": "practice-138-es-a2-v36-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-12-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y también la ____ de corrección. Hay que rellenar este formulario.",
+      "resourceId": "setting-138",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.12"
+      ],
+      "support": {
+        "model": "Y también la solicitud de corrección. Hay que rellenar este formulario.",
+        "translation": "И ещё заявление об исправлении. Нужно заполнить этот бланк.",
+        "explanation": "заявление; запрос"
+      },
+      "id": "practice-138-es-a2-v36-12-recall",
+      "caption": "Восстановите выражение: «заявление; запрос»",
+      "exercise": {
+        "skill": "es.a2.v36.12",
+        "correct": "option-0",
+        "feedback": "заявление; запрос",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "solicitud",
+          "target": "practice-138-es-a2-v36-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y también la solicitud de corrección. Hay que ____ este formulario.",
+      "resourceId": "setting-138",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.18"
+      ],
+      "support": {
+        "model": "Y también la solicitud de corrección. Hay que rellenar este formulario.",
+        "translation": "И ещё заявление об исправлении. Нужно заполнить этот бланк.",
+        "explanation": "заполнять"
+      },
+      "id": "practice-138-es-a2-v36-18-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.18",
+        "correct": "option-0",
+        "feedback": "заполнять",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "rellenar",
+          "target": "practice-138-es-a2-v36-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-18-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y también la solicitud de corrección. Hay que ____ este formulario.",
+      "resourceId": "setting-138",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.18"
+      ],
+      "support": {
+        "model": "Y también la solicitud de corrección. Hay que rellenar este formulario.",
+        "translation": "И ещё заявление об исправлении. Нужно заполнить этот бланк.",
+        "explanation": "заполнять"
+      },
+      "id": "practice-138-es-a2-v36-18-recall",
+      "caption": "Восстановите выражение: «заполнять»",
+      "exercise": {
+        "skill": "es.a2.v36.18",
+        "correct": "option-0",
+        "feedback": "заполнять",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "rellenar",
+          "target": "practice-138-es-a2-v36-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Este es el ____? ¿O hay otro paso en la ventanilla?",
+      "resourceId": "setting-138",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.13"
+      ],
+      "support": {
+        "model": "¿Este es el trámite? ¿O hay otro paso en la ventanilla?",
+        "translation": "Это и есть процедура? Или есть ещё шаг в окошке обслуживания?",
+        "explanation": "официальная процедура"
+      },
+      "id": "practice-138-es-a2-v36-13-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.13",
+        "correct": "option-0",
+        "feedback": "официальная процедура",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "trámite",
+          "target": "practice-138-es-a2-v36-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-13-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Este es el ____? ¿O hay otro paso en la ventanilla?",
+      "resourceId": "setting-138",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.13"
+      ],
+      "support": {
+        "model": "¿Este es el trámite? ¿O hay otro paso en la ventanilla?",
+        "translation": "Это и есть процедура? Или есть ещё шаг в окошке обслуживания?",
+        "explanation": "официальная процедура"
+      },
+      "id": "practice-138-es-a2-v36-13-recall",
+      "caption": "Восстановите выражение: «официальная процедура»",
+      "exercise": {
+        "skill": "es.a2.v36.13",
+        "correct": "option-0",
+        "feedback": "официальная процедура",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.13"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "trámite",
+          "target": "practice-138-es-a2-v36-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Este es el trámite? ¿O hay otro paso en la ____?",
+      "resourceId": "setting-138",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.14"
+      ],
+      "support": {
+        "model": "¿Este es el trámite? ¿O hay otro paso en la ventanilla?",
+        "translation": "Это и есть процедура? Или есть ещё шаг в окошке обслуживания?",
+        "explanation": "окошко обслуживания"
+      },
+      "id": "practice-138-es-a2-v36-14-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.14",
+        "correct": "option-0",
+        "feedback": "окошко обслуживания",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "ventanilla",
+          "target": "practice-138-es-a2-v36-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Este es el trámite? ¿O hay otro paso en la ____?",
+      "resourceId": "setting-138",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.14"
+      ],
+      "support": {
+        "model": "¿Este es el trámite? ¿O hay otro paso en la ventanilla?",
+        "translation": "Это и есть процедура? Или есть ещё шаг в окошке обслуживания?",
+        "explanation": "окошко обслуживания"
+      },
+      "id": "practice-138-es-a2-v36-14-recall",
+      "caption": "Восстановите выражение: «окошко обслуживания»",
+      "exercise": {
+        "skill": "es.a2.v36.14",
+        "correct": "option-0",
+        "feedback": "окошко обслуживания",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "ventanilla",
+          "target": "practice-138-es-a2-v36-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-14-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Necesitas el ____ o basta con la copia?",
+      "resourceId": "setting-138",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.16"
+      ],
+      "support": {
+        "model": "¿Necesitas el original o basta con la copia?",
+        "translation": "Тебе нужен оригинал или достаточно копии?",
+        "explanation": "оригинал документа"
+      },
+      "id": "practice-138-es-a2-v36-16-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.16",
+        "correct": "option-0",
+        "feedback": "оригинал документа",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "original",
+          "target": "practice-138-es-a2-v36-17-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Necesitas el ____ o basta con la copia?",
+      "resourceId": "setting-138",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.16"
+      ],
+      "support": {
+        "model": "¿Necesitas el original o basta con la copia?",
+        "translation": "Тебе нужен оригинал или достаточно копии?",
+        "explanation": "оригинал документа"
+      },
+      "id": "practice-138-es-a2-v36-16-recall",
+      "caption": "Восстановите выражение: «оригинал документа»",
+      "exercise": {
+        "skill": "es.a2.v36.16",
+        "correct": "option-0",
+        "feedback": "оригинал документа",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "original",
+          "target": "practice-138-es-a2-v36-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Necesitas el original o basta con la ____?",
+      "resourceId": "setting-138",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.17"
+      ],
+      "support": {
+        "model": "¿Necesitas el original o basta con la copia?",
+        "translation": "Тебе нужен оригинал или достаточно копии?",
+        "explanation": "копия"
+      },
+      "id": "practice-138-es-a2-v36-17-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v36.17",
+        "correct": "option-0",
+        "feedback": "копия",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "copia",
+          "target": "practice-138-es-a2-g18-q3d2aa73a-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-17-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Necesitas el original o basta con la ____?",
+      "resourceId": "setting-138",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v36.17"
+      ],
+      "support": {
+        "model": "¿Necesitas el original o basta con la copia?",
+        "translation": "Тебе нужен оригинал или достаточно копии?",
+        "explanation": "копия"
+      },
+      "id": "practice-138-es-a2-v36-17-recall",
+      "caption": "Восстановите выражение: «копия»",
+      "exercise": {
+        "skill": "es.a2.v36.17",
+        "correct": "option-0",
+        "feedback": "копия",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v36.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "documento de identidad",
+          "target": "practice-138-es-a2-v36-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "firma",
+          "target": "practice-138-es-a2-v36-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "copia",
+          "target": "practice-138-es-a2-g18-q3d2aa73a-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "practice-138-es-a2-g18-q3d2aa73a-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Передаю Матео: le doy el papel a Mateo",
+      "caption": "Le/les обозначают адресата: le doy el papel a Mateo; les escribo a mis amigos. Уточнение a + имя может повторять местоимение. Personal a также появляется перед определённым человеком как прямым объектом: vi a Inés; это другая функция, различайте по смыслу глагола.",
+      "resourceId": "setting-138",
+      "marks": [
+        {
+          "text": "Передаю Матео: le doy el papel a Mateo",
+          "note": "es.a2.g18"
+        }
+      ],
+      "introduces": [
+        "es.a2.g18-q3d2aa73a",
+        "es.a2.g18"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-138-es-a2-v36-10-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Передаю Матео: ____ doy el papel a Mateo",
+      "resourceId": "setting-138",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g18-q3d2aa73a"
+      ],
+      "support": {
+        "model": "Передаю Матео: le doy el papel a Mateo",
+        "translation": "Передаю Матео: я даю бумагу Матео",
+        "explanation": "Le/les обозначают адресата: le doy el papel a Mateo; les escribo a mis amigos. Уточнение a + имя может повторять местоимение. Personal a также появляется перед определённым человеком как прямым объектом: vi a Inés; это другая функция, различайте по смыслу глагола."
+      },
+      "id": "practice-138-es-a2-g18-q3d2aa73a-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g18-q3d2aa73a",
+        "correct": "option-0",
+        "feedback": "Le/les обозначают адресата: le doy el papel a Mateo; les escribo a mis amigos. Уточнение a + имя может повторять местоимение. Personal a также появляется перед определённым человеком как прямым объектом: vi a Inés; это другая функция, различайте по смыслу глагола.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g18-q3d2aa73a"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la",
+          "target": "practice-138-es-a2-g18-q3d2aa73a-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "lo",
+          "target": "practice-138-es-a2-g18-q3d2aa73a-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "le",
+          "target": "u138-meaning-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-138",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Лусии письменное подтверждение её подписи на заявлении об исправлении для архива.",
+      "resourceId": "setting-138",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-138",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g18",
+        "kind": "grammar",
+        "title": "Le/les, адресат и personal a",
+        "meaning": "Le/les обозначают адресата: le doy el papel a Mateo; les escribo a mis amigos. Уточнение a + имя может повторять местоимение. Personal a также появляется перед определённым человеком как прямым объектом: vi a Inés; это другая функция, различайте по смыслу глагола.",
+        "example": "Le doy el recibo a Mateo."
+      },
+      {
+        "key": "es.a2.v36.10",
+        "kind": "word",
+        "title": "el documento de identidad",
+        "meaning": "удостоверение личности",
+        "example": "Yo puedo firmar mi parte. Mi firma ya está en el documento de identidad, así que no hay problema."
+      },
+      {
+        "key": "es.a2.v36.11",
+        "kind": "word",
+        "title": "la fotocopia",
+        "meaning": "ксерокопия",
+        "example": "Perfecto. Necesito una fotocopia de tu documento de identidad para el archivo."
+      },
+      {
+        "key": "es.a2.v36.12",
+        "kind": "word",
+        "title": "la solicitud",
+        "meaning": "заявление; запрос",
+        "example": "Y también la solicitud de corrección. Hay que rellenar este formulario."
+      },
+      {
+        "key": "es.a2.v36.13",
+        "kind": "word",
+        "title": "el trámite",
+        "meaning": "официальная процедура",
+        "example": "¿Este es el trámite? ¿O hay otro paso en la ventanilla?"
+      },
+      {
+        "key": "es.a2.v36.14",
+        "kind": "word",
+        "title": "la ventanilla",
+        "meaning": "окошко обслуживания",
+        "example": "¿Este es el trámite? ¿O hay otro paso en la ventanilla?"
+      },
+      {
+        "key": "es.a2.v36.15",
+        "kind": "word",
+        "title": "la firma",
+        "meaning": "подпись",
+        "example": "Yo puedo firmar mi parte. Mi firma ya está en el documento de identidad, así que no hay problema."
+      },
+      {
+        "key": "es.a2.v36.16",
+        "kind": "word",
+        "title": "el original",
+        "meaning": "оригинал документа",
+        "example": "¿Necesitas el original o basta con la copia?"
+      },
+      {
+        "key": "es.a2.v36.17",
+        "kind": "word",
+        "title": "la copia",
+        "meaning": "копия",
+        "example": "¿Necesitas el original o basta con la copia?"
+      },
+      {
+        "key": "es.a2.v36.18",
+        "kind": "word",
+        "title": "rellenar",
+        "meaning": "заполнять",
+        "example": "Y también la solicitud de corrección. Hay que rellenar este formulario."
+      },
+      {
+        "key": "es.a2.g18-q3d2aa73a",
+        "kind": "grammar",
+        "title": "Le/les, адресат и personal a",
+        "meaning": "Le/les обозначают адресата: le doy el papel a Mateo; les escribo a mis amigos. Уточнение a + имя может повторять местоимение. Personal a также появляется перед определённым человеком как прямым объектом: vi a Inés; это другая функция, различайте по смыслу глагола.",
+        "example": "Передаю Матео: le doy el papel a Mateo"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-138",
+    "openings": [
+      "Nikita, ¿puedes enviarme una foto de la solicitud firmada? Así tengo tu firma también en el archivo.",
+      "Nikita, ¿puedes enviarme una foto de la solicitud firmada? Así tengo tu firma también en el archivo."
+    ],
+    "contact": "lucia",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Адресат исправления. Запись: Corrección a los destinatarios originales. Подтверждённый ответ: Тем, кому было направлено обвинение; это не обязательно публичная рассылка.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Лусии письменное подтверждение её подписи на заявлении об исправлении для архива.",
+    "reply": "Solo la solicitud firmada, gracias. Con eso basta para el archivo.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "es.a2.choice-112",
+      "es.a2.choice-113",
+      "es.a2.choice-114",
+      "es.a2.choice-115",
+      "es.a2.choice-116",
+      "es.a2.choice-117",
+      "es.a2.choice-118",
+      "es.a2.choice-119",
+      "es.a2.choice-120",
+      "es.a2.choice-121",
+      "es.a2.choice-122",
+      "es.a2.choice-123",
+      "es.a2.choice-124",
+      "es.a2.choice-125",
+      "es.a2.choice-126",
+      "es.a2.choice-127",
+      "es.a2.choice-128",
+      "es.a2.choice-129",
+      "es.a2.choice-130",
+      "es.a2.choice-131",
+      "es.a2.choice-132",
+      "es.a2.choice-133",
+      "es.a2.choice-134",
+      "es.a2.choice-135",
+      "es.a2.choice-136",
+      "es.a2.choice-137",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-138",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v36.10",
+        "prompt": "Yo puedo firmar mi parte. Mi firma ya está en el ____, así que no hay problema.",
+        "answer": "documento de identidad",
+        "wrong": [
+          "firma",
+          "fotocopia"
+        ],
+        "feedback": "удостоверение личности",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.15",
+        "prompt": "Yo puedo ____r mi parte. Mi firma ya está en el documento de identidad, así que no hay problema.",
+        "answer": "firma",
+        "wrong": [
+          "documento de identidad",
+          "fotocopia"
+        ],
+        "feedback": "подпись",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.11",
+        "prompt": "Perfecto. Necesito una ____ de tu documento de identidad para el archivo.",
+        "answer": "fotocopia",
+        "wrong": [
+          "firma",
+          "documento de identidad"
+        ],
+        "feedback": "ксерокопия",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.12",
+        "prompt": "Y también la ____ de corrección. Hay que rellenar este formulario.",
+        "answer": "solicitud",
+        "wrong": [
+          "firma",
+          "documento de identidad"
+        ],
+        "feedback": "заявление; запрос",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.18",
+        "prompt": "Y también la solicitud de corrección. Hay que ____ este formulario.",
+        "answer": "rellenar",
+        "wrong": [
+          "documento de identidad",
+          "firma"
+        ],
+        "feedback": "заполнять",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.13",
+        "prompt": "¿Este es el ____? ¿O hay otro paso en la ventanilla?",
+        "answer": "trámite",
+        "wrong": [
+          "documento de identidad",
+          "firma"
+        ],
+        "feedback": "официальная процедура",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.14",
+        "prompt": "¿Este es el trámite? ¿O hay otro paso en la ____?",
+        "answer": "ventanilla",
+        "wrong": [
+          "documento de identidad",
+          "firma"
+        ],
+        "feedback": "окошко обслуживания",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.16",
+        "prompt": "¿Necesitas el ____ o basta con la copia?",
+        "answer": "original",
+        "wrong": [
+          "documento de identidad",
+          "firma"
+        ],
+        "feedback": "оригинал документа",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v36.17",
+        "prompt": "¿Necesitas el original o basta con la ____?",
+        "answer": "copia",
+        "wrong": [
+          "documento de identidad",
+          "firma"
+        ],
+        "feedback": "копия",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g18-q3d2aa73a",
+        "prompt": "Передаю Матео: ____ doy el papel a Mateo",
+        "answer": "le",
+        "wrong": [
+          "la",
+          "lo"
+        ],
+        "feedback": "Le/les обозначают адресата: le doy el papel a Mateo; les escribo a mis amigos. Уточнение a + имя может повторять местоимение. Personal a также появляется перед определённым человеком как прямым объектом: vi a Inés; это другая функция, различайте по смыслу глагола.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 108 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g18",
+        "title": "Le/les: адресат, косвенное дополнение и personal a",
+        "overview": "Косвенное дополнение отвечает на вопросы «кому? чему?» и обозначает адресата действия: тому, кому дают, пишут, говорят, покупают. Местоимения le (единственное число) и les (множественное) заменяют такого адресата или дублируют его. Их нужно отличать от прямого дополнения lo/la/los/las и от personal a, которая маркирует человека как прямое дополнение.",
+        "sections": [
+          {
+            "title": "Значение: адресат действия",
+            "paragraphs": [
+              "Le и les указывают на того, кто получает что-то или в чью пользу совершается действие. Глаголы типичного адресата: dar «давать», escribir «писать», decir «говорить», mandar «посылать», comprar «покупать (кому-то)», llevar «нести (кому-то)». В предложении Le doy el recibo a Mateo форма le обозначает Матео, а el recibo — то, что дают.",
+              "Le — форма для единственного числа, независимо от пола адресата: le doy el papel a Mateo и le doy el papel a Inés. Les — для множественного числа: les escribo a mis amigos. Род адресата на выбор le/les не влияет, в отличие от прямого дополнения lo/la.",
+              "Косвенное местоимение часто дублируется предложной группой a + имя или a + существительное: Le doy el papel a Mateo. Дублирование обычно при конкретном адресате; оно помогает уточнить, кому именно относится le. В разговорной речи дублирование очень частотно."
+            ],
+            "examples": [
+              {
+                "en": "Le doy el recibo a Mateo.",
+                "ru": "Я даю квитанцию Матео.",
+                "explanation": "le обозначает адресата Матео; el recibo — прямой объект."
+              },
+              {
+                "en": "Les escribo a mis amigos.",
+                "ru": "Я пишу своим друзьям.",
+                "explanation": "les — адресаты во множественном числе."
+              },
+              {
+                "en": "Le compro un regalo a Inés.",
+                "ru": "Я покупаю подарок Инес.",
+                "explanation": "le указывает, для кого покупка; пол адресата не меняет форму."
+              },
+              {
+                "en": "¿Le mandas las fotos a tu madre?",
+                "ru": "Ты отправляешь фотографии своей маме?",
+                "explanation": "в вопросе le остаётся перед личным глаголом."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Адресат",
+                "Местоимение",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "один человек (м. или ж.)",
+                  "le",
+                  "Le doy el papel a Mateo / a Inés."
+                ],
+                [
+                  "несколько человек",
+                  "les",
+                  "Les escribo a mis amigos."
+                ],
+                [
+                  "с уточнением",
+                  "le/les + a + имя",
+                  "Le llevo las llaves a Inés."
+                ],
+                [
+                  "без уточнения",
+                  "le/les",
+                  "Le doy el papel."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Позиция и отрицание",
+            "paragraphs": [
+              "Как и прямые местоимения, le/les ставятся перед личным глаголом: Le doy el papel. No le doy el papel. ¿Les escribes? С отрицанием no позиция сохраняется: No les escribo hoy.",
+              "С инфинитивом возможны две позиции: Quiero escribirle / Le quiero escribir. С конструкцией ir a + инфинитив: Voy a escribirles / Les voy a escribir. Местоимение не ставится между вспомогательным глаголом и инфинитивом.",
+              "При дублировании предложная группа a + имя обычно стоит после глагола: Le doy el papel a Mateo. Порядок «a Mateo le doy el papel» тоже возможен для выделения адресата, но на A2 достаточно нейтрального порядка с группой после глагола."
+            ],
+            "examples": [
+              {
+                "en": "No le doy el papel.",
+                "ru": "Я не даю ему бумагу.",
+                "explanation": "отрицание no перед местоимением и глаголом."
+              },
+              {
+                "en": "Quiero escribirles mañana.",
+                "ru": "Я хочу написать им завтра.",
+                "explanation": "les присоединено к инфинитиву escribir."
+              },
+              {
+                "en": "Les voy a escribir mañana.",
+                "ru": "Я собираюсь написать им завтра.",
+                "explanation": "les перед конструкцией ir a + инфинитив."
+              },
+              {
+                "en": "A Mateo le doy el papel.",
+                "ru": "Матео я даю бумагу.",
+                "explanation": "вынесение адресата вперёд для выделения, местоимение le сохраняется."
+              }
+            ]
+          },
+          {
+            "title": "Le/les и personal a: разные функции",
+            "paragraphs": [
+              "Personal a — предлог перед прямым дополнением-человеком: Vi a Inés «я видел Инес». Здесь Inés — прямой объект, и при замене получится La vi. Косвенное le появляется с глаголами адресата: Le di el papel a Inés «я дал бумагу Инес». Здесь Inés — адресат, и замена — Le di el papel.",
+              "Один и тот же предлог a может вводить и прямое, и косвенное дополнение, поэтому ориентируйтесь на смысл глагола. Ver, llamar, escuchar обычно имеют прямое дополнение (кого?). Dar, escribir, decir, mandar обычно имеют адресата (кому?). Сравните: La vi (я её видел) и Le escribí (я ей написал).",
+              "В некоторых конструкциях с двумя дополнениями при адресате-местоимении и прямом объекте-местоимении le/les превращается в se: Se lo doy a Mateo. Это отдельная тема; на этом шаге важно не путать le (адресат) с lo/la (предмет)."
+            ],
+            "examples": [
+              {
+                "en": "Vi a Inés en el puerto.",
+                "ru": "Я видел Инес в порту.",
+                "explanation": "прямое дополнение с personal a; замена — La vi."
+              },
+              {
+                "en": "Le di el papel a Inés.",
+                "ru": "Я дал бумагу Инес.",
+                "explanation": "адресат с le; замена адресата сохраняет le."
+              },
+              {
+                "en": "La vi, pero no le hablé.",
+                "ru": "Я её видел, но не говорил с ней.",
+                "explanation": "la — прямое дополнение при ver; le — адресат при hablar."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Функция",
+                "Предлог a",
+                "Местоимение",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "прямое дополнение — человек",
+                  "a + имя",
+                  "lo/la/los/las",
+                  "Vi a Inés → La vi."
+                ],
+                [
+                  "косвенное дополнение — адресат",
+                  "a + имя",
+                  "le/les",
+                  "Di el papel a Inés → Le di el papel."
+                ],
+                [
+                  "прямое дополнение — предмет",
+                  "без a",
+                  "lo/la/los/las",
+                  "Compro el pan → Lo compro."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Испания и Латинская Америка: le/les в реальной речи",
+            "paragraphs": [
+              "В стандартном испанском le/les — формы косвенного дополнения. В части Испании распространён leísmo: le употребляется вместо lo для мужчины-прямого дополнения (Le veo a Mateo). Это региональная черта, особенно в некоторых районах центральной Испании; в Латинской Америке она встречается реже и не является общей нормой.",
+              "При обращении к usted используется le для одного собеседника и les для нескольких: Le doy el papel a usted; Les doy el papel a ustedes. В Испании для нескольких собеседников при неформальном обращении используется vosotros, и адресат выражается os: Os doy el papel. В Латинской Америке форма ustedes употребительна и в неформальном общении, поэтому les там встречается шире.",
+              "Форма vosotros с les не сочетается: для «вам» (множественное неформальное, Испания) используется os, а не les. Les относится к ustedes или к «им» (a ellos/a ellas). Это важно различать при выборе между Испанией и Латинской Америкой."
+            ],
+            "examples": [
+              {
+                "en": "Le doy el papel a usted.",
+                "ru": "Я даю бумагу Вам.",
+                "explanation": "вежливое обращение к одному человеку — le."
+              },
+              {
+                "en": "Les doy el papel a ustedes.",
+                "ru": "Я даю бумагу вам.",
+                "explanation": "обращение к нескольким собеседникам через ustedes — les."
+              },
+              {
+                "en": "Os doy el papel.",
+                "ru": "Я даю вам бумагу.",
+                "explanation": "неформальное множественное vosotros в Испании требует os, а не les."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Кому",
+                "Испания",
+                "Латинская Америка"
+              ],
+              "rows": [
+                [
+                  "одному человеку, вежливо",
+                  "le (usted)",
+                  "le (usted)"
+                ],
+                [
+                  "нескольким, вежливо",
+                  "les (ustedes)",
+                  "les (ustedes)"
+                ],
+                [
+                  "нескольким, неформально",
+                  "os (vosotros)",
+                  "les (ustedes) — обычно"
+                ]
+              ]
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "La doy el papel a Mateo.",
+            "right": "Le doy el papel a Mateo.",
+            "explanation": "Матео — адресат (кому?), поэтому le; la было бы прямым дополнением женского рода."
+          },
+          {
+            "wrong": "Les escribo a mi amigo.",
+            "right": "Le escribo a mi amigo.",
+            "explanation": "Один адресат требует le; les — для нескольких адресатов."
+          },
+          {
+            "wrong": "Os escribo a ustedes (в нейтральной норме).",
+            "right": "Les escribo a ustedes.",
+            "explanation": "Ustedes требует les; os сочетается с vosotros в Испании."
+          }
+        ],
+        "recap": [
+          "Le/les обозначают адресата (кому?) и не зависят от пола адресата.",
+          "Le — один адресат, les — несколько; позиция перед личным глаголом или у инфинитива.",
+          "Косвенное местоимение часто дублируется группой a + имя: le doy el papel a Mateo.",
+          "Personal a маркирует человека как прямое дополнение (vi a Inés → la vi), а le — адресата.",
+          "Usted → le, ustedes → les; vosotros в Испании → os, а не les."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Nikita, ¿puedes enviarme una foto de la solicitud firmada? Así tengo tu firma también en el archivo.",
+        "translation": "Никита, можешь отправить мне фото подписанного заявления? Так у меня будет твоя подпись и в архиве."
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-108-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Лусии письменное подтверждение её подписи на заявлении об исправлении для архива.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, claro. Te la envío ahora. ¿Necesitas también la fotocopia del documento?",
+              "translation": "Да, конечно. Отправляю сейчас. Тебе нужна ещё и ксерокопия удостоверения?",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Solo la solicitud firmada, gracias. Con eso basta para el archivo.",
+                  "translation": "Только подписанное заявление, спасибо. Этого достаточно для архива."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Ahora te mando la foto. La firma ya está puesta.",
+              "translation": "Сейчас отправлю фото. Подпись уже стоит.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto, recibida. Gracias, Nikita.",
+                  "translation": "Отлично, получила. Спасибо, Никита."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, hasta luego.",
+              "translation": "Спасибо, до встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, hasta luego.",
+                  "translation": "Спасибо, до встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Никита, можешь отправить мне фото подписанного заявления? Так у меня будет твоя подпись и в архиве.",
+        "Никита, можешь отправить мне фото подписанного заявления? Так у меня будет твоя подпись и в архиве."
+      ],
+      "replies": [
+        {
+          "text": "Sí, claro. Te la envío ahora. ¿Necesitas también la fotocopia del documento?",
+          "translation": "Да, конечно. Отправляю сейчас. Тебе нужна ещё и ксерокопия удостоверения?"
+        },
+        {
+          "text": "Ahora te mando la foto. La firma ya está puesta.",
+          "translation": "Сейчас отправлю фото. Подпись уже стоит."
+        }
+      ],
+      "patterns": [
+        "Sí, claro. Te la envío ahora. ¿Necesitas también la fotocopia del documento?",
+        "Ahora te mando la foto. La firma ya está puesta.",
+        "Tengo que enviar la corrección a las mismas personas que recibieron la acusación.",
+        "Sí, pero no a todo el mundo. Solo a los destinatarios originales.",
+        "Claro. Y en la carta les explico las pruebas.",
+        "Yo puedo firmar mi parte. Mi firma ya está en el documento de identidad, así que no hay problema.",
+        "Perfecto. Necesito una fotocopia de tu documento de identidad para el archivo.",
+        "Y también la solicitud de corrección. Hay que rellenar este formulario.",
+        "¿Este es el trámite? ¿O hay otro paso en la ventanilla?",
+        "Es el trámite completo. En la ventanilla solo revisan los papeles.",
+        "¿Necesitas el original o basta con la copia?",
+        "Con la copia es suficiente, pero tráeme el original para verificarlo.",
+        "Aquí tienes. Y mi firma ya está puesta.",
+        "Gracias. Ahora solo falta que yo firme la carta y la envíe.",
+        "No olvides poner la fecha y el nombre de cada destinatario.",
+        "Lo haré. Así la corrección llegará solo a quienes deben recibirla."
+      ]
+    }
+  }
+}

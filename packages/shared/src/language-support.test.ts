@@ -6,26 +6,49 @@ import { initialState } from './engine';
 import { lessonView } from './lesson-engine';
 
 const root = new URL('../../../content/', import.meta.url);
-const support = LanguageSupport.parse(
-  JSON.parse(readFileSync(new URL('courses/en-a2-language-support.json', root), 'utf8')),
+const supports = Object.fromEntries(
+  (['A1', 'A2', 'B1'] as const).map((level) => [
+    level,
+    LanguageSupport.parse(
+      JSON.parse(
+        readFileSync(
+          new URL('courses/en-' + level.toLowerCase() + '-language-support.json', root),
+          'utf8',
+        ),
+      ),
+    ),
+  ]),
 );
+const support = supports.A2!;
 const enhance = languageSupportIndex(support);
 const packages = readdirSync(new URL('lessons/', root))
   .filter((x) => x.endsWith('.json'))
-  .map((file) =>
-    PlayablePackage.parse(JSON.parse(readFileSync(new URL('lessons/' + file, root), 'utf8'))),
-  );
+  // Modern editions own immutable, separately scoped translation banks.
+  // Their coverage is checked by their edition/outcome audits.
+  .filter((x) => !/^en-(?:a1|a2|b1)-v\d+-/.test(x))
+  .map((file) => JSON.parse(readFileSync(new URL('lessons/' + file, root), 'utf8')))
+  .filter((content) => content.manifest.language === 'en')
+  .map((content) => PlayablePackage.parse(content));
 
 describe('language support for existing story versions', () => {
-  it('covers every character line and word in all English A2 lesson variants', () => {
-    for (const content of packages) {
-      for (const scene of content.scenes.filter((x) => x.layout === 'line')) {
+  it.each(['A1', 'A2', 'B1'])('covers every dialogue line in English %s', (level) => {
+    const data = supports[level]!;
+    const applySupport = languageSupportIndex(data);
+    const remaining = new Set(data.lines.map((line) => line.packageId + ':' + line.sceneId));
+    const lessons = packages.filter((content) => content.manifest.level === level);
+    expect(lessons.length).toBeGreaterThan(0);
+    for (const content of lessons) {
+      for (const scene of content.scenes.filter((entry) => entry.layout === 'line')) {
+        const key = content.manifest.id + ':' + scene.id;
         const view = lessonView(content, { ...initialState(content), sceneId: scene.id });
-        expect(
-          enhance(content.manifest.id, scene.id, view).translation,
-          content.manifest.id + ':' + scene.id,
-        ).toBeTruthy();
+        expect(applySupport(content.manifest.id, scene.id, view).translation, key).toBeTruthy();
+        remaining.delete(key);
       }
+    }
+    expect([...remaining]).toEqual([]);
+  });
+  it('keeps an independent vocabulary example for every English A2 entry', () => {
+    for (const content of packages.filter((content) => content.manifest.level === 'A2')) {
       for (const note of content.lesson.notes.filter((x) => x.kind === 'word')) {
         const entry = support.vocabulary.find(
           (x) => x.title === note.title && x.meaning === note.meaning,
@@ -70,5 +93,35 @@ describe('language support for existing story versions', () => {
       LanguageSupport.safeParse({ ...support, lines: [...support.lines, support.lines[0]] })
         .success,
     ).toBe(false);
+  });
+  it('recognizes a German noun under its article and inflection label without revealing other answers', () => {
+    const content = packages.find((x) => x.manifest.id.endsWith('.last-row'))!;
+    const view = lessonView(content, { ...initialState(content), sceneId: 'line-1' });
+    const note = {
+      key: 'de.a1.v16.10',
+      kind: 'word' as const,
+      title: 'das Gleis, -e',
+      meaning: 'путь',
+      example: 'Das Gleis ist leer.',
+    };
+    const local = languageSupportIndex({
+      schemaVersion: 1,
+      language: 'de',
+      level: 'A1',
+      lines: [
+        {
+          packageId: 'german.test',
+          sceneId: 'line',
+          source: 'Das Gleis ist leer.',
+          translation: 'Путь пуст.',
+        },
+      ],
+      vocabulary: [{ title: note.title, meaning: note.meaning, example: note.example }],
+    });
+    const projected = { ...view, text: 'Das Gleis ist leer.', notes: [note] };
+    expect(local('german.test', 'line', projected, ['Gleis']).notes[0]?.example).toBe(note.example);
+    expect(
+      local('german.test', 'line', projected, ['Gleis', 'leer']).notes[0]?.example,
+    ).toBeUndefined();
   });
 });

@@ -69,7 +69,7 @@ export const technicalFixture: ContentPackageV1 = {
     },
   ],
 };
-export function fixtureFor(language: 'en' | 'de'): ContentPackageV1 {
+export function fixtureFor(language: 'en' | 'de' | 'es'): ContentPackageV1 {
   return {
     ...technicalFixture,
     manifest: { ...technicalFixture.manifest, id: `langplot.technical.${language}`, language },
@@ -96,6 +96,7 @@ export function transition(content: ContentPackage, state: GameState, choiceId: 
   if (!content.scenes.some((x) => x.id === choice.target)) throw new Error('INVALID_TARGET');
   return {
     sceneId: choice.target,
+    ...(state.storyImport?{storyImport:state.storyImport}:{}),
     flags: { ...state.flags, ...choice.setFlags },
     visited: [...new Set([...state.visited, choice.target])],
     journal: choice.journalEntry ? [...state.journal, choice.journalEntry] : state.journal,

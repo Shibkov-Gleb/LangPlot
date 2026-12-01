@@ -16,6 +16,25 @@ const valid = {
   DEEPSEEK_API_KEY: 'test-key',
 };
 describe('production environment', () => {
+  it('requires Yandex credentials even when an old DeepSeek key is present', () => {
+    expect(() => readConfig({ ...valid, CHAT_PROVIDER: 'yandex' })).toThrow('YANDEX_API_KEY');
+    expect(
+      readConfig({
+        ...valid,
+        CHAT_PROVIDER: 'yandex',
+        YANDEX_API_KEY: 'test-yandex',
+        YANDEX_FOLDER_ID: 'b1g0o1gthcov14l97rcu',
+      }).CHAT_PROVIDER,
+    ).toBe('yandex');
+    expect(() =>
+      readConfig({
+        ...valid,
+        CHAT_PROVIDER: 'yandex',
+        YANDEX_API_KEY: 'test-yandex',
+        YANDEX_FOLDER_ID: 'invalid',
+      }),
+    ).toThrow('YANDEX_FOLDER_ID');
+  });
   it('accepts a public HTTPS origin and explicit proxy topology', () => {
     expect(readConfig(valid)).toMatchObject({
       WEB_ORIGIN: 'https://langplot.example.com',

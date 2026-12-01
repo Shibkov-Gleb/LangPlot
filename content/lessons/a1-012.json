@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-012",
+    "version": "1.0.0",
+    "title": "Проверка без кивка",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 12"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "person-b1f70156",
+      "name": "Сотрудница",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-be792084ad950d131a84ba8a",
+      "path": "assets/voices/en-a1/be792084ad950d131a84ba8a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "diner",
+      "path": "assets/first-act/diner.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-88cf966e0f5554a155666ce6",
+      "path": "assets/voices/en-a1/88cf966e0f5554a155666ce6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a84edab3e3685e4bafea6fb7",
+      "path": "assets/voices/en-a1/a84edab3e3685e4bafea6fb7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d65432389f636bd3592b0c55",
+      "path": "assets/voices/en-a1/d65432389f636bd3592b0c55.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-79209f8ad0763849a3ff39ff",
+      "path": "assets/voices/en-a1/79209f8ad0763849a3ff39ff.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f1ddec1063e5a12fe4073404",
+      "path": "assets/voices/en-a1/f1ddec1063e5a12fe4073404.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g03",
+      "description": "Личные местоимения"
+    },
+    {
+      "id": "a1.v02.01",
+      "description": "name"
+    },
+    {
+      "id": "a1.v02.02",
+      "description": "first name"
+    },
+    {
+      "id": "a1.v02.03",
+      "description": "surname"
+    },
+    {
+      "id": "a1.v02.04",
+      "description": "address"
+    },
+    {
+      "id": "a1.v02.05",
+      "description": "street"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Сотрудница пододвигает заполненную карточку. Раньше Илья кивнул бы на каждую строку; теперь он различает имя, фамилию, адрес и место рождения. Он задерживает карандаш над двумя похожими полями, пока не видит нужные подписи. Очереди за ним уже нет.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "previous-known",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Алфавит: J K L. Названия букв: джей · кей · эл. Прослушайте и повторите. Найдите эти буквы в строке ABCDEFGHIJKLMNOPQRSTUVWXYZ и назовите их ещё раз. Название буквы не равно её звуку внутри слова."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No. Perm.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-be792084ad950d131a84ba8a"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Place of birth: Alder Switch?",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-88cf966e0f5554a155666ce6"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-a84edab3e3685e4bafea6fb7"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "First name: Ilya?",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "name",
+          "note": "a1.v02.01"
+        },
+        {
+          "text": "First name",
+          "note": "a1.v02.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-d65432389f636bd3592b0c55",
+      "caption": "Алфавит: J K L. Названия букв: джей · кей · эл. Прослушайте и повторите. Найдите эти буквы в строке ABCDEFGHIJKLMNOPQRSTUVWXYZ и назовите их ещё раз. Название буквы не равно её звуку внутри слова."
+    },
+    {
+      "id": "previous-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья записывает город, сотрудница сохраняет его написание.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-0",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья указывает страну отдельно от города.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-1",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-choice-0",
+          "label": "Продолжить",
+          "target": "previous-0",
+          "condition": {
+            "flag": "a1.decision.11",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-choice-1",
+          "label": "Продолжить",
+          "target": "previous-1",
+          "condition": {
+            "flag": "a1.decision.11",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-known-0",
+          "label": "Продолжить",
+          "target": "previous-choice",
+          "condition": {
+            "flag": "known.a1.decision.11",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-known-1",
+          "label": "Продолжить",
+          "target": "line-1",
+          "condition": {
+            "flag": "known.a1.decision.11",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "Anna and I are here. ____ are here.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "He",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "It",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "We",
+          "target": "words",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Личные местоимения»",
+      "objectiveIds": [
+        "a1.g03"
+      ],
+      "exercise": {
+        "skill": "a1.g03",
+        "correct": "answer-2",
+        "feedback": "I — я, you — ты или вы, he — он, she — она, it — предмет, we — мы, they — они.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "Восстановите лексику по русскому значению.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Закрепление лексики"
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "surname",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "address",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "name",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: имя; название",
+      "objectiveIds": [
+        "a1.v02.01"
+      ],
+      "exercise": {
+        "skill": "a1.v02.01",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 1,
+        "total": 5
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "street",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "first name",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "address",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: имя (не фамилия)",
+      "objectiveIds": [
+        "a1.v02.02"
+      ],
+      "exercise": {
+        "skill": "a1.v02.02",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 2,
+        "total": 5
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "surname",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "street",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "house number",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: фамилия",
+      "objectiveIds": [
+        "a1.v02.03"
+      ],
+      "exercise": {
+        "skill": "a1.v02.03",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 3,
+        "total": 5
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "house number",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "postcode",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "address",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: адрес",
+      "objectiveIds": [
+        "a1.v02.04"
+      ],
+      "exercise": {
+        "skill": "a1.v02.04",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 4,
+        "total": 5
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "phone number",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "street",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "postcode",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: улица",
+      "objectiveIds": [
+        "a1.v02.05"
+      ],
+      "exercise": {
+        "skill": "a1.v02.05",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 5,
+        "total": 5
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Исправьте одну неверную строку, затем подтвердите фамилию.\n\nЗакройте образец. Напишите две свои короткие реплики для этой сцены. Одну произнесите без чтения.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "No. Perm. Surname: Somov.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perm. Thank you.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-79209f8ad0763849a3ff39ff"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Of course. Perm.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-f1ddec1063e5a12fe4073404"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "No. Perm.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.12": true
+          },
+          "journalEntry": "В карточке остаётся верный город рождения."
+        },
+        {
+          "id": "choose-b",
+          "label": "Excuse me. Perm.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.12": false
+          },
+          "journalEntry": "Сотрудница даёт Илье самому поправить строку."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Проверенная карточка готова к подписи.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g03",
+        "kind": "grammar",
+        "title": "Личные местоимения",
+        "meaning": "I — я, you — ты или вы, he — он, she — она, it — предмет, we — мы, they — они. I всегда с большой буквы.",
+        "example": "Anna and I are here. We are here."
+      },
+      {
+        "key": "a1.v02.01",
+        "kind": "word",
+        "title": "name",
+        "meaning": "имя; название"
+      },
+      {
+        "key": "a1.v02.02",
+        "kind": "word",
+        "title": "first name",
+        "meaning": "имя (не фамилия)"
+      },
+      {
+        "key": "a1.v02.03",
+        "kind": "word",
+        "title": "surname",
+        "meaning": "фамилия"
+      },
+      {
+        "key": "a1.v02.04",
+        "kind": "word",
+        "title": "address",
+        "meaning": "адрес"
+      },
+      {
+        "key": "a1.v02.05",
+        "kind": "word",
+        "title": "street",
+        "meaning": "улица"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.12",
+    "carryFlags": [
+      "a1.decision.11"
+    ],
+    "contact": "person-b1f70156",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Сотрудница. Повторяет только сведения карточки; ошибка сотрудницы учебная и исправлена до регистрации. Учебная цель: Исправьте одну неверную строку, затем подтвердите фамилию.",
+    "reply": "Thank you.",
+    "openings": [
+      "First name?",
+      "Place of birth?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Гостиничная стойка",
+      "time": "Июнь 2006 · день приезда, Олдер-Свитч",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

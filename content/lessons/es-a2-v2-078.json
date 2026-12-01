@@ -1,0 +1,2504 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-078",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Брелок с лодкой",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 78"
+  },
+  "entrySceneId": "u101-arrival",
+  "resources": [
+    {
+      "id": "setting-101",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-eff567625deeeae53ccbfd44",
+      "path": "assets/voices/es-a2-gemini/5d557ffa104ca3c682565d17.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mateo",
+      "path": "assets/spanish-v2/portrait-mateo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-9408aa00c510e357cb04c6f2",
+      "path": "assets/voices/es-a2-gemini/ccd67a7c7f0d5790064304e4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-74245a7df681f38aeed6838d",
+      "path": "assets/voices/es-a2-gemini/08e32f50b66cfffc5bd707f6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g16",
+      "description": "Местоимения при imperativo, infinitivo и gerundio"
+    },
+    {
+      "id": "es.a2.v26.10",
+      "description": "la medalla"
+    },
+    {
+      "id": "es.a2.v26.11",
+      "description": "la carrera"
+    },
+    {
+      "id": "es.a2.v26.12",
+      "description": "el estadio"
+    },
+    {
+      "id": "es.a2.v26.13",
+      "description": "la pista"
+    },
+    {
+      "id": "es.a2.v26.14",
+      "description": "el ejercicio físico"
+    },
+    {
+      "id": "es.a2.v26.15",
+      "description": "el senderismo"
+    },
+    {
+      "id": "es.a2.v26.16",
+      "description": "el esquí"
+    },
+    {
+      "id": "es.a2.v26.17",
+      "description": "entrenar"
+    },
+    {
+      "id": "es.a2.v26.18",
+      "description": "ganar"
+    },
+    {
+      "id": "es.a2.g16-q2349070b",
+      "description": "Местоимения при imperativo, infinitivo и gerundio"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u101-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "На сумке Матео висит дешёвый пластиковый брелок в форме лодки. Никита чинит кольцо, пока тот проверяет список. Водолаз признаётся: собирает такие вещи, потому что настоящую собственную лодку пока не может купить.",
+      "resourceId": "setting-101",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u101-next-arrival",
+          "label": "Далее",
+          "target": "u101-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u101-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-101",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u101-memory-known-0",
+          "label": "Продолжить",
+          "target": "u101-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-100",
+            "equals": true
+          }
+        },
+        {
+          "id": "u101-memory-known-1",
+          "label": "Продолжить",
+          "target": "u101-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-100",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u101-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-101",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u101-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u101-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-100",
+            "equals": true
+          }
+        },
+        {
+          "id": "u101-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u101-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-100",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u101-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Primero voy a revisar este documento.».",
+      "resourceId": "setting-101",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u101-next-memory-a",
+          "label": "Далее",
+          "target": "u101-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u101-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Primero quiero escuchar otra vez.».",
+      "resourceId": "setting-101",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u101-next-memory-b",
+          "label": "Далее",
+          "target": "u101-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u101-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-101",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u101-next-memory-neutral",
+          "label": "Далее",
+          "target": "u101-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u101-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Un llavero de plástico",
+      "resourceId": "setting-101",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u101-next-artifact",
+          "label": "Далее",
+          "target": "practice-101-es-a2-v26-10-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-eff567625deeeae53ccbfd44"
+    },
+    {
+      "id": "u101-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Мечта о собственной лодке, пока заменённой дешёвыми брелоками.",
+      "resourceId": "setting-101",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u101-next-meaning-check",
+          "label": "Далее",
+          "target": "u101-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u101-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-101",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u101-decision-0",
+          "label": "Quiero dejarlo bien sujeto.",
+          "target": "u101-answer-0",
+          "setFlags": {
+            "es.a2.choice-101": true
+          },
+          "journalEntry": "Брелок останется на сумке в финальном разговоре."
+        },
+        {
+          "id": "u101-decision-1",
+          "label": "Te lo devuelvo ahora.",
+          "target": "u101-answer-1",
+          "setFlags": {
+            "es.a2.choice-101": false
+          },
+          "journalEntry": "Никита не удерживает чужой талисман как оплату за помощь."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u101-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gracias.",
+      "resourceId": "setting-101",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u101-next-answer-0",
+          "label": "Далее",
+          "target": "u101-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-9408aa00c510e357cb04c6f2"
+    },
+    {
+      "id": "u101-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Брелок останется на сумке в финальном разговоре.",
+      "resourceId": "setting-101",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u101-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u101-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto.",
+      "resourceId": "setting-101",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u101-next-answer-1",
+          "label": "Далее",
+          "target": "u101-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-74245a7df681f38aeed6838d"
+    },
+    {
+      "id": "u101-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Никита не удерживает чужой талисман как оплату за помощь.",
+      "resourceId": "setting-101",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u101-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u101-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Me pasas el llavero? Quiero verlo de cerca.",
+      "speakerId": "nikita",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита протягивает руку.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u101-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Claro, aquí lo tienes. Es solo un adorno, pero me gusta.",
+      "speakerId": "mateo",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео снимает брелок с сумки.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u101-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Es una barquita de plástico. ¿La compraste en algún sitio especial?",
+      "speakerId": "nikita",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита вертит брелок в пальцах.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u101-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, en una tienda de recuerdos. Es la más barata de todas, pero para mí es como una medalla.",
+      "speakerId": "mateo",
+      "resourceId": "setting-101",
+      "marks": [
+        {
+          "text": "medalla",
+          "note": "es.a2.v26.10"
+        }
+      ],
+      "introduces": [
+        "es.a2.v26.10"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео улыбается.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u101-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Otra barquita? Ya tienes varias, ¿no?",
+      "speakerId": "ines",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес подходит ближе.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u101-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, colecciono barquitas. Mientras no pueda comprar una de verdad, estas me recuerdan mi sueño.",
+      "speakerId": "mateo",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео пожимает плечами.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u101-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y por qué no compras una? Podrías ahorrar.",
+      "speakerId": "nikita",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита возвращает брелок.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u101-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio.",
+      "speakerId": "mateo",
+      "resourceId": "setting-101",
+      "marks": [
+        {
+          "text": "carrera",
+          "note": "es.a2.v26.11"
+        },
+        {
+          "text": "estadio",
+          "note": "es.a2.v26.12"
+        },
+        {
+          "text": "senderismo",
+          "note": "es.a2.v26.15"
+        },
+        {
+          "text": "esquí",
+          "note": "es.a2.v26.16"
+        },
+        {
+          "text": "ganar",
+          "note": "es.a2.v26.18"
+        }
+      ],
+      "introduces": [
+        "es.a2.v26.11",
+        "es.a2.v26.12",
+        "es.a2.v26.15",
+        "es.a2.v26.16",
+        "es.a2.v26.18"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео мечтательно смотрит вдаль.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u101-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Corres? No lo sabía.",
+      "speakerId": "ines",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес удивлённо поднимает бровь.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u101-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, entreno en la pista del barrio. Es un buen ejercicio físico.",
+      "speakerId": "mateo",
+      "resourceId": "setting-101",
+      "marks": [
+        {
+          "text": "pista",
+          "note": "es.a2.v26.13"
+        },
+        {
+          "text": "ejercicio físico",
+          "note": "es.a2.v26.14"
+        },
+        {
+          "text": "entreno",
+          "note": "es.a2.v26.17"
+        }
+      ],
+      "introduces": [
+        "es.a2.v26.13",
+        "es.a2.v26.14",
+        "es.a2.v26.17"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео делает жест, будто бежит.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u101-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Míralo, un atleta. ¿Y qué hay de la medalla? ¿La ganaste en alguna competición?",
+      "speakerId": "nikita",
+      "resourceId": "setting-101",
+      "marks": [
+        {
+          "text": "medalla",
+          "note": "es.a2.v26.10"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита усмехается.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u101-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, la medalla es solo una forma de hablar. Pero me gustaría ganar una de verdad.",
+      "speakerId": "mateo",
+      "resourceId": "setting-101",
+      "marks": [
+        {
+          "text": "medalla",
+          "note": "es.a2.v26.10"
+        },
+        {
+          "text": "ganar",
+          "note": "es.a2.v26.18"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео смеётся.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u101-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bueno, al menos tienes una colección original. ¿Puedo verla?",
+      "speakerId": "ines",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес с интересом смотрит на брелок.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u101-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Claro, pero ahora tengo que revisar la lista. ¿Me ayudas con el anillo?",
+      "speakerId": "mateo",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео кивает на сумку.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u101-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Estoy arreglándolo. Puedes ponerlo aquí.",
+      "speakerId": "nikita",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u101-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита указывает на стол.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, en una tienda de recuerdos. Es la más barata de todas, pero para mí es como una ____.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.10"
+      ],
+      "support": {
+        "model": "No, en una tienda de recuerdos. Es la más barata de todas, pero para mí es como una medalla.",
+        "translation": "Нет, в сувенирном магазине. Она самая дешёвая из всех, но для меня как медаль.",
+        "explanation": "медаль"
+      },
+      "id": "practice-101-es-a2-v26-10-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v26.10",
+        "correct": "option-0",
+        "feedback": "медаль",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "estadio",
+          "target": "practice-101-es-a2-v26-10-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-10-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-11-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, en una tienda de recuerdos. Es la más barata de todas, pero para mí es como una ____.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.10"
+      ],
+      "support": {
+        "model": "No, en una tienda de recuerdos. Es la más barata de todas, pero para mí es como una medalla.",
+        "translation": "Нет, в сувенирном магазине. Она самая дешёвая из всех, но для меня как медаль.",
+        "explanation": "медаль"
+      },
+      "id": "practice-101-es-a2-v26-10-recall",
+      "caption": "Восстановите выражение: «медаль»",
+      "exercise": {
+        "skill": "es.a2.v26.10",
+        "correct": "option-0",
+        "feedback": "медаль",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v26.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "estadio",
+          "target": "practice-101-es-a2-v26-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una ____ en el estadio.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.11"
+      ],
+      "support": {
+        "model": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio.",
+        "translation": "Когда-нибудь. Но сейчас у меня другие расходы. К тому же я люблю спорт: пеший туризм, лыжи... и однажды хочу выиграть забег на стадионе.",
+        "explanation": "забег; гонка"
+      },
+      "id": "practice-101-es-a2-v26-11-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v26.11",
+        "correct": "option-0",
+        "feedback": "забег; гонка",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "estadio",
+          "target": "practice-101-es-a2-v26-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-12-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una ____ en el estadio.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.11"
+      ],
+      "support": {
+        "model": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio.",
+        "translation": "Когда-нибудь. Но сейчас у меня другие расходы. К тому же я люблю спорт: пеший туризм, лыжи... и однажды хочу выиграть забег на стадионе.",
+        "explanation": "забег; гонка"
+      },
+      "id": "practice-101-es-a2-v26-11-recall",
+      "caption": "Восстановите выражение: «забег; гонка»",
+      "exercise": {
+        "skill": "es.a2.v26.11",
+        "correct": "option-0",
+        "feedback": "забег; гонка",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v26.11"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "estadio",
+          "target": "practice-101-es-a2-v26-11-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el ____.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.12"
+      ],
+      "support": {
+        "model": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio.",
+        "translation": "Когда-нибудь. Но сейчас у меня другие расходы. К тому же я люблю спорт: пеший туризм, лыжи... и однажды хочу выиграть забег на стадионе.",
+        "explanation": "стадион"
+      },
+      "id": "practice-101-es-a2-v26-12-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v26.12",
+        "correct": "option-0",
+        "feedback": "стадион",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "estadio",
+          "target": "practice-101-es-a2-v26-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el ____.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.12"
+      ],
+      "support": {
+        "model": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio.",
+        "translation": "Когда-нибудь. Но сейчас у меня другие расходы. К тому же я люблю спорт: пеший туризм, лыжи... и однажды хочу выиграть забег на стадионе.",
+        "explanation": "стадион"
+      },
+      "id": "practice-101-es-a2-v26-12-recall",
+      "caption": "Восстановите выражение: «стадион»",
+      "exercise": {
+        "skill": "es.a2.v26.12",
+        "correct": "option-0",
+        "feedback": "стадион",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v26.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "estadio",
+          "target": "practice-101-es-a2-v26-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el ____, el esquí... y algún día quiero ganar una carrera en el estadio.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.15"
+      ],
+      "support": {
+        "model": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio.",
+        "translation": "Когда-нибудь. Но сейчас у меня другие расходы. К тому же я люблю спорт: пеший туризм, лыжи... и однажды хочу выиграть забег на стадионе.",
+        "explanation": "пеший туризм"
+      },
+      "id": "practice-101-es-a2-v26-15-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v26.15",
+        "correct": "option-0",
+        "feedback": "пеший туризм",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "senderismo",
+          "target": "practice-101-es-a2-v26-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el ____, el esquí... y algún día quiero ganar una carrera en el estadio.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.15"
+      ],
+      "support": {
+        "model": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio.",
+        "translation": "Когда-нибудь. Но сейчас у меня другие расходы. К тому же я люблю спорт: пеший туризм, лыжи... и однажды хочу выиграть забег на стадионе.",
+        "explanation": "пеший туризм"
+      },
+      "id": "practice-101-es-a2-v26-15-recall",
+      "caption": "Восстановите выражение: «пеший туризм»",
+      "exercise": {
+        "skill": "es.a2.v26.15",
+        "correct": "option-0",
+        "feedback": "пеший туризм",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v26.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "senderismo",
+          "target": "practice-101-es-a2-v26-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el ____... y algún día quiero ganar una carrera en el estadio.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.16"
+      ],
+      "support": {
+        "model": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio.",
+        "translation": "Когда-нибудь. Но сейчас у меня другие расходы. К тому же я люблю спорт: пеший туризм, лыжи... и однажды хочу выиграть забег на стадионе.",
+        "explanation": "лыжный спорт"
+      },
+      "id": "practice-101-es-a2-v26-16-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v26.16",
+        "correct": "option-0",
+        "feedback": "лыжный спорт",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "esquí",
+          "target": "practice-101-es-a2-v26-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el ____... y algún día quiero ganar una carrera en el estadio.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.16"
+      ],
+      "support": {
+        "model": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio.",
+        "translation": "Когда-нибудь. Но сейчас у меня другие расходы. К тому же я люблю спорт: пеший туризм, лыжи... и однажды хочу выиграть забег на стадионе.",
+        "explanation": "лыжный спорт"
+      },
+      "id": "practice-101-es-a2-v26-16-recall",
+      "caption": "Восстановите выражение: «лыжный спорт»",
+      "exercise": {
+        "skill": "es.a2.v26.16",
+        "correct": "option-0",
+        "feedback": "лыжный спорт",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v26.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "esquí",
+          "target": "practice-101-es-a2-v26-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ____ una carrera en el estadio.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.18"
+      ],
+      "support": {
+        "model": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio.",
+        "translation": "Когда-нибудь. Но сейчас у меня другие расходы. К тому же я люблю спорт: пеший туризм, лыжи... и однажды хочу выиграть забег на стадионе.",
+        "explanation": "выигрывать"
+      },
+      "id": "practice-101-es-a2-v26-18-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v26.18",
+        "correct": "option-0",
+        "feedback": "выигрывать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "ganar",
+          "target": "practice-101-es-a2-v26-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-18-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ____ una carrera en el estadio.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.18"
+      ],
+      "support": {
+        "model": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio.",
+        "translation": "Когда-нибудь. Но сейчас у меня другие расходы. К тому же я люблю спорт: пеший туризм, лыжи... и однажды хочу выиграть забег на стадионе.",
+        "explanation": "выигрывать"
+      },
+      "id": "practice-101-es-a2-v26-18-recall",
+      "caption": "Восстановите выражение: «выигрывать»",
+      "exercise": {
+        "skill": "es.a2.v26.18",
+        "correct": "option-0",
+        "feedback": "выигрывать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v26.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "ganar",
+          "target": "practice-101-es-a2-v26-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, entreno en la ____ del barrio. Es un buen ejercicio físico.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.13"
+      ],
+      "support": {
+        "model": "Sí, entreno en la pista del barrio. Es un buen ejercicio físico.",
+        "translation": "Да, тренируюсь на дорожке в районе. Это хорошая физическая нагрузка.",
+        "explanation": "спортивная площадка; дорожка"
+      },
+      "id": "practice-101-es-a2-v26-13-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v26.13",
+        "correct": "option-0",
+        "feedback": "спортивная площадка; дорожка",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "pista",
+          "target": "practice-101-es-a2-v26-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-13-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, entreno en la ____ del barrio. Es un buen ejercicio físico.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.13"
+      ],
+      "support": {
+        "model": "Sí, entreno en la pista del barrio. Es un buen ejercicio físico.",
+        "translation": "Да, тренируюсь на дорожке в районе. Это хорошая физическая нагрузка.",
+        "explanation": "спортивная площадка; дорожка"
+      },
+      "id": "practice-101-es-a2-v26-13-recall",
+      "caption": "Восстановите выражение: «спортивная площадка; дорожка»",
+      "exercise": {
+        "skill": "es.a2.v26.13",
+        "correct": "option-0",
+        "feedback": "спортивная площадка; дорожка",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v26.13"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "pista",
+          "target": "practice-101-es-a2-v26-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, entreno en la pista del barrio. Es un buen ____.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.14"
+      ],
+      "support": {
+        "model": "Sí, entreno en la pista del barrio. Es un buen ejercicio físico.",
+        "translation": "Да, тренируюсь на дорожке в районе. Это хорошая физическая нагрузка.",
+        "explanation": "физическое упражнение"
+      },
+      "id": "practice-101-es-a2-v26-14-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v26.14",
+        "correct": "option-0",
+        "feedback": "физическое упражнение",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "ejercicio físico",
+          "target": "practice-101-es-a2-v26-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-14-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, entreno en la pista del barrio. Es un buen ____.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.14"
+      ],
+      "support": {
+        "model": "Sí, entreno en la pista del barrio. Es un buen ejercicio físico.",
+        "translation": "Да, тренируюсь на дорожке в районе. Это хорошая физическая нагрузка.",
+        "explanation": "физическое упражнение"
+      },
+      "id": "practice-101-es-a2-v26-14-recall",
+      "caption": "Восстановите выражение: «физическое упражнение»",
+      "exercise": {
+        "skill": "es.a2.v26.14",
+        "correct": "option-0",
+        "feedback": "физическое упражнение",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v26.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "ejercicio físico",
+          "target": "practice-101-es-a2-v26-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-14-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, ____ en la pista del barrio. Es un buen ejercicio físico.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.17"
+      ],
+      "support": {
+        "model": "Sí, entreno en la pista del barrio. Es un buen ejercicio físico.",
+        "translation": "Да, тренируюсь на дорожке в районе. Это хорошая физическая нагрузка.",
+        "explanation": "тренироваться; тренировать"
+      },
+      "id": "practice-101-es-a2-v26-17-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v26.17",
+        "correct": "option-0",
+        "feedback": "тренироваться; тренировать",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "entreno",
+          "target": "practice-101-es-a2-g16-q2349070b-example",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, ____ en la pista del barrio. Es un buen ejercicio físico.",
+      "resourceId": "setting-101",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v26.17"
+      ],
+      "support": {
+        "model": "Sí, entreno en la pista del barrio. Es un buen ejercicio físico.",
+        "translation": "Да, тренируюсь на дорожке в районе. Это хорошая физическая нагрузка.",
+        "explanation": "тренироваться; тренировать"
+      },
+      "id": "practice-101-es-a2-v26-17-recall",
+      "caption": "Восстановите выражение: «тренироваться; тренировать»",
+      "exercise": {
+        "skill": "es.a2.v26.17",
+        "correct": "option-0",
+        "feedback": "тренироваться; тренировать",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v26.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "carrera",
+          "target": "practice-101-es-a2-v26-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "entreno",
+          "target": "practice-101-es-a2-g16-q2349070b-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "medalla",
+          "target": "practice-101-es-a2-v26-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "practice-101-es-a2-g16-q2349070b-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Quiero verlo.",
+      "caption": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение.",
+      "resourceId": "setting-101",
+      "marks": [
+        {
+          "text": "Quiero verlo.",
+          "note": "es.a2.g16"
+        }
+      ],
+      "introduces": [
+        "es.a2.g16-q2349070b",
+        "es.a2.g16"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-101-es-a2-v26-10-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Утвердительная команда «посмотри на это»",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g16-q2349070b"
+      ],
+      "support": {
+        "model": "Quiero verlo.",
+        "translation": "Я хочу его увидеть.",
+        "explanation": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение."
+      },
+      "id": "practice-101-es-a2-g16-q2349070b-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g16-q2349070b",
+        "correct": "option-2",
+        "feedback": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g16-q2349070b"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "mira lo",
+          "target": "practice-101-es-a2-g16-q2349070b-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "míralo",
+          "target": "u101-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "lo mira",
+          "target": "practice-101-es-a2-g16-q2349070b-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Матео письменное подтверждение, что он коллекционирует брелоки-лодочки и однажды хочет выиграть забег на стадионе.",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-101",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g16",
+        "kind": "grammar",
+        "title": "Местоимения при imperativo, infinitivo и gerundio",
+        "meaning": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение.",
+        "example": "Quiero verlo."
+      },
+      {
+        "key": "es.a2.v26.10",
+        "kind": "word",
+        "title": "la medalla",
+        "meaning": "медаль",
+        "example": "No, en una tienda de recuerdos. Es la más barata de todas, pero para mí es como una medalla."
+      },
+      {
+        "key": "es.a2.v26.11",
+        "kind": "word",
+        "title": "la carrera",
+        "meaning": "забег; гонка",
+        "example": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio."
+      },
+      {
+        "key": "es.a2.v26.12",
+        "kind": "word",
+        "title": "el estadio",
+        "meaning": "стадион",
+        "example": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio."
+      },
+      {
+        "key": "es.a2.v26.13",
+        "kind": "word",
+        "title": "la pista",
+        "meaning": "спортивная площадка; дорожка",
+        "example": "Sí, entreno en la pista del barrio. Es un buen ejercicio físico."
+      },
+      {
+        "key": "es.a2.v26.14",
+        "kind": "word",
+        "title": "el ejercicio físico",
+        "meaning": "физическое упражнение",
+        "example": "Sí, entreno en la pista del barrio. Es un buen ejercicio físico."
+      },
+      {
+        "key": "es.a2.v26.15",
+        "kind": "word",
+        "title": "el senderismo",
+        "meaning": "пеший туризм",
+        "example": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio."
+      },
+      {
+        "key": "es.a2.v26.16",
+        "kind": "word",
+        "title": "el esquí",
+        "meaning": "лыжный спорт",
+        "example": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio."
+      },
+      {
+        "key": "es.a2.v26.17",
+        "kind": "word",
+        "title": "entrenar",
+        "meaning": "тренироваться; тренировать",
+        "example": "Sí, entreno en la pista del barrio. Es un buen ejercicio físico."
+      },
+      {
+        "key": "es.a2.v26.18",
+        "kind": "word",
+        "title": "ganar",
+        "meaning": "выигрывать",
+        "example": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio."
+      },
+      {
+        "key": "es.a2.g16-q2349070b",
+        "kind": "grammar",
+        "title": "Местоимения при imperativo, infinitivo и gerundio",
+        "meaning": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение.",
+        "example": "Quiero verlo."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-101",
+    "openings": [
+      "Oye, ¿me escribes otra vez lo de las barquitas y la carrera? Quiero recordarlo bien.",
+      "Oye, ¿me escribes otra vez lo de las barquitas y la carrera? Quiero recordarlo bien."
+    ],
+    "contact": "mateo",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Брелок с лодкой. Запись: Un llavero de plástico. Подтверждённый ответ: Мечта о собственной лодке, пока заменённой дешёвыми брелоками.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Матео письменное подтверждение, что он коллекционирует брелоки-лодочки и однажды хочет выиграть забег на стадионе.",
+    "reply": "Vale, ya está. ¿Lo tienes?",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-101",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v26.10",
+        "prompt": "No, en una tienda de recuerdos. Es la más barata de todas, pero para mí es como una ____.",
+        "answer": "medalla",
+        "wrong": [
+          "estadio",
+          "carrera"
+        ],
+        "feedback": "медаль",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v26.11",
+        "prompt": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una ____ en el estadio.",
+        "answer": "carrera",
+        "wrong": [
+          "medalla",
+          "estadio"
+        ],
+        "feedback": "забег; гонка",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v26.12",
+        "prompt": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el ____.",
+        "answer": "estadio",
+        "wrong": [
+          "medalla",
+          "carrera"
+        ],
+        "feedback": "стадион",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v26.15",
+        "prompt": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el ____, el esquí... y algún día quiero ganar una carrera en el estadio.",
+        "answer": "senderismo",
+        "wrong": [
+          "medalla",
+          "carrera"
+        ],
+        "feedback": "пеший туризм",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v26.16",
+        "prompt": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el ____... y algún día quiero ganar una carrera en el estadio.",
+        "answer": "esquí",
+        "wrong": [
+          "medalla",
+          "carrera"
+        ],
+        "feedback": "лыжный спорт",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v26.18",
+        "prompt": "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ____ una carrera en el estadio.",
+        "answer": "ganar",
+        "wrong": [
+          "medalla",
+          "carrera"
+        ],
+        "feedback": "выигрывать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v26.13",
+        "prompt": "Sí, entreno en la ____ del barrio. Es un buen ejercicio físico.",
+        "answer": "pista",
+        "wrong": [
+          "carrera",
+          "medalla"
+        ],
+        "feedback": "спортивная площадка; дорожка",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v26.14",
+        "prompt": "Sí, entreno en la pista del barrio. Es un buen ____.",
+        "answer": "ejercicio físico",
+        "wrong": [
+          "carrera",
+          "medalla"
+        ],
+        "feedback": "физическое упражнение",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v26.17",
+        "prompt": "Sí, ____ en la pista del barrio. Es un buen ejercicio físico.",
+        "answer": "entreno",
+        "wrong": [
+          "carrera",
+          "medalla"
+        ],
+        "feedback": "тренироваться; тренировать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g16-q2349070b",
+        "prompt": "Утвердительная команда «посмотри на это»\n____",
+        "answer": "míralo",
+        "wrong": [
+          "mira lo",
+          "lo mira"
+        ],
+        "feedback": "В утвердительной команде местоимение присоединяется: míralo, dame. При инфинитиве: quiero verlo / lo quiero ver; при gerundio: estoy leyéndolo / lo estoy leyendo. Личная форма сама не принимает местоимение на конец. Акцент сохраняет исходное ударение.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 78 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g16",
+        "title": "Местоимения при imperativo, infinitivo и gerundio",
+        "overview": "В испанском местоимение-дополнение может стоять после глагола (присоединённое) или перед ним (отделённое). Выбор зависит от формы глагола: утвердительный imperativo, инфинитив и герундий допускают присоединение; личная форма глагола в настоящем или прошедшем требует отдельного местоимения перед глаголом.",
+        "sections": [
+          {
+            "title": "Три позиции местоимения",
+            "paragraphs": [
+              "При утвердительном imperativo местоимение присоединяется к глаголу: míralo, dame, ábrela. При инфинитиве возможны оба варианта: quiero verlo и lo quiero ver. При герундии тоже оба: estoy leyéndolo и lo estoy leyendo.",
+              "При обычной личной форме (настоящее, прошедшее) местоимение стоит отдельно перед глаголом: Lo veo, Lo vi. Нельзя сказать veolo или víolo.",
+              "Присоединение меняет ударение, поэтому часто появляется графический акцент: mira → míralo, leyendo → leyéndolo, dar → dámelo."
+            ],
+            "examples": [
+              {
+                "en": "Míralo, está en la mesa.",
+                "ru": "Посмотри на него, он на столе.",
+                "explanation": "Утвердительный imperativo: местоимение присоединено, появился акцент."
+              },
+              {
+                "en": "Quiero verlo esta tarde.",
+                "ru": "Я хочу посмотреть его сегодня вечером.",
+                "explanation": "Инфинитив + присоединённое местоимение."
+              },
+              {
+                "en": "Lo quiero ver esta tarde.",
+                "ru": "Я хочу посмотреть его сегодня вечером.",
+                "explanation": "Тот же смысл, но местоимение перед личной формой quiero."
+              },
+              {
+                "en": "Estoy leyéndolo ahora.",
+                "ru": "Я сейчас его читаю.",
+                "explanation": "Герундий + присоединённое местоимение, акцент на leyéndolo."
+              },
+              {
+                "en": "Lo estoy leyendo ahora.",
+                "ru": "Я сейчас его читаю.",
+                "explanation": "Местоимение перед личной формой estoy."
+              },
+              {
+                "en": "Dámelo, por favor.",
+                "ru": "Дай мне это, пожалуйста.",
+                "explanation": "Два местоимения присоединяются к imperativo: da + me + lo."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Форма глагола",
+                "Позиция местоимения",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "imperativo утвердительный",
+                  "присоединено",
+                  "míralo"
+                ],
+                [
+                  "infinitivo",
+                  "присоединено или отдельно",
+                  "verlo / lo ver"
+                ],
+                [
+                  "gerundio",
+                  "присоединено или отдельно",
+                  "leyéndolo / lo leyendo"
+                ],
+                [
+                  "личная форма (presente, pasado)",
+                  "только отдельно",
+                  "lo veo, lo vi"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Акцент и порядок местоимений",
+            "paragraphs": [
+              "При присоединении одного местоимения ударение может сместиться, и тогда ставится графический акцент: mira → míralo, abre → ábrela, leyendo → leyéndolo. Если ударение не меняется, акцент не нужен: da → dame, pon → ponlo.",
+              "При двух местоимениях порядок фиксирован: сначала косвенное (me, te, le, nos, os, les), затем прямое (lo, la, los, las). В присоединённой форме: dámelo, tráemela.",
+              "В Испании к группе обращаются через vosotros: sentaos, miraos. В Латинской Америке — через ustedes: siéntense, mírense."
+            ],
+            "examples": [
+              {
+                "en": "Ábrela despacio.",
+                "ru": "Открой её медленно.",
+                "explanation": "Abre + la = ábrela; акцент сохраняет ударение."
+              },
+              {
+                "en": "Ponlo en la mesa.",
+                "ru": "Положи это на стол.",
+                "explanation": "Pon + lo = ponlo; ударение не меняется, акцент не нужен."
+              },
+              {
+                "en": "Tráemela mañana.",
+                "ru": "Принеси мне её завтра.",
+                "explanation": "Два местоимения: me + la присоединяются к trae."
+              },
+              {
+                "en": "Siéntense, por favor.",
+                "ru": "Садитесь, пожалуйста.",
+                "explanation": "Ustedes + возвратное se: siéntense (Латинская Америка / вежливо)."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Глагол",
+                "+ местоимение",
+                "Результат"
+              ],
+              "rows": [
+                [
+                  "mira",
+                  "lo",
+                  "míralo"
+                ],
+                [
+                  "da",
+                  "me",
+                  "dame"
+                ],
+                [
+                  "abre",
+                  "la",
+                  "ábrela"
+                ],
+                [
+                  "leyendo",
+                  "lo",
+                  "leyéndolo"
+                ],
+                [
+                  "da",
+                  "me + lo",
+                  "dámelo"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Ограничения и контексты",
+            "paragraphs": [
+              "Личная форма глагола сама не принимает местоимение на конец. Нельзя сказать veolo, quierolo, estoylo. Только lo veo, lo quiero, lo estoy.",
+              "При отрицательном imperativo местоимение стоит отдельно перед глаголом: no lo mires. На A2 отрицательный imperativo заменяется вежливой просьбой, но если он встречается, местоимение идёт перед глаголом.",
+              "В разговорной речи Испании при инфинитиве и герундии чаще выбирают присоединённую форму (verlo, leyéndolo), в Латинской Америке — отделённую (lo ver, lo leyendo). Оба варианта нормативны."
+            ],
+            "examples": [
+              {
+                "en": "No lo mires así.",
+                "ru": "Не смотри на него так.",
+                "explanation": "Отрицательный imperativo: местоимение перед глаголом."
+              },
+              {
+                "en": "Quiero comprarlo mañana.",
+                "ru": "Я хочу купить это завтра.",
+                "explanation": "Присоединённая форма при инфинитиве."
+              },
+              {
+                "en": "Lo quiero comprar mañana.",
+                "ru": "Я хочу купить это завтра.",
+                "explanation": "Отделённая форма при инфинитиве; оба варианта верны."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Ошибка",
+                "Правильно",
+                "Почему"
+              ],
+              "rows": [
+                [
+                  "Veolo.",
+                  "Lo veo.",
+                  "Личная форма не принимает местоимение на конец."
+                ],
+                [
+                  "Quierolo.",
+                  "Lo quiero.",
+                  "То же правило для presente."
+                ],
+                [
+                  "Mira lo.",
+                  "Míralo.",
+                  "В утвердительном imperativo местоимение присоединяется."
+                ]
+              ]
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Veolo.",
+            "right": "Lo veo.",
+            "explanation": "При личной форме глагола местоимение стоит отдельно перед глаголом."
+          },
+          {
+            "wrong": "Mira lo.",
+            "right": "Míralo.",
+            "explanation": "В утвердительном imperativo местоимение присоединяется к глаголу и появляется акцент."
+          },
+          {
+            "wrong": "Dalo me.",
+            "right": "Dámelo.",
+            "explanation": "Порядок местоимений фиксирован: сначала косвенное me, затем прямое lo; в imperativo они присоединяются."
+          }
+        ],
+        "recap": [
+          "Утвердительный imperativo: местоимение присоединяется (míralo, dame, ábrela).",
+          "Инфинитив и герундий: присоединённая или отделённая форма (verlo / lo ver; leyéndolo / lo leyendo).",
+          "Личная форма presente/pasado: только отдельное местоимение перед глаголом (lo veo).",
+          "Присоединение может менять ударение — ставится графический акцент.",
+          "При двух местоимениях порядок: косвенное + прямое (dámelo)."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Oye, ¿me escribes otra vez lo de las barquitas y la carrera? Quiero recordarlo bien.",
+        "translation": "Слушай, напишешь ещё раз про лодочки и забег? Хочу запомнить точно."
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-078-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Матео письменное подтверждение, что он коллекционирует брелоки-лодочки и однажды хочет выиграть забег на стадионе.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Claro. Colecciono barquitas y quiero ganar una carrera en el estadio.",
+              "translation": "Конечно. Коллекционирую лодочки и хочу выиграть забег на стадионе.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Vale, ya está. ¿Lo tienes?",
+                  "translation": "Хорошо, готово. У тебя есть?"
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Sí, para que no se me olvide: barquitas y una carrera en el estadio.",
+              "translation": "Да, чтобы не забыть: лодочки и забег на стадионе.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto, gracias.",
+                  "translation": "Отлично, спасибо."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, hasta luego.",
+              "translation": "Спасибо, до встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, hasta luego.",
+                  "translation": "Спасибо, до встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Слушай, напишешь ещё раз про лодочки и забег? Хочу запомнить точно.",
+        "Слушай, напишешь ещё раз про лодочки и забег? Хочу запомнить точно."
+      ],
+      "replies": [
+        {
+          "text": "Claro. Colecciono barquitas y quiero ganar una carrera en el estadio.",
+          "translation": "Конечно. Коллекционирую лодочки и хочу выиграть забег на стадионе."
+        },
+        {
+          "text": "Sí, para que no se me olvide: barquitas y una carrera en el estadio.",
+          "translation": "Да, чтобы не забыть: лодочки и забег на стадионе."
+        }
+      ],
+      "patterns": [
+        "Claro. Colecciono barquitas y quiero ganar una carrera en el estadio.",
+        "Sí, para que no se me olvide: barquitas y una carrera en el estadio.",
+        "¿Me pasas el llavero? Quiero verlo de cerca.",
+        "Claro, aquí lo tienes. Es solo un adorno, pero me gusta.",
+        "Es una barquita de plástico. ¿La compraste en algún sitio especial?",
+        "No, en una tienda de recuerdos. Es la más barata de todas, pero para mí es como una medalla.",
+        "¿Otra barquita? Ya tienes varias, ¿no?",
+        "Sí, colecciono barquitas. Mientras no pueda comprar una de verdad, estas me recuerdan mi sueño.",
+        "¿Y por qué no compras una? Podrías ahorrar.",
+        "Algún día. Pero ahora tengo otros gastos. Además, me gusta el deporte: el senderismo, el esquí... y algún día quiero ganar una carrera en el estadio.",
+        "¿Corres? No lo sabía.",
+        "Sí, entreno en la pista del barrio. Es un buen ejercicio físico.",
+        "Míralo, un atleta. ¿Y qué hay de la medalla? ¿La ganaste en alguna competición?",
+        "No, la medalla es solo una forma de hablar. Pero me gustaría ganar una de verdad.",
+        "Bueno, al menos tienes una colección original. ¿Puedo verla?",
+        "Claro, pero ahora tengo que revisar la lista. ¿Me ayudas con el anillo?",
+        "Estoy arreglándolo. Puedes ponerlo aquí."
+      ]
+    }
+  }
+}

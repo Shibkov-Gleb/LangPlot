@@ -1,0 +1,927 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.a1.es-a1-010",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "A1",
+    "title": "Имя по частям",
+    "status": "draft",
+    "description": "Золотой груз · урок 10"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "pilar",
+      "name": "Пилар",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "seville",
+      "path": "assets/spanish/seville.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-f1ed66da974dc3739ce272c7",
+      "path": "assets/voices/es-a1/f1ed66da974dc3739ce272c7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-545762c1b2feae291107033a",
+      "path": "assets/voices/es-a1/545762c1b2feae291107033a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a808a8fbfe5e89a62eeda049",
+      "path": "assets/voices/es-a1/a808a8fbfe5e89a62eeda049.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c6fb1aebb6fce451a1e5d480",
+      "path": "assets/voices/es-a1/c6fb1aebb6fce451a1e5d480.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-433fac63c5ac87db9102cca6",
+      "path": "assets/voices/es-a1/433fac63c5ac87db9102cca6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-64d74a53c12037fc0fe922ff",
+      "path": "assets/voices/es-a1/64d74a53c12037fc0fe922ff.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-bcdd776b177f8b7b220a047e",
+      "path": "assets/voices/es-a1/bcdd776b177f8b7b220a047e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-0a8c246ae95b347123abf78c",
+      "path": "assets/voices/es-a1/0a8c246ae95b347123abf78c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ef61c139c60e00d93acffa2a",
+      "path": "assets/voices/es-a1/ef61c139c60e00d93acffa2a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a47efb238d6d0e6584dc1a26",
+      "path": "assets/voices/es-a1/a47efb238d6d0e6584dc1a26.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-564d31de06615b2b782110cf",
+      "path": "assets/voices/es-a1/564d31de06615b2b782110cf.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-288c6b005f684b104c26b28b",
+      "path": "assets/voices/es-a1/288c6b005f684b104c26b28b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f16a2a4a9abc20c496014707",
+      "path": "assets/voices/es-a1/f16a2a4a9abc20c496014707.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a1.g31",
+      "description": "Пять гласных a/e/i/o/u произносятся отчётливо; h не звучит, ñ — отдельный звук. В начале слова r обычно сильное, между гласными различайте r и rr. Без акцента слова на гласную, n, s обычно имеют ударение на предпоследнем слоге, остальные — на последнем; акцент меняет или уточняет правило. ¿? и ¡! ставятся с двух сторон. Seseo допустимо; vosotros пока достаточно узнавать."
+    },
+    {
+      "id": "es.a1.v02.18",
+      "description": "бланк; анкета"
+    },
+    {
+      "id": "es.a1.v02.19",
+      "description": "подпись"
+    },
+    {
+      "id": "es.a1.v02.20",
+      "description": "женатый; замужняя"
+    },
+    {
+      "id": "es.a1.v02.21",
+      "description": "не состоящий в браке"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "На карточке гостя фамилия Никиты записана с лишней буквой. Он не соглашается из вежливости. Пилар оставляет ручку у него: правильное имя важнее гладкого разговора.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-9",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a1.choice-9",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-9",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a1.choice-9",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «¿Es su dirección?».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «¿Este es Denis?».",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Orlov.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-f1ed66da974dc3739ce272c7"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Orloff?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-545762c1b2feae291107033a"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No. Orlov.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-a808a8fbfe5e89a62eeda049"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Orlov. Sí.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-c6fb1aebb6fce451a1e5d480"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Orlov",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-433fac63c5ac87db9102cca6",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el formulario",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "el formulario",
+          "note": "es.a1.v02.18"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-64d74a53c12037fc0fe922ff",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «бланк; анкета»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "el nombre",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "el apellido",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "el formulario",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v02.18"
+      ],
+      "exercise": {
+        "skill": "es.a1.v02.18",
+        "correct": "word-task-0-correct",
+        "feedback": "el formulario — бланк; анкета. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la firma",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "la firma",
+          "note": "es.a1.v02.19"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-bcdd776b177f8b7b220a047e",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «подпись»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "el nombre",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "el apellido",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "la firma",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v02.19"
+      ],
+      "exercise": {
+        "skill": "es.a1.v02.19",
+        "correct": "word-task-1-correct",
+        "feedback": "la firma — подпись. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "casado/a",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "casado/a",
+          "note": "es.a1.v02.20"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-0a8c246ae95b347123abf78c",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «женатый; замужняя»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "el nombre",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "el apellido",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "casado/a",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v02.20"
+      ],
+      "exercise": {
+        "skill": "es.a1.v02.20",
+        "correct": "word-task-2-correct",
+        "feedback": "casado/a — женатый; замужняя. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "soltero/a",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "soltero/a",
+          "note": "es.a1.v02.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-ef61c139c60e00d93acffa2a",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «не состоящий в браке»\n____",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "el nombre",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "el apellido",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "soltero/a",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.a1.v02.21"
+      ],
+      "exercise": {
+        "skill": "es.a1.v02.21",
+        "correct": "word-task-3-correct",
+        "feedback": "soltero/a — не состоящий в браке. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Где отмечено ударение в teléfono",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Где отмечено ударение в teléfono",
+          "note": "es.a1.g31"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-correct",
+          "label": "второй слог",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "последний слог?",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "первый слог",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.a1.g31"
+      ],
+      "exercise": {
+        "skill": "es.a1.g31",
+        "correct": "grammar-correct",
+        "feedback": "второй слог. Проговорите te-LÉ-fo-no. В hola начальная h не произносится. Русская запись звуков не заменяет аудио.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hola. Me llamo Nikita.",
+      "resourceId": "seville",
+      "marks": [
+        {
+          "text": "Hola. Me llamo Nikita.",
+          "note": "es.a1.g31"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-a47efb238d6d0e6584dc1a26",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Teléfono. Español. ¿Cómo estás?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-564d31de06615b2b782110cf",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Что здесь считается успешным результатом?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Правильно записанная фамилия, а не отсутствие пауз.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Orlov.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.a1.choice-10": true
+          },
+          "journalEntry": "Исправление внесено в карточку."
+        },
+        {
+          "id": "decision-1",
+          "label": "No. Orlov.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.a1.choice-10": false
+          },
+          "journalEntry": "Она сверяет каждую букву."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-288c6b005f684b104c26b28b"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Исправление внесено в карточку.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gracias.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "pilar",
+      "voiceId": "voice-f16a2a4a9abc20c496014707"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Она сверяет каждую букву.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "seville",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a1.g31",
+        "kind": "grammar",
+        "title": "Ударение, акценты, ¿? и ¡!",
+        "meaning": "Пять гласных a/e/i/o/u произносятся отчётливо; h не звучит, ñ — отдельный звук. В начале слова r обычно сильное, между гласными различайте r и rr. Без акцента слова на гласную, n, s обычно имеют ударение на предпоследнем слоге, остальные — на последнем; акцент меняет или уточняет правило. ¿? и ¡! ставятся с двух сторон. Seseo допустимо; vosotros пока достаточно узнавать.",
+        "example": "Hola. Me llamo Nikita."
+      },
+      {
+        "key": "es.a1.v02.18",
+        "kind": "word",
+        "title": "el formulario",
+        "meaning": "бланк; анкета"
+      },
+      {
+        "key": "es.a1.v02.19",
+        "kind": "word",
+        "title": "la firma",
+        "meaning": "подпись"
+      },
+      {
+        "key": "es.a1.v02.20",
+        "kind": "word",
+        "title": "casado/a",
+        "meaning": "женатый; замужняя"
+      },
+      {
+        "key": "es.a1.v02.21",
+        "kind": "word",
+        "title": "soltero/a",
+        "meaning": "не состоящий в браке"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a1.choice-10",
+    "openings": [
+      "¿Qué dice la nota?",
+      "¿Qué dice la nota?"
+    ],
+    "contact": "pilar",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Имя по частям. Запись: Orlov. Подтверждённый ответ: Правильно записанная фамилия, а не отсутствие пауз.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "Gracias. ¿Otra pregunta?",
+    "carryFlags": [
+      "es.a1.choice-1",
+      "es.a1.choice-2",
+      "es.a1.choice-3",
+      "es.a1.choice-4",
+      "es.a1.choice-5",
+      "es.a1.choice-6",
+      "es.a1.choice-7",
+      "es.a1.choice-8",
+      "es.a1.choice-9",
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.a1.first-full"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Севилья · Кадис",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 10 завершён"
+    }
+  }
+}

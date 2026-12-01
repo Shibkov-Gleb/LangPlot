@@ -1,4 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { LEGAL_VERSION } from '../../packages/shared/src/legal';
+
+const legalEdition = 'Редакция ' + LEGAL_VERSION.split('-')[0];
 
 test('условия, цена, контакты и возврат доступны покупателю без аккаунта', async ({
   page,
@@ -57,7 +60,7 @@ test('условия, цена, контакты и возврат доступ�
   ).toBeInViewport();
   await page.getByRole('link', { name: /Раздел оферты об отказе и возврате/ }).click();
   await expect(page).toHaveURL(/\/legal#terms-5$/);
-  await expect(page.locator('#terms')).toContainText('Редакция 1.9');
+  await expect(page.locator('#terms')).toContainText(legalEdition);
   await expect(page.locator('#terms')).toContainText(
     'Комиссии Robokassa, банков и иных платёжных посредников из суммы возврата не вычитаются',
   );
@@ -70,7 +73,7 @@ test('условия, цена, контакты и возврат доступ�
   for (const name of ['account', 'analytics', 'chat', 'marketing-data', 'advertising', 'support']) {
     const document = await page.request.get(`/legal/consent-${name}.html`);
     expect(document.status()).toBe(200);
-    expect(await document.text()).toContain('Редакция 1.9');
+    expect(await document.text()).toContain(legalEdition);
   }
 
   await page.goto('/subscription');

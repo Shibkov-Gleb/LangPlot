@@ -1,0 +1,2687 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-104",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Приглашение без торжества",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 104"
+  },
+  "entrySceneId": "u133-arrival",
+  "resources": [
+    {
+      "id": "setting-133",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-c9f05b249c643204ca2f0929",
+      "path": "assets/voices/es-a2-gemini/8ff23c2f8632690579d4d80a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-74411166d7c28fc752ccd6fd",
+      "path": "assets/voices/es-a2-gemini/f912ec0f901c718ca6f13c19.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-lucia",
+      "path": "assets/spanish-v2/portrait-lucia.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-05e0922923d54a0fb8b3d7a9",
+      "path": "assets/voices/es-a2-gemini/d7914a2706421e4323498397.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lucia",
+      "name": "Лусия",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g12",
+      "description": "Ir a + infinitivo и ближайший план"
+    },
+    {
+      "id": "es.a2.v35.01",
+      "description": "la celebración"
+    },
+    {
+      "id": "es.a2.v35.02",
+      "description": "la fiesta de cumpleaños"
+    },
+    {
+      "id": "es.a2.v35.03",
+      "description": "la fiesta nacional"
+    },
+    {
+      "id": "es.a2.v35.04",
+      "description": "el día festivo"
+    },
+    {
+      "id": "es.a2.v35.05",
+      "description": "el aniversario"
+    },
+    {
+      "id": "es.a2.v35.06",
+      "description": "la Nochebuena"
+    },
+    {
+      "id": "es.a2.v35.07",
+      "description": "la Nochevieja"
+    },
+    {
+      "id": "es.a2.v35.08",
+      "description": "los Reyes Magos"
+    },
+    {
+      "id": "es.a2.v35.09",
+      "description": "el carnaval"
+    },
+    {
+      "id": "es.a2.g12-q2cb976b0",
+      "description": "Ir a + infinitivo и ближайший план"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u133-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Лусия планировала вечер показа коллекции. Теперь она хочет отменить его молча. Никита предлагает сообщить гостям правду в объёме подтверждённых фактов, не превращая встречу в публичный суд.",
+      "resourceId": "setting-133",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u133-next-arrival",
+          "label": "Далее",
+          "target": "u133-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u133-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-133",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u133-memory-known-0",
+          "label": "Продолжить",
+          "target": "u133-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-132",
+            "equals": true
+          }
+        },
+        {
+          "id": "u133-memory-known-1",
+          "label": "Продолжить",
+          "target": "u133-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-132",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u133-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-133",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u133-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u133-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-132",
+            "equals": true
+          }
+        },
+        {
+          "id": "u133-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u133-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-132",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u133-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero confirmar los destinatarios.».",
+      "resourceId": "setting-133",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u133-next-memory-a",
+          "label": "Далее",
+          "target": "u133-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u133-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero comprobar los adjuntos.».",
+      "resourceId": "setting-133",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u133-next-memory-b",
+          "label": "Далее",
+          "target": "u133-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u133-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-133",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u133-next-memory-neutral",
+          "label": "Далее",
+          "target": "u133-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u133-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Presentación aplazada / Catálogo en revisión",
+      "resourceId": "setting-133",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u133-next-artifact",
+          "label": "Далее",
+          "target": "practice-133-es-a2-v35-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-c9f05b249c643204ca2f0929"
+    },
+    {
+      "id": "u133-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Молчаливого продолжения ложной истории и неподтверждённого публичного обвинения.",
+      "resourceId": "setting-133",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u133-next-meaning-check",
+          "label": "Далее",
+          "target": "u133-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u133-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-133",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u133-decision-0",
+          "label": "Vamos a explicar el cambio.",
+          "target": "u133-answer-0",
+          "setFlags": {
+            "es.a2.choice-133": true
+          },
+          "journalEntry": "Текст признаёт пересмотр каталога."
+        },
+        {
+          "id": "u133-decision-1",
+          "label": "Podemos aplazar la reunión.",
+          "target": "u133-answer-1",
+          "setFlags": {
+            "es.a2.choice-133": false
+          },
+          "journalEntry": "Перенос сопровождается объяснением причины."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u133-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Con hechos comprobados.",
+      "resourceId": "setting-133",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u133-next-answer-0",
+          "label": "Далее",
+          "target": "u133-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-74411166d7c28fc752ccd6fd"
+    },
+    {
+      "id": "u133-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст признаёт пересмотр каталога.",
+      "resourceId": "setting-133",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u133-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u133-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Voy a escribirles.",
+      "resourceId": "setting-133",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u133-next-answer-1",
+          "label": "Далее",
+          "target": "u133-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lucia",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-lucia",
+      "voiceId": "voice-05e0922923d54a0fb8b3d7a9"
+    },
+    {
+      "id": "u133-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Перенос сопровождается объяснением причины.",
+      "resourceId": "setting-133",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u133-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u133-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Voy a cancelar la invitación. No quiero que la gente venga a una celebración que ya no tiene sentido.",
+      "speakerId": "lucia",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "celebración",
+          "note": "es.a2.v35.01"
+        },
+        {
+          "text": "Voy a cancelar",
+          "note": "es.a2.g12"
+        }
+      ],
+      "introduces": [
+        "es.a2.v35.01",
+        "es.a2.g12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Лусия стоит у стола с приглашениями.",
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "u133-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entiendo. Pero podemos explicar el cambio sin dar detalles. No es necesario mencionar la fiesta de cumpleaños de mi sobrina ni nada parecido.",
+      "speakerId": "ines",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "fiesta de cumpleaños",
+          "note": "es.a2.v35.02"
+        }
+      ],
+      "introduces": [
+        "es.a2.v35.02"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес аккуратно поправляет приглашение на столе.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u133-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vamos a decir lo que sabemos. Ni más ni menos. La gente merece saber por qué se cancela.",
+      "speakerId": "nikita",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "Vamos a decir",
+          "note": "es.a2.g12"
+        }
+      ],
+      "introduces": [
+        "es.a2.g12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита проверяет большим пальцем уголок приглашения.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u133-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la fiesta nacional ni un día festivo para acusar a nadie.",
+      "speakerId": "lucia",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "fiesta nacional",
+          "note": "es.a2.v35.03"
+        },
+        {
+          "text": "día festivo",
+          "note": "es.a2.v35.04"
+        }
+      ],
+      "introduces": [
+        "es.a2.v35.03",
+        "es.a2.v35.04"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Лусия качает головой.",
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "u133-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "De acuerdo. Podemos decir que la presentación se aplaza por revisión del catálogo. Es un aniversario difícil, pero no hace falta dramatizar.",
+      "speakerId": "ines",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "aniversario",
+          "note": "es.a2.v35.05"
+        }
+      ],
+      "introduces": [
+        "es.a2.v35.05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес смотрит на каталог.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u133-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Y si preguntan por la Nochebuena o la Nochevieja, decimos que no tiene relación. No vamos a mezclar fechas.",
+      "speakerId": "nikita",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "Nochebuena",
+          "note": "es.a2.v35.06"
+        },
+        {
+          "text": "Nochevieja",
+          "note": "es.a2.v35.07"
+        },
+        {
+          "text": "vamos a mezclar",
+          "note": "es.a2.g12"
+        }
+      ],
+      "introduces": [
+        "es.a2.v35.06",
+        "es.a2.v35.07",
+        "es.a2.g12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита пожимает плечами.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u133-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mejor no hablar de los Reyes Magos ni del carnaval. No son excusas. Solo quiero cancelar sin mentir.",
+      "speakerId": "lucia",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "Reyes Magos",
+          "note": "es.a2.v35.08"
+        },
+        {
+          "text": "carnaval",
+          "note": "es.a2.v35.09"
+        }
+      ],
+      "introduces": [
+        "es.a2.v35.08",
+        "es.a2.v35.09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Лусия смотрит в окно.",
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "u133-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces vamos a preparar un mensaje breve. Sin inventar más, como dices. Y sin acusar a nadie.",
+      "speakerId": "ines",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "vamos a preparar",
+          "note": "es.a2.g12"
+        }
+      ],
+      "introduces": [
+        "es.a2.g12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес берёт ручку.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u133-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Voy a escribir: «La presentación se aplaza. Agradecemos su comprensión». ¿Te parece?",
+      "speakerId": "nikita",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "Voy a escribir",
+          "note": "es.a2.g12"
+        }
+      ],
+      "introduces": [
+        "es.a2.g12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита наклоняется над бумагой.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u133-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, pero no quiero que suene a celebración cancelada por motivos personales. Solo di que revisamos el catálogo.",
+      "speakerId": "lucia",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "celebración",
+          "note": "es.a2.v35.01"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Лусия говорит тихо.",
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "u133-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Podemos añadir que la colección sigue en revisión. Así la gente entiende que no es una fiesta de cumpleaños ni una fecha especial.",
+      "speakerId": "ines",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "fiesta de cumpleaños",
+          "note": "es.a2.v35.02"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес делает пометку.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u133-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vale. Vamos a enviarlo esta tarde. Sin mencionar la fiesta nacional ni el día festivo. Solo lo que sabemos.",
+      "speakerId": "nikita",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "fiesta nacional",
+          "note": "es.a2.v35.03"
+        },
+        {
+          "text": "día festivo",
+          "note": "es.a2.v35.04"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита откладывает ручку.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u133-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gracias. No quiero un aniversario de mentiras. Pero tampoco un carnaval de acusaciones.",
+      "speakerId": "lucia",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "aniversario",
+          "note": "es.a2.v35.05"
+        },
+        {
+          "text": "carnaval",
+          "note": "es.a2.v35.09"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Лусия слабо улыбается.",
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "u133-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entendido. La Nochebuena y la Nochevieja no vienen al caso. Los Reyes Magos tampoco. Vamos a ser breves.",
+      "speakerId": "ines",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "Nochebuena",
+          "note": "es.a2.v35.06"
+        },
+        {
+          "text": "Nochevieja",
+          "note": "es.a2.v35.07"
+        },
+        {
+          "text": "Reyes Magos",
+          "note": "es.a2.v35.08"
+        },
+        {
+          "text": "Vamos a ser",
+          "note": "es.a2.g12"
+        }
+      ],
+      "introduces": [
+        "es.a2.g12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес кивает.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u133-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Voy a llevar los sobres al correo. ¿Los enviamos hoy?",
+      "speakerId": "nikita",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "Voy a llevar",
+          "note": "es.a2.g12"
+        }
+      ],
+      "introduces": [
+        "es.a2.g12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-expanded-15",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита берёт конверты.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u133-expanded-15",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí. Y no añadas nada más. Solo el cambio de fecha y la revisión del catálogo.",
+      "speakerId": "lucia",
+      "resourceId": "setting-133",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u133-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Лусия смотрит на него серьёзно.",
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Voy a cancelar la invitación. No quiero que la gente venga a una ____ que ya no tiene sentido.",
+      "resourceId": "setting-133",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.01"
+      ],
+      "support": {
+        "model": "Voy a cancelar la invitación. No quiero que la gente venga a una celebración que ya no tiene sentido.",
+        "translation": "Я собираюсь отменить приглашение. Не хочу, чтобы люди приходили на празднование, которое уже потеряло смысл.",
+        "explanation": "празднование"
+      },
+      "id": "practice-133-es-a2-v35-01-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v35.01",
+        "correct": "option-0",
+        "feedback": "празднование",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fiesta nacional",
+          "target": "practice-133-es-a2-v35-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Voy a cancelar la invitación. No quiero que la gente venga a una ____ que ya no tiene sentido.",
+      "resourceId": "setting-133",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.01"
+      ],
+      "support": {
+        "model": "Voy a cancelar la invitación. No quiero que la gente venga a una celebración que ya no tiene sentido.",
+        "translation": "Я собираюсь отменить приглашение. Не хочу, чтобы люди приходили на празднование, которое уже потеряло смысл.",
+        "explanation": "празднование"
+      },
+      "id": "practice-133-es-a2-v35-01-recall",
+      "caption": "Восстановите выражение: «празднование»",
+      "exercise": {
+        "skill": "es.a2.v35.01",
+        "correct": "option-0",
+        "feedback": "празднование",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v35.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "fiesta nacional",
+          "target": "practice-133-es-a2-v35-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-01-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entiendo. Pero podemos explicar el cambio sin dar detalles. No es necesario mencionar la ____ de mi sobrina ni nada parecido.",
+      "resourceId": "setting-133",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.02"
+      ],
+      "support": {
+        "model": "Entiendo. Pero podemos explicar el cambio sin dar detalles. No es necesario mencionar la fiesta de cumpleaños de mi sobrina ni nada parecido.",
+        "translation": "Понимаю. Но мы можем объяснить изменение, не вдаваясь в подробности. Не обязательно упоминать день рождения моей племянницы или что-то подобное.",
+        "explanation": "день рождения как праздник"
+      },
+      "id": "practice-133-es-a2-v35-02-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v35.02",
+        "correct": "option-0",
+        "feedback": "день рождения как праздник",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fiesta nacional",
+          "target": "practice-133-es-a2-v35-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entiendo. Pero podemos explicar el cambio sin dar detalles. No es necesario mencionar la ____ de mi sobrina ni nada parecido.",
+      "resourceId": "setting-133",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.02"
+      ],
+      "support": {
+        "model": "Entiendo. Pero podemos explicar el cambio sin dar detalles. No es necesario mencionar la fiesta de cumpleaños de mi sobrina ni nada parecido.",
+        "translation": "Понимаю. Но мы можем объяснить изменение, не вдаваясь в подробности. Не обязательно упоминать день рождения моей племянницы или что-то подобное.",
+        "explanation": "день рождения как праздник"
+      },
+      "id": "practice-133-es-a2-v35-02-recall",
+      "caption": "Восстановите выражение: «день рождения как праздник»",
+      "exercise": {
+        "skill": "es.a2.v35.02",
+        "correct": "option-0",
+        "feedback": "день рождения как праздник",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v35.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fiesta nacional",
+          "target": "practice-133-es-a2-v35-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la ____ ni un día festivo para acusar a nadie.",
+      "resourceId": "setting-133",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.03"
+      ],
+      "support": {
+        "model": "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la fiesta nacional ni un día festivo para acusar a nadie.",
+        "translation": "Не выдумывая больше. Но я также не хочу превращать это в публичный суд. Это не национальный праздник и не праздничный нерабочий день, чтобы кого-то обвинять.",
+        "explanation": "национальный праздник"
+      },
+      "id": "practice-133-es-a2-v35-03-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v35.03",
+        "correct": "option-0",
+        "feedback": "национальный праздник",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "fiesta nacional",
+          "target": "practice-133-es-a2-v35-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la ____ ni un día festivo para acusar a nadie.",
+      "resourceId": "setting-133",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.03"
+      ],
+      "support": {
+        "model": "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la fiesta nacional ni un día festivo para acusar a nadie.",
+        "translation": "Не выдумывая больше. Но я также не хочу превращать это в публичный суд. Это не национальный праздник и не праздничный нерабочий день, чтобы кого-то обвинять.",
+        "explanation": "национальный праздник"
+      },
+      "id": "practice-133-es-a2-v35-03-recall",
+      "caption": "Восстановите выражение: «национальный праздник»",
+      "exercise": {
+        "skill": "es.a2.v35.03",
+        "correct": "option-0",
+        "feedback": "национальный праздник",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v35.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "fiesta nacional",
+          "target": "practice-133-es-a2-v35-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-03-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la fiesta nacional ni un ____ para acusar a nadie.",
+      "resourceId": "setting-133",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.04"
+      ],
+      "support": {
+        "model": "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la fiesta nacional ni un día festivo para acusar a nadie.",
+        "translation": "Не выдумывая больше. Но я также не хочу превращать это в публичный суд. Это не национальный праздник и не праздничный нерабочий день, чтобы кого-то обвинять.",
+        "explanation": "праздничный нерабочий день"
+      },
+      "id": "practice-133-es-a2-v35-04-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v35.04",
+        "correct": "option-0",
+        "feedback": "праздничный нерабочий день",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "día festivo",
+          "target": "practice-133-es-a2-v35-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-04-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la fiesta nacional ni un ____ para acusar a nadie.",
+      "resourceId": "setting-133",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.04"
+      ],
+      "support": {
+        "model": "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la fiesta nacional ni un día festivo para acusar a nadie.",
+        "translation": "Не выдумывая больше. Но я также не хочу превращать это в публичный суд. Это не национальный праздник и не праздничный нерабочий день, чтобы кого-то обвинять.",
+        "explanation": "праздничный нерабочий день"
+      },
+      "id": "practice-133-es-a2-v35-04-recall",
+      "caption": "Восстановите выражение: «праздничный нерабочий день»",
+      "exercise": {
+        "skill": "es.a2.v35.04",
+        "correct": "option-0",
+        "feedback": "праздничный нерабочий день",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v35.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "día festivo",
+          "target": "practice-133-es-a2-v35-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "De acuerdo. Podemos decir que la presentación se aplaza por revisión del catálogo. Es un ____ difícil, pero no hace falta dramatizar.",
+      "resourceId": "setting-133",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.05"
+      ],
+      "support": {
+        "model": "De acuerdo. Podemos decir que la presentación se aplaza por revisión del catálogo. Es un aniversario difícil, pero no hace falta dramatizar.",
+        "translation": "Хорошо. Мы можем сказать, что презентация откладывается из-за проверки каталога. Это трудная годовщина, но не нужно драматизировать.",
+        "explanation": "годовщина"
+      },
+      "id": "practice-133-es-a2-v35-05-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v35.05",
+        "correct": "option-0",
+        "feedback": "годовщина",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "aniversario",
+          "target": "practice-133-es-a2-v35-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-05-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "De acuerdo. Podemos decir que la presentación se aplaza por revisión del catálogo. Es un ____ difícil, pero no hace falta dramatizar.",
+      "resourceId": "setting-133",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.05"
+      ],
+      "support": {
+        "model": "De acuerdo. Podemos decir que la presentación se aplaza por revisión del catálogo. Es un aniversario difícil, pero no hace falta dramatizar.",
+        "translation": "Хорошо. Мы можем сказать, что презентация откладывается из-за проверки каталога. Это трудная годовщина, но не нужно драматизировать.",
+        "explanation": "годовщина"
+      },
+      "id": "practice-133-es-a2-v35-05-recall",
+      "caption": "Восстановите выражение: «годовщина»",
+      "exercise": {
+        "skill": "es.a2.v35.05",
+        "correct": "option-0",
+        "feedback": "годовщина",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v35.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "aniversario",
+          "target": "practice-133-es-a2-v35-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y si preguntan por la ____ o la Nochevieja, decimos que no tiene relación. No vamos a mezclar fechas.",
+      "resourceId": "setting-133",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.06"
+      ],
+      "support": {
+        "model": "Y si preguntan por la Nochebuena o la Nochevieja, decimos que no tiene relación. No vamos a mezclar fechas.",
+        "translation": "А если спросят про Сочельник или канун Нового года, скажем, что это не связано. Мы не собираемся смешивать даты.",
+        "explanation": "Сочельник"
+      },
+      "id": "practice-133-es-a2-v35-06-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v35.06",
+        "correct": "option-0",
+        "feedback": "Сочельник",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Nochebuena",
+          "target": "practice-133-es-a2-v35-07-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y si preguntan por la ____ o la Nochevieja, decimos que no tiene relación. No vamos a mezclar fechas.",
+      "resourceId": "setting-133",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.06"
+      ],
+      "support": {
+        "model": "Y si preguntan por la Nochebuena o la Nochevieja, decimos que no tiene relación. No vamos a mezclar fechas.",
+        "translation": "А если спросят про Сочельник или канун Нового года, скажем, что это не связано. Мы не собираемся смешивать даты.",
+        "explanation": "Сочельник"
+      },
+      "id": "practice-133-es-a2-v35-06-recall",
+      "caption": "Восстановите выражение: «Сочельник»",
+      "exercise": {
+        "skill": "es.a2.v35.06",
+        "correct": "option-0",
+        "feedback": "Сочельник",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v35.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Nochebuena",
+          "target": "practice-133-es-a2-v35-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y si preguntan por la Nochebuena o la ____, decimos que no tiene relación. No vamos a mezclar fechas.",
+      "resourceId": "setting-133",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.07"
+      ],
+      "support": {
+        "model": "Y si preguntan por la Nochebuena o la Nochevieja, decimos que no tiene relación. No vamos a mezclar fechas.",
+        "translation": "А если спросят про Сочельник или канун Нового года, скажем, что это не связано. Мы не собираемся смешивать даты.",
+        "explanation": "канун Нового года"
+      },
+      "id": "practice-133-es-a2-v35-07-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v35.07",
+        "correct": "option-0",
+        "feedback": "канун Нового года",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Nochevieja",
+          "target": "practice-133-es-a2-v35-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Y si preguntan por la Nochebuena o la ____, decimos que no tiene relación. No vamos a mezclar fechas.",
+      "resourceId": "setting-133",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.07"
+      ],
+      "support": {
+        "model": "Y si preguntan por la Nochebuena o la Nochevieja, decimos que no tiene relación. No vamos a mezclar fechas.",
+        "translation": "А если спросят про Сочельник или канун Нового года, скажем, что это не связано. Мы не собираемся смешивать даты.",
+        "explanation": "канун Нового года"
+      },
+      "id": "practice-133-es-a2-v35-07-recall",
+      "caption": "Восстановите выражение: «канун Нового года»",
+      "exercise": {
+        "skill": "es.a2.v35.07",
+        "correct": "option-0",
+        "feedback": "канун Нового года",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v35.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "Nochevieja",
+          "target": "practice-133-es-a2-v35-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-07-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mejor no hablar de los ____ ni del carnaval. No son excusas. Solo quiero cancelar sin mentir.",
+      "resourceId": "setting-133",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.08"
+      ],
+      "support": {
+        "model": "Mejor no hablar de los Reyes Magos ni del carnaval. No son excusas. Solo quiero cancelar sin mentir.",
+        "translation": "Лучше не говорить о волхвах или о карнавале. Это не оправдания. Я просто хочу отменить, не солгав.",
+        "explanation": "волхвы; праздник Богоявления в испанской традиции"
+      },
+      "id": "practice-133-es-a2-v35-08-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v35.08",
+        "correct": "option-0",
+        "feedback": "волхвы; праздник Богоявления в испанской традиции",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Reyes Magos",
+          "target": "practice-133-es-a2-v35-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mejor no hablar de los ____ ni del carnaval. No son excusas. Solo quiero cancelar sin mentir.",
+      "resourceId": "setting-133",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.08"
+      ],
+      "support": {
+        "model": "Mejor no hablar de los Reyes Magos ni del carnaval. No son excusas. Solo quiero cancelar sin mentir.",
+        "translation": "Лучше не говорить о волхвах или о карнавале. Это не оправдания. Я просто хочу отменить, не солгав.",
+        "explanation": "волхвы; праздник Богоявления в испанской традиции"
+      },
+      "id": "practice-133-es-a2-v35-08-recall",
+      "caption": "Восстановите выражение: «волхвы; праздник Богоявления в испанской традиции»",
+      "exercise": {
+        "skill": "es.a2.v35.08",
+        "correct": "option-0",
+        "feedback": "волхвы; праздник Богоявления в испанской традиции",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v35.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "Reyes Magos",
+          "target": "practice-133-es-a2-v35-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mejor no hablar de los Reyes Magos ni del ____. No son excusas. Solo quiero cancelar sin mentir.",
+      "resourceId": "setting-133",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.09"
+      ],
+      "support": {
+        "model": "Mejor no hablar de los Reyes Magos ni del carnaval. No son excusas. Solo quiero cancelar sin mentir.",
+        "translation": "Лучше не говорить о волхвах или о карнавале. Это не оправдания. Я просто хочу отменить, не солгав.",
+        "explanation": "карнавал"
+      },
+      "id": "practice-133-es-a2-v35-09-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v35.09",
+        "correct": "option-0",
+        "feedback": "карнавал",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "carnaval",
+          "target": "practice-133-es-a2-g12-q2cb976b0-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-09-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mejor no hablar de los Reyes Magos ni del ____. No son excusas. Solo quiero cancelar sin mentir.",
+      "resourceId": "setting-133",
+      "speakerId": "lucia",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v35.09"
+      ],
+      "support": {
+        "model": "Mejor no hablar de los Reyes Magos ni del carnaval. No son excusas. Solo quiero cancelar sin mentir.",
+        "translation": "Лучше не говорить о волхвах или о карнавале. Это не оправдания. Я просто хочу отменить, не солгав.",
+        "explanation": "карнавал"
+      },
+      "id": "practice-133-es-a2-v35-09-recall",
+      "caption": "Восстановите выражение: «карнавал»",
+      "exercise": {
+        "skill": "es.a2.v35.09",
+        "correct": "option-0",
+        "feedback": "карнавал",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v35.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "fiesta de cumpleaños",
+          "target": "practice-133-es-a2-v35-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "carnaval",
+          "target": "practice-133-es-a2-g12-q2cb976b0-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "celebración",
+          "target": "practice-133-es-a2-v35-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lucia"
+    },
+    {
+      "id": "practice-133-es-a2-g12-q2cb976b0-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Vamos a volver mañana.",
+      "caption": "Ir a + infinitivo выражает намерение или ближайший план: voy/vas/va/vamos/vais/van a salir. Предлог a обязателен. Лицо меняется у ir, основное действие остаётся инфинитивом. Этой моделью можно доступно передать угрозу пророчества: vas a morir — «ты погибнешь».",
+      "resourceId": "setting-133",
+      "marks": [
+        {
+          "text": "Vamos a volver mañana.",
+          "note": "es.a2.g12"
+        }
+      ],
+      "introduces": [
+        "es.a2.g12-q2cb976b0",
+        "es.a2.g12"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-133-es-a2-v35-01-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Мы собираемся вернуться",
+      "resourceId": "setting-133",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g12-q2cb976b0"
+      ],
+      "support": {
+        "model": "Vamos a volver mañana.",
+        "translation": "Мы вернемся завтра.",
+        "explanation": "Ir a + infinitivo выражает намерение или ближайший план: voy/vas/va/vamos/vais/van a salir. Предлог a обязателен. Лицо меняется у ir, основное действие остаётся инфинитивом. Этой моделью можно доступно передать угрозу пророчества: vas a morir — «ты погибнешь»."
+      },
+      "id": "practice-133-es-a2-g12-q2cb976b0-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g12-q2cb976b0",
+        "correct": "option-0",
+        "feedback": "Ir a + infinitivo выражает намерение или ближайший план: voy/vas/va/vamos/vais/van a salir. Предлог a обязателен. Лицо меняется у ir, основное действие остаётся инфинитивом. Этой моделью можно доступно передать угрозу пророчества: vas a morir — «ты погибнешь».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g12-q2cb976b0"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "Vamos a volver",
+          "target": "u133-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "Vamos a volvemos",
+          "target": "practice-133-es-a2-g12-q2cb976b0-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "Vamos volver",
+          "target": "practice-133-es-a2-g12-q2cb976b0-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-133",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Лусии письменное подтверждение текста сообщения об отмене презентации, чтобы отправить его без искажений.",
+      "resourceId": "setting-133",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-133",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g12",
+        "kind": "grammar",
+        "title": "Ir a + infinitivo и ближайший план",
+        "meaning": "Ir a + infinitivo выражает намерение или ближайший план: voy/vas/va/vamos/vais/van a salir. Предлог a обязателен. Лицо меняется у ir, основное действие остаётся инфинитивом. Этой моделью можно доступно передать угрозу пророчества: vas a morir — «ты погибнешь».",
+        "example": "Vamos a volver mañana."
+      },
+      {
+        "key": "es.a2.v35.01",
+        "kind": "word",
+        "title": "la celebración",
+        "meaning": "празднование",
+        "example": "Voy a cancelar la invitación. No quiero que la gente venga a una celebración que ya no tiene sentido."
+      },
+      {
+        "key": "es.a2.v35.02",
+        "kind": "word",
+        "title": "la fiesta de cumpleaños",
+        "meaning": "день рождения как праздник",
+        "example": "Entiendo. Pero podemos explicar el cambio sin dar detalles. No es necesario mencionar la fiesta de cumpleaños de mi sobrina ni nada parecido."
+      },
+      {
+        "key": "es.a2.v35.03",
+        "kind": "word",
+        "title": "la fiesta nacional",
+        "meaning": "национальный праздник",
+        "example": "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la fiesta nacional ni un día festivo para acusar a nadie."
+      },
+      {
+        "key": "es.a2.v35.04",
+        "kind": "word",
+        "title": "el día festivo",
+        "meaning": "праздничный нерабочий день",
+        "example": "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la fiesta nacional ni un día festivo para acusar a nadie."
+      },
+      {
+        "key": "es.a2.v35.05",
+        "kind": "word",
+        "title": "el aniversario",
+        "meaning": "годовщина",
+        "example": "De acuerdo. Podemos decir que la presentación se aplaza por revisión del catálogo. Es un aniversario difícil, pero no hace falta dramatizar."
+      },
+      {
+        "key": "es.a2.v35.06",
+        "kind": "word",
+        "title": "la Nochebuena",
+        "meaning": "Сочельник",
+        "example": "Y si preguntan por la Nochebuena o la Nochevieja, decimos que no tiene relación. No vamos a mezclar fechas."
+      },
+      {
+        "key": "es.a2.v35.07",
+        "kind": "word",
+        "title": "la Nochevieja",
+        "meaning": "канун Нового года",
+        "example": "Y si preguntan por la Nochebuena o la Nochevieja, decimos que no tiene relación. No vamos a mezclar fechas."
+      },
+      {
+        "key": "es.a2.v35.08",
+        "kind": "word",
+        "title": "los Reyes Magos",
+        "meaning": "волхвы; праздник Богоявления в испанской традиции",
+        "example": "Mejor no hablar de los Reyes Magos ni del carnaval. No son excusas. Solo quiero cancelar sin mentir."
+      },
+      {
+        "key": "es.a2.v35.09",
+        "kind": "word",
+        "title": "el carnaval",
+        "meaning": "карнавал",
+        "example": "Mejor no hablar de los Reyes Magos ni del carnaval. No son excusas. Solo quiero cancelar sin mentir."
+      },
+      {
+        "key": "es.a2.g12-q2cb976b0",
+        "kind": "grammar",
+        "title": "Ir a + infinitivo и ближайший план",
+        "meaning": "Ir a + infinitivo выражает намерение или ближайший план: voy/vas/va/vamos/vais/van a salir. Предлог a обязателен. Лицо меняется у ir, основное действие остаётся инфинитивом. Этой моделью можно доступно передать угрозу пророчества: vas a morir — «ты погибнешь».",
+        "example": "Vamos a volver mañana."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-133",
+    "openings": [
+      "¿Puedes escribir el texto exacto del mensaje? Así no me equivoco al enviarlo.",
+      "¿Puedes escribir el texto exacto del mensaje? Así no me equivoco al enviarlo."
+    ],
+    "contact": "lucia",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Приглашение без торжества. Запись: Presentación aplazada / Catálogo en revisión. Подтверждённый ответ: Молчаливого продолжения ложной истории и неподтверждённого публичного обвинения.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Лусии письменное подтверждение текста сообщения об отмене презентации, чтобы отправить его без искажений.",
+    "reply": "Claro. Te lo mando ahora: «La presentación se aplaza. La colección sigue en revisión. Agradecemos su comprensión».",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "es.a2.choice-112",
+      "es.a2.choice-113",
+      "es.a2.choice-114",
+      "es.a2.choice-115",
+      "es.a2.choice-116",
+      "es.a2.choice-117",
+      "es.a2.choice-118",
+      "es.a2.choice-119",
+      "es.a2.choice-120",
+      "es.a2.choice-121",
+      "es.a2.choice-122",
+      "es.a2.choice-123",
+      "es.a2.choice-124",
+      "es.a2.choice-125",
+      "es.a2.choice-126",
+      "es.a2.choice-127",
+      "es.a2.choice-128",
+      "es.a2.choice-129",
+      "es.a2.choice-130",
+      "es.a2.choice-131",
+      "es.a2.choice-132",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-133",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v35.01",
+        "prompt": "Voy a cancelar la invitación. No quiero que la gente venga a una ____ que ya no tiene sentido.",
+        "answer": "celebración",
+        "wrong": [
+          "fiesta nacional",
+          "fiesta de cumpleaños"
+        ],
+        "feedback": "празднование",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v35.02",
+        "prompt": "Entiendo. Pero podemos explicar el cambio sin dar detalles. No es necesario mencionar la ____ de mi sobrina ni nada parecido.",
+        "answer": "fiesta de cumpleaños",
+        "wrong": [
+          "celebración",
+          "fiesta nacional"
+        ],
+        "feedback": "день рождения как праздник",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v35.03",
+        "prompt": "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la ____ ni un día festivo para acusar a nadie.",
+        "answer": "fiesta nacional",
+        "wrong": [
+          "fiesta de cumpleaños",
+          "celebración"
+        ],
+        "feedback": "национальный праздник",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v35.04",
+        "prompt": "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la fiesta nacional ni un ____ para acusar a nadie.",
+        "answer": "día festivo",
+        "wrong": [
+          "fiesta de cumpleaños",
+          "celebración"
+        ],
+        "feedback": "праздничный нерабочий день",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v35.05",
+        "prompt": "De acuerdo. Podemos decir que la presentación se aplaza por revisión del catálogo. Es un ____ difícil, pero no hace falta dramatizar.",
+        "answer": "aniversario",
+        "wrong": [
+          "celebración",
+          "fiesta de cumpleaños"
+        ],
+        "feedback": "годовщина",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v35.06",
+        "prompt": "Y si preguntan por la ____ o la Nochevieja, decimos que no tiene relación. No vamos a mezclar fechas.",
+        "answer": "Nochebuena",
+        "wrong": [
+          "fiesta de cumpleaños",
+          "celebración"
+        ],
+        "feedback": "Сочельник",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v35.07",
+        "prompt": "Y si preguntan por la Nochebuena o la ____, decimos que no tiene relación. No vamos a mezclar fechas.",
+        "answer": "Nochevieja",
+        "wrong": [
+          "fiesta de cumpleaños",
+          "celebración"
+        ],
+        "feedback": "канун Нового года",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v35.08",
+        "prompt": "Mejor no hablar de los ____ ni del carnaval. No son excusas. Solo quiero cancelar sin mentir.",
+        "answer": "Reyes Magos",
+        "wrong": [
+          "celebración",
+          "fiesta de cumpleaños"
+        ],
+        "feedback": "волхвы; праздник Богоявления в испанской традиции",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v35.09",
+        "prompt": "Mejor no hablar de los Reyes Magos ni del ____. No son excusas. Solo quiero cancelar sin mentir.",
+        "answer": "carnaval",
+        "wrong": [
+          "fiesta de cumpleaños",
+          "celebración"
+        ],
+        "feedback": "карнавал",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g12-q2cb976b0",
+        "prompt": "Мы собираемся вернуться\n____",
+        "answer": "Vamos a volver",
+        "wrong": [
+          "Vamos a volvemos",
+          "Vamos volver"
+        ],
+        "feedback": "Ir a + infinitivo выражает намерение или ближайший план: voy/vas/va/vamos/vais/van a salir. Предлог a обязателен. Лицо меняется у ir, основное действие остаётся инфинитивом. Этой моделью можно доступно передать угрозу пророчества: vas a morir — «ты погибнешь».",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 104 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g12",
+        "title": "Ir a + infinitivo: намерение и ближайший план",
+        "overview": "Конструкция ir a + infinitivo выражает намерение, ближайший план или предсказуемое будущее: «собираться что-то сделать», «сейчас/скоро будет». На уровне A2 это основной способ говорить о планах без освоения полного futuro. Предлог a обязателен, спрягается только ir, смысловой глагол остаётся в инфинитиве.",
+        "sections": [
+          {
+            "title": "Значение: план, намерение, предсказание",
+            "paragraphs": [
+              "Ir a + infinitivo используется для намерения и ближайшего плана: Voy a salir — «Я собираюсь выйти / сейчас выйду». Это не то же самое, что простое presente в значении будущего (Salgo mañana — по расписанию/договорённости), хотя значения могут пересекаться.",
+              "Конструкция также передаёт предсказуемое будущее на основе настоящего: Mira las nubes; va a llover — «Смотри на тучи; сейчас пойдёт дождь». В пророчествах и предупреждениях она звучит как «ты погибнешь / тебе суждено»: Vas a morir.",
+              "Отрицание: no + ir + a + инфинитив: No voy a dejarte solo. Вопрос: ¿Vas a venir? / ¿Qué vas a hacer?"
+            ],
+            "examples": [
+              {
+                "en": "Vamos a volver mañana.",
+                "ru": "Мы собираемся вернуться завтра.",
+                "explanation": "Ближайший план: vamos a + volver."
+              },
+              {
+                "en": "No voy a dejarte solo.",
+                "ru": "Я не собираюсь оставлять тебя одного.",
+                "explanation": "Отрицание no перед ir; местоимение te присоединено к инфинитиву."
+              },
+              {
+                "en": "¿Vas a venir a la fiesta?",
+                "ru": "Ты собираешься прийти на праздник?",
+                "explanation": "Вопрос о намерении: vas a + venir."
+              },
+              {
+                "en": "Mira las nubes: va a llover.",
+                "ru": "Смотри на тучи: сейчас пойдёт дождь.",
+                "explanation": "Предсказание на основе настоящего: va a + llover."
+              },
+              {
+                "en": "Vas a morir.",
+                "ru": "Ты погибнешь (тебе суждено).",
+                "explanation": "Предсказание/угроза пророчества: vas a + morir."
+              },
+              {
+                "en": "Esta tarde voy a estudiar.",
+                "ru": "Сегодня днём я собираюсь заниматься.",
+                "explanation": "План на ближайшее время."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Функция",
+                "Форма",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Намерение",
+                  "ir (presente) + a + inf.",
+                  "Voy a llamar."
+                ],
+                [
+                  "Ближайший план",
+                  "ir + a + inf.",
+                  "Vamos a salir."
+                ],
+                [
+                  "Предсказание",
+                  "ir + a + inf.",
+                  "Va a llover."
+                ],
+                [
+                  "Отрицание",
+                  "no + ir + a + inf.",
+                  "No voy a ir."
+                ],
+                [
+                  "Вопрос",
+                  "¿ir + a + inf.?",
+                  "¿Vas a venir?"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Образование: спряжение ir и обязательный предлог a",
+            "paragraphs": [
+              "Спрягается только ir: voy, vas, va, vamos, vais, van. После него обязательно ставится a, затем инфинитив: voy a salir, vas a comer, va a vivir.",
+              "Формы ir неправильные и очень частотные: yo voy, tú vas, él/ella/usted va, nosotros vamos, vosotros vais (Испания), ellos/ellas/ustedes van. В Латинской Америке вместо vosotros используется ustedes van.",
+              "Смысловой глагол не спрягается: *vamos a volvemos — ошибка. Правильно: vamos a volver. Лицо и число выражаются только формой ir.",
+              "Возвратные глаголы: me voy a levantar / voy a levantarme. Местоимение может стоять перед ir или присоединяться к инфинитиву; при присоединении к инфинитиву акцент не добавляется (levantarme)."
+            ],
+            "examples": [
+              {
+                "en": "Voy a preparar la cena.",
+                "ru": "Я собираюсь приготовить ужин.",
+                "explanation": "1-е лицо ir: voy a + preparar."
+              },
+              {
+                "en": "¿Vas a llamar a tu madre?",
+                "ru": "Ты собираешься позвонить маме?",
+                "explanation": "2-е лицо vas a + llamar."
+              },
+              {
+                "en": "Ella va a estudiar medicina.",
+                "ru": "Она собирается изучать медицину.",
+                "explanation": "3-е лицо va a + estudiar."
+              },
+              {
+                "en": "Vosotros vais a viajar en tren.",
+                "ru": "Вы (Испания, мн. ч.) собираетесь ехать на поезде.",
+                "explanation": "Форма vosotros: vais a + viajar."
+              },
+              {
+                "en": "Ustedes van a esperar aquí.",
+                "ru": "Вы (мн. ч.) будете ждать здесь.",
+                "explanation": "Ustedes + van a + esperar."
+              },
+              {
+                "en": "Me voy a levantar temprano.",
+                "ru": "Я собираюсь встать рано.",
+                "explanation": "Возвратное местоимение me перед ir."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Лицо",
+                "ir",
+                "Конструкция",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "yo",
+                  "voy",
+                  "voy a + inf.",
+                  "Voy a salir."
+                ],
+                [
+                  "tú",
+                  "vas",
+                  "vas a + inf.",
+                  "Vas a comer."
+                ],
+                [
+                  "él / ella / usted",
+                  "va",
+                  "va a + inf.",
+                  "Va a vivir aquí."
+                ],
+                [
+                  "nosotros / nosotras",
+                  "vamos",
+                  "vamos a + inf.",
+                  "Vamos a volver."
+                ],
+                [
+                  "vosotros / vosotras (Испания)",
+                  "vais",
+                  "vais a + inf.",
+                  "Vais a viajar."
+                ],
+                [
+                  "ellos / ellas / ustedes",
+                  "van",
+                  "van a + inf.",
+                  "Van a esperar."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Ограничения и сравнение с другими способами будущего",
+            "paragraphs": [
+              "Ir a + infinitivo — разговорная и очень употребительная конструкция для ближайшего будущего и намерений. Простое presente тоже может обозначать будущее, но чаще для расписаний, договорённостей и запланированных событий: El tren sale a las ocho; Mañana tengo clase.",
+              "Futuro simple (hablaré, comerás) на A2 вводится позже; в разговорной речи Испании и Латинской Америки ir a + infinitivo часто предпочитают для планов. Не смешивайте: *Voy salir (без a) и *Voy a salgo (спрягаемый второй глагол) неверны.",
+              "Конструкция не используется для гипотетических условий типа «если бы…»; там нужны другие формы (на A2 — условные фразы с si + presente: Si llueve, vamos a quedarnos).",
+              "С глаголами движения ir a ir звучит тяжело; часто говорят просто Voy (a un lugar). Но в значении «собираюсь пойти» допустимо: Voy a ir al médico."
+            ],
+            "examples": [
+              {
+                "en": "El tren sale a las ocho.",
+                "ru": "Поезд отправляется в восемь.",
+                "explanation": "Расписание — простое presente, не ir a + inf."
+              },
+              {
+                "en": "Mañana tengo clase.",
+                "ru": "Завтра у меня занятие.",
+                "explanation": "Запланированное событие — presente."
+              },
+              {
+                "en": "Si llueve, vamos a quedarnos en casa.",
+                "ru": "Если пойдёт дождь, мы останемся дома.",
+                "explanation": "Si + presente, затем ir a + inf. для плана."
+              },
+              {
+                "en": "Voy a ir al médico esta tarde.",
+                "ru": "Я собираюсь пойти к врачу сегодня днём.",
+                "explanation": "Допустимо, хотя можно сказать просто Voy al médico."
+              },
+              {
+                "en": "No vamos a esperar más.",
+                "ru": "Мы не собираемся больше ждать.",
+                "explanation": "Отрицание перед ir: no vamos a + inf."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Способ",
+                "Когда использовать",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "ir a + infinitivo",
+                  "намерение, ближайший план, предсказание",
+                  "Voy a llamar."
+                ],
+                [
+                  "presente",
+                  "расписание, договорённость",
+                  "Salgo a las cinco."
+                ],
+                [
+                  "futuro simple",
+                  "более отдалённое/формальное (позже)",
+                  "Llamaré mañana."
+                ],
+                [
+                  "si + presente",
+                  "условие",
+                  "Si puedo, voy a ir."
+                ],
+                [
+                  "Ошибка без a",
+                  "нельзя",
+                  "*Voy salir"
+                ]
+              ]
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Vamos volver mañana.",
+            "right": "Vamos a volver mañana.",
+            "explanation": "Предлог a между формой ir и инфинитивом обязателен."
+          },
+          {
+            "wrong": "Vamos a volvemos mañana.",
+            "right": "Vamos a volver mañana.",
+            "explanation": "Смысловой глагол остаётся в инфинитиве; спрягается только ir."
+          },
+          {
+            "wrong": "Es voy a salir.",
+            "right": "Voy a salir.",
+            "explanation": "Конструкция строится прямо с ir, без лишнего местоимения или глагола-связки."
+          }
+        ],
+        "recap": [
+          "Ir a + infinitivo = намерение, ближайший план, предсказуемое будущее.",
+          "Спрягается только ir: voy, vas, va, vamos, vais, van; предлог a обязателен.",
+          "Смысловой глагол — всегда инфинитив: vamos a volver, не *volvemos.",
+          "Vosotros vais a — Испания; ustedes van a — Латинская Америка и вежливая форма.",
+          "Отрицание: no + ir + a + inf.; вопрос: ¿ir + a + inf.?",
+          "Привычные расписания и договорённости часто передаются простым presente."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "¿Puedes escribir el texto exacto del mensaje? Así no me equivoco al enviarlo.",
+        "translation": "Можешь написать точный текст сообщения? Так я не ошибусь при отправке."
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-104-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Лусии письменное подтверждение текста сообщения об отмене презентации, чтобы отправить его без искажений.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Voy a enviarlo tal como lo escribas. ¿Me lo mandas ahora?",
+              "translation": "Я собираюсь отправить его так, как ты напишешь. Пришлёшь мне его сейчас?",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Claro. Te lo mando ahora: «La presentación se aplaza. La colección sigue en revisión. Agradecemos su comprensión».",
+                  "translation": "Конечно. Отправляю тебе сейчас: «Презентация откладывается. Коллекция всё ещё на проверке. Благодарим за понимание»."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Entendido. ¿Puedes confirmar por escrito que solo hablamos de la revisión del catálogo?",
+              "translation": "Понял. Можешь письменно подтвердить, что мы говорим только о проверке каталога?",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Sí. Solo revisión del catálogo. Nada más. Te lo escribo: «La presentación se aplaza por revisión del catálogo».",
+                  "translation": "Да. Только проверка каталога. Ничего больше. Пишу тебе: «Презентация откладывается из-за проверки каталога»."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias. Voy a enviarlo.",
+              "translation": "Спасибо. Я собираюсь отправить это.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias. Voy a enviarlo.",
+                  "translation": "Спасибо. Я собираюсь отправить это."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Можешь написать точный текст сообщения? Так я не ошибусь при отправке.",
+        "Можешь написать точный текст сообщения? Так я не ошибусь при отправке."
+      ],
+      "replies": [
+        {
+          "text": "Voy a enviarlo tal como lo escribas. ¿Me lo mandas ahora?",
+          "translation": "Я собираюсь отправить его так, как ты напишешь. Пришлёшь мне его сейчас?"
+        },
+        {
+          "text": "Entendido. ¿Puedes confirmar por escrito que solo hablamos de la revisión del catálogo?",
+          "translation": "Понял. Можешь письменно подтвердить, что мы говорим только о проверке каталога?"
+        }
+      ],
+      "patterns": [
+        "Voy a enviarlo tal como lo escribas. ¿Me lo mandas ahora?",
+        "Entendido. ¿Puedes confirmar por escrito que solo hablamos de la revisión del catálogo?",
+        "Voy a cancelar la invitación. No quiero que la gente venga a una celebración que ya no tiene sentido.",
+        "Entiendo. Pero podemos explicar el cambio sin dar detalles. No es necesario mencionar la fiesta de cumpleaños de mi sobrina ni nada parecido.",
+        "Vamos a decir lo que sabemos. Ni más ni menos. La gente merece saber por qué se cancela.",
+        "Sin inventar más. Pero tampoco quiero convertir esto en un juicio público. No es la fiesta nacional ni un día festivo para acusar a nadie.",
+        "De acuerdo. Podemos decir que la presentación se aplaza por revisión del catálogo. Es un aniversario difícil, pero no hace falta dramatizar.",
+        "Y si preguntan por la Nochebuena o la Nochevieja, decimos que no tiene relación. No vamos a mezclar fechas.",
+        "Mejor no hablar de los Reyes Magos ni del carnaval. No son excusas. Solo quiero cancelar sin mentir.",
+        "Entonces vamos a preparar un mensaje breve. Sin inventar más, como dices. Y sin acusar a nadie.",
+        "Voy a escribir: «La presentación se aplaza. Agradecemos su comprensión». ¿Te parece?",
+        "Sí, pero no quiero que suene a celebración cancelada por motivos personales. Solo di que revisamos el catálogo.",
+        "Podemos añadir que la colección sigue en revisión. Así la gente entiende que no es una fiesta de cumpleaños ni una fecha especial.",
+        "Vale. Vamos a enviarlo esta tarde. Sin mencionar la fiesta nacional ni el día festivo. Solo lo que sabemos.",
+        "Gracias. No quiero un aniversario de mentiras. Pero tampoco un carnaval de acusaciones.",
+        "Entendido. La Nochebuena y la Nochevieja no vienen al caso. Los Reyes Magos tampoco. Vamos a ser breves.",
+        "Voy a llevar los sobres al correo. ¿Los enviamos hoy?",
+        "Sí. Y no añadas nada más. Solo el cambio de fecha y la revisión del catálogo."
+      ]
+    }
+  }
+}

@@ -4,7 +4,7 @@ import { LessonNote } from './lesson-view';
 import type { PlayablePackage } from './content';
 import { GrammarGuide, StudyTopics } from './study-guide';
 
-const courseIdentity = z.object({ language: Language, level: Level, title: z.string() });
+const courseIdentity = z.object({ language: Language, level: Level, title: z.string(), edition: z.string().optional(), archived: z.boolean().optional() });
 const courseLesson = z.object({
   number: z.number().int().positive(),
   title: z.string(),
@@ -23,7 +23,7 @@ export const CourseLesson = courseLesson.extend({
   routeLessons: z.array(courseLesson.extend({ route: z.enum(['D', 'F']) })).optional(),
 });
 export type CourseLesson = z.infer<typeof CourseLesson>;
-export const CourseResponse = courseIdentity.extend({ lessons: z.array(CourseLesson) });
+export const CourseResponse = courseIdentity.extend({ lessons: z.array(CourseLesson), archiveAvailable: z.boolean().optional(), preview:z.string().optional() });
 export type CourseResponse = z.infer<typeof CourseResponse>;
 export const MyCoursesResponse = z.object({
   courses: z.array(
@@ -59,6 +59,13 @@ export const TheoryResponse = materialLesson.extend({
   grammarGuides: z.array(GrammarGuide).default([]),
 });
 export type TheoryResponse = z.infer<typeof TheoryResponse>;
+export const ArchiveCourseResponse = courseIdentity.extend({
+  lessons: z.array(z.object({slug:z.string(),number:z.number(),title:z.string(),edition:z.string().default('legacy'),runs:z.array(z.object({id:z.string(),runNumber:z.number(),finished:z.boolean(),updatedAt:z.string()}))})),
+});
+export const ArchivePlayResponse = courseIdentity.extend({
+  id:z.string(),slug:z.string(),number:z.number(),lessonTitle:z.string(),runNumber:z.number(),
+  decisions:z.array(z.string()),chatAvailable:z.boolean(),contact:z.object({name:z.string(),role:z.string(),context:z.string()}).optional(),
+});
 
 export function theoryNotes(content: PlayablePackage): LessonNote[] {
   const examples = new Map<string, string>();

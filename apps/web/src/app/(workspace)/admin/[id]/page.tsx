@@ -46,7 +46,7 @@ export default function ContactPage({ params }: { params: Promise<{ id: string }
       });
     return () => c.abort();
   }, [path, retry]);
-  async function save(action: 'notes' | 'contact' | 'role', input: unknown) {
+  async function save(action: 'notes' | 'contact' | 'role' | 'marketing-revoke', input: unknown) {
     if (busy) return;
     setBusy(true);
     setError('');
@@ -54,7 +54,7 @@ export default function ContactPage({ params }: { params: Promise<{ id: string }
     setConfirm(false);
     try {
       await api(path + '/' + action, OkResponse, {
-        method: action === 'notes' ? 'POST' : 'PATCH',
+        method: action === 'notes' || action === 'marketing-revoke' ? 'POST' : 'PATCH',
         body: body(input),
       });
       if (action === 'notes') setNote('');
@@ -63,9 +63,11 @@ export default function ContactPage({ params }: { params: Promise<{ id: string }
       setMessage(
         action === 'notes'
           ? 'Заметка добавлена.'
-          : action === 'role'
-            ? 'Права обновлены.'
-            : 'Контакт сохранён.',
+          : action === 'marketing-revoke'
+            ? 'Рекламная рассылка отключена.'
+            : action === 'role'
+              ? 'Права обновлены.'
+              : 'Контакт сохранён.',
       );
     } catch (e) {
       setError(errorText(e));
@@ -108,7 +110,20 @@ export default function ContactPage({ params }: { params: Promise<{ id: string }
                 <dd>{date(u.createdAt)}</dd>
                 <dt>Последний вход</dt>
                 <dd>{date(u.lastLoginAt)}</dd>
-                <dt>Выбранный курс</dt>
+                <dt>Рекламная рассылка</dt>
+                <dd>
+                  {u.marketingSubscribed ? 'Согласие получено' : 'Не подписан'}
+                  {u.marketingDataConsentAt && (
+                    <small> Обработка почты: {date(u.marketingDataConsentAt)}</small>
+                  )}
+                  {u.advertisingConsentAt && (
+                    <small> Реклама: {date(u.advertisingConsentAt)}</small>
+                  )}
+                  {u.marketingConsentVersion && (
+                    <small> Редакция: {u.marketingConsentVersion}</small>
+                  )}
+                </dd>
+                <dt>Текущий язык и уровень</dt>
                 <dd>
                   {languageNames[u.language]} · {u.level}
                 </dd>
@@ -117,6 +132,15 @@ export default function ContactPage({ params }: { params: Promise<{ id: string }
                   {data.runs} / {data.attempts}
                 </dd>
               </dl>
+              {u.marketingSubscribed && (
+                <button
+                  className="button secondary"
+                  disabled={busy}
+                  onClick={() => void save('marketing-revoke', {})}
+                >
+                  Отключить рекламную рассылку
+                </button>
+              )}
               {viewer.role === 'SUPERADMIN' && u.role !== 'SUPERADMIN' && (
                 <button
                   disabled={busy}
@@ -201,6 +225,23 @@ export default function ContactPage({ params }: { params: Promise<{ id: string }
               )}
             </section>
             <section className="panel crm-panel">
+              <h2>Обращения пользователя ({data.supportTicketCount})</h2>
+              {data.supportTickets.length ? (
+                <ul>
+                  {data.supportTickets.map((t) => (
+                    <li key={t.id}>
+                      <Link href={'/admin/support/' + t.id}>{t.subject}</Link> ·{' '}
+                      {t.status === 'NEW'
+                        ? 'Новое'
+                        : t.status === 'IN_PROGRESS'
+                          ? 'В работе'
+                          : 'Решено'}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>Обращений пока нет.</p>
+              )}
               <h2>Последние занятия</h2>
               {data.lessons.length ? (
                 <ul className="crm-timeline">

@@ -1,0 +1,2602 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-066b",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Не один человек на лодке",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 66"
+  },
+  "entrySceneId": "u85-arrival",
+  "resources": [
+    {
+      "id": "setting-85",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-aebd1647f525662fe8e0f59c",
+      "path": "assets/voices/es-a2-gemini/a1c535bc9e9d4ca567a70ff4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mateo",
+      "path": "assets/spanish-v2/portrait-mateo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-10e1961d2f0cb53fdbcb92cb",
+      "path": "assets/voices/es-a2-gemini/62228db3e11bded0f8fe05a6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-3cb63f9a90e5c039dea62780",
+      "path": "assets/voices/es-a2-gemini/569fe3690a9048885a206141.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g06",
+      "description": "Indefinido: ser/ir и частотные сильные формы"
+    },
+    {
+      "id": "es.a2.v22.10",
+      "description": "el empresario / la empresaria"
+    },
+    {
+      "id": "es.a2.v22.11",
+      "description": "el desempleo"
+    },
+    {
+      "id": "es.a2.v22.12",
+      "description": "el horario completo"
+    },
+    {
+      "id": "es.a2.v22.13",
+      "description": "la jornada"
+    },
+    {
+      "id": "es.a2.v22.14",
+      "description": "el contrato temporal"
+    },
+    {
+      "id": "es.a2.v22.15",
+      "description": "el sueldo mensual"
+    },
+    {
+      "id": "es.a2.v22.16",
+      "description": "las vacaciones pagadas"
+    },
+    {
+      "id": "es.a2.v22.17",
+      "description": "solicitar un trabajo"
+    },
+    {
+      "id": "es.a2.v22.18",
+      "description": "enviar el currículum"
+    },
+    {
+      "id": "es.a2.g06-qea5fd200",
+      "description": "Indefinido: ser/ir и частотные сильные формы"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u85-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "В старом списке смены Матео указан руководителем, но подводную работу выполняли другие сотрудники. Никита просит различить руководство и личное участие. Так будущий отчёт не будет приписывать одному человеку все наблюдения.",
+      "resourceId": "setting-85",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u85-next-arrival",
+          "label": "Далее",
+          "target": "u85-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u85-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-85",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u85-memory-known-0",
+          "label": "Продолжить",
+          "target": "u85-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-84",
+            "equals": true
+          }
+        },
+        {
+          "id": "u85-memory-known-1",
+          "label": "Продолжить",
+          "target": "u85-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-84",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u85-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-85",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u85-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u85-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-84",
+            "equals": true
+          }
+        },
+        {
+          "id": "u85-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u85-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-84",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u85-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Primero voy a revisar este documento.».",
+      "resourceId": "setting-85",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u85-next-memory-a",
+          "label": "Далее",
+          "target": "u85-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u85-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Primero quiero escuchar otra vez.».",
+      "resourceId": "setting-85",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u85-next-memory-b",
+          "label": "Далее",
+          "target": "u85-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u85-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-85",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u85-next-memory-neutral",
+          "label": "Далее",
+          "target": "u85-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u85-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Superficie / Observación directa",
+      "resourceId": "setting-85",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u85-next-artifact",
+          "label": "Далее",
+          "target": "practice-85-es-a2-v22-14-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-aebd1647f525662fe8e0f59c"
+    },
+    {
+      "id": "u85-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "То, что в прежнем выходе видел другой участник под водой.",
+      "resourceId": "setting-85",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u85-next-meaning-check",
+          "label": "Далее",
+          "target": "u85-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u85-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-85",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u85-decision-0",
+          "label": "Quiero hablar con el testigo directo.",
+          "target": "u85-answer-0",
+          "setFlags": {
+            "es.a2.choice-85": true
+          },
+          "journalEntry": "Свидетель получает точный вопрос."
+        },
+        {
+          "id": "u85-decision-1",
+          "label": "Quiero separar las tareas en la lista.",
+          "target": "u85-answer-1",
+          "setFlags": {
+            "es.a2.choice-85": false
+          },
+          "journalEntry": "Список перестаёт выглядеть как рассказ одного очевидца."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u85-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Le pregunto.",
+      "resourceId": "setting-85",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u85-next-answer-0",
+          "label": "Далее",
+          "target": "u85-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-10e1961d2f0cb53fdbcb92cb"
+    },
+    {
+      "id": "u85-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Свидетель получает точный вопрос.",
+      "resourceId": "setting-85",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u85-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u85-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien.",
+      "resourceId": "setting-85",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u85-next-answer-1",
+          "label": "Далее",
+          "target": "u85-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-3cb63f9a90e5c039dea62780"
+    },
+    {
+      "id": "u85-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Список перестаёт выглядеть как рассказ одного очевидца.",
+      "resourceId": "setting-85",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u85-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u85-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mateo, en el listado de turnos antiguos tú apareces como responsable, pero necesito saber quién vio la caja bajo el agua.",
+      "speakerId": "nikita",
+      "resourceId": "setting-85",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u85-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yo estuve arriba, en la superficie. No bajé en esa inmersión.",
+      "speakerId": "mateo",
+      "resourceId": "setting-85",
+      "marks": [
+        {
+          "text": "estuve",
+          "note": "es.a2.g06"
+        }
+      ],
+      "introduces": [
+        "es.a2.g06"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u85-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces no fuiste tú quien la vio. Necesitamos a la persona que estuvo abajo.",
+      "speakerId": "ines",
+      "resourceId": "setting-85",
+      "marks": [
+        {
+          "text": "fuiste",
+          "note": "es.a2.g06"
+        },
+        {
+          "text": "estuvo",
+          "note": "es.a2.g06"
+        }
+      ],
+      "introduces": [
+        "es.a2.g06",
+        "es.a2.g06"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u85-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Exacto. No quiero que el informe diga que tú lo viste todo. ¿Puedes llamar a quien estaba abajo?",
+      "speakerId": "nikita",
+      "resourceId": "setting-85",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u85-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, puedo llamarla. Ella trabaja con un contrato temporal y ahora está solicitando un trabajo fijo.",
+      "speakerId": "mateo",
+      "resourceId": "setting-85",
+      "marks": [
+        {
+          "text": "contrato temporal",
+          "note": "es.a2.v22.14"
+        },
+        {
+          "text": "solicitando un trabajo",
+          "note": "es.a2.v22.17"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.14",
+        "es.a2.v22.17"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u85-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y eso afecta a su testimonio?",
+      "speakerId": "ines",
+      "resourceId": "setting-85",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u85-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, pero su jornada es larga. Tiene horario completo y a veces no puede contestar el teléfono.",
+      "speakerId": "mateo",
+      "resourceId": "setting-85",
+      "marks": [
+        {
+          "text": "horario completo",
+          "note": "es.a2.v22.12"
+        },
+        {
+          "text": "jornada",
+          "note": "es.a2.v22.13"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.12",
+        "es.a2.v22.13"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u85-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entiendo. ¿Ella fue la que envió el currículum para otro puesto?",
+      "speakerId": "nikita",
+      "resourceId": "setting-85",
+      "marks": [
+        {
+          "text": "envió el currículum",
+          "note": "es.a2.v22.18"
+        },
+        {
+          "text": "fue",
+          "note": "es.a2.g06"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.18",
+        "es.a2.g06"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u85-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, envió el currículum la semana pasada. Quiere un sueldo mensual mejor y vacaciones pagadas.",
+      "speakerId": "mateo",
+      "resourceId": "setting-85",
+      "marks": [
+        {
+          "text": "sueldo mensual",
+          "note": "es.a2.v22.15"
+        },
+        {
+          "text": "vacaciones pagadas",
+          "note": "es.a2.v22.16"
+        },
+        {
+          "text": "envió el currículum",
+          "note": "es.a2.v22.18"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.15",
+        "es.a2.v22.16"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u85-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Es normal. Con el desempleo que hay, mucha gente busca algo estable. Además, el empresario local siempre busca gente para el puerto.",
+      "speakerId": "ines",
+      "resourceId": "setting-85",
+      "marks": [
+        {
+          "text": "empresario",
+          "note": "es.a2.v22.10"
+        },
+        {
+          "text": "desempleo",
+          "note": "es.a2.v22.11"
+        }
+      ],
+      "introduces": [
+        "es.a2.v22.10",
+        "es.a2.v22.11"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u85-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Pero eso no cambia lo que vio. Solo quiero separar su testimonio del tuyo.",
+      "speakerId": "nikita",
+      "resourceId": "setting-85",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u85-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Lo sé. Por eso te digo que hables con ella. Yo solo coordiné desde arriba.",
+      "speakerId": "mateo",
+      "resourceId": "setting-85",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u85-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien. Así el informe no dirá que un solo hombre lo vio todo.",
+      "speakerId": "ines",
+      "resourceId": "setting-85",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u85-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gracias, Mateo. Llámala, por favor. Y dile que no es una entrevista de trabajo.",
+      "speakerId": "nikita",
+      "resourceId": "setting-85",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u85-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Descuida. Le explicaré que solo necesitamos su observación directa.",
+      "speakerId": "mateo",
+      "resourceId": "setting-85",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-expanded-15",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u85-expanded-15",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perfecto. Cuando hables con ella, pregúntale exactamente qué vio y desde dónde.",
+      "speakerId": "ines",
+      "resourceId": "setting-85",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u85-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, puedo llamarla. Ella trabaja con un ____ y ahora está solicitando un trabajo fijo.",
+      "resourceId": "setting-85",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.14"
+      ],
+      "support": {
+        "model": "Sí, puedo llamarla. Ella trabaja con un contrato temporal y ahora está solicitando un trabajo fijo.",
+        "translation": "Да, могу ей позвонить. Она работает по временному договору и сейчас подаёт заявление на постоянную работу.",
+        "explanation": "временный договор"
+      },
+      "id": "practice-85-es-a2-v22-14-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.14",
+        "correct": "option-0",
+        "feedback": "временный договор",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "horario completo",
+          "target": "practice-85-es-a2-v22-14-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, puedo llamarla. Ella trabaja con un ____ y ahora está solicitando un trabajo fijo.",
+      "resourceId": "setting-85",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.14"
+      ],
+      "support": {
+        "model": "Sí, puedo llamarla. Ella trabaja con un contrato temporal y ahora está solicitando un trabajo fijo.",
+        "translation": "Да, могу ей позвонить. Она работает по временному договору и сейчас подаёт заявление на постоянную работу.",
+        "explanation": "временный договор"
+      },
+      "id": "practice-85-es-a2-v22-14-recall",
+      "caption": "Восстановите выражение: «временный договор»",
+      "exercise": {
+        "skill": "es.a2.v22.14",
+        "correct": "option-0",
+        "feedback": "временный договор",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "horario completo",
+          "target": "practice-85-es-a2-v22-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-14-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, puedo llamarla. Ella trabaja con un contrato temporal y ahora está ____ fijo.",
+      "resourceId": "setting-85",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.17"
+      ],
+      "support": {
+        "model": "Sí, puedo llamarla. Ella trabaja con un contrato temporal y ahora está solicitando un trabajo fijo.",
+        "translation": "Да, могу ей позвонить. Она работает по временному договору и сейчас подаёт заявление на постоянную работу.",
+        "explanation": "подавать заявление на работу"
+      },
+      "id": "practice-85-es-a2-v22-17-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.17",
+        "correct": "option-0",
+        "feedback": "подавать заявление на работу",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "horario completo",
+          "target": "practice-85-es-a2-v22-17-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, puedo llamarla. Ella trabaja con un contrato temporal y ahora está ____ fijo.",
+      "resourceId": "setting-85",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.17"
+      ],
+      "support": {
+        "model": "Sí, puedo llamarla. Ella trabaja con un contrato temporal y ahora está solicitando un trabajo fijo.",
+        "translation": "Да, могу ей позвонить. Она работает по временному договору и сейчас подаёт заявление на постоянную работу.",
+        "explanation": "подавать заявление на работу"
+      },
+      "id": "practice-85-es-a2-v22-17-recall",
+      "caption": "Восстановите выражение: «подавать заявление на работу»",
+      "exercise": {
+        "skill": "es.a2.v22.17",
+        "correct": "option-0",
+        "feedback": "подавать заявление на работу",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "horario completo",
+          "target": "practice-85-es-a2-v22-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, pero su jornada es larga. Tiene ____ y a veces no puede contestar el teléfono.",
+      "resourceId": "setting-85",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.12"
+      ],
+      "support": {
+        "model": "No, pero su jornada es larga. Tiene horario completo y a veces no puede contestar el teléfono.",
+        "translation": "Нет, но её рабочий день долгий. У неё полный график, и иногда она не может ответить на телефон.",
+        "explanation": "полный рабочий график"
+      },
+      "id": "practice-85-es-a2-v22-12-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.12",
+        "correct": "option-0",
+        "feedback": "полный рабочий график",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "horario completo",
+          "target": "practice-85-es-a2-v22-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-12-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, pero su jornada es larga. Tiene ____ y a veces no puede contestar el teléfono.",
+      "resourceId": "setting-85",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.12"
+      ],
+      "support": {
+        "model": "No, pero su jornada es larga. Tiene horario completo y a veces no puede contestar el teléfono.",
+        "translation": "Нет, но её рабочий день долгий. У неё полный график, и иногда она не может ответить на телефон.",
+        "explanation": "полный рабочий график"
+      },
+      "id": "practice-85-es-a2-v22-12-recall",
+      "caption": "Восстановите выражение: «полный рабочий график»",
+      "exercise": {
+        "skill": "es.a2.v22.12",
+        "correct": "option-0",
+        "feedback": "полный рабочий график",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "horario completo",
+          "target": "practice-85-es-a2-v22-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-12-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, pero su ____ es larga. Tiene horario completo y a veces no puede contestar el teléfono.",
+      "resourceId": "setting-85",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.13"
+      ],
+      "support": {
+        "model": "No, pero su jornada es larga. Tiene horario completo y a veces no puede contestar el teléfono.",
+        "translation": "Нет, но её рабочий день долгий. У неё полный график, и иногда она не может ответить на телефон.",
+        "explanation": "рабочий день; продолжительность работы"
+      },
+      "id": "practice-85-es-a2-v22-13-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.13",
+        "correct": "option-0",
+        "feedback": "рабочий день; продолжительность работы",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "jornada",
+          "target": "practice-85-es-a2-v22-18-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, pero su ____ es larga. Tiene horario completo y a veces no puede contestar el teléfono.",
+      "resourceId": "setting-85",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.13"
+      ],
+      "support": {
+        "model": "No, pero su jornada es larga. Tiene horario completo y a veces no puede contestar el teléfono.",
+        "translation": "Нет, но её рабочий день долгий. У неё полный график, и иногда она не может ответить на телефон.",
+        "explanation": "рабочий день; продолжительность работы"
+      },
+      "id": "practice-85-es-a2-v22-13-recall",
+      "caption": "Восстановите выражение: «рабочий день; продолжительность работы»",
+      "exercise": {
+        "skill": "es.a2.v22.13",
+        "correct": "option-0",
+        "feedback": "рабочий день; продолжительность работы",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.13"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "jornada",
+          "target": "practice-85-es-a2-v22-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entiendo. ¿Ella fue la que ____ para otro puesto?",
+      "resourceId": "setting-85",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.18"
+      ],
+      "support": {
+        "model": "Entiendo. ¿Ella fue la que envió el currículum para otro puesto?",
+        "translation": "Понимаю. Это она отправила резюме на другую должность?",
+        "explanation": "отправлять резюме"
+      },
+      "id": "practice-85-es-a2-v22-18-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.18",
+        "correct": "option-0",
+        "feedback": "отправлять резюме",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "envió el currículum",
+          "target": "practice-85-es-a2-v22-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Entiendo. ¿Ella fue la que ____ para otro puesto?",
+      "resourceId": "setting-85",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.18"
+      ],
+      "support": {
+        "model": "Entiendo. ¿Ella fue la que envió el currículum para otro puesto?",
+        "translation": "Понимаю. Это она отправила резюме на другую должность?",
+        "explanation": "отправлять резюме"
+      },
+      "id": "practice-85-es-a2-v22-18-recall",
+      "caption": "Восстановите выражение: «отправлять резюме»",
+      "exercise": {
+        "skill": "es.a2.v22.18",
+        "correct": "option-0",
+        "feedback": "отправлять резюме",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "envió el currículum",
+          "target": "practice-85-es-a2-v22-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, envió el currículum la semana pasada. Quiere un ____ mejor y vacaciones pagadas.",
+      "resourceId": "setting-85",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.15"
+      ],
+      "support": {
+        "model": "Sí, envió el currículum la semana pasada. Quiere un sueldo mensual mejor y vacaciones pagadas.",
+        "translation": "Да, она отправила резюме на прошлой неделе. Хочет лучшую месячную зарплату и оплачиваемый отпуск.",
+        "explanation": "месячная зарплата"
+      },
+      "id": "practice-85-es-a2-v22-15-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.15",
+        "correct": "option-0",
+        "feedback": "месячная зарплата",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "sueldo mensual",
+          "target": "practice-85-es-a2-v22-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, envió el currículum la semana pasada. Quiere un ____ mejor y vacaciones pagadas.",
+      "resourceId": "setting-85",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.15"
+      ],
+      "support": {
+        "model": "Sí, envió el currículum la semana pasada. Quiere un sueldo mensual mejor y vacaciones pagadas.",
+        "translation": "Да, она отправила резюме на прошлой неделе. Хочет лучшую месячную зарплату и оплачиваемый отпуск.",
+        "explanation": "месячная зарплата"
+      },
+      "id": "practice-85-es-a2-v22-15-recall",
+      "caption": "Восстановите выражение: «месячная зарплата»",
+      "exercise": {
+        "skill": "es.a2.v22.15",
+        "correct": "option-0",
+        "feedback": "месячная зарплата",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "sueldo mensual",
+          "target": "practice-85-es-a2-v22-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, envió el currículum la semana pasada. Quiere un sueldo mensual mejor y ____.",
+      "resourceId": "setting-85",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.16"
+      ],
+      "support": {
+        "model": "Sí, envió el currículum la semana pasada. Quiere un sueldo mensual mejor y vacaciones pagadas.",
+        "translation": "Да, она отправила резюме на прошлой неделе. Хочет лучшую месячную зарплату и оплачиваемый отпуск.",
+        "explanation": "оплачиваемый отпуск"
+      },
+      "id": "practice-85-es-a2-v22-16-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.16",
+        "correct": "option-0",
+        "feedback": "оплачиваемый отпуск",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "vacaciones pagadas",
+          "target": "practice-85-es-a2-v22-10-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, envió el currículum la semana pasada. Quiere un sueldo mensual mejor y ____.",
+      "resourceId": "setting-85",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.16"
+      ],
+      "support": {
+        "model": "Sí, envió el currículum la semana pasada. Quiere un sueldo mensual mejor y vacaciones pagadas.",
+        "translation": "Да, она отправила резюме на прошлой неделе. Хочет лучшую месячную зарплату и оплачиваемый отпуск.",
+        "explanation": "оплачиваемый отпуск"
+      },
+      "id": "practice-85-es-a2-v22-16-recall",
+      "caption": "Восстановите выражение: «оплачиваемый отпуск»",
+      "exercise": {
+        "skill": "es.a2.v22.16",
+        "correct": "option-0",
+        "feedback": "оплачиваемый отпуск",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "vacaciones pagadas",
+          "target": "practice-85-es-a2-v22-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Es normal. Con el desempleo que hay, mucha gente busca algo estable. Además, el ____ local siempre busca gente para el puerto.",
+      "resourceId": "setting-85",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.10"
+      ],
+      "support": {
+        "model": "Es normal. Con el desempleo que hay, mucha gente busca algo estable. Además, el empresario local siempre busca gente para el puerto.",
+        "translation": "Это нормально. При такой безработице многие ищут что-то стабильное. К тому же местный предприниматель всегда ищет людей для порта.",
+        "explanation": "предприниматель"
+      },
+      "id": "practice-85-es-a2-v22-10-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.10",
+        "correct": "option-0",
+        "feedback": "предприниматель",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "empresario",
+          "target": "practice-85-es-a2-v22-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-10-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-10-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Es normal. Con el desempleo que hay, mucha gente busca algo estable. Además, el ____ local siempre busca gente para el puerto.",
+      "resourceId": "setting-85",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.10"
+      ],
+      "support": {
+        "model": "Es normal. Con el desempleo que hay, mucha gente busca algo estable. Además, el empresario local siempre busca gente para el puerto.",
+        "translation": "Это нормально. При такой безработице многие ищут что-то стабильное. К тому же местный предприниматель всегда ищет людей для порта.",
+        "explanation": "предприниматель"
+      },
+      "id": "practice-85-es-a2-v22-10-recall",
+      "caption": "Восстановите выражение: «предприниматель»",
+      "exercise": {
+        "skill": "es.a2.v22.10",
+        "correct": "option-0",
+        "feedback": "предприниматель",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "empresario",
+          "target": "practice-85-es-a2-v22-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Es normal. Con el ____ que hay, mucha gente busca algo estable. Además, el empresario local siempre busca gente para el puerto.",
+      "resourceId": "setting-85",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.11"
+      ],
+      "support": {
+        "model": "Es normal. Con el desempleo que hay, mucha gente busca algo estable. Además, el empresario local siempre busca gente para el puerto.",
+        "translation": "Это нормально. При такой безработице многие ищут что-то стабильное. К тому же местный предприниматель всегда ищет людей для порта.",
+        "explanation": "безработица"
+      },
+      "id": "practice-85-es-a2-v22-11-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v22.11",
+        "correct": "option-0",
+        "feedback": "безработица",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "desempleo",
+          "target": "practice-85-es-a2-g06-qea5fd200-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-11-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Es normal. Con el ____ que hay, mucha gente busca algo estable. Además, el empresario local siempre busca gente para el puerto.",
+      "resourceId": "setting-85",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v22.11"
+      ],
+      "support": {
+        "model": "Es normal. Con el desempleo que hay, mucha gente busca algo estable. Además, el empresario local siempre busca gente para el puerto.",
+        "translation": "Это нормально. При такой безработице многие ищут что-то стабильное. К тому же местный предприниматель всегда ищет людей для порта.",
+        "explanation": "безработица"
+      },
+      "id": "practice-85-es-a2-v22-11-recall",
+      "caption": "Восстановите выражение: «безработица»",
+      "exercise": {
+        "skill": "es.a2.v22.11",
+        "correct": "option-0",
+        "feedback": "безработица",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v22.11"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "desempleo",
+          "target": "practice-85-es-a2-g06-qea5fd200-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "contrato temporal",
+          "target": "practice-85-es-a2-v22-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "solicitando un trabajo",
+          "target": "practice-85-es-a2-v22-11-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "practice-85-es-a2-g06-qea5fd200-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Ayer yo fui al puerto",
+      "caption": "Ser и ir в indefinido совпадают: fui/fuiste/fue/fuimos/fuisteis/fueron; смысл даёт контекст. Сильные основы: tuv-, estuv-, pud-, pus-, vin-, sup-, quis-, hic-; окончания -e/-iste/-o/-imos/-isteis/-ieron без акцента. Hacer: hizo; decir: dije/dijeron; traer: traje/trajeron; dar: di/dio; ver: vi/vio.",
+      "resourceId": "setting-85",
+      "marks": [
+        {
+          "text": "Ayer yo fui al puerto",
+          "note": "es.a2.g06"
+        }
+      ],
+      "introduces": [
+        "es.a2.g06-qea5fd200",
+        "es.a2.g06"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-85-es-a2-v22-14-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Ayer yo ____ al puerto",
+      "resourceId": "setting-85",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g06-qea5fd200"
+      ],
+      "support": {
+        "model": "Ayer yo fui al puerto",
+        "translation": "Вчера я пошёл в порт",
+        "explanation": "Ser и ir в indefinido совпадают: fui/fuiste/fue/fuimos/fuisteis/fueron; смысл даёт контекст. Сильные основы: tuv-, estuv-, pud-, pus-, vin-, sup-, quis-, hic-; окончания -e/-iste/-o/-imos/-isteis/-ieron без акцента. Hacer: hizo; decir: dije/dijeron; traer: traje/trajeron; dar: di/dio; ver: vi/vio."
+      },
+      "id": "practice-85-es-a2-g06-qea5fd200-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g06-qea5fd200",
+        "correct": "option-2",
+        "feedback": "Ser и ir в indefinido совпадают: fui/fuiste/fue/fuimos/fuisteis/fueron; смысл даёт контекст. Сильные основы: tuv-, estuv-, pud-, pus-, vin-, sup-, quis-, hic-; окончания -e/-iste/-o/-imos/-isteis/-ieron без акцента. Hacer: hizo; decir: dije/dijeron; traer: traje/trajeron; dar: di/dio; ver: vi/vio.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g06-qea5fd200"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "iba mañana",
+          "target": "practice-85-es-a2-g06-qea5fd200-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "fui",
+          "target": "u85-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "fue",
+          "target": "practice-85-es-a2-g06-qea5fd200-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-85",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Матео письменное подтверждение, что под водой был другой человек и именно он видел ящик.",
+      "resourceId": "setting-85",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-85",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g06",
+        "kind": "grammar",
+        "title": "Indefinido: ser/ir и частотные сильные формы",
+        "meaning": "Ser и ir в indefinido совпадают: fui/fuiste/fue/fuimos/fuisteis/fueron; смысл даёт контекст. Сильные основы: tuv-, estuv-, pud-, pus-, vin-, sup-, quis-, hic-; окончания -e/-iste/-o/-imos/-isteis/-ieron без акцента. Hacer: hizo; decir: dije/dijeron; traer: traje/trajeron; dar: di/dio; ver: vi/vio.",
+        "example": "Fui al puerto con Inés."
+      },
+      {
+        "key": "es.a2.v22.10",
+        "kind": "word",
+        "title": "el empresario / la empresaria",
+        "meaning": "предприниматель",
+        "example": "Es normal. Con el desempleo que hay, mucha gente busca algo estable. Además, el empresario local siempre busca gente para el puerto."
+      },
+      {
+        "key": "es.a2.v22.11",
+        "kind": "word",
+        "title": "el desempleo",
+        "meaning": "безработица",
+        "example": "Es normal. Con el desempleo que hay, mucha gente busca algo estable. Además, el empresario local siempre busca gente para el puerto."
+      },
+      {
+        "key": "es.a2.v22.12",
+        "kind": "word",
+        "title": "el horario completo",
+        "meaning": "полный рабочий график",
+        "example": "No, pero su jornada es larga. Tiene horario completo y a veces no puede contestar el teléfono."
+      },
+      {
+        "key": "es.a2.v22.13",
+        "kind": "word",
+        "title": "la jornada",
+        "meaning": "рабочий день; продолжительность работы",
+        "example": "No, pero su jornada es larga. Tiene horario completo y a veces no puede contestar el teléfono."
+      },
+      {
+        "key": "es.a2.v22.14",
+        "kind": "word",
+        "title": "el contrato temporal",
+        "meaning": "временный договор",
+        "example": "Sí, puedo llamarla. Ella trabaja con un contrato temporal y ahora está solicitando un trabajo fijo."
+      },
+      {
+        "key": "es.a2.v22.15",
+        "kind": "word",
+        "title": "el sueldo mensual",
+        "meaning": "месячная зарплата",
+        "example": "Sí, envió el currículum la semana pasada. Quiere un sueldo mensual mejor y vacaciones pagadas."
+      },
+      {
+        "key": "es.a2.v22.16",
+        "kind": "word",
+        "title": "las vacaciones pagadas",
+        "meaning": "оплачиваемый отпуск",
+        "example": "Sí, envió el currículum la semana pasada. Quiere un sueldo mensual mejor y vacaciones pagadas."
+      },
+      {
+        "key": "es.a2.v22.17",
+        "kind": "word",
+        "title": "solicitar un trabajo",
+        "meaning": "подавать заявление на работу",
+        "example": "Sí, puedo llamarla. Ella trabaja con un contrato temporal y ahora está solicitando un trabajo fijo."
+      },
+      {
+        "key": "es.a2.v22.18",
+        "kind": "word",
+        "title": "enviar el currículum",
+        "meaning": "отправлять резюме",
+        "example": "Entiendo. ¿Ella fue la que envió el currículum para otro puesto?"
+      },
+      {
+        "key": "es.a2.g06-qea5fd200",
+        "kind": "grammar",
+        "title": "Indefinido: ser/ir и частотные сильные формы",
+        "meaning": "Ser и ir в indefinido совпадают: fui/fuiste/fue/fuimos/fuisteis/fueron; смысл даёт контекст. Сильные основы: tuv-, estuv-, pud-, pus-, vin-, sup-, quis-, hic-; окончания -e/-iste/-o/-imos/-isteis/-ieron без акцента. Hacer: hizo; decir: dije/dijeron; traer: traje/trajeron; dar: di/dio; ver: vi/vio.",
+        "example": "Ayer yo fui al puerto"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-85",
+    "openings": [
+      "Nikita, ¿me escribes tu número de informe? Quiero mandarte un mensaje corto con lo que dije: yo estuve arriba y otra persona vio la caja.",
+      "Nikita, ¿me escribes tu número de informe? Quiero mandarte un mensaje corto con lo que dije: yo estuve arriba y otra persona vio la caja."
+    ],
+    "contact": "mateo",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Не один человек на лодке. Запись: Superficie / Observación directa. Подтверждённый ответ: То, что в прежнем выходе видел другой участник под водой.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Матео письменное подтверждение, что под водой был другой человек и именно он видел ящик.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-85",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": true
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v22.14",
+        "prompt": "Sí, puedo llamarla. Ella trabaja con un ____ y ahora está solicitando un trabajo fijo.",
+        "answer": "contrato temporal",
+        "wrong": [
+          "horario completo",
+          "solicitando un trabajo"
+        ],
+        "feedback": "временный договор",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.17",
+        "prompt": "Sí, puedo llamarla. Ella trabaja con un contrato temporal y ahora está ____ fijo.",
+        "answer": "solicitando un trabajo",
+        "wrong": [
+          "horario completo",
+          "contrato temporal"
+        ],
+        "feedback": "подавать заявление на работу",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.12",
+        "prompt": "No, pero su jornada es larga. Tiene ____ y a veces no puede contestar el teléfono.",
+        "answer": "horario completo",
+        "wrong": [
+          "solicitando un trabajo",
+          "contrato temporal"
+        ],
+        "feedback": "полный рабочий график",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.13",
+        "prompt": "No, pero su ____ es larga. Tiene horario completo y a veces no puede contestar el teléfono.",
+        "answer": "jornada",
+        "wrong": [
+          "solicitando un trabajo",
+          "contrato temporal"
+        ],
+        "feedback": "рабочий день; продолжительность работы",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.18",
+        "prompt": "Entiendo. ¿Ella fue la que ____ para otro puesto?",
+        "answer": "envió el currículum",
+        "wrong": [
+          "solicitando un trabajo",
+          "contrato temporal"
+        ],
+        "feedback": "отправлять резюме",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.15",
+        "prompt": "Sí, envió el currículum la semana pasada. Quiere un ____ mejor y vacaciones pagadas.",
+        "answer": "sueldo mensual",
+        "wrong": [
+          "contrato temporal",
+          "solicitando un trabajo"
+        ],
+        "feedback": "месячная зарплата",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.16",
+        "prompt": "Sí, envió el currículum la semana pasada. Quiere un sueldo mensual mejor y ____.",
+        "answer": "vacaciones pagadas",
+        "wrong": [
+          "contrato temporal",
+          "solicitando un trabajo"
+        ],
+        "feedback": "оплачиваемый отпуск",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.10",
+        "prompt": "Es normal. Con el desempleo que hay, mucha gente busca algo estable. Además, el ____ local siempre busca gente para el puerto.",
+        "answer": "empresario",
+        "wrong": [
+          "solicitando un trabajo",
+          "contrato temporal"
+        ],
+        "feedback": "предприниматель",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v22.11",
+        "prompt": "Es normal. Con el ____ que hay, mucha gente busca algo estable. Además, el empresario local siempre busca gente para el puerto.",
+        "answer": "desempleo",
+        "wrong": [
+          "contrato temporal",
+          "solicitando un trabajo"
+        ],
+        "feedback": "безработица",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g06-qea5fd200",
+        "prompt": "Ayer yo ____ al puerto",
+        "answer": "fui",
+        "wrong": [
+          "iba mañana",
+          "fue"
+        ],
+        "feedback": "Ser и ir в indefinido совпадают: fui/fuiste/fue/fuimos/fuisteis/fueron; смысл даёт контекст. Сильные основы: tuv-, estuv-, pud-, pus-, vin-, sup-, quis-, hic-; окончания -e/-iste/-o/-imos/-isteis/-ieron без акцента. Hacer: hizo; decir: dije/dijeron; traer: traje/trajeron; dar: di/dio; ver: vi/vio.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 66 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g06",
+        "title": "Pretérito indefinido: ser/ir и частотные сильные формы",
+        "overview": "Неправильные глаголы в indefinido имеют особые основы и окончания. Ser и ir совпадают по форме, различаются по контексту. Многие частотные глаголы имеют сильные основы (tuv-, estuv-, pud- и др.).",
+        "sections": [
+          {
+            "title": "Ser и ir: совпадение форм",
+            "paragraphs": [
+              "Глаголы ser (быть) и ir (идти) в indefinido имеют одинаковые формы: fui, fuiste, fue, fuimos, fuisteis, fueron. Значение определяется контекстом.",
+              "Например: Fui al cine (я пошёл в кино) vs. Fui profesor (я был учителем). В вопросах и отрицаниях контекст также проясняет смысл."
+            ],
+            "examples": [
+              {
+                "en": "Ayer fui al mercado.",
+                "ru": "Вчера я пошёл на рынок.",
+                "explanation": "Fui от ir, движение."
+              },
+              {
+                "en": "Mi abuelo fue médico.",
+                "ru": "Мой дедушка был врачом.",
+                "explanation": "Fue от ser, профессия в прошлом."
+              },
+              {
+                "en": "¿Fuiste tú el que llamó?",
+                "ru": "Это ты звонил?",
+                "explanation": "Fuiste от ser, идентификация."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Лицо",
+                "ser/ir"
+              ],
+              "rows": [
+                [
+                  "yo",
+                  "fui"
+                ],
+                [
+                  "tú",
+                  "fuiste"
+                ],
+                [
+                  "él/ella/usted",
+                  "fue"
+                ],
+                [
+                  "nosotros/as",
+                  "fuimos"
+                ],
+                [
+                  "vosotros/as",
+                  "fuisteis"
+                ],
+                [
+                  "ellos/ellas/ustedes",
+                  "fueron"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Сильные основы: tuv-, estuv-, pud-, pus-, vin-, sup-, quis-, hic-",
+            "paragraphs": [
+              "Многие глаголы имеют неправильную основу в indefinido, но одинаковые окончания: -e, -iste, -o, -imos, -isteis, -ieron (без ударения).",
+              "Список частотных: tener → tuv-; estar → estuv-; poder → pud-; poner → pus-; venir → vin-; saber → sup-; querer → quis-; hacer → hic- (но 3-е лицо hizo).",
+              "Обратите внимание: hacer в 3-м лице ед.ч. имеет форму hizo (не hico), а decir — dije, dijeron (основа dij-)."
+            ],
+            "examples": [
+              {
+                "en": "No pude abrir la puerta.",
+                "ru": "Я не смог открыть дверь.",
+                "explanation": "Poder: основа pud-, форма pude."
+              },
+              {
+                "en": "Ella tuvo un problema.",
+                "ru": "У неё была проблема.",
+                "explanation": "Tener: основа tuv-, форма tuvo."
+              },
+              {
+                "en": "Vinieron a las ocho.",
+                "ru": "Они пришли в восемь.",
+                "explanation": "Venir: основа vin-, форма vinieron."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Глагол",
+                "Основа",
+                "yo",
+                "tú",
+                "él/ella/usted",
+                "nosotros/as",
+                "vosotros/as",
+                "ellos/ellas/ustedes"
+              ],
+              "rows": [
+                [
+                  "tener",
+                  "tuv-",
+                  "tuve",
+                  "tuviste",
+                  "tuvo",
+                  "tuvimos",
+                  "tuvisteis",
+                  "tuvieron"
+                ],
+                [
+                  "estar",
+                  "estuv-",
+                  "estuve",
+                  "estuviste",
+                  "estuvo",
+                  "estuvimos",
+                  "estuvisteis",
+                  "estuvieron"
+                ],
+                [
+                  "poder",
+                  "pud-",
+                  "pude",
+                  "pudiste",
+                  "pudo",
+                  "pudimos",
+                  "pudisteis",
+                  "pudieron"
+                ],
+                [
+                  "poner",
+                  "pus-",
+                  "puse",
+                  "pusiste",
+                  "puso",
+                  "pusimos",
+                  "pusisteis",
+                  "pusieron"
+                ],
+                [
+                  "venir",
+                  "vin-",
+                  "vine",
+                  "viniste",
+                  "vino",
+                  "vinimos",
+                  "vinisteis",
+                  "vinieron"
+                ],
+                [
+                  "saber",
+                  "sup-",
+                  "supe",
+                  "supiste",
+                  "supo",
+                  "supimos",
+                  "supisteis",
+                  "supieron"
+                ],
+                [
+                  "querer",
+                  "quis-",
+                  "quise",
+                  "quisiste",
+                  "quiso",
+                  "quisimos",
+                  "quisisteis",
+                  "quisieron"
+                ],
+                [
+                  "hacer",
+                  "hic-",
+                  "hice",
+                  "hiciste",
+                  "hizo",
+                  "hicimos",
+                  "hicisteis",
+                  "hicieron"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Другие частотные неправильные: decir, traer, dar, ver",
+            "paragraphs": [
+              "Decir: dije, dijiste, dijo, dijimos, dijisteis, dijeron (основа dij-, 3-е лицо мн.ч. dijeron).",
+              "Traer: traje, trajiste, trajo, trajimos, trajisteis, trajeron (основа traj-).",
+              "Dar: di, diste, dio, dimos, disteis, dieron (особые формы, без ударения в 1-м и 3-м лице ед.ч.).",
+              "Ver: vi, viste, vio, vimos, visteis, vieron (формы без ударения, кроме 2-го лица ед.ч. и мн.ч.)."
+            ],
+            "examples": [
+              {
+                "en": "Ella dijo la verdad.",
+                "ru": "Она сказала правду.",
+                "explanation": "Decir: 3-е лицо ед.ч. dijo."
+              },
+              {
+                "en": "Traje el libro que pediste.",
+                "ru": "Я принёс книгу, которую ты просил.",
+                "explanation": "Traer: 1-е лицо ед.ч. traje."
+              },
+              {
+                "en": "Vi a tu hermano en el parque.",
+                "ru": "Я видел твоего брата в парке.",
+                "explanation": "Ver: 1-е лицо ед.ч. vi."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Лицо",
+                "decir",
+                "traer",
+                "dar",
+                "ver"
+              ],
+              "rows": [
+                [
+                  "yo",
+                  "dije",
+                  "traje",
+                  "di",
+                  "vi"
+                ],
+                [
+                  "tú",
+                  "dijiste",
+                  "trajiste",
+                  "diste",
+                  "viste"
+                ],
+                [
+                  "él/ella/usted",
+                  "dijo",
+                  "trajo",
+                  "dio",
+                  "vio"
+                ],
+                [
+                  "nosotros/as",
+                  "dijimos",
+                  "trajimos",
+                  "dimos",
+                  "vimos"
+                ],
+                [
+                  "vosotros/as",
+                  "dijisteis",
+                  "trajisteis",
+                  "disteis",
+                  "visteis"
+                ],
+                [
+                  "ellos/ellas/ustedes",
+                  "dijeron",
+                  "trajeron",
+                  "dieron",
+                  "vieron"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Отрицание и вопрос",
+            "paragraphs": [
+              "Отрицание: no + глагол. Вопрос: интонация или вопросительные слова. Формы не меняются.",
+              "Например: No fui a la fiesta. ¿Dónde estuviste ayer? ¿Qué dijo él?"
+            ],
+            "examples": [
+              {
+                "en": "No quise ir solo.",
+                "ru": "Я не захотел идти один.",
+                "explanation": "Querer: отрицание с no, форма quise."
+              },
+              {
+                "en": "¿Tuviste tiempo de leer el informe?",
+                "ru": "У тебя было время прочитать отчёт?",
+                "explanation": "Tener: вопрос, форма tuviste."
+              },
+              {
+                "en": "¿Qué hicieron ustedes el fin de semana?",
+                "ru": "Что вы делали на выходных?",
+                "explanation": "Hacer: вопрос с ustedes, форма hicieron."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Ayer fue al cine. (имея в виду 'я пошёл')",
+            "right": "Ayer fui al cine.",
+            "explanation": "Fue — форма 3-го лица ед.ч. (он/она/оно). Для 1-го лица ед.ч. используется fui."
+          },
+          {
+            "wrong": "Ella no pudo vino.",
+            "right": "Ella no pudo venir.",
+            "explanation": "После модального pudo в значении 'смогла' используется инфинитив venir, а не форма vino (3-е лицо indefinido)."
+          },
+          {
+            "wrong": "Hiciste la tarea? (без вопросительных знаков и с неверной формой для usted)",
+            "right": "¿Hiciste la tarea? / ¿Hizo usted la tarea?",
+            "explanation": "Для tú форма hiciste, для usted — hizo. Вопрос требует вопросительных знаков."
+          }
+        ],
+        "recap": [
+          "Ser и ir имеют одинаковые формы в indefinido: fui, fuiste, fue, fuimos, fuisteis, fueron.",
+          "Сильные основы (tuv-, estuv-, pud-, etc.) используют окончания -e, -iste, -o, -imos, -isteis, -ieron без ударения.",
+          "Hacer: hizo в 3-м лице ед.ч.; decir: dije, dijeron; traer: traje, trajeron; dar: di, dio; ver: vi, vio.",
+          "Отрицание и вопрос образуются стандартно, формы не меняются."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Nikita, ¿me escribes tu número de informe? Quiero mandarte un mensaje corto con lo que dije: yo estuve arriba y otra persona vio la caja.",
+        "translation": "Никита, напиши мне номер отчёта? Хочу отправить тебе короткое сообщение о том, что я сказал: я был наверху, а ящик видела другая."
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-066b-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Матео письменное подтверждение, что под водой был другой человек и именно он видел ящик.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Mi número de informe es 85-B. Escríbeme: «Mateo estuvo arriba; otra persona vio la caja».",
+              "translation": "Номер моего отчёта 85-B. Напиши мне: «Матео был наверху; ящик видела другая».",
+              "intent": "answer-goal-0",
+              "response": [
+                {}
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Es el informe 85-B. Pon por escrito: «No bajé; la caja la vio la persona que llamé».",
+              "translation": "Это отчёт 85-B. Напиши: «Я не спускался; ящик видела та, кому я позвонил».",
+              "intent": "answer-goal-1",
+              "response": [
+                {}
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, Mateo. Hasta luego.",
+              "translation": "Спасибо, Матео. До связи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, Mateo. Hasta luego.",
+                  "translation": "Спасибо, Матео. До связи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Никита, напиши мне номер отчёта? Хочу отправить тебе короткое сообщение о том, что я сказал: я был наверху, а ящик видела другая.",
+        "Никита, напиши мне номер отчёта? Хочу отправить тебе короткое сообщение о том, что я сказал: я был наверху, а ящик видела другая."
+      ],
+      "replies": [
+        {
+          "text": "Mi número de informe es 85-B. Escríbeme: «Mateo estuvo arriba; otra persona vio la caja».",
+          "translation": "Номер моего отчёта 85-B. Напиши мне: «Матео был наверху; ящик видела другая»."
+        },
+        {
+          "text": "Es el informe 85-B. Pon por escrito: «No bajé; la caja la vio la persona que llamé».",
+          "translation": "Это отчёт 85-B. Напиши: «Я не спускался; ящик видела та, кому я позвонил»."
+        }
+      ],
+      "patterns": [
+        "Mi número de informe es 85-B. Escríbeme: «Mateo estuvo arriba; otra persona vio la caja».",
+        "Es el informe 85-B. Pon por escrito: «No bajé; la caja la vio la persona que llamé».",
+        "Mateo, en el listado de turnos antiguos tú apareces como responsable, pero necesito saber quién vio la caja bajo el agua.",
+        "Yo estuve arriba, en la superficie. No bajé en esa inmersión.",
+        "Entonces no fuiste tú quien la vio. Necesitamos a la persona que estuvo abajo.",
+        "Exacto. No quiero que el informe diga que tú lo viste todo. ¿Puedes llamar a quien estaba abajo?",
+        "Sí, puedo llamarla. Ella trabaja con un contrato temporal y ahora está solicitando un trabajo fijo.",
+        "¿Y eso afecta a su testimonio?",
+        "No, pero su jornada es larga. Tiene horario completo y a veces no puede contestar el teléfono.",
+        "Entiendo. ¿Ella fue la que envió el currículum para otro puesto?",
+        "Sí, envió el currículum la semana pasada. Quiere un sueldo mensual mejor y vacaciones pagadas.",
+        "Es normal. Con el desempleo que hay, mucha gente busca algo estable. Además, el empresario local siempre busca gente para el puerto.",
+        "Pero eso no cambia lo que vio. Solo quiero separar su testimonio del tuyo.",
+        "Lo sé. Por eso te digo que hables con ella. Yo solo coordiné desde arriba.",
+        "Bien. Así el informe no dirá que un solo hombre lo vio todo.",
+        "Gracias, Mateo. Llámala, por favor. Y dile que no es una entrevista de trabajo.",
+        "Descuida. Le explicaré que solo necesitamos su observación directa.",
+        "Perfecto. Cuando hables con ella, pregúntale exactamente qué vio y desde dónde."
+      ]
+    }
+  }
+}

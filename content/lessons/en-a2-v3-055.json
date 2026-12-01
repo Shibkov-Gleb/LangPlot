@@ -1,0 +1,2170 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-055",
+    "version": "1.1.0",
+    "title": "Места на ночь",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 55"
+  },
+  "entrySceneId": "u94-arrival",
+  "resources": [
+    {
+      "id": "r94-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-94",
+      "path": "assets/season/hall.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-jo-94",
+      "path": "assets/first-act/jo.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v17.15",
+      "description": "reception"
+    },
+    {
+      "id": "v17.16",
+      "description": "receptionist"
+    },
+    {
+      "id": "v17.17",
+      "description": "guesthouse"
+    },
+    {
+      "id": "v17.18",
+      "description": "hostel"
+    },
+    {
+      "id": "v17.19",
+      "description": "campsite"
+    },
+    {
+      "id": "v17.20",
+      "description": "tent"
+    },
+    {
+      "id": "v17.21",
+      "description": "double room"
+    },
+    {
+      "id": "v17.22",
+      "description": "twin room"
+    },
+    {
+      "id": "v17.23",
+      "description": "single room"
+    },
+    {
+      "id": "v17.24",
+      "description": "booking / reservation"
+    },
+    {
+      "id": "v17.25",
+      "description": "sightseeing"
+    },
+    {
+      "id": "v17.26",
+      "description": "check in / check out"
+    },
+    {
+      "id": "v17.27",
+      "description": "stay overnight"
+    },
+    {
+      "id": "v17.28",
+      "description": "go on vacation"
+    },
+    {
+      "id": "g16",
+      "description": "Вежливые просьбы, разрешение и предложения"
+    },
+    {
+      "id": "g16-qd3d9aebb",
+      "description": "Вежливые просьбы, разрешение и предложения"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u94-arrival",
+      "text": "Поздний вечер. Джо по телефону помогает двум семьям изменить ночлег: нижняя дорога закрыта, а в её мотеле почти не осталось свободных мест. Лев держит раскрытую книгу бронирований. В школе готовят запасную комнату, но никого не переселяют без разговора. В соседнем помещении Мэй отдыхает после осмотра.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next",
+          "label": "Дальше",
+          "target": "u94-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u94-interlude-choice",
+      "text": "Как поможет Лев?",
+      "phase": "dialogue",
+      "layout": "choice",
+      "resourceId": "background-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-choose-0",
+          "label": "I’ll ask the family which beds they need.",
+          "translation": "Спрошу семью, какие кровати нужны.",
+          "target": "u94-interlude-response-0",
+          "setFlags": {
+            "interlude.94": true,
+            "known.interlude.94": true
+          }
+        },
+        {
+          "id": "u94-choose-1",
+          "label": "I’ll confirm the free rooms with the staff.",
+          "translation": "Уточню свободные номера у сотрудников.",
+          "target": "u94-interlude-response-1",
+          "setFlags": {
+            "interlude.94": false,
+            "known.interlude.94": true
+          }
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u94-interlude-response-0",
+      "text": "Джо даёт Льву дождаться ответа, не выбирая кровати за гостей. В книге остаётся подтверждённый тип номера.",
+      "phase": "dialogue",
+      "layout": "reading",
+      "resourceId": "background-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u94-interlude-response-1",
+      "text": "Лев сперва сверяет готовность комнат. Джо не обещает семье номер, который пока нельзя открыть.",
+      "phase": "dialogue",
+      "layout": "reading",
+      "resourceId": "background-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы"
+    },
+    {
+      "id": "u94-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Could you keep the booking book open? I have two families on the phone.",
+      "resourceId": "background-94",
+      "marks": [
+        {
+          "text": "booking",
+          "note": "v17.24"
+        },
+        {
+          "text": "Could you keep the booking book open?",
+          "note": "g16"
+        }
+      ],
+      "introduces": [
+        "v17.24",
+        "v17.24",
+        "g16",
+        "g16-qd3d9aebb"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-callback-93-known",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94"
+    },
+    {
+      "id": "u94-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Is the receptionist still at the motel?",
+      "resourceId": "background-94",
+      "marks": [
+        {
+          "text": "receptionist",
+          "note": "v17.16"
+        }
+      ],
+      "introduces": [
+        "v17.16",
+        "v17.16"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u94-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "At reception until ten. After that, the calls come to me.",
+      "resourceId": "background-94",
+      "marks": [
+        {
+          "text": "reception",
+          "note": "v17.15"
+        }
+      ],
+      "introduces": [
+        "v17.15",
+        "v17.15"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94"
+    },
+    {
+      "id": "u94-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "There is a single room free. Can one parent stay there?",
+      "resourceId": "background-94",
+      "marks": [
+        {
+          "text": "single room",
+          "note": "v17.23"
+        }
+      ],
+      "introduces": [
+        "v17.23",
+        "v17.23"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u94-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "They want to stay together. My double room has one big bed. The twin room has two separate beds.",
+      "resourceId": "background-94",
+      "marks": [
+        {
+          "text": "double room",
+          "note": "v17.21"
+        },
+        {
+          "text": "twin room",
+          "note": "v17.22"
+        }
+      ],
+      "introduces": [
+        "v17.21",
+        "v17.21",
+        "v17.22",
+        "v17.22"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-line-5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94"
+    },
+    {
+      "id": "u94-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Then we should ask which they need before we change the reservation.",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-line-6",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u94-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Yes. The guesthouse has another room. The hostel is full.",
+      "resourceId": "background-94",
+      "marks": [
+        {
+          "text": "guesthouse",
+          "note": "v17.17"
+        },
+        {
+          "text": "hostel",
+          "note": "v17.18"
+        }
+      ],
+      "introduces": [
+        "v17.17",
+        "v17.17",
+        "v17.18",
+        "v17.18"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94"
+    },
+    {
+      "id": "u94-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "And the family with a tent? Were they going to the campsite?",
+      "resourceId": "background-94",
+      "marks": [
+        {
+          "text": "campsite",
+          "note": "v17.19"
+        },
+        {
+          "text": "tent",
+          "note": "v17.20"
+        }
+      ],
+      "introduces": [
+        "v17.19",
+        "v17.19",
+        "v17.20",
+        "v17.20"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-main-8",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u94-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "They were. The lower road is closed. I can ask them to stay overnight here instead.",
+      "resourceId": "background-94",
+      "marks": [
+        {
+          "text": "stay overnight",
+          "note": "v17.27"
+        }
+      ],
+      "introduces": [
+        "v17.27",
+        "v17.27"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94"
+    },
+    {
+      "id": "u94-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "They went on vacation, not to sleep beside a search radio.",
+      "resourceId": "background-94",
+      "marks": [
+        {
+          "text": "went on vacation",
+          "note": "v17.28"
+        }
+      ],
+      "introduces": [
+        "v17.28",
+        "v17.28"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-main-10",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u94-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "I know. They can go sightseeing another day. First I want them to know where they can sleep.",
+      "resourceId": "background-94",
+      "marks": [
+        {
+          "text": "sightseeing",
+          "note": "v17.25"
+        }
+      ],
+      "introduces": [
+        "v17.25",
+        "v17.25"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-main-11",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94"
+    },
+    {
+      "id": "u94-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "When can they check in? Some guests checked out this morning.",
+      "resourceId": "background-94",
+      "marks": [
+        {
+          "text": "check in",
+          "note": "v17.26"
+        }
+      ],
+      "introduces": [
+        "v17.26",
+        "v17.26"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-main-12",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u94-expanded-main-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "After we check the rooms. I will ask the night staff to leave the light on.",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-main-13",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94"
+    },
+    {
+      "id": "u94-expanded-main-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I can write the room numbers clearly and keep the family names private.",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-94-main-v17-15-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "phase": "dialogue",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "id": "u94-callback-93-known",
+      "layout": "branch",
+      "text": "Продолжить",
+      "choices": [
+        {
+          "id": "known",
+          "label": "Продолжить",
+          "target": "u94-callback-93-state",
+          "condition": {
+            "flag": "known.interlude.93",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "unknown",
+          "label": "Продолжить",
+          "target": "u94-line-1",
+          "condition": {
+            "flag": "known.interlude.93",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "phase": "dialogue",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "id": "u94-callback-93-state",
+      "layout": "branch",
+      "text": "Продолжить",
+      "choices": [
+        {
+          "id": "state-0",
+          "label": "Продолжить",
+          "target": "u94-callback-93-a",
+          "condition": {
+            "flag": "interlude.93",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "state-1",
+          "label": "Продолжить",
+          "target": "u94-callback-93-b",
+          "condition": {
+            "flag": "interlude.93",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "phase": "dialogue",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "id": "u94-callback-93-a",
+      "layout": "reading",
+      "text": "Джо показывает семье стрелку Льва к прачечной. На ночлег люди придут в сухой одежде, если успеют договориться с дежурным.",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "phase": "dialogue",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "id": "u94-callback-93-b",
+      "layout": "reading",
+      "text": "Джо читает подписанные Львом часы работы. До открытия справочной она оставляет свой контакт для вопросов о дороге.",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-94-main-v17-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "At the small hotel, guests leave their keys at ____ before they go out.",
+      "speakerId": "jo",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.15"
+      ],
+      "caption": "Учебная ситуация. Представь, что ты гость в маленьком отеле и собираешься выйти в город.",
+      "exercise": {
+        "skill": "v17.15",
+        "correct": "pick-7be515493695",
+        "feedback": "«Reception» — это стойка регистрации, место, где оставляют ключи. «Receptionist» — человек, а «guesthouse» — здание, поэтому они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-bcba03a7a328",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7be515493695",
+          "label": "reception",
+          "target": "practice-94-main-v17-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8855017b831a",
+          "label": "guesthouse",
+          "target": "practice-94-main-v17-15-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94",
+      "practice": {
+        "hint": "Место, где оставляют ключи и задают вопросы.",
+        "solution": {
+          "text": "At the small hotel, guests leave their keys at reception before they go out.",
+          "translation": "В маленьком отеле гости оставляют ключи на стойке регистрации, прежде чем выйти.",
+          "explanation": "«Reception» — это стойка регистрации, место, где оставляют ключи. «Receptionist» — человек, а «guesthouse» — здание, поэтому они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-94-main-v17-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Is the ____ still at the motel?",
+      "speakerId": "lev",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «администратор на стойке». Ищите подходящую форму.",
+      "support": {
+        "model": "Is the receptionist still at the motel?",
+        "translation": "Администратор ещё в мотеле?",
+        "explanation": "Восстановите выражение «администратор на стойке» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v17.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «администратор на стойке» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "reception",
+          "target": "practice-94-main-v17-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "guesthouse",
+          "target": "practice-94-main-v17-16-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-94-main-v17-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ at the motel gives guests their room keys.",
+      "speakerId": "lev",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.16"
+      ],
+      "caption": "Учебная ситуация. Представь, что ты приехал в мотель и получаешь ключ от номера.",
+      "exercise": {
+        "skill": "v17.16",
+        "correct": "pick-788a63df2d52",
+        "feedback": "«Receptionist» — это администратор, человек, который выдаёт ключи. «Reception» — место, а «guesthouse» — здание, поэтому они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7a5203b6eeb4",
+          "label": "guesthouse",
+          "target": "practice-94-main-v17-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-788a63df2d52",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-47d76449ba56",
+          "label": "reception",
+          "target": "practice-94-main-v17-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Человек, который работает за стойкой и выдаёт ключи.",
+        "solution": {
+          "text": "The receptionist at the motel gives guests their room keys.",
+          "translation": "Администратор в мотеле выдаёт гостям ключи от номеров.",
+          "explanation": "«Receptionist» — это администратор, человек, который выдаёт ключи. «Reception» — место, а «guesthouse» — здание, поэтому они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-94-main-v17-17-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yes. The ____ has another room. The hostel is full.",
+      "speakerId": "jo",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.17"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «гостевой дом». Ищите подходящую форму.",
+      "support": {
+        "model": "Yes. The guesthouse has another room. The hostel is full.",
+        "translation": "Да. В гостевом доме есть ещё номер. Хостел заполнен.",
+        "explanation": "Восстановите выражение «гостевой дом» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v17.17",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «гостевой дом» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "guesthouse",
+          "target": "practice-94-main-v17-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "reception",
+          "target": "practice-94-main-v17-17-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94"
+    },
+    {
+      "id": "practice-94-main-v17-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "If the hotel is full, you can stay at a small ____ near the beach.",
+      "speakerId": "jo",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.17"
+      ],
+      "caption": "Учебная ситуация. Представь, что отель, в который ты хотел заселиться, занят.",
+      "exercise": {
+        "skill": "v17.17",
+        "correct": "pick-bbd7d4ef263d",
+        "feedback": "«Guesthouse» — это гостевой дом, где можно переночевать. «Reception» — стойка, а «receptionist» — человек, поэтому они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f0c3ac875fe9",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5f8796f73341",
+          "label": "reception",
+          "target": "practice-94-main-v17-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-bbd7d4ef263d",
+          "label": "guesthouse",
+          "target": "practice-94-main-v17-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94",
+      "practice": {
+        "hint": "Небольшой частный дом, где сдают комнаты.",
+        "solution": {
+          "text": "If the hotel is full, you can stay at a small guesthouse near the beach.",
+          "translation": "Если отель полон, ты можешь остановиться в маленьком гостевом доме недалеко от пляжа.",
+          "explanation": "«Guesthouse» — это гостевой дом, где можно переночевать. «Reception» — стойка, а «receptionist» — человек, поэтому они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-94-main-v17-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "For a cheap bed in a big room with other people, many young people choose a ____.",
+      "speakerId": "jo",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.18"
+      ],
+      "caption": "Учебная ситуация. Представь, что ты ищешь недорогое жильё для поездки с небольшим бюджетом.",
+      "exercise": {
+        "skill": "v17.18",
+        "correct": "pick-e1281df28d24",
+        "feedback": "«Hostel» — это хостел, недорогое жильё с общими комнатами. «Reception» и «receptionist» обозначают стойку и администратора, поэтому не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-80df65df462e",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1575a5db4895",
+          "label": "reception",
+          "target": "practice-94-main-v17-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e1281df28d24",
+          "label": "hostel",
+          "target": "practice-94-main-v17-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94",
+      "practice": {
+        "hint": "Недорогое место, где часто спят в общей комнате.",
+        "solution": {
+          "text": "For a cheap bed in a big room with other people, many young people choose a hostel.",
+          "translation": "Для недорогой кровати в большой комнате с другими людьми многие молодые люди выбирают хостел.",
+          "explanation": "«Hostel» — это хостел, недорогое жильё с общими комнатами. «Reception» и «receptionist» обозначают стойку и администратора, поэтому не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-94-main-v17-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We have a tent, so we want to find a ____ near the river.",
+      "speakerId": "lev",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.19"
+      ],
+      "caption": "Учебная ситуация. Представь, что ты едешь отдыхать с палаткой.",
+      "exercise": {
+        "skill": "v17.19",
+        "correct": "pick-c7b54a099df4",
+        "feedback": "«Campsite» — это кемпинг, место для палаток. «Receptionist» — человек, а «reception» — стойка, поэтому они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-962bb0817e43",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-518175f7a1e2",
+          "label": "reception",
+          "target": "practice-94-main-v17-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c7b54a099df4",
+          "label": "campsite",
+          "target": "practice-94-main-v17-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Место, где ставят палатки.",
+        "solution": {
+          "text": "We have a tent, so we want to find a campsite near the river.",
+          "translation": "У нас есть палатка, поэтому мы хотим найти кемпинг недалеко от реки.",
+          "explanation": "«Campsite» — это кемпинг, место для палаток. «Receptionist» — человек, а «reception» — стойка, поэтому они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-94-main-v17-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It is late, and the children are tired, so they sleep in a ____ at the campsite.",
+      "speakerId": "lev",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.20"
+      ],
+      "caption": "Учебная ситуация. Представь, что семья отдыхает на природе и готовится ко сну.",
+      "exercise": {
+        "skill": "v17.20",
+        "correct": "pick-829a18372a1e",
+        "feedback": "«Tent» — это палатка, в которой спят на природе. «Receptionist» и «reception» не связаны со сном на улице, поэтому не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-829a18372a1e",
+          "label": "tent",
+          "target": "practice-94-main-v17-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a2d8e426b598",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-614e8e6a9aeb",
+          "label": "reception",
+          "target": "practice-94-main-v17-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Укрытие из ткани для сна на улице.",
+        "solution": {
+          "text": "It is late, and the children are tired, so they sleep in a tent at the campsite.",
+          "translation": "Уже поздно, и дети устали, поэтому они спят в палатке на кемпинге.",
+          "explanation": "«Tent» — это палатка, в которой спят на природе. «Receptionist» и «reception» не связаны со сном на улице, поэтому не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-94-main-v17-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "For two people who want one big bed, ask for a ____.",
+      "speakerId": "jo",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.21"
+      ],
+      "caption": "Учебная ситуация. Представь, что ты бронируешь номер для пары.",
+      "exercise": {
+        "skill": "v17.21",
+        "correct": "pick-16f85182ec80",
+        "feedback": "«Double room» — это номер на двоих с одной большой кроватью. «Reception» и «receptionist» не обозначают тип номера, поэтому не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-4e6a316718ba",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-16f85182ec80",
+          "label": "double room",
+          "target": "practice-94-main-v17-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f77b76e21284",
+          "label": "reception",
+          "target": "practice-94-main-v17-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94",
+      "practice": {
+        "hint": "Номер с одной большой кроватью для двоих.",
+        "solution": {
+          "text": "For two people who want one big bed, ask for a double room.",
+          "translation": "Для двух человек, которые хотят одну большую кровать, попроси номер на двоих.",
+          "explanation": "«Double room» — это номер на двоих с одной большой кроватью. «Reception» и «receptionist» не обозначают тип номера, поэтому не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-94-main-v17-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "If you need two separate beds, book a ____.",
+      "speakerId": "jo",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.22"
+      ],
+      "caption": "Учебная ситуация. Представь, что ты бронируешь номер для двух человек, которым нужны отдельные кровати.",
+      "exercise": {
+        "skill": "v17.22",
+        "correct": "pick-e54608eb672b",
+        "feedback": "«Twin room» — это номер с двумя отдельными кроватями. «Reception» и «receptionist» не описывают номер, поэтому не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d96b22ce32b1",
+          "label": "reception",
+          "target": "practice-94-main-v17-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fa64dfb3d466",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e54608eb672b",
+          "label": "twin room",
+          "target": "practice-94-main-v17-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94",
+      "practice": {
+        "hint": "Номер с двумя отдельными кроватями.",
+        "solution": {
+          "text": "If you need two separate beds, book a twin room.",
+          "translation": "Если тебе нужны две отдельные кровати, забронируй номер с двумя отдельными кроватями.",
+          "explanation": "«Twin room» — это номер с двумя отдельными кроватями. «Reception» и «receptionist» не описывают номер, поэтому не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-94-main-v17-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I made a ____ for two nights at the hotel.",
+      "speakerId": "jo",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.24"
+      ],
+      "caption": "Учебная ситуация. Представь, что ты заранее договорился о месте в отеле.",
+      "exercise": {
+        "skill": "v17.24",
+        "correct": "pick-c90d19b6e04c",
+        "feedback": "«Booking» — это бронирование, договорённость о месте. «Reception» и «receptionist» не означают бронь, поэтому не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-c90d19b6e04c",
+          "label": "booking",
+          "target": "practice-94-main-v17-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a8d1a1370f7a",
+          "label": "reception",
+          "target": "practice-94-main-v17-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-22191f151bfc",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94",
+      "practice": {
+        "hint": "Договорённость о месте на определённые даты.",
+        "solution": {
+          "text": "I made a booking for two nights at the hotel.",
+          "translation": "Я сделал бронирование на две ночи в отеле.",
+          "explanation": "«Booking» — это бронирование, договорённость о месте. «Reception» и «receptionist» не означают бронь, поэтому не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-94-main-v17-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "On vacation, we go ____ to see the old castle and the museum.",
+      "speakerId": "jo",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.25"
+      ],
+      "caption": "Учебная ситуация. Представь, что ты в отпуске и хочешь посмотреть достопримечательности.",
+      "exercise": {
+        "skill": "v17.25",
+        "correct": "pick-f591e391e435",
+        "feedback": "«Sightseeing» — это осмотр достопримечательностей. «Reception» и «receptionist» не связаны с прогулками по интересным местам, поэтому не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ee61fca32540",
+          "label": "reception",
+          "target": "practice-94-main-v17-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-44c1f2f29412",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f591e391e435",
+          "label": "sightseeing",
+          "target": "practice-94-main-v17-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-94",
+      "practice": {
+        "hint": "Посещение интересных мест в отпуске.",
+        "solution": {
+          "text": "On vacation, we go sightseeing to see the old castle and the museum.",
+          "translation": "В отпуске мы идём осматривать достопримечательности, чтобы увидеть старый замок и музей.",
+          "explanation": "«Sightseeing» — это осмотр достопримечательностей. «Reception» и «receptionist» не связаны с прогулками по интересным местам, поэтому не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-94-main-v17-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "At the hotel, guests can ____ at the desk when they arrive.",
+      "speakerId": "lev",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.26"
+      ],
+      "caption": "Учебная ситуация. Представь, что ты приехал в отель и хочешь оформиться по прибытии.",
+      "exercise": {
+        "skill": "v17.26",
+        "correct": "pick-4906dbea0d2a",
+        "feedback": "«Check in» — это зарегистрироваться в отеле по прибытии. «Reception» и «receptionist» — существительные, они не подходят по смыслу и грамматике.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-4906dbea0d2a",
+          "label": "check in",
+          "target": "practice-94-main-v17-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0d49d3220478",
+          "label": "reception",
+          "target": "practice-94-main-v17-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f175dc2402da",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Оформиться в отеле по прибытии.",
+        "solution": {
+          "text": "At the hotel, guests can check in at the desk when they arrive.",
+          "translation": "В отеле гости могут зарегистрироваться на стойке, когда приезжают.",
+          "explanation": "«Check in» — это зарегистрироваться в отеле по прибытии. «Reception» и «receptionist» — существительные, они не подходят по смыслу и грамматике."
+        }
+      }
+    },
+    {
+      "id": "practice-94-main-v17-28-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Last summer, they ____ and stayed in a small hotel by the sea.",
+      "speakerId": "lev",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "v17.28"
+      ],
+      "caption": "Учебная ситуация. Представь, что ты рассказываешь о прошлом лете.",
+      "exercise": {
+        "skill": "v17.28",
+        "correct": "pick-16f780eae5f8",
+        "feedback": "«Went on vacation» — это поехали в отпуск, форма прошедшего времени. «Reception» и «receptionist» не являются глаголами и не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.28"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1e5b58d5ee9b",
+          "label": "receptionist",
+          "target": "practice-94-main-v17-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f532f986f112",
+          "label": "reception",
+          "target": "practice-94-main-v17-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-16f780eae5f8",
+          "label": "went on vacation",
+          "target": "practice-94-main-g16-qd3d9aebb-supported",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Поехали в отпуск.",
+        "solution": {
+          "text": "Last summer, they went on vacation and stayed in a small hotel by the sea.",
+          "translation": "Прошлым летом они поехали в отпуск и остановились в маленьком отеле у моря.",
+          "explanation": "«Went on vacation» — это поехали в отпуск, форма прошедшего времени. «Reception» и «receptionist» не являются глаголами и не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-94-main-g16-qd3d9aebb-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ you keep the book open, please?",
+      "speakerId": "lev",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "g16-qd3d9aebb"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "Could you keep the booking book open? I have two families on the phone.",
+        "translation": "Не мог бы подержать книгу бронирований открытой? На телефоне две семьи.",
+        "explanation": "Could you + основная форма — вежливая просьба. Could здесь не означает прошлое. Keep не получает to или -s после модального глагола."
+      },
+      "exercise": {
+        "skill": "g16-qd3d9aebb",
+        "correct": "option-0",
+        "feedback": "Could you + основная форма — вежливая просьба. Could здесь не означает прошлое. Keep не получает to или -s после модального глагола.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "Must to",
+          "target": "practice-94-main-g16-qd3d9aebb-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Could",
+          "target": "practice-94-main-g16-qd3d9aebb-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "Are",
+          "target": "practice-94-main-g16-qd3d9aebb-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-94-main-g16-qd3d9aebb-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ you open the window, please? It is very hot in here.",
+      "speakerId": "lev",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "objectiveIds": [
+        "g16-qd3d9aebb"
+      ],
+      "caption": "Учебная ситуация. Представь, что в комнате жарко, и ты вежливо просишь другого человека открыть окно.",
+      "exercise": {
+        "skill": "g16-qd3d9aebb",
+        "correct": "pick-3dad47a5fd76",
+        "feedback": "«Could you…?» — вежливая просьба к другому человеку. «Are» не подходит по смыслу, а «Must to» грамматически неверно.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g16-qd3d9aebb"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-dea6e39e3935",
+          "label": "Must to",
+          "target": "practice-94-main-g16-qd3d9aebb-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b6b9bbb7ba03",
+          "label": "Are",
+          "target": "practice-94-main-g16-qd3d9aebb-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3dad47a5fd76",
+          "label": "Could",
+          "target": "u94-interlude-choice",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Вежливая просьба к другому человеку что-то сделать.",
+        "solution": {
+          "text": "Could you open the window, please? It is very hot in here.",
+          "translation": "Не мог бы ты открыть окно, пожалуйста? Здесь очень жарко.",
+          "explanation": "«Could you…?» — вежливая просьба к другому человеку. «Are» не подходит по смыслу, а «Must to» грамматически неверно."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Джо продолжает реальную договорённость о ночлеге. Подготовленный ответ сохраняет имена гостей в личной книге.",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v17.15",
+        "kind": "word",
+        "title": "reception",
+        "meaning": "стойка регистрации"
+      },
+      {
+        "key": "v17.16",
+        "kind": "word",
+        "title": "receptionist",
+        "meaning": "администратор на стойке"
+      },
+      {
+        "key": "v17.17",
+        "kind": "word",
+        "title": "guesthouse",
+        "meaning": "гостевой дом"
+      },
+      {
+        "key": "v17.18",
+        "kind": "word",
+        "title": "hostel",
+        "meaning": "хостел"
+      },
+      {
+        "key": "v17.19",
+        "kind": "word",
+        "title": "campsite",
+        "meaning": "кемпинг; место для палаток"
+      },
+      {
+        "key": "v17.20",
+        "kind": "word",
+        "title": "tent",
+        "meaning": "палатка"
+      },
+      {
+        "key": "v17.21",
+        "kind": "word",
+        "title": "double room",
+        "meaning": "номер на двоих; часто с двуспальной кроватью"
+      },
+      {
+        "key": "v17.22",
+        "kind": "word",
+        "title": "twin room",
+        "meaning": "номер с двумя отдельными кроватями"
+      },
+      {
+        "key": "v17.23",
+        "kind": "word",
+        "title": "single room",
+        "meaning": "одноместный номер"
+      },
+      {
+        "key": "v17.24",
+        "kind": "word",
+        "title": "booking / reservation",
+        "meaning": "бронирование"
+      },
+      {
+        "key": "v17.25",
+        "kind": "word",
+        "title": "sightseeing",
+        "meaning": "осмотр достопримечательностей"
+      },
+      {
+        "key": "v17.26",
+        "kind": "word",
+        "title": "check in / check out",
+        "meaning": "зарегистрироваться / выписаться"
+      },
+      {
+        "key": "v17.27",
+        "kind": "word",
+        "title": "stay overnight",
+        "meaning": "остаться на ночь"
+      },
+      {
+        "key": "v17.28",
+        "kind": "word",
+        "title": "go on vacation",
+        "meaning": "поехать в отпуск"
+      },
+      {
+        "key": "g16",
+        "kind": "grammar",
+        "title": "Вежливые просьбы, разрешение и предложения",
+        "meaning": "Выбирай конструкцию по тому, кто должен действовать. Could you…? просит другого сделать что-то; May I…? спрашивает разрешение для себя; Would you like…? предлагает что-то собеседнику.",
+        "example": "Could you keep the booking book open? I have two families on the phone."
+      },
+      {
+        "key": "g16-qd3d9aebb",
+        "kind": "grammar",
+        "title": "Вежливые просьбы, разрешение и предложения",
+        "meaning": "Выбирай конструкцию по тому, кто должен действовать. Could you…? просит другого сделать что-то; May I…? спрашивает разрешение для себя; Would you like…? предлагает что-то собеседнику.",
+        "example": "Could you keep the booking book open? I have two families on the phone."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "interlude.94",
+    "carryFlags": [
+      "interlude.93"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "interlude.94"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v17.15",
+        "prompt": "At ____ until ten. After that, the calls come to me.",
+        "answer": "reception",
+        "wrong": [
+          "receptionist",
+          "guesthouse"
+        ],
+        "feedback": "Восстановите выражение «стойка регистрации» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.16",
+        "prompt": "Is the ____ still at the motel?",
+        "answer": "receptionist",
+        "wrong": [
+          "reception",
+          "guesthouse"
+        ],
+        "feedback": "Восстановите выражение «администратор на стойке» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.17",
+        "prompt": "Yes. The ____ has another room. The hostel is full.",
+        "answer": "guesthouse",
+        "wrong": [
+          "reception",
+          "receptionist"
+        ],
+        "feedback": "Восстановите выражение «гостевой дом» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.18",
+        "prompt": "Yes. The guesthouse has another room. The ____ is full.",
+        "answer": "hostel",
+        "wrong": [
+          "reception",
+          "receptionist"
+        ],
+        "feedback": "Восстановите выражение «хостел» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.19",
+        "prompt": "And the family with a tent? Were they going to the ____?",
+        "answer": "campsite",
+        "wrong": [
+          "reception",
+          "receptionist"
+        ],
+        "feedback": "Восстановите выражение «кемпинг; место для палаток» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.20",
+        "prompt": "And the family with a ____? Were they going to the campsite?",
+        "answer": "tent",
+        "wrong": [
+          "reception",
+          "receptionist"
+        ],
+        "feedback": "Восстановите выражение «палатка» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.21",
+        "prompt": "They want to stay together. My ____ has one big bed. The twin room has two separate beds.",
+        "answer": "double room",
+        "wrong": [
+          "reception",
+          "receptionist"
+        ],
+        "feedback": "Восстановите выражение «номер на двоих; часто с двуспальной кроватью» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.22",
+        "prompt": "They want to stay together. My double room has one big bed. The ____ has two separate beds.",
+        "answer": "twin room",
+        "wrong": [
+          "reception",
+          "receptionist"
+        ],
+        "feedback": "Восстановите выражение «номер с двумя отдельными кроватями» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.23",
+        "prompt": "There is a ____ free. Can one parent stay there?",
+        "answer": "single room",
+        "wrong": [
+          "reception",
+          "receptionist"
+        ],
+        "feedback": "Восстановите выражение «одноместный номер» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.24",
+        "prompt": "Could you keep the ____ book open? I have two families on the phone.",
+        "answer": "booking",
+        "wrong": [
+          "reception",
+          "receptionist"
+        ],
+        "feedback": "Восстановите выражение «бронирование» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.25",
+        "prompt": "I know. They can go ____ another day. First I want them to know where they can sleep.",
+        "answer": "sightseeing",
+        "wrong": [
+          "reception",
+          "receptionist"
+        ],
+        "feedback": "Восстановите выражение «осмотр достопримечательностей» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.26",
+        "prompt": "When can they ____? Some guests checked out this morning.",
+        "answer": "check in",
+        "wrong": [
+          "reception",
+          "receptionist"
+        ],
+        "feedback": "Восстановите выражение «зарегистрироваться / выписаться» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.27",
+        "prompt": "They were. The lower road is closed. I can ask them to ____ here instead.",
+        "answer": "stay overnight",
+        "wrong": [
+          "reception",
+          "receptionist"
+        ],
+        "feedback": "Восстановите выражение «остаться на ночь» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.28",
+        "prompt": "They ____, not to sleep beside a search radio.",
+        "answer": "went on vacation",
+        "wrong": [
+          "reception",
+          "receptionist"
+        ],
+        "feedback": "Восстановите выражение «поехать в отпуск» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g16-qd3d9aebb",
+        "prompt": "____ you keep the book open, please?",
+        "answer": "Could",
+        "wrong": [
+          "Are",
+          "Must to"
+        ],
+        "feedback": "Could you + основная форма — вежливая просьба. Could здесь не означает прошлое. Keep не получает to или -s после модального глагола.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r94-rain",
+    "contact": "jo",
+    "contactRole": "Кафе",
+    "phoneContext": "Джо продолжает реальную договорённость о ночлеге. Подготовленный ответ сохраняет имена гостей в личной книге.",
+    "openings": [
+      "Please leave those names in my booking book, not on the public board.",
+      "Please leave those names in my booking book, not on the public board."
+    ],
+    "reply": "Thank you. Then the staff can help without showing everyone the family names.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Верхняя школа, стол бронирований",
+      "time": "Поздний вечер субботы",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 52 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g16",
+        "title": "Вежливые просьбы, разрешение и предложения",
+        "overview": "Выбирай конструкцию по тому, кто должен действовать. Could you…? просит другого сделать что-то; May I…? спрашивает разрешение для себя; Would you like…? предлагает что-то собеседнику.",
+        "sections": [
+          {
+            "title": "Кто делает действие",
+            "paragraphs": [
+              "Вежливость создаётся и формой, и спокойным тоном. Please обычно ставится в начале или конце просьбы. Can you…? также подходит в повседневном общении; could часто звучит мягче."
+            ],
+            "table": {
+              "headers": [
+                "Цель",
+                "Шаблон",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Попросить другого",
+                  "Could you + V1, please?",
+                  "Could you read this, please?"
+                ],
+                [
+                  "Получить разрешение",
+                  "May I / Could I + V1?",
+                  "May I sit here?"
+                ],
+                [
+                  "Предложить предмет",
+                  "Would you like + существительное?",
+                  "Would you like some tea?"
+                ],
+                [
+                  "Пригласить к действию",
+                  "Would you like to + V1?",
+                  "Would you like to sit down?"
+                ],
+                [
+                  "Вежливо выразить желание",
+                  "I’d like + существительное / to + V1",
+                  "I’d like a ticket. / I’d like to leave."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Как ответить",
+            "paragraphs": [
+              "На просьбу: Sure. / Of course. / Sorry, I can’t right now. На запрос разрешения: Yes, you can. / Of course. Для отказа полезно короткое объяснение: Sorry, that seat is taken.",
+              "На Would you like some tea? отвечай Yes, please или No, thank you. На приглашение Would you like to come? подходит I’d love to. Не обязательно копировать вспомогательный глагол в каждом разговорном ответе."
+            ],
+            "examples": [
+              {
+                "en": "Could you read my line back to me, please?",
+                "ru": "Не могли бы вы прочесть мне мою строку вслух?"
+              },
+              {
+                "en": "May we turn the power off now?",
+                "ru": "Можно нам сейчас отключить питание?"
+              },
+              {
+                "en": "Would you like a seat by the window?",
+                "ru": "Хотите сесть у окна?"
+              },
+              {
+                "en": "I’d like to check the time.",
+                "ru": "Я хотел бы проверить время."
+              }
+            ]
+          },
+          {
+            "title": "Различай просьбу и предложение",
+            "paragraphs": [
+              "Would you like me to help? предлагает мою помощь: «Хотите, я помогу?» Could you help me? просит помощи у собеседника. В обоих случаях за вежливой формой важно увидеть направление действия.",
+              "Would like не равно like: Do you like tea? спрашивает о предпочтении вообще, Would you like some tea? предлагает чай сейчас. После would like to нужна начальная форма, а не -ing."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Would like you a chair?",
+            "right": "Would you like a chair?",
+            "explanation": "В вопросе would ставится перед you."
+          },
+          {
+            "wrong": "Could you to read it?",
+            "right": "Could you read it?",
+            "explanation": "После could нужен V1 без to."
+          },
+          {
+            "wrong": "I’d like checking it.",
+            "right": "I’d like to check it.",
+            "explanation": "После would like для действия используется to + V1."
+          }
+        ],
+        "recap": [
+          "Кто должен действовать — я или собеседник?",
+          "Предлагаю предмет или действие? Для действия после would like нужен to.",
+          "Проверь порядок слов в вопросе и подходящий вежливый ответ."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-055-phone",
+      "version": "1.0.0",
+      "goal": "Джо продолжает реальную договорённость о ночлеге. Подготовленный ответ сохраняет имена гостей в личной книге.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "Of course. I can put only the room numbers on our list.",
+              "translation": "Конечно. В наш список могу внести только номера комнат.",
+              "response": [
+                {
+                  "text": "Thank you. Then the staff can help without showing everyone the family names.",
+                  "translation": "Спасибо. Тогда сотрудники смогут помочь, не показывая всем имена семей."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "Please leave those names in my booking book, not on the public board.",
+        "translation": "Пожалуйста, оставь те имена в моей книге бронирований, а не на общей доске."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Пожалуйста, оставь те имена в моей книге бронирований, а не на общей доске.",
+        "Пожалуйста, оставь те имена в моей книге бронирований, а не на общей доске."
+      ],
+      "replies": [
+        {
+          "text": "Of course. I can put only the room numbers on our list.",
+          "translation": "Конечно. В наш список могу внести только номера комнат."
+        }
+      ],
+      "patterns": [
+        "Of course. I can put only the room numbers on our list.",
+        "Could you keep the booking book open? I have two families on the phone.",
+        "Is the receptionist still at the motel?",
+        "At reception until ten. After that, the calls come to me.",
+        "There is a single room free. Can one parent stay there?",
+        "They want to stay together. My double room has one big bed. The twin room has two separate beds.",
+        "Then we should ask which they need before we change the reservation.",
+        "Yes. The guesthouse has another room. The hostel is full.",
+        "And the family with a tent? Were they going to the campsite?",
+        "They were. The lower road is closed. I can ask them to stay overnight here instead.",
+        "They went on vacation, not to sleep beside a search radio.",
+        "I know. They can go sightseeing another day. First I want them to know where they can sleep.",
+        "When can they check in? Some guests checked out this morning.",
+        "After we check the rooms. I will ask the night staff to leave the light on.",
+        "I can write the room numbers clearly and keep the family names private."
+      ]
+    }
+  }
+}

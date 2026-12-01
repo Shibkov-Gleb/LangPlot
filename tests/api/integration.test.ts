@@ -1,3 +1,4 @@
+import { registrationConsents } from '../registration-consents';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -19,6 +20,7 @@ let recoverJobs: () => Promise<void>;
 let recoverChats: () => Promise<void>;
 const schema = `langplot_test_${randomUUID().replaceAll('-', '')}`;
 async function request(route: string, method = 'GET', data?: unknown, sessionCookie = cookie) {
+  if (['/session/register','/session/owner'].includes(route) && data && typeof data==='object') data={...registrationConsents,...data};
   const response = await fetch(`${base}${route}`, {
     method,
     headers: {
@@ -532,7 +534,7 @@ describe.sequential('PostgreSQL API integration', () => {
     });
     expect(course.lessons[30]?.routeLessons).toHaveLength(2);
     expect(course.lessons.filter((l) => l.status === 'planned')).toHaveLength(0);
-    expect((await request('/courses/de/B1')).data.lessons).toEqual([]);
+    expect((await request('/courses/de/B1')).data.lessons).toHaveLength(135);
     expect((await request('/courses/fr/a2')).status).toBe(404);
     expect((await request('/lessons/unknown/theory')).status).toBe(404);
     expect((await request('/materials')).data.lessons).toEqual([]);
@@ -562,7 +564,7 @@ describe.sequential('PostgreSQL API integration', () => {
           world.levels.map((x) => x.level).join(',') === 'A1,A2,B1',
       ),
     ).toBe(true);
-    expect((await call('/my-courses', 'POST', { language: 'de', level: 'A2' })).status).toBe(409);
+    expect((await call('/my-courses', 'POST', { language: 'de', level: 'B2' })).status).toBe(409);
     expect((await call('/my-courses', 'POST', { language: 'en', level: 'B2' })).status).toBe(409);
     const added = await Promise.all(
       [1, 2].map(() => call('/my-courses', 'POST', { language: 'en', level: 'A2' })),
@@ -591,7 +593,9 @@ describe.sequential('PostgreSQL API integration', () => {
     // Build a sparse legacy history as an administrator; a learner cannot skip
     // chapters to create these saves now. The progress count must still dedupe.
     await db.user.update({ where: { id: reg.data.user.id }, data: { role: 'ADMIN' } });
-    for (const lesson of [...readyLessons.values()].filter((l) => l.number === 31)) {
+    for (const lesson of [...readyLessons.values()].filter(
+      (l) => l.course.language === 'en' && l.course.level === 'A2' && l.number === 31,
+    )) {
       play = (await call('/lessons/' + lesson.slug + '/plays', 'POST', {})).data.play;
       await db.playthrough.update({
         where: { id: play.id },
@@ -607,6 +611,7 @@ describe.sequential('PostgreSQL API integration', () => {
     await db.courseEnrollment.deleteMany({ where: { userId: reg.data.user.id } });
     expect((await call('/my-courses')).data.courses[0].completedLessons).toBe(2);
   });
+
   it('opens theory before study and enforces sequential prerequisites on every play route with a staff bypass', async () => {
     const { readyLessons, lessonAvailability } =
       await import('../../apps/api/src/course-catalog.js');

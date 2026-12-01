@@ -9,6 +9,7 @@ import {
   OkResponse,
   ProfileResponse,
   GuestSessionResponse,
+  LEGAL_VERSION,
 } from '@langplot/shared';
 import { config, isQaRequest } from './config.js';
 import { db } from './db.js';
@@ -23,6 +24,7 @@ declare global {
 }
 import { guestPrefix, isLessonGuest, lockGuest, mergeGuest } from './guest-lesson.js';
 import { attributeAccount, ensureVisit } from './visits.js';
+import { marketingFlags } from './marketing-preferences.js';
 import { initializeTrial } from './billing-service.js';
 import { passwordDigest, verifyPassword } from './password-crypto.js';
 import { temporaryPasswordLogin, clearRecoveryCookie } from './password-recovery.js';
@@ -98,6 +100,7 @@ export function profile(user: User) {
     email,
     role,
     subscribed: user.subscribedAt !== null,
+    ...marketingFlags(user),
   };
 }
 async function issueSession(req: Request, res: Response, tx: Prisma.TransactionClient, user: User) {
@@ -164,6 +167,14 @@ export async function createAccount(req: Request, res: Response, owner = false) 
         role: owner ? 'SUPERADMIN' : 'USER',
         level: 'A2',
         lastLoginAt: new Date(),
+        termsAcceptedAt: new Date(),
+        termsVersion: LEGAL_VERSION,
+        personalDataConsentAt: new Date(),
+        personalDataVersion: LEGAL_VERSION,
+        marketingDataConsentAt: input.marketingDataConsent ? new Date() : null,
+        advertisingConsentAt: input.advertisingConsent ? new Date() : null,
+        marketingConsentVersion: LEGAL_VERSION,
+        marketingUnsubscribeToken: randomBytes(32).toString('hex'),
       };
       const guest = !owner && req.guest;
       if (guest) await lockGuest(tx, guest);
@@ -173,6 +184,19 @@ export async function createAccount(req: Request, res: Response, owner = false) 
             data: { ...data, demoKey: null, createdAt: new Date() },
           })
         : await tx.user.create({ data });
+      await tx.consentRecord.createMany({
+        data: [
+          { kind: 'TERMS', granted: true },
+          { kind: 'ACCOUNT_DATA', granted: true },
+          { kind: 'MARKETING_DATA', granted: input.marketingDataConsent },
+          { kind: 'ADVERTISEMENT', granted: input.advertisingConsent },
+        ].map((choice) => ({
+          ...choice,
+          userId: user.id,
+          version: LEGAL_VERSION,
+          source: 'registration',
+        })),
+      });
       await initializeTrial(tx, user.id, user.createdAt);
       await attributeAccount(tx, req, user, true);
       const setCookie = await issueSession(req, res, tx, user);

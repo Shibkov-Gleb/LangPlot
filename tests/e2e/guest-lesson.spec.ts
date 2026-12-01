@@ -96,6 +96,8 @@ test('с главной можно пройти полный первый уро
     await page.getByLabel('Имя', { exact: true }).fill('Путешественник');
     await page.getByLabel('Электронная почта').fill(email);
     await page.getByLabel('Пароль').fill(randomUUID());
+    await page.locator('input[name="termsAccepted"]').check();
+    await page.locator('input[name="personalDataConsent"]').check();
     await btn('Зарегистрироваться').click();
     await page.getByRole('dialog', { name: 'Семь дней — ваша история' })
       .getByRole('button', { name: /Начать учиться/ }).click();

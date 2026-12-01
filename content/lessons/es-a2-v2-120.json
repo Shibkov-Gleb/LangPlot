@@ -1,0 +1,2513 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-120",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Причина и цена",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 120"
+  },
+  "entrySceneId": "u154-arrival",
+  "resources": [
+    {
+      "id": "setting-154",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-5a7a922683b01ea4e7db47e4",
+      "path": "assets/voices/es-a2-gemini/142f66cce911f87c3e676693.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mateo",
+      "path": "assets/spanish-v2/portrait-mateo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-a02d272e879e8312171f45a9",
+      "path": "assets/voices/es-a2-gemini/b2a5628d07fb79b472f3a727.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-bdf772a98318c67795f5d08e",
+      "path": "assets/voices/es-a2-gemini/a6219e72ad9cb8013d194a1a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    }
+  ],
+  "characters": [
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g31",
+      "description": "Причина и последовательность: porque/como/por eso"
+    },
+    {
+      "id": "es.a2.v40.10",
+      "description": "la condición"
+    },
+    {
+      "id": "es.a2.v40.11",
+      "description": "la comparación"
+    },
+    {
+      "id": "es.a2.v40.12",
+      "description": "la elección"
+    },
+    {
+      "id": "es.a2.v40.13",
+      "description": "además"
+    },
+    {
+      "id": "es.a2.v40.14",
+      "description": "por eso"
+    },
+    {
+      "id": "es.a2.v40.15",
+      "description": "por ejemplo"
+    },
+    {
+      "id": "es.a2.v40.16",
+      "description": "sin embargo"
+    },
+    {
+      "id": "es.a2.v40.17",
+      "description": "aunque"
+    },
+    {
+      "id": "es.a2.v40.18",
+      "description": "mientras"
+    },
+    {
+      "id": "es.a2.g31-qa83c1abc",
+      "description": "Причина и последовательность: porque/como/por eso"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u154-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Матео получает оплату за выполненную работу и отказывается от дополнительной премии за сокрытие найденной записи. Деньги на лодку всё ещё нужны. Решение значимо именно потому, что отказ ему дорого обходится.",
+      "resourceId": "setting-154",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u154-next-arrival",
+          "label": "Далее",
+          "target": "u154-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u154-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-154",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u154-memory-known-0",
+          "label": "Продолжить",
+          "target": "u154-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-153",
+            "equals": true
+          }
+        },
+        {
+          "id": "u154-memory-known-1",
+          "label": "Продолжить",
+          "target": "u154-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-153",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u154-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-154",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u154-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u154-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-153",
+            "equals": true
+          }
+        },
+        {
+          "id": "u154-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u154-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-153",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u154-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Escribo «Lucía».».",
+      "resourceId": "setting-154",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u154-next-memory-a",
+          "label": "Далее",
+          "target": "u154-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u154-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero separar las dos frases.».",
+      "resourceId": "setting-154",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u154-next-memory-b",
+          "label": "Далее",
+          "target": "u154-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u154-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-154",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u154-next-memory-neutral",
+          "label": "Далее",
+          "target": "u154-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u154-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Pago por trabajo / Oferta de silencio rechazada",
+      "resourceId": "setting-154",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u154-next-artifact",
+          "label": "Далее",
+          "target": "practice-154-es-a2-v40-10-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-5a7a922683b01ea4e7db47e4"
+    },
+    {
+      "id": "u154-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Отказаться от выгодной премии за молчание, сохранив право на честную оплату труда.",
+      "resourceId": "setting-154",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u154-next-meaning-check",
+          "label": "Далее",
+          "target": "u154-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u154-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-154",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u154-decision-0",
+          "label": "Cobras por el trabajo.",
+          "target": "u154-answer-0",
+          "setFlags": {
+            "es.a2.choice-154": true
+          },
+          "journalEntry": "Команда не требует бесплатного героизма."
+        },
+        {
+          "id": "u154-decision-1",
+          "label": "Quiero dejar clara la oferta de Vidal.",
+          "target": "u154-answer-1",
+          "setFlags": {
+            "es.a2.choice-154": false
+          },
+          "journalEntry": "Предложение становится частью ответственности финансиста."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u154-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Eso sí.",
+      "resourceId": "setting-154",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u154-next-answer-0",
+          "label": "Далее",
+          "target": "u154-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-a02d272e879e8312171f45a9"
+    },
+    {
+      "id": "u154-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Команда не требует бесплатного героизма.",
+      "resourceId": "setting-154",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u154-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u154-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La anoto.",
+      "resourceId": "setting-154",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u154-next-answer-1",
+          "label": "Далее",
+          "target": "u154-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-bdf772a98318c67795f5d08e"
+    },
+    {
+      "id": "u154-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Предложение становится частью ответственности финансиста.",
+      "resourceId": "setting-154",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u154-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u154-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mateo, aquí tienes el pago por el trabajo de ayer. Todo está correcto.",
+      "speakerId": "nikita",
+      "resourceId": "setting-154",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита передаёт деньги.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u154-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gracias. La condición era revisar el casco y las cuerdas, y eso hice.",
+      "speakerId": "mateo",
+      "resourceId": "setting-154",
+      "marks": [
+        {
+          "text": "La condición",
+          "note": "es.a2.v40.10"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.10"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео пересчитывает купюры.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u154-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, y la comparación de las fotos muestra que el equipo está en buen estado. Pero hay algo más importante.",
+      "speakerId": "ines",
+      "resourceId": "setting-154",
+      "marks": [
+        {
+          "text": "la comparación",
+          "note": "es.a2.v40.11"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.11"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес показывает снимки.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u154-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Escucha, Mateo. Además del pago, puedo darte una prima extra si no mencionas la grabación que encontraste.",
+      "speakerId": "nikita",
+      "resourceId": "setting-154",
+      "marks": [
+        {
+          "text": "Además",
+          "note": "es.a2.v40.13"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.13"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита понижает голос.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u154-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Una prima por callar? No, gracias. Necesito el dinero, pero no por eso voy a mentir.",
+      "speakerId": "mateo",
+      "resourceId": "setting-154",
+      "marks": [
+        {
+          "text": "por eso",
+          "note": "es.a2.v40.14"
+        },
+        {
+          "text": "por eso",
+          "note": "es.a2.g31"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.14",
+        "es.a2.g31"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео качает головой.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u154-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La verdad no es una parte del precio. La elección es tuya, pero la honestidad no se negocia.",
+      "speakerId": "ines",
+      "resourceId": "setting-154",
+      "marks": [
+        {
+          "text": "La elección",
+          "note": "es.a2.v40.12"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.12"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес говорит спокойно.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u154-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+      "speakerId": "nikita",
+      "resourceId": "setting-154",
+      "marks": [
+        {
+          "text": "Por ejemplo",
+          "note": "es.a2.v40.15"
+        },
+        {
+          "text": "Sin embargo",
+          "note": "es.a2.v40.16"
+        },
+        {
+          "text": "Aunque",
+          "note": "es.a2.v40.17"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.15",
+        "es.a2.v40.16",
+        "es.a2.v40.17"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита нервно вертит брелок.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u154-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Exacto. Por eso no acepto. Primero, porque es mentira; luego, porque perjudica la investigación.",
+      "speakerId": "mateo",
+      "resourceId": "setting-154",
+      "marks": [
+        {
+          "text": "Por eso",
+          "note": "es.a2.v40.14"
+        },
+        {
+          "text": "Por eso",
+          "note": "es.a2.g31"
+        },
+        {
+          "text": "Primero",
+          "note": "es.a2.g31"
+        },
+        {
+          "text": "porque",
+          "note": "es.a2.g31"
+        },
+        {
+          "text": "porque",
+          "note": "es.a2.g31"
+        }
+      ],
+      "introduces": [
+        "es.a2.g31",
+        "es.a2.g31",
+        "es.a2.g31",
+        "es.a2.g31"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео кладёт деньги в карман.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u154-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mientras hablamos, el tiempo pasa. La decisión está clara: Mateo cobra por su trabajo, pero no por ocultar información.",
+      "speakerId": "ines",
+      "resourceId": "setting-154",
+      "marks": [
+        {
+          "text": "Mientras",
+          "note": "es.a2.v40.18"
+        }
+      ],
+      "introduces": [
+        "es.a2.v40.18"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес смотрит на обоих.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u154-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Está bien, está bien. No hay prima. Solo el pago acordado. Pero piénsalo: la grabación puede cambiar las cosas.",
+      "speakerId": "nikita",
+      "resourceId": "setting-154",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита убирает брелок.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u154-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Lo sé. Y por eso mismo no la escondo. Además, necesito el dinero para la lámpara de la lancha, no para comprar silencios.",
+      "speakerId": "mateo",
+      "resourceId": "setting-154",
+      "marks": [
+        {
+          "text": "Además",
+          "note": "es.a2.v40.13"
+        },
+        {
+          "text": "por eso",
+          "note": "es.a2.v40.14"
+        },
+        {
+          "text": "por eso",
+          "note": "es.a2.g31"
+        }
+      ],
+      "introduces": [
+        "es.a2.g31"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео говорит твёрдо.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u154-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Como dice Mateo, la verdad no tiene precio. Y la lancha puede esperar un poco más.",
+      "speakerId": "ines",
+      "resourceId": "setting-154",
+      "marks": [
+        {
+          "text": "Como",
+          "note": "es.a2.g31"
+        }
+      ],
+      "introduces": [
+        "es.a2.g31"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Инес улыбается.",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u154-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "De acuerdo. Toma el pago completo. Y... gracias por ser claro.",
+      "speakerId": "nikita",
+      "resourceId": "setting-154",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Никита протягивает деньги.",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u154-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gracias a ti. Ahora, si me disculpáis, tengo que revisar la lancha antes de que anochezca.",
+      "speakerId": "mateo",
+      "resourceId": "setting-154",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u154-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "caption": "Матео направляется к выходу.",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Gracias. ____ era revisar el casco y las cuerdas, y eso hice.",
+      "resourceId": "setting-154",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.10"
+      ],
+      "support": {
+        "model": "Gracias. La condición era revisar el casco y las cuerdas, y eso hice.",
+        "translation": "Спасибо. Условие было проверить шлем и верёвки, и я это сделал.",
+        "explanation": "условие"
+      },
+      "id": "practice-154-es-a2-v40-10-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.10",
+        "correct": "option-0",
+        "feedback": "условие",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-10-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "Además",
+          "target": "practice-154-es-a2-v40-10-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Gracias. ____ era revisar el casco y las cuerdas, y eso hice.",
+      "resourceId": "setting-154",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.10"
+      ],
+      "support": {
+        "model": "Gracias. La condición era revisar el casco y las cuerdas, y eso hice.",
+        "translation": "Спасибо. Условие было проверить шлем и верёвки, и я это сделал.",
+        "explanation": "условие"
+      },
+      "id": "practice-154-es-a2-v40-10-recall",
+      "caption": "Восстановите выражение: «условие»",
+      "exercise": {
+        "skill": "es.a2.v40.10",
+        "correct": "option-0",
+        "feedback": "условие",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "Además",
+          "target": "practice-154-es-a2-v40-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, y ____ de las fotos muestra que el equipo está en buen estado. Pero hay algo más importante.",
+      "resourceId": "setting-154",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.11"
+      ],
+      "support": {
+        "model": "Sí, y la comparación de las fotos muestra que el equipo está en buen estado. Pero hay algo más importante.",
+        "translation": "Да, и сравнение фотографий показывает, что снаряжение в хорошем состоянии. Но есть кое-что важнее.",
+        "explanation": "сравнение"
+      },
+      "id": "practice-154-es-a2-v40-11-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.11",
+        "correct": "option-0",
+        "feedback": "сравнение",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "Además",
+          "target": "practice-154-es-a2-v40-11-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-11-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, y ____ de las fotos muestra que el equipo está en buen estado. Pero hay algo más importante.",
+      "resourceId": "setting-154",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.11"
+      ],
+      "support": {
+        "model": "Sí, y la comparación de las fotos muestra que el equipo está en buen estado. Pero hay algo más importante.",
+        "translation": "Да, и сравнение фотографий показывает, что снаряжение в хорошем состоянии. Но есть кое-что важнее.",
+        "explanation": "сравнение"
+      },
+      "id": "practice-154-es-a2-v40-11-recall",
+      "caption": "Восстановите выражение: «сравнение»",
+      "exercise": {
+        "skill": "es.a2.v40.11",
+        "correct": "option-0",
+        "feedback": "сравнение",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.11"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "Además",
+          "target": "practice-154-es-a2-v40-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Escucha, Mateo. ____ del pago, puedo darte una prima extra si no mencionas la grabación que encontraste.",
+      "resourceId": "setting-154",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.13"
+      ],
+      "support": {
+        "model": "Escucha, Mateo. Además del pago, puedo darte una prima extra si no mencionas la grabación que encontraste.",
+        "translation": "Слушай, Матео. Кроме оплаты, я могу дать тебе дополнительную премию, если ты не упомянешь запись, которую нашёл.",
+        "explanation": "кроме того"
+      },
+      "id": "practice-154-es-a2-v40-13-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.13",
+        "correct": "option-0",
+        "feedback": "кроме того",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-13-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Además",
+          "target": "practice-154-es-a2-v40-14-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Escucha, Mateo. ____ del pago, puedo darte una prima extra si no mencionas la grabación que encontraste.",
+      "resourceId": "setting-154",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.13"
+      ],
+      "support": {
+        "model": "Escucha, Mateo. Además del pago, puedo darte una prima extra si no mencionas la grabación que encontraste.",
+        "translation": "Слушай, Матео. Кроме оплаты, я могу дать тебе дополнительную премию, если ты не упомянешь запись, которую нашёл.",
+        "explanation": "кроме того"
+      },
+      "id": "practice-154-es-a2-v40-13-recall",
+      "caption": "Восстановите выражение: «кроме того»",
+      "exercise": {
+        "skill": "es.a2.v40.13",
+        "correct": "option-0",
+        "feedback": "кроме того",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.13"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Además",
+          "target": "practice-154-es-a2-v40-14-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Una prima por callar? No, gracias. Necesito el dinero, pero no ____ voy a mentir.",
+      "resourceId": "setting-154",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.14"
+      ],
+      "support": {
+        "model": "¿Una prima por callar? No, gracias. Necesito el dinero, pero no por eso voy a mentir.",
+        "translation": "Премия за молчание? Нет, спасибо. Мне нужны деньги, но поэтому я не собираюсь лгать.",
+        "explanation": "поэтому"
+      },
+      "id": "practice-154-es-a2-v40-14-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.14",
+        "correct": "option-0",
+        "feedback": "поэтому",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "por eso",
+          "target": "practice-154-es-a2-v40-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-14-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Una prima por callar? No, gracias. Necesito el dinero, pero no ____ voy a mentir.",
+      "resourceId": "setting-154",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.14"
+      ],
+      "support": {
+        "model": "¿Una prima por callar? No, gracias. Necesito el dinero, pero no por eso voy a mentir.",
+        "translation": "Премия за молчание? Нет, спасибо. Мне нужны деньги, но поэтому я не собираюсь лгать.",
+        "explanation": "поэтому"
+      },
+      "id": "practice-154-es-a2-v40-14-recall",
+      "caption": "Восстановите выражение: «поэтому»",
+      "exercise": {
+        "skill": "es.a2.v40.14",
+        "correct": "option-0",
+        "feedback": "поэтому",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "por eso",
+          "target": "practice-154-es-a2-v40-12-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "La verdad no es una parte del precio. ____ es tuya, pero la honestidad no se negocia.",
+      "resourceId": "setting-154",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.12"
+      ],
+      "support": {
+        "model": "La verdad no es una parte del precio. La elección es tuya, pero la honestidad no se negocia.",
+        "translation": "Правда не является частью цены. Выбор за тобой, но честность не обсуждается.",
+        "explanation": "выбор"
+      },
+      "id": "practice-154-es-a2-v40-12-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.12",
+        "correct": "option-0",
+        "feedback": "выбор",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-12-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "La elección",
+          "target": "practice-154-es-a2-v40-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-12-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "La verdad no es una parte del precio. ____ es tuya, pero la honestidad no se negocia.",
+      "resourceId": "setting-154",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.12"
+      ],
+      "support": {
+        "model": "La verdad no es una parte del precio. La elección es tuya, pero la honestidad no se negocia.",
+        "translation": "Правда не является частью цены. Выбор за тобой, но честность не обсуждается.",
+        "explanation": "выбор"
+      },
+      "id": "practice-154-es-a2-v40-12-recall",
+      "caption": "Восстановите выражение: «выбор»",
+      "exercise": {
+        "skill": "es.a2.v40.12",
+        "correct": "option-0",
+        "feedback": "выбор",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "La elección",
+          "target": "practice-154-es-a2-v40-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-12-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+      "resourceId": "setting-154",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.15"
+      ],
+      "support": {
+        "model": "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+        "translation": "Например, ты мог бы сказать, что ничего не видел. Однако запись существует. Хотя ты не поверишь, для меня это тоже проблема.",
+        "explanation": "например"
+      },
+      "id": "practice-154-es-a2-v40-15-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.15",
+        "correct": "option-0",
+        "feedback": "например",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Por ejemplo",
+          "target": "practice-154-es-a2-v40-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+      "resourceId": "setting-154",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.15"
+      ],
+      "support": {
+        "model": "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+        "translation": "Например, ты мог бы сказать, что ничего не видел. Однако запись существует. Хотя ты не поверишь, для меня это тоже проблема.",
+        "explanation": "например"
+      },
+      "id": "practice-154-es-a2-v40-15-recall",
+      "caption": "Восстановите выражение: «например»",
+      "exercise": {
+        "skill": "es.a2.v40.15",
+        "correct": "option-0",
+        "feedback": "например",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Por ejemplo",
+          "target": "practice-154-es-a2-v40-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Por ejemplo, podrías decir que no viste nada. ____, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+      "resourceId": "setting-154",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.16"
+      ],
+      "support": {
+        "model": "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+        "translation": "Например, ты мог бы сказать, что ничего не видел. Однако запись существует. Хотя ты не поверишь, для меня это тоже проблема.",
+        "explanation": "однако"
+      },
+      "id": "practice-154-es-a2-v40-16-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.16",
+        "correct": "option-0",
+        "feedback": "однако",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "Sin embargo",
+          "target": "practice-154-es-a2-v40-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Por ejemplo, podrías decir que no viste nada. ____, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+      "resourceId": "setting-154",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.16"
+      ],
+      "support": {
+        "model": "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+        "translation": "Например, ты мог бы сказать, что ничего не видел. Однако запись существует. Хотя ты не поверишь, для меня это тоже проблема.",
+        "explanation": "однако"
+      },
+      "id": "practice-154-es-a2-v40-16-recall",
+      "caption": "Восстановите выражение: «однако»",
+      "exercise": {
+        "skill": "es.a2.v40.16",
+        "correct": "option-0",
+        "feedback": "однако",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Sin embargo",
+          "target": "practice-154-es-a2-v40-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. ____ no lo creas, para mí también es un problema.",
+      "resourceId": "setting-154",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.17"
+      ],
+      "support": {
+        "model": "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+        "translation": "Например, ты мог бы сказать, что ничего не видел. Однако запись существует. Хотя ты не поверишь, для меня это тоже проблема.",
+        "explanation": "хотя"
+      },
+      "id": "practice-154-es-a2-v40-17-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.17",
+        "correct": "option-0",
+        "feedback": "хотя",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-17-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Aunque",
+          "target": "practice-154-es-a2-v40-18-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. ____ no lo creas, para mí también es un problema.",
+      "resourceId": "setting-154",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.17"
+      ],
+      "support": {
+        "model": "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+        "translation": "Например, ты мог бы сказать, что ничего не видел. Однако запись существует. Хотя ты не поверишь, для меня это тоже проблема.",
+        "explanation": "хотя"
+      },
+      "id": "practice-154-es-a2-v40-17-recall",
+      "caption": "Восстановите выражение: «хотя»",
+      "exercise": {
+        "skill": "es.a2.v40.17",
+        "correct": "option-0",
+        "feedback": "хотя",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "Aunque",
+          "target": "practice-154-es-a2-v40-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ hablamos, el tiempo pasa. La decisión está clara: Mateo cobra por su trabajo, pero no por ocultar información.",
+      "resourceId": "setting-154",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.18"
+      ],
+      "support": {
+        "model": "Mientras hablamos, el tiempo pasa. La decisión está clara: Mateo cobra por su trabajo, pero no por ocultar información.",
+        "translation": "Пока мы говорим, время идёт. Решение ясно: Матео получает оплату за работу, но не за сокрытие информации.",
+        "explanation": "пока; в то время как"
+      },
+      "id": "practice-154-es-a2-v40-18-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v40.18",
+        "correct": "option-0",
+        "feedback": "пока; в то время как",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Mientras",
+          "target": "practice-154-es-a2-g31-qa83c1abc-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-18-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ hablamos, el tiempo pasa. La decisión está clara: Mateo cobra por su trabajo, pero no por ocultar información.",
+      "resourceId": "setting-154",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v40.18"
+      ],
+      "support": {
+        "model": "Mientras hablamos, el tiempo pasa. La decisión está clara: Mateo cobra por su trabajo, pero no por ocultar información.",
+        "translation": "Пока мы говорим, время идёт. Решение ясно: Матео получает оплату за работу, но не за сокрытие информации.",
+        "explanation": "пока; в то время как"
+      },
+      "id": "practice-154-es-a2-v40-18-recall",
+      "caption": "Восстановите выражение: «пока; в то время как»",
+      "exercise": {
+        "skill": "es.a2.v40.18",
+        "correct": "option-0",
+        "feedback": "пока; в то время как",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v40.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "La condición",
+          "target": "practice-154-es-a2-v40-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Mientras",
+          "target": "practice-154-es-a2-g31-qa83c1abc-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "la comparación",
+          "target": "practice-154-es-a2-v40-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "practice-154-es-a2-g31-qa83c1abc-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Следствие: Llovía. Por eso esperamos",
+      "caption": "Porque вводит причину после основного сообщения. Como с причиной обычно ставится в начале: como llovía, esperamos. Por eso вводит следствие. Primero, luego, después, al final делают порядок понятным. Следствие не равно доказанной причине: различайте факт и догадку.",
+      "resourceId": "setting-154",
+      "marks": [
+        {
+          "text": "Следствие: Llovía. Por eso esperamos",
+          "note": "es.a2.g31"
+        }
+      ],
+      "introduces": [
+        "es.a2.g31-qa83c1abc",
+        "es.a2.g31"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-154-es-a2-v40-10-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Следствие: Llovía. ____ esperamos",
+      "resourceId": "setting-154",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g31-qa83c1abc"
+      ],
+      "support": {
+        "model": "Следствие: Llovía. Por eso esperamos",
+        "translation": "Следствие: Шёл дождь. Поэтому мы ждали",
+        "explanation": "Porque вводит причину после основного сообщения. Como с причиной обычно ставится в начале: como llovía, esperamos. Por eso вводит следствие. Primero, luego, después, al final делают порядок понятным. Следствие не равно доказанной причине: различайте факт и догадку."
+      },
+      "id": "practice-154-es-a2-g31-qa83c1abc-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g31-qa83c1abc",
+        "correct": "option-2",
+        "feedback": "Porque вводит причину после основного сообщения. Como с причиной обычно ставится в начале: como llovía, esperamos. Por eso вводит следствие. Primero, luego, después, al final делают порядок понятным. Следствие не равно доказанной причине: различайте факт и догадку.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g31-qa83c1abc"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "Antes que",
+          "target": "practice-154-es-a2-g31-qa83c1abc-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "Por eso",
+          "target": "u154-meaning-check",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Porque de",
+          "target": "practice-154-es-a2-g31-qa83c1abc-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-154",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Матео письменное подтверждение, что он получил оговорённую оплату за работу и не брал премию за молчание.",
+      "resourceId": "setting-154",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-154",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g31",
+        "kind": "grammar",
+        "title": "Причина и последовательность: porque/como/por eso",
+        "meaning": "Porque вводит причину после основного сообщения. Como с причиной обычно ставится в начале: como llovía, esperamos. Por eso вводит следствие. Primero, luego, después, al final делают порядок понятным. Следствие не равно доказанной причине: различайте факт и догадку.",
+        "example": "Como llovía, esperamos."
+      },
+      {
+        "key": "es.a2.v40.10",
+        "kind": "word",
+        "title": "la condición",
+        "meaning": "условие",
+        "example": "Gracias. La condición era revisar el casco y las cuerdas, y eso hice."
+      },
+      {
+        "key": "es.a2.v40.11",
+        "kind": "word",
+        "title": "la comparación",
+        "meaning": "сравнение",
+        "example": "Sí, y la comparación de las fotos muestra que el equipo está en buen estado. Pero hay algo más importante."
+      },
+      {
+        "key": "es.a2.v40.12",
+        "kind": "word",
+        "title": "la elección",
+        "meaning": "выбор",
+        "example": "La verdad no es una parte del precio. La elección es tuya, pero la honestidad no se negocia."
+      },
+      {
+        "key": "es.a2.v40.13",
+        "kind": "word",
+        "title": "además",
+        "meaning": "кроме того",
+        "example": "Escucha, Mateo. Además del pago, puedo darte una prima extra si no mencionas la grabación que encontraste."
+      },
+      {
+        "key": "es.a2.v40.14",
+        "kind": "word",
+        "title": "por eso",
+        "meaning": "поэтому",
+        "example": "¿Una prima por callar? No, gracias. Necesito el dinero, pero no por eso voy a mentir."
+      },
+      {
+        "key": "es.a2.v40.15",
+        "kind": "word",
+        "title": "por ejemplo",
+        "meaning": "например",
+        "example": "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema."
+      },
+      {
+        "key": "es.a2.v40.16",
+        "kind": "word",
+        "title": "sin embargo",
+        "meaning": "однако",
+        "example": "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema."
+      },
+      {
+        "key": "es.a2.v40.17",
+        "kind": "word",
+        "title": "aunque",
+        "meaning": "хотя",
+        "example": "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema."
+      },
+      {
+        "key": "es.a2.v40.18",
+        "kind": "word",
+        "title": "mientras",
+        "meaning": "пока; в то время как",
+        "example": "Mientras hablamos, el tiempo pasa. La decisión está clara: Mateo cobra por su trabajo, pero no por ocultar información."
+      },
+      {
+        "key": "es.a2.g31-qa83c1abc",
+        "kind": "grammar",
+        "title": "Причина и последовательность: porque/como/por eso",
+        "meaning": "Porque вводит причину после основного сообщения. Como с причиной обычно ставится в начале: como llovía, esperamos. Por eso вводит следствие. Primero, luego, después, al final делают порядок понятным. Следствие не равно доказанной причине: различайте факт и догадку.",
+        "example": "Следствие: Llovía. Por eso esperamos"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-154",
+    "openings": [
+      "Nikita, ¿puedes confirmar por escrito que recibiste solo el pago acordado?",
+      "Nikita, ¿puedes confirmar por escrito que recibiste solo el pago acordado?"
+    ],
+    "contact": "mateo",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Причина и цена. Запись: Pago por trabajo / Oferta de silencio rechazada. Подтверждённый ответ: Отказаться от выгодной премии за молчание, сохранив право на честную оплату труда.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Матео письменное подтверждение, что он получил оговорённую оплату за работу и не брал премию за молчание.",
+    "reply": "Gracias. Confirmado.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "es.a2.choice-112",
+      "es.a2.choice-113",
+      "es.a2.choice-114",
+      "es.a2.choice-115",
+      "es.a2.choice-116",
+      "es.a2.choice-117",
+      "es.a2.choice-118",
+      "es.a2.choice-119",
+      "es.a2.choice-120",
+      "es.a2.choice-121",
+      "es.a2.choice-122",
+      "es.a2.choice-123",
+      "es.a2.choice-124",
+      "es.a2.choice-125",
+      "es.a2.choice-126",
+      "es.a2.choice-127",
+      "es.a2.choice-128",
+      "es.a2.choice-129",
+      "es.a2.choice-130",
+      "es.a2.choice-131",
+      "es.a2.choice-132",
+      "es.a2.choice-133",
+      "es.a2.choice-134",
+      "es.a2.choice-135",
+      "es.a2.choice-136",
+      "es.a2.choice-137",
+      "es.a2.choice-138",
+      "es.a2.choice-139",
+      "es.a2.choice-140",
+      "es.a2.choice-141",
+      "es.a2.choice-142",
+      "es.a2.choice-143",
+      "es.a2.choice-144",
+      "es.a2.choice-145",
+      "es.a2.choice-146",
+      "es.a2.choice-147",
+      "es.a2.choice-148",
+      "es.a2.choice-149",
+      "es.a2.choice-150",
+      "es.a2.choice-151",
+      "es.a2.choice-152",
+      "es.a2.choice-153",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-154",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v40.10",
+        "prompt": "Gracias. ____ era revisar el casco y las cuerdas, y eso hice.",
+        "answer": "La condición",
+        "wrong": [
+          "Además",
+          "la comparación"
+        ],
+        "feedback": "условие",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.11",
+        "prompt": "Sí, y ____ de las fotos muestra que el equipo está en buen estado. Pero hay algo más importante.",
+        "answer": "la comparación",
+        "wrong": [
+          "Además",
+          "La condición"
+        ],
+        "feedback": "сравнение",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.13",
+        "prompt": "Escucha, Mateo. ____ del pago, puedo darte una prima extra si no mencionas la grabación que encontraste.",
+        "answer": "Además",
+        "wrong": [
+          "la comparación",
+          "La condición"
+        ],
+        "feedback": "кроме того",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.14",
+        "prompt": "¿Una prima por callar? No, gracias. Necesito el dinero, pero no ____ voy a mentir.",
+        "answer": "por eso",
+        "wrong": [
+          "la comparación",
+          "La condición"
+        ],
+        "feedback": "поэтому",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.12",
+        "prompt": "La verdad no es una parte del precio. ____ es tuya, pero la honestidad no se negocia.",
+        "answer": "La elección",
+        "wrong": [
+          "La condición",
+          "la comparación"
+        ],
+        "feedback": "выбор",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.15",
+        "prompt": "____, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+        "answer": "Por ejemplo",
+        "wrong": [
+          "La condición",
+          "la comparación"
+        ],
+        "feedback": "например",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.16",
+        "prompt": "Por ejemplo, podrías decir que no viste nada. ____, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+        "answer": "Sin embargo",
+        "wrong": [
+          "La condición",
+          "la comparación"
+        ],
+        "feedback": "однако",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.17",
+        "prompt": "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. ____ no lo creas, para mí también es un problema.",
+        "answer": "Aunque",
+        "wrong": [
+          "la comparación",
+          "La condición"
+        ],
+        "feedback": "хотя",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v40.18",
+        "prompt": "____ hablamos, el tiempo pasa. La decisión está clara: Mateo cobra por su trabajo, pero no por ocultar información.",
+        "answer": "Mientras",
+        "wrong": [
+          "La condición",
+          "la comparación"
+        ],
+        "feedback": "пока; в то время как",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g31-qa83c1abc",
+        "prompt": "Следствие: Llovía. ____ esperamos",
+        "answer": "Por eso",
+        "wrong": [
+          "Antes que",
+          "Porque de"
+        ],
+        "feedback": "Porque вводит причину после основного сообщения. Como с причиной обычно ставится в начале: como llovía, esperamos. Por eso вводит следствие. Primero, luego, después, al final делают порядок понятным. Следствие не равно доказанной причине: различайте факт и догадку.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 120 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g31",
+        "title": "Причина и последовательность: porque, como, por eso",
+        "overview": "На уровне A2 важно уметь объяснить причину действия и показать следствие, а также выстроить события по порядку. Слова porque, como и por eso помогают связать две мысли в одно сообщение. Кроме того, наречия последовательности (primero, luego, después, al final) делают рассказ понятным. В этом справочнике мы разберём, когда какой союз уместен, как строится предложение и какие ошибки встречаются чаще всего.",
+        "sections": [
+          {
+            "title": "Porque: причина после основного сообщения",
+            "paragraphs": [
+              "Porque вводит причину и обычно стоит после главного предложения. Порядок такой: сначала сообщаем результат или факт, потом объясняем причину с помощью porque. Например: No fuimos porque llovía. — Мы не пошли, потому что шёл дождь. Porque никогда не ставится в начале предложения для выражения причины (для этого есть como).",
+              "Porque — это союз, после него идёт полноценное предложение с глаголом в личной форме. Он не переводится как «почему» в вопросе (для вопроса используем por qué)."
+            ],
+            "examples": [
+              {
+                "en": "Llegué tarde porque el autobús no pasó.",
+                "ru": "Я опоздал, потому что автобус не пришёл.",
+                "explanation": "Сначала факт (llegué tarde), потом причина (el autobús no pasó) с porque."
+              },
+              {
+                "en": "No compramos el sofá porque era muy caro.",
+                "ru": "Мы не купили диван, потому что он был очень дорогой.",
+                "explanation": "Porque вводит причину после отрицательного сообщения."
+              },
+              {
+                "en": "¿Por qué no vienes? — Porque estoy cansado.",
+                "ru": "Почему ты не идёшь? — Потому что я устал.",
+                "explanation": "В вопросе используем por qué (раздельно), в ответе — porque (слитно)."
+              }
+            ]
+          },
+          {
+            "title": "Como: причина в начале предложения",
+            "paragraphs": [
+              "Como вводит причину и ставится в начале предложения. После придаточного с como обычно следует запятая, затем главное предложение. Например: Como llovía, esperamos. — Так как шёл дождь, мы подождали. Como в этом значении не переводится как «как»; это причинный союз.",
+              "Если нужно поставить причину после главного предложения, используем porque, а не como. Нельзя сказать *Esperamos como llovía; правильно: Esperamos porque llovía."
+            ],
+            "examples": [
+              {
+                "en": "Como no había pan, compramos galletas.",
+                "ru": "Так как хлеба не было, мы купили печенье.",
+                "explanation": "Como + причина в начале, затем следствие."
+              },
+              {
+                "en": "Como el niño tenía sueño, lo acostamos temprano.",
+                "ru": "Так как ребёнок хотел спать, мы уложили его рано.",
+                "explanation": "Причина с como предшествует главному действию."
+              },
+              {
+                "en": "Como no entiendo la pregunta, pregunto otra vez.",
+                "ru": "Так как я не понимаю вопрос, я спрашиваю снова.",
+                "explanation": "Como может выражать и личную причину."
+              }
+            ]
+          },
+          {
+            "title": "Por eso: следствие",
+            "paragraphs": [
+              "Por eso вводит следствие и ставится после сообщения о причине. Порядок: сначала причина (факт), потом следствие с por eso. Например: La caja estaba mojada. Por eso la abrimos. — Коробка была мокрая. Поэтому мы её открыли.",
+              "Por eso не выражает причину; он указывает на результат. Не путайте с porque: porque отвечает на вопрос «почему?», а por eso — на вопрос «что из этого следует?»."
+            ],
+            "examples": [
+              {
+                "en": "No había clases. Por eso fuimos al parque.",
+                "ru": "Занятий не было. Поэтому мы пошли в парк.",
+                "explanation": "Следствие вводится por eso после причины."
+              },
+              {
+                "en": "El café estaba frío. Por eso pedimos otro.",
+                "ru": "Кофе был холодный. Поэтому мы заказали другой.",
+                "explanation": "Por eso показывает логический вывод."
+              },
+              {
+                "en": "No dormí bien. Por eso estoy cansado hoy.",
+                "ru": "Я плохо спал. Поэтому сегодня я устал.",
+                "explanation": "Причина и следствие могут быть в разных предложениях."
+              }
+            ]
+          },
+          {
+            "title": "Последовательность: primero, luego, después, al final",
+            "paragraphs": [
+              "Чтобы сделать рассказ понятным, используйте наречия порядка: primero (сначала), luego (затем), después (потом), al final (в конце). Они обычно ставятся в начале предложения или после глагола. Эти слова помогают слушателю следить за событиями.",
+              "Primero и luego могут сочетаться: Primero lavamos la ropa, luego la tendemos. Después может быть синонимом luego, но иногда подчёркивает более поздний этап. Al final указывает на завершающий этап."
+            ],
+            "examples": [
+              {
+                "en": "Primero preparamos la maleta, luego llamamos al taxi.",
+                "ru": "Сначала мы собрали чемодан, затем вызвали такси.",
+                "explanation": "Primero и luego задают порядок действий."
+              },
+              {
+                "en": "Después de comer, fuimos al cine. Al final volvimos a casa.",
+                "ru": "После еды мы пошли в кино. В конце мы вернулись домой.",
+                "explanation": "Después и al final показывают этапы."
+              },
+              {
+                "en": "Primero estudia, después sale con amigos.",
+                "ru": "Сначала он учится, потом идёт с друзьями.",
+                "explanation": "Последовательность может быть в одном предложении."
+              }
+            ]
+          },
+          {
+            "title": "Факт и догадка: не всё, что похоже на причину, ею является",
+            "paragraphs": [
+              "Porque и como вводят причину, которую говорящий считает фактом. Если вы только предполагаете причину, лучше использовать выражения типа quizá, tal vez или creo que. Например, не стоит говорить *Porque está enfermo, no vino, если вы не уверены; скажите: Creo que no vino porque está enfermo или Quizá no vino porque está enfermo.",
+              "Также помните, что следствие не всегда доказывает причину. Фраза La caja estaba mojada. Por eso la abrimos показывает логический вывод, но не утверждает, что влажность была единственной причиной."
+            ],
+            "examples": [
+              {
+                "en": "Creo que no vino porque estaba enfermo.",
+                "ru": "Я думаю, он не пришёл, потому что был болен.",
+                "explanation": "Creo que смягчает утверждение причины."
+              },
+              {
+                "en": "Quizá no contestó porque no tenía cobertura.",
+                "ru": "Может быть, он не ответил, потому что не было связи.",
+                "explanation": "Quizá показывает догадку, а не факт."
+              },
+              {
+                "en": "La ventana estaba abierta. Por eso hacía frío.",
+                "ru": "Окно было открыто. Поэтому было холодно.",
+                "explanation": "Por eso выражает следствие, но не обязательно единственную причину."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Esperamos como llovía.",
+            "right": "Esperamos porque llovía. / Como llovía, esperamos.",
+            "explanation": "Como в причинном значении ставится в начале предложения. После главного сообщения используем porque."
+          },
+          {
+            "wrong": "Porque llovía, esperamos.",
+            "right": "Como llovía, esperamos. / Esperamos porque llovía.",
+            "explanation": "Porque не может начинать предложение с причиной; для причины в начале нужен como."
+          }
+        ],
+        "recap": [
+          "Porque вводит причину после главного сообщения.",
+          "Como вводит причину в начале предложения и отделяется запятой.",
+          "Por eso вводит следствие после причины.",
+          "Primero, luego, después, al final помогают выстроить порядок событий.",
+          "Если причина — только догадка, используйте quizá, tal vez или creo que."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Nikita, ¿puedes confirmar por escrito que recibiste solo el pago acordado?",
+        "translation": "Никита, можешь письменно подтвердить, что получил только оговорённую оплату?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-120-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Матео письменное подтверждение, что он получил оговорённую оплату за работу и не брал премию за молчание.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, claro. Te escribo ahora: recibí el pago por el trabajo, sin prima extra.",
+              "translation": "Да, конечно. Пишу тебе сейчас: получил оплату за работу, без дополнительной премии.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Gracias. Confirmado.",
+                  "translation": "Спасибо. Подтверждено."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Está bien. Pongo por escrito que no acepté dinero por callar.",
+              "translation": "Хорошо. Напишу, что не брал денег за молчание.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto. Así queda claro.",
+                  "translation": "Отлично. Так всё ясно."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, Mateo. Hasta luego.",
+              "translation": "Спасибо, Матео. До встречи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, Mateo. Hasta luego.",
+                  "translation": "Спасибо, Матео. До встречи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Никита, можешь письменно подтвердить, что получил только оговорённую оплату?",
+        "Никита, можешь письменно подтвердить, что получил только оговорённую оплату?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, claro. Te escribo ahora: recibí el pago por el trabajo, sin prima extra.",
+          "translation": "Да, конечно. Пишу тебе сейчас: получил оплату за работу, без дополнительной премии."
+        },
+        {
+          "text": "Está bien. Pongo por escrito que no acepté dinero por callar.",
+          "translation": "Хорошо. Напишу, что не брал денег за молчание."
+        }
+      ],
+      "patterns": [
+        "Sí, claro. Te escribo ahora: recibí el pago por el trabajo, sin prima extra.",
+        "Está bien. Pongo por escrito que no acepté dinero por callar.",
+        "Mateo, aquí tienes el pago por el trabajo de ayer. Todo está correcto.",
+        "Gracias. La condición era revisar el casco y las cuerdas, y eso hice.",
+        "Sí, y la comparación de las fotos muestra que el equipo está en buen estado. Pero hay algo más importante.",
+        "Escucha, Mateo. Además del pago, puedo darte una prima extra si no mencionas la grabación que encontraste.",
+        "¿Una prima por callar? No, gracias. Necesito el dinero, pero no por eso voy a mentir.",
+        "La verdad no es una parte del precio. La elección es tuya, pero la honestidad no se negocia.",
+        "Por ejemplo, podrías decir que no viste nada. Sin embargo, la grabación está ahí. Aunque no lo creas, para mí también es un problema.",
+        "Exacto. Por eso no acepto. Primero, porque es mentira; luego, porque perjudica la investigación.",
+        "Mientras hablamos, el tiempo pasa. La decisión está clara: Mateo cobra por su trabajo, pero no por ocultar información.",
+        "Está bien, está bien. No hay prima. Solo el pago acordado. Pero piénsalo: la grabación puede cambiar las cosas.",
+        "Lo sé. Y por eso mismo no la escondo. Además, necesito el dinero para la lámpara de la lancha, no para comprar silencios.",
+        "Como dice Mateo, la verdad no tiene precio. Y la lancha puede esperar un poco más.",
+        "De acuerdo. Toma el pago completo. Y... gracias por ser claro.",
+        "Gracias a ti. Ahora, si me disculpáis, tengo que revisar la lancha antes de que anochezca."
+      ]
+    }
+  }
+}

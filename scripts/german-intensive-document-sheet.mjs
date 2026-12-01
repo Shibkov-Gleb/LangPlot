@@ -1,0 +1,2 @@
+import{read}from'./german-intensive-data.mjs';import{batch}from'./german-intensive-batch.mjs';
+export function translateDocuments(level,rows,route='D'){const b=batch(level),units=read('content/editorial/de-'+level+'-v4/units.json');for(const row of rows.trim().split('\n')){const[id,ru]=row.split('|'),u=units.find(u=>u.route===route&&u.nodes.some(s=>s.id===id)),s=u?.nodes.find(s=>s.id===id);if(!s||!ru||!/[а-яё]/i.test(ru))throw Error('Invalid document '+id);b.edit(id+(route==='F'?'b':''),s.text,undefined,ru,route==='F'?{route}:{});}}

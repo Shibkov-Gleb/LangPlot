@@ -1,0 +1,2117 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-074",
+    "version": "1.1.0",
+    "title": "Звук сегодняшнего дня",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 74"
+  },
+  "entrySceneId": "u71-arrival",
+  "resources": [
+    {
+      "id": "r71-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-71",
+      "path": "assets/english-v2/office-canopy.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-mae-71",
+      "path": "assets/first-act/mae.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-nell-71",
+      "path": "assets/first-act/nell.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-1dd1f7c67d1904d986ae846f",
+      "path": "assets/voices/en-a2-gemini/0a3004a77bd7beaf30eceaa2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-249bc3812ef917c609e0ad1e",
+      "path": "assets/voices/en-a2-gemini/f5b19bc352fc0a60fd82a747.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d095e32ad7572a44328d7f75",
+      "path": "assets/voices/en-a2-gemini/7fa1f2c109ad56ef06b0b6d9.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a2.scene.67.signal",
+      "description": "signal"
+    },
+    {
+      "id": "a2.scene.67.on-the-line",
+      "description": "on the line"
+    },
+    {
+      "id": "a2.scene.67.breath",
+      "description": "breath"
+    },
+    {
+      "id": "a2.scene.67.response",
+      "description": "response"
+    },
+    {
+      "id": "a2.scene.67.call-out",
+      "description": "call out"
+    },
+    {
+      "id": "a2.scene.67.make-a-sound",
+      "description": "make a sound"
+    },
+    {
+      "id": "a2.scene.67.hear-from",
+      "description": "hear from"
+    },
+    {
+      "id": "a2.scene.67.keep-talking",
+      "description": "keep talking"
+    },
+    {
+      "id": "a2.scene.67.stay-close",
+      "description": "stay close"
+    },
+    {
+      "id": "a2.scene.67.pause",
+      "description": "pause"
+    },
+    {
+      "id": "a2.scene.67.get-through-contact",
+      "description": "get through (contact)"
+    },
+    {
+      "id": "a2.scene.67.in-danger",
+      "description": "in danger"
+    },
+    {
+      "id": "g30",
+      "description": "Предлоги — время, место и направление"
+    },
+    {
+      "id": "g30-qfd688ad4",
+      "description": "Предлоги — время, место и направление"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u71-arrival",
+      "text": "После остановки Оуэн пешком вышел к нижней створке: чужой голос всё ещё велит ему забрать Дот. На перилах осталась его кепка. Ветер прижимает её козырьком вниз.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-71",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u71-next",
+          "label": "Дальше",
+          "target": "u71-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер"
+    },
+    {
+      "id": "u71-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-71",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u71-choose-a",
+          "label": "Send the kitchen bell.",
+          "target": "u71-response-0-0",
+          "setFlags": {
+            "e71.a": true,
+            "known.e71.a": true
+          },
+          "journalEntry": "We sent one ring toward the lower gate.",
+          "translation": "Отправь кухонный звонок."
+        },
+        {
+          "id": "u71-choose-b",
+          "label": "Send Owen's bad note from our shift.",
+          "target": "u71-response-1-0",
+          "setFlags": {
+            "e71.a": false,
+            "known.e71.a": true
+          },
+          "journalEntry": "I sang the wrong note Owen taught me.",
+          "translation": "Отправьте плохую записку Оуэну из нашей смены."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер"
+    },
+    {
+      "id": "u71-document-intro",
+      "text": "I'm checking the old kitchen line. Read the order on it so we know which sound gets through.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-71",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u71-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mae",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-mae-71",
+      "voiceId": "voice-1dd1f7c67d1904d986ae846f"
+    },
+    {
+      "id": "u71-response-0-0",
+      "text": "One ring, then silence. Give him room to answer.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-71",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u71-next",
+          "label": "Дальше",
+          "target": "u71-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mae",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-mae-71",
+      "voiceId": "voice-249bc3812ef917c609e0ad1e"
+    },
+    {
+      "id": "u71-response-1-0",
+      "text": "Sing it yourself. A recording won't know when to stop.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-71",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u71-next",
+          "label": "Дальше",
+          "target": "u71-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mae",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-mae-71",
+      "voiceId": "voice-d095e32ad7572a44328d7f75"
+    },
+    {
+      "id": "u71-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "He went toward the back exit. His cap is on the rail.",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u71-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u71-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Stay close. Do not send everyone after one cap.",
+      "resourceId": "background-71",
+      "marks": [
+        {
+          "text": "Stay close",
+          "note": "a2.scene.67.stay-close"
+        }
+      ],
+      "introduces": [
+        "a2.scene.67.stay-close",
+        "a2.scene.67.stay-close"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u71-line-2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-71"
+    },
+    {
+      "id": "u71-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "mae",
+      "text": "I have a signal on the old line. A breath, then a pause.",
+      "resourceId": "background-71",
+      "marks": [
+        {
+          "text": "signal",
+          "note": "a2.scene.67.signal"
+        },
+        {
+          "text": "breath",
+          "note": "a2.scene.67.breath"
+        },
+        {
+          "text": "pause",
+          "note": "a2.scene.67.pause"
+        }
+      ],
+      "introduces": [
+        "a2.scene.67.signal",
+        "a2.scene.67.signal",
+        "a2.scene.67.breath",
+        "a2.scene.67.breath",
+        "a2.scene.67.pause",
+        "a2.scene.67.pause"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u71-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mae-71"
+    },
+    {
+      "id": "u71-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Can we get through to him? Is he on the line now?",
+      "resourceId": "background-71",
+      "marks": [
+        {
+          "text": "on the line",
+          "note": "a2.scene.67.on-the-line"
+        },
+        {
+          "text": "get through",
+          "note": "a2.scene.67.get-through-contact"
+        }
+      ],
+      "introduces": [
+        "a2.scene.67.on-the-line",
+        "a2.scene.67.on-the-line",
+        "a2.scene.67.get-through-contact",
+        "a2.scene.67.get-through-contact"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u71-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u71-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "mae",
+      "text": "I do not know. He is in danger, but I will not call out for Dot.",
+      "resourceId": "background-71",
+      "marks": [
+        {
+          "text": "call out",
+          "note": "a2.scene.67.call-out"
+        },
+        {
+          "text": "in danger",
+          "note": "a2.scene.67.in-danger"
+        }
+      ],
+      "introduces": [
+        "a2.scene.67.call-out",
+        "a2.scene.67.call-out",
+        "a2.scene.67.in-danger",
+        "a2.scene.67.in-danger"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u71-expanded-main-5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mae-71"
+    },
+    {
+      "id": "u71-expanded-main-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Can we make a sound he knows from today?",
+      "resourceId": "background-71",
+      "marks": [
+        {
+          "text": "make a sound",
+          "note": "a2.scene.67.make-a-sound"
+        }
+      ],
+      "introduces": [
+        "a2.scene.67.make-a-sound",
+        "a2.scene.67.make-a-sound"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u71-expanded-main-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-71"
+    },
+    {
+      "id": "u71-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "mae",
+      "text": "Yes. Keep talking to me while I set this end. I want a response, not only an echo.",
+      "resourceId": "background-71",
+      "marks": [
+        {
+          "text": "response",
+          "note": "a2.scene.67.response"
+        },
+        {
+          "text": "Keep talking",
+          "note": "a2.scene.67.keep-talking"
+        }
+      ],
+      "introduces": [
+        "a2.scene.67.response",
+        "a2.scene.67.response",
+        "a2.scene.67.keep-talking",
+        "a2.scene.67.keep-talking"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u71-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mae-71"
+    },
+    {
+      "id": "u71-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "We have not heard from him since the door. Could he hear the kitchen bell?",
+      "resourceId": "background-71",
+      "marks": [
+        {
+          "text": "heard from",
+          "note": "a2.scene.67.hear-from"
+        }
+      ],
+      "introduces": [
+        "a2.scene.67.hear-from",
+        "a2.scene.67.hear-from"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u71-expanded-main-8",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u71-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "mae",
+      "text": "Or Owen’s bad note from your shift. Choose one real sound we can make now.",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u71-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mae-71"
+    },
+    {
+      "id": "u71-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "One guide at each end. We can stay close enough to pass a message.",
+      "resourceId": "background-71",
+      "marks": [
+        {
+          "text": "at each end",
+          "note": "g30"
+        }
+      ],
+      "introduces": [
+        "g30",
+        "g30-qfd688ad4"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-71-main-a2-scene-67-signal-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-71"
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-signal-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I have a ____ on the old line. A breath, then a pause.",
+      "speakerId": "mae",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.signal"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «сигнал». Ищите подходящую форму.",
+      "support": {
+        "model": "I have a signal on the old line. A breath, then a pause.",
+        "translation": "На старой линии сигнал. Дыхание, потом пауза.",
+        "explanation": "Восстановите выражение «сигнал» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "a2.scene.67.signal",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «сигнал» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "on the line",
+          "target": "practice-71-main-a2-scene-67-signal-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "breath",
+          "target": "practice-71-main-a2-scene-67-signal-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "signal",
+          "target": "practice-71-main-a2-scene-67-signal-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mae-71"
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-signal-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The radio is old, but we can hear a clear ____ from the station.",
+      "speakerId": "mae",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.signal"
+      ],
+      "caption": "Учебная ситуация. Двое друзей проверяют старый радиоприёмник в комнате.",
+      "exercise": {
+        "skill": "a2.scene.67.signal",
+        "correct": "pick-c951c5207401",
+        "feedback": "«Signal» — это передаваемый знак или звук; «breath» и «pause» здесь не подходят по смыслу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.67.signal"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e0438276fa3b",
+          "label": "pause",
+          "target": "practice-71-main-a2-scene-67-signal-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c951c5207401",
+          "label": "signal",
+          "target": "practice-71-main-a2-scene-67-on-the-line-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-dea38cfc7b7e",
+          "label": "breath",
+          "target": "practice-71-main-a2-scene-67-signal-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mae-71",
+      "practice": {
+        "hint": "Слышимый знак или звук, который передаёт станция.",
+        "solution": {
+          "text": "The radio is old, but we can hear a clear signal from the station.",
+          "translation": "Радио старое, но мы слышим чёткий сигнал от станции.",
+          "explanation": "«Signal» — это передаваемый знак или звук; «breath» и «pause» здесь не подходят по смыслу."
+        }
+      }
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-on-the-line-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Can we get through to him? Is he ____ now?",
+      "speakerId": "lev",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.on-the-line"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «на линии связи». Ищите подходящую форму.",
+      "support": {
+        "model": "Can we get through to him? Is he on the line now?",
+        "translation": "Можем с ним связаться? Сейчас он на линии?",
+        "explanation": "Восстановите выражение «на линии связи» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "a2.scene.67.on-the-line",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «на линии связи» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "on the line",
+          "target": "practice-71-main-a2-scene-67-on-the-line-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "signal",
+          "target": "practice-71-main-a2-scene-67-on-the-line-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "breath",
+          "target": "practice-71-main-a2-scene-67-on-the-line-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-on-the-line-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Please wait a moment — the manager is ____ now and can speak with you.",
+      "speakerId": "lev",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.on-the-line"
+      ],
+      "caption": "Учебная ситуация. Секретарь отвечает человеку, который звонит в офис.",
+      "exercise": {
+        "skill": "a2.scene.67.on-the-line",
+        "correct": "pick-2624003318ce",
+        "feedback": "«On the line» означает, что человек соединён по телефону; другие варианты не передают этого.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.67.on-the-line"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6936df70f240",
+          "label": "at the moment",
+          "target": "practice-71-main-a2-scene-67-on-the-line-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2624003318ce",
+          "label": "on the line",
+          "target": "practice-71-main-a2-scene-67-breath-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e8816753b218",
+          "label": "in danger",
+          "target": "practice-71-main-a2-scene-67-on-the-line-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Человек уже соединён по телефону.",
+        "solution": {
+          "text": "Please wait a moment — the manager is on the line now and can speak with you.",
+          "translation": "Пожалуйста, подождите минутку — менеджер сейчас на линии и может с вами поговорить.",
+          "explanation": "«On the line» означает, что человек соединён по телефону; другие варианты не передают этого."
+        }
+      }
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-breath-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "After running up the stairs, she stopped to take a deep ____.",
+      "speakerId": "mae",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.breath"
+      ],
+      "caption": "Учебная ситуация. Девушка поднялась по лестнице и отдыхает.",
+      "exercise": {
+        "skill": "a2.scene.67.breath",
+        "correct": "pick-47695cbdd4ab",
+        "feedback": "«Take a deep breath» — сделать глубокий вдох; «signal» и «response» не относятся к дыханию.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.67.breath"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d292c15eff4c",
+          "label": "signal",
+          "target": "practice-71-main-a2-scene-67-breath-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f6d583f9dc1b",
+          "label": "response",
+          "target": "practice-71-main-a2-scene-67-breath-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-47695cbdd4ab",
+          "label": "breath",
+          "target": "practice-71-main-a2-scene-67-response-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mae-71",
+      "practice": {
+        "hint": "Вдох воздуха после нагрузки.",
+        "solution": {
+          "text": "After running up the stairs, she stopped to take a deep breath.",
+          "translation": "После бега по лестнице она остановилась, чтобы сделать глубокий вдох.",
+          "explanation": "«Take a deep breath» — сделать глубокий вдох; «signal» и «response» не относятся к дыханию."
+        }
+      }
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-response-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I sent my neighbor a message this morning, but I still have no ____.",
+      "speakerId": "mae",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.response"
+      ],
+      "caption": "Учебная ситуация. Человек ждёт, что сосед ответит на сообщение.",
+      "exercise": {
+        "skill": "a2.scene.67.response",
+        "correct": "pick-17039396cba7",
+        "feedback": "«Response» — это ответ или реакция; «signal» и «pause» не означают ответ на сообщение.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.67.response"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-db69edc58fd3",
+          "label": "signal",
+          "target": "practice-71-main-a2-scene-67-response-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-17039396cba7",
+          "label": "response",
+          "target": "practice-71-main-a2-scene-67-call-out-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cdbc415b80fa",
+          "label": "pause",
+          "target": "practice-71-main-a2-scene-67-response-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mae-71",
+      "practice": {
+        "hint": "Ответ или реакция на сообщение.",
+        "solution": {
+          "text": "I sent my neighbor a message this morning, but I still have no response.",
+          "translation": "Я отправил соседу сообщение сегодня утром, но до сих пор не получил ответа.",
+          "explanation": "«Response» — это ответ или реакция; «signal» и «pause» не означают ответ на сообщение."
+        }
+      }
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-call-out-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "If you see my dog in the park, please ____ his name.",
+      "speakerId": "mae",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.call-out"
+      ],
+      "caption": "Учебная ситуация. Хозяин просит прохожего помочь найти собаку в парке.",
+      "exercise": {
+        "skill": "a2.scene.67.call-out",
+        "correct": "pick-0d0184ef475f",
+        "feedback": "«Call out» значит громко позвать; «hear from» и «get through» имеют совсем другое значение и здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.67.call-out"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-0d0184ef475f",
+          "label": "call out",
+          "target": "practice-71-main-a2-scene-67-make-a-sound-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b6e72b6bc8d7",
+          "label": "hear from",
+          "target": "practice-71-main-a2-scene-67-call-out-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d1b81491414f",
+          "label": "get through",
+          "target": "practice-71-main-a2-scene-67-call-out-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mae-71",
+      "practice": {
+        "hint": "Громко позвать кого-то по имени.",
+        "solution": {
+          "text": "If you see my dog in the park, please call out his name.",
+          "translation": "Если вы увидите мою собаку в парке, пожалуйста, громко позовите его по имени.",
+          "explanation": "«Call out» значит громко позвать; «hear from» и «get through» имеют совсем другое значение и здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-make-a-sound-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The baby is asleep, so please don't ____ in the kitchen.",
+      "speakerId": "nell",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.make-a-sound"
+      ],
+      "caption": "Учебная ситуация. В доме спит ребёнок, и мама просит соблюдать тишину.",
+      "exercise": {
+        "skill": "a2.scene.67.make-a-sound",
+        "correct": "pick-584b42444517",
+        "feedback": "«Make a sound» — издать звук; «call out» и «keep talking» означают другое.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.67.make-a-sound"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3c85b6f4d76b",
+          "label": "call out",
+          "target": "practice-71-main-a2-scene-67-make-a-sound-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7385f0cbc9a5",
+          "label": "keep talking",
+          "target": "practice-71-main-a2-scene-67-make-a-sound-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-584b42444517",
+          "label": "make a sound",
+          "target": "practice-71-main-a2-scene-67-hear-from-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-71",
+      "practice": {
+        "hint": "Издать какой-либо шум.",
+        "solution": {
+          "text": "The baby is asleep, so please don't make a sound in the kitchen.",
+          "translation": "Ребёнок спит, поэтому, пожалуйста, не издавай никаких звуков на кухне.",
+          "explanation": "«Make a sound» — издать звук; «call out» и «keep talking» означают другое."
+        }
+      }
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-hear-from-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My brother lives abroad, and I have not ____ him for two months.",
+      "speakerId": "lev",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.hear-from"
+      ],
+      "caption": "Учебная ситуация. Человек рассказывает, что давно не получал вестей от брата.",
+      "exercise": {
+        "skill": "a2.scene.67.hear-from",
+        "correct": "pick-b81c17744bb2",
+        "feedback": "«Hear from someone» — получить весть от кого-то; другие варианты не подходят к «him» в этом значении.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.67.hear-from"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1ef98ffd5cd3",
+          "label": "got through",
+          "target": "practice-71-main-a2-scene-67-hear-from-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b81c17744bb2",
+          "label": "heard from",
+          "target": "practice-71-main-a2-scene-67-keep-talking-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ef0aab992521",
+          "label": "called out",
+          "target": "practice-71-main-a2-scene-67-hear-from-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Получить весть или известие от кого-то.",
+        "solution": {
+          "text": "My brother lives abroad, and I have not heard from him for two months.",
+          "translation": "Мой брат живёт за границей, и я не получал от него вестей уже два месяца.",
+          "explanation": "«Hear from someone» — получить весть от кого-то; другие варианты не подходят к «him» в этом значении."
+        }
+      }
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-keep-talking-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Don't stop now — ____ and tell me everything about your trip.",
+      "speakerId": "mae",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.keep-talking"
+      ],
+      "caption": "Учебная ситуация. Друг просит рассказчика не замолкать и продолжить рассказ о поездке.",
+      "exercise": {
+        "skill": "a2.scene.67.keep-talking",
+        "correct": "pick-1b51412fdc51",
+        "feedback": "«Keep talking» — продолжать говорить; «stay close» и «call out» не связаны с продолжением рассказа.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.67.keep-talking"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-b1ceb0c33457",
+          "label": "Stay close",
+          "target": "practice-71-main-a2-scene-67-keep-talking-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b8f0b9bdf7a7",
+          "label": "Call out",
+          "target": "practice-71-main-a2-scene-67-keep-talking-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1b51412fdc51",
+          "label": "Keep talking",
+          "target": "practice-71-main-a2-scene-67-stay-close-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mae-71",
+      "practice": {
+        "hint": "Продолжать говорить, не останавливаться.",
+        "solution": {
+          "text": "Don't stop now — Keep talking and tell me everything about your trip.",
+          "translation": "Не останавливайся сейчас — продолжай говорить и расскажи мне всё о своей поездке.",
+          "explanation": "«Keep talking» — продолжать говорить; «stay close» и «call out» не связаны с продолжением рассказа."
+        }
+      }
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-stay-close-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The forest is big and dark, so ____ to me and don't walk away.",
+      "speakerId": "nell",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.stay-close"
+      ],
+      "caption": "Учебная ситуация. Взрослый ведёт ребёнка по лесу и просит не отходить.",
+      "exercise": {
+        "skill": "a2.scene.67.stay-close",
+        "correct": "pick-5f04b0967843",
+        "feedback": "«Stay close» — держаться рядом; остальные варианты не передают этого указания.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.67.stay-close"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f6c65524bf75",
+          "label": "get through",
+          "target": "practice-71-main-a2-scene-67-stay-close-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5f04b0967843",
+          "label": "stay close",
+          "target": "practice-71-main-a2-scene-67-pause-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1eec1243e463",
+          "label": "keep talking",
+          "target": "practice-71-main-a2-scene-67-stay-close-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-71",
+      "practice": {
+        "hint": "Держаться рядом, не отходить далеко.",
+        "solution": {
+          "text": "The forest is big and dark, so stay close to me and don't walk away.",
+          "translation": "Лес большой и тёмный, поэтому держись рядом со мной и не уходи.",
+          "explanation": "«Stay close» — держаться рядом; остальные варианты не передают этого указания."
+        }
+      }
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-pause-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "He read the letter slowly, with a short ____ after every sentence.",
+      "speakerId": "mae",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.pause"
+      ],
+      "caption": "Учебная ситуация. Человек читает письмо вслух и делает остановки.",
+      "exercise": {
+        "skill": "a2.scene.67.pause",
+        "correct": "pick-dc2422e7e4d0",
+        "feedback": "«Pause» — короткая остановка; «signal» и «response» здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.67.pause"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a5058c12b5e8",
+          "label": "response",
+          "target": "practice-71-main-a2-scene-67-pause-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ae38e6e760cb",
+          "label": "signal",
+          "target": "practice-71-main-a2-scene-67-pause-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-dc2422e7e4d0",
+          "label": "pause",
+          "target": "practice-71-main-a2-scene-67-get-through-contact-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mae-71",
+      "practice": {
+        "hint": "Короткая остановка при чтении или речи.",
+        "solution": {
+          "text": "He read the letter slowly, with a short pause after every sentence.",
+          "translation": "Он читал письмо медленно, с короткой паузой после каждого предложения.",
+          "explanation": "«Pause» — короткая остановка; «signal» и «response» здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-get-through-contact-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The phone lines are very busy today, so I cannot ____ to the office.",
+      "speakerId": "lev",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.get-through-contact"
+      ],
+      "caption": "Учебная ситуация. Человек пытается дозвониться в офис, но линии заняты.",
+      "exercise": {
+        "skill": "a2.scene.67.get-through-contact",
+        "correct": "pick-624b5bd04cf0",
+        "feedback": "«Get through to» — дозвониться, установить связь; другие варианты не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.67.get-through-contact"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-dc053af522ac",
+          "label": "hear from",
+          "target": "practice-71-main-a2-scene-67-get-through-contact-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8937ea90ae43",
+          "label": "call out",
+          "target": "practice-71-main-a2-scene-67-get-through-contact-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-624b5bd04cf0",
+          "label": "get through",
+          "target": "practice-71-main-a2-scene-67-in-danger-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Установить связь по телефону.",
+        "solution": {
+          "text": "The phone lines are very busy today, so I cannot get through to the office.",
+          "translation": "Сегодня телефонные линии очень заняты, поэтому я не могу дозвониться в офис.",
+          "explanation": "«Get through to» — дозвониться, установить связь; другие варианты не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-71-main-a2-scene-67-in-danger-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The small boat is far from the coast, and the people on it are ____.",
+      "speakerId": "mae",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.67.in-danger"
+      ],
+      "caption": "Учебная ситуация. Лодка далеко от берега, и люди на ней нуждаются в помощи.",
+      "exercise": {
+        "skill": "a2.scene.67.in-danger",
+        "correct": "pick-853dc1940cac",
+        "feedback": "«In danger» — в опасности; «on the line» и «at the moment» не описывают угрозу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.67.in-danger"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-853dc1940cac",
+          "label": "in danger",
+          "target": "practice-71-main-g30-qfd688ad4-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-64bcb3bf684e",
+          "label": "on the line",
+          "target": "practice-71-main-a2-scene-67-in-danger-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8b1dd00c81cc",
+          "label": "at the moment",
+          "target": "practice-71-main-a2-scene-67-in-danger-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mae-71",
+      "practice": {
+        "hint": "Людям угрожает беда, они нуждаются в спасении.",
+        "solution": {
+          "text": "The small boat is far from the coast, and the people on it are in danger.",
+          "translation": "Маленькая лодка далеко от берега, и люди на ней в опасности.",
+          "explanation": "«In danger» — в опасности; «on the line» и «at the moment» не описывают угрозу."
+        }
+      }
+    },
+    {
+      "id": "practice-71-main-g30-qfd688ad4-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Put one guide ____ each end.",
+      "speakerId": "lev",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "g30-qfd688ad4"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "One guide at each end. We can stay close enough to pass a message.",
+        "translation": "По проводнику у каждого конца. Можем держаться достаточно близко, чтобы передать сообщение.",
+        "explanation": "At обозначает точку расположения: at each end. Into — движение внутрь, onto — движение на поверхность. Здесь важно распределение людей по двум точкам."
+      },
+      "exercise": {
+        "skill": "g30-qfd688ad4",
+        "correct": "option-0",
+        "feedback": "At обозначает точку расположения: at each end. Into — движение внутрь, onto — движение на поверхность. Здесь важно распределение людей по двум точкам.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "at",
+          "target": "practice-71-main-g30-qfd688ad4-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "into",
+          "target": "practice-71-main-g30-qfd688ad4-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "onto",
+          "target": "practice-71-main-g30-qfd688ad4-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-71-main-g30-qfd688ad4-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My English lesson starts ____ nine o'clock every Monday.",
+      "speakerId": "lev",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "g30-qfd688ad4"
+      ],
+      "caption": "Учебная ситуация. Студент говорит о времени начала занятия.",
+      "exercise": {
+        "skill": "g30-qfd688ad4",
+        "correct": "pick-c2fcc3c5d613",
+        "feedback": "С точным временем на часах используется предлог «at»: «at nine o'clock»; «into» и «onto» обозначают направление.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g30-qfd688ad4"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-c2fcc3c5d613",
+          "label": "at",
+          "target": "u71-decision",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-83edd8d3dabf",
+          "label": "onto",
+          "target": "practice-71-main-g30-qfd688ad4-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d7747e832178",
+          "label": "into",
+          "target": "practice-71-main-g30-qfd688ad4-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Нужен предлог для точного времени на часах.",
+        "solution": {
+          "text": "My English lesson starts at nine o'clock every Monday.",
+          "translation": "Моё занятие по английскому начинается в девять часов каждый понедельник.",
+          "explanation": "С точным временем на часах используется предлог «at»: «at nine o'clock»; «into» и «onto» обозначают направление."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Мэй отправляет выбранный живой сигнал. Она не знает, услышал ли его Оуэн, до реального ответа.",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-71",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a2.scene.67.signal",
+        "kind": "word",
+        "title": "signal",
+        "meaning": "сигнал"
+      },
+      {
+        "key": "a2.scene.67.on-the-line",
+        "kind": "word",
+        "title": "on the line",
+        "meaning": "на линии связи"
+      },
+      {
+        "key": "a2.scene.67.breath",
+        "kind": "word",
+        "title": "breath",
+        "meaning": "дыхание; вдох"
+      },
+      {
+        "key": "a2.scene.67.response",
+        "kind": "word",
+        "title": "response",
+        "meaning": "ответ; реакция"
+      },
+      {
+        "key": "a2.scene.67.call-out",
+        "kind": "word",
+        "title": "call out",
+        "meaning": "позвать; крикнуть"
+      },
+      {
+        "key": "a2.scene.67.make-a-sound",
+        "kind": "word",
+        "title": "make a sound",
+        "meaning": "издать звук"
+      },
+      {
+        "key": "a2.scene.67.hear-from",
+        "kind": "word",
+        "title": "hear from",
+        "meaning": "получить весть от"
+      },
+      {
+        "key": "a2.scene.67.keep-talking",
+        "kind": "word",
+        "title": "keep talking",
+        "meaning": "продолжать говорить"
+      },
+      {
+        "key": "a2.scene.67.stay-close",
+        "kind": "word",
+        "title": "stay close",
+        "meaning": "держаться рядом"
+      },
+      {
+        "key": "a2.scene.67.pause",
+        "kind": "word",
+        "title": "pause",
+        "meaning": "пауза"
+      },
+      {
+        "key": "a2.scene.67.get-through-contact",
+        "kind": "word",
+        "title": "get through (contact)",
+        "meaning": "дозвониться; установить связь"
+      },
+      {
+        "key": "a2.scene.67.in-danger",
+        "kind": "word",
+        "title": "in danger",
+        "meaning": "в опасности"
+      },
+      {
+        "key": "g30",
+        "kind": "grammar",
+        "title": "Предлоги — время, место и направление",
+        "meaning": "Предлог связывает действие с точкой времени, местом или траекторией. Сначала выясни, о чём спрашивают: когда, где или куда. Один русский предлог не всегда соответствует одному английскому.",
+        "example": "One guide at each end. We can stay close enough to pass a message."
+      },
+      {
+        "key": "g30-qfd688ad4",
+        "kind": "grammar",
+        "title": "Предлоги — время, место и направление",
+        "meaning": "Предлог связывает действие с точкой времени, местом или траекторией. Сначала выясни, о чём спрашивают: когда, где или куда. Один русский предлог не всегда соответствует одному английскому.",
+        "example": "One guide at each end. We can stay close enough to pass a message."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e71.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e71.a"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "a2.scene.67.signal",
+        "prompt": "I have a ____ on the old line. A breath, then a pause.",
+        "answer": "signal",
+        "wrong": [
+          "on the line",
+          "breath"
+        ],
+        "feedback": "Восстановите выражение «сигнал» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.67.on-the-line",
+        "prompt": "Can we get through to him? Is he ____ now?",
+        "answer": "on the line",
+        "wrong": [
+          "signal",
+          "breath"
+        ],
+        "feedback": "Восстановите выражение «на линии связи» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.67.breath",
+        "prompt": "I have a signal on the old line. A ____, then a pause.",
+        "answer": "breath",
+        "wrong": [
+          "signal",
+          "on the line"
+        ],
+        "feedback": "Восстановите выражение «дыхание; вдох» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.67.response",
+        "prompt": "Yes. Keep talking to me while I set this end. I want a ____, not only an echo.",
+        "answer": "response",
+        "wrong": [
+          "signal",
+          "on the line"
+        ],
+        "feedback": "Восстановите выражение «ответ; реакция» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.67.call-out",
+        "prompt": "I do not know. He is in danger, but I will not ____ for Dot.",
+        "answer": "call out",
+        "wrong": [
+          "signal",
+          "on the line"
+        ],
+        "feedback": "Восстановите выражение «позвать; крикнуть» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.67.make-a-sound",
+        "prompt": "Can we ____ he knows from today?",
+        "answer": "make a sound",
+        "wrong": [
+          "signal",
+          "on the line"
+        ],
+        "feedback": "Восстановите выражение «издать звук» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.67.hear-from",
+        "prompt": "We have not ____ him since the door. Could he hear the kitchen bell?",
+        "answer": "heard from",
+        "wrong": [
+          "signal",
+          "on the line"
+        ],
+        "feedback": "Восстановите выражение «получить весть от» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.67.keep-talking",
+        "prompt": "Yes. ____ to me while I set this end. I want a response, not only an echo.",
+        "answer": "Keep talking",
+        "wrong": [
+          "signal",
+          "on the line"
+        ],
+        "feedback": "Восстановите выражение «продолжать говорить» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.67.stay-close",
+        "prompt": "____. Do not send everyone after one cap.",
+        "answer": "Stay close",
+        "wrong": [
+          "signal",
+          "on the line"
+        ],
+        "feedback": "Восстановите выражение «держаться рядом» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.67.pause",
+        "prompt": "I have a signal on the old line. A breath, then a ____.",
+        "answer": "pause",
+        "wrong": [
+          "signal",
+          "on the line"
+        ],
+        "feedback": "Восстановите выражение «пауза» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.67.get-through-contact",
+        "prompt": "Can we ____ to him? Is he on the line now?",
+        "answer": "get through",
+        "wrong": [
+          "signal",
+          "on the line"
+        ],
+        "feedback": "Восстановите выражение «дозвониться; установить связь» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.67.in-danger",
+        "prompt": "I do not know. He is ____, but I will not call out for Dot.",
+        "answer": "in danger",
+        "wrong": [
+          "signal",
+          "on the line"
+        ],
+        "feedback": "Восстановите выражение «в опасности» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g30-qfd688ad4",
+        "prompt": "Put one guide ____ each end.",
+        "answer": "at",
+        "wrong": [
+          "into",
+          "onto"
+        ],
+        "feedback": "At обозначает точку расположения: at each end. Into — движение внутрь, onto — движение на поверхность. Здесь важно распределение людей по двум точкам.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r71-rain",
+    "contact": "mae",
+    "contactRole": "Диспетчерская",
+    "phoneContext": "Мэй отправляет выбранный живой сигнал. Она не знает, услышал ли его Оуэн, до реального ответа.",
+    "openings": [
+      "I have the sound ready. I will send it when the line is quiet.",
+      "I have the sound ready. I will send it when the line is quiet."
+    ],
+    "reply": "Thank you. Keep the next part clear too.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Нижняя диспетчерская",
+      "time": "Воскресенье, вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 71 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g30",
+        "title": "Предлоги — время, место и направление",
+        "overview": "Предлог связывает действие с точкой времени, местом или траекторией. Сначала выясни, о чём спрашивают: когда, где или куда. Один русский предлог не всегда соответствует одному английскому.",
+        "sections": [
+          {
+            "title": "Время: at, on, in",
+            "paragraphs": [
+              "Для this, next, last и слов today/tomorrow дополнительный предлог обычно не нужен: next week, last Monday, tomorrow."
+            ],
+            "table": {
+              "headers": [
+                "Предлог",
+                "Основной смысл",
+                "Примеры"
+              ],
+              "rows": [
+                [
+                  "at",
+                  "Точное время и некоторые устойчивые сочетания",
+                  "at six, at noon, at night"
+                ],
+                [
+                  "on",
+                  "День или дата",
+                  "on Monday, on June 5, on Friday evening"
+                ],
+                [
+                  "in",
+                  "Месяц, год, сезон, часть дня",
+                  "in June, in 2006, in winter, in the morning"
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Место: точка, поверхность и пространство",
+            "paragraphs": [
+              "At часто представляет место как точку встречи или деятельности: at the stop, at the station. In подчёркивает нахождение внутри: in the office. On — поверхность: on the table.",
+              "In front of — перед чем-то, behind — позади, next to — рядом, between — между отдельными объектами, among — среди группы. Для транспорта запоминай on the bus/train, но in a car/taxi."
+            ],
+            "examples": [
+              {
+                "en": "I’m behind your seat.",
+                "ru": "Я позади твоего сиденья."
+              },
+              {
+                "en": "The note is on the desk, next to the lamp.",
+                "ru": "Записка на столе рядом с лампой."
+              }
+            ]
+          },
+          {
+            "title": "Направление и траектория",
+            "paragraphs": [
+              "To указывает пункт назначения, toward — направление в сторону места без гарантии достижения. At/in описывают положение, into/out of — движение внутрь или наружу."
+            ],
+            "table": {
+              "headers": [
+                "Предлог",
+                "Значение",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "to / toward",
+                  "К пункту / в сторону",
+                  "go to the depot / walk toward the gate"
+                ],
+                [
+                  "into / out of",
+                  "Внутрь / изнутри наружу",
+                  "go into the room / come out of the office"
+                ],
+                [
+                  "across",
+                  "С одной стороны на другую",
+                  "walk across the bridge"
+                ],
+                [
+                  "through",
+                  "Сквозь внутреннее пространство",
+                  "go through the tunnel"
+                ],
+                [
+                  "along",
+                  "Вдоль",
+                  "walk along the river"
+                ],
+                [
+                  "past",
+                  "Мимо",
+                  "go past the school"
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "During, while, for и until",
+            "paragraphs": [
+              "During + существительное: during the lesson — во время урока. While + предложение: while I was reading — пока я читал. For + длительность: for two hours — два часа. Until + момент: until six — до шести.",
+              "Не выбирай предлог только по отдельному слову. Across the bridge описывает пересечение моста, on the bridge — нахождение на нём. Обе фразы правильны, но сообщают разное."
+            ],
+            "examples": [
+              {
+                "en": "We walked across the bridge during the night.",
+                "ru": "Мы перешли мост ночью."
+              },
+              {
+                "en": "Wait here until six.",
+                "ru": "Подожди здесь до шести."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "I’ll call in Monday.",
+            "right": "I’ll call on Monday.",
+            "explanation": "С днём недели используется on."
+          },
+          {
+            "wrong": "During I was reading, she called.",
+            "right": "While I was reading, she called.",
+            "explanation": "Перед предложением нужен while, а не during."
+          },
+          {
+            "wrong": "Go at the station.",
+            "right": "Go to the station.",
+            "explanation": "Пункт назначения выражается с to."
+          }
+        ],
+        "recap": [
+          "Это время, положение или движение?",
+          "Нужно показать точку назначения или всю траекторию?",
+          "После during стоит существительное, после while — предложение?"
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-074-phone",
+      "version": "1.0.0",
+      "goal": "Мэй отправляет выбранный живой сигнал. Она не знает, услышал ли его Оуэн, до реального ответа.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I can listen for a response before I tell you he heard it.",
+              "translation": "Могу дождаться ответа, прежде чем сообщать, что он услышал.",
+              "response": [
+                {
+                  "text": "Thank you. Keep the next part clear too.",
+                  "translation": "Спасибо. Следующую часть тоже сохрани точно."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "I have the sound ready. I will send it when the line is quiet.",
+        "translation": "Звук готов. Передам, когда линия затихнет."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Звук готов. Передам, когда линия затихнет.",
+        "Звук готов. Передам, когда линия затихнет."
+      ],
+      "replies": [
+        {
+          "text": "I can listen for a response before I tell you he heard it.",
+          "translation": "Могу дождаться ответа, прежде чем сообщать, что он услышал."
+        }
+      ],
+      "patterns": [
+        "I can listen for a response before I tell you he heard it.",
+        "He went toward the back exit. His cap is on the rail.",
+        "Stay close. Do not send everyone after one cap.",
+        "I have a signal on the old line. A breath, then a pause.",
+        "Can we get through to him? Is he on the line now?",
+        "I do not know. He is in danger, but I will not call out for Dot.",
+        "Can we make a sound he knows from today?",
+        "Yes. Keep talking to me while I set this end. I want a response, not only an echo.",
+        "We have not heard from him since the door. Could he hear the kitchen bell?",
+        "Or Owen’s bad note from your shift. Choose one real sound we can make now.",
+        "One guide at each end. We can stay close enough to pass a message."
+      ]
+    }
+  }
+}

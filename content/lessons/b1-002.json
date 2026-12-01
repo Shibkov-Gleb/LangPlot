@@ -1,0 +1,786 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.b1.b1-002",
+    "version": "1.0.0",
+    "title": "Место для тарелки",
+    "language": "en",
+    "level": "B1",
+    "status": "draft",
+    "description": "Между остановками · Урок 2"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "jo",
+      "name": "Джо",
+      "knownFacts": []
+    },
+    {
+      "id": "lev",
+      "name": "Лев",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-41d598011c7ab997e19e213b",
+      "path": "assets/voices/en-b1/41d598011c7ab997e19e213b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-jo",
+      "path": "assets/first-act/jo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "diner",
+      "path": "assets/first-act/diner.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-ab9bebf5f74d815804ef518f",
+      "path": "assets/voices/en-b1/ab9bebf5f74d815804ef518f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-eb0432e14914e65b08bb711f",
+      "path": "assets/voices/en-b1/eb0432e14914e65b08bb711f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7bf3636b560dfcf6eb17164c",
+      "path": "assets/voices/en-b1/7bf3636b560dfcf6eb17164c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mae",
+      "path": "assets/first-act/mae.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-0b02e16ff17012c0763bae0c",
+      "path": "assets/voices/en-b1/0b02e16ff17012c0763bae0c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-71fe89e47fc74181549bdffe",
+      "path": "assets/voices/en-b1/71fe89e47fc74181549bdffe.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-dbf2a736d0966350f96fade8",
+      "path": "assets/voices/en-b1/dbf2a736d0966350f96fade8.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3eccf4a8ff2ebc3511f8b35c",
+      "path": "assets/voices/en-b1/3eccf4a8ff2ebc3511f8b35c.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "b1.g06",
+      "description": "Used to"
+    },
+    {
+      "id": "b1.v01.06",
+      "description": "birth"
+    },
+    {
+      "id": "b1.v01.07",
+      "description": "death"
+    },
+    {
+      "id": "b1.v01.08",
+      "description": "life experience"
+    },
+    {
+      "id": "b1.v01.09",
+      "description": "memory"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "После проверки двора Мэй возвращается к оставленной тарелке. Джо переставляет её подальше от края, словно Том сейчас сядет. На стойке осталась карточка с датой рождения птиц из школьного проекта. Лев спрашивает об обычных привычках Тома, стараясь не превращать воспоминания Джо в доказательства.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "previous-known",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Выберите одну реплику и произнесите её как спокойное сообщение. Повторите, выделив голосом слово, которое особенно важно собеседнику."
+    },
+    {
+      "id": "line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No. That was years ago. Today he said next door.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-6",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "voiceId": "voice-41d598011c7ab997e19e213b",
+      "portraitId": "portrait-jo"
+    },
+    {
+      "id": "line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Is that a recent memory?",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "memory",
+          "note": "b1.v01.09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-5",
+          "label": "Далее",
+          "target": "line-6",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lev",
+      "voiceId": "voice-ab9bebf5f74d815804ef518f"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "After his father’s death, he worked there most evenings.",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "death",
+          "note": "b1.v01.07"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "line-5",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "voiceId": "voice-eb0432e14914e65b08bb711f",
+      "portraitId": "portrait-jo"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Perhaps he went to the school.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mae",
+      "voiceId": "voice-7bf3636b560dfcf6eb17164c",
+      "portraitId": "portrait-mae"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Never mine. That is my favourite thing about him.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "voiceId": "voice-0b02e16ff17012c0763bae0c",
+      "portraitId": "portrait-jo"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Does he often forget a meal?",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lev",
+      "voiceId": "voice-71fe89e47fc74181549bdffe",
+      "caption": "Выберите одну реплику и произнесите её как спокойное сообщение. Повторите, выделив голосом слово, которое особенно важно собеседнику."
+    },
+    {
+      "id": "previous-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Мэй и Лев возвращаются со двора вместе.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-0",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Лев встречает вернувшуюся Мэй у двери.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-1",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-choice-0",
+          "label": "Продолжить",
+          "target": "previous-0",
+          "condition": {
+            "flag": "b1.decision.1",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-choice-1",
+          "label": "Продолжить",
+          "target": "previous-1",
+          "condition": {
+            "flag": "b1.decision.1",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-known-0",
+          "label": "Продолжить",
+          "target": "previous-choice",
+          "condition": {
+            "flag": "known.b1.decision.1",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-known-1",
+          "label": "Продолжить",
+          "target": "line-1",
+          "condition": {
+            "flag": "known.b1.decision.1",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "Did she ____ to live upstairs?",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "use",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "used",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "using",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Used to»",
+      "objectiveIds": [
+        "b1.g06"
+      ],
+      "exercise": {
+        "skill": "b1.g06",
+        "correct": "answer-0",
+        "feedback": "Used to + глагол описывает прежнюю привычку или состояние.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "birth\ndeath\nlife experience\nmemory",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "birth",
+          "note": "b1.v01.06"
+        },
+        {
+          "text": "death",
+          "note": "b1.v01.07"
+        },
+        {
+          "text": "life experience",
+          "note": "b1.v01.08"
+        },
+        {
+          "text": "memory",
+          "note": "b1.v01.09"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "birth",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "life experience",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "memory",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: рождение",
+      "objectiveIds": [
+        "b1.v01.06"
+      ],
+      "exercise": {
+        "skill": "b1.v01.06",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 4
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "memory",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "achievement",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "death",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: смерть",
+      "objectiveIds": [
+        "b1.v01.07"
+      ],
+      "exercise": {
+        "skill": "b1.v01.07",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 4
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "ambition",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "life experience",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "achievement",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: жизненный опыт",
+      "objectiveIds": [
+        "b1.v01.08"
+      ],
+      "exercise": {
+        "skill": "b1.v01.08",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 4
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "memory",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "ambition",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "goal",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: воспоминание",
+      "objectiveIds": [
+        "b1.v01.09"
+      ],
+      "exercise": {
+        "skill": "b1.v01.09",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 4
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Отделите старое воспоминание от сегодняшнего наблюдения.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "He used to work late, but today he said he was going next door.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "I know who is there today.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "voiceId": "voice-dbf2a736d0966350f96fade8",
+      "portraitId": "portrait-jo"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. She saw the yard before we did.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "voiceId": "voice-3eccf4a8ff2ebc3511f8b35c",
+      "portraitId": "portrait-jo"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Лев?",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "Let us call the school first.",
+          "target": "response-0",
+          "setFlags": {
+            "b1.decision.2": true
+          },
+          "journalEntry": "В 03 Джо передаёт отрицательный ответ школы."
+        },
+        {
+          "id": "choose-b",
+          "label": "Could you ask the person at the back door?",
+          "target": "response-1",
+          "setFlags": {
+            "b1.decision.2": false
+          },
+          "journalEntry": "В 03 Джо передаёт, что у задней двери Тома не видели."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Первый звонок не находит Тома; люди решают расширить поиски.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "b1.g06",
+        "kind": "grammar",
+        "title": "Used to",
+        "meaning": "Used to + глагол описывает прежнюю привычку или состояние. После did/didn’t употребляй use to. Однократное событие передавай Past Simple.",
+        "example": "Did she use to live upstairs?"
+      },
+      {
+        "key": "b1.v01.06",
+        "kind": "word",
+        "title": "birth",
+        "meaning": "рождение"
+      },
+      {
+        "key": "b1.v01.07",
+        "kind": "word",
+        "title": "death",
+        "meaning": "смерть"
+      },
+      {
+        "key": "b1.v01.08",
+        "kind": "word",
+        "title": "life experience",
+        "meaning": "жизненный опыт"
+      },
+      {
+        "key": "b1.v01.09",
+        "kind": "word",
+        "title": "memory",
+        "meaning": "воспоминание"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "b1.decision.2",
+    "carryFlags": [
+      "b1.decision.1",
+      "b1.team",
+      "b1.route",
+      "b1.pact",
+      "b1.ending.r",
+      "b1.ending.e",
+      "b1.ending.s"
+    ],
+    "contact": "jo",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Лев отвечает по известным фактам. Джо. Знает привычки Тома и его сегодняшние слова; причины отсутствия не знает. Учебная цель: Отделите старое воспоминание от сегодняшнего наблюдения.",
+    "reply": "Thank you. I hear you.",
+    "openings": [
+      "What should I ask the school?",
+      "Which part of her answer do we need to remember?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Кафе, стол у окна",
+      "time": "Ноябрь 2026",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

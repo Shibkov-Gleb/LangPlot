@@ -1,0 +1,2119 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-064",
+    "version": "1.1.0",
+    "title": "Листья против течения",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 64"
+  },
+  "entrySceneId": "u61-arrival",
+  "resources": [
+    {
+      "id": "r61-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-61",
+      "path": "assets/season/trail.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-nell-61",
+      "path": "assets/first-act/nell.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ruth-61",
+      "path": "assets/first-act/ruth.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-8b5d9f32afff7ba76753516b",
+      "path": "assets/voices/en-a2-gemini/5cb269d58288e92a562e9da2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8a54d61eb3173ed4cf900d77",
+      "path": "assets/voices/en-a2-gemini/4163d86b0e2aa629c322d6dc.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-906dcf794a2fd1483c7b5f61",
+      "path": "assets/voices/en-a2-gemini/16b39bd3ef85b9604a4c5cf7.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a2.scene.57.water-level",
+      "description": "water level"
+    },
+    {
+      "id": "a2.scene.57.current-water",
+      "description": "current (water)"
+    },
+    {
+      "id": "a2.scene.57.flow",
+      "description": "flow"
+    },
+    {
+      "id": "a2.scene.57.overflow",
+      "description": "overflow"
+    },
+    {
+      "id": "a2.scene.57.upstream",
+      "description": "upstream"
+    },
+    {
+      "id": "a2.scene.57.downstream",
+      "description": "downstream"
+    },
+    {
+      "id": "a2.scene.57.high-ground",
+      "description": "high ground"
+    },
+    {
+      "id": "a2.scene.57.slope",
+      "description": "slope"
+    },
+    {
+      "id": "a2.scene.57.ground",
+      "description": "ground"
+    },
+    {
+      "id": "a2.scene.57.drain",
+      "description": "drain"
+    },
+    {
+      "id": "a2.scene.57.flood",
+      "description": "flood"
+    },
+    {
+      "id": "a2.scene.57.shelter",
+      "description": "shelter"
+    },
+    {
+      "id": "g09",
+      "description": "Be going to — намерение и прогноз"
+    },
+    {
+      "id": "g09-q9470c63b",
+      "description": "Be going to — намерение и прогноз"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u61-arrival",
+      "text": "В воскресенье ближе к вечеру листья в ручье внезапно пошли вверх по течению. Нэлл снимает свой рабочий фартук и вывешивает на ограждение как метку уровня воды. Через минуту край темнеет.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-61",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u61-next",
+          "label": "Дальше",
+          "target": "u61-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер"
+    },
+    {
+      "id": "u61-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-61",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u61-choose-a",
+          "label": "Mark the first water level.",
+          "target": "u61-response-0-0",
+          "setFlags": {
+            "e61.a": true,
+            "known.e61.a": true
+          },
+          "journalEntry": "I marked the water and the time together.",
+          "translation": "Отметьте первый уровень воды."
+        },
+        {
+          "id": "u61-choose-b",
+          "label": "Call the upper gate.",
+          "target": "u61-response-1-0",
+          "setFlags": {
+            "e61.a": false,
+            "known.e61.a": true
+          },
+          "journalEntry": "The guides have a way through the upper gate.",
+          "translation": "Вызовите верхние ворота."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер"
+    },
+    {
+      "id": "u61-document-intro",
+      "text": "Before we move the teams, read the class map beside the local water map.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-61",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u61-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-nell-61",
+      "voiceId": "voice-8b5d9f32afff7ba76753516b"
+    },
+    {
+      "id": "u61-response-0-0",
+      "text": "Put the time beside it. Water can move while we're talking.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-61",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u61-next",
+          "label": "Дальше",
+          "target": "u61-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-nell-61",
+      "voiceId": "voice-8a54d61eb3173ed4cf900d77"
+    },
+    {
+      "id": "u61-response-1-0",
+      "text": "Ask them to keep the footpath open for the guides.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-61",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u61-next",
+          "label": "Дальше",
+          "target": "u61-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ruth",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "portraitId": "portrait-ruth-61",
+      "voiceId": "voice-906dcf794a2fd1483c7b5f61"
+    },
+    {
+      "id": "u61-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "That leaf is moving upstream. The current should carry it downstream.",
+      "resourceId": "background-61",
+      "marks": [
+        {
+          "text": "current",
+          "note": "a2.scene.57.current-water"
+        },
+        {
+          "text": "upstream",
+          "note": "a2.scene.57.upstream"
+        },
+        {
+          "text": "downstream",
+          "note": "a2.scene.57.downstream"
+        }
+      ],
+      "introduces": [
+        "a2.scene.57.current-water",
+        "a2.scene.57.current-water",
+        "a2.scene.57.upstream",
+        "a2.scene.57.upstream",
+        "a2.scene.57.downstream",
+        "a2.scene.57.downstream"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u61-line-1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-61"
+    },
+    {
+      "id": "u61-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Is the water level rising, or only that little leaf?",
+      "resourceId": "background-61",
+      "marks": [
+        {
+          "text": "water level",
+          "note": "a2.scene.57.water-level"
+        }
+      ],
+      "introduces": [
+        "a2.scene.57.water-level",
+        "a2.scene.57.water-level"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u61-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u61-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Both. Look at the flow beside this stone. Water is coming back toward us.",
+      "resourceId": "background-61",
+      "marks": [
+        {
+          "text": "flow",
+          "note": "a2.scene.57.flow"
+        }
+      ],
+      "introduces": [
+        "a2.scene.57.flow",
+        "a2.scene.57.flow"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u61-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-61"
+    },
+    {
+      "id": "u61-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "The drain is full. It is going to overflow.",
+      "resourceId": "background-61",
+      "marks": [
+        {
+          "text": "overflow",
+          "note": "a2.scene.57.overflow"
+        },
+        {
+          "text": "drain",
+          "note": "a2.scene.57.drain"
+        },
+        {
+          "text": "It is going to overflow",
+          "note": "g09"
+        }
+      ],
+      "introduces": [
+        "a2.scene.57.overflow",
+        "a2.scene.57.overflow",
+        "a2.scene.57.drain",
+        "a2.scene.57.drain",
+        "g09",
+        "g09-q9470c63b"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u61-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u61-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "We need high ground. Not the soft bank beside the slope.",
+      "resourceId": "background-61",
+      "marks": [
+        {
+          "text": "high ground",
+          "note": "a2.scene.57.high-ground"
+        },
+        {
+          "text": "slope",
+          "note": "a2.scene.57.slope"
+        },
+        {
+          "text": "ground",
+          "note": "a2.scene.57.ground"
+        }
+      ],
+      "introduces": [
+        "a2.scene.57.high-ground",
+        "a2.scene.57.high-ground",
+        "a2.scene.57.slope",
+        "a2.scene.57.slope",
+        "a2.scene.57.ground",
+        "a2.scene.57.ground"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u61-line-5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-61"
+    },
+    {
+      "id": "u61-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ruth",
+      "text": "I have closed both ends of the lower road. There is a flood below the bridge.",
+      "resourceId": "background-61",
+      "marks": [
+        {
+          "text": "flood",
+          "note": "a2.scene.57.flood"
+        }
+      ],
+      "introduces": [
+        "a2.scene.57.flood",
+        "a2.scene.57.flood"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u61-expanded-main-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-61"
+    },
+    {
+      "id": "u61-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Can people get to the shelter on foot?",
+      "resourceId": "background-61",
+      "marks": [
+        {
+          "text": "shelter",
+          "note": "a2.scene.57.shelter"
+        }
+      ],
+      "introduces": [
+        "a2.scene.57.shelter",
+        "a2.scene.57.shelter"
+      ],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u61-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u61-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Maybe. The ground is still firm here. Put my apron on that rail as a level mark.",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u61-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-61"
+    },
+    {
+      "id": "u61-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "The edge is wet already. We cannot wait for an old timetable.",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u61-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u61-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ruth",
+      "text": "We need each person’s own name at the gate. No one answers for somebody else.",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u61-expanded-main-10",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-61"
+    },
+    {
+      "id": "u61-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I can say my name, then wait for the next person to say theirs.",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u61-expanded-main-11",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u61-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ruth",
+      "text": "That is a better order than my old one.",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-61-main-a2-scene-57-water-level-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-61"
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-water-level-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Is the ____ rising, or only that little leaf?",
+      "speakerId": "lev",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.water-level"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «уровень воды». Ищите подходящую форму.",
+      "support": {
+        "model": "Is the water level rising, or only that little leaf?",
+        "translation": "Поднимается уровень воды или только тот лист?",
+        "explanation": "Восстановите выражение «уровень воды» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "a2.scene.57.water-level",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «уровень воды» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "flow",
+          "target": "practice-61-main-a2-scene-57-water-level-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "water level",
+          "target": "practice-61-main-a2-scene-57-water-level-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "current",
+          "target": "practice-61-main-a2-scene-57-water-level-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-water-level-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "After the heavy rain, the ____ in the river is much above the usual mark.",
+      "speakerId": "lev",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.water-level"
+      ],
+      "caption": "Учебная ситуация. После сильного дождя вы стоите у реки и смотрите, где теперь вода.",
+      "exercise": {
+        "skill": "a2.scene.57.water-level",
+        "correct": "pick-305a566fb11b",
+        "feedback": "«Water level» — это уровень воды; в предложении говорится о высоте воды в реке относительно обычной отметки.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.57.water-level"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e5bfb416338b",
+          "label": "flow",
+          "target": "practice-61-main-a2-scene-57-water-level-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-877a82a619b7",
+          "label": "current",
+          "target": "practice-61-main-a2-scene-57-water-level-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-305a566fb11b",
+          "label": "water level",
+          "target": "practice-61-main-a2-scene-57-current-water-supported",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Речь о том, насколько высоко стоит вода в реке.",
+        "solution": {
+          "text": "After the heavy rain, the water level in the river is much above the usual mark.",
+          "translation": "После сильного дождя уровень воды в реке намного выше обычной отметки.",
+          "explanation": "«Water level» — это уровень воды; в предложении говорится о высоте воды в реке относительно обычной отметки."
+        }
+      }
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-current-water-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "That leaf is moving upstream. The ____ should carry it downstream.",
+      "speakerId": "nell",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.current-water"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «течение воды». Ищите подходящую форму.",
+      "support": {
+        "model": "That leaf is moving upstream. The current should carry it downstream.",
+        "translation": "Тот лист движется вверх по течению. Течение должно нести его вниз.",
+        "explanation": "Восстановите выражение «течение воды» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "a2.scene.57.current-water",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «течение воды» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "water level",
+          "target": "practice-61-main-a2-scene-57-current-water-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "flow",
+          "target": "practice-61-main-a2-scene-57-current-water-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "current",
+          "target": "practice-61-main-a2-scene-57-current-water-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-61"
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-current-water-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ is strong today, so the little boat is very fast.",
+      "speakerId": "nell",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.current-water"
+      ],
+      "caption": "Учебная ситуация. Вы смотрите с берега, как быстро плывёт маленькая лодка.",
+      "exercise": {
+        "skill": "a2.scene.57.current-water",
+        "correct": "pick-67665eaef15b",
+        "feedback": "«Current» — это течение воды; сильное течение объясняет, почему лодка плывёт быстро.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.57.current-water"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-67665eaef15b",
+          "label": "current",
+          "target": "practice-61-main-a2-scene-57-flow-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7b709d379e36",
+          "label": "flow",
+          "target": "practice-61-main-a2-scene-57-current-water-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-407d6981f2cf",
+          "label": "water level",
+          "target": "practice-61-main-a2-scene-57-current-water-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-61",
+      "practice": {
+        "hint": "Сила движущейся воды в реке.",
+        "solution": {
+          "text": "The current is strong today, so the little boat is very fast.",
+          "translation": "Сегодня течение сильное, поэтому маленькая лодка очень быстрая.",
+          "explanation": "«Current» — это течение воды; сильное течение объясняет, почему лодка плывёт быстро."
+        }
+      }
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-flow-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Look at the ____ beside this stone: the water is coming back toward us.",
+      "speakerId": "nell",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.flow"
+      ],
+      "caption": "Учебная ситуация. У реки: рядом с камнем движется вода.",
+      "exercise": {
+        "skill": "a2.scene.57.flow",
+        "correct": "pick-b051853e2a59",
+        "feedback": "Здесь речь о движении воды у камня, поэтому подходит flow — поток, течение. Level — уровень, это не движение воды; road — дорога, к воде у камня не относится.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.57.flow"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f5ec3e3f4b37",
+          "label": "road",
+          "target": "practice-61-main-a2-scene-57-flow-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b051853e2a59",
+          "label": "flow",
+          "target": "practice-61-main-a2-scene-57-overflow-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-72dbe68270bc",
+          "label": "level",
+          "target": "practice-61-main-a2-scene-57-flow-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-61",
+      "practice": {
+        "hint": "Движение воды в реке, а не её уровень.",
+        "solution": {
+          "text": "Look at the flow beside this stone: the water is coming back toward us.",
+          "translation": "Посмотри на поток рядом с этим камнем: вода возвращается к нам.",
+          "explanation": "Здесь речь о движении воды у камня, поэтому подходит flow — поток, течение. Level — уровень, это не движение воды; road — дорога, к воде у камня не относится."
+        }
+      }
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-overflow-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The sink is full of water and it is going to ____ onto the floor.",
+      "speakerId": "lev",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.overflow"
+      ],
+      "caption": "Учебная ситуация. Раковина наполнилась водой, и вода вот-вот пойдёт через край.",
+      "exercise": {
+        "skill": "a2.scene.57.overflow",
+        "correct": "pick-c5dbec3c924c",
+        "feedback": "«Overflow» значит «переливаться через край»; полная раковина вот-вот перельётся на пол.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.57.overflow"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-938cf7b0da48",
+          "label": "current",
+          "target": "practice-61-main-a2-scene-57-overflow-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c5dbec3c924c",
+          "label": "overflow",
+          "target": "practice-61-main-a2-scene-57-upstream-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2855f8b21548",
+          "label": "water level",
+          "target": "practice-61-main-a2-scene-57-overflow-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Вода переходит через край.",
+        "solution": {
+          "text": "The sink is full of water and it is going to overflow onto the floor.",
+          "translation": "Раковина полна воды, и она вот-вот перельётся через край на пол.",
+          "explanation": "«Overflow» значит «переливаться через край»; полная раковина вот-вот перельётся на пол."
+        }
+      }
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-upstream-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The fish swims ____ against the fast water to reach the small lake.",
+      "speakerId": "nell",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.upstream"
+      ],
+      "caption": "Учебная ситуация. Рыба плывёт против быстрой воды к маленькому озеру.",
+      "exercise": {
+        "skill": "a2.scene.57.upstream",
+        "correct": "pick-6876278a50f2",
+        "feedback": "«Upstream» значит «вверх по течению»; рыба плывёт против воды, то есть вверх по течению.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.57.upstream"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-586fa3462d4a",
+          "label": "water level",
+          "target": "practice-61-main-a2-scene-57-upstream-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6876278a50f2",
+          "label": "upstream",
+          "target": "practice-61-main-a2-scene-57-downstream-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0ac0dd1376d8",
+          "label": "current",
+          "target": "practice-61-main-a2-scene-57-upstream-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-61",
+      "practice": {
+        "hint": "Против направления течения.",
+        "solution": {
+          "text": "The fish swims upstream against the fast water to reach the small lake.",
+          "translation": "Рыба плывёт вверх по течению против быстрой воды, чтобы добраться до маленького озера.",
+          "explanation": "«Upstream» значит «вверх по течению»; рыба плывёт против воды, то есть вверх по течению."
+        }
+      }
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-downstream-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Put the paper boat in the water and watch it go ____ with the river.",
+      "speakerId": "nell",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.downstream"
+      ],
+      "caption": "Учебная ситуация. Вы пускаете бумажный кораблик по реке и смотрите, куда его несёт.",
+      "exercise": {
+        "skill": "a2.scene.57.downstream",
+        "correct": "pick-632fe2c0c87f",
+        "feedback": "«Downstream» значит «вниз по течению»; кораблик движется вместе с рекой, то есть вниз по течению.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.57.downstream"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-632fe2c0c87f",
+          "label": "downstream",
+          "target": "practice-61-main-a2-scene-57-high-ground-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0bd5868845cc",
+          "label": "water level",
+          "target": "practice-61-main-a2-scene-57-downstream-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a1f5c406964b",
+          "label": "current",
+          "target": "practice-61-main-a2-scene-57-downstream-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-61",
+      "practice": {
+        "hint": "По направлению течения.",
+        "solution": {
+          "text": "Put the paper boat in the water and watch it go downstream with the river.",
+          "translation": "Опусти бумажный кораблик в воду и смотри, как он плывёт вниз по течению вместе с рекой.",
+          "explanation": "«Downstream» значит «вниз по течению»; кораблик движется вместе с рекой, то есть вниз по течению."
+        }
+      }
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-high-ground-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "When the river is full, the animals go to the ____ behind the village.",
+      "speakerId": "nell",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.high-ground"
+      ],
+      "caption": "Учебная ситуация. Когда река становится полной, животных уводят на более высокое место за деревней.",
+      "exercise": {
+        "skill": "a2.scene.57.high-ground",
+        "correct": "pick-a8f45d621589",
+        "feedback": "«High ground» — это возвышенное место; при подъёме воды животных уводят туда, где выше и безопаснее.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.57.high-ground"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a8f45d621589",
+          "label": "high ground",
+          "target": "practice-61-main-a2-scene-57-slope-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4250eae82b41",
+          "label": "current",
+          "target": "practice-61-main-a2-scene-57-high-ground-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-aff1d70ad8f3",
+          "label": "water level",
+          "target": "practice-61-main-a2-scene-57-high-ground-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-61",
+      "practice": {
+        "hint": "Место выше уровня воды.",
+        "solution": {
+          "text": "When the river is full, the animals go to the high ground behind the village.",
+          "translation": "Когда река полная, животные идут на возвышенное место за деревней.",
+          "explanation": "«High ground» — это возвышенное место; при подъёме воды животных уводят туда, где выше и безопаснее."
+        }
+      }
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-slope-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The children run down the ____ behind the house.",
+      "speakerId": "nell",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.slope"
+      ],
+      "caption": "Учебная ситуация. Учебное описание движения детей за домом.",
+      "exercise": {
+        "skill": "a2.scene.57.slope",
+        "correct": "pick-7c21015701dc",
+        "feedback": "«Slope» — это склон; дети бегут вниз по наклонной поверхности за домом.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.57.slope"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7c21015701dc",
+          "label": "slope",
+          "target": "practice-61-main-a2-scene-57-ground-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f57d78f28893",
+          "label": "water level",
+          "target": "practice-61-main-a2-scene-57-slope-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-66b32e7db0f4",
+          "label": "current",
+          "target": "practice-61-main-a2-scene-57-slope-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-61",
+      "practice": {
+        "hint": "Наклонная поверхность.",
+        "solution": {
+          "text": "The children run down the slope behind the house.",
+          "translation": "Дети бегут вниз по склону за домом.",
+          "explanation": "«Slope» — это склон; дети бегут вниз по наклонной поверхности за домом."
+        }
+      }
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-ground-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "After the rain, the ____ in the garden is soft and wet.",
+      "speakerId": "nell",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.ground"
+      ],
+      "caption": "Учебная ситуация. После дождя вы выходите в сад и чувствуете, что под ногами мягко.",
+      "exercise": {
+        "skill": "a2.scene.57.ground",
+        "correct": "pick-9ea1f9097a09",
+        "feedback": "«Ground» — это земля под ногами; после дождя она становится мягкой и мокрой.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.57.ground"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3751b01dd745",
+          "label": "water level",
+          "target": "practice-61-main-a2-scene-57-ground-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9ea1f9097a09",
+          "label": "ground",
+          "target": "practice-61-main-a2-scene-57-drain-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-99ff98d7201d",
+          "label": "current",
+          "target": "practice-61-main-a2-scene-57-ground-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-61",
+      "practice": {
+        "hint": "То, по чему мы ходим.",
+        "solution": {
+          "text": "After the rain, the ground in the garden is soft and wet.",
+          "translation": "После дождя земля в саду мягкая и мокрая.",
+          "explanation": "«Ground» — это земля под ногами; после дождя она становится мягкой и мокрой."
+        }
+      }
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-drain-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Water runs off the street into the ____ near the corner.",
+      "speakerId": "lev",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.drain"
+      ],
+      "caption": "Учебная ситуация. Учебное описание стока воды на улице после дождя.",
+      "exercise": {
+        "skill": "a2.scene.57.drain",
+        "correct": "pick-9c4429c9912c",
+        "feedback": "«Drain» — это водосток; уличная вода уходит в него у угла улицы.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.57.drain"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-c52ae52f0e6a",
+          "label": "water level",
+          "target": "practice-61-main-a2-scene-57-drain-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9c4429c9912c",
+          "label": "drain",
+          "target": "practice-61-main-a2-scene-57-flood-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5f01e0ec2738",
+          "label": "current",
+          "target": "practice-61-main-a2-scene-57-drain-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Куда уходит вода с улицы.",
+        "solution": {
+          "text": "Water runs off the street into the drain near the corner.",
+          "translation": "Вода стекает с улицы в водосток у угла.",
+          "explanation": "«Drain» — это водосток; уличная вода уходит в него у угла улицы."
+        }
+      }
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-flood-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "After three days of rain, there was a ____ in the village and the road was under water.",
+      "speakerId": "ruth",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.flood"
+      ],
+      "caption": "Учебная ситуация. Учебное сообщение о последствиях трёхдневного дождя в деревне.",
+      "exercise": {
+        "skill": "a2.scene.57.flood",
+        "correct": "pick-43260288fb91",
+        "feedback": "«Flood» — это наводнение; дорога под водой после долгого дождя — признак наводнения.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.57.flood"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-979ff047aee6",
+          "label": "current",
+          "target": "practice-61-main-a2-scene-57-flood-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-43260288fb91",
+          "label": "flood",
+          "target": "practice-61-main-a2-scene-57-shelter-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2006ca30d216",
+          "label": "water level",
+          "target": "practice-61-main-a2-scene-57-flood-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-61",
+      "practice": {
+        "hint": "Вода вышла из берегов.",
+        "solution": {
+          "text": "After three days of rain, there was a flood in the village and the road was under water.",
+          "translation": "После трёх дней дождя в деревне было наводнение, и дорога оказалась под водой.",
+          "explanation": "«Flood» — это наводнение; дорога под водой после долгого дождя — признак наводнения."
+        }
+      }
+    },
+    {
+      "id": "practice-61-main-a2-scene-57-shelter-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "When the rain started, we went to the ____ under the bridge.",
+      "speakerId": "lev",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "a2.scene.57.shelter"
+      ],
+      "caption": "Учебная ситуация. Начался дождь, и вы пошли в безопасное место под мостом.",
+      "exercise": {
+        "skill": "a2.scene.57.shelter",
+        "correct": "pick-8f5657b80949",
+        "feedback": "«Shelter» — это укрытие; под мостом можно спрятаться от дождя.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "a2.scene.57.shelter"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f9a31a966e7e",
+          "label": "water level",
+          "target": "practice-61-main-a2-scene-57-shelter-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8f5657b80949",
+          "label": "shelter",
+          "target": "practice-61-main-g09-q9470c63b-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-88c6e7b5c8dc",
+          "label": "current",
+          "target": "practice-61-main-a2-scene-57-shelter-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Место, где можно укрыться.",
+        "solution": {
+          "text": "When the rain started, we went to the shelter under the bridge.",
+          "translation": "Когда начался дождь, мы пошли в укрытие под мостом.",
+          "explanation": "«Shelter» — это укрытие; под мостом можно спрятаться от дождя."
+        }
+      }
+    },
+    {
+      "id": "practice-61-main-g09-q9470c63b-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The drain is full. It is going ____ .",
+      "speakerId": "lev",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "g09-q9470c63b"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "The drain is full. It is going to overflow.",
+        "translation": "Водосток полный. Сейчас перельётся через край.",
+        "explanation": "Be going to может выражать прогноз по видимым признакам: вода уже заполнила водосток. После going нужна форма to + основная форма глагола."
+      },
+      "exercise": {
+        "skill": "g09-q9470c63b",
+        "correct": "option-0",
+        "feedback": "Be going to может выражать прогноз по видимым признакам: вода уже заполнила водосток. После going нужна форма to + основная форма глагола.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "overflowing",
+          "target": "practice-61-main-g09-q9470c63b-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "to overflow",
+          "target": "practice-61-main-g09-q9470c63b-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "overflow",
+          "target": "practice-61-main-g09-q9470c63b-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-61-main-g09-q9470c63b-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Look at the river! The water is going ____ the low road soon.",
+      "speakerId": "lev",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "objectiveIds": [
+        "g09-q9470c63b"
+      ],
+      "caption": "Учебная ситуация. Вы видите, что воды в реке много, и делаете прогноз о низкой дороге.",
+      "exercise": {
+        "skill": "g09-q9470c63b",
+        "correct": "pick-de43b9616171",
+        "feedback": "В конструкции «be going to + глагол» после «going» ставится «to» и начальная форма глагола, поэтому здесь «to overflow».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g09-q9470c63b"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-de43b9616171",
+          "label": "to overflow",
+          "target": "u61-decision",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a5d6ec9cb9e5",
+          "label": "overflowing",
+          "target": "practice-61-main-g09-q9470c63b-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b244d08073f1",
+          "label": "overflow",
+          "target": "practice-61-main-g09-q9470c63b-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Посмотрите на слова рядом с пропуском и вспомните правило из объяснения в сцене урока.",
+        "solution": {
+          "text": "Look at the river! The water is going to overflow the low road soon.",
+          "translation": "Посмотри на реку! Вода скоро перельётся через край и затопит низкую дорогу.",
+          "explanation": "В конструкции «be going to + глагол» после «going» ставится «to» и начальная форма глагола, поэтому здесь «to overflow»."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Нэлл опирается на наблюдаемый рост воды, не объявляет движение листа разгаданной мистикой.",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-61",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a2.scene.57.water-level",
+        "kind": "word",
+        "title": "water level",
+        "meaning": "уровень воды"
+      },
+      {
+        "key": "a2.scene.57.current-water",
+        "kind": "word",
+        "title": "current (water)",
+        "meaning": "течение воды"
+      },
+      {
+        "key": "a2.scene.57.flow",
+        "kind": "word",
+        "title": "flow",
+        "meaning": "течь; поток"
+      },
+      {
+        "key": "a2.scene.57.overflow",
+        "kind": "word",
+        "title": "overflow",
+        "meaning": "переливаться через край"
+      },
+      {
+        "key": "a2.scene.57.upstream",
+        "kind": "word",
+        "title": "upstream",
+        "meaning": "вверх по течению"
+      },
+      {
+        "key": "a2.scene.57.downstream",
+        "kind": "word",
+        "title": "downstream",
+        "meaning": "вниз по течению"
+      },
+      {
+        "key": "a2.scene.57.high-ground",
+        "kind": "word",
+        "title": "high ground",
+        "meaning": "возвышенное место"
+      },
+      {
+        "key": "a2.scene.57.slope",
+        "kind": "word",
+        "title": "slope",
+        "meaning": "склон"
+      },
+      {
+        "key": "a2.scene.57.ground",
+        "kind": "word",
+        "title": "ground",
+        "meaning": "земля под ногами"
+      },
+      {
+        "key": "a2.scene.57.drain",
+        "kind": "word",
+        "title": "drain",
+        "meaning": "водосток"
+      },
+      {
+        "key": "a2.scene.57.flood",
+        "kind": "word",
+        "title": "flood",
+        "meaning": "наводнение; затоплять"
+      },
+      {
+        "key": "a2.scene.57.shelter",
+        "kind": "word",
+        "title": "shelter",
+        "meaning": "укрытие; убежище"
+      },
+      {
+        "key": "g09",
+        "kind": "grammar",
+        "title": "Be going to — намерение и прогноз",
+        "meaning": "Be going to + глагол сообщает о плане, принятом до разговора, или о прогнозе на основании видимых признаков. В конструкции обязательно есть форма be.",
+        "example": "The drain is full. It is going to overflow."
+      },
+      {
+        "key": "g09-q9470c63b",
+        "kind": "grammar",
+        "title": "Be going to — намерение и прогноз",
+        "meaning": "Be going to + глагол сообщает о плане, принятом до разговора, или о прогнозе на основании видимых признаков. В конструкции обязательно есть форма be.",
+        "example": "The drain is full. It is going to overflow."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e61.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e61.a"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "a2.scene.57.water-level",
+        "prompt": "Is the ____ rising, or only that little leaf?",
+        "answer": "water level",
+        "wrong": [
+          "current",
+          "flow"
+        ],
+        "feedback": "Восстановите выражение «уровень воды» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.57.current-water",
+        "prompt": "That leaf is moving upstream. The ____ should carry it downstream.",
+        "answer": "current",
+        "wrong": [
+          "water level",
+          "flow"
+        ],
+        "feedback": "Восстановите выражение «течение воды» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.57.flow",
+        "prompt": "Both. Look at the ____ beside this stone. Water is coming back toward us.",
+        "answer": "flow",
+        "wrong": [
+          "water level",
+          "current"
+        ],
+        "feedback": "Восстановите выражение «течь; поток» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.57.overflow",
+        "prompt": "The drain is full. It is going to ____.",
+        "answer": "overflow",
+        "wrong": [
+          "water level",
+          "current"
+        ],
+        "feedback": "Восстановите выражение «переливаться через край» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.57.upstream",
+        "prompt": "That leaf is moving ____. The current should carry it downstream.",
+        "answer": "upstream",
+        "wrong": [
+          "water level",
+          "current"
+        ],
+        "feedback": "Восстановите выражение «вверх по течению» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.57.downstream",
+        "prompt": "That leaf is moving upstream. The current should carry it ____.",
+        "answer": "downstream",
+        "wrong": [
+          "water level",
+          "current"
+        ],
+        "feedback": "Восстановите выражение «вниз по течению» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.57.high-ground",
+        "prompt": "We need ____. Not the soft bank beside the slope.",
+        "answer": "high ground",
+        "wrong": [
+          "water level",
+          "current"
+        ],
+        "feedback": "Восстановите выражение «возвышенное место» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.57.slope",
+        "prompt": "We need high ground. Not the soft bank beside the ____.",
+        "answer": "slope",
+        "wrong": [
+          "water level",
+          "current"
+        ],
+        "feedback": "Восстановите выражение «склон» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.57.ground",
+        "prompt": "We need high ____. Not the soft bank beside the slope.",
+        "answer": "ground",
+        "wrong": [
+          "water level",
+          "current"
+        ],
+        "feedback": "Восстановите выражение «земля под ногами» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.57.drain",
+        "prompt": "The ____ is full. It is going to overflow.",
+        "answer": "drain",
+        "wrong": [
+          "water level",
+          "current"
+        ],
+        "feedback": "Восстановите выражение «водосток» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.57.flood",
+        "prompt": "I have closed both ends of the lower road. There is a ____ below the bridge.",
+        "answer": "flood",
+        "wrong": [
+          "water level",
+          "current"
+        ],
+        "feedback": "Восстановите выражение «наводнение; затоплять» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "a2.scene.57.shelter",
+        "prompt": "Can people get to the ____ on foot?",
+        "answer": "shelter",
+        "wrong": [
+          "water level",
+          "current"
+        ],
+        "feedback": "Восстановите выражение «укрытие; убежище» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g09-q9470c63b",
+        "prompt": "The drain is full. It is going ____ .",
+        "answer": "to overflow",
+        "wrong": [
+          "overflow",
+          "overflowing"
+        ],
+        "feedback": "Be going to может выражать прогноз по видимым признакам: вода уже заполнила водосток. После going нужна форма to + основная форма глагола.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r61-rain",
+    "contact": "nell",
+    "contactRole": "Механик",
+    "phoneContext": "Нэлл опирается на наблюдаемый рост воды, не объявляет движение листа разгаданной мистикой.",
+    "openings": [
+      "The apron edge is under water now. We need to leave this low part.",
+      "The apron edge is under water now. We need to leave this low part."
+    ],
+    "reply": "Do that. Then come back to me before we move.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Нижняя горная тропа",
+      "time": "Воскресенье, вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 61 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g09",
+        "title": "Be going to — намерение и прогноз",
+        "overview": "Be going to + глагол сообщает о плане, принятом до разговора, или о прогнозе на основании видимых признаков. В конструкции обязательно есть форма be.",
+        "sections": [
+          {
+            "title": "Два основных значения",
+            "paragraphs": [
+              "Намерение: человек уже решил, что будет делать. Ещё не обязательно есть точная договорённость с другими людьми. Прогноз: сейчас видно основание ожидать событие.",
+              "Сравни решение в момент речи I’ll help you и заранее выбранный план I’m going to help at the depot. В реальном разговоре граница бывает гибкой; в уроке важен контекст решения."
+            ],
+            "examples": [
+              {
+                "en": "I am going to check the map tonight.",
+                "ru": "Сегодня вечером я собираюсь проверить карту.",
+                "explanation": "План уже выбран."
+              },
+              {
+                "en": "Look at the water. It is going to cover the road.",
+                "ru": "Посмотри на воду. Она скоро затопит дорогу.",
+                "explanation": "Прогноз опирается на то, что видно."
+              }
+            ]
+          },
+          {
+            "title": "Утверждение, отрицание и вопрос",
+            "paragraphs": [
+              "Выбирай am/is/are по подлежащему. После going to всегда нужна начальная форма смыслового глагола."
+            ],
+            "table": {
+              "headers": [
+                "Форма",
+                "Схема",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Утверждение",
+                  "am/is/are + going to + V1",
+                  "We are going to wait."
+                ],
+                [
+                  "Отрицание",
+                  "am not / isn’t / aren’t + going to + V1",
+                  "She isn’t going to leave."
+                ],
+                [
+                  "Вопрос",
+                  "Am/Is/Are + подлежащее + going to + V1?",
+                  "Are you going to call?"
+                ],
+                [
+                  "Короткий ответ",
+                  "Yes, … am/is/are. / No, … am not/isn’t/aren’t.",
+                  "Yes, I am."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Намерение в прошлом и движение",
+            "paragraphs": [
+              "Was/were going to + V1 описывает прежний план. Из контекста может выясниться, что он не осуществился; сама форма ещё не доказывает отмену.",
+              "Не путай I’m going to the depot (я еду в депо: после to место) и I’m going to call (я собираюсь позвонить: после to глагол). Разговорное gonna можно встретить на слух, но в учебной переписке используй going to."
+            ],
+            "examples": [
+              {
+                "en": "I was going to walk, but it started to rain.",
+                "ru": "Я собирался идти пешком, но начался дождь."
+              },
+              {
+                "en": "We were going to call at six.",
+                "ru": "Мы собирались позвонить в шесть."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "I going to wait.",
+            "right": "I am going to wait.",
+            "explanation": "Нужна форма be."
+          },
+          {
+            "wrong": "It is going to raining.",
+            "right": "It is going to rain.",
+            "explanation": "После going to нужен V1."
+          },
+          {
+            "wrong": "I was go to check.",
+            "right": "I was going to check.",
+            "explanation": "В прошлом меняется be, но going to сохраняется."
+          }
+        ],
+        "recap": [
+          "Это заранее выбранный план или прогноз по признакам?",
+          "Есть ли am/is/are либо was/were?",
+          "После going to стоит начальная форма?"
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-064-phone",
+      "version": "1.0.0",
+      "goal": "Нэлл опирается на наблюдаемый рост воды, не объявляет движение листа разгаданной мистикой.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I can tell the upper gate our names and our place.",
+              "translation": "Могу сообщить верхним воротам наши имена и место.",
+              "response": [
+                {
+                  "text": "Do that. Then come back to me before we move.",
+                  "translation": "Сообщи. Потом вернись ко мне перед переходом."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "The apron edge is under water now. We need to leave this low part.",
+        "translation": "Край фартука уже под водой. Нужно уходить из этой низины."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Край фартука уже под водой. Нужно уходить из этой низины.",
+        "Край фартука уже под водой. Нужно уходить из этой низины."
+      ],
+      "replies": [
+        {
+          "text": "I can tell the upper gate our names and our place.",
+          "translation": "Могу сообщить верхним воротам наши имена и место."
+        }
+      ],
+      "patterns": [
+        "I can tell the upper gate our names and our place.",
+        "That leaf is moving upstream. The current should carry it downstream.",
+        "Is the water level rising, or only that little leaf?",
+        "Both. Look at the flow beside this stone. Water is coming back toward us.",
+        "The drain is full. It is going to overflow.",
+        "We need high ground. Not the soft bank beside the slope.",
+        "I have closed both ends of the lower road. There is a flood below the bridge.",
+        "Can people get to the shelter on foot?",
+        "Maybe. The ground is still firm here. Put my apron on that rail as a level mark.",
+        "The edge is wet already. We cannot wait for an old timetable.",
+        "We need each person’s own name at the gate. No one answers for somebody else.",
+        "I can say my name, then wait for the next person to say theirs.",
+        "That is a better order than my old one."
+      ]
+    }
+  }
+}

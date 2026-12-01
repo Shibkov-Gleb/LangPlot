@@ -1,0 +1,1121 @@
+{
+  "schemaVersion": 5,
+  "manifest": {
+    "id": "langplot.de.a2.de-a2-v2-063",
+    "version": "1.0.0",
+    "title": "Собственное лицо",
+    "language": "de",
+    "level": "A2",
+    "status": "draft",
+    "description": "Чужое завтра · переработанная редакция · урок 63"
+  },
+  "entrySceneId": "u136-arrival",
+  "characters": [
+    {
+      "id": "lena",
+      "name": "Лена",
+      "knownFacts": []
+    },
+    {
+      "id": "michail",
+      "name": "Михаил",
+      "knownFacts": []
+    },
+    {
+      "id": "artjom",
+      "name": "Артём",
+      "knownFacts": []
+    },
+    {
+      "id": "nora",
+      "name": "Нора",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "de.a2.v38.01",
+      "description": "праздновать"
+    },
+    {
+      "id": "de.a2.v38.02",
+      "description": "торжество; празднование"
+    },
+    {
+      "id": "de.a2.v38.04",
+      "description": "праздничный нерабочий день"
+    },
+    {
+      "id": "de.a2.v38.05",
+      "description": "вечеринка в честь дня рождения"
+    },
+    {
+      "id": "de.a2.v38.07",
+      "description": "Рождество"
+    },
+    {
+      "id": "de.a2.v38.08",
+      "description": "Пасха"
+    },
+    {
+      "id": "de.a2.v05.18",
+      "description": "полагать; иметь в виду"
+    },
+    {
+      "id": "de.a2.v05.25",
+      "description": "Я другого мнения."
+    },
+    {
+      "id": "de.a2.v35.07",
+      "description": "прежде чем"
+    },
+    {
+      "id": "de.a2.v35.16",
+      "description": "иначе; ещё"
+    },
+    {
+      "id": "de.a2.v36.03",
+      "description": "экстренный случай"
+    },
+    {
+      "id": "de.a2.v36.13",
+      "description": "Ничего страшного."
+    },
+    {
+      "id": "de.a2.v36.22",
+      "description": "Я потерял свой ключ."
+    },
+    {
+      "id": "de.a2.v41.03",
+      "description": "смелый"
+    },
+    {
+      "id": "de.a2.v41.10",
+      "description": "неприятный"
+    },
+    {
+      "id": "de.a2.v41.16",
+      "description": "осторожный; осторожно"
+    },
+    {
+      "id": "de.a2.v41.22",
+      "description": "успешный"
+    },
+    {
+      "id": "de.a2.v41.28",
+      "description": "как можно осторожнее"
+    },
+    {
+      "id": "de.a2.g05.1",
+      "description": "Возвратная форма Akkusativ: mich, dich, sich, uns, euch, sich. Ich erinnere mich. Заучивайте глагол вместе с sich."
+    }
+  ],
+  "resources": [
+    {
+      "id": "bg-hospital-room-day",
+      "path": "assets/german/rework-2026/hospital-room-day.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-lena-2038-neutral",
+      "path": "assets/german/rework-2026/lena-2038-neutral.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-michail-2038-neutral",
+      "path": "assets/german/rework-2026/michail-2038-neutral.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-artjom-2038-neutral",
+      "path": "assets/german/rework-2026/artjom-2038-neutral.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-nora-neutral",
+      "path": "assets/german/a1-v2/nora-neutral.webp",
+      "mediaType": "image"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u136-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "На экране старший Михаил: возраст, знакомый наклон головы, подпись под приказом мировой администрации 2054 года. Это первое полное раскрытие личности. Лена сверяет второй источник, затем отступает от экрана.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "u136-memory-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u136-memory-check",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-check-0",
+          "label": "Продолжить",
+          "target": "u136-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a2.choice-135",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-check-1",
+          "label": "Продолжить",
+          "target": "u136-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a2.choice-135",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "u136-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Михаил удерживает авторство собственной записи. В памяти героя: «Ich schreibe meinen Namen selbst.»",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "u136-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "u136-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Артём помогает ориентироваться в настоящем. В памяти героя: «Lies mir das Datum vor.»",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "u136-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "u136-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Der Name ist Michail Kornev.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "u136-line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u136-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Das bin ich. Viel älter.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "u136-line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "michail",
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u136-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Eine mögliche Geschichte. Nicht deine Pflicht.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "u136-line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "artjom",
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u136-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Aber dieser Mann hat wirklich gelebt.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "u136-x0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "michail",
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u136-x0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Stopp. Nicht weiter.",
+      "speakerId": "michail",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u136-x1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ich halte die Aufnahme an.",
+      "speakerId": "lena",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u136-x2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Er bewegt den Kopf wie ich.",
+      "speakerId": "michail",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u136-x3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Du musst das nicht allein ansehen.",
+      "speakerId": "artjom",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u136-x4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ihr habt seinen Namen schon gesehen?",
+      "speakerId": "michail",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u136-x5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bei der Prüfung. Ich habe es dir nicht als Vermutung sagen wollen.",
+      "speakerId": "lena",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u136-x6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Und dieser Befehl gehört wirklich zu ihm?",
+      "speakerId": "michail",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u136-x7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Die beiden Quellen bestätigen ihn. Die Herkunft ist dokumentiert.",
+      "speakerId": "lena",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u136-x8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ich möchte, dass es eine schlechte Fälschung ist.",
+      "speakerId": "michail",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u136-x9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Das kann ich verstehen. Ich kann dir diese Antwort nicht geben.",
+      "speakerId": "nora",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x10",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nora-neutral"
+    },
+    {
+      "id": "u136-x10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dann sagt mir jetzt nicht, dass alles gut wird.",
+      "speakerId": "michail",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x11",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u136-x11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Nein. Ich sage nur, dass du heute hier bist.",
+      "speakerId": "artjom",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x12",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-artjom-2038-neutral"
+    },
+    {
+      "id": "u136-x12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Und er war wirklich dort.",
+      "speakerId": "michail",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x13",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u136-x13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ja. Die Menschen in seinem Bericht waren auch wirklich dort.",
+      "speakerId": "lena",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x14",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u136-x14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dann lassen wir ihre Namen stehen. Nicht nur meinen.",
+      "speakerId": "michail",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [
+        {
+          "text": "meinen",
+          "note": "de.a2.v05.18"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-x15",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-michail-2038-neutral"
+    },
+    {
+      "id": "u136-x15",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Wir machen eine Pause, bevor wir die nächste Seite lesen.",
+      "speakerId": "nora",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [
+        {
+          "text": "bevor",
+          "note": "de.a2.v35.07"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-document",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nora-neutral"
+    },
+    {
+      "id": "u136-document",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Michail Kornev. Leitung der Weltverwaltung, 2054. Befehl unterzeichnet. Vergleich mit unabhängiger Aufnahme bestätigt.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-document",
+          "label": "Далее",
+          "target": "u136-grammar-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Карточка режима · прочитайте документ"
+    },
+    {
+      "id": "u136-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Lasst das Bild an.",
+          "target": "u136-answer-0",
+          "setFlags": {
+            "de.a2.choice-136": true
+          },
+          "journalEntry": "Михаил смотрит доказательства до конца в присутствии друзей."
+        },
+        {
+          "id": "decision-1",
+          "label": "Ich brauche eine Minute ohne Bild.",
+          "target": "u136-answer-1",
+          "setFlags": {
+            "de.a2.choice-136": false
+          },
+          "journalEntry": "Просмотр возобновляется после паузы; ключевое раскрытие доступно всем."
+        }
+      ],
+      "caption": "Сюжетное решение · языковые ошибки его не меняют"
+    },
+    {
+      "id": "u136-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Wir bleiben hier.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "u136-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u136-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Михаил смотрит доказательства до конца в присутствии друзей.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u136-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Wir machen Pause und gehen dann weiter.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "u136-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "lena",
+      "portraitId": "portrait-lena-2038-neutral"
+    },
+    {
+      "id": "u136-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Просмотр возобновляется после паузы; ключевое раскрытие доступно всем.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Короткая пауза перед разговором.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь доступны на странице курса.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    },
+    {
+      "id": "u136-grammar-check",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "Ich erinnere ____.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [],
+      "choices": [
+        {
+          "id": "wrong-0",
+          "label": "—",
+          "target": "u136-grammar-check",
+          "setFlags": {}
+        },
+        {
+          "id": "correct",
+          "label": "mich",
+          "target": "u136-grammar-check-read",
+          "setFlags": {}
+        },
+        {
+          "id": "wrong-2",
+          "label": "mir",
+          "target": "u136-grammar-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте конструкцию в учебной записи",
+      "objectiveIds": [
+        "de.a2.g05.1"
+      ],
+      "exercise": {
+        "skill": "de.a2.g05.1",
+        "correct": "correct",
+        "feedback": "Возвратная форма Akkusativ: mich, dich, sich, uns, euch, sich. Ich erinnere mich. Заучивайте глагол вместе с sich.",
+        "review": false
+      }
+    },
+    {
+      "id": "u136-grammar-check-read",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Ich erinnere mich.",
+      "resourceId": "bg-hospital-room-day",
+      "marks": [
+        {
+          "text": "Ich erinnere mich.",
+          "note": "de.a2.g05.1"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u136-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Полная конструкция"
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "de.a2.v38.01",
+        "kind": "word",
+        "title": "feiern†",
+        "meaning": "праздновать",
+        "example": "Wir wollten heute feiern."
+      },
+      {
+        "key": "de.a2.v38.02",
+        "kind": "word",
+        "title": "die Feier, -n†",
+        "meaning": "торжество; празднование",
+        "example": "Die Feier wird verschoben."
+      },
+      {
+        "key": "de.a2.v38.04",
+        "kind": "word",
+        "title": "der Feiertag, -e†",
+        "meaning": "праздничный нерабочий день",
+        "example": "Morgen ist ein Feiertag."
+      },
+      {
+        "key": "de.a2.v38.05",
+        "kind": "word",
+        "title": "die Geburtstagsparty, -s†",
+        "meaning": "вечеринка в честь дня рождения",
+        "example": "Meine Geburtstagsparty war ganz anders geplant."
+      },
+      {
+        "key": "de.a2.v38.07",
+        "kind": "word",
+        "title": "Weihnachten (обычно без артикля)",
+        "meaning": "Рождество",
+        "example": "An Weihnachten fahre ich heim."
+      },
+      {
+        "key": "de.a2.v38.08",
+        "kind": "word",
+        "title": "Ostern (обычно без артикля)",
+        "meaning": "Пасха",
+        "example": "An Ostern kommt meine Schwester."
+      },
+      {
+        "key": "de.a2.v05.18",
+        "kind": "word",
+        "title": "meinen†",
+        "meaning": "полагать; иметь в виду",
+        "example": "Was meinst du genau?"
+      },
+      {
+        "key": "de.a2.v05.25",
+        "kind": "word",
+        "title": "Ich bin anderer Meinung.",
+        "meaning": "Я другого мнения.",
+        "example": "Ich bin anderer Meinung."
+      },
+      {
+        "key": "de.a2.v35.07",
+        "kind": "word",
+        "title": "bevor",
+        "meaning": "прежде чем",
+        "example": "Frag mich, bevor du etwas schickst."
+      },
+      {
+        "key": "de.a2.v35.16",
+        "kind": "word",
+        "title": "sonst",
+        "meaning": "иначе; ещё",
+        "example": "Frag zuerst, sonst verstehst du mich falsch."
+      },
+      {
+        "key": "de.a2.v36.03",
+        "kind": "word",
+        "title": "der Notfall, ¨-e",
+        "meaning": "экстренный случай",
+        "example": "Das ist ein Notfall."
+      },
+      {
+        "key": "de.a2.v36.13",
+        "kind": "word",
+        "title": "Das macht nichts.",
+        "meaning": "Ничего страшного.",
+        "example": "Das macht nichts."
+      },
+      {
+        "key": "de.a2.v36.22",
+        "kind": "word",
+        "title": "Ich habe meinen Schlüssel verloren.",
+        "meaning": "Я потерял свой ключ.",
+        "example": "Ich habe meinen Schlüssel verloren."
+      },
+      {
+        "key": "de.a2.v41.03",
+        "kind": "word",
+        "title": "mutig",
+        "meaning": "смелый",
+        "example": "Das war mutig, aber gefährlich."
+      },
+      {
+        "key": "de.a2.v41.10",
+        "kind": "word",
+        "title": "unangenehm",
+        "meaning": "неприятный",
+        "example": "Die Frage ist unangenehm."
+      },
+      {
+        "key": "de.a2.v41.16",
+        "kind": "word",
+        "title": "vorsichtig",
+        "meaning": "осторожный; осторожно",
+        "example": "Wir sind vorsichtig."
+      },
+      {
+        "key": "de.a2.v41.22",
+        "kind": "word",
+        "title": "erfolgreich",
+        "meaning": "успешный",
+        "example": "Der Versuch war nicht erfolgreich."
+      },
+      {
+        "key": "de.a2.v41.28",
+        "kind": "word",
+        "title": "so vorsichtig wie möglich",
+        "meaning": "как можно осторожнее",
+        "example": "Wir arbeiten so vorsichtig wie möglich."
+      },
+      {
+        "key": "de.a2.g05.1",
+        "kind": "grammar",
+        "title": "Возвратные глаголы",
+        "meaning": "Возвратная форма Akkusativ: mich, dich, sich, uns, euch, sich. Ich erinnere mich. Заучивайте глагол вместе с sich.",
+        "example": "Ich erinnere mich."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "de.a2.choice-136",
+    "openings": [
+      "Ich bin noch hier. Möchtest du sprechen oder erst Ruhe?",
+      "Ich bin noch hier. Möchtest du sprechen oder erst Ruhe?"
+    ],
+    "carryFlags": [
+      "de.a2.choice-1",
+      "de.a2.choice-2",
+      "de.a2.choice-3",
+      "de.a2.choice-4",
+      "de.a2.choice-5",
+      "de.a2.choice-6",
+      "de.a2.choice-7",
+      "de.a2.choice-8",
+      "de.a2.choice-9",
+      "de.a2.choice-10",
+      "de.a2.choice-11",
+      "de.a2.choice-12",
+      "de.a2.choice-13",
+      "de.a2.choice-14",
+      "de.a2.choice-15",
+      "de.a2.choice-16",
+      "de.a2.choice-17",
+      "de.a2.choice-18",
+      "de.a2.choice-19",
+      "de.a2.choice-20",
+      "de.a2.choice-21",
+      "de.a2.choice-22",
+      "de.a2.choice-23",
+      "de.a2.choice-24",
+      "de.a2.choice-25",
+      "de.a2.choice-26",
+      "de.a2.choice-27",
+      "de.a2.choice-28",
+      "de.a2.choice-29",
+      "de.a2.choice-30",
+      "de.a2.choice-31",
+      "de.a2.choice-32",
+      "de.a2.choice-33",
+      "de.a2.choice-34",
+      "de.a2.choice-35",
+      "de.a2.choice-36",
+      "de.a2.choice-37",
+      "de.a2.choice-38",
+      "de.a2.choice-39",
+      "de.a2.choice-40",
+      "de.a2.choice-41",
+      "de.a2.choice-42",
+      "de.a2.choice-43",
+      "de.a2.choice-44",
+      "de.a2.choice-45",
+      "de.a2.choice-46",
+      "de.a2.choice-47",
+      "de.a2.choice-48",
+      "de.a2.choice-49",
+      "de.a2.choice-50",
+      "de.a2.choice-51",
+      "de.a2.choice-52",
+      "de.a2.choice-53",
+      "de.a2.choice-54",
+      "de.a2.choice-55",
+      "de.a2.choice-56",
+      "de.a2.choice-57",
+      "de.a2.choice-58",
+      "de.a2.choice-59",
+      "de.a2.choice-60",
+      "de.a2.choice-61",
+      "de.a2.choice-62",
+      "de.a2.choice-63",
+      "de.a2.choice-64",
+      "de.a2.choice-65",
+      "de.a2.choice-66",
+      "de.a2.choice-67",
+      "de.a2.choice-68",
+      "de.a2.choice-69",
+      "de.a2.choice-70",
+      "de.a2.choice-71",
+      "de.a2.choice-72",
+      "de.a2.choice-73",
+      "de.a2.choice-74",
+      "de.a2.choice-75",
+      "de.a2.choice-76",
+      "de.a2.choice-77",
+      "de.a2.choice-78",
+      "de.a2.choice-79",
+      "de.a2.choice-80",
+      "de.a2.choice-81",
+      "de.a2.choice-82",
+      "de.a2.choice-83",
+      "de.a2.choice-84",
+      "de.a2.choice-85",
+      "de.a2.choice-86",
+      "de.a2.choice-87",
+      "de.a2.choice-88",
+      "de.a2.choice-89",
+      "de.a2.choice-90",
+      "de.a2.choice-91",
+      "de.a2.choice-92",
+      "de.a2.choice-93",
+      "de.a2.choice-94",
+      "de.a2.choice-95",
+      "de.a2.choice-96",
+      "de.a2.choice-97",
+      "de.a2.choice-98",
+      "de.a2.choice-99",
+      "de.a2.choice-100",
+      "de.a2.choice-101",
+      "de.a2.choice-102",
+      "de.a2.choice-103",
+      "de.a2.choice-104",
+      "de.a2.choice-105",
+      "de.a2.choice-106",
+      "de.a2.choice-107",
+      "de.a2.choice-108",
+      "de.a2.choice-109",
+      "de.a2.choice-110",
+      "de.a2.choice-111",
+      "de.a2.choice-112",
+      "de.a2.choice-113",
+      "de.a2.choice-114",
+      "de.a2.choice-115",
+      "de.a2.choice-116",
+      "de.a2.choice-117",
+      "de.a2.choice-118",
+      "de.a2.choice-119",
+      "de.a2.choice-120",
+      "de.a2.choice-121",
+      "de.a2.choice-122",
+      "de.a2.choice-123",
+      "de.a2.choice-124",
+      "de.a2.choice-125",
+      "de.a2.choice-126",
+      "de.a2.choice-127",
+      "de.a2.choice-128",
+      "de.a2.choice-129",
+      "de.a2.choice-130",
+      "de.a2.choice-131",
+      "de.a2.choice-132",
+      "de.a2.choice-133",
+      "de.a2.choice-134",
+      "de.a2.choice-135",
+      "story.route-f"
+    ],
+    "contact": "artjom",
+    "contactRole": "Личная переписка после сцены",
+    "phoneContext": "Продолжай этот личный разговор на естественном немецком A2. Достоверны только твои собственные реплики в сценах, явно переданные тебе документы и выбранное первое сообщение. Спроси о неизвестном; не раскрывай невидимый маршрут, чужие мысли или будущие события. Учебные примеры не являются фактами биографии. Допустимый текущий документ: Michail Kornev. Leitung der Weltverwaltung, 2054. Befehl unterzeichnet. Vergleich mit unabhängiger Aufnahme bestätigt.",
+    "reply": "Ich bleibe bei dem, was wir heute wissen. Ich verspreche dir keine fertige Zukunft.",
+    "presentation": {
+      "location": "Линденфельд",
+      "time": "2038 год",
+      "duration": "10–15 минут",
+      "finishTitle": "Продолжение следует"
+    },
+    "initialFlags": {},
+    "exportFlags": [
+      "story.route-f",
+      "de.a2.choice-136"
+    ],
+    "settingVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "de.a2.g05.1",
+        "prompt": "Ich erinnere ____.",
+        "answer": "mich",
+        "wrong": [
+          "—",
+          "mir"
+        ],
+        "feedback": "Возвратная форма Akkusativ: mich, dich, sich, uns, euch, sich. Ich erinnere mich. Заучивайте глагол вместе с sich.",
+        "caption": "Повторение в журнале текущего дела · Проверьте конструкцию в учебной записи"
+      }
+    ],
+    "phoneVariants": [],
+    "phoneMode": "live"
+  }
+}

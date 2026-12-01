@@ -1,3 +1,4 @@
+import { registrationConsents } from '../registration-consents';
 import { test, expect } from '@playwright/test';
 import { PrismaClient } from '../../apps/api/node_modules/@prisma/client';
 import { randomUUID } from 'node:crypto';
@@ -16,7 +17,7 @@ test('предыстория сохраняется, журнал обновля
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   const registered = await context.request.post('/api/session/register', {
-    data: { name: 'Сюжет QA', email, password: 'Ab12!x' },
+    data: { ...registrationConsents, name: 'Сюжет QA', email, password: 'Ab12!x' },
   });
   expect(registered.ok()).toBe(true);
   await page.request.post('/api/billing/welcome', { data: {} });

@@ -1,0 +1,2231 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-023",
+    "version": "1.1.0",
+    "title": "Та же синяя линия",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 23"
+  },
+  "entrySceneId": "u25-arrival",
+  "resources": [
+    {
+      "id": "r25-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-25",
+      "path": "assets/english-v2/plain-kitchen.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-jo-25",
+      "path": "assets/first-act/jo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ada-25",
+      "path": "assets/first-act/ada.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-030f9b1f1f2deffbc5632357",
+      "path": "assets/voices/en-a2-gemini/bdc88a7385c5be5373a27153.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e584aa5ffba89d17a0a0ae9f",
+      "path": "assets/voices/en-a2-gemini/ab3e513d61d1c06e6b2291ef.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-50fef309c0ba8c528d4b7934",
+      "path": "assets/voices/en-a2-gemini/cdbf78c68a0d8107cd040b6e.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v10.15",
+      "description": "grape"
+    },
+    {
+      "id": "v10.16",
+      "description": "pear"
+    },
+    {
+      "id": "v10.17",
+      "description": "peach"
+    },
+    {
+      "id": "v10.18",
+      "description": "strawberry"
+    },
+    {
+      "id": "v10.19",
+      "description": "nut"
+    },
+    {
+      "id": "v10.20",
+      "description": "cereal"
+    },
+    {
+      "id": "v10.21",
+      "description": "honey"
+    },
+    {
+      "id": "v10.22",
+      "description": "jam"
+    },
+    {
+      "id": "v10.23",
+      "description": "yoghurt / yogurt"
+    },
+    {
+      "id": "v10.24",
+      "description": "cream"
+    },
+    {
+      "id": "v10.25",
+      "description": "have a balanced diet"
+    },
+    {
+      "id": "v10.26",
+      "description": "be allergic to..."
+    },
+    {
+      "id": "v10.27",
+      "description": "vegetarian food"
+    },
+    {
+      "id": "g20",
+      "description": "Количество — some, any, much, many, few, little"
+    },
+    {
+      "id": "g20-q34ba5eed",
+      "description": "Количество — some, any, much, many, few, little"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u25-arrival",
+      "text": "Джо собирает продукты для поисковиков. Ада всё время переставляет банки слева направо. Увидев знакомую жестянку, перестаёт.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-25",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u25-next",
+          "label": "Дальше",
+          "target": "u25-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u25-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-25",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u25-choose-a",
+          "label": "Turn the can in the light.",
+          "target": "u25-response-0-0",
+          "setFlags": {
+            "e25.a": true,
+            "known.e25.a": true
+          },
+          "journalEntry": "One blue line is printed. The other is an edge.",
+          "translation": "Поверни банку в свете."
+        },
+        {
+          "id": "u25-choose-b",
+          "label": "Ask Ada to pack it.",
+          "target": "u25-response-1-0",
+          "setFlags": {
+            "e25.a": false,
+            "known.e25.a": true
+          },
+          "journalEntry": "The can is wrapped in plain paper.",
+          "translation": "Попроси Аду упаковать его."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u25-document-intro",
+      "text": "Read the food card while Ada packs. She'll hear if a box is missing something.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-25",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u25-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-jo-25",
+      "voiceId": "voice-030f9b1f1f2deffbc5632357"
+    },
+    {
+      "id": "u25-response-0-0",
+      "text": "Now you can see the two lines. One is the edge of the paper.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-25",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u25-next",
+          "label": "Дальше",
+          "target": "u25-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ada",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-ada-25",
+      "voiceId": "voice-e584aa5ffba89d17a0a0ae9f"
+    },
+    {
+      "id": "u25-response-1-0",
+      "text": "I'll wrap it. Carry it flat and don't shake it.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-25",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u25-next",
+          "label": "Дальше",
+          "target": "u25-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ada",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-ada-25",
+      "voiceId": "voice-50fef309c0ba8c528d4b7934"
+    },
+    {
+      "id": "u25-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "We need food for the search teams. Can you wash the grapes?",
+      "resourceId": "background-25",
+      "marks": [
+        {
+          "text": "grapes",
+          "note": "v10.15"
+        }
+      ],
+      "introduces": [
+        "v10.15",
+        "v10.15"
+      ],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u25-line-1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-25"
+    },
+    {
+      "id": "u25-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Yes. This pear is soft. The peach can go in a separate box.",
+      "resourceId": "background-25",
+      "marks": [
+        {
+          "text": "pear",
+          "note": "v10.16"
+        },
+        {
+          "text": "peach",
+          "note": "v10.17"
+        }
+      ],
+      "introduces": [
+        "v10.16",
+        "v10.16",
+        "v10.17",
+        "v10.17"
+      ],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u25-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u25-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ada",
+      "text": "Leave the strawberries here. They will not last in a wet bag.",
+      "resourceId": "background-25",
+      "marks": [
+        {
+          "text": "strawberries",
+          "note": "v10.18"
+        }
+      ],
+      "introduces": [
+        "v10.18",
+        "v10.18"
+      ],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u25-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-25"
+    },
+    {
+      "id": "u25-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Do we have any nuts? Ask if anyone is allergic to them first.",
+      "resourceId": "background-25",
+      "marks": [
+        {
+          "text": "nuts",
+          "note": "v10.19"
+        },
+        {
+          "text": "is allergic to",
+          "note": "v10.26"
+        },
+        {
+          "text": "Do we have any nuts?",
+          "note": "g20"
+        }
+      ],
+      "introduces": [
+        "v10.19",
+        "v10.19",
+        "v10.26",
+        "v10.26",
+        "g20",
+        "g20-q34ba5eed"
+      ],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u25-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-25"
+    },
+    {
+      "id": "u25-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I can write that on the box. And keep the vegetarian food together.",
+      "resourceId": "background-25",
+      "marks": [
+        {
+          "text": "vegetarian food",
+          "note": "v10.27"
+        }
+      ],
+      "introduces": [
+        "v10.27",
+        "v10.27"
+      ],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u25-line-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u25-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ada",
+      "text": "Cereal and yogurt for the people coming off the night shift. Not cream in this heat.",
+      "resourceId": "background-25",
+      "marks": [
+        {
+          "text": "Cereal",
+          "note": "v10.20"
+        },
+        {
+          "text": "yogurt",
+          "note": "v10.23"
+        },
+        {
+          "text": "cream",
+          "note": "v10.24"
+        }
+      ],
+      "introduces": [
+        "v10.20",
+        "v10.20",
+        "v10.23",
+        "v10.23",
+        "v10.24",
+        "v10.24"
+      ],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u25-expanded-main-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-25"
+    },
+    {
+      "id": "u25-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "There is honey for the tea and jam for the bread. We can help them have a balanced diet, not just coffee.",
+      "resourceId": "background-25",
+      "marks": [
+        {
+          "text": "honey",
+          "note": "v10.21"
+        },
+        {
+          "text": "jam",
+          "note": "v10.22"
+        },
+        {
+          "text": "have a balanced diet",
+          "note": "v10.25"
+        }
+      ],
+      "introduces": [
+        "v10.21",
+        "v10.21",
+        "v10.22",
+        "v10.22",
+        "v10.25",
+        "v10.25"
+      ],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u25-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-25"
+    },
+    {
+      "id": "u25-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Ada? You stopped moving that can. Is something wrong?",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u25-expanded-main-8",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u25-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ada",
+      "text": "The blue line. We packed this soup for Lower Shelter. Each box had that mark.",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u25-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-25"
+    },
+    {
+      "id": "u25-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Mae asked you about it?",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u25-expanded-main-10",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u25-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ada",
+      "text": "Last week. She bought a can to see it in daylight.",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u25-expanded-main-11",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-25"
+    },
+    {
+      "id": "u25-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "She paid for two. One stayed here. We can look at it.",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u25-expanded-main-12",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-25"
+    },
+    {
+      "id": "u25-expanded-main-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ada",
+      "text": "The same thing. But perhaps not the same answer.",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-25-main-v10-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-25"
+    },
+    {
+      "id": "practice-25-main-v10-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We need food for the search teams. Can you wash the ____?",
+      "speakerId": "jo",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «виноградина». Ищите подходящую форму.",
+      "support": {
+        "model": "We need food for the search teams. Can you wash the grapes?",
+        "translation": "Нужна еда поисковым группам. Можешь помыть виноград?",
+        "explanation": "Восстановите выражение «виноградина» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v10.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «виноградина» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "grapes",
+          "target": "practice-25-main-v10-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "pear",
+          "target": "practice-25-main-v10-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "peach",
+          "target": "practice-25-main-v10-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-25"
+    },
+    {
+      "id": "practice-25-main-v10-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The children want fruit after lunch. Please wash the ____ and put them in a bowl.",
+      "speakerId": "jo",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.15"
+      ],
+      "caption": "Учебная ситуация. Перед обедом вы просите помочь с фруктами для детей.",
+      "exercise": {
+        "skill": "v10.15",
+        "correct": "pick-924fff4e0b84",
+        "feedback": "После «wash the» и перед «them» нужно множественное число: grapes — виноград (ягоды). Peach и pear — названия других фруктов, здесь они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v10.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ea4ca0a98fde",
+          "label": "peach",
+          "target": "practice-25-main-v10-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-03777383accb",
+          "label": "pear",
+          "target": "practice-25-main-v10-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-924fff4e0b84",
+          "label": "grapes",
+          "target": "practice-25-main-v10-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-25",
+      "practice": {
+        "hint": "Мелкие сладкие ягоды, которые растут гроздьями.",
+        "solution": {
+          "text": "The children want fruit after lunch. Please wash the grapes and put them in a bowl.",
+          "translation": "Дети хотят фрукты после обеда. Пожалуйста, помой виноград и положи его в миску.",
+          "explanation": "После «wash the» и перед «them» нужно множественное число: grapes — виноград (ягоды). Peach и pear — названия других фруктов, здесь они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-25-main-v10-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yes. This ____ is soft. The peach can go in a separate box.",
+      "speakerId": "lev",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «груша». Ищите подходящую форму.",
+      "support": {
+        "model": "Yes. This pear is soft. The peach can go in a separate box.",
+        "translation": "Да. Эта груша мягкая. Персик можно положить отдельно.",
+        "explanation": "Восстановите выражение «груша» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v10.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «груша» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "grapes",
+          "target": "practice-25-main-v10-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "peach",
+          "target": "practice-25-main-v10-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "pear",
+          "target": "practice-25-main-v10-16-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-25-main-v10-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This fruit is soft and green, and it is not a peach: it is a ____.",
+      "speakerId": "lev",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.16"
+      ],
+      "caption": "Учебная ситуация. На воображаемом столе лежат фрукты; нужно назвать один зелёный мягкий плод.",
+      "exercise": {
+        "skill": "v10.16",
+        "correct": "pick-5ae11a32dd52",
+        "feedback": "В предложении сказано «not a peach», поэтому peach исключён; grapes — множественное число и не сочетается с «a». Остаётся pear — груша, единственное число.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v10.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5ae11a32dd52",
+          "label": "pear",
+          "target": "practice-25-main-v10-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9d8015a73080",
+          "label": "peach",
+          "target": "practice-25-main-v10-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-19819539bcb2",
+          "label": "grapes",
+          "target": "practice-25-main-v10-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Плод с зелёной кожицей, не персик.",
+        "solution": {
+          "text": "This fruit is soft and green, and it is not a peach: it is a pear.",
+          "translation": "Этот фрукт мягкий и зелёный, и это не персик: это груша.",
+          "explanation": "В предложении сказано «not a peach», поэтому peach исключён; grapes — множественное число и не сочетается с «a». Остаётся pear — груша, единственное число."
+        }
+      }
+    },
+    {
+      "id": "practice-25-main-v10-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This fruit is soft and not a pear: it is a ____.",
+      "speakerId": "lev",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.17"
+      ],
+      "caption": "Учебная ситуация. На воображаемом столе нужно назвать мягкий плод, но не грушу.",
+      "exercise": {
+        "skill": "v10.17",
+        "correct": "pick-3c79f08dd24d",
+        "feedback": "В предложении прямо сказано «not a pear», поэтому pear не подходит; grapes — множественное число, а с «a» нужно единственное. Подходит peach — персик.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v10.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3c79f08dd24d",
+          "label": "peach",
+          "target": "practice-25-main-v10-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c306adc70b12",
+          "label": "pear",
+          "target": "practice-25-main-v10-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2fe503dab90d",
+          "label": "grapes",
+          "target": "practice-25-main-v10-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Мягкий плод, не груша.",
+        "solution": {
+          "text": "This fruit is soft and not a pear: it is a peach.",
+          "translation": "Этот фрукт мягкий и не груша: это персик.",
+          "explanation": "В предложении прямо сказано «not a pear», поэтому pear не подходит; grapes — множественное число, а с «a» нужно единственное. Подходит peach — персик."
+        }
+      }
+    },
+    {
+      "id": "practice-25-main-v10-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Please leave the ____ here; they will not last in a wet bag.",
+      "speakerId": "ada",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.18"
+      ],
+      "caption": "Учебная ситуация. Вы просите оставить ягоды, чтобы они не испортились.",
+      "exercise": {
+        "skill": "v10.18",
+        "correct": "pick-6e13ffde5bac",
+        "feedback": "С «they» нужно множественное число: strawberries — клубника (ягоды). Pear и peach стоят в единственном числе и не согласуются с «they».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v10.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-899a3b467863",
+          "label": "pear",
+          "target": "practice-25-main-v10-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6e13ffde5bac",
+          "label": "strawberries",
+          "target": "practice-25-main-v10-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fb3decb14259",
+          "label": "peach",
+          "target": "practice-25-main-v10-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-25",
+      "practice": {
+        "hint": "Красные ягоды, которые быстро портятся.",
+        "solution": {
+          "text": "Please leave the strawberries here; they will not last in a wet bag.",
+          "translation": "Пожалуйста, оставь клубнику здесь; она не сохранится в мокрой сумке.",
+          "explanation": "С «they» нужно множественное число: strawberries — клубника (ягоды). Pear и peach стоят в единственном числе и не согласуются с «they»."
+        }
+      }
+    },
+    {
+      "id": "practice-25-main-v10-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Do we have any ____? Please ask if anyone is allergic to them first.",
+      "speakerId": "jo",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.19"
+      ],
+      "caption": "Учебная ситуация. Вы проверяете, есть ли орехи, и думаете об аллергии.",
+      "exercise": {
+        "skill": "v10.19",
+        "correct": "pick-572f04abe0a9",
+        "feedback": "После «any» и перед «them» нужно множественное число: nuts — орехи. Pear стоит в единственном числе и не согласуется с «them».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v10.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8ffd2a2df7ed",
+          "label": "grapes",
+          "target": "practice-25-main-v10-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e980716a405a",
+          "label": "pear",
+          "target": "practice-25-main-v10-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-572f04abe0a9",
+          "label": "nuts",
+          "target": "practice-25-main-v10-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-25",
+      "practice": {
+        "hint": "Твёрдые плоды в скорлупе.",
+        "solution": {
+          "text": "Do we have any nuts? Please ask if anyone is allergic to them first.",
+          "translation": "У нас есть орехи? Пожалуйста, сначала спроси, нет ли у кого-нибудь на них аллергии.",
+          "explanation": "После «any» и перед «them» нужно множественное число: nuts — орехи. Pear стоит в единственном числе и не согласуется с «them»."
+        }
+      }
+    },
+    {
+      "id": "practice-25-main-v10-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ and yogurt are a good breakfast before school.",
+      "speakerId": "ada",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.20"
+      ],
+      "caption": "Учебная ситуация. Вы обсуждаете простой завтрак перед школой.",
+      "exercise": {
+        "skill": "v10.20",
+        "correct": "pick-76daf4c6c8bd",
+        "feedback": "Cereal — хлопья, зерновой завтрак, он хорошо сочетается с йогуртом. Cream и Honey не подходят как основа такого завтрака.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v10.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-148d71074d94",
+          "label": "Honey",
+          "target": "practice-25-main-v10-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-76daf4c6c8bd",
+          "label": "Cereal",
+          "target": "practice-25-main-v10-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e03bd4945f75",
+          "label": "Cream",
+          "target": "practice-25-main-v10-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-25",
+      "practice": {
+        "hint": "Продукт из злаков, который обычно едят с молоком.",
+        "solution": {
+          "text": "Cereal and yogurt are a good breakfast before school.",
+          "translation": "Хлопья и йогурт — хороший завтрак перед школой.",
+          "explanation": "Cereal — хлопья, зерновой завтрак, он хорошо сочетается с йогуртом. Cream и Honey не подходят как основа такого завтрака."
+        }
+      }
+    },
+    {
+      "id": "practice-25-main-v10-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "For tea we need something from a small jar, not jam: we need ____.",
+      "speakerId": "jo",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.21"
+      ],
+      "caption": "Учебная ситуация. На кухне собирают добавку к чаю; варенье уже есть.",
+      "exercise": {
+        "skill": "v10.21",
+        "correct": "pick-8573ca06ff08",
+        "feedback": "В предложении есть «not jam», поэтому jam исключён; grapes — виноград, это не добавка из банки к чаю. Подходит honey — мёд.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v10.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8573ca06ff08",
+          "label": "honey",
+          "target": "practice-25-main-v10-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-992b9eb450b5",
+          "label": "grapes",
+          "target": "practice-25-main-v10-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a15b9e42be78",
+          "label": "jam",
+          "target": "practice-25-main-v10-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-25",
+      "practice": {
+        "hint": "Сладкий продукт, который делают пчёлы.",
+        "solution": {
+          "text": "For tea we need something from a small jar, not jam: we need honey.",
+          "translation": "Для чая нам нужно что-то из маленькой банки, не варенье: нам нужен мёд.",
+          "explanation": "В предложении есть «not jam», поэтому jam исключён; grapes — виноград, это не добавка из банки к чаю. Подходит honey — мёд."
+        }
+      }
+    },
+    {
+      "id": "practice-25-main-v10-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "There is ____ for the bread and honey for the tea.",
+      "speakerId": "jo",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.22"
+      ],
+      "caption": "Учебная ситуация. Вы перечисляете, что есть к хлебу и к чаю.",
+      "exercise": {
+        "skill": "v10.22",
+        "correct": "pick-6cd8fab7618e",
+        "feedback": "Jam — варенье, его намазывают на хлеб. Honey уже назван отдельно для чая, поэтому здесь он не подходит.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v10.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f6e6d1392acb",
+          "label": "honey",
+          "target": "practice-25-main-v10-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6cd8fab7618e",
+          "label": "jam",
+          "target": "practice-25-main-v10-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8648ca595b1c",
+          "label": "cream",
+          "target": "practice-25-main-v10-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-25",
+      "practice": {
+        "hint": "Сладкий продукт из фруктов, который намазывают на хлеб.",
+        "solution": {
+          "text": "There is jam for the bread and honey for the tea.",
+          "translation": "Есть варенье к хлебу и мёд к чаю.",
+          "explanation": "Jam — варенье, его намазывают на хлеб. Honey уже назван отдельно для чая, поэтому здесь он не подходит."
+        }
+      }
+    },
+    {
+      "id": "practice-25-main-v10-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Cereal and ____ are a light breakfast for the people coming off the night shift.",
+      "speakerId": "ada",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.23"
+      ],
+      "caption": "Учебная ситуация. Вы обсуждаете лёгкий завтрак для тех, кто закончил ночную смену.",
+      "exercise": {
+        "skill": "v10.23",
+        "correct": "pick-422f848229dc",
+        "feedback": "Yogurt — йогурт, он хорошо сочетается с хлопьями. Cream и Honey здесь не подходят по смыслу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v10.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e7f78fabdf6d",
+          "label": "cream",
+          "target": "practice-25-main-v10-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fdc8ee42ca2a",
+          "label": "honey",
+          "target": "practice-25-main-v10-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-422f848229dc",
+          "label": "yogurt",
+          "target": "practice-25-main-v10-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-25",
+      "practice": {
+        "hint": "Кисломолочный продукт, который едят ложкой.",
+        "solution": {
+          "text": "Cereal and yogurt are a light breakfast for the people coming off the night shift.",
+          "translation": "Хлопья и йогурт — это лёгкий завтрак для людей, которые приходят с ночной смены.",
+          "explanation": "Yogurt — йогурт, он хорошо сочетается с хлопьями. Cream и Honey здесь не подходят по смыслу."
+        }
+      }
+    },
+    {
+      "id": "practice-25-main-v10-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Not ____ in this heat; it will not keep well.",
+      "speakerId": "ada",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.24"
+      ],
+      "caption": "Учебная ситуация. Вы предупреждаете, что в жару молочный продукт быстро портится.",
+      "exercise": {
+        "skill": "v10.24",
+        "correct": "pick-e82cc26d2b82",
+        "feedback": "Cream — сливки, жирный молочный продукт, который портится в жару. Pear и grapes — фрукты, а не молочный продукт.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v10.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-53a572614be6",
+          "label": "pear",
+          "target": "practice-25-main-v10-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a0424dbc3b1f",
+          "label": "grapes",
+          "target": "practice-25-main-v10-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e82cc26d2b82",
+          "label": "cream",
+          "target": "practice-25-main-v10-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-25",
+      "practice": {
+        "hint": "Жирный молочный продукт, который добавляют в кофе.",
+        "solution": {
+          "text": "Not cream in this heat; it will not keep well.",
+          "translation": "Не сливки в такую жару; они плохо сохранятся.",
+          "explanation": "Cream — сливки, жирный молочный продукт, который портится в жару. Pear и grapes — фрукты, а не молочный продукт."
+        }
+      }
+    },
+    {
+      "id": "practice-25-main-v10-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We can help them ____ with fruit, bread and vegetables.",
+      "speakerId": "jo",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.25"
+      ],
+      "caption": "Учебная ситуация. Вы говорите о здоровом питании для группы людей.",
+      "exercise": {
+        "skill": "v10.25",
+        "correct": "pick-6ca00b194ac1",
+        "feedback": "После «help them» нужен инфинитив без to: have a balanced diet — питаться сбалансированно. Остальные варианты не подходят грамматически.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v10.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-950130c45333",
+          "label": "is allergic to",
+          "target": "practice-25-main-v10-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-24f794a8d9ca",
+          "label": "vegetarian food",
+          "target": "practice-25-main-v10-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6ca00b194ac1",
+          "label": "have a balanced diet",
+          "target": "practice-25-main-v10-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-25",
+      "practice": {
+        "hint": "Выражение о правильном, разнообразном питании.",
+        "solution": {
+          "text": "We can help them have a balanced diet with fruit, bread and vegetables.",
+          "translation": "Мы можем помочь им питаться сбалансированно с фруктами, хлебом и овощами.",
+          "explanation": "После «help them» нужен инфинитив без to: have a balanced diet — питаться сбалансированно. Остальные варианты не подходят грамматически."
+        }
+      }
+    },
+    {
+      "id": "practice-25-main-v10-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Please ask if anyone ____ nuts before we open the box.",
+      "speakerId": "jo",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.26"
+      ],
+      "caption": "Учебная ситуация. Вы проверяете аллергию перед тем, как открыть коробку с едой.",
+      "exercise": {
+        "skill": "v10.26",
+        "correct": "pick-5ae6e2b90c98",
+        "feedback": "С «anyone» нужно единственное число: is allergic to — имеет аллергию на. Остальные варианты не подходят по смыслу и грамматике.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v10.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5ae6e2b90c98",
+          "label": "is allergic to",
+          "target": "practice-25-main-v10-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b0c3aff1b316",
+          "label": "have a balanced diet",
+          "target": "practice-25-main-v10-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d3ea17345592",
+          "label": "vegetarian food",
+          "target": "practice-25-main-v10-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-25",
+      "practice": {
+        "hint": "Вспомните значение выражения в изученной ситуации и проверьте смысл всей фразы.",
+        "solution": {
+          "text": "Please ask if anyone is allergic to nuts before we open the box.",
+          "translation": "Пожалуйста, спроси, нет ли у кого-нибудь аллергии на орехи, прежде чем мы откроем коробку.",
+          "explanation": "С «anyone» нужно единственное число: is allergic to — имеет аллергию на. Остальные варианты не подходят по смыслу и грамматике."
+        }
+      }
+    },
+    {
+      "id": "practice-25-main-v10-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Please keep the ____ together in one box.",
+      "speakerId": "lev",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v10.27"
+      ],
+      "caption": "Учебная ситуация. Вы просите отдельно сложить еду без мяса.",
+      "exercise": {
+        "skill": "v10.27",
+        "correct": "pick-5d4f891b7990",
+        "feedback": "Vegetarian food — вегетарианская еда; после «the» это существительное. Остальные варианты — глагольные выражения и здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v10.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-4451cf1396e5",
+          "label": "is allergic to",
+          "target": "practice-25-main-v10-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5d4f891b7990",
+          "label": "vegetarian food",
+          "target": "practice-25-main-g20-q34ba5eed-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5420d3e5c0af",
+          "label": "have a balanced diet",
+          "target": "practice-25-main-v10-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Еда без продуктов животного происхождения.",
+        "solution": {
+          "text": "Please keep the vegetarian food together in one box.",
+          "translation": "Пожалуйста, держи вегетарианскую еду вместе в одной коробке.",
+          "explanation": "Vegetarian food — вегетарианская еда; после «the» это существительное. Остальные варианты — глагольные выражения и здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-25-main-g20-q34ba5eed-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Do we have ____ nuts?",
+      "speakerId": "lev",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g20-q34ba5eed"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "Do we have any nuts? Ask if anyone is allergic to them first.",
+        "translation": "У нас есть орехи? Сначала спроси, нет ли у кого аллергии.",
+        "explanation": "В нейтральном вопросе о наличии обычно any. Nuts — множественное число; a требует одну вещь, much используется с неисчисляемым количеством, например much water."
+      },
+      "exercise": {
+        "skill": "g20-q34ba5eed",
+        "correct": "option-0",
+        "feedback": "В нейтральном вопросе о наличии обычно any. Nuts — множественное число; a требует одну вещь, much используется с неисчисляемым количеством, например much water.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "much",
+          "target": "practice-25-main-g20-q34ba5eed-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "any",
+          "target": "practice-25-main-g20-q34ba5eed-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "a",
+          "target": "practice-25-main-g20-q34ba5eed-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-25-main-g20-q34ba5eed-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Do we have ____ water in the fridge?",
+      "speakerId": "lev",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g20-q34ba5eed"
+      ],
+      "caption": "Учебная ситуация. Учебный вопрос о наличии воды в холодильнике.",
+      "exercise": {
+        "skill": "g20-q34ba5eed",
+        "correct": "pick-cc2d4cc6a239",
+        "feedback": "Water неисчисляемое, поэтому в вопросе используется any. Many и few сочетаются с исчисляемыми существительными.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g20-q34ba5eed"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-c2e2300eb300",
+          "label": "many",
+          "target": "practice-25-main-g20-q34ba5eed-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cc2d4cc6a239",
+          "label": "any",
+          "target": "u25-decision",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1ab72054d6e2",
+          "label": "few",
+          "target": "practice-25-main-g20-q34ba5eed-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Слово-квантор для вопроса с неисчисляемым существительным.",
+        "solution": {
+          "text": "Do we have any water in the fridge?",
+          "translation": "У нас есть вода в холодильнике?",
+          "explanation": "Water неисчисляемое, поэтому в вопросе используется any. Many и few сочетаются с исчисляемыми существительными."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ада подтверждает только знакомую маркировку и прежний вопрос Мэй.",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-25",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v10.15",
+        "kind": "word",
+        "title": "grape",
+        "meaning": "виноградина"
+      },
+      {
+        "key": "v10.16",
+        "kind": "word",
+        "title": "pear",
+        "meaning": "груша"
+      },
+      {
+        "key": "v10.17",
+        "kind": "word",
+        "title": "peach",
+        "meaning": "персик"
+      },
+      {
+        "key": "v10.18",
+        "kind": "word",
+        "title": "strawberry",
+        "meaning": "клубника; ягода клубники"
+      },
+      {
+        "key": "v10.19",
+        "kind": "word",
+        "title": "nut",
+        "meaning": "орех"
+      },
+      {
+        "key": "v10.20",
+        "kind": "word",
+        "title": "cereal",
+        "meaning": "хлопья; зерновые продукты"
+      },
+      {
+        "key": "v10.21",
+        "kind": "word",
+        "title": "honey",
+        "meaning": "мёд"
+      },
+      {
+        "key": "v10.22",
+        "kind": "word",
+        "title": "jam",
+        "meaning": "варенье, джем"
+      },
+      {
+        "key": "v10.23",
+        "kind": "word",
+        "title": "yoghurt / yogurt",
+        "meaning": "йогурт"
+      },
+      {
+        "key": "v10.24",
+        "kind": "word",
+        "title": "cream",
+        "meaning": "сливки; крем"
+      },
+      {
+        "key": "v10.25",
+        "kind": "word",
+        "title": "have a balanced diet",
+        "meaning": "питаться сбалансированно"
+      },
+      {
+        "key": "v10.26",
+        "kind": "word",
+        "title": "be allergic to...",
+        "meaning": "иметь аллергию на..."
+      },
+      {
+        "key": "v10.27",
+        "kind": "word",
+        "title": "vegetarian food",
+        "meaning": "вегетарианская еда"
+      },
+      {
+        "key": "g20",
+        "kind": "grammar",
+        "title": "Количество — some, any, much, many, few, little",
+        "meaning": "Выбор количественного слова начинается с существительного: можно ли посчитать отдельные предметы в этом значении? Pages, tickets и people считаются; water, information и luggage обычно не считаются.",
+        "example": "Do we have any nuts? Ask if anyone is allergic to them first."
+      },
+      {
+        "key": "g20-q34ba5eed",
+        "kind": "grammar",
+        "title": "Количество — some, any, much, many, few, little",
+        "meaning": "Выбор количественного слова начинается с существительного: можно ли посчитать отдельные предметы в этом значении? Pages, tickets и people считаются; water, information и luggage обычно не считаются.",
+        "example": "Do we have any nuts? Ask if anyone is allergic to them first."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e25.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e25.a"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v10.15",
+        "prompt": "We need food for the search teams. Can you wash the ____?",
+        "answer": "grapes",
+        "wrong": [
+          "pear",
+          "peach"
+        ],
+        "feedback": "Восстановите выражение «виноградина» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v10.16",
+        "prompt": "Yes. This ____ is soft. The peach can go in a separate box.",
+        "answer": "pear",
+        "wrong": [
+          "grapes",
+          "peach"
+        ],
+        "feedback": "Восстановите выражение «груша» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v10.17",
+        "prompt": "Yes. This pear is soft. The ____ can go in a separate box.",
+        "answer": "peach",
+        "wrong": [
+          "grapes",
+          "pear"
+        ],
+        "feedback": "Восстановите выражение «персик» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v10.18",
+        "prompt": "Leave the ____ here. They will not last in a wet bag.",
+        "answer": "strawberries",
+        "wrong": [
+          "grapes",
+          "pear"
+        ],
+        "feedback": "Восстановите выражение «клубника; ягода клубники» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v10.19",
+        "prompt": "Do we have any ____? Ask if anyone is allergic to them first.",
+        "answer": "nuts",
+        "wrong": [
+          "grapes",
+          "pear"
+        ],
+        "feedback": "Восстановите выражение «орех» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v10.20",
+        "prompt": "____ and yogurt for the people coming off the night shift. Not cream in this heat.",
+        "answer": "Cereal",
+        "wrong": [
+          "grapes",
+          "pear"
+        ],
+        "feedback": "Восстановите выражение «хлопья; зерновые продукты» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v10.21",
+        "prompt": "There is ____ for the tea and jam for the bread. We can help them have a balanced diet, not just coffee.",
+        "answer": "honey",
+        "wrong": [
+          "grapes",
+          "pear"
+        ],
+        "feedback": "Восстановите выражение «мёд» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v10.22",
+        "prompt": "There is honey for the tea and ____ for the bread. We can help them have a balanced diet, not just coffee.",
+        "answer": "jam",
+        "wrong": [
+          "grapes",
+          "pear"
+        ],
+        "feedback": "Восстановите выражение «варенье, джем» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v10.23",
+        "prompt": "Cereal and ____ for the people coming off the night shift. Not cream in this heat.",
+        "answer": "yogurt",
+        "wrong": [
+          "grapes",
+          "pear"
+        ],
+        "feedback": "Восстановите выражение «йогурт» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v10.24",
+        "prompt": "Cereal and yogurt for the people coming off the night shift. Not ____ in this heat.",
+        "answer": "cream",
+        "wrong": [
+          "grapes",
+          "pear"
+        ],
+        "feedback": "Восстановите выражение «сливки; крем» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v10.25",
+        "prompt": "There is honey for the tea and jam for the bread. We can help them ____, not just coffee.",
+        "answer": "have a balanced diet",
+        "wrong": [
+          "grapes",
+          "pear"
+        ],
+        "feedback": "Восстановите выражение «питаться сбалансированно» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v10.26",
+        "prompt": "Do we have any nuts? Ask if anyone ____ them first.",
+        "answer": "is allergic to",
+        "wrong": [
+          "grapes",
+          "pear"
+        ],
+        "feedback": "Восстановите выражение «иметь аллергию на...» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v10.27",
+        "prompt": "I can write that on the box. And keep the ____ together.",
+        "answer": "vegetarian food",
+        "wrong": [
+          "grapes",
+          "pear"
+        ],
+        "feedback": "Восстановите выражение «вегетарианская еда» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g20-q34ba5eed",
+        "prompt": "Do we have ____ nuts?",
+        "answer": "any",
+        "wrong": [
+          "a",
+          "much"
+        ],
+        "feedback": "В нейтральном вопросе о наличии обычно any. Nuts — множественное число; a требует одну вещь, much используется с неисчисляемым количеством, например much water.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r25-rain",
+    "contact": "ada",
+    "contactRole": "Семья Дейл",
+    "phoneContext": "Ада подтверждает только знакомую маркировку и прежний вопрос Мэй.",
+    "openings": [
+      "Mae looked at that blue line last week. I did not know why then.",
+      "Mae looked at that blue line last week. I did not know why then."
+    ],
+    "reply": "Yes. Keep it with the date of her visit.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Кухня для поисковых групп",
+      "time": "Суббота, день и вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 25 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g20",
+        "title": "Количество — some, any, much, many, few, little",
+        "overview": "Выбор количественного слова начинается с существительного: можно ли посчитать отдельные предметы в этом значении? Pages, tickets и people считаются; water, information и luggage обычно не считаются.",
+        "sections": [
+          {
+            "title": "Исчисляемое и неисчисляемое",
+            "paragraphs": [
+              "У исчисляемого есть отдельные единицы и множественное число: a ticket — three tickets. Неисчисляемое в данном значении обозначает вещество, массу или абстрактное понятие: water, advice, information.",
+              "Чтобы посчитать неисчисляемое, назови меру или единицу: two bottles of water, a piece of advice. Одно и то же слово может менять тип по смыслу: two onions — две луковицы, some onion in the soup — некоторое количество лука в супе."
+            ],
+            "table": {
+              "headers": [
+                "Задача",
+                "Исчисляемое множественное",
+                "Неисчисляемое"
+              ],
+              "rows": [
+                [
+                  "Вопрос «сколько?»",
+                  "How many tickets?",
+                  "How much water?"
+                ],
+                [
+                  "Много",
+                  "many / a lot of tickets",
+                  "much / a lot of water"
+                ],
+                [
+                  "Немного, некоторое количество",
+                  "a few pages",
+                  "a little time"
+                ],
+                [
+                  "Мало, меньше нужного",
+                  "few pages",
+                  "little time"
+                ],
+                [
+                  "Меньше",
+                  "fewer pages",
+                  "less water"
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Some, any, no и a lot of",
+            "paragraphs": [
+              "Some обычно используется в утверждениях. Any — в обычных вопросах и отрицаниях. No означает «никаких» и само делает смысл отрицательным: There are no seats.",
+              "В предложении еды и ожидаемой положительной просьбе часто используется some: Would you like some tea? Can I have some water? A lot of подходит и к счётным предметам, и к неисчисляемому; в разговорном утверждении оно часто естественнее much."
+            ],
+            "examples": [
+              {
+                "en": "There are a few seats by the wall.",
+                "ru": "У стены есть несколько свободных мест."
+              },
+              {
+                "en": "There is a little soup left.",
+                "ru": "Осталось немного супа."
+              },
+              {
+                "en": "We don’t have any clean copies.",
+                "ru": "У нас нет чистых копий."
+              },
+              {
+                "en": "How much onion do you want?",
+                "ru": "Сколько лука тебе положить?",
+                "explanation": "Спрашивают о количестве ингредиента, а не о целых луковицах."
+              }
+            ]
+          },
+          {
+            "title": "Артикль a меняет оттенок",
+            "paragraphs": [
+              "A few и a little подчёркивают, что некоторое количество есть. Few и little чаще подчёркивают недостаток: We have little time — времени мало.",
+              "How many допускает ноль в ответе: How many copies? — None. Не добавляй -s к information, advice, furniture и luggage в обычных значениях этого курса. Для fewer/less ориентируйся на тип существительного."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "How much copies do we need?",
+            "right": "How many copies do we need?",
+            "explanation": "Отдельные копии можно посчитать."
+          },
+          {
+            "wrong": "There is a few water.",
+            "right": "There is a little water.",
+            "explanation": "Water здесь неисчисляемое."
+          },
+          {
+            "wrong": "I need an advice.",
+            "right": "I need some advice.",
+            "explanation": "Advice обычно неисчисляемое; можно также сказать a piece of advice."
+          }
+        ],
+        "recap": [
+          "Существительное счётное в этом значении?",
+          "Нужно много, немного, мало, меньше или неопределённое количество?",
+          "Проверь some/any/no по типу реплики и не добавляй второе отрицание."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-023-phone",
+      "version": "1.0.0",
+      "goal": "Ада подтверждает только знакомую маркировку и прежний вопрос Мэй.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I can ask her if we find her. For now, we have the same can.",
+              "translation": "Смогу спросить у неё, когда найдём. Пока у нас та же банка.",
+              "response": [
+                {
+                  "text": "Yes. Keep it with the date of her visit.",
+                  "translation": "Да. Сохраните её с датой её визита."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "Mae looked at that blue line last week. I did not know why then.",
+        "translation": "На прошлой неделе Мэй рассматривала ту синюю линию. Тогда я не знала зачем."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "На прошлой неделе Мэй рассматривала ту синюю линию. Тогда я не знала зачем.",
+        "На прошлой неделе Мэй рассматривала ту синюю линию. Тогда я не знала зачем."
+      ],
+      "replies": [
+        {
+          "text": "I can ask her if we find her. For now, we have the same can.",
+          "translation": "Смогу спросить у неё, когда найдём. Пока у нас та же банка."
+        }
+      ],
+      "patterns": [
+        "I can ask her if we find her. For now, we have the same can.",
+        "We need food for the search teams. Can you wash the grapes?",
+        "Yes. This pear is soft. The peach can go in a separate box.",
+        "Leave the strawberries here. They will not last in a wet bag.",
+        "Do we have any nuts? Ask if anyone is allergic to them first.",
+        "I can write that on the box. And keep the vegetarian food together.",
+        "Cereal and yogurt for the people coming off the night shift. Not cream in this heat.",
+        "There is honey for the tea and jam for the bread. We can help them have a balanced diet, not just coffee.",
+        "Ada? You stopped moving that can. Is something wrong?",
+        "The blue line. We packed this soup for Lower Shelter. Each box had that mark.",
+        "Mae asked you about it?",
+        "Last week. She bought a can to see it in daylight.",
+        "She paid for two. One stayed here. We can look at it.",
+        "The same thing. But perhaps not the same answer."
+      ]
+    }
+  }
+}

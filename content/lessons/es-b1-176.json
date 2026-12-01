@@ -1,0 +1,1538 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.b1.es-b1-176",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "B1",
+    "title": "Повторение: «Вторая копия»",
+    "status": "draft",
+    "description": "Последняя казна · урок 176"
+  },
+  "entrySceneId": "status-method",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "paloma",
+      "name": "Палома",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "treasury",
+      "path": "assets/spanish/treasury.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-e1bdc55412de153e4ba89475",
+      "path": "assets/voices/es-b1/e1bdc55412de153e4ba89475.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8e1b21a5a623d7b1bff8a05c",
+      "path": "assets/voices/es-b1/8e1b21a5a623d7b1bff8a05c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4c812d50ab305085f0ae89e2",
+      "path": "assets/voices/es-b1/4c812d50ab305085f0ae89e2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4cfd8ce8618eff6197f9f9c0",
+      "path": "assets/voices/es-b1/4cfd8ce8618eff6197f9f9c0.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-589f83e73f87b339650f00c8",
+      "path": "assets/voices/es-b1/589f83e73f87b339650f00c8.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-34dcb31349d3c7ee57fbdf78",
+      "path": "assets/voices/es-b1/34dcb31349d3c7ee57fbdf78.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-58a0e22bcdc52c8a9ed79966",
+      "path": "assets/voices/es-b1/58a0e22bcdc52c8a9ed79966.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-51d628614378f87d4d9b18dc",
+      "path": "assets/voices/es-b1/51d628614378f87d4d9b18dc.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-faf5a2ed528535d67534d7b5",
+      "path": "assets/voices/es-b1/faf5a2ed528535d67534d7b5.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3e707a3047b4f287d74fb3ae",
+      "path": "assets/voices/es-b1/3e707a3047b4f287d74fb3ae.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b4f04960d0d6d2e2415316bf",
+      "path": "assets/voices/es-b1/b4f04960d0d6d2e2415316bf.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.b1.g21",
+      "description": "При передаче чужих слов соотносите времена и местоимения с новой точкой зрения. Dijo: «Estoy aquí» → dijo que estaba allí; «He visto…» → dijo que había visto…; «Iré» → dijo que iría. Общезначимый действующий факт может сохранять настоящее. Вопрос без вопросительного слова вводится si, с ним — dónde/cómo…; порядок повествовательный."
+    },
+    {
+      "id": "es.b1.v44.20",
+      "description": "хотеть; испытывать желание"
+    },
+    {
+      "id": "es.b1.v44.21",
+      "description": "помогать"
+    },
+    {
+      "id": "es.b1.v44.22",
+      "description": "связываться"
+    },
+    {
+      "id": "es.b1.v44.23",
+      "description": "принимать во внимание"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "В телефоне открыты два уже знакомых материала. Сегодня не нужно искать новую тайну: нужно проверить, что Никита действительно помнит и что может показать другому человеку. Материалы этой сверки: «Вторая копия» и «Нижняя дорога». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-175",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-175",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-175",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-175",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Preparamos el camino de servicio y la reunión.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Mantenemos solo el recorrido ya comprobado.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Quiero saber si esta copia confirma el mismo orden.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-e1bdc55412de153e4ba89475"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces no depende de Esteban.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-8e1b21a5a623d7b1bff8a05c"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dijimos que el camino de servicio podía revisarse. Ahora podemos terminar esa tarea.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "paloma",
+      "voiceId": "voice-4c812d50ab305085f0ae89e2"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Se quedan dentro.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-4cfd8ce8618eff6197f9f9c0"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Método: verificado tras A / estado anterior tras B / Evacuación: servicio tras A / estado anterior tras B",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-589f83e73f87b339650f00c8",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "tener ganas de",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "tener ganas de",
+          "note": "es.b1.v44.20"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-34dcb31349d3c7ee57fbdf78",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «хотеть; испытывать желание»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "es que",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "tener ganas de",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "a ver",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v44.20"
+      ],
+      "exercise": {
+        "skill": "es.b1.v44.20",
+        "correct": "word-task-0-correct",
+        "feedback": "tener ganas de — хотеть; испытывать желание. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "echar una mano",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "echar una mano",
+          "note": "es.b1.v44.21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-58a0e22bcdc52c8a9ed79966",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «помогать»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "es que",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "echar una mano",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "a ver",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v44.21"
+      ],
+      "exercise": {
+        "skill": "es.b1.v44.21",
+        "correct": "word-task-1-correct",
+        "feedback": "echar una mano — помогать. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "ponerse en contacto",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "ponerse en contacto",
+          "note": "es.b1.v44.22"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-51d628614378f87d4d9b18dc",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «связываться»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "es que",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "ponerse en contacto",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "a ver",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v44.22"
+      ],
+      "exercise": {
+        "skill": "es.b1.v44.22",
+        "correct": "word-task-2-correct",
+        "feedback": "ponerse en contacto — связываться. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "tener en cuenta",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "tener en cuenta",
+          "note": "es.b1.v44.23"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-faf5a2ed528535d67534d7b5",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «принимать во внимание»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "es que",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "tener en cuenta",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "a ver",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v44.23"
+      ],
+      "exercise": {
+        "skill": "es.b1.v44.23",
+        "correct": "word-task-3-correct",
+        "feedback": "tener en cuenta — принимать во внимание. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Передайте «Estoy aquí» из прошлого",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Передайте «Estoy aquí» из прошлого",
+          "note": "es.b1.g21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "Dijo si estaba allí afirmación",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "Dijo que estaba allí",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "Dijo que estoy allí él",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.b1.g21"
+      ],
+      "exercise": {
+        "skill": "es.b1.g21",
+        "correct": "grammar-correct",
+        "feedback": "Dijo que estaba allí. Меняются лицо, время и точка места. Это сообщение, поэтому que.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Paloma dijo que la cuerda estaba lista.",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Paloma dijo que la cuerda estaba lista.",
+          "note": "es.b1.g21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-3e707a3047b4f287d74fb3ae",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Esteban preguntó si teníamos una copia.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-b4f04960d0d6d2e2415316bf",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Почему отказ Эстебана не блокирует спасение? Затем: Что сохраняет честность второго выбора?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Нужный независимый источник и наблюдаемая конструкция доступны в этой части курса. Затем: Он не создаёт проверенный выход из отсутствия сведений; прежняя недостача остаётся явной.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Prefiero comprobar primero el documento.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.b1.choice-176": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "decision-1",
+          "label": "Prefiero escuchar antes de leer la transcripción.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.b1.choice-176": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "preparation-menu",
+      "layout": "choice",
+      "phase": "dialogue",
+      "text": "Подготовка перед необратимым действием. Завершённые проверки сохраняются.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "prepare-method",
+          "label": "Проверить независимую копию и конструкцию (урок 173)",
+          "target": "prepare-method",
+          "setFlags": {}
+        },
+        {
+          "id": "prepare-operator",
+          "label": "Подготовить внешнего исполнителя (урок 174)",
+          "target": "prepare-operator",
+          "setFlags": {}
+        },
+        {
+          "id": "prepare-exit",
+          "label": "Проверить путь эвакуации (урок 175)",
+          "target": "prepare-exit",
+          "setFlags": {}
+        },
+        {
+          "id": "return-checks",
+          "label": "Вернуться к сверке готовности",
+          "target": "status-method",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "prepare-method",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Независимая копия и сечение конструкции подтверждают: соединение можно разорвать до закрытия. После закрытия оборудование будет утрачено.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-prepare-method",
+          "label": "Далее",
+          "target": "preparation-menu",
+          "setFlags": {
+            "es.b1.method": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "prepare-operator",
+      "layout": "choice",
+      "phase": "dialogue",
+      "text": "Назначьте и подготовьте внешнего исполнителя. Второй человек остаётся с группой.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "prepare-ines",
+          "label": "Inés",
+          "target": "prepared-operator",
+          "setFlags": {
+            "es.b1.operator": true,
+            "es.b1.operator-paloma": false
+          }
+        },
+        {
+          "id": "prepare-paloma",
+          "label": "Paloma",
+          "target": "prepared-operator",
+          "setFlags": {
+            "es.b1.operator": true,
+            "es.b1.operator-paloma": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "prepared-operator",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Исполнитель снаружи знает порядок и сигнал. Назначение подтверждено.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-prepared-operator",
+          "label": "Далее",
+          "target": "preparation-menu",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "prepare-exit",
+      "layout": "choice",
+      "phase": "dialogue",
+      "text": "Проверьте маршрут вместе с местом встречи.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "prepare-gallery",
+          "label": "Верхняя галерея",
+          "target": "prepared-exit",
+          "setFlags": {
+            "es.b1.evacuation": true,
+            "es.b1.service-exit": false
+          }
+        },
+        {
+          "id": "prepare-service",
+          "label": "Сервисный обход",
+          "target": "prepared-exit",
+          "setFlags": {
+            "es.b1.evacuation": true,
+            "es.b1.service-exit": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "prepared-exit",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Выход и место встречи пройдены и подтверждены группой.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-prepared-exit",
+          "label": "Далее",
+          "target": "preparation-menu",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "status-method",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "status-method-0",
+          "label": "Продолжить",
+          "target": "status-method-yes",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.method",
+            "equals": true
+          }
+        },
+        {
+          "id": "status-method-1",
+          "label": "Продолжить",
+          "target": "status-method-no",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.method",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "status-method-yes",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Способ разрыва: доказан.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-status-method-yes",
+          "label": "Далее",
+          "target": "status-operator",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "status-method-no",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Способ разрыва: ещё не доказан. Можно выполнить проверку по материалам урока 173.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-status-method-no",
+          "label": "Далее",
+          "target": "status-operator",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "status-operator",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "status-operator-0",
+          "label": "Продолжить",
+          "target": "status-who",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.operator",
+            "equals": true
+          }
+        },
+        {
+          "id": "status-operator-1",
+          "label": "Продолжить",
+          "target": "status-operator-no",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.operator",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "status-who",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "status-who-0",
+          "label": "Продолжить",
+          "target": "status-paloma",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.operator-paloma",
+            "equals": true
+          }
+        },
+        {
+          "id": "status-who-1",
+          "label": "Продолжить",
+          "target": "status-ines",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.operator-paloma",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "status-paloma",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Снаружи: подготовленная Палома.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-status-paloma",
+          "label": "Далее",
+          "target": "status-evacuation",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "status-ines",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Снаружи: подготовленная Инес.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-status-ines",
+          "label": "Далее",
+          "target": "status-evacuation",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "status-operator-no",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Снаружи: пока никто не назначен. Подготовку можно завершить по материалам урока 174.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-status-operator-no",
+          "label": "Далее",
+          "target": "status-evacuation",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "status-evacuation",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "status-evacuation-0",
+          "label": "Продолжить",
+          "target": "status-which-exit",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.evacuation",
+            "equals": true
+          }
+        },
+        {
+          "id": "status-evacuation-1",
+          "label": "Продолжить",
+          "target": "status-exit-no",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.evacuation",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "status-which-exit",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "status-which-exit-0",
+          "label": "Продолжить",
+          "target": "status-service",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.service-exit",
+            "equals": true
+          }
+        },
+        {
+          "id": "status-which-exit-1",
+          "label": "Продолжить",
+          "target": "status-gallery",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.service-exit",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "status-service",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Эвакуация: проверенный сервисный обход.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-status-service",
+          "label": "Далее",
+          "target": "report-preparation",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "status-gallery",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Эвакуация: проверенная верхняя галерея.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-status-gallery",
+          "label": "Далее",
+          "target": "report-preparation",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "status-exit-no",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Эвакуация: ещё не подготовлена. Можно проверить выход по материалам урока 175.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-status-exit-no",
+          "label": "Далее",
+          "target": "report-preparation",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "report-preparation",
+      "layout": "choice",
+      "phase": "dialogue",
+      "text": "Проверить подготовку или продолжить текущий разговор?",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "read-report",
+          "label": "Продолжить текущую сцену",
+          "target": "arrival",
+          "setFlags": {}
+        },
+        {
+          "id": "repair-report",
+          "label": "Перейти к проверкам",
+          "target": "preparation-menu",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.b1.g21",
+        "kind": "grammar",
+        "title": "Передача утверждений и вопросов в контексте прошлого",
+        "meaning": "При передаче чужих слов соотносите времена и местоимения с новой точкой зрения. Dijo: «Estoy aquí» → dijo que estaba allí; «He visto…» → dijo que había visto…; «Iré» → dijo que iría. Общезначимый действующий факт может сохранять настоящее. Вопрос без вопросительного слова вводится si, с ним — dónde/cómo…; порядок повествовательный.",
+        "example": "Paloma dijo que la cuerda estaba lista."
+      },
+      {
+        "key": "es.b1.v44.20",
+        "kind": "word",
+        "title": "tener ganas de",
+        "meaning": "хотеть; испытывать желание"
+      },
+      {
+        "key": "es.b1.v44.21",
+        "kind": "word",
+        "title": "echar una mano",
+        "meaning": "помогать"
+      },
+      {
+        "key": "es.b1.v44.22",
+        "kind": "word",
+        "title": "ponerse en contacto",
+        "meaning": "связываться"
+      },
+      {
+        "key": "es.b1.v44.23",
+        "kind": "word",
+        "title": "tener en cuenta",
+        "meaning": "принимать во внимание"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.b1.choice-176",
+    "openings": [
+      "¿Qué está confirmado y qué falta comprobar?",
+      "¿Qué está confirmado y qué falta comprobar?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Вторая копия». Запись: Método: verificado tras A / estado anterior tras B / Evacuación: servicio tras A / estado anterior tras B. Подтверждённый ответ: Нужный независимый источник и наблюдаемая конструкция доступны в этой части курса. Затем: Он не создаёт проверенный выход из отсутствия сведений; прежняя недостача остаётся явной.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "De acuerdo. Revisemos lo que está confirmado.",
+    "carryFlags": [
+      "es.b1.choice-1",
+      "es.b1.choice-2",
+      "es.b1.choice-3",
+      "es.b1.choice-4",
+      "es.b1.choice-5",
+      "es.b1.choice-6",
+      "es.b1.choice-7",
+      "es.b1.choice-8",
+      "es.b1.choice-9",
+      "es.b1.choice-10",
+      "es.b1.choice-11",
+      "es.b1.choice-12",
+      "es.b1.choice-13",
+      "es.b1.choice-14",
+      "es.b1.choice-15",
+      "es.b1.choice-16",
+      "es.b1.choice-17",
+      "es.b1.choice-18",
+      "es.b1.choice-19",
+      "es.b1.choice-20",
+      "es.b1.choice-21",
+      "es.b1.choice-22",
+      "es.b1.choice-23",
+      "es.b1.choice-24",
+      "es.b1.choice-25",
+      "es.b1.choice-26",
+      "es.b1.choice-27",
+      "es.b1.choice-28",
+      "es.b1.choice-29",
+      "es.b1.choice-30",
+      "es.b1.choice-31",
+      "es.b1.choice-32",
+      "es.b1.choice-33",
+      "es.b1.choice-34",
+      "es.b1.choice-35",
+      "es.b1.choice-36",
+      "es.b1.choice-37",
+      "es.b1.choice-38",
+      "es.b1.choice-39",
+      "es.b1.choice-40",
+      "es.b1.choice-41",
+      "es.b1.choice-42",
+      "es.b1.choice-43",
+      "es.b1.choice-44",
+      "es.b1.choice-45",
+      "es.b1.choice-46",
+      "es.b1.choice-47",
+      "es.b1.choice-48",
+      "es.b1.choice-49",
+      "es.b1.choice-50",
+      "es.b1.choice-51",
+      "es.b1.choice-52",
+      "es.b1.choice-53",
+      "es.b1.choice-54",
+      "es.b1.choice-55",
+      "es.b1.choice-56",
+      "es.b1.choice-57",
+      "es.b1.choice-58",
+      "es.b1.choice-59",
+      "es.b1.choice-60",
+      "es.b1.choice-61",
+      "es.b1.choice-62",
+      "es.b1.choice-63",
+      "es.b1.choice-64",
+      "es.b1.choice-65",
+      "es.b1.choice-66",
+      "es.b1.choice-67",
+      "es.b1.choice-68",
+      "es.b1.choice-69",
+      "es.b1.choice-70",
+      "es.b1.choice-71",
+      "es.b1.choice-72",
+      "es.b1.choice-73",
+      "es.b1.choice-74",
+      "es.b1.choice-75",
+      "es.b1.choice-76",
+      "es.b1.choice-77",
+      "es.b1.choice-78",
+      "es.b1.choice-79",
+      "es.b1.choice-80",
+      "es.b1.choice-81",
+      "es.b1.choice-82",
+      "es.b1.choice-83",
+      "es.b1.choice-84",
+      "es.b1.choice-85",
+      "es.b1.choice-86",
+      "es.b1.choice-87",
+      "es.b1.choice-88",
+      "es.b1.choice-89",
+      "es.b1.choice-90",
+      "es.b1.choice-91",
+      "es.b1.choice-92",
+      "es.b1.choice-93",
+      "es.b1.choice-94",
+      "es.b1.choice-95",
+      "es.b1.choice-96",
+      "es.b1.choice-97",
+      "es.b1.choice-98",
+      "es.b1.choice-99",
+      "es.b1.choice-100",
+      "es.b1.choice-101",
+      "es.b1.choice-102",
+      "es.b1.choice-103",
+      "es.b1.choice-104",
+      "es.b1.choice-105",
+      "es.b1.choice-106",
+      "es.b1.choice-107",
+      "es.b1.choice-108",
+      "es.b1.choice-109",
+      "es.b1.choice-110",
+      "es.b1.choice-111",
+      "es.b1.choice-112",
+      "es.b1.choice-113",
+      "es.b1.choice-114",
+      "es.b1.choice-115",
+      "es.b1.choice-116",
+      "es.b1.choice-117",
+      "es.b1.choice-118",
+      "es.b1.choice-119",
+      "es.b1.choice-120",
+      "es.b1.choice-121",
+      "es.b1.choice-122",
+      "es.b1.choice-123",
+      "es.b1.choice-124",
+      "es.b1.choice-125",
+      "es.b1.choice-126",
+      "es.b1.choice-127",
+      "es.b1.choice-128",
+      "es.b1.choice-129",
+      "es.b1.choice-130",
+      "es.b1.choice-131",
+      "es.b1.choice-132",
+      "es.b1.choice-133",
+      "es.b1.choice-134",
+      "es.b1.choice-135",
+      "es.b1.choice-136",
+      "es.b1.choice-137",
+      "es.b1.choice-138",
+      "es.b1.choice-139",
+      "es.b1.choice-140",
+      "es.b1.choice-141",
+      "es.b1.choice-142",
+      "es.b1.choice-143",
+      "es.b1.choice-144",
+      "es.b1.choice-145",
+      "es.b1.choice-146",
+      "es.b1.choice-147",
+      "es.b1.choice-148",
+      "es.b1.choice-149",
+      "es.b1.choice-150",
+      "es.b1.choice-151",
+      "es.b1.choice-152",
+      "es.b1.choice-153",
+      "es.b1.choice-154",
+      "es.b1.choice-155",
+      "es.b1.choice-156",
+      "es.b1.choice-157",
+      "es.b1.choice-158",
+      "es.b1.choice-159",
+      "es.b1.choice-160",
+      "es.b1.choice-161",
+      "es.b1.choice-162",
+      "es.b1.choice-163",
+      "es.b1.choice-164",
+      "es.b1.choice-165",
+      "es.b1.choice-166",
+      "es.b1.choice-167",
+      "es.b1.choice-168",
+      "es.b1.choice-169",
+      "es.b1.choice-170",
+      "es.b1.choice-171",
+      "es.b1.choice-172",
+      "es.b1.choice-173",
+      "es.b1.choice-174",
+      "es.b1.choice-175",
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Лима · горы",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 176 завершён"
+    }
+  }
+}

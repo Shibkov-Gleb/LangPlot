@@ -8,6 +8,8 @@ import { config, localMode } from './config.js';
 import { requestPasswordRecovery, recoveryAvailable, recoverySessionStatus, finishPasswordRecovery, changePassword } from './password-recovery.js';
 import { db } from './db.js';
 import { ApiError, errorHandler } from './errors.js';
+import { unsubscribe, unsubscribePage } from './marketing-preferences.js';
+import { marketingWebhook } from './marketing-webhook.js';
 import {
   createAccount,
   login,
@@ -22,6 +24,28 @@ export const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', config.TRUST_PROXY);
 app.use(helmet());
+// Mail clients post RFC 8058 opt-outs without cookies or an Origin header.
+app.get('/api/marketing/unsubscribe/:token', unsubscribePage);
+app.post(
+  '/api/marketing/unsubscribe/:token',
+  express.urlencoded({ extended: false, limit: '2kb' }),
+  unsubscribe,
+);
+// Unisender Go checks this URL with GET before saving a webhook.
+app.get('/api/marketing/provider-webhook', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.status(200).json({ ok: true });
+});
+app.post(
+  '/api/marketing/provider-webhook',
+  express.json({
+    limit: '1mb',
+    verify(req, _res, buffer) {
+      (req as RequestWithRawBody).rawBody = buffer.toString('utf8');
+    },
+  }),
+  marketingWebhook,
+);
 app.use(express.json({ limit: '1mb', strict: true }));
 app.use(cookieParser());
 app.use('/api', (_req, res, next) => {
@@ -96,3 +120,4 @@ export function finishRoutes() {
   app.use((_req, _res, next) => next(new ApiError(404, 'NOT_FOUND', 'Такой адрес не найден.')));
   app.use(errorHandler);
 }
+type RequestWithRawBody = import('express').Request & { rawBody?: string };

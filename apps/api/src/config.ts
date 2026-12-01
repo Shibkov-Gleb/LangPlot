@@ -34,7 +34,18 @@ const schema = z.object({
   OWNER_INVITE_FILE: z.string().min(1).optional(),
   LOCAL_DEMO_MODE: z.enum(['true', 'false']).default('false'),
   SESSION_DAYS: z.coerce.number().min(1).max(30).default(7),
-  CHAT_PROVIDER: z.enum(['local', 'none', 'deepseek']).default('local'),
+  CHAT_PROVIDER: z.enum(['local', 'none', 'deepseek', 'yandex']).default('local'),
+  YANDEX_FOLDER_ID: z.preprocess(
+    (value) => (value === '' ? undefined : value),
+    z
+      .string()
+      .regex(/^[a-z0-9]{20}$/)
+      .optional(),
+  ),
+  YANDEX_MODEL: z
+    .string()
+    .regex(/^deepseek-[a-z0-9.-]+(?:\/[a-z0-9.-]+)?$/)
+    .default('deepseek-v4.1-flash/latest'),
   DEEPSEEK_MODEL: z
     .string()
     .regex(/^deepseek-[a-z0-9.-]+$/)
@@ -66,6 +77,11 @@ export function readConfig(env: NodeJS.ProcessEnv) {
       'Некорректные переменные окружения: ' +
         [...new Set(parsed.error.issues.map((issue) => issue.path.join('.')))].join(', '),
     );
+  if (
+    parsed.data.CHAT_PROVIDER === 'yandex' &&
+    (!env.YANDEX_API_KEY || !parsed.data.YANDEX_FOLDER_ID)
+  )
+    throw Error('Для CHAT_PROVIDER=yandex задайте YANDEX_API_KEY и YANDEX_FOLDER_ID.');
   if (env.NODE_ENV === 'production') {
     if (!parsed.data.WEB_ORIGIN.startsWith('https://'))
       throw Error('WEB_ORIGIN должен использовать HTTPS в production.');

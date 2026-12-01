@@ -1,0 +1,366 @@
+{
+  "level": "A1",
+  "lesson": 5,
+  "purpose": "При регистрации Илья учится различать графы о стране и гражданстве, ставит подпись, предъявляет паспорт и выбирает семейное положение, не отмечая наугад.",
+  "lexicalTheme": "Заполнение формы: страна, подпись, семейное положение",
+  "player": {
+    "id": "ilya",
+    "name": "Ilya",
+    "year": 2006,
+    "age": 32
+  },
+  "contact": {
+    "id": "person-2d27dec5",
+    "name": "Сотрудница"
+  },
+  "actors": [
+    {
+      "id": "person-2d27dec5",
+      "name": "Сотрудница"
+    },
+    {
+      "id": "ilya",
+      "name": "Илья"
+    }
+  ],
+  "characterLimits": [
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "description": "Приехал работать и постепенно учится обходиться без переводчика."
+    }
+  ],
+  "vocabulary": [
+    {
+      "key": "a1.v02.14",
+      "word": "country",
+      "meaning": "страна",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.15",
+      "word": "nationality",
+      "meaning": "национальность; гражданство в анкете",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.16",
+      "word": "form",
+      "meaning": "бланк; анкета",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.17",
+      "word": "signature",
+      "meaning": "подпись",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.18",
+      "word": "passport",
+      "meaning": "паспорт",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.19",
+      "word": "married",
+      "meaning": "женатый; замужняя",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.20",
+      "word": "single",
+      "meaning": "не состоящий в браке",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.21",
+      "word": "My name is Anna.",
+      "meaning": "Меня зовут Анна.",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.22",
+      "word": "I'm twenty years old.",
+      "meaning": "Мне двадцать лет.",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v02.23",
+      "word": "I live in Berlin.",
+      "meaning": "Я живу в Берлине.",
+      "status": "NEW"
+    }
+  ],
+  "grammar": [
+    {
+      "key": "a1.g03",
+      "kind": "grammar",
+      "title": "Личные местоимения",
+      "meaning": "Местоимение заменяет имя или существительное. It может обозначать вещь или животное, когда важен сам предмет. You подходит одному и нескольким собеседникам."
+    },
+    {
+      "key": "a1.g05",
+      "kind": "grammar",
+      "title": "Вопросительное слово",
+      "meaning": "Вопросительное слово называет недостающую информацию. What спрашивает «что/какой», who — «кто», where — «где/куда», when — «когда», how — «как»."
+    }
+  ],
+  "sources": [
+    {
+      "source": "11",
+      "title": "Город рождения",
+      "segments": [
+        {
+          "id": "main",
+          "stage": "В гостинице Оуэн ставит вещи у стойки и уходит предупредить мастерскую. Хозяйка возвращает карточку: заполнены ещё не все поля. Илья называет Пермь и неожиданно успокаивается от знакомого звука. За окном впервые стоит на месте город, в котором ему предстоит остаться.",
+          "lines": [
+            {
+              "id": "line-1",
+              "speaker": "person-2d27dec5",
+              "text": "Place of birth?",
+              "translation": "Место рождения?"
+            },
+            {
+              "id": "line-2",
+              "speaker": "ilya",
+              "text": "Perm.",
+              "translation": "Пермь."
+            },
+            {
+              "id": "line-3",
+              "speaker": "person-2d27dec5",
+              "text": "Country?",
+              "translation": "Страна?"
+            },
+            {
+              "id": "line-4",
+              "speaker": "ilya",
+              "text": "Russia.",
+              "translation": "Россия."
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "person-2d27dec5",
+          "name": "Сотрудница"
+        },
+        {
+          "id": "ilya",
+          "name": "Илья"
+        }
+      ],
+      "choices": [
+        {
+          "id": "decision",
+          "text": "Как поступит Илья?",
+          "answers": [
+            {
+              "text": "Perm.",
+              "flags": {
+                "a1.decision.11": true
+              },
+              "target": "response-0"
+            },
+            {
+              "text": "Country: Russia.",
+              "flags": {
+                "a1.decision.11": false
+              },
+              "target": "response-1"
+            }
+          ]
+        }
+      ],
+      "grammar": [
+        {
+          "key": "a1.g03",
+          "kind": "grammar",
+          "title": "Личные местоимения",
+          "meaning": "Местоимение заменяет имя или существительное. It может обозначать вещь или животное, когда важен сам предмет. You подходит одному и нескольким собеседникам."
+        }
+      ],
+      "originalTasks": [
+        {
+          "key": "a1.g03",
+          "prompt": "Anna is here. ____ is here.",
+          "answer": "She"
+        }
+      ],
+      "contact": "person-2d27dec5",
+      "contactRole": "Личный разговор"
+    },
+    {
+      "source": "12",
+      "title": "Проверка без кивка",
+      "segments": [
+        {
+          "id": "main",
+          "stage": "Сотрудница пододвигает заполненную карточку. Раньше Илья кивнул бы на каждую строку; теперь он различает имя, фамилию, адрес и место рождения. Он задерживает карандаш над двумя похожими полями, пока не видит нужные подписи. Очереди за ним уже нет.",
+          "lines": [
+            {
+              "id": "line-1",
+              "speaker": "person-2d27dec5",
+              "text": "First name: Ilya?",
+              "translation": "Имя — Илья?"
+            },
+            {
+              "id": "line-2",
+              "speaker": "ilya",
+              "text": "Yes.",
+              "translation": "Да."
+            },
+            {
+              "id": "line-3",
+              "speaker": "person-2d27dec5",
+              "text": "Place of birth: Alder Switch?",
+              "translation": "Место рождения — Олдер-Свитч?"
+            },
+            {
+              "id": "line-4",
+              "speaker": "ilya",
+              "text": "No. Perm.",
+              "translation": "Нет. Пермь."
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "person-2d27dec5",
+          "name": "Сотрудница"
+        },
+        {
+          "id": "ilya",
+          "name": "Илья"
+        }
+      ],
+      "choices": [
+        {
+          "id": "decision",
+          "text": "Как поступит Илья?",
+          "answers": [
+            {
+              "text": "No. Perm.",
+              "flags": {
+                "a1.decision.12": true
+              },
+              "target": "response-0"
+            },
+            {
+              "text": "Excuse me. Perm.",
+              "flags": {
+                "a1.decision.12": false
+              },
+              "target": "response-1"
+            }
+          ]
+        }
+      ],
+      "grammar": [
+        {
+          "key": "a1.g03",
+          "kind": "grammar",
+          "title": "Личные местоимения",
+          "meaning": "Местоимение заменяет имя или существительное. It может обозначать вещь или животное, когда важен сам предмет. You подходит одному и нескольким собеседникам."
+        }
+      ],
+      "originalTasks": [
+        {
+          "key": "a1.g03",
+          "prompt": "Anna and I are here. ____ are here.",
+          "answer": "We"
+        }
+      ],
+      "contact": "person-2d27dec5",
+      "contactRole": "Короткий контакт"
+    },
+    {
+      "source": "13",
+      "title": "Подпись своя",
+      "segments": [
+        {
+          "id": "main",
+          "stage": "Сотрудница возвращает паспорт раскрытым на фотографии. Рядом с карточкой лежит ручка; последнее поле не требует красивого английского почерка. Илья узнаёт слово signature и подписывается как всегда. В соседнем поле семейного положения он останавливается, чтобы не отметить незнакомое слово наугад.",
+          "lines": [
+            {
+              "id": "line-1",
+              "speaker": "person-2d27dec5",
+              "text": "Passport, please.",
+              "translation": "Паспорт, пожалуйста."
+            },
+            {
+              "id": "line-2",
+              "speaker": "ilya",
+              "text": "Yes.",
+              "translation": "Да."
+            },
+            {
+              "id": "line-3",
+              "speaker": "person-2d27dec5",
+              "text": "Married?",
+              "translation": "Женаты?"
+            },
+            {
+              "id": "line-4",
+              "speaker": "ilya",
+              "text": "No.",
+              "translation": "Нет."
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "person-2d27dec5",
+          "name": "Сотрудница"
+        },
+        {
+          "id": "ilya",
+          "name": "Илья"
+        }
+      ],
+      "choices": [
+        {
+          "id": "decision",
+          "text": "Как поступит Илья?",
+          "answers": [
+            {
+              "text": "No.",
+              "flags": {
+                "a1.decision.13": true
+              },
+              "target": "response-0"
+            },
+            {
+              "text": "Signature?",
+              "flags": {
+                "a1.decision.13": false
+              },
+              "target": "response-1"
+            }
+          ]
+        }
+      ],
+      "grammar": [
+        {
+          "key": "a1.g05",
+          "kind": "grammar",
+          "title": "Вопросительное слово",
+          "meaning": "Вопросительное слово называет недостающую информацию. What спрашивает «что/какой», who — «кто», where — «где/куда», when — «когда», how — «как»."
+        }
+      ],
+      "originalTasks": [
+        {
+          "key": "a1.g05",
+          "prompt": "____ is your name?",
+          "answer": "What"
+        }
+      ],
+      "contact": "person-2d27dec5",
+      "contactRole": "Короткий контакт"
+    }
+  ]
+}

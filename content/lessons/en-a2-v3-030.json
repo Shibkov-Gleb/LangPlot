@@ -1,0 +1,2087 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-030",
+    "version": "1.1.0",
+    "title": "Маленький дом в табеле",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 30"
+  },
+  "entrySceneId": "u32-arrival",
+  "resources": [
+    {
+      "id": "r32-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-32",
+      "path": "assets/season/depot.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-owen-32",
+      "path": "assets/last-row/owen.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-aeb2ecc3bb935a1945fc77ee",
+      "path": "assets/voices/en-a2-gemini/53228b03fba5d382b0a803e9.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-22add346443643937dda85da",
+      "path": "assets/voices/en-a2-gemini/a873aa1a932fc8e6c04275d4.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a2f3a898b7fff98ff2381fce",
+      "path": "assets/voices/en-a2-gemini/2eeafa52786c100c3cbb15b7.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v23.13",
+      "description": "break"
+    },
+    {
+      "id": "v23.14",
+      "description": "salary"
+    },
+    {
+      "id": "v23.15",
+      "description": "earn"
+    },
+    {
+      "id": "v23.16",
+      "description": "pay"
+    },
+    {
+      "id": "v23.17",
+      "description": "bank account"
+    },
+    {
+      "id": "v23.18",
+      "description": "cash machine / ATM"
+    },
+    {
+      "id": "v23.19",
+      "description": "transfer"
+    },
+    {
+      "id": "v23.20",
+      "description": "borrow"
+    },
+    {
+      "id": "v23.21",
+      "description": "lend"
+    },
+    {
+      "id": "v23.22",
+      "description": "work overtime"
+    },
+    {
+      "id": "v23.23",
+      "description": "take a day off"
+    },
+    {
+      "id": "v23.24",
+      "description": "pay back the money"
+    },
+    {
+      "id": "g07",
+      "description": "For и since — как долго и с какого момента"
+    },
+    {
+      "id": "g07-qaa04bd7e",
+      "description": "For и since — как долго и с какого момента"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u32-arrival",
+      "text": "Под стеклом будки табель. Напротив ночной смены 2006 года карандашом нарисован маленький дом. Оуэн когда-то помечал так сверхурочные отца, чтобы не ждать у окна.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-32",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u32-next",
+          "label": "Дальше",
+          "target": "u32-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u32-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-32",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u32-choose-a",
+          "label": "Copy the shift time.",
+          "target": "u32-response-0-0",
+          "setFlags": {
+            "e32d.a": true,
+            "known.e32d.a": true
+          },
+          "journalEntry": "The shift crossed midnight.",
+          "translation": "Поняла время смены."
+        },
+        {
+          "id": "u32-choose-b",
+          "label": "Write down the clean steps.",
+          "target": "u32-response-1-0",
+          "setFlags": {
+            "e32d.a": false,
+            "known.e32d.a": true
+          },
+          "journalEntry": "Owen heard his father describe clean steps.",
+          "translation": "Запиши чистые шаги."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u32-document-intro",
+      "text": "Read the pay note next to Dad's shift. His little house meant overtime.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-32",
+      "marks": [
+        {
+          "text": "pay",
+          "note": "v23.16"
+        }
+      ],
+      "choices": [
+        {
+          "id": "u32-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-32",
+      "voiceId": "voice-aeb2ecc3bb935a1945fc77ee"
+    },
+    {
+      "id": "u32-response-0-0",
+      "text": "Start at the left. The time after twelve is the next day.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-32",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u32-next",
+          "label": "Дальше",
+          "target": "u32-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-32",
+      "voiceId": "voice-22add346443643937dda85da"
+    },
+    {
+      "id": "u32-response-1-0",
+      "text": "Say my father saw them. I only heard him say it.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-32",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u32-next",
+          "label": "Дальше",
+          "target": "u32-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-32",
+      "voiceId": "voice-a2f3a898b7fff98ff2381fce"
+    },
+    {
+      "id": "u32-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Was that little house your dad’s bank account number?",
+      "resourceId": "background-32",
+      "marks": [
+        {
+          "text": "bank account",
+          "note": "v23.17"
+        }
+      ],
+      "introduces": [
+        "v23.17",
+        "v23.17"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u32-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u32-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "No. It meant work overtime. Then I knew not to wait for dinner.",
+      "resourceId": "background-32",
+      "marks": [
+        {
+          "text": "work overtime",
+          "note": "v23.22"
+        }
+      ],
+      "introduces": [
+        "v23.22",
+        "v23.22"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u32-line-2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-32"
+    },
+    {
+      "id": "u32-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Did he earn more for the night shift?",
+      "resourceId": "background-32",
+      "marks": [
+        {
+          "text": "earn",
+          "note": "v23.15"
+        }
+      ],
+      "introduces": [
+        "v23.15",
+        "v23.15"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u32-line-3",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u32-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "A little. The salary was low. Pay came late, and the cash machine was a long walk away.",
+      "resourceId": "background-32",
+      "marks": [
+        {
+          "text": "salary",
+          "note": "v23.14"
+        },
+        {
+          "text": "Pay",
+          "note": "v23.16"
+        },
+        {
+          "text": "cash machine",
+          "note": "v23.18"
+        }
+      ],
+      "introduces": [
+        "v23.14",
+        "v23.14",
+        "v23.16",
+        "v23.16",
+        "v23.18",
+        "v23.18"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u32-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-32"
+    },
+    {
+      "id": "u32-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Could he take a day off after it?",
+      "resourceId": "background-32",
+      "marks": [
+        {
+          "text": "take a day off",
+          "note": "v23.23"
+        }
+      ],
+      "introduces": [
+        "v23.23",
+        "v23.23"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u32-expanded-main-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u32-expanded-main-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Not often. He would borrow money from family before he asked the boss.",
+      "resourceId": "background-32",
+      "marks": [
+        {
+          "text": "borrow",
+          "note": "v23.20"
+        }
+      ],
+      "introduces": [
+        "v23.20",
+        "v23.20"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u32-expanded-main-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-32"
+    },
+    {
+      "id": "u32-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "And lend it back when someone else needed it?",
+      "resourceId": "background-32",
+      "marks": [
+        {
+          "text": "lend",
+          "note": "v23.21"
+        }
+      ],
+      "introduces": [
+        "v23.21",
+        "v23.21"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u32-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u32-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Yes. Pay back the money, take a break, start again. I have kept this sheet since 2006.",
+      "resourceId": "background-32",
+      "marks": [
+        {
+          "text": "break",
+          "note": "v23.13"
+        },
+        {
+          "text": "Pay back the money",
+          "note": "v23.24"
+        },
+        {
+          "text": "since 2006",
+          "note": "g07"
+        }
+      ],
+      "introduces": [
+        "v23.13",
+        "v23.13",
+        "v23.24",
+        "v23.24",
+        "g07",
+        "g07-qaa04bd7e"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u32-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-32"
+    },
+    {
+      "id": "u32-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Is this transfer for fuel?",
+      "resourceId": "background-32",
+      "marks": [
+        {
+          "text": "transfer",
+          "note": "v23.19"
+        }
+      ],
+      "introduces": [
+        "v23.19",
+        "v23.19"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u32-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u32-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Yes. Dad washed the buses. He saw one come back with clean steps that night.",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u32-expanded-main-10",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-32"
+    },
+    {
+      "id": "u32-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "After all that mud. I can see why you remember his face.",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-32-main-v23-13-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-32-main-v23-13-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "After two hours of work, we usually take a short ____ in the café downstairs.",
+      "speakerId": "owen",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.13"
+      ],
+      "caption": "Учебная ситуация. Коллеги обсуждают свой обычный рабочий день.",
+      "exercise": {
+        "skill": "v23.13",
+        "correct": "pick-df7dd144ed28",
+        "feedback": "«Take a break» — устойчивое сочетание со значением «сделать перерыв». «Salary» и «transfer» здесь не подходят по смыслу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v23.13"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-df7dd144ed28",
+          "label": "break",
+          "target": "practice-32-main-v23-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8e3db547d8ea",
+          "label": "transfer",
+          "target": "practice-32-main-v23-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-90223dcdb512",
+          "label": "salary",
+          "target": "practice-32-main-v23-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-32",
+      "practice": {
+        "hint": "короткая пауза в работе",
+        "solution": {
+          "text": "After two hours of work, we usually take a short break in the café downstairs.",
+          "translation": "После двух часов работы мы обычно делаем короткий перерыв в кафе на первом этаже.",
+          "explanation": "«Take a break» — устойчивое сочетание со значением «сделать перерыв». «Salary» и «transfer» здесь не подходят по смыслу."
+        }
+      }
+    },
+    {
+      "id": "practice-32-main-v23-14-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "A little. The ____ was low. Pay came late, and the cash machine was a long walk away.",
+      "speakerId": "owen",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.14"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «зарплата, обычно регулярный оклад». Ищите подходящую форму.",
+      "support": {
+        "model": "A little. The salary was low. Pay came late, and the cash machine was a long walk away.",
+        "translation": "Немного. Зарплата была маленькая. Выплата задерживалась, и до банкомата было далеко идти.",
+        "explanation": "Восстановите выражение «зарплата, обычно регулярный оклад» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v23.14",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «зарплата, обычно регулярный оклад» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "break",
+          "target": "practice-32-main-v23-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "earn",
+          "target": "practice-32-main-v23-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "salary",
+          "target": "practice-32-main-v23-14-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-32"
+    },
+    {
+      "id": "practice-32-main-v23-14-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My new job is hard, but the ____ is good, so I am happy.",
+      "speakerId": "owen",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.14"
+      ],
+      "caption": "Учебная ситуация. Друг рассказывает о своей новой работе.",
+      "exercise": {
+        "skill": "v23.14",
+        "correct": "pick-1778614a77da",
+        "feedback": "«Salary» — это регулярный оклад за работу. «Break» (перерыв) и «transfer» (перевод) не описывают оплату.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v23.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-cd7e740685f0",
+          "label": "break",
+          "target": "practice-32-main-v23-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fa036f597934",
+          "label": "transfer",
+          "target": "practice-32-main-v23-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1778614a77da",
+          "label": "salary",
+          "target": "practice-32-main-v23-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-32",
+      "practice": {
+        "hint": "регулярная оплата за работу",
+        "solution": {
+          "text": "My new job is hard, but the salary is good, so I am happy.",
+          "translation": "Моя новая работа трудная, но зарплата хорошая, поэтому я доволен.",
+          "explanation": "«Salary» — это регулярный оклад за работу. «Break» (перерыв) и «transfer» (перевод) не описывают оплату."
+        }
+      }
+    },
+    {
+      "id": "practice-32-main-v23-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Did he ____ more for the night shift?",
+      "speakerId": "lev",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «зарабатывать». Ищите подходящую форму.",
+      "support": {
+        "model": "Did he earn more for the night shift?",
+        "translation": "За ночную смену зарабатывал больше?",
+        "explanation": "Восстановите выражение «зарабатывать» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v23.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «зарабатывать» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "earn",
+          "target": "practice-32-main-v23-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "break",
+          "target": "practice-32-main-v23-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "salary",
+          "target": "practice-32-main-v23-15-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-32-main-v23-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In her new job, Anna can ____ enough money for a small flat.",
+      "speakerId": "lev",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.15"
+      ],
+      "caption": "Учебная ситуация. Речь идёт о девушке по имени Анна и её работе.",
+      "exercise": {
+        "skill": "v23.15",
+        "correct": "pick-2dc1338d1f79",
+        "feedback": "«Earn money» значит «зарабатывать деньги». «Borrow» — брать взаймы, «lend» — давать взаймы; здесь речь о собственном заработке.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v23.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5aefe10ce553",
+          "label": "borrow",
+          "target": "practice-32-main-v23-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d6179f3dab6b",
+          "label": "lend",
+          "target": "practice-32-main-v23-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2dc1338d1f79",
+          "label": "earn",
+          "target": "practice-32-main-v23-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "получать деньги за работу",
+        "solution": {
+          "text": "In her new job, Anna can earn enough money for a small flat.",
+          "translation": "На своей новой работе Анна может зарабатывать достаточно денег на маленькую квартиру.",
+          "explanation": "«Earn money» значит «зарабатывать деньги». «Borrow» — брать взаймы, «lend» — давать взаймы; здесь речь о собственном заработке."
+        }
+      }
+    },
+    {
+      "id": "practice-32-main-v23-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ is not good at my new job, so I work overtime.",
+      "speakerId": "owen",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.16"
+      ],
+      "caption": "Учебная ситуация. Сотрудник жалуется на условия на работе.",
+      "exercise": {
+        "skill": "v23.16",
+        "correct": "pick-b2e50928d355",
+        "feedback": "«Pay» — это оплата труда. «Break» — перерыв, «transfer» — перевод денег; по смыслу о заработке здесь идёт речь о «pay».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v23.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e449a21509fa",
+          "label": "transfer",
+          "target": "practice-32-main-v23-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b2e50928d355",
+          "label": "pay",
+          "target": "practice-32-main-v23-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-72c40bfec851",
+          "label": "break",
+          "target": "practice-32-main-v23-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-32",
+      "practice": {
+        "hint": "оплата труда",
+        "solution": {
+          "text": "The pay is not good at my new job, so I work overtime.",
+          "translation": "Оплата на моей новой работе нехорошая, поэтому я работаю сверхурочно.",
+          "explanation": "«Pay» — это оплата труда. «Break» — перерыв, «transfer» — перевод денег; по смыслу о заработке здесь идёт речь о «pay»."
+        }
+      }
+    },
+    {
+      "id": "practice-32-main-v23-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I need a ____ to get my salary every month.",
+      "speakerId": "lev",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.17"
+      ],
+      "caption": "Учебная ситуация. Человек объясняет, зачем ему нужен счёт в банке.",
+      "exercise": {
+        "skill": "v23.17",
+        "correct": "pick-7ad7e7fe3ccd",
+        "feedback": "Зарплату обычно получают на «bank account» — банковский счёт. «Cash machine» — банкомат, «transfer» — перевод.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v23.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7ad7e7fe3ccd",
+          "label": "bank account",
+          "target": "practice-32-main-v23-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d7e4a5e74d82",
+          "label": "transfer",
+          "target": "practice-32-main-v23-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-bf0ac9d41af1",
+          "label": "cash machine",
+          "target": "practice-32-main-v23-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "счёт в банке для зарплаты",
+        "solution": {
+          "text": "I need a bank account to get my salary every month.",
+          "translation": "Мне нужен банковский счёт, чтобы каждый месяц получать зарплату.",
+          "explanation": "Зарплату обычно получают на «bank account» — банковский счёт. «Cash machine» — банкомат, «transfer» — перевод."
+        }
+      }
+    },
+    {
+      "id": "practice-32-main-v23-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "There is no ____ near my office, so I pay for everything by card.",
+      "speakerId": "owen",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.18"
+      ],
+      "caption": "Учебная ситуация. Сотрудник рассказывает, как он оплачивает покупки.",
+      "exercise": {
+        "skill": "v23.18",
+        "correct": "pick-5a3b18c9a4b8",
+        "feedback": "«Cash machine» — банкомат, где снимают наличные. «Bank account» — счёт, «transfer» — перевод; по смыслу подходит банкомат.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v23.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5a3b18c9a4b8",
+          "label": "cash machine",
+          "target": "practice-32-main-v23-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-40b13b4425c2",
+          "label": "transfer",
+          "target": "practice-32-main-v23-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1cfe4132682e",
+          "label": "bank account",
+          "target": "practice-32-main-v23-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-32",
+      "practice": {
+        "hint": "устройство для снятия наличных",
+        "solution": {
+          "text": "There is no cash machine near my office, so I pay for everything by card.",
+          "translation": "Рядом с моим офисом нет банкомата, поэтому я плачу за всё картой.",
+          "explanation": "«Cash machine» — банкомат, где снимают наличные. «Bank account» — счёт, «transfer» — перевод; по смыслу подходит банкомат."
+        }
+      }
+    },
+    {
+      "id": "practice-32-main-v23-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My brother sends me a ____ every month to help with the rent.",
+      "speakerId": "lev",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.19"
+      ],
+      "caption": "Учебная ситуация. Речь идёт о деньгах, которые брат присылает каждый месяц.",
+      "exercise": {
+        "skill": "v23.19",
+        "correct": "pick-33c358c88d6e",
+        "feedback": "«Transfer» — это перевод денег. «Break» — перерыв, «salary» — зарплата; здесь речь именно о переводе.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v23.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-33c358c88d6e",
+          "label": "transfer",
+          "target": "practice-32-main-v23-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-06f4fc1072bb",
+          "label": "salary",
+          "target": "practice-32-main-v23-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-39efde5b29b2",
+          "label": "break",
+          "target": "practice-32-main-v23-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "перевод денег",
+        "solution": {
+          "text": "My brother sends me a transfer every month to help with the rent.",
+          "translation": "Мой брат каждый месяц присылает мне перевод, чтобы помочь с арендой.",
+          "explanation": "«Transfer» — это перевод денег. «Break» — перерыв, «salary» — зарплата; здесь речь именно о переводе."
+        }
+      }
+    },
+    {
+      "id": "practice-32-main-v23-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I don't have enough money for the ticket, so I want to ____ some from my sister.",
+      "speakerId": "owen",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.20"
+      ],
+      "caption": "Учебная ситуация. Человек говорит о деньгах на билет и о сестре.",
+      "exercise": {
+        "skill": "v23.20",
+        "correct": "pick-1bc14e8464b7",
+        "feedback": "«Borrow» — брать взаймы у кого-то. «Lend» — давать взаймы, «earn» — зарабатывать; здесь человек берёт деньги у сестры.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v23.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-249ab14b328b",
+          "label": "earn",
+          "target": "practice-32-main-v23-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9c6a2a382977",
+          "label": "lend",
+          "target": "practice-32-main-v23-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1bc14e8464b7",
+          "label": "borrow",
+          "target": "practice-32-main-v23-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-32",
+      "practice": {
+        "hint": "взять взаймы",
+        "solution": {
+          "text": "I don't have enough money for the ticket, so I want to borrow some from my sister.",
+          "translation": "У меня не хватает денег на билет, поэтому я хочу занять немного у сестры.",
+          "explanation": "«Borrow» — брать взаймы у кого-то. «Lend» — давать взаймы, «earn» — зарабатывать; здесь человек берёт деньги у сестры."
+        }
+      }
+    },
+    {
+      "id": "practice-32-main-v23-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My bike is broken, so my brother can ____ me his for the weekend.",
+      "speakerId": "lev",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.21"
+      ],
+      "caption": "Учебная ситуация. На выходных нужен велосипед, а свой сломан.",
+      "exercise": {
+        "skill": "v23.21",
+        "correct": "pick-3b8f36c4abaa",
+        "feedback": "«Lend me his» — дать мне свой велосипед на время. «Borrow» означало бы брать взаймы, но здесь действует брат; «sell» — продать, это не подходит по смыслу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v23.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-73978b1b886b",
+          "label": "borrow",
+          "target": "practice-32-main-v23-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ee80d0f93993",
+          "label": "sell",
+          "target": "practice-32-main-v23-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3b8f36c4abaa",
+          "label": "lend",
+          "target": "practice-32-main-v23-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "дать что-то на время, а потом получить обратно",
+        "solution": {
+          "text": "My bike is broken, so my brother can lend me his for the weekend.",
+          "translation": "Мой велосипед сломан, поэтому брат может одолжить мне свой на выходные.",
+          "explanation": "«Lend me his» — дать мне свой велосипед на время. «Borrow» означало бы брать взаймы, но здесь действует брат; «sell» — продать, это не подходит по смыслу."
+        }
+      }
+    },
+    {
+      "id": "practice-32-main-v23-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This week is very busy, so I have to ____ every evening.",
+      "speakerId": "owen",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.22"
+      ],
+      "caption": "Учебная ситуация. Сотрудник рассказывает о загруженной неделе.",
+      "exercise": {
+        "skill": "v23.22",
+        "correct": "pick-2f7906f335e8",
+        "feedback": "«Work overtime» — работать сверхурочно. «Take a day off» — взять выходной, «pay back the money» — вернуть деньги; по смыслу подходит сверхурочная работа.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v23.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-2f7906f335e8",
+          "label": "work overtime",
+          "target": "practice-32-main-v23-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-71cc111f8707",
+          "label": "pay back the money",
+          "target": "practice-32-main-v23-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fb957f1965cd",
+          "label": "take a day off",
+          "target": "practice-32-main-v23-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-32",
+      "practice": {
+        "hint": "работать сверхурочно",
+        "solution": {
+          "text": "This week is very busy, so I have to work overtime every evening.",
+          "translation": "Эта неделя очень загруженная, поэтому мне приходится работать сверхурочно каждый вечер.",
+          "explanation": "«Work overtime» — работать сверхурочно. «Take a day off» — взять выходной, «pay back the money» — вернуть деньги; по смыслу подходит сверхурочная работа."
+        }
+      }
+    },
+    {
+      "id": "practice-32-main-v23-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I feel tired, so I want to ____ tomorrow and stay at home.",
+      "speakerId": "lev",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.23"
+      ],
+      "caption": "Учебная ситуация. Человек устал и говорит о завтрашнем дне.",
+      "exercise": {
+        "skill": "v23.23",
+        "correct": "pick-d2525356a05c",
+        "feedback": "«Take a day off» — взять выходной. «Work overtime» — работать сверхурочно, «pay back the money» — вернуть деньги; здесь человек хочет отдохнуть дома.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v23.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1c8a226841e9",
+          "label": "work overtime",
+          "target": "practice-32-main-v23-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d2525356a05c",
+          "label": "take a day off",
+          "target": "practice-32-main-v23-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-655ad793762a",
+          "label": "pay back the money",
+          "target": "practice-32-main-v23-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "взять выходной",
+        "solution": {
+          "text": "I feel tired, so I want to take a day off tomorrow and stay at home.",
+          "translation": "Я чувствую усталость, поэтому хочу завтра взять выходной и остаться дома.",
+          "explanation": "«Take a day off» — взять выходной. «Work overtime» — работать сверхурочно, «pay back the money» — вернуть деньги; здесь человек хочет отдохнуть дома."
+        }
+      }
+    },
+    {
+      "id": "practice-32-main-v23-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Your friend has some of your money. You need it today, so you say: \"____ today, please.\"",
+      "speakerId": "owen",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v23.24"
+      ],
+      "caption": "Учебная ситуация. Друг должен вам деньги, и они нужны вам сегодня. Вы вежливо просите вернуть их.",
+      "exercise": {
+        "skill": "v23.24",
+        "correct": "pick-be04acd82a43",
+        "feedback": "Выражение \"pay back the money\" значит «вернуть деньги, отдать долг» и точно подходит к просьбе отдать ваши деньги. \"Break\" и \"salary\" — другие известные слова с иным значением, здесь они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v23.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-be04acd82a43",
+          "label": "Pay back the money",
+          "target": "practice-32-main-g07-qaa04bd7e-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6a2fdc734e6e",
+          "label": "Break",
+          "target": "practice-32-main-v23-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e1e20c188e76",
+          "label": "Salary",
+          "target": "practice-32-main-v23-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-32",
+      "practice": {
+        "hint": "Просьба отдать взятые в долг деньги.",
+        "solution": {
+          "text": "Your friend has some of your money. You need it today, so you say: \"Pay back the money today, please.\"",
+          "translation": "Верни деньги сегодня, пожалуйста.",
+          "explanation": "Выражение \"pay back the money\" значит «вернуть деньги, отдать долг» и точно подходит к просьбе отдать ваши деньги. \"Break\" и \"salary\" — другие известные слова с иным значением, здесь они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-32-main-g07-qaa04bd7e-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I have kept this sheet ____ 2006.",
+      "speakerId": "lev",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g07-qaa04bd7e"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "Yes. Pay back the money, take a break, start again. I have kept this sheet since 2006.",
+        "translation": "Да. Вернуть деньги, сделать перерыв, начать снова. Храню этот лист с 2006 года.",
+        "explanation": "Since указывает начальную точку: since 2006. For — длительность: for twenty years. Present Perfect связывает хранение в прошлом с настоящим."
+      },
+      "exercise": {
+        "skill": "g07-qaa04bd7e",
+        "correct": "option-0",
+        "feedback": "Since указывает начальную точку: since 2006. For — длительность: for twenty years. Present Perfect связывает хранение в прошлом с настоящим.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "since",
+          "target": "practice-32-main-g07-qaa04bd7e-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "for",
+          "target": "practice-32-main-g07-qaa04bd7e-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "during for",
+          "target": "practice-32-main-g07-qaa04bd7e-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-32-main-g07-qaa04bd7e-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I have lived in this small flat ____ 2019.",
+      "speakerId": "lev",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g07-qaa04bd7e"
+      ],
+      "caption": "Учебная ситуация. Человек рассказывает, как долго он живёт в своей квартире.",
+      "exercise": {
+        "skill": "g07-qaa04bd7e",
+        "correct": "pick-77378e9c3078",
+        "feedback": "«Since» указывает на точку начала (год 2019) и используется с Present Perfect. «For» обозначает длительность, а «about» здесь не подходит.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g07-qaa04bd7e"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-77378e9c3078",
+          "label": "since",
+          "target": "u32-decision",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8e62fb885c5f",
+          "label": "for",
+          "target": "practice-32-main-g07-qaa04bd7e-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8a6948d3a31c",
+          "label": "about",
+          "target": "practice-32-main-g07-qaa04bd7e-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "с какого момента; перед годом",
+        "solution": {
+          "text": "I have lived in this small flat since 2019.",
+          "translation": "Я живу в этой маленькой квартире с 2019 года.",
+          "explanation": "«Since» указывает на точку начала (год 2019) и используется с Present Perfect. «For» обозначает длительность, а «about» здесь не подходит."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Оуэн передаёт слова отца, а не выдаёт себя за очевидца возвращения автобуса.",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-32",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v23.13",
+        "kind": "word",
+        "title": "break",
+        "meaning": "перерыв в работе"
+      },
+      {
+        "key": "v23.14",
+        "kind": "word",
+        "title": "salary",
+        "meaning": "зарплата, обычно регулярный оклад"
+      },
+      {
+        "key": "v23.15",
+        "kind": "word",
+        "title": "earn",
+        "meaning": "зарабатывать"
+      },
+      {
+        "key": "v23.16",
+        "kind": "word",
+        "title": "pay",
+        "meaning": "оплата труда"
+      },
+      {
+        "key": "v23.17",
+        "kind": "word",
+        "title": "bank account",
+        "meaning": "банковский счёт"
+      },
+      {
+        "key": "v23.18",
+        "kind": "word",
+        "title": "cash machine / ATM",
+        "meaning": "банкомат"
+      },
+      {
+        "key": "v23.19",
+        "kind": "word",
+        "title": "transfer",
+        "meaning": "перевод денег; переводить"
+      },
+      {
+        "key": "v23.20",
+        "kind": "word",
+        "title": "borrow",
+        "meaning": "брать взаймы, во временное пользование"
+      },
+      {
+        "key": "v23.21",
+        "kind": "word",
+        "title": "lend",
+        "meaning": "давать взаймы"
+      },
+      {
+        "key": "v23.22",
+        "kind": "word",
+        "title": "work overtime",
+        "meaning": "работать сверхурочно"
+      },
+      {
+        "key": "v23.23",
+        "kind": "word",
+        "title": "take a day off",
+        "meaning": "взять выходной"
+      },
+      {
+        "key": "v23.24",
+        "kind": "word",
+        "title": "pay back the money",
+        "meaning": "вернуть деньги, отдать долг"
+      },
+      {
+        "key": "g07",
+        "kind": "grammar",
+        "title": "For и since — как долго и с какого момента",
+        "meaning": "For обозначает длительность, since — точку начала. С Present Perfect они часто описывают ситуацию, которая началась в прошлом и всё ещё продолжается.",
+        "example": "Yes. Pay back the money, take a break, start again. I have kept this sheet since 2006."
+      },
+      {
+        "key": "g07-qaa04bd7e",
+        "kind": "grammar",
+        "title": "For и since — как долго и с какого момента",
+        "meaning": "For обозначает длительность, since — точку начала. С Present Perfect они часто описывают ситуацию, которая началась в прошлом и всё ещё продолжается.",
+        "example": "Yes. Pay back the money, take a break, start again. I have kept this sheet since 2006."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e32d.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e32d.a",
+      "story.route-f"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v23.13",
+        "prompt": "Yes. Pay back the money, take a ____, start again. I have kept this sheet since 2006.",
+        "answer": "break",
+        "wrong": [
+          "salary",
+          "earn"
+        ],
+        "feedback": "Восстановите выражение «перерыв в работе» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v23.14",
+        "prompt": "A little. The ____ was low. Pay came late, and the cash machine was a long walk away.",
+        "answer": "salary",
+        "wrong": [
+          "break",
+          "earn"
+        ],
+        "feedback": "Восстановите выражение «зарплата, обычно регулярный оклад» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v23.15",
+        "prompt": "Did he ____ more for the night shift?",
+        "answer": "earn",
+        "wrong": [
+          "break",
+          "salary"
+        ],
+        "feedback": "Восстановите выражение «зарабатывать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v23.16",
+        "prompt": "A little. The salary was low. ____ came late, and the cash machine was a long walk away.",
+        "answer": "Pay",
+        "wrong": [
+          "break",
+          "salary"
+        ],
+        "feedback": "Восстановите выражение «оплата труда» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v23.17",
+        "prompt": "Was that little house your dad’s ____ number?",
+        "answer": "bank account",
+        "wrong": [
+          "break",
+          "salary"
+        ],
+        "feedback": "Восстановите выражение «банковский счёт» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v23.18",
+        "prompt": "A little. The salary was low. Pay came late, and the ____ was a long walk away.",
+        "answer": "cash machine",
+        "wrong": [
+          "break",
+          "salary"
+        ],
+        "feedback": "Восстановите выражение «банкомат» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v23.19",
+        "prompt": "Is this ____ for fuel?",
+        "answer": "transfer",
+        "wrong": [
+          "break",
+          "salary"
+        ],
+        "feedback": "Восстановите выражение «перевод денег; переводить» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v23.20",
+        "prompt": "Not often. He would ____ money from family before he asked the boss.",
+        "answer": "borrow",
+        "wrong": [
+          "break",
+          "salary"
+        ],
+        "feedback": "Восстановите выражение «брать взаймы, во временное пользование» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v23.21",
+        "prompt": "And ____ it back when someone else needed it?",
+        "answer": "lend",
+        "wrong": [
+          "break",
+          "salary"
+        ],
+        "feedback": "Восстановите выражение «давать взаймы» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v23.22",
+        "prompt": "No. It meant ____. Then I knew not to wait for dinner.",
+        "answer": "work overtime",
+        "wrong": [
+          "break",
+          "salary"
+        ],
+        "feedback": "Восстановите выражение «работать сверхурочно» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v23.23",
+        "prompt": "Could he ____ after it?",
+        "answer": "take a day off",
+        "wrong": [
+          "break",
+          "salary"
+        ],
+        "feedback": "Восстановите выражение «взять выходной» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v23.24",
+        "prompt": "Yes. ____, take a break, start again. I have kept this sheet since 2006.",
+        "answer": "Pay back the money",
+        "wrong": [
+          "break",
+          "salary"
+        ],
+        "feedback": "Восстановите выражение «вернуть деньги, отдать долг» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g07-qaa04bd7e",
+        "prompt": "I have kept this sheet ____ 2006.",
+        "answer": "since",
+        "wrong": [
+          "for",
+          "during for"
+        ],
+        "feedback": "Since указывает начальную точку: since 2006. For — длительность: for twenty years. Present Perfect связывает хранение в прошлом с настоящим.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r32-rain",
+    "contact": "owen",
+    "contactRole": "Депо",
+    "phoneContext": "Оуэн передаёт слова отца, а не выдаёт себя за очевидца возвращения автобуса.",
+    "openings": [
+      "Dad told me about the clean steps. I did not see the bus come back myself.",
+      "Dad told me about the clean steps. I did not see the bus come back myself."
+    ],
+    "reply": "Please do. The difference matters.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 32 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g07",
+        "title": "For и since — как долго и с какого момента",
+        "overview": "For обозначает длительность, since — точку начала. С Present Perfect они часто описывают ситуацию, которая началась в прошлом и всё ещё продолжается.",
+        "sections": [
+          {
+            "title": "Период или начальная точка",
+            "paragraphs": [
+              "Задай два разных вопроса: How long? — Как долго? Since when? — С какого времени? Число лет отвечает на первый, конкретный год — на второй."
+            ],
+            "table": {
+              "headers": [
+                "For + длительность",
+                "Since + начало"
+              ],
+              "rows": [
+                [
+                  "for twenty years — двадцать лет",
+                  "since 2006 — с 2006 года"
+                ],
+                [
+                  "for two hours — два часа",
+                  "since six o’clock — с шести часов"
+                ],
+                [
+                  "for a week — неделю",
+                  "since Monday — с понедельника"
+                ],
+                [
+                  "for a long time — долго",
+                  "since I was a child — с детства"
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Связь с настоящим",
+            "paragraphs": [
+              "Для продолжающейся ситуации используй have/has + V3: I’ve lived here for five years. По-русски это обычно настоящее время: «живу», а не «прожил и уехал».",
+              "Since может вводить предложение о начальном событии. Внутри него часто стоит Past Simple: since I moved here. Главная часть при этом остаётся в Present Perfect."
+            ],
+            "examples": [
+              {
+                "en": "Owen has kept the sheet for twenty years.",
+                "ru": "Оуэн хранит лист двадцать лет."
+              },
+              {
+                "en": "Ada has had this book since 2006.",
+                "ru": "Эта книга у Ады с 2006 года."
+              },
+              {
+                "en": "I have known her since I moved here.",
+                "ru": "Я знаю её с тех пор, как переехал сюда."
+              }
+            ]
+          },
+          {
+            "title": "Границы правила",
+            "paragraphs": [
+              "For используется и в других временах. I lived there for five years описывает законченный период жизни, а I have lived here for five years — период до настоящего. Один предлог не определяет время.",
+              "During + существительное означает «во время» события: during the lesson. Это не замена for two hours. Since в этом блоке означает «с», хотя в других контекстах оно может также означать причину."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "I have had it since twenty years.",
+            "right": "I have had it for twenty years.",
+            "explanation": "Twenty years — длительность, а не дата начала."
+          },
+          {
+            "wrong": "She has lived here for 2006.",
+            "right": "She has lived here since 2006.",
+            "explanation": "Год задаёт начальную точку."
+          },
+          {
+            "wrong": "I know him since Monday.",
+            "right": "I have known him since Monday.",
+            "explanation": "В этой ситуации знакомство началось раньше и продолжается до настоящего."
+          }
+        ],
+        "recap": [
+          "После пропуска длительность или начало?",
+          "Ситуация ещё продолжается? Проверь Present Perfect.",
+          "Не перепутай for с during: длительность и событие — разные значения."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-030-phone",
+      "version": "1.0.0",
+      "goal": "Оуэн передаёт слова отца, а не выдаёт себя за очевидца возвращения автобуса.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I can write that it is what he told you.",
+              "translation": "Могу записать, что это его рассказ тебе.",
+              "response": [
+                {
+                  "text": "Please do. The difference matters.",
+                  "translation": "Пожалуйста. Разница важна."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "Dad told me about the clean steps. I did not see the bus come back myself.",
+        "translation": "О чистых ступеньках рассказал папа. Сам я возвращения автобуса не видел."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "О чистых ступеньках рассказал папа. Сам я возвращения автобуса не видел.",
+        "О чистых ступеньках рассказал папа. Сам я возвращения автобуса не видел."
+      ],
+      "replies": [
+        {
+          "text": "I can write that it is what he told you.",
+          "translation": "Могу записать, что это его рассказ тебе."
+        }
+      ],
+      "patterns": [
+        "I can write that it is what he told you.",
+        "Was that little house your dad’s bank account number?",
+        "No. It meant work overtime. Then I knew not to wait for dinner.",
+        "Did he earn more for the night shift?",
+        "A little. The salary was low. Pay came late, and the cash machine was a long walk away.",
+        "Could he take a day off after it?",
+        "Not often. He would borrow money from family before he asked the boss.",
+        "And lend it back when someone else needed it?",
+        "Yes. Pay back the money, take a break, start again. I have kept this sheet since 2006.",
+        "Is this transfer for fuel?",
+        "Yes. Dad washed the buses. He saw one come back with clean steps that night.",
+        "After all that mud. I can see why you remember his face."
+      ]
+    }
+  }
+}

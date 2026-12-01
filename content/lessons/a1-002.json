@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-002",
+    "version": "1.0.0",
+    "title": "Ладонь над стойкой",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 2"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "person-fbd92604",
+      "name": "Первая сотрудница",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    },
+    {
+      "id": "person-57940b75",
+      "name": "Соседняя сотрудница",
+      "knownFacts": []
+    },
+    {
+      "id": "person-b1f70156",
+      "name": "Сотрудница",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-23980fdd08493fd4dff7bb1d",
+      "path": "assets/voices/en-a1/23980fdd08493fd4dff7bb1d.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "airport",
+      "path": "assets/new-courses/airport.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-7318e7c9045da7dd1784705a",
+      "path": "assets/voices/en-a1/7318e7c9045da7dd1784705a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-01dc4e024278537f66e64872",
+      "path": "assets/voices/en-a1/01dc4e024278537f66e64872.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g01",
+      "description": "Подлежащее и сообщение"
+    },
+    {
+      "id": "a1.v01.05",
+      "description": "good night"
+    },
+    {
+      "id": "a1.v01.06",
+      "description": "goodbye"
+    },
+    {
+      "id": "a1.v01.07",
+      "description": "bye"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Илья кладёт адрес на край стойки. Сотрудница показывает соседнее окно, где помогут с дальнейшей дорогой, и прощается. Он уже разворачивается, но замечает её поднятую ладонь. Теперь нужно закончить первый разговор, а не поздороваться ещё раз.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "previous-known",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Сопоставьте Hello и Goodbye на слух. Не читайте по отдельным буквам; выберите приветствие, затем прощание."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hello.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-23980fdd08493fd4dff7bb1d"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Hello.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-57940b75",
+      "voiceId": "voice-23980fdd08493fd4dff7bb1d"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Goodbye.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Goodbye",
+          "note": "a1.v01.06"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-7318e7c9045da7dd1784705a"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Goodbye.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Goodbye",
+          "note": "a1.v01.06"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-7318e7c9045da7dd1784705a",
+      "caption": "Сопоставьте Hello и Goodbye на слух. Не читайте по отдельным буквам; выберите приветствие, затем прощание."
+    },
+    {
+      "id": "previous-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья начинает с короткого приветствия; сотрудница поворачивается к нему.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-0",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья отвечает по времени суток; сотрудница освобождает край стойки.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-1",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-choice-0",
+          "label": "Продолжить",
+          "target": "previous-0",
+          "condition": {
+            "flag": "a1.decision.1",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-choice-1",
+          "label": "Продолжить",
+          "target": "previous-1",
+          "condition": {
+            "flag": "a1.decision.1",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-known-0",
+          "label": "Продолжить",
+          "target": "previous-choice",
+          "condition": {
+            "flag": "known.a1.decision.1",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-known-1",
+          "label": "Продолжить",
+          "target": "line-1",
+          "condition": {
+            "flag": "known.a1.decision.1",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "Выберите прощание.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Hello.",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "Goodbye.",
+          "target": "words",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Подлежащее и сообщение»",
+      "objectiveIds": [
+        "a1.g01"
+      ],
+      "exercise": {
+        "skill": "a1.g01",
+        "correct": "answer-1",
+        "feedback": "Приветствие и прощание могут быть целой репликой без отдельного подлежащего.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "good night\ngoodbye\nbye",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "good night",
+          "note": "a1.v01.05"
+        },
+        {
+          "text": "goodbye",
+          "note": "a1.v01.06"
+        },
+        {
+          "text": "bye",
+          "note": "a1.v01.07"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "good night",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "bye",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "please",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: спокойной ночи",
+      "objectiveIds": [
+        "a1.v01.05"
+      ],
+      "exercise": {
+        "skill": "a1.v01.05",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 3
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "please",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "thank you",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "goodbye",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: до свидания",
+      "objectiveIds": [
+        "a1.v01.06"
+      ],
+      "exercise": {
+        "skill": "a1.v01.06",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 3
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "thanks a lot",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "bye",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "thank you",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: пока",
+      "objectiveIds": [
+        "a1.v01.07"
+      ],
+      "exercise": {
+        "skill": "a1.v01.07",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 3
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Попрощайтесь с первой сотрудницей и поздоровайтесь со следующей. Good night здесь не подходит: вы не желаете спокойной ночи.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Goodbye. Hello.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Goodbye.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Goodbye",
+          "note": "a1.v01.06"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-fbd92604",
+      "voiceId": "voice-7318e7c9045da7dd1784705a"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bye.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Bye",
+          "note": "a1.v01.07"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-fbd92604",
+      "voiceId": "voice-01dc4e024278537f66e64872"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "Goodbye.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.2": true
+          },
+          "journalEntry": "Первый разговор завершается у стойки; Илья переходит к соседнему окну."
+        },
+        {
+          "id": "choose-b",
+          "label": "Bye.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.2": false
+          },
+          "journalEntry": "Сотрудница отвечает коротко и машет рукой; Илья переходит к соседнему окну."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-fbd92604"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "У соседнего окна адрес оказывается рядом с двумя маршрутными листками.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g01",
+        "kind": "grammar",
+        "title": "Подлежащее и сообщение",
+        "meaning": "Приветствие и прощание могут быть целой репликой без отдельного подлежащего. Услышьте образец и повторите его; построение полного сообщения начнётся в уроке 5.",
+        "example": "Goodbye. Hello."
+      },
+      {
+        "key": "a1.v01.05",
+        "kind": "word",
+        "title": "good night",
+        "meaning": "спокойной ночи"
+      },
+      {
+        "key": "a1.v01.06",
+        "kind": "word",
+        "title": "goodbye",
+        "meaning": "до свидания"
+      },
+      {
+        "key": "a1.v01.07",
+        "kind": "word",
+        "title": "bye",
+        "meaning": "пока"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.2",
+    "carryFlags": [
+      "a1.decision.1"
+    ],
+    "contact": "person-fbd92604",
+    "contactRole": "Личный разговор",
+    "phoneContext": "Илья отвечает по известным фактам. Первая сотрудница. Личный разговор на прощание, до перехода к соседнему окну. Учебная цель: Попрощайтесь с первой сотрудницей и поздоровайтесь со следующей. Good night здесь не подходит: вы не желаете спокойной ночи.",
+    "reply": "Thank you.",
+    "openings": [
+      "Goodbye.",
+      "Bye."
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Та же стойка",
+      "time": "Июнь 2006 · день приезда",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

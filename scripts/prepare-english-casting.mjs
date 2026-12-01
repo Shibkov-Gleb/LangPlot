@@ -1,0 +1,9 @@
+import fs from'node:fs';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const cast={marta:['callirrhoe','Marta Hale, a practical and kind postal worker. Clear, unhurried, warm without talking down to the listener.'],ben:['algenib','Ben Dale, a thoughtful hands-on craftsman. Low grounded voice with patient dry humor.'],luis:['umbriel','Luis Park, a calm father and neighbor. Relaxed low conversational voice, attentive and practical.'],dot:['autonoe','Dot Kerr, age 19 in 2006. Lively, friendly, clear theatrical rhythm, never spooky in the prequel.'],ed:['sadaltager','Ed, an older practical man with dry humor. Measured steady male voice.'],tom:['rasalgethi','Tom, an adult man, quietly thoughtful and vulnerable without exaggerated frailty.'],rose:['laomedeia','Rose Keene, an experienced adult woman. Calm and precise; gentle practical questions.'],silas:['alnilam','Silas, an older man, deliberate and grounded. Speak as a specific person, without any stereotyped ethnic accent.'],vera:['zephyr','Vera, an adult woman. Clear and quietly expressive, with genuine fatigue in difficult scenes.']};
+for(const level of['a1','a2','b1']){
+ const file='content/courses/en-'+level+'-v2-voices.json',p=read(file),pace=level==='a1'?'85 to 100':level==='a2'?'100 to 115':'120 to 135';
+ for(const profile of Object.values(p.voices))profile.direction=profile.direction.replace(/\d+[–-]\d+ words per minute/,pace+' words per minute');
+ for(const[id,[voice,persona]]of Object.entries(cast))if(p.voices[id])p.voices[id]={voice,language:'en-US',direction:persona+(id==='marta'?' She is '+(level==='a1'?41:61)+' years old.':'')+' Natural General American English, en-US. Connected conversational pace about '+pace+' words per minute. Perform exactly the supplied line, no added words, music, or effects.'};
+ fs.writeFileSync(file,JSON.stringify(p,null,2)+'\n');
+}

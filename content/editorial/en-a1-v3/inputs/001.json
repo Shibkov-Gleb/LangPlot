@@ -1,0 +1,290 @@
+{
+  "level": "A1",
+  "lesson": 1,
+  "purpose": "Илья впервые обращается к сотруднице справочного окна: здоровается, извиняется за беспокойство, благодарит и прощается, учась различать вежливые формулы.",
+  "lexicalTheme": "Приветствие и вежливые фразы при встрече",
+  "player": {
+    "id": "ilya",
+    "name": "Ilya",
+    "year": 2006,
+    "age": 32
+  },
+  "contact": {
+    "id": "clerk",
+    "name": "Сотрудница"
+  },
+  "actors": [
+    {
+      "id": "clerk",
+      "name": "Сотрудница"
+    },
+    {
+      "id": "ilya",
+      "name": "Илья"
+    },
+    {
+      "id": "clerk-two",
+      "name": "Соседняя сотрудница"
+    }
+  ],
+  "characterLimits": [
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "description": "Приехал работать и постепенно учится обходиться без переводчика."
+    }
+  ],
+  "vocabulary": [
+    {
+      "key": "a1.v01.01",
+      "word": "hello",
+      "meaning": "здравствуйте; привет",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v01.03",
+      "word": "good afternoon",
+      "meaning": "добрый день",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v01.06",
+      "word": "goodbye",
+      "meaning": "до свидания",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v01.08",
+      "word": "please",
+      "meaning": "пожалуйста (просьба)",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v01.09",
+      "word": "thank you",
+      "meaning": "спасибо",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v01.11",
+      "word": "you're welcome",
+      "meaning": "пожалуйста (ответ на благодарность)",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v01.12",
+      "word": "sorry",
+      "meaning": "извините; простите",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v01.13",
+      "word": "excuse me",
+      "meaning": "извините (обращение)",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v01.14",
+      "word": "yes",
+      "meaning": "да",
+      "status": "NEW"
+    },
+    {
+      "key": "a1.v01.15",
+      "word": "no",
+      "meaning": "нет",
+      "status": "NEW"
+    }
+  ],
+  "grammar": [
+    {
+      "key": "a1.g01",
+      "kind": "grammar",
+      "title": "Подлежащее и сообщение",
+      "meaning": "Приветствие и прощание могут быть целой репликой без отдельного подлежащего. Услышьте образец и повторите его; построение полного сообщения начнётся в уроке 5.",
+      "example": "Goodbye. Hello."
+    }
+  ],
+  "sources": [
+    {
+      "source": "1",
+      "title": "Первое слово",
+      "segments": [
+        {
+          "id": "main",
+          "stage": "Илья останавливается у выхода из зала прилёта. В кармане адрес мастерской в Олдер-Свитче; английских слов он знает совсем мало. На скамье прислонена табличка SOMOV, но рядом никто не ждёт. Сотрудница справочного окна замечает, как он переводит взгляд с таблички на выход.",
+          "lines": [
+            {
+              "id": "line-1",
+              "speaker": "clerk",
+              "text": "Hello.",
+              "translation": "Здравствуйте."
+            },
+            {
+              "id": "line-2",
+              "speaker": "ilya",
+              "text": "Hello.",
+              "translation": "Здравствуйте."
+            },
+            {
+              "id": "line-3",
+              "speaker": "clerk",
+              "text": "Good afternoon.",
+              "translation": "Добрый день."
+            },
+            {
+              "id": "line-4",
+              "speaker": "ilya",
+              "text": "Good afternoon.",
+              "translation": "Добрый день."
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "clerk",
+          "name": "Сотрудница"
+        },
+        {
+          "id": "ilya",
+          "name": "Илья"
+        }
+      ],
+      "choices": [
+        {
+          "id": "decision",
+          "text": "Как поступит Илья?",
+          "answers": [
+            {
+              "text": "Hello.",
+              "flags": {
+                "a1.decision.1": true
+              },
+              "target": "response-0"
+            },
+            {
+              "text": "Good afternoon.",
+              "flags": {
+                "a1.decision.1": false
+              },
+              "target": "response-1"
+            }
+          ]
+        }
+      ],
+      "grammar": [
+        {
+          "key": "a1.g01",
+          "kind": "grammar",
+          "title": "Подлежащее и сообщение",
+          "meaning": "Приветствие и прощание могут быть целой репликой без отдельного подлежащего. Услышьте образец и повторите его; построение полного сообщения начнётся в уроке 5.",
+          "example": "Hello."
+        }
+      ],
+      "originalTasks": [
+        {
+          "key": "a1.g01",
+          "prompt": "Выберите приветствие.",
+          "answer": "Hello."
+        }
+      ],
+      "contact": "clerk",
+      "contactRole": "Личный разговор"
+    },
+    {
+      "source": "2",
+      "title": "Ладонь над стойкой",
+      "segments": [
+        {
+          "id": "main",
+          "stage": "Илья кладёт адрес на край стойки. Сотрудница показывает соседнее окно, где помогут с дальнейшей дорогой, и прощается. Он уже разворачивается, но замечает её поднятую ладонь. Теперь нужно закончить первый разговор, а не поздороваться ещё раз.",
+          "lines": [
+            {
+              "id": "line-1",
+              "speaker": "clerk",
+              "text": "Goodbye.",
+              "translation": "До свидания."
+            },
+            {
+              "id": "line-2",
+              "speaker": "ilya",
+              "text": "Goodbye.",
+              "translation": "До свидания."
+            },
+            {
+              "id": "line-3",
+              "speaker": "clerk-two",
+              "text": "Hello.",
+              "translation": "Здравствуйте."
+            },
+            {
+              "id": "line-4",
+              "speaker": "ilya",
+              "text": "Hello.",
+              "translation": "Здравствуйте."
+            }
+          ]
+        }
+      ],
+      "actors": [
+        {
+          "id": "clerk",
+          "name": "Первая сотрудница"
+        },
+        {
+          "id": "ilya",
+          "name": "Илья"
+        },
+        {
+          "id": "clerk-two",
+          "name": "Соседняя сотрудница"
+        },
+        {
+          "id": "clerk",
+          "name": "Сотрудница"
+        }
+      ],
+      "choices": [
+        {
+          "id": "decision",
+          "text": "Как поступит Илья?",
+          "answers": [
+            {
+              "text": "Goodbye.",
+              "flags": {
+                "a1.decision.2": true
+              },
+              "target": "response-0"
+            },
+            {
+              "text": "Bye.",
+              "flags": {
+                "a1.decision.2": false
+              },
+              "target": "response-1"
+            }
+          ]
+        }
+      ],
+      "grammar": [
+        {
+          "key": "a1.g01",
+          "kind": "grammar",
+          "title": "Подлежащее и сообщение",
+          "meaning": "Приветствие и прощание могут быть целой репликой без отдельного подлежащего. Услышьте образец и повторите его; построение полного сообщения начнётся в уроке 5.",
+          "example": "Goodbye. Hello."
+        }
+      ],
+      "originalTasks": [
+        {
+          "key": "a1.g01",
+          "prompt": "Выберите прощание.",
+          "answer": "Goodbye."
+        }
+      ],
+      "contact": "clerk",
+      "contactRole": "Личный разговор"
+    }
+  ]
+}

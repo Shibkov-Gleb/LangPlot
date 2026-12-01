@@ -1,0 +1,10 @@
+import{read,write}from'./english-intensive-data.mjs';
+const female=/Сотрудница|Служащая|Хозяйка|Гостья|Знакомая|Соседка|Жительница|Приезжая|Дежурная|Журналистка|^Эл?лен$|^Элен$|^Рэйчел$/i;
+const changed=[];
+for(const level of['a1','a2','b1']){const file='content/courses/en-'+level+'-v3-voices.json',p=read(file),actors=read('content/editorial/en-'+level+'-v3/actors.json'),pace=({a1:'85 to 100',a2:'100 to 115',b1:'120 to 135'})[level];
+ for(const a of actors){const v=p.voices[a.id];if(!v)continue;if(female.test(a.name)&&v.direction.startsWith('Adult man')){const voice=/^Эл?лен$|^Элен$/.test(a.name)?'pulcherrima':a.name==='Рэйчел'?'achernar':'despina';p.voices[a.id]={...v,voice,direction:`Adult woman, clear, thoughtful and naturally expressive. Natural General American English, en-US. Connected conversational pace about ${pace} words per minute. Speak exactly the supplied text, without added words, narration, music or effects.`};changed.push({level,id:a.id,name:a.name,from:v.voice,to:voice});}}
+ if(level==='a1'){p.voices.lev={...p.voices.lev,direction:'Lev Somov, a three-year-old boy in 2006, speaking a short familiar phrase. Age-appropriate light youthful register, clear and unforced, without caricature. Natural General American target pronunciation, en-US. Speak exactly the supplied line, no added words, music or effects.'};const boy=p.voices['person-665c746f'];if(boy)p.voices['person-665c746f']={...boy,voice:'puck',direction:'A school-age boy, clear youthful conversational voice, curious but serious. Natural General American English, en-US. Connected pace about 85 to 100 words per minute. Speak exactly the supplied line, no added words, music or effects.'};}
+ if(level==='b1'&&p.voices['person-2bd703b1'])p.voices['person-2bd703b1']={...p.voices.anna,direction:p.voices.anna.direction+' This is the recognizable voice of Anna heard from Ilya. Keep Anna’s vocal identity; do not add a horror effect or narration.'};
+ write(file,p);
+}
+write('.local/english-intensive-2026/casting-corrections.json',changed);console.log('Corrected English female voice profiles:',changed.length);

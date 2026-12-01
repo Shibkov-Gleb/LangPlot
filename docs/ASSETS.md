@@ -99,3 +99,41 @@ Single character sprite for a grounded detective visual novel, realistic painter
 Все 103 реплики Джо Парк заново сгенерированы женским голосом Erinome. Исправлено ошибочное мужское описание в TTS-профиле: Джо — тридцатилетняя хозяйка семейного кафе. Голос имеет `gender: female` в каталоге Gemini; режиссёрская инструкция закрепляет женскую подачу и понятный для A2 темп. Обновлены MP3 и ссылки манифеста с новыми именами файлов, поэтому прежние записи не подхватываются из браузерного кэша. Озвучка других персонажей и тексты уроков не менялись.
 
 Проверены декодирование всех 103 новых MP3, соответствие реплик исходным сценам и неизменность остальных 1 039 записей манифеста. Прежние мужские файлы Джо удалены. В Edge проверены воспроизведение нового файла в уроке «Варежка на блюдце» и ответ HTTP 206 при частичной загрузке.
+
+## English A1 и English B1
+
+- `assets/new-courses/airport.webp` — зал прилёта небольшого горного аэропорта, июнь 2006 года. Иллюстрация ImageGen: пустая стойка, скамья с карточкой, сумка, тёплый свет из-за матового стекла и силуэты гор.
+- `assets/new-courses/courtyard.webp` — мокрый двор за кафе Джо и дверь соседнего склада, ноябрь 2026 года. Иллюстрация ImageGen: птичий домик на стойке, нетронутая еда, облачное небо, приглушённые сине-зелёные и янтарные тона.
+- `assets/voices/en-a1/` и `assets/voices/en-b1/` — локальный синтез английских реплик голосом Microsoft Zira Desktop, с разным темпом для двух уровней. Файлы сжаты в MP3 через FFmpeg. Одинаковый текст внутри уровня использует один клип.
+
+# Немецкая трилогия
+
+Четыре оригинальных фона созданы встроенным ImageGen для «Права на завтра» и сохранены в `apps/web/public/assets/german/`: `lindenfeld.webp`, `school.webp`, `laboratory.webp`, `transition.webp`. Исходные PNG оставлены в каталоге generated_images Codex; рабочие WebP имеют ширину 1600 пикселей. Существующий аэропорт используется в прибытии A1.
+
+Промпты генерации:
+
+- **Lindenfeld:** A cinematic visual novel background, wide landscape 16:9. Lindenfeld, a fictional small German university town in 2027. Rainy blue evening, cobbled street, modest Jugendstil apartments, tram rails, warm bakery window, a lone folded umbrella beside a noticeboard. Quiet grounded everyday life with a barely perceptible uncanny pause. Painterly realistic game concept art, subtle grain, deep teal shadows and amber lamps. No people in foreground, no text, no lettering, no logos. Space in lower third for a dialogue UI.
+- **School:** Wide cinematic 16:9 visual novel background. Small adult language school classroom in a German town, 2027. Empty mismatched desks, pencils, soft green chairs, rain on courtyard windows, warm desk lamp, noticeboard with blurred anonymous papers, a repaired umbrella beside the door. Grounded intimate suspense without horror, realistic painterly game concept art. Muted teal and amber colors, subtle grain. No readable text, no symbols, no people. Lower third uncluttered for dialogue UI.
+- **Laboratory:** Wide cinematic 16:9 visual novel background. Independent university engineering laboratory in Lindenfeld Germany in 2038. Practical workbenches, handwritten notebooks without readable lettering, cables, a restrained experimental circular receiver assembly, no fantasy neon. Warm task light against blue rainy window; one small analogue clock is out of step with a second clock. Mystery through ordinary details, grounded science fiction thriller, painterly realistic premium game concept art, teal and amber palette. No people, no readable text, no logos. Lower third open for dialogue UI.
+- **Transition:** Wide cinematic 16:9 visual novel background. A grounded science fiction thriller set in 2042 in a converted German industrial building. A passenger transition doorway, brushed steel and ceramic insulators, numbered indicator lights without legible text, cables, safe exit walkway. Through the rectangular opening a courtyard with impossible winter snow contrasts with warm summer evening outside it. Atmospheric and restrained, human scale, painterly realistic game concept art, teal shadow and muted amber light, subtle grain. No characters, no lettering, no logos. Open lower third for dialogue UI.
+
+Немецкие реплики используют локальную Piper/Thorsten озвучку CC0 в `assets/voices/de-a1`, `de-a2`, `de-b1`; см. [описание курсов](GERMAN_COURSES.md). Эти ресурсы доступны независимо от внешних TTS-сервисов.
+
+## Испанская трилогия
+
+Четыре оригинальные иллюстрации созданы встроенным ImageGen и сохранены как WebP шириной 1600 пикселей в `apps/web/public/assets/spanish/`:
+
+- `cargo.webp` — ночной порт и запечатанный золотой груз; обложка Spanish A1 и испанского языка в каталоге.
+- `seville.webp` — андалусский внутренний двор для глав A1.
+- `reflections.webp` — реставрационная мастерская с зеркалами во Веракрусе; обложка A2.
+- `treasury.webp` — древняя горная казна с современным безопасным проходом; обложка B1.
+
+Точные промпты и исходные имена ImageGen сохранены в [spanish-art-prompts.json](spanish-art-prompts.json). Иллюстрации используются локально без внешних загрузок. Немецкая обложка в выборе языков теперь использует существующий фон курса `assets/german/transition.webp`.
+
+В `assets/voices/es-a1`, `es-a2`, `es-b1` находятся 1 586, 1 993 и 2 425 локальных MP3 соответственно: персонажи, записи, словарные карточки и грамматические модели. Формат — один канал, 24 кГц, 64 кбит/с, нормализованная громкость. Синтез Piper/DaveFX, голос CC0; см. [описание курсов](SPANISH_COURSES.md).
+
+## Gemini TTS: немецкий и испанский
+
+Основная озвучка шести курсов использует Gemini 3.8 Flash TTS и отдельные немецкие и испанские голоса персонажей. Новые записи находятся в `assets/voices/de-a1-gemini`, `de-a2-gemini`, `de-b1-gemini`, `es-a1-gemini`, `es-a2-gemini`, `es-b1-gemini`; в каждом каталоге есть манифест с точным текстом, говорящим, голосом и моделью. Подробности генерации, покрытие и проверка описаны в [GEMINI_VOICEOVER.md](GEMINI_VOICEOVER.md).
+
+Прежние каталоги Piper сохранены для исходных игровых пакетов. API отдаёт новую проверенную запись по тексту и персонажу, поэтому сохранённое прохождение получает озвучку без изменения сценария и прогресса. При воспроизведении используются только локальные MP3.

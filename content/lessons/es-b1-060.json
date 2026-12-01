@@ -1,0 +1,982 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.b1.es-b1-060",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "B1",
+    "title": "Повторение: «Кто написал имя»",
+    "status": "draft",
+    "description": "Последняя казна · урок 60"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "paloma",
+      "name": "Палома",
+      "knownFacts": []
+    },
+    {
+      "id": "denis",
+      "name": "Денис",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "treasury",
+      "path": "assets/spanish/treasury.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-9faaa4c8d9cd3544e1246960",
+      "path": "assets/voices/es-b1/9faaa4c8d9cd3544e1246960.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-144961e29fff3ce78a20656e",
+      "path": "assets/voices/es-b1/144961e29fff3ce78a20656e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-feacdb2741dd80358364af6b",
+      "path": "assets/voices/es-b1/feacdb2741dd80358364af6b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-08e1a5f0e6499d38aefd144b",
+      "path": "assets/voices/es-b1/08e1a5f0e6499d38aefd144b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c5426d20549c3fb3096d21b2",
+      "path": "assets/voices/es-b1/c5426d20549c3fb3096d21b2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-bb2e93341ba86a0b71484e66",
+      "path": "assets/voices/es-b1/bb2e93341ba86a0b71484e66.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a2e54e036e7954393f6d48c6",
+      "path": "assets/voices/es-b1/a2e54e036e7954393f6d48c6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-01de02d81e07bd2ff71d51b3",
+      "path": "assets/voices/es-b1/01de02d81e07bd2ff71d51b3.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-55393cb386de7d063a12bc4e",
+      "path": "assets/voices/es-b1/55393cb386de7d063a12bc4e.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-139306f9bf388864614a78c0",
+      "path": "assets/voices/es-b1/139306f9bf388864614a78c0.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-4e658d95294687e398020093",
+      "path": "assets/voices/es-b1/4e658d95294687e398020093.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.b1.g22",
+      "description": "Que относится к людям и вещам. После предлога для людей возможно quien/quienes; el que/la que/los que/las que согласуется с заменяемым словом: la persona con la que hablé. Предлог определяется зависимым глаголом. На этом шаге описываем известные предметы и людей."
+    },
+    {
+      "id": "es.b1.v15.11",
+      "description": "обмен"
+    },
+    {
+      "id": "es.b1.v15.12",
+      "description": "документ о покупке"
+    },
+    {
+      "id": "es.b1.v15.13",
+      "description": "срок возврата"
+    },
+    {
+      "id": "es.b1.v15.14",
+      "description": "обслуживание после продажи"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Телефон лежит экраном вниз. Сначала звучат знакомые голоса, затем открывается текст. Никита отмечает не всё подряд, а детали, от которых зависит смысл сообщения. Материалы этой сверки: «Кто написал имя» и «Человек с которым договорились». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-59",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-59",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-59",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-59",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero hablar con la persona indicada.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero dejar una copia del mensaje.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ella es la coordinadora, no el coordinador.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "paloma",
+      "voiceId": "voice-9faaa4c8d9cd3544e1246960"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "El nombre también importa.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "paloma",
+      "voiceId": "voice-144961e29fff3ce78a20656e"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Es la persona con la que hablamos ayer.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "denis",
+      "voiceId": "voice-feacdb2741dd80358364af6b"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gracias.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-08e1a5f0e6499d38aefd144b"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Coordinador / Coordinadora / Mensaje de confirmación",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-c5426d20549c3fb3096d21b2",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el cambio",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "el cambio",
+          "note": "es.b1.v15.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-bb2e93341ba86a0b71484e66",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «обмен»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-correct",
+          "label": "el cambio",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "la relación calidad-precio",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "la marca",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v15.11"
+      ],
+      "exercise": {
+        "skill": "es.b1.v15.11",
+        "correct": "word-task-0-correct",
+        "feedback": "el cambio — обмен. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el justificante de compra",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "el justificante de compra",
+          "note": "es.b1.v15.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-a2e54e036e7954393f6d48c6",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «документ о покупке»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-correct",
+          "label": "el justificante de compra",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "la relación calidad-precio",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "la marca",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v15.12"
+      ],
+      "exercise": {
+        "skill": "es.b1.v15.12",
+        "correct": "word-task-1-correct",
+        "feedback": "el justificante de compra — документ о покупке. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el plazo de devolución",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "el plazo de devolución",
+          "note": "es.b1.v15.13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-01de02d81e07bd2ff71d51b3",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «срок возврата»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-correct",
+          "label": "el plazo de devolución",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "la relación calidad-precio",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "la marca",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v15.13"
+      ],
+      "exercise": {
+        "skill": "es.b1.v15.13",
+        "correct": "word-task-2-correct",
+        "feedback": "el plazo de devolución — срок возврата. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el servicio posventa",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "el servicio posventa",
+          "note": "es.b1.v15.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-55393cb386de7d063a12bc4e",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «обслуживание после продажи»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-correct",
+          "label": "el servicio posventa",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "la relación calidad-precio",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "la marca",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v15.14"
+      ],
+      "exercise": {
+        "skill": "es.b1.v15.14",
+        "correct": "word-task-3-correct",
+        "feedback": "el servicio posventa — обслуживание после продажи. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Человек, с которым говорил",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Человек, с которым говорил",
+          "note": "es.b1.g22"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-correct",
+          "label": "la persona con la que hablé",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "la persona que con hablé",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "la persona con el que hablé",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.b1.g22"
+      ],
+      "exercise": {
+        "skill": "es.b1.g22",
+        "correct": "grammar-correct",
+        "feedback": "la persona con la que hablé. Нужны con и согласование с persona в женском роде.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Es la persona con la que hablé.",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Es la persona con la que hablé.",
+          "note": "es.b1.g22"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-139306f9bf388864614a78c0",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Este es el plano del que te hablé.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-4e658d95294687e398020093",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Почему Никита вспоминает схему? Затем: Что связывает два разговора?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Уважение Паломы к чужим ролям контрастирует с отсутствующим именем соавтора. Затем: Конкретная переписка с ответственным сотрудником и датой.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Prefiero comprobar primero el documento.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.b1.choice-60": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "decision-1",
+          "label": "Prefiero escuchar antes de leer la transcripción.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.b1.choice-60": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.b1.g22",
+        "kind": "grammar",
+        "title": "Относительные que/quien/el que и предлоги",
+        "meaning": "Que относится к людям и вещам. После предлога для людей возможно quien/quienes; el que/la que/los que/las que согласуется с заменяемым словом: la persona con la que hablé. Предлог определяется зависимым глаголом. На этом шаге описываем известные предметы и людей.",
+        "example": "Es la persona con la que hablé."
+      },
+      {
+        "key": "es.b1.v15.11",
+        "kind": "word",
+        "title": "el cambio",
+        "meaning": "обмен"
+      },
+      {
+        "key": "es.b1.v15.12",
+        "kind": "word",
+        "title": "el justificante de compra",
+        "meaning": "документ о покупке"
+      },
+      {
+        "key": "es.b1.v15.13",
+        "kind": "word",
+        "title": "el plazo de devolución",
+        "meaning": "срок возврата"
+      },
+      {
+        "key": "es.b1.v15.14",
+        "kind": "word",
+        "title": "el servicio posventa",
+        "meaning": "обслуживание после продажи"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.b1.choice-60",
+    "openings": [
+      "¿Qué está confirmado y qué falta comprobar?",
+      "¿Qué está confirmado y qué falta comprobar?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Кто написал имя». Запись: Coordinador / Coordinadora / Mensaje de confirmación. Подтверждённый ответ: Уважение Паломы к чужим ролям контрастирует с отсутствующим именем соавтора. Затем: Конкретная переписка с ответственным сотрудником и датой.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "De acuerdo. Revisemos lo que está confirmado.",
+    "carryFlags": [
+      "es.b1.choice-1",
+      "es.b1.choice-2",
+      "es.b1.choice-3",
+      "es.b1.choice-4",
+      "es.b1.choice-5",
+      "es.b1.choice-6",
+      "es.b1.choice-7",
+      "es.b1.choice-8",
+      "es.b1.choice-9",
+      "es.b1.choice-10",
+      "es.b1.choice-11",
+      "es.b1.choice-12",
+      "es.b1.choice-13",
+      "es.b1.choice-14",
+      "es.b1.choice-15",
+      "es.b1.choice-16",
+      "es.b1.choice-17",
+      "es.b1.choice-18",
+      "es.b1.choice-19",
+      "es.b1.choice-20",
+      "es.b1.choice-21",
+      "es.b1.choice-22",
+      "es.b1.choice-23",
+      "es.b1.choice-24",
+      "es.b1.choice-25",
+      "es.b1.choice-26",
+      "es.b1.choice-27",
+      "es.b1.choice-28",
+      "es.b1.choice-29",
+      "es.b1.choice-30",
+      "es.b1.choice-31",
+      "es.b1.choice-32",
+      "es.b1.choice-33",
+      "es.b1.choice-34",
+      "es.b1.choice-35",
+      "es.b1.choice-36",
+      "es.b1.choice-37",
+      "es.b1.choice-38",
+      "es.b1.choice-39",
+      "es.b1.choice-40",
+      "es.b1.choice-41",
+      "es.b1.choice-42",
+      "es.b1.choice-43",
+      "es.b1.choice-44",
+      "es.b1.choice-45",
+      "es.b1.choice-46",
+      "es.b1.choice-47",
+      "es.b1.choice-48",
+      "es.b1.choice-49",
+      "es.b1.choice-50",
+      "es.b1.choice-51",
+      "es.b1.choice-52",
+      "es.b1.choice-53",
+      "es.b1.choice-54",
+      "es.b1.choice-55",
+      "es.b1.choice-56",
+      "es.b1.choice-57",
+      "es.b1.choice-58",
+      "es.b1.choice-59",
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Лима · горы",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 60 завершён"
+    }
+  }
+}

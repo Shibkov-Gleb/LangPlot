@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { courseCover } from '@/lib/course-presentation';
 import {
   ArrowLeft,
   ArrowRight,
@@ -124,10 +125,13 @@ export function CoursePage({ language, level }: { language: string; level: strin
       ) : (
         <>
           <header
+            style={course.lessons.length ? { backgroundImage: `url("${courseCover(course.language, course.level)}")` } : undefined}
             className={
               'course-cover ' +
-              (course.language === 'en' && course.level === 'A2'
-                ? 'course-cover-alder'
+              (['en', 'de', 'es'].includes(course.language) &&
+              ['A1', 'A2', 'B1'].includes(course.level) &&
+              course.lessons.length
+                ? 'course-cover-' + course.language + '-' + course.level.toLowerCase()
                 : 'course-planned')
             }
           >
@@ -151,7 +155,9 @@ export function CoursePage({ language, level }: { language: string; level: strin
               )}
             </div>
           </header>
-          {course.language === 'en' && course.level === 'A2' && (
+          {course.preview && <p className="course-preview" role="status">{course.preview}</p>}
+          {course.archiveAvailable && <p className="course-archive-link"><Link href={coursePathForArchive(course.language,course.level)}>Архив прежних редакций курса</Link></p>}
+          {course.lessons.length > 0 && (
             <StoryTabs
               label="Разделы курса"
               items={[
@@ -162,8 +168,11 @@ export function CoursePage({ language, level }: { language: string; level: strin
               onChange={changeTab}
             />
           )}
-          {tab === 'story' && course.language === 'en' && course.level === 'A2' ? (
-            <StoryJournal endpoint="/courses/en/A2/story" />
+          {tab === 'story' && course.lessons.length > 0 ? (
+            <StoryJournal
+              endpoint={'/courses/' + course.language + '/' + course.level + '/story'}
+              language={course.language}
+            />
           ) : course.lessons.length === 0 ? (
             <div className="study-state">
               <BookOpen size={30} />
@@ -214,9 +223,7 @@ export function CoursePage({ language, level }: { language: string; level: strin
                         <span className="lesson-num">{String(l.number).padStart(2, '0')}</span>
                         <div className="lesson-info">
                           <h3>
-                            {l.routeLessons || l.variants?.length
-                              ? 'Два пути расследования'
-                              : l.title}
+                            {l.routeLessons || l.variants?.length ? 'Два пути истории' : l.title}
                           </h3>
                           {!l.routeLessons && <StudyTopicList topics={l.topics} />}
                           {l.variants && (
@@ -260,7 +267,15 @@ export function CoursePage({ language, level }: { language: string; level: strin
                               >
                                 <div>
                                   <span>
-                                    {route.route === 'D' ? 'Депо с Оуэном' : 'Семьи с Нэлл'}
+                                    {course.edition === 'first-day-2026'
+                                      ? route.route === 'D' ? 'С Эмре · люди у депо' : 'С Леной · документы'
+                                      : course.language !== 'en'
+                                      ? route.route === 'D'
+                                        ? 'Основной маршрут'
+                                        : 'Альтернативный маршрут'
+                                      : route.route === 'D'
+                                        ? 'Депо с Оуэном'
+                                        : 'Семьи с Нэлл'}
                                   </span>
                                   <h4>{route.title}</h4>
                                   <StudyTopicList topics={route.topics} />
@@ -285,3 +300,4 @@ export function CoursePage({ language, level }: { language: string; level: strin
     </div>
   );
 }
+const coursePathForArchive=(language:string,level:string)=>'/courses/'+language+'/'+level.toLowerCase()+'/archive';

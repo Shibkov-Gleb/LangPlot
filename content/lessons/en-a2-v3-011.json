@@ -1,0 +1,2171 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-011",
+    "version": "1.1.0",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "title": "Ключ без бородки",
+    "description": "Последняя перекличка · урок 11"
+  },
+  "entrySceneId": "u12-arrival",
+  "resources": [
+    {
+      "id": "r12-rain",
+      "mediaType": "audio",
+      "path": "assets/last-row/rain.wav"
+    },
+    {
+      "id": "background-12",
+      "path": "assets/season/depot.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-nell-12",
+      "path": "assets/first-act/nell.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-459d3051dc31144aab219388",
+      "path": "assets/voices/en-a2-gemini/49760167048c19c62ee9a905.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8c9971e666f3d64cca2ee055",
+      "path": "assets/voices/en-a2-gemini/6b704e6d7d2bba922c15de38.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v37.01",
+      "description": "lift"
+    },
+    {
+      "id": "v37.02",
+      "description": "carry"
+    },
+    {
+      "id": "v37.03",
+      "description": "push"
+    },
+    {
+      "id": "v37.04",
+      "description": "pull"
+    },
+    {
+      "id": "v37.05",
+      "description": "throw"
+    },
+    {
+      "id": "v37.06",
+      "description": "drop"
+    },
+    {
+      "id": "v37.07",
+      "description": "pick up"
+    },
+    {
+      "id": "v37.08",
+      "description": "put away"
+    },
+    {
+      "id": "v37.09",
+      "description": "put down"
+    },
+    {
+      "id": "v37.10",
+      "description": "hang"
+    },
+    {
+      "id": "v37.11",
+      "description": "hold"
+    },
+    {
+      "id": "v37.12",
+      "description": "touch"
+    },
+    {
+      "id": "v37.13",
+      "description": "cover"
+    },
+    {
+      "id": "v37.14",
+      "description": "pack"
+    },
+    {
+      "id": "g24",
+      "description": "All, both, every, each и замена one/ones"
+    },
+    {
+      "id": "g24-q3a6cf0eb",
+      "description": "All, both, every, each и замена one/ones"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u12-arrival",
+      "text": "На стойке проката висит запасной ключ от нижнего поста. Зубцы спилены. Нэлл поворачивает его в ладони, как монету.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-12",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u12-next",
+          "label": "Дальше",
+          "target": "u12-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы"
+    },
+    {
+      "id": "u12-decision",
+      "text": "Квадратный ключ — выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-12",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u12-choose-a",
+          "label": "Trace the square head.",
+          "target": "u12-answer-0-1",
+          "setFlags": {
+            "e12.trace": true,
+            "known.e12.trace": true
+          },
+          "journalEntry": "The real key has a square head.",
+          "translation": "Отследите квадратную голову."
+        },
+        {
+          "id": "u12-choose-b",
+          "label": "Put the toy key back.",
+          "target": "u12-answer-1-1",
+          "setFlags": {
+            "e12.trace": false,
+            "known.e12.trace": true
+          },
+          "journalEntry": "Mae's little key is back on the wall.",
+          "translation": "Положи ключи от игрушек обратно."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы"
+    },
+    {
+      "id": "u12-answer-0-1",
+      "text": "Use my pencil. The end is flat.",
+      "phase": "ticket",
+      "layout": "line",
+      "resourceId": "background-12",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u12-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "caption": "Запись в журнале — The real key has a square head.",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "portraitId": "portrait-nell-12",
+      "voiceId": "voice-459d3051dc31144aab219388"
+    },
+    {
+      "id": "u12-answer-1-1",
+      "text": "Turn the smooth side out. She likes it that way.",
+      "phase": "ticket",
+      "layout": "line",
+      "resourceId": "background-12",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u12-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "caption": "Запись в журнале — Mae's little key is back on the wall.",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "portraitId": "portrait-nell-12",
+      "voiceId": "voice-8c9971e666f3d64cca2ee055"
+    },
+    {
+      "id": "u12-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Can you lift that box? Hold the bottom, not the lid.",
+      "resourceId": "background-12",
+      "marks": [
+        {
+          "text": "lift",
+          "note": "v37.01"
+        },
+        {
+          "text": "Hold",
+          "note": "v37.11"
+        }
+      ],
+      "introduces": [
+        "v37.01",
+        "v37.01",
+        "v37.11",
+        "v37.11"
+      ],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u12-line-2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12"
+    },
+    {
+      "id": "u12-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Yes. Where can I put it down? Both bags are full.",
+      "resourceId": "background-12",
+      "marks": [
+        {
+          "text": "put it down",
+          "note": "v37.09"
+        },
+        {
+          "text": "Both bags are full",
+          "note": "g24"
+        }
+      ],
+      "introduces": [
+        "v37.09",
+        "v37.09",
+        "g24",
+        "g24-q3a6cf0eb"
+      ],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u12-line-3",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u12-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Push the chair back. You can carry the box to the desk.",
+      "resourceId": "background-12",
+      "marks": [
+        {
+          "text": "carry",
+          "note": "v37.02"
+        },
+        {
+          "text": "Push",
+          "note": "v37.03"
+        }
+      ],
+      "introduces": [
+        "v37.02",
+        "v37.02",
+        "v37.03",
+        "v37.03"
+      ],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u12-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12"
+    },
+    {
+      "id": "u12-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Something fell. I can pick it up.",
+      "resourceId": "background-12",
+      "marks": [
+        {
+          "text": "pick it up",
+          "note": "v37.07"
+        }
+      ],
+      "introduces": [
+        "v37.07",
+        "v37.07"
+      ],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u12-line-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u12-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "The old key. Don’t throw it away or drop it in a bag.",
+      "resourceId": "background-12",
+      "marks": [
+        {
+          "text": "throw",
+          "note": "v37.05"
+        },
+        {
+          "text": "drop",
+          "note": "v37.06"
+        }
+      ],
+      "introduces": [
+        "v37.05",
+        "v37.05",
+        "v37.06",
+        "v37.06"
+      ],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u12-line-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12"
+    },
+    {
+      "id": "u12-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "There are no teeth. Why hang a key that opens nothing?",
+      "resourceId": "background-12",
+      "marks": [
+        {
+          "text": "hang",
+          "note": "v37.10"
+        }
+      ],
+      "introduces": [
+        "v37.10",
+        "v37.10"
+      ],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u12-line-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u12-line-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Mae’s dad made it safe for her. She was six. Touch the edge.",
+      "resourceId": "background-12",
+      "marks": [
+        {
+          "text": "Touch",
+          "note": "v37.12"
+        }
+      ],
+      "introduces": [
+        "v37.12",
+        "v37.12"
+      ],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u12-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12"
+    },
+    {
+      "id": "u12-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "It is smooth. So this is not the key she took.",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u12-expanded-main-8",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u12-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "The real one has a square head too. We can trace this one.",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u12-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12"
+    },
+    {
+      "id": "u12-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Then I can put away the paper, not pack the key with the tools.",
+      "resourceId": "background-12",
+      "marks": [
+        {
+          "text": "put away",
+          "note": "v37.08"
+        },
+        {
+          "text": "pack",
+          "note": "v37.14"
+        }
+      ],
+      "introduces": [
+        "v37.08",
+        "v37.08",
+        "v37.14",
+        "v37.14"
+      ],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u12-expanded-main-10",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u12-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Yes. Pull that cloth over the tools to cover them. Leave the hook free.",
+      "resourceId": "background-12",
+      "marks": [
+        {
+          "text": "Pull",
+          "note": "v37.04"
+        },
+        {
+          "text": "cover",
+          "note": "v37.13"
+        }
+      ],
+      "introduces": [
+        "v37.04",
+        "v37.04",
+        "v37.13",
+        "v37.13"
+      ],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u12-expanded-main-11",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12"
+    },
+    {
+      "id": "u12-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "For this key. You are helping me.",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u12-expanded-main-12",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u12-expanded-main-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "I am helping Mae. Today that is the same thing.",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-12-main-v37-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12"
+    },
+    {
+      "id": "practice-12-main-v37-01-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Can you ____ that box? Hold the bottom, not the lid.",
+      "speakerId": "nell",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.01"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «поднимать». Ищите подходящую форму.",
+      "support": {
+        "model": "Can you lift that box? Hold the bottom, not the lid.",
+        "translation": "Можешь поднять ту коробку? Держи за дно, не за крышку.",
+        "explanation": "Восстановите выражение «поднимать» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v37.01",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «поднимать» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "carry",
+          "target": "practice-12-main-v37-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "Push",
+          "target": "practice-12-main-v37-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "lift",
+          "target": "practice-12-main-v37-01-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12"
+    },
+    {
+      "id": "practice-12-main-v37-01-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The bag is on the floor. Please ____ it up to me here on the table.",
+      "speakerId": "nell",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.01"
+      ],
+      "caption": "Учебная ситуация. Сумка стоит на полу, а вы просите передать её вам на стол.",
+      "exercise": {
+        "skill": "v37.01",
+        "correct": "pick-5090b5b26ba7",
+        "feedback": "«Lift» значит поднять вверх; здесь сумку поднимают с пола на стол. «Push» — толкать, «carry» — нести, они не передают движение вверх к столу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5090b5b26ba7",
+          "label": "lift",
+          "target": "practice-12-main-v37-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5b15d527186d",
+          "label": "push",
+          "target": "practice-12-main-v37-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8f4b2b503f34",
+          "label": "carry",
+          "target": "practice-12-main-v37-01-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12",
+      "practice": {
+        "hint": "действие: переместить предмет вверх с пола",
+        "solution": {
+          "text": "The bag is on the floor. Please lift it up to me here on the table.",
+          "translation": "Сумка на полу. Пожалуйста, подними её сюда мне на стол.",
+          "explanation": "«Lift» значит поднять вверх; здесь сумку поднимают с пола на стол. «Push» — толкать, «carry» — нести, они не передают движение вверх к столу."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-v37-02-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The bag is not heavy. I can ____ it to the car.",
+      "speakerId": "nell",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.02"
+      ],
+      "caption": "Учебная ситуация. Сумка лёгкая, и её нужно отнести к машине.",
+      "exercise": {
+        "skill": "v37.02",
+        "correct": "pick-d79473d80bf0",
+        "feedback": "«Carry» значит нести предмет с собой; сумку относят к машине, а не тянут или бросают.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-4ecfb8b08bcc",
+          "label": "pull",
+          "target": "practice-12-main-v37-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d79473d80bf0",
+          "label": "carry",
+          "target": "practice-12-main-v37-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-26d04890e235",
+          "label": "throw",
+          "target": "practice-12-main-v37-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12",
+      "practice": {
+        "hint": "глагол: нести вещь с собой",
+        "solution": {
+          "text": "The bag is not heavy. I can carry it to the car.",
+          "translation": "Сумка не тяжёлая. Я могу отнести её к машине.",
+          "explanation": "«Carry» значит нести предмет с собой; сумку относят к машине, а не тянут или бросают."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-v37-03-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ the chair back. You can carry the box to the desk.",
+      "speakerId": "nell",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.03"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «толкать; нажимать». Ищите подходящую форму.",
+      "support": {
+        "model": "Push the chair back. You can carry the box to the desk.",
+        "translation": "Отодвинь стул. Можешь отнести коробку к столу.",
+        "explanation": "Восстановите выражение «толкать; нажимать» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v37.03",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «толкать; нажимать» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "carry",
+          "target": "practice-12-main-v37-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Push",
+          "target": "practice-12-main-v37-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "lift",
+          "target": "practice-12-main-v37-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12"
+    },
+    {
+      "id": "practice-12-main-v37-03-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The door says PULL on it. Do not ____ it.",
+      "speakerId": "nell",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.03"
+      ],
+      "caption": "Учебная ситуация. На двери написано, как её открывать.",
+      "exercise": {
+        "skill": "v37.03",
+        "correct": "pick-2c6e7c0af8c6",
+        "feedback": "«Push» значит толкать от себя; надпись на двери требует тянуть, поэтому толкать не нужно. «Carry» и «lift» к двери здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-dbb4a3046742",
+          "label": "lift",
+          "target": "practice-12-main-v37-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5d5eb4b33c1b",
+          "label": "carry",
+          "target": "practice-12-main-v37-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2c6e7c0af8c6",
+          "label": "push",
+          "target": "practice-12-main-v37-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12",
+      "practice": {
+        "hint": "действие от себя, противоположное надписи",
+        "solution": {
+          "text": "The door says PULL on it. Do not push it.",
+          "translation": "На двери написано «ПОТЯНИ». Не толкай её.",
+          "explanation": "«Push» значит толкать от себя; надпись на двери требует тянуть, поэтому толкать не нужно. «Carry» и «lift» к двери здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-v37-04-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The box is under the table. ____ it slowly to your side.",
+      "speakerId": "nell",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.04"
+      ],
+      "caption": "Учебная ситуация. Коробка стоит под столом, её нужно переместить к себе.",
+      "exercise": {
+        "skill": "v37.04",
+        "correct": "pick-56ea777f55d5",
+        "feedback": "«Pull» значит тянуть к себе; коробку перемещают к себе, а не толкают или бросают.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d5f9b152f499",
+          "label": "Throw",
+          "target": "practice-12-main-v37-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-56ea777f55d5",
+          "label": "Pull",
+          "target": "practice-12-main-v37-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-76594b941667",
+          "label": "Push",
+          "target": "practice-12-main-v37-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12",
+      "practice": {
+        "hint": "движение предмета к себе",
+        "solution": {
+          "text": "The box is under the table. Pull it slowly to your side.",
+          "translation": "Коробка под столом. Медленно потяни её к себе.",
+          "explanation": "«Pull» значит тянуть к себе; коробку перемещают к себе, а не толкают или бросают."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-v37-05-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ball is in your hand. ____ it to me, please.",
+      "speakerId": "nell",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.05"
+      ],
+      "caption": "Учебная ситуация. Мяч у собеседника, его просят перебросить.",
+      "exercise": {
+        "skill": "v37.05",
+        "correct": "pick-889824198056",
+        "feedback": "«Throw» значит бросить предмет; мяч перебрасывают другому человеку. «Hold» — держать, «carry» — нести, они не описывают бросок.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d17c7b089d7d",
+          "label": "hold",
+          "target": "practice-12-main-v37-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-889824198056",
+          "label": "throw",
+          "target": "practice-12-main-v37-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c025ef776fcf",
+          "label": "carry",
+          "target": "practice-12-main-v37-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12",
+      "practice": {
+        "hint": "глагол: бросить предмет другому человеку",
+        "solution": {
+          "text": "The ball is in your hand. throw it to me, please.",
+          "translation": "Мяч у тебя в руке. Брось его мне, пожалуйста.",
+          "explanation": "«Throw» значит бросить предмет; мяч перебрасывают другому человеку. «Hold» — держать, «carry» — нести, они не описывают бросок."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-v37-06-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The glass is in your hand. Do not ____ it on the floor.",
+      "speakerId": "nell",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.06"
+      ],
+      "caption": "Учебная ситуация. В руке стакан, его нельзя уронить.",
+      "exercise": {
+        "skill": "v37.06",
+        "correct": "pick-4b0ebfef6369",
+        "feedback": "«Drop» значит случайно уронить предмет; стакан в руке, и его нельзя выпустить на пол. «Lift» — поднимать, «hold» — держать, они не передают значение «уронить».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-040ef0f14eab",
+          "label": "hold",
+          "target": "practice-12-main-v37-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-70c57862bdd6",
+          "label": "lift",
+          "target": "practice-12-main-v37-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4b0ebfef6369",
+          "label": "drop",
+          "target": "practice-12-main-v37-07-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12",
+      "practice": {
+        "hint": "глагол: случайно выпустить предмет из рук",
+        "solution": {
+          "text": "The glass is in your hand. Do not drop it on the floor.",
+          "translation": "Стакан у тебя в руке. Не урони его на пол.",
+          "explanation": "«Drop» значит случайно уронить предмет; стакан в руке, и его нельзя выпустить на пол. «Lift» — поднимать, «hold» — держать, они не передают значение «уронить»."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-v37-07-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Your pen is on the floor. Please ____.",
+      "speakerId": "lev",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.07"
+      ],
+      "caption": "Учебная ситуация. Ручка лежит на полу, её нужно поднять.",
+      "exercise": {
+        "skill": "v37.07",
+        "correct": "pick-8f694a633d1e",
+        "feedback": "«Pick it up» значит поднять предмет; ручка лежит на полу, её поднимают.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-c6cad3db830d",
+          "label": "put it down",
+          "target": "practice-12-main-v37-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0b9869b60e7a",
+          "label": "put away",
+          "target": "practice-12-main-v37-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8f694a633d1e",
+          "label": "pick it up",
+          "target": "practice-12-main-v37-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "поднять предмет с пола; местоимение стоит перед частицей",
+        "solution": {
+          "text": "Your pen is on the floor. Please pick it up.",
+          "translation": "Твоя ручка на полу. Пожалуйста, подними её.",
+          "explanation": "«Pick it up» значит поднять предмет; ручка лежит на полу, её поднимают."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-v37-08-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Your coat is on the chair. Please ____ before you leave.",
+      "speakerId": "lev",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.08"
+      ],
+      "caption": "Учебная ситуация. Перед уходом нужно навести порядок с одеждой.",
+      "exercise": {
+        "skill": "v37.08",
+        "correct": "pick-8a2ba47f680e",
+        "feedback": "«Put away» значит убрать вещь на место; здесь пальто убирают перед уходом. «Carry» и «lift» означают другое — нести и поднимать.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8a2ba47f680e",
+          "label": "put away",
+          "target": "practice-12-main-v37-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0b5fc8ce683d",
+          "label": "lift",
+          "target": "practice-12-main-v37-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5c71dff75a24",
+          "label": "carry",
+          "target": "practice-12-main-v37-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "убрать вещь на её место",
+        "solution": {
+          "text": "Your coat is on the chair. Please put away before you leave.",
+          "translation": "Твоё пальто на стуле. Пожалуйста, убери его перед уходом.",
+          "explanation": "«Put away» значит убрать вещь на место; здесь пальто убирают перед уходом. «Carry» и «lift» означают другое — нести и поднимать."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-v37-09-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The bag is very heavy. ____ on the chair, please.",
+      "speakerId": "lev",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.09"
+      ],
+      "caption": "Учебная ситуация. Сумка тяжёлая, её нужно поставить на стул.",
+      "exercise": {
+        "skill": "v37.09",
+        "correct": "pick-81c4284c7d06",
+        "feedback": "«Put it down» значит поставить или положить предмет; тяжёлую сумку ставят на стул.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-fdb83f389679",
+          "label": "hang",
+          "target": "practice-12-main-v37-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d5fc2c095ab8",
+          "label": "pick it up",
+          "target": "practice-12-main-v37-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-81c4284c7d06",
+          "label": "put it down",
+          "target": "practice-12-main-v37-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "поставить предмет; местоимение перед частицей",
+        "solution": {
+          "text": "The bag is very heavy. put it down on the chair, please.",
+          "translation": "Сумка очень тяжёлая. Поставь её на стул, пожалуйста.",
+          "explanation": "«Put it down» значит поставить или положить предмет; тяжёлую сумку ставят на стул."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-v37-10-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Your coat is wet. You can ____ it on the hook.",
+      "speakerId": "lev",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.10"
+      ],
+      "caption": "Учебная ситуация. Пальто мокрое, для него есть крючок.",
+      "exercise": {
+        "skill": "v37.10",
+        "correct": "pick-4f009dbebd26",
+        "feedback": "«Hang» значит вешать; мокрое пальто вешают на крючок.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-32048a2e1ee6",
+          "label": "put away",
+          "target": "practice-12-main-v37-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b8cb07287173",
+          "label": "hold",
+          "target": "practice-12-main-v37-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4f009dbebd26",
+          "label": "hang",
+          "target": "practice-12-main-v37-11-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "повесить вещь на крючок",
+        "solution": {
+          "text": "Your coat is wet. You can hang it on the hook.",
+          "translation": "Твоё пальто мокрое. Ты можешь повесить его на крючок.",
+          "explanation": "«Hang» значит вешать; мокрое пальто вешают на крючок."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-v37-11-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The cup is hot. ____ it with both hands, please.",
+      "speakerId": "nell",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.11"
+      ],
+      "caption": "Учебная ситуация. Чашка горячая, её нужно взять двумя руками.",
+      "exercise": {
+        "skill": "v37.11",
+        "correct": "pick-aeea9aed33d4",
+        "feedback": "«Hold» значит держать предмет в руках; горячую чашку держат двумя руками. «Push» — толкать, «drop» — ронять, здесь они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.11"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f1a0f5073758",
+          "label": "Push",
+          "target": "practice-12-main-v37-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-aeea9aed33d4",
+          "label": "Hold",
+          "target": "practice-12-main-v37-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ecbd7399cf9d",
+          "label": "Drop",
+          "target": "practice-12-main-v37-11-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12",
+      "practice": {
+        "hint": "глагол: держать предмет в руках",
+        "solution": {
+          "text": "The cup is hot. Hold it with both hands, please.",
+          "translation": "Чашка горячая. Держи её обеими руками, пожалуйста.",
+          "explanation": "«Hold» значит держать предмет в руках; горячую чашку держат двумя руками. «Push» — толкать, «drop» — ронять, здесь они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-v37-12-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The plate is hot. Don't ____ it.",
+      "speakerId": "nell",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.12"
+      ],
+      "caption": "Учебная ситуация. Тарелка горячая, к ней нельзя прикасаться.",
+      "exercise": {
+        "skill": "v37.12",
+        "correct": "pick-19ea20e9ed35",
+        "feedback": "«Touch» значит прикасаться; горячую тарелку не трогают.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d198ddca8143",
+          "label": "hold",
+          "target": "practice-12-main-v37-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-70c368ccbdb9",
+          "label": "lift",
+          "target": "practice-12-main-v37-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-19ea20e9ed35",
+          "label": "touch",
+          "target": "practice-12-main-v37-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12",
+      "practice": {
+        "hint": "глагол: прикасаться к чему-либо",
+        "solution": {
+          "text": "The plate is hot. Don't touch it.",
+          "translation": "Тарелка горячая. Не трогай её.",
+          "explanation": "«Touch» значит прикасаться; горячую тарелку не трогают."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-v37-13-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The bread is on the table. Please ____ it with a cloth.",
+      "speakerId": "nell",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.13"
+      ],
+      "caption": "Учебная ситуация. Хлеб лежит на столе, его нужно накрыть тканью.",
+      "exercise": {
+        "skill": "v37.13",
+        "correct": "pick-9ca82fb2daa2",
+        "feedback": "«Cover» значит накрывать; хлеб накрывают тканью.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.13"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-a6e1482ed3a4",
+          "label": "touch",
+          "target": "practice-12-main-v37-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9ca82fb2daa2",
+          "label": "cover",
+          "target": "practice-12-main-v37-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7285567ec5a1",
+          "label": "pack",
+          "target": "practice-12-main-v37-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-12",
+      "practice": {
+        "hint": "накрыть предмет сверху",
+        "solution": {
+          "text": "The bread is on the table. Please cover it with a cloth.",
+          "translation": "Хлеб на столе. Пожалуйста, накрой его тканью.",
+          "explanation": "«Cover» значит накрывать; хлеб накрывают тканью."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-v37-14-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We go to the airport tomorrow. I need to ____ my suitcase tonight.",
+      "speakerId": "lev",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v37.14"
+      ],
+      "caption": "Учебная ситуация. Учебное сообщение о сборах перед поездкой",
+      "exercise": {
+        "skill": "v37.14",
+        "correct": "pick-ee5e68bf5275",
+        "feedback": "«Pack» значит укладывать вещи; чемодан собирают перед поездкой.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ee5e68bf5275",
+          "label": "pack",
+          "target": "practice-12-main-g24-q3a6cf0eb-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e31e1f82c412",
+          "label": "put away",
+          "target": "practice-12-main-v37-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c107e4da894b",
+          "label": "carry",
+          "target": "practice-12-main-v37-14-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "собрать вещи в чемодан",
+        "solution": {
+          "text": "We go to the airport tomorrow. I need to pack my suitcase tonight.",
+          "translation": "Мы едем в аэропорт завтра. Мне нужно собрать чемодан сегодня вечером.",
+          "explanation": "«Pack» значит укладывать вещи; чемодан собирают перед поездкой."
+        }
+      }
+    },
+    {
+      "id": "practice-12-main-g24-q3a6cf0eb-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ bags are full. There are two bags.",
+      "speakerId": "lev",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "g24-q3a6cf0eb"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "Yes. Where can I put it down? Both bags are full.",
+        "translation": "Да. Куда поставить? Обе сумки полные.",
+        "explanation": "Both означает «оба» и сочетается с множественным bags. Every и each требуют единственное число: every bag, each bag. One заменяет один названный предмет: this key → this one."
+      },
+      "exercise": {
+        "skill": "g24-q3a6cf0eb",
+        "correct": "option-0",
+        "feedback": "Both означает «оба» и сочетается с множественным bags. Every и each требуют единственное число: every bag, each bag. One заменяет один названный предмет: this key → this one.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "Each",
+          "target": "practice-12-main-g24-q3a6cf0eb-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Both",
+          "target": "practice-12-main-g24-q3a6cf0eb-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "Every",
+          "target": "practice-12-main-g24-q3a6cf0eb-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-12-main-g24-q3a6cf0eb-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Anna has two bags. ____ of them are new.",
+      "speakerId": "lev",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "g24-q3a6cf0eb"
+      ],
+      "caption": "Учебная ситуация. Учебное описание двух предметов",
+      "exercise": {
+        "skill": "g24-q3a6cf0eb",
+        "correct": "pick-d585c7d33bc2",
+        "feedback": "«Both» употребляется о двух предметах вместе; здесь две сумки, и обе новые.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g24-q3a6cf0eb"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-4738d09c5b14",
+          "label": "Every",
+          "target": "practice-12-main-g24-q3a6cf0eb-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d585c7d33bc2",
+          "label": "Both",
+          "target": "u12-decision",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3d991adc2465",
+          "label": "Each",
+          "target": "practice-12-main-g24-q3a6cf0eb-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "слово для двух предметов вместе",
+        "solution": {
+          "text": "Anna has two bags. Both of them are new.",
+          "translation": "У Анны две сумки. Обе они новые.",
+          "explanation": "«Both» употребляется о двух предметах вместе; здесь две сумки, и обе новые."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Нэлл отделяет детский ключ от рабочего; не считать игрушку уликой о доступе Мэй.",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-12",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v37.01",
+        "kind": "word",
+        "title": "lift",
+        "meaning": "поднимать"
+      },
+      {
+        "key": "v37.02",
+        "kind": "word",
+        "title": "carry",
+        "meaning": "нести; переносить вещь"
+      },
+      {
+        "key": "v37.03",
+        "kind": "word",
+        "title": "push",
+        "meaning": "толкать; нажимать"
+      },
+      {
+        "key": "v37.04",
+        "kind": "word",
+        "title": "pull",
+        "meaning": "тянуть"
+      },
+      {
+        "key": "v37.05",
+        "kind": "word",
+        "title": "throw",
+        "meaning": "бросать"
+      },
+      {
+        "key": "v37.06",
+        "kind": "word",
+        "title": "drop",
+        "meaning": "уронить; опускать"
+      },
+      {
+        "key": "v37.07",
+        "kind": "word",
+        "title": "pick up",
+        "meaning": "поднимать; забирать"
+      },
+      {
+        "key": "v37.08",
+        "kind": "word",
+        "title": "put away",
+        "meaning": "убирать вещь на место"
+      },
+      {
+        "key": "v37.09",
+        "kind": "word",
+        "title": "put down",
+        "meaning": "класть; ставить"
+      },
+      {
+        "key": "v37.10",
+        "kind": "word",
+        "title": "hang",
+        "meaning": "вешать; висеть"
+      },
+      {
+        "key": "v37.11",
+        "kind": "word",
+        "title": "hold",
+        "meaning": "держать"
+      },
+      {
+        "key": "v37.12",
+        "kind": "word",
+        "title": "touch",
+        "meaning": "касаться"
+      },
+      {
+        "key": "v37.13",
+        "kind": "word",
+        "title": "cover",
+        "meaning": "накрывать; покрытие, обложка"
+      },
+      {
+        "key": "v37.14",
+        "kind": "word",
+        "title": "pack",
+        "meaning": "упаковывать; собирать багаж"
+      },
+      {
+        "key": "g24",
+        "kind": "grammar",
+        "title": "All, both, every, each и замена one/ones",
+        "meaning": "Эти слова помогают говорить о группе целиком, о каждом её участнике или заменять уже названный предмет. Важно различать число объектов и грамматическое число после слова.",
+        "example": "Yes. Where can I put it down? Both bags are full."
+      },
+      {
+        "key": "g24-q3a6cf0eb",
+        "kind": "grammar",
+        "title": "All, both, every, each и замена one/ones",
+        "meaning": "Эти слова помогают говорить о группе целиком, о каждом её участнике или заменять уже названный предмет. Важно различать число объектов и грамматическое число после слова.",
+        "example": "Yes. Where can I put it down? Both bags are full."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e12.trace",
+    "carryFlags": [
+      "kept",
+      "e02.lock",
+      "e03.hold",
+      "e04.times",
+      "e05.punch",
+      "e06.call",
+      "e07.report",
+      "e08.own",
+      "e09.seat",
+      "e10.ruth",
+      "e11.cook"
+    ],
+    "ambienceId": "r12-rain",
+    "contact": "nell",
+    "contactRole": "Механик",
+    "phoneContext": "Нэлл отделяет детский ключ от рабочего; не считать игрушку уликой о доступе Мэй.",
+    "openings": [
+      "The smooth key stays on the hook. We still need to find the real square one.",
+      "The smooth key stays on the hook. We still need to find the real square one."
+    ],
+    "reply": "Right. Ask who had the working key.",
+    "presentation": {
+      "location": "Касса и стойка проката",
+      "time": "Утро субботы",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 12 сохранена"
+    },
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e12.trace"
+    ],
+    "settingVariants": [],
+    "phoneVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g24",
+        "title": "All, both, every, each и замена one/ones",
+        "overview": "Эти слова помогают говорить о группе целиком, о каждом её участнике или заменять уже названный предмет. Важно различать число объектов и грамматическое число после слова.",
+        "sections": [
+          {
+            "title": "Вся группа, двое и каждый",
+            "paragraphs": [
+              "All относится ко всем участникам группы, both — ровно к двум. Every и each выделяют отдельных участников и обычно требуют существительного в единственном числе."
+            ],
+            "table": {
+              "headers": [
+                "Слово",
+                "Модель",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "all",
+                  "all + множественное / неисчисляемое",
+                  "All the pages are here. / All the water is cold."
+                ],
+                [
+                  "both",
+                  "both + множественное",
+                  "Both keys are old."
+                ],
+                [
+                  "every",
+                  "every + единственное",
+                  "Every page has a number."
+                ],
+                [
+                  "each",
+                  "each + единственное",
+                  "Each person has a key."
+                ],
+                [
+                  "each of",
+                  "each of + группа, глагол обычно единственный",
+                  "Each of the keys is different."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "One и ones вместо существительного",
+            "paragraphs": [
+              "One заменяет исчисляемое существительное в единственном числе, ones — во множественном. Нужный предмет уточняется прилагательным, артиклем или указательным словом: the square one, the blue ones.",
+              "Не заменяй неисчисляемое существительное формой one: для water можно сказать some water или some, если смысл понятен. Не путай one как замену предмета и one как число «один»."
+            ],
+            "examples": [
+              {
+                "en": "The square one opens the door.",
+                "ru": "Квадратный ключ открывает дверь.",
+                "explanation": "Key уже назван в разговоре."
+              },
+              {
+                "en": "Give me the blue ones. I need both labels.",
+                "ru": "Дай мне синие. Мне нужны обе этикетки."
+              },
+              {
+                "en": "Every passenger has a ticket.",
+                "ru": "У каждого пассажира есть билет."
+              }
+            ]
+          },
+          {
+            "title": "Another, other и the other",
+            "paragraphs": [
+              "Another + единственное — ещё один или другой: another key. Other + множественное — другие: other keys. The other — второй из двух или оставшийся: one key is small, the other is large.",
+              "Others стоит самостоятельно вместо «другие люди/вещи». All of us и both of them говорят о конкретной группе местоимением. Не добавляй of в every person: every of не используется; для выбранной группы подходит each of the people."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Every pages are numbered.",
+            "right": "Every page is numbered.",
+            "explanation": "После every нужно единственное число."
+          },
+          {
+            "wrong": "Give me the blue one. I need two.",
+            "right": "Give me the blue ones. I need two.",
+            "explanation": "Для нескольких предметов используется ones."
+          },
+          {
+            "wrong": "I need other key.",
+            "right": "I need another key.",
+            "explanation": "Для ещё одного исчисляемого предмета нужен another."
+          }
+        ],
+        "recap": [
+          "Речь обо всех, о двоих или о каждом отдельно?",
+          "После every/each проверь единственное число.",
+          "One/ones заменяет счётный предмет и согласовано с нужным количеством?"
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-011-phone",
+      "version": "1.0.0",
+      "goal": "Нэлл отделяет детский ключ от рабочего; не считать игрушку уликой о доступе Мэй.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I understand. This one does not open the post.",
+              "translation": "Понимаю. Этот не открывает пост.",
+              "response": [
+                {
+                  "text": "Right. Ask who had the working key.",
+                  "translation": "Верно. Спроси, у кого был рабочий ключ."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "The smooth key stays on the hook. We still need to find the real square one.",
+        "translation": "Гладкий ключ остаётся на крючке. Ещё нужно найти настоящий квадратный."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Гладкий ключ остаётся на крючке. Ещё нужно найти настоящий квадратный.",
+        "Гладкий ключ остаётся на крючке. Ещё нужно найти настоящий квадратный."
+      ],
+      "replies": [
+        {
+          "text": "I understand. This one does not open the post.",
+          "translation": "Понимаю. Этот не открывает пост."
+        }
+      ],
+      "patterns": [
+        "I understand. This one does not open the post.",
+        "Can you lift that box? Hold the bottom, not the lid.",
+        "Yes. Where can I put it down? Both bags are full.",
+        "Push the chair back. You can carry the box to the desk.",
+        "Something fell. I can pick it up.",
+        "The old key. Don’t throw it away or drop it in a bag.",
+        "There are no teeth. Why hang a key that opens nothing?",
+        "Mae’s dad made it safe for her. She was six. Touch the edge.",
+        "It is smooth. So this is not the key she took.",
+        "The real one has a square head too. We can trace this one.",
+        "Then I can put away the paper, not pack the key with the tools.",
+        "Yes. Pull that cloth over the tools to cover them. Leave the hook free.",
+        "For this key. You are helping me.",
+        "I am helping Mae. Today that is the same thing."
+      ]
+    },
+    "reviewTemplates": [
+      {
+        "skill": "v37.01",
+        "prompt": "Can you ____ that box? Hold the bottom, not the lid.",
+        "answer": "lift",
+        "wrong": [
+          "carry",
+          "Push"
+        ],
+        "feedback": "Восстановите выражение «поднимать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.02",
+        "prompt": "Push the chair back. You can ____ the box to the desk.",
+        "answer": "carry",
+        "wrong": [
+          "lift",
+          "Push"
+        ],
+        "feedback": "Восстановите выражение «нести; переносить вещь» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.03",
+        "prompt": "____ the chair back. You can carry the box to the desk.",
+        "answer": "Push",
+        "wrong": [
+          "lift",
+          "carry"
+        ],
+        "feedback": "Восстановите выражение «толкать; нажимать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.04",
+        "prompt": "Yes. ____ that cloth over the tools to cover them. Leave the hook free.",
+        "answer": "Pull",
+        "wrong": [
+          "lift",
+          "carry"
+        ],
+        "feedback": "Восстановите выражение «тянуть» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.05",
+        "prompt": "The old key. Don’t ____ it away or drop it in a bag.",
+        "answer": "throw",
+        "wrong": [
+          "lift",
+          "carry"
+        ],
+        "feedback": "Восстановите выражение «бросать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.06",
+        "prompt": "The old key. Don’t throw it away or ____ it in a bag.",
+        "answer": "drop",
+        "wrong": [
+          "lift",
+          "carry"
+        ],
+        "feedback": "Восстановите выражение «уронить; опускать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.07",
+        "prompt": "Something fell. I can ____.",
+        "answer": "pick it up",
+        "wrong": [
+          "lift",
+          "carry"
+        ],
+        "feedback": "Восстановите выражение «поднимать; забирать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.08",
+        "prompt": "Then I can ____ the paper, not pack the key with the tools.",
+        "answer": "put away",
+        "wrong": [
+          "lift",
+          "carry"
+        ],
+        "feedback": "Восстановите выражение «убирать вещь на место» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.09",
+        "prompt": "Yes. Where can I ____? Both bags are full.",
+        "answer": "put it down",
+        "wrong": [
+          "lift",
+          "carry"
+        ],
+        "feedback": "Восстановите выражение «класть; ставить» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.10",
+        "prompt": "There are no teeth. Why ____ a key that opens nothing?",
+        "answer": "hang",
+        "wrong": [
+          "lift",
+          "carry"
+        ],
+        "feedback": "Восстановите выражение «вешать; висеть» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.11",
+        "prompt": "Can you lift that box? ____ the bottom, not the lid.",
+        "answer": "Hold",
+        "wrong": [
+          "lift",
+          "carry"
+        ],
+        "feedback": "Восстановите выражение «держать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.12",
+        "prompt": "Mae’s dad made it safe for her. She was six. ____ the edge.",
+        "answer": "Touch",
+        "wrong": [
+          "lift",
+          "carry"
+        ],
+        "feedback": "Восстановите выражение «касаться» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.13",
+        "prompt": "Yes. Pull that cloth over the tools to ____ them. Leave the hook free.",
+        "answer": "cover",
+        "wrong": [
+          "lift",
+          "carry"
+        ],
+        "feedback": "Восстановите выражение «накрывать; покрытие, обложка» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.14",
+        "prompt": "Then I can put away the paper, not ____ the key with the tools.",
+        "answer": "pack",
+        "wrong": [
+          "lift",
+          "carry"
+        ],
+        "feedback": "Восстановите выражение «упаковывать; собирать багаж» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g24-q3a6cf0eb",
+        "prompt": "____ bags are full. There are two bags.",
+        "answer": "Both",
+        "wrong": [
+          "Every",
+          "Each"
+        ],
+        "feedback": "Both означает «оба» и сочетается с множественным bags. Every и each требуют единственное число: every bag, each bag. One заменяет один названный предмет: this key → this one.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ]
+  }
+}

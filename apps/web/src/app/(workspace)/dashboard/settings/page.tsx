@@ -2,7 +2,14 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { Save, Volume2, Waves, UserRound } from 'lucide-react';
-import { ProfileResponse, ProfileSettings, roleNames, isStaff } from '@langplot/shared';
+import {
+  ProfileResponse,
+  ProfileSettings,
+  roleNames,
+  isStaff,
+  LEGAL_VERSION,
+} from '@langplot/shared';
+import { MarketingChoices } from '@/components/legal-consents';
 import { useProfile } from '@/components/workspace';
 import { api, body, errorText } from '@/lib/api';
 import { AccountSecurity } from '@/components/account-security';
@@ -20,6 +27,35 @@ export default function SettingsPage() {
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [marketing, setMarketing] = useState({
+    marketingDataConsent: user.marketingDataConsent,
+    advertisingConsent: user.advertisingConsent,
+  });
+  async function saveMarketing() {
+    setPending(true);
+    setError('');
+    setMessage('');
+    try {
+      const result = await api('/profile/marketing', ProfileResponse, {
+        method: 'PUT',
+        body: body({ ...marketing, legalVersion: LEGAL_VERSION }),
+      });
+      setUser(result.user);
+      setMarketing({
+        marketingDataConsent: result.user.marketingDataConsent,
+        advertisingConsent: result.user.advertisingConsent,
+      });
+      setMessage(
+        result.user.marketingSubscribed
+          ? 'Вы подписались на рекламные письма.'
+          : 'Рекламная рассылка отключена.',
+      );
+    } catch (e) {
+      setError(errorText(e));
+    } finally {
+      setPending(false);
+    }
+  }
   async function save(event: React.FormEvent) {
     event.preventDefault();
     setPending(true);
@@ -96,6 +132,18 @@ export default function SettingsPage() {
               />
             </label>
           ))}
+        </section>
+        <section className="panel">
+          <h2>Письма LangPlot</h2>
+          <MarketingChoices value={marketing} onChange={setMarketing} />
+          <button
+            type="button"
+            className="button secondary"
+            disabled={pending}
+            onClick={saveMarketing}
+          >
+            Сохранить выбор для рассылки
+          </button>
         </section>
         <section className="panel subscription-panel">
           <h2>Подписка</h2>

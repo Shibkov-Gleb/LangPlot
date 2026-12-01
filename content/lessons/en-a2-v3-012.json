@@ -1,0 +1,2118 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-012",
+    "version": "1.1.0",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "title": "Две половины",
+    "description": "Последняя перекличка · урок 12"
+  },
+  "entrySceneId": "u13-arrival",
+  "resources": [
+    {
+      "id": "r13-rain",
+      "mediaType": "audio",
+      "path": "assets/last-row/rain.wav"
+    },
+    {
+      "id": "background-13",
+      "path": "assets/english-v2/guesthouse-lobby.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-jo-13",
+      "path": "assets/first-act/jo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-3758c185aa01212526c102e0",
+      "path": "assets/voices/en-a2-gemini/14316f91fb3b8c31e1ca8bb1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d18a24b6e08eb73335a25b3d",
+      "path": "assets/voices/en-a2-gemini/3e748a0722f6308edd05bbda.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v17.01",
+      "description": "trip"
+    },
+    {
+      "id": "v17.02",
+      "description": "journey"
+    },
+    {
+      "id": "v17.03",
+      "description": "tour"
+    },
+    {
+      "id": "v17.04",
+      "description": "tour guide"
+    },
+    {
+      "id": "v17.05",
+      "description": "traveller / traveler"
+    },
+    {
+      "id": "v17.06",
+      "description": "flight"
+    },
+    {
+      "id": "v17.07",
+      "description": "airline"
+    },
+    {
+      "id": "v17.08",
+      "description": "boarding pass"
+    },
+    {
+      "id": "v17.09",
+      "description": "check-in"
+    },
+    {
+      "id": "v17.10",
+      "description": "luggage / baggage"
+    },
+    {
+      "id": "v17.11",
+      "description": "suitcase"
+    },
+    {
+      "id": "v17.12",
+      "description": "backpack / rucksack"
+    },
+    {
+      "id": "v17.13",
+      "description": "passport"
+    },
+    {
+      "id": "v17.14",
+      "description": "travel insurance"
+    },
+    {
+      "id": "g01",
+      "description": "Past Simple — законченное прошлое"
+    },
+    {
+      "id": "g01-q17dafd34",
+      "description": "Past Simple — законченное прошлое"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u13-arrival",
+      "text": "В маленьком мотеле Джо находит посылку для Мэй. На прозрачном пакете адрес Нижнего поста. Внутри лежит бутерброд. Две половины даже не развёрнуты.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-13",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u13-next",
+          "label": "Дальше",
+          "target": "u13-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы"
+    },
+    {
+      "id": "u13-decision",
+      "text": "Заказ Мэй — выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-13",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u13-choose-a",
+          "label": "Read the order time aloud.",
+          "target": "u13-answer-0-1",
+          "setFlags": {
+            "e13.time": true,
+            "known.e13.time": true
+          },
+          "journalEntry": "I know when Jo packed two sandwiches.",
+          "translation": "Читайте вслух."
+        },
+        {
+          "id": "u13-choose-b",
+          "label": "Ask for a copy of the order.",
+          "target": "u13-answer-1-1",
+          "setFlags": {
+            "e13.time": false,
+            "known.e13.time": true
+          },
+          "journalEntry": "I have a copy of Mae's order.",
+          "translation": "Попроси копию заказа."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы"
+    },
+    {
+      "id": "u13-answer-0-1",
+      "text": "That's the time it left my hands.",
+      "phase": "ticket",
+      "layout": "line",
+      "resourceId": "background-13",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u13-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "caption": "Запись в журнале — I know when Jo packed two sandwiches.",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "portraitId": "portrait-jo-13",
+      "voiceId": "voice-3758c185aa01212526c102e0"
+    },
+    {
+      "id": "u13-answer-1-1",
+      "text": "You'll get the food order. The other orders are private.",
+      "phase": "ticket",
+      "layout": "line",
+      "resourceId": "background-13",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u13-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "caption": "Запись в журнале — I have a copy of Mae's order.",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "portraitId": "portrait-jo-13",
+      "voiceId": "voice-d18a24b6e08eb73335a25b3d"
+    },
+    {
+      "id": "u13-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "One minute, Lev. A traveller left this suitcase after check-in.",
+      "resourceId": "background-13",
+      "marks": [
+        {
+          "text": "traveller",
+          "note": "v17.05"
+        },
+        {
+          "text": "check-in",
+          "note": "v17.09"
+        },
+        {
+          "text": "suitcase",
+          "note": "v17.11"
+        }
+      ],
+      "introduces": [
+        "v17.05",
+        "v17.05",
+        "v17.09",
+        "v17.09",
+        "v17.11",
+        "v17.11"
+      ],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u13-line-2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13"
+    },
+    {
+      "id": "u13-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Is that backpack his too? I can move it away from the door.",
+      "resourceId": "background-13",
+      "marks": [
+        {
+          "text": "backpack",
+          "note": "v17.12"
+        }
+      ],
+      "introduces": [
+        "v17.12",
+        "v17.12"
+      ],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u13-line-3",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u13-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Yes. He is a tour guide. His group is upstairs after a long journey.",
+      "resourceId": "background-13",
+      "marks": [
+        {
+          "text": "journey",
+          "note": "v17.02"
+        },
+        {
+          "text": "tour",
+          "note": "v17.03"
+        },
+        {
+          "text": "tour guide",
+          "note": "v17.04"
+        }
+      ],
+      "introduces": [
+        "v17.02",
+        "v17.02",
+        "v17.03",
+        "v17.03",
+        "v17.04",
+        "v17.04"
+      ],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u13-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13"
+    },
+    {
+      "id": "u13-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Did they come for a tour of the mountains?",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u13-line-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u13-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "For a walking trip. Their flight was late, and the airline lost more luggage.",
+      "resourceId": "background-13",
+      "marks": [
+        {
+          "text": "trip",
+          "note": "v17.01"
+        },
+        {
+          "text": "flight",
+          "note": "v17.06"
+        },
+        {
+          "text": "airline",
+          "note": "v17.07"
+        },
+        {
+          "text": "luggage",
+          "note": "v17.10"
+        }
+      ],
+      "introduces": [
+        "v17.01",
+        "v17.01",
+        "v17.06",
+        "v17.06",
+        "v17.07",
+        "v17.07",
+        "v17.10",
+        "v17.10"
+      ],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u13-line-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13"
+    },
+    {
+      "id": "u13-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Do they need their boarding pass to ask about it?",
+      "resourceId": "background-13",
+      "marks": [
+        {
+          "text": "boarding pass",
+          "note": "v17.08"
+        }
+      ],
+      "introduces": [
+        "v17.08",
+        "v17.08"
+      ],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u13-line-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u13-line-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "And the bag number. Not a passport for me to copy. They can call their travel insurance too.",
+      "resourceId": "background-13",
+      "marks": [
+        {
+          "text": "passport",
+          "note": "v17.13"
+        },
+        {
+          "text": "travel insurance",
+          "note": "v17.14"
+        }
+      ],
+      "introduces": [
+        "v17.13",
+        "v17.13",
+        "v17.14",
+        "v17.14"
+      ],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u13-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13"
+    },
+    {
+      "id": "u13-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Then a bag number tells you which bag. Not where the person went.",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u13-expanded-main-8",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u13-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Exactly. Now this package is Mae’s. I made two portions yesterday.",
+      "resourceId": "background-13",
+      "marks": [
+        {
+          "text": "I made two portions yesterday",
+          "note": "g01"
+        }
+      ],
+      "introduces": [
+        "g01",
+        "g01-q17dafd34"
+      ],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u13-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13"
+    },
+    {
+      "id": "u13-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Two people? Or one hungry person?",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u13-expanded-main-10",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u13-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "We do not know. She asked me to send them to Lower Post. Both halves are still wrapped.",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u13-expanded-main-11",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13"
+    },
+    {
+      "id": "u13-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "But your order number can tell us the time.",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u13-expanded-main-12",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u13-expanded-main-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Yes. That is a question my book can answer.",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-13-main-v17-01-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13"
+    },
+    {
+      "id": "practice-13-main-v17-01-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We need a short ____ for the weekend: two days by the sea, and then we come home.",
+      "speakerId": "jo",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.01"
+      ],
+      "caption": "Учебная ситуация. Пара выбирает, куда поехать на выходные.",
+      "exercise": {
+        "skill": "v17.01",
+        "correct": "pick-e69948cca20e",
+        "feedback": "Trip — короткая поездка с возвращением; в предложении указаны два дня и возвращение домой, поэтому подходит именно trip, а не journey или tour.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-da1872389b07",
+          "label": "journey",
+          "target": "practice-13-main-v17-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-61205a837791",
+          "label": "tour",
+          "target": "practice-13-main-v17-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e69948cca20e",
+          "label": "trip",
+          "target": "practice-13-main-v17-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13",
+      "practice": {
+        "hint": "короткая поездка туда и обратно",
+        "solution": {
+          "text": "We need a short trip for the weekend: two days by the sea, and then we come home.",
+          "translation": "Нам нужна короткая поездка на выходные: два дня у моря, а потом мы возвращаемся домой.",
+          "explanation": "Trip — короткая поездка с возвращением; в предложении указаны два дня и возвращение домой, поэтому подходит именно trip, а не journey или tour."
+        }
+      }
+    },
+    {
+      "id": "practice-13-main-v17-02-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yes. He is a tour guide. His group is upstairs after a long ____.",
+      "speakerId": "jo",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.02"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «путь; поездка как процесс». Ищите подходящую форму.",
+      "support": {
+        "model": "Yes. He is a tour guide. His group is upstairs after a long journey.",
+        "translation": "Да. Он гид. Его группа наверху после долгой дороги.",
+        "explanation": "Восстановите выражение «путь; поездка как процесс» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v17.02",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «путь; поездка как процесс» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "journey",
+          "target": "practice-13-main-v17-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "trip",
+          "target": "practice-13-main-v17-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "tour",
+          "target": "practice-13-main-v17-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13"
+    },
+    {
+      "id": "practice-13-main-v17-02-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ by bus across the country took three days, and everyone was very tired.",
+      "speakerId": "jo",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.02"
+      ],
+      "caption": "Учебная ситуация. Разговор о долгой поездке на автобусе через всю страну.",
+      "exercise": {
+        "skill": "v17.02",
+        "correct": "pick-c3745d22aef6",
+        "feedback": "Journey — это путь, длительная поездка из одного места в другое; здесь речь о трёхдневном пути через страну, поэтому подходит journey. Tour — экскурсия с осмотром мест, а ticket — билет, они не называют сам длительный путь.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-c3745d22aef6",
+          "label": "journey",
+          "target": "practice-13-main-v17-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d47a9126e173",
+          "label": "ticket",
+          "target": "practice-13-main-v17-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3a7e5c6d38d0",
+          "label": "tour",
+          "target": "practice-13-main-v17-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13",
+      "practice": {
+        "hint": "длительный путь из одного места в другое",
+        "solution": {
+          "text": "The journey by bus across the country took three days, and everyone was very tired.",
+          "translation": "Поездка на автобусе через всю страну заняла три дня, и все очень устали.",
+          "explanation": "Journey — это путь, длительная поездка из одного места в другое; здесь речь о трёхдневном пути через страну, поэтому подходит journey. Tour — экскурсия с осмотром мест, а ticket — билет, они не называют сам длительный путь."
+        }
+      }
+    },
+    {
+      "id": "practice-13-main-v17-03-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yes. He is a ____ guide. His group is upstairs after a long journey.",
+      "speakerId": "jo",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.03"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «тур; экскурсия». Ищите подходящую форму.",
+      "support": {
+        "model": "Yes. He is a tour guide. His group is upstairs after a long journey.",
+        "translation": "Да. Он гид. Его группа наверху после долгой дороги.",
+        "explanation": "Восстановите выражение «тур; экскурсия» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v17.03",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «тур; экскурсия» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "journey",
+          "target": "practice-13-main-v17-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "tour",
+          "target": "practice-13-main-v17-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "trip",
+          "target": "practice-13-main-v17-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13"
+    },
+    {
+      "id": "practice-13-main-v17-03-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We take a ____ of the old city every morning.",
+      "speakerId": "jo",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.03"
+      ],
+      "caption": "Учебная ситуация. Гид рассказывает о программе для гостей.",
+      "exercise": {
+        "skill": "v17.03",
+        "correct": "pick-d96385414c42",
+        "feedback": "Tour — это экскурсия, осмотр достопримечательностей с гидом; здесь речь именно о такой прогулке по старому городу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1a305701bb68",
+          "label": "journey",
+          "target": "practice-13-main-v17-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d96385414c42",
+          "label": "tour",
+          "target": "practice-13-main-v17-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c15e87e71455",
+          "label": "trip",
+          "target": "practice-13-main-v17-03-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13",
+      "practice": {
+        "hint": "экскурсия по городу с гидом",
+        "solution": {
+          "text": "We take a tour of the old city every morning.",
+          "translation": "Каждое утро мы берём экскурсию по старому городу.",
+          "explanation": "Tour — это экскурсия, осмотр достопримечательностей с гидом; здесь речь именно о такой прогулке по старому городу."
+        }
+      }
+    },
+    {
+      "id": "practice-13-main-v17-04-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My sister works as a ____ in Berlin.",
+      "speakerId": "jo",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.04"
+      ],
+      "caption": "Учебная ситуация. Разговор о работе родственницы.",
+      "exercise": {
+        "skill": "v17.04",
+        "correct": "pick-5e81c3ba4571",
+        "feedback": "Tour guide — экскурсовод, тот, кто сопровождает группу и рассказывает о местах; это подходит к работе в Берлине.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-0c2b1da49d5c",
+          "label": "traveller",
+          "target": "practice-13-main-v17-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8a676b6b9efd",
+          "label": "driver",
+          "target": "practice-13-main-v17-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5e81c3ba4571",
+          "label": "tour guide",
+          "target": "practice-13-main-v17-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13",
+      "practice": {
+        "hint": "человек, который водит экскурсии",
+        "solution": {
+          "text": "My sister works as a tour guide in Berlin.",
+          "translation": "Моя сестра работает экскурсоводом в Берлине.",
+          "explanation": "Tour guide — экскурсовод, тот, кто сопровождает группу и рассказывает о местах; это подходит к работе в Берлине."
+        }
+      }
+    },
+    {
+      "id": "practice-13-main-v17-05-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The hotel has a small map for every ____ who arrives without one.",
+      "speakerId": "jo",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.05"
+      ],
+      "caption": "Учебная ситуация. На стойке регистрации гостям выдают карту города.",
+      "exercise": {
+        "skill": "v17.05",
+        "correct": "pick-a7380c4d1b46",
+        "feedback": "Traveller — путешественник, человек в дороге; карта нужна именно ему. Journey и trip — это поездка, а не человек, поэтому они не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6b1928925ced",
+          "label": "trip",
+          "target": "practice-13-main-v17-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a7380c4d1b46",
+          "label": "traveller",
+          "target": "practice-13-main-v17-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-136c7d3a31a8",
+          "label": "journey",
+          "target": "practice-13-main-v17-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13",
+      "practice": {
+        "hint": "человек, который путешествует",
+        "solution": {
+          "text": "The hotel has a small map for every traveller who arrives without one.",
+          "translation": "В отеле есть небольшая карта для каждого путешественника, который приезжает без неё.",
+          "explanation": "Traveller — путешественник, человек в дороге; карта нужна именно ему. Journey и trip — это поездка, а не человек, поэтому они не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-13-main-v17-06-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Their ____ to Berlin is early in the morning.",
+      "speakerId": "jo",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.06"
+      ],
+      "caption": "Учебная ситуация. Друзья обсуждают поездку на самолёте и время вылета.",
+      "exercise": {
+        "skill": "v17.06",
+        "correct": "pick-c00a2f78a215",
+        "feedback": "Flight — это рейс, полёт на самолёте; в предложении говорится именно о рейсе в Берлин, который вылетает рано утром.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ce44dec3e2d8",
+          "label": "airline",
+          "target": "practice-13-main-v17-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-aadb0323bf32",
+          "label": "airport",
+          "target": "practice-13-main-v17-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c00a2f78a215",
+          "label": "flight",
+          "target": "practice-13-main-v17-07-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13",
+      "practice": {
+        "hint": "перелёт на самолёте по определённому маршруту",
+        "solution": {
+          "text": "Their flight to Berlin is early in the morning.",
+          "translation": "Их рейс в Берлин ранним утром.",
+          "explanation": "Flight — это рейс, полёт на самолёте; в предложении говорится именно о рейсе в Берлин, который вылетает рано утром."
+        }
+      }
+    },
+    {
+      "id": "practice-13-main-v17-07-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "This ____ has two flights to Spain today.",
+      "speakerId": "jo",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.07"
+      ],
+      "caption": "Учебная ситуация. В аэропорту говорят о компании, которая выполняет рейсы.",
+      "exercise": {
+        "skill": "v17.07",
+        "correct": "pick-429182d039bb",
+        "feedback": "Airline — авиакомпания, организация, которая выполняет рейсы; именно у неё сегодня два рейса в Испанию.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-4570ce4b8f95",
+          "label": "flight",
+          "target": "practice-13-main-v17-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-31e760fbecbf",
+          "label": "airport",
+          "target": "practice-13-main-v17-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-429182d039bb",
+          "label": "airline",
+          "target": "practice-13-main-v17-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13",
+      "practice": {
+        "hint": "компания, которая выполняет рейсы",
+        "solution": {
+          "text": "This airline has two flights to Spain today.",
+          "translation": "У этой авиакомпании сегодня два рейса в Испанию.",
+          "explanation": "Airline — авиакомпания, организация, которая выполняет рейсы; именно у неё сегодня два рейса в Испанию."
+        }
+      }
+    },
+    {
+      "id": "practice-13-main-v17-08-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "At the gate, please show your ____ and your ticket.",
+      "speakerId": "lev",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.08"
+      ],
+      "caption": "Учебная ситуация. Объявление перед посадкой на самолёт.",
+      "exercise": {
+        "skill": "v17.08",
+        "correct": "pick-d1e8f4d5a3ad",
+        "feedback": "Boarding pass — посадочный талон, документ для посадки на рейс; рядом упомянут билет, но показать нужно именно посадочный талон.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d1e8f4d5a3ad",
+          "label": "boarding pass",
+          "target": "practice-13-main-v17-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-55f64b801618",
+          "label": "journey",
+          "target": "practice-13-main-v17-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-60eb514db794",
+          "label": "trip",
+          "target": "practice-13-main-v17-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "документ, который нужен именно для посадки",
+        "solution": {
+          "text": "At the gate, please show your boarding pass and your ticket.",
+          "translation": "У выхода на посадку, пожалуйста, покажите свой посадочный талон и билет.",
+          "explanation": "Boarding pass — посадочный талон, документ для посадки на рейс; рядом упомянут билет, но показать нужно именно посадочный талон."
+        }
+      }
+    },
+    {
+      "id": "practice-13-main-v17-09-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ for our hotel is at three.",
+      "speakerId": "jo",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.09"
+      ],
+      "caption": "Учебная ситуация. Семья уточняет время прибытия в гостиницу.",
+      "exercise": {
+        "skill": "v17.09",
+        "correct": "pick-cc56126e23bb",
+        "feedback": "Check-in — регистрация, в том числе в гостинице; здесь указано время регистрации в отеле.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ffa320fb24c0",
+          "label": "check",
+          "target": "practice-13-main-v17-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cc56126e23bb",
+          "label": "check-in",
+          "target": "practice-13-main-v17-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-98ec91752bf0",
+          "label": "booking",
+          "target": "practice-13-main-v17-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13",
+      "practice": {
+        "hint": "регистрация в гостинице или на рейс",
+        "solution": {
+          "text": "The check-in for our hotel is at three.",
+          "translation": "Регистрация в нашем отеле в три часа.",
+          "explanation": "Check-in — регистрация, в том числе в гостинице; здесь указано время регистрации в отеле."
+        }
+      }
+    },
+    {
+      "id": "practice-13-main-v17-10-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "How much ____ do you have with you?",
+      "speakerId": "jo",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.10"
+      ],
+      "caption": "Учебная ситуация. Сотрудник аэропорта спрашивает пассажира о вещах.",
+      "exercise": {
+        "skill": "v17.10",
+        "correct": "pick-0f3579602330",
+        "feedback": "Luggage — неисчисляемое существительное «багаж»; сочетание how much подходит именно к нему.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-0f3579602330",
+          "label": "luggage",
+          "target": "practice-13-main-v17-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cf225eb0122a",
+          "label": "suitcase",
+          "target": "practice-13-main-v17-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2975ce387717",
+          "label": "bag",
+          "target": "practice-13-main-v17-10-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13",
+      "practice": {
+        "hint": "багаж, неисчисляемое слово",
+        "solution": {
+          "text": "How much luggage do you have with you?",
+          "translation": "Сколько багажа у вас с собой?",
+          "explanation": "Luggage — неисчисляемое существительное «багаж»; сочетание how much подходит именно к нему."
+        }
+      }
+    },
+    {
+      "id": "practice-13-main-v17-11-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "A traveller left this ____ after check-in, and it is too heavy to carry.",
+      "speakerId": "jo",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.11"
+      ],
+      "caption": "Учебная ситуация. Сотрудник нашёл вещь у стойки регистрации.",
+      "exercise": {
+        "skill": "v17.11",
+        "correct": "pick-bc7778e0f659",
+        "feedback": "Suitcase — чемодан; именно его можно оставить после регистрации и назвать тяжёлым.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.11"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5478660cf0aa",
+          "label": "trip",
+          "target": "practice-13-main-v17-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ce5bcf9e7003",
+          "label": "journey",
+          "target": "practice-13-main-v17-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-bc7778e0f659",
+          "label": "suitcase",
+          "target": "practice-13-main-v17-12-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13",
+      "practice": {
+        "hint": "большой тяжёлый чемодан",
+        "solution": {
+          "text": "A traveller left this suitcase after check-in, and it is too heavy to carry.",
+          "translation": "Путешественник оставил этот чемодан после регистрации, и его слишком тяжело нести.",
+          "explanation": "Suitcase — чемодан; именно его можно оставить после регистрации и назвать тяжёлым."
+        }
+      }
+    },
+    {
+      "id": "practice-13-main-v17-12-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Is that ____ his too? It is on the floor beside the bed.",
+      "speakerId": "lev",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.12"
+      ],
+      "caption": "Учебная ситуация. В комнате на полу у кровати лежит вещь гостя.",
+      "exercise": {
+        "skill": "v17.12",
+        "correct": "pick-801449040a5d",
+        "feedback": "Backpack — рюкзак; это предмет, который можно положить на пол рядом с кроватью.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-bc54f3993b5b",
+          "label": "journey",
+          "target": "practice-13-main-v17-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-801449040a5d",
+          "label": "backpack",
+          "target": "practice-13-main-v17-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ed3865a12b34",
+          "label": "trip",
+          "target": "practice-13-main-v17-12-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "рюкзак, который носят на спине",
+        "solution": {
+          "text": "Is that backpack his too? It is on the floor beside the bed.",
+          "translation": "Этот рюкзак тоже его? Он на полу рядом с кроватью.",
+          "explanation": "Backpack — рюкзак; это предмет, который можно положить на пол рядом с кроватью."
+        }
+      }
+    },
+    {
+      "id": "practice-13-main-v17-14-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Before the trip to Italy, Marta wants to buy ____ for the whole family.",
+      "speakerId": "jo",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v17.14"
+      ],
+      "caption": "Учебная ситуация. Марта собирается в поездку и думает о защите на случай проблем в дороге.",
+      "exercise": {
+        "skill": "v17.14",
+        "correct": "pick-d557cb0a9968",
+        "feedback": "«Travel insurance» — это страховка для путешествия, то есть защита в дороге. «Journey» и «trip» означают саму поездку, а не страховку.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v17.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-41063b813463",
+          "label": "journey",
+          "target": "practice-13-main-v17-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-be965bfa29e8",
+          "label": "trip",
+          "target": "practice-13-main-v17-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d557cb0a9968",
+          "label": "travel insurance",
+          "target": "practice-13-main-g01-q17dafd34-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-13",
+      "practice": {
+        "hint": "Нужна защита на время поездки, а не сама поездка.",
+        "solution": {
+          "text": "Before the trip to Italy, Marta wants to buy travel insurance for the whole family.",
+          "translation": "Перед поездкой в Италию Марта хочет купить страховку для путешествия для всей семьи.",
+          "explanation": "«Travel insurance» — это страховка для путешествия, то есть защита в дороге. «Journey» и «trip» означают саму поездку, а не страховку."
+        }
+      }
+    },
+    {
+      "id": "practice-13-main-g01-q17dafd34-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Jo ____ two portions yesterday.",
+      "speakerId": "lev",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "g01-q17dafd34"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "Exactly. Now this package is Mae’s. I made two portions yesterday.",
+        "translation": "Именно. А эта посылка Мэй. Вчера приготовила две порции.",
+        "explanation": "Yesterday указывает на законченный день в прошлом. Make имеет неправильную форму made. Makes — настоящее; was make не является формой Past Simple."
+      },
+      "exercise": {
+        "skill": "g01-q17dafd34",
+        "correct": "option-0",
+        "feedback": "Yesterday указывает на законченный день в прошлом. Make имеет неправильную форму made. Makes — настоящее; was make не является формой Past Simple.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "was make",
+          "target": "practice-13-main-g01-q17dafd34-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "made",
+          "target": "practice-13-main-g01-q17dafd34-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "makes",
+          "target": "practice-13-main-g01-q17dafd34-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-13-main-g01-q17dafd34-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yesterday she ____ a cake for her sister.",
+      "speakerId": "lev",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "g01-q17dafd34"
+      ],
+      "caption": "Учебная ситуация. Речь о завершённом действии в прошлом.",
+      "exercise": {
+        "skill": "g01-q17dafd34",
+        "correct": "pick-24b7533b9f58",
+        "feedback": "Слово yesterday указывает на законченное прошлое, поэтому нужна форма Past Simple made.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g01-q17dafd34"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6cc420df57c2",
+          "label": "make",
+          "target": "practice-13-main-g01-q17dafd34-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d0f40d5972c2",
+          "label": "making",
+          "target": "practice-13-main-g01-q17dafd34-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-24b7533b9f58",
+          "label": "made",
+          "target": "u13-decision",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "прошедшее время от глагола «делать, готовить»",
+        "solution": {
+          "text": "Yesterday she made a cake for her sister.",
+          "translation": "Вчера она приготовила торт для своей сестры.",
+          "explanation": "Слово yesterday указывает на законченное прошлое, поэтому нужна форма Past Simple made."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Джо может подтвердить заказ и время, но не получателя еды.",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-13",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v17.01",
+        "kind": "word",
+        "title": "trip",
+        "meaning": "поездка"
+      },
+      {
+        "key": "v17.02",
+        "kind": "word",
+        "title": "journey",
+        "meaning": "путь; поездка как процесс"
+      },
+      {
+        "key": "v17.03",
+        "kind": "word",
+        "title": "tour",
+        "meaning": "тур; экскурсия"
+      },
+      {
+        "key": "v17.04",
+        "kind": "word",
+        "title": "tour guide",
+        "meaning": "экскурсовод"
+      },
+      {
+        "key": "v17.05",
+        "kind": "word",
+        "title": "traveller / traveler",
+        "meaning": "путешественник"
+      },
+      {
+        "key": "v17.06",
+        "kind": "word",
+        "title": "flight",
+        "meaning": "рейс; полёт"
+      },
+      {
+        "key": "v17.07",
+        "kind": "word",
+        "title": "airline",
+        "meaning": "авиакомпания"
+      },
+      {
+        "key": "v17.08",
+        "kind": "word",
+        "title": "boarding pass",
+        "meaning": "посадочный талон"
+      },
+      {
+        "key": "v17.09",
+        "kind": "word",
+        "title": "check-in",
+        "meaning": "регистрация на рейс или в гостиницу"
+      },
+      {
+        "key": "v17.10",
+        "kind": "word",
+        "title": "luggage / baggage",
+        "meaning": "багаж, неисчисляемое"
+      },
+      {
+        "key": "v17.11",
+        "kind": "word",
+        "title": "suitcase",
+        "meaning": "чемодан"
+      },
+      {
+        "key": "v17.12",
+        "kind": "word",
+        "title": "backpack / rucksack",
+        "meaning": "рюкзак"
+      },
+      {
+        "key": "v17.13",
+        "kind": "word",
+        "title": "passport",
+        "meaning": "паспорт; документ в поездке"
+      },
+      {
+        "key": "v17.14",
+        "kind": "word",
+        "title": "travel insurance",
+        "meaning": "страховка для путешествия"
+      },
+      {
+        "key": "g01",
+        "kind": "grammar",
+        "title": "Past Simple — законченное прошлое",
+        "meaning": "Past Simple помогает рассказать о завершённых событиях, прошлых состояниях и привычках. Мы смотрим на событие как на факт прошлого. Время может быть названо прямо или понятно из разговора.",
+        "example": "Exactly. Now this package is Mae’s. I made two portions yesterday."
+      },
+      {
+        "key": "g01-q17dafd34",
+        "kind": "grammar",
+        "title": "Past Simple — законченное прошлое",
+        "meaning": "Past Simple помогает рассказать о завершённых событиях, прошлых состояниях и привычках. Мы смотрим на событие как на факт прошлого. Время может быть названо прямо или понятно из разговора.",
+        "example": "Exactly. Now this package is Mae’s. I made two portions yesterday."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e13.time",
+    "carryFlags": [
+      "kept",
+      "e02.lock",
+      "e03.hold",
+      "e04.times",
+      "e05.punch",
+      "e06.call",
+      "e07.report",
+      "e08.own",
+      "e09.seat",
+      "e10.ruth",
+      "e11.cook",
+      "e12.trace"
+    ],
+    "ambienceId": "r13-rain",
+    "contact": "jo",
+    "contactRole": "Кафе",
+    "phoneContext": "Джо может подтвердить заказ и время, но не получателя еды.",
+    "openings": [
+      "The order has a time, Lev. It does not have the name of a second person.",
+      "The order has a time, Lev. It does not have the name of a second person."
+    ],
+    "reply": "Good. I can keep the order page for you to check.",
+    "presentation": {
+      "location": "Мотель Джо",
+      "time": "Утро субботы",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 13 сохранена"
+    },
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e13.time"
+    ],
+    "settingVariants": [],
+    "phoneVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g01",
+        "title": "Past Simple — законченное прошлое",
+        "overview": "Past Simple помогает рассказать о завершённых событиях, прошлых состояниях и привычках. Мы смотрим на событие как на факт прошлого. Время может быть названо прямо или понятно из разговора.",
+        "sections": [
+          {
+            "title": "Когда выбирать это время",
+            "paragraphs": [
+              "Используй Past Simple с yesterday, last night, two days ago, in 2006 и другими указаниями на закончившийся период. Цепочка событий в рассказе обычно тоже передаётся этим временем.",
+              "Даже без даты Past Simple подходит, если собеседники уже обсуждают конкретный прошлый случай. Вопрос What happened? просит рассказать, что произошло."
+            ],
+            "examples": [
+              {
+                "en": "The bus stopped. Owen opened the door.",
+                "ru": "Автобус остановился. Оуэн открыл дверь.",
+                "explanation": "Два последовательных завершённых действия."
+              },
+              {
+                "en": "I lived here as a child.",
+                "ru": "В детстве я жил здесь.",
+                "explanation": "Прошлое состояние, а не обязательно короткое действие."
+              },
+              {
+                "en": "Did you call my mom last night?",
+                "ru": "Ты звонил моей маме вчера вечером?",
+                "explanation": "В вопросе прошлое выражает did, а call остаётся в начальной форме."
+              }
+            ]
+          },
+          {
+            "title": "Утверждение, отрицание и вопрос",
+            "paragraphs": [
+              "V1 обозначает начальную форму глагола, V2 — форму прошедшего времени. У правильных глаголов V2 оканчивается на -ed; неправильные формы нужно запоминать. После did и didn’t возвращайся к V1."
+            ],
+            "table": {
+              "headers": [
+                "Форма",
+                "Схема",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Утверждение",
+                  "Подлежащее + V2",
+                  "Mae called. / Owen left."
+                ],
+                [
+                  "Отрицание",
+                  "Подлежащее + did not (didn’t) + V1",
+                  "Mae didn’t call."
+                ],
+                [
+                  "Общий вопрос",
+                  "Did + подлежащее + V1?",
+                  "Did Owen leave?"
+                ],
+                [
+                  "Специальный вопрос",
+                  "Вопросительное слово + did + подлежащее + V1?",
+                  "When did Owen leave?"
+                ],
+                [
+                  "Короткий ответ",
+                  "Yes, … did. / No, … didn’t.",
+                  "Yes, he did. / No, he didn’t."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Особые формы и написание",
+            "paragraphs": [
+              "У be свои формы was (I, he, she, it) и were (you, we, they). Ему не нужен did: Was she here? — No, she wasn’t.",
+              "В -ed-формах конечная e получает только -d (live → lived), согласная + y меняется на -ied (carry → carried). У коротких ударных глаголов последняя согласная иногда удваивается (stop → stopped). Частые неправильные формы: go → went, see → saw, take → took, write → wrote.",
+              "Если who само является подлежащим, did обычно не нужен: Who called? — Кто позвонил? Сравни Who did you call? — Кому ты позвонил?"
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Did she called?",
+            "right": "Did she call?",
+            "explanation": "Прошедшее время уже выражено словом did."
+          },
+          {
+            "wrong": "She didn’t went home.",
+            "right": "She didn’t go home.",
+            "explanation": "После didn’t нужна начальная форма go."
+          },
+          {
+            "wrong": "Did he was here?",
+            "right": "Was he here?",
+            "explanation": "Be образует вопрос без did."
+          }
+        ],
+        "recap": [
+          "Прошлый период уже закончился или известен из контекста?",
+          "Есть did или didn’t? Тогда основной глагол ставится в V1.",
+          "Если глагол be, выбери was/were вместо did."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-012-phone",
+      "version": "1.0.0",
+      "goal": "Джо может подтвердить заказ и время, но не получателя еды.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "Then I can write the time, not guess who was there.",
+              "translation": "Тогда могу записать время, а не гадать, кто там был.",
+              "response": [
+                {
+                  "text": "Good. I can keep the order page for you to check.",
+                  "translation": "Хорошо. Могу сохранить страницу заказа для проверки."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "The order has a time, Lev. It does not have the name of a second person.",
+        "translation": "У заказа есть время, Лев. Имени второго человека нет."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "У заказа есть время, Лев. Имени второго человека нет.",
+        "У заказа есть время, Лев. Имени второго человека нет."
+      ],
+      "replies": [
+        {
+          "text": "Then I can write the time, not guess who was there.",
+          "translation": "Тогда могу записать время, а не гадать, кто там был."
+        }
+      ],
+      "patterns": [
+        "Then I can write the time, not guess who was there.",
+        "One minute, Lev. A traveller left this suitcase after check-in.",
+        "Is that backpack his too? I can move it away from the door.",
+        "Yes. He is a tour guide. His group is upstairs after a long journey.",
+        "Did they come for a tour of the mountains?",
+        "For a walking trip. Their flight was late, and the airline lost more luggage.",
+        "Do they need their boarding pass to ask about it?",
+        "And the bag number. Not a passport for me to copy. They can call their travel insurance too.",
+        "Then a bag number tells you which bag. Not where the person went.",
+        "Exactly. Now this package is Mae’s. I made two portions yesterday.",
+        "Two people? Or one hungry person?",
+        "We do not know. She asked me to send them to Lower Post. Both halves are still wrapped.",
+        "But your order number can tell us the time.",
+        "Yes. That is a question my book can answer."
+      ]
+    },
+    "reviewTemplates": [
+      {
+        "skill": "v17.01",
+        "prompt": "For a walking ____. Their flight was late, and the airline lost more luggage.",
+        "answer": "trip",
+        "wrong": [
+          "journey",
+          "tour"
+        ],
+        "feedback": "Восстановите выражение «поездка» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.02",
+        "prompt": "Yes. He is a tour guide. His group is upstairs after a long ____.",
+        "answer": "journey",
+        "wrong": [
+          "trip",
+          "tour"
+        ],
+        "feedback": "Восстановите выражение «путь; поездка как процесс» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.03",
+        "prompt": "Yes. He is a ____ guide. His group is upstairs after a long journey.",
+        "answer": "tour",
+        "wrong": [
+          "trip",
+          "journey"
+        ],
+        "feedback": "Восстановите выражение «тур; экскурсия» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.04",
+        "prompt": "Yes. He is a ____. His group is upstairs after a long journey.",
+        "answer": "tour guide",
+        "wrong": [
+          "trip",
+          "journey"
+        ],
+        "feedback": "Восстановите выражение «экскурсовод» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.05",
+        "prompt": "One minute, Lev. A ____ left this suitcase after check-in.",
+        "answer": "traveller",
+        "wrong": [
+          "trip",
+          "journey"
+        ],
+        "feedback": "Восстановите выражение «путешественник» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.06",
+        "prompt": "For a walking trip. Their ____ was late, and the airline lost more luggage.",
+        "answer": "flight",
+        "wrong": [
+          "trip",
+          "journey"
+        ],
+        "feedback": "Восстановите выражение «рейс; полёт» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.07",
+        "prompt": "For a walking trip. Their flight was late, and the ____ lost more luggage.",
+        "answer": "airline",
+        "wrong": [
+          "trip",
+          "journey"
+        ],
+        "feedback": "Восстановите выражение «авиакомпания» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.08",
+        "prompt": "Do they need their ____ to ask about it?",
+        "answer": "boarding pass",
+        "wrong": [
+          "trip",
+          "journey"
+        ],
+        "feedback": "Восстановите выражение «посадочный талон» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.09",
+        "prompt": "One minute, Lev. A traveller left this suitcase after ____.",
+        "answer": "check-in",
+        "wrong": [
+          "trip",
+          "journey"
+        ],
+        "feedback": "Восстановите выражение «регистрация на рейс или в гостиницу» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.10",
+        "prompt": "For a walking trip. Their flight was late, and the airline lost more ____.",
+        "answer": "luggage",
+        "wrong": [
+          "trip",
+          "journey"
+        ],
+        "feedback": "Восстановите выражение «багаж, неисчисляемое» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.11",
+        "prompt": "One minute, Lev. A traveller left this ____ after check-in.",
+        "answer": "suitcase",
+        "wrong": [
+          "trip",
+          "journey"
+        ],
+        "feedback": "Восстановите выражение «чемодан» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.12",
+        "prompt": "Is that ____ his too? I can move it away from the door.",
+        "answer": "backpack",
+        "wrong": [
+          "trip",
+          "journey"
+        ],
+        "feedback": "Восстановите выражение «рюкзак» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.13",
+        "prompt": "And the bag number. Not a ____ for me to copy. They can call their travel insurance too.",
+        "answer": "passport",
+        "wrong": [
+          "trip",
+          "journey"
+        ],
+        "feedback": "Восстановите выражение «паспорт; документ в поездке» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v17.14",
+        "prompt": "And the bag number. Not a passport for me to copy. They can call their ____ too.",
+        "answer": "travel insurance",
+        "wrong": [
+          "trip",
+          "journey"
+        ],
+        "feedback": "Восстановите выражение «страховка для путешествия» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g01-q17dafd34",
+        "prompt": "Jo ____ two portions yesterday.",
+        "answer": "made",
+        "wrong": [
+          "makes",
+          "was make"
+        ],
+        "feedback": "Yesterday указывает на законченный день в прошлом. Make имеет неправильную форму made. Makes — настоящее; was make не является формой Past Simple.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ]
+  }
+}

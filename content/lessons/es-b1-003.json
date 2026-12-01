@@ -1,0 +1,934 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.b1.es-b1-003",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "B1",
+    "title": "Два времени на экране",
+    "status": "draft",
+    "description": "Последняя казна · урок 3"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "treasury",
+      "path": "assets/spanish/treasury.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-2036baefe49b7405f195b396",
+      "path": "assets/voices/es-b1/2036baefe49b7405f195b396.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-439ab57391bc6d039c9c4c28",
+      "path": "assets/voices/es-b1/439ab57391bc6d039c9c4c28.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-173f60e32cc839c1fbcfa1b6",
+      "path": "assets/voices/es-b1/173f60e32cc839c1fbcfa1b6.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-2dae8ac1eec9c13e385e0e68",
+      "path": "assets/voices/es-b1/2dae8ac1eec9c13e385e0e68.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8fe417de82f3b62c12d5cdc8",
+      "path": "assets/voices/es-b1/8fe417de82f3b62c12d5cdc8.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8c053b2742e447b5f2684e5b",
+      "path": "assets/voices/es-b1/8c053b2742e447b5f2684e5b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-cbddf95ad9fec31995cef5c2",
+      "path": "assets/voices/es-b1/cbddf95ad9fec31995cef5c2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-cc2b7848818cdbd465320eff",
+      "path": "assets/voices/es-b1/cc2b7848818cdbd465320eff.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c564ea88558bead0dd353c46",
+      "path": "assets/voices/es-b1/c564ea88558bead0dd353c46.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c5455b69b48bec6eb0407d03",
+      "path": "assets/voices/es-b1/c5455b69b48bec6eb0407d03.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-6c18be297766f85ce103396c",
+      "path": "assets/voices/es-b1/6c18be297766f85ce103396c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e844d87b7005b9f919d1005f",
+      "path": "assets/voices/es-b1/e844d87b7005b9f919d1005f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-fd7129de808708ddbb5bad5b",
+      "path": "assets/voices/es-b1/fd7129de808708ddbb5bad5b.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.b1.g05",
+      "description": "Pluscuamperfecto: había/habías/había/habíamos/habíais/habían + причастие. Действие уже завершилось к другому моменту прошлого. Причастие не согласуется: había escrito, habían abierto. Сначала определите две временные точки; более раннюю обозначьте этой формой."
+    },
+    {
+      "id": "es.b1.v01.11",
+      "description": "цель"
+    },
+    {
+      "id": "es.b1.v01.12",
+      "description": "цель; конечный ориентир"
+    },
+    {
+      "id": "es.b1.v01.13",
+      "description": "мечта; сон"
+    },
+    {
+      "id": "es.b1.v01.14",
+      "description": "возможность; подходящий случай"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Никита останавливает запись на собственной ладони: на ней ещё нет пореза, который он получил сегодня утром. Инес кладёт рядом сведения об отправке. Видеофайл снят вчера, доставлен сегодня. Задержка неприятна, но в ней нет путешествия во времени.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-2",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-2",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-2",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-2",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Lo marco como envío retrasado.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero guardar el archivo original.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Cuando recibí el vídeo, ya había llegado a Lima.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-2036baefe49b7405f195b396"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Pero lo habías grabado el día anterior.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-439ab57391bc6d039c9c4c28"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La fecha de envío no es la fecha de grabación.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-173f60e32cc839c1fbcfa1b6"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Por eso guardamos las dos.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-2dae8ac1eec9c13e385e0e68"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Grabación: ayer / Recepción: hoy",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-8fe417de82f3b62c12d5cdc8",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el objetivo",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "el objetivo",
+          "note": "es.b1.v01.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-8c053b2742e447b5f2684e5b",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «цель»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-correct",
+          "label": "el objetivo",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "el origen",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "la trayectoria",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v01.11"
+      ],
+      "exercise": {
+        "skill": "es.b1.v01.11",
+        "correct": "word-task-0-correct",
+        "feedback": "el objetivo — цель. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la meta",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "la meta",
+          "note": "es.b1.v01.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-cbddf95ad9fec31995cef5c2",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «цель; конечный ориентир»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-correct",
+          "label": "la meta",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "el origen",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "la trayectoria",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v01.12"
+      ],
+      "exercise": {
+        "skill": "es.b1.v01.12",
+        "correct": "word-task-1-correct",
+        "feedback": "la meta — цель; конечный ориентир. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el sueño",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "el sueño",
+          "note": "es.b1.v01.13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-cc2b7848818cdbd465320eff",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «мечта; сон»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-correct",
+          "label": "el sueño",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "el origen",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "la trayectoria",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v01.13"
+      ],
+      "exercise": {
+        "skill": "es.b1.v01.13",
+        "correct": "word-task-2-correct",
+        "feedback": "el sueño — мечта; сон. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la oportunidad",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "la oportunidad",
+          "note": "es.b1.v01.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-c564ea88558bead0dd353c46",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «возможность; подходящий случай»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-correct",
+          "label": "la oportunidad",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "el origen",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "la trayectoria",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v01.14"
+      ],
+      "exercise": {
+        "skill": "es.b1.v01.14",
+        "correct": "word-task-3-correct",
+        "feedback": "la oportunidad — возможность; подходящий случай. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "До нашего прихода: Vidal ya ____ salido",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "До нашего прихода: Vidal ya ____ salido",
+          "note": "es.b1.g05"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-correct",
+          "label": "había",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "hubo",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "ha ayer",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.b1.g05"
+      ],
+      "exercise": {
+        "skill": "es.b1.g05",
+        "correct": "grammar-correct",
+        "feedback": "había. Уход предшествует другому прошлому событию — нашему приходу.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Cuando llegamos, Vidal ya había salido.",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Cuando llegamos, Vidal ya había salido.",
+          "note": "es.b1.g05"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-c5455b69b48bec6eb0407d03",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No vimos el cambio porque alguien había borrado la fecha.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-6c18be297766f85ce103396c",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Какое событие произошло раньше получения?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Запись видео; камера не показала будущего.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Anotamos las dos fechas.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.b1.choice-3": true
+          },
+          "journalEntry": "В журнале остаётся проверяемая последовательность."
+        },
+        {
+          "id": "decision-1",
+          "label": "Comparamos también la imagen.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.b1.choice-3": false
+          },
+          "journalEntry": "Дата подтверждается вторым независимым признаком."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sin borrar ninguna.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-e844d87b7005b9f919d1005f"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале остаётся проверяемая последовательность.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La mano aún no tiene esa herida.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "voiceId": "voice-fd7129de808708ddbb5bad5b"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Дата подтверждается вторым независимым признаком.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.b1.g05",
+        "kind": "grammar",
+        "title": "Pluscuamperfecto: предшествование в прошлом",
+        "meaning": "Pluscuamperfecto: había/habías/había/habíamos/habíais/habían + причастие. Действие уже завершилось к другому моменту прошлого. Причастие не согласуется: había escrito, habían abierto. Сначала определите две временные точки; более раннюю обозначьте этой формой.",
+        "example": "Cuando llegamos, Vidal ya había salido."
+      },
+      {
+        "key": "es.b1.v01.11",
+        "kind": "word",
+        "title": "el objetivo",
+        "meaning": "цель"
+      },
+      {
+        "key": "es.b1.v01.12",
+        "kind": "word",
+        "title": "la meta",
+        "meaning": "цель; конечный ориентир"
+      },
+      {
+        "key": "es.b1.v01.13",
+        "kind": "word",
+        "title": "el sueño",
+        "meaning": "мечта; сон"
+      },
+      {
+        "key": "es.b1.v01.14",
+        "kind": "word",
+        "title": "la oportunidad",
+        "meaning": "возможность; подходящий случай"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.b1.choice-3",
+    "openings": [
+      "¿Qué está confirmado y qué falta comprobar?",
+      "¿Qué está confirmado y qué falta comprobar?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Два времени на экране. Запись: Grabación: ayer / Recepción: hoy. Подтверждённый ответ: Запись видео; камера не показала будущего.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "De acuerdo. Revisemos lo que está confirmado.",
+    "carryFlags": [
+      "es.b1.choice-1",
+      "es.b1.choice-2",
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Лима · горы",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 3 завершён"
+    }
+  }
+}

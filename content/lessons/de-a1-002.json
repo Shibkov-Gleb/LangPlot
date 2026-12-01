@@ -1,0 +1,983 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.de.a1.de-a1-002",
+    "version": "1.0.0",
+    "title": "У стойки",
+    "language": "de",
+    "level": "A1",
+    "status": "draft",
+    "description": "Первый день · урок 2"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "person-b3b66a6d8a",
+      "name": "Сотрудница",
+      "knownFacts": []
+    },
+    {
+      "id": "artjom",
+      "name": "Артём",
+      "knownFacts": []
+    },
+    {
+      "id": "person-d7fe06c27a",
+      "name": "Языковая практика",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "de.a1.v01.02",
+      "description": "доброе утро"
+    },
+    {
+      "id": "de.a1.v01.03",
+      "description": "добрый день"
+    },
+    {
+      "id": "de.a1.v01.06",
+      "description": "до свидания"
+    },
+    {
+      "id": "de.a1.v01.12",
+      "description": "извините; простите"
+    },
+    {
+      "id": "de.a1.v01.13",
+      "description": "извините (обращение)"
+    },
+    {
+      "id": "de.a1.v01.01",
+      "description": "здравствуйте; привет"
+    },
+    {
+      "id": "de.a1.v01.14",
+      "description": "да"
+    },
+    {
+      "id": "de.a1.g16.1",
+      "description": "Ich — я, du — ты; вежливое Sie — Вы. С Sie используется форма sind, даже при обращении к одному человеку."
+    },
+    {
+      "id": "de.a1.listen",
+      "description": "Понимание реплик и порядка диалога"
+    }
+  ],
+  "resources": [
+    {
+      "id": "airport",
+      "path": "assets/new-courses/airport.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-9e22006b3702558e903f6d87",
+      "path": "assets/voices/de-a1/9e22006b3702558e903f6d87.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-0fc568a18bd8d1ea88229f5b",
+      "path": "assets/voices/de-a1/0fc568a18bd8d1ea88229f5b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-a9597b5b4053e28a819a6ce2",
+      "path": "assets/voices/de-a1/a9597b5b4053e28a819a6ce2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-928d5e4ae2a26c3352dd9c96",
+      "path": "assets/voices/de-a1/928d5e4ae2a26c3352dd9c96.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9fa70e7eb83d8d86d6dc0d05",
+      "path": "assets/voices/de-a1/9fa70e7eb83d8d86d6dc0d05.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1127cf3310e281f0a0bf99cc",
+      "path": "assets/voices/de-a1/1127cf3310e281f0a0bf99cc.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-6ccbba20ad32958b41875193",
+      "path": "assets/voices/de-a1/6ccbba20ad32958b41875193.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-80a4582ebbe21686aa590630",
+      "path": "assets/voices/de-a1/80a4582ebbe21686aa590630.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1b1ccf67581c051ab36cae31",
+      "path": "assets/voices/de-a1/1b1ccf67581c051ab36cae31.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-eed80f1e2f356e56d4793443",
+      "path": "assets/voices/de-a1/eed80f1e2f356e56d4793443.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Сотрудница справочной ищет карандаш под телефоном. Артём показывает женщину у выхода, но там уже никого нет. Карточка пахнет мокрой бумагой.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-check",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-check-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a1.choice-1",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-check-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "de.a1.choice-1",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Артём принимает потёртую карточку. В памяти героя: «Danke.»",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Мара кладёт карточку на стойку; сотрудница возвращает её Артёму как забытую вещь. В памяти героя: «Nein, danke.»",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Из предыдущего действия · память героя"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Guten Morgen.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Guten Morgen",
+          "note": "de.a1.v01.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b3b66a6d8a",
+      "voiceId": "voice-9e22006b3702558e903f6d87"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Guten Morgen. Entschuldigung.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Guten Morgen",
+          "note": "de.a1.v01.02"
+        },
+        {
+          "text": "Entschuldigung",
+          "note": "de.a1.v01.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "artjom",
+      "voiceId": "voice-0fc568a18bd8d1ea88229f5b"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ja?",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Ja",
+          "note": "de.a1.v01.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b3b66a6d8a",
+      "voiceId": "voice-a9597b5b4053e28a819a6ce2"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Artjom Voronov.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "listening",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "artjom",
+      "voiceId": "voice-928d5e4ae2a26c3352dd9c96"
+    },
+    {
+      "id": "listening",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Вспомните диалог. Кто произносит «Artjom Voronov.»?",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "listening-wrong-0",
+          "label": "Сотрудница",
+          "target": "listening",
+          "setFlags": {}
+        },
+        {
+          "id": "listening-correct",
+          "label": "Артём",
+          "target": "document",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.listen"
+      ],
+      "caption": "Понимание диалога",
+      "exercise": {
+        "skill": "de.a1.listen",
+        "correct": "listening-correct",
+        "feedback": "Посмотрите порядок реплик в диалоге и попробуйте ещё раз.",
+        "review": false
+      }
+    },
+    {
+      "id": "document",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "ARTJOM VORONOV. Mara?",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-document",
+          "label": "Далее",
+          "target": "pronunciation",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Имя в записи сотрудницы · прочитайте документ"
+    },
+    {
+      "id": "pronunciation",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Guten Morgen: в Guten первая гласная долгая. В Tag конечный g звучит как k. Сопоставьте Guten Tag и Guten Morgen.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-pronunciation",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Звук и чтение · повторите реплики вслух"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Guten Morgen.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Guten Morgen",
+          "note": "de.a1.v01.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "vocab-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-9e22006b3702558e903f6d87",
+      "caption": "Активное слово · guten Morgen"
+    },
+    {
+      "id": "vocab-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mitarbeiterin: ____.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-0-correct",
+          "label": "Guten Morgen",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-0-wrong-1",
+          "label": "Guten Tag",
+          "target": "vocab-0",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-0-wrong-2",
+          "label": "Auf Wiedersehen",
+          "target": "vocab-0",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.02"
+      ],
+      "caption": "Вставьте слово: доброе утро.",
+      "exercise": {
+        "skill": "de.a1.v01.02",
+        "correct": "vocab-0-correct",
+        "feedback": "Подумайте о значении «доброе утро». Правильная модель: Mitarbeiterin: Guten Morgen.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Guten Tag.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Guten Tag",
+          "note": "de.a1.v01.03"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "vocab-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-9fa70e7eb83d8d86d6dc0d05",
+      "caption": "Активное слово · guten Tag"
+    },
+    {
+      "id": "vocab-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sofia: ____.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-1-wrong-0",
+          "label": "Auf Wiedersehen",
+          "target": "vocab-1",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-1-wrong-1",
+          "label": "Entschuldigung",
+          "target": "vocab-1",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-1-correct",
+          "label": "Guten Tag",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.03"
+      ],
+      "caption": "Вставьте слово: добрый день.",
+      "exercise": {
+        "skill": "de.a1.v01.03",
+        "correct": "vocab-1-correct",
+        "feedback": "Подумайте о значении «добрый день». Правильная модель: Sofia: Guten Tag.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Auf Wiedersehen.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Auf Wiedersehen",
+          "note": "de.a1.v01.06"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "vocab-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-1127cf3310e281f0a0bf99cc",
+      "caption": "Активное слово · auf Wiedersehen"
+    },
+    {
+      "id": "vocab-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Mitarbeiterin: ____.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-2-wrong-0",
+          "label": "Entschuldigen Sie",
+          "target": "vocab-2",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-2-correct",
+          "label": "Auf Wiedersehen",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-2-wrong-2",
+          "label": "Entschuldigung",
+          "target": "vocab-2",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.06"
+      ],
+      "caption": "Вставьте слово: до свидания.",
+      "exercise": {
+        "skill": "de.a1.v01.06",
+        "correct": "vocab-2-correct",
+        "feedback": "Подумайте о значении «до свидания». Правильная модель: Mitarbeiterin: Auf Wiedersehen.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entschuldigung.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Entschuldigung",
+          "note": "de.a1.v01.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "vocab-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-6ccbba20ad32958b41875193",
+      "caption": "Активное слово · Entschuldigung"
+    },
+    {
+      "id": "vocab-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Artjom: ____.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-3-correct",
+          "label": "Entschuldigung",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-3-wrong-1",
+          "label": "Entschuldigen Sie",
+          "target": "vocab-3",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-3-wrong-2",
+          "label": "Guten Morgen",
+          "target": "vocab-3",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.12"
+      ],
+      "caption": "Вставьте слово: извините; простите.",
+      "exercise": {
+        "skill": "de.a1.v01.12",
+        "correct": "vocab-3-correct",
+        "feedback": "Подумайте о значении «извините; простите». Правильная модель: Artjom: Entschuldigung.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entschuldigen Sie.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Entschuldigen Sie",
+          "note": "de.a1.v01.13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-4",
+          "label": "Далее",
+          "target": "vocab-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-80a4582ebbe21686aa590630",
+      "caption": "Активное слово · entschuldigen Sie"
+    },
+    {
+      "id": "vocab-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Artjom: ____.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "vocab-4-wrong-0",
+          "label": "Guten Morgen",
+          "target": "vocab-4",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-4-wrong-1",
+          "label": "Guten Tag",
+          "target": "vocab-4",
+          "setFlags": {}
+        },
+        {
+          "id": "vocab-4-correct",
+          "label": "Entschuldigen Sie",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.v01.13"
+      ],
+      "caption": "Вставьте слово: извините (обращение).",
+      "exercise": {
+        "skill": "de.a1.v01.13",
+        "correct": "vocab-4-correct",
+        "feedback": "Подумайте о значении «извините (обращение)». Правильная модель: Artjom: Entschuldigen Sie.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ sind Frau Richter.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "Du",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "Sie",
+          "target": "grammar-reply",
+          "setFlags": {}
+        }
+      ],
+      "objectiveIds": [
+        "de.a1.g16.1"
+      ],
+      "caption": "Личные местоимения",
+      "exercise": {
+        "skill": "de.a1.g16.1",
+        "correct": "grammar-correct",
+        "feedback": "Ich — я, du — ты; вежливое Sie — Вы. С Sie используется форма sind, даже при обращении к одному человеку.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar-reply",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sie sind Frau Richter.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Sie sind Frau Richter.",
+          "note": "de.a1.g16.1"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-grammar-reply",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d7fe06c27a",
+      "voiceId": "voice-1b1ccf67581c051ab36cae31",
+      "caption": "Проверьте форму и повторите предложение целиком."
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Entschuldigen Sie.",
+          "target": "answer-0",
+          "setFlags": {
+            "de.a1.choice-2": true
+          },
+          "journalEntry": "Артём просит сотрудницу повторить обращение."
+        },
+        {
+          "id": "decision-1",
+          "label": "Auf Wiedersehen.",
+          "target": "answer-1",
+          "setFlags": {
+            "de.a1.choice-2": false
+          },
+          "journalEntry": "Он заканчивает разговор и сохраняет запись с чужим именем."
+        }
+      ],
+      "caption": "Сюжетное решение · языковые ошибки его не меняют"
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ja, bitte.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Ja",
+          "note": "de.a1.v01.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b3b66a6d8a",
+      "voiceId": "voice-eed80f1e2f356e56d4793443"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Артём просит сотрудницу повторить обращение.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "converge",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Auf Wiedersehen.",
+      "resourceId": "airport",
+      "marks": [
+        {
+          "text": "Auf Wiedersehen",
+          "note": "de.a1.v01.06"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b3b66a6d8a",
+      "voiceId": "voice-1127cf3310e281f0a0bf99cc"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Он заканчивает разговор и сохраняет запись с чужим именем.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "converge",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "converge",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Сведения и ваш выбор записаны в журнале. Перед следующим шагом проверьте сообщения.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-converge",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Короткая пауза перед разговором.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь доступны на странице курса.",
+      "resourceId": "airport",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "de.a1.v01.02",
+        "kind": "word",
+        "title": "guten Morgen",
+        "meaning": "доброе утро",
+        "example": "Mitarbeiterin: Guten Morgen."
+      },
+      {
+        "key": "de.a1.v01.03",
+        "kind": "word",
+        "title": "guten Tag",
+        "meaning": "добрый день",
+        "example": "Sofia: Guten Tag."
+      },
+      {
+        "key": "de.a1.v01.06",
+        "kind": "word",
+        "title": "auf Wiedersehen",
+        "meaning": "до свидания",
+        "example": "Mitarbeiterin: Auf Wiedersehen."
+      },
+      {
+        "key": "de.a1.v01.12",
+        "kind": "word",
+        "title": "Entschuldigung",
+        "meaning": "извините; простите",
+        "example": "Artjom: Entschuldigung."
+      },
+      {
+        "key": "de.a1.v01.13",
+        "kind": "word",
+        "title": "entschuldigen Sie",
+        "meaning": "извините (обращение)",
+        "example": "Artjom: Entschuldigen Sie."
+      },
+      {
+        "key": "de.a1.v01.01",
+        "kind": "word",
+        "title": "hallo",
+        "meaning": "здравствуйте; привет",
+        "example": "Mara: Hallo."
+      },
+      {
+        "key": "de.a1.v01.14",
+        "kind": "word",
+        "title": "ja",
+        "meaning": "да",
+        "example": "Mara: Ja."
+      },
+      {
+        "key": "de.a1.g16.1",
+        "kind": "grammar",
+        "title": "Личные местоимения",
+        "meaning": "Ich — я, du — ты; вежливое Sie — Вы. С Sie используется форма sind, даже при обращении к одному человеку.",
+        "example": "Sie sind Frau Richter."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "de.a1.choice-2",
+    "openings": [
+      "Guten Tag, Artjom.",
+      "Guten Tag, Artjom."
+    ],
+    "carryFlags": [
+      "de.a1.choice-1",
+      "story.route-f"
+    ],
+    "contact": "person-b3b66a6d8a",
+    "contactRole": "Сообщение или короткая записка",
+    "phoneContext": "Обсуждайте только увиденную сцену и документ «Имя в записи сотрудницы»: ARTJOM VORONOV. Mara?\nВы знаете только произнесённое при вас и переданные вам сведения. Не раскрывайте будущие события. Учебные примеры не являются фактами сюжета.\nДва хода: ответьте на вопрос одной короткой репликой; затем уточните одну деталь показанного документа. Можно сказать, что ответа пока нет. Цель — сделать сведения понятными собеседнику, а не получить секретную улику.",
+    "reply": "Danke. Noch eine Frage?",
+    "presentation": {
+      "location": "Линденфельд · 2027",
+      "time": "Право на завтра",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 2 завершён"
+    },
+    "initialFlags": {},
+    "exportFlags": [
+      "story.route-f"
+    ],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": []
+  }
+}

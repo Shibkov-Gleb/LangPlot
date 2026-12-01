@@ -1,0 +1,1327 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-152",
+    "version": "1.0.0",
+    "title": "Монета не для этой кассы",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 152"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "marta",
+      "name": "Марта",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    },
+    {
+      "id": "person-2bd52022",
+      "name": "Продавец",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-ce29e2ee176dfe88f4fff078",
+      "path": "assets/voices/en-a1/ce29e2ee176dfe88f4fff078.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "post",
+      "path": "assets/season/lowerpost.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-a951ddeeaf13e568ba9a213d",
+      "path": "assets/voices/en-a1/a951ddeeaf13e568ba9a213d.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1d48384c0232c2cdddd15745",
+      "path": "assets/voices/en-a1/1d48384c0232c2cdddd15745.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3e662f15f2894459c8e96a61",
+      "path": "assets/voices/en-a1/3e662f15f2894459c8e96a61.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-adc9a361a9036fd3d8664e10",
+      "path": "assets/voices/en-a1/adc9a361a9036fd3d8664e10.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-2bfe42e7034ea73945a6d8aa",
+      "path": "assets/voices/en-a1/2bfe42e7034ea73945a6d8aa.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g29",
+      "description": "Сколько"
+    },
+    {
+      "id": "a1.v13.06",
+      "description": "shop assistant"
+    },
+    {
+      "id": "a1.v13.07",
+      "description": "money"
+    },
+    {
+      "id": "a1.v13.08",
+      "description": "euro"
+    },
+    {
+      "id": "a1.v13.09",
+      "description": "cent"
+    },
+    {
+      "id": "a1.v13.10",
+      "description": "price"
+    },
+    {
+      "id": "a1.v12.23",
+      "description": "drink (v)"
+    },
+    {
+      "id": "a1.v12.24",
+      "description": "order (v)"
+    },
+    {
+      "id": "a1.v12.25",
+      "description": "I'd like a coffee."
+    },
+    {
+      "id": "a1.v12.26",
+      "description": "The bill, please."
+    },
+    {
+      "id": "a1.v12.27",
+      "description": "Still water, please."
+    },
+    {
+      "id": "a1.v12.28",
+      "description": "Enjoy your meal!"
+    },
+    {
+      "id": "a1.v11.17",
+      "description": "fruit"
+    },
+    {
+      "id": "a1.v11.18",
+      "description": "apple"
+    },
+    {
+      "id": "a1.v11.19",
+      "description": "banana"
+    },
+    {
+      "id": "a1.v11.20",
+      "description": "orange (fruit)"
+    },
+    {
+      "id": "a1.v11.21",
+      "description": "lemon"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Илья по ошибке достаёт из дорожного отделения кошелька европейскую монету, оставшуюся после пересадки. Продавец спокойно возвращает её на ладонь: здесь расплачиваются другой валютой. Марта помогает сравнить обозначения, не смеясь над ошибкой. Нужные деньги лежат в соседнем отделении.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "previous-known",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Сравните ship и sheep: важны качество и длина гласного. Это звуковая пара для слуха; новые слова не входят в обязательный словарь сцены."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. What is the price?",
+      "resourceId": "post",
+      "marks": [
+        {
+          "text": "price",
+          "note": "a1.v13.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-ce29e2ee176dfe88f4fff078"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Your other money is here.",
+      "resourceId": "post",
+      "marks": [
+        {
+          "text": "money",
+          "note": "a1.v13.07"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-a951ddeeaf13e568ba9a213d"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Not for this shop. Sorry.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-1d48384c0232c2cdddd15745"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "This is a euro.",
+      "resourceId": "post",
+      "marks": [
+        {
+          "text": "euro",
+          "note": "a1.v13.08"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-2bd52022",
+      "voiceId": "voice-3e662f15f2894459c8e96a61",
+      "caption": "Сравните ship и sheep: важны качество и длина гласного. Это звуковая пара для слуха; новые слова не входят в обязательный словарь сцены."
+    },
+    {
+      "id": "previous-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья даёт разговору закончиться; в 152 они вместе заходят оплатить оставшуюся покупку.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-0",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья освобождает проход; в 152 Марта догоняет его у кассы.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-1",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-choice-0",
+          "label": "Продолжить",
+          "target": "previous-0",
+          "condition": {
+            "flag": "a1.decision.151",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-choice-1",
+          "label": "Продолжить",
+          "target": "previous-1",
+          "condition": {
+            "flag": "a1.decision.151",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-known-0",
+          "label": "Продолжить",
+          "target": "previous-choice",
+          "condition": {
+            "flag": "known.a1.decision.151",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-known-1",
+          "label": "Продолжить",
+          "target": "line-1",
+          "condition": {
+            "flag": "known.a1.decision.151",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "How ____ is it? (цена)",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "much",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "many",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "a",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Сколько»",
+      "objectiveIds": [
+        "a1.g29"
+      ],
+      "exercise": {
+        "skill": "a1.g29",
+        "correct": "answer-0",
+        "feedback": "How many — о считаемых предметах; how much — о веществе или цене.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "shop assistant\nmoney\neuro\ncent\nprice",
+      "resourceId": "post",
+      "marks": [
+        {
+          "text": "shop assistant",
+          "note": "a1.v13.06"
+        },
+        {
+          "text": "money",
+          "note": "a1.v13.07"
+        },
+        {
+          "text": "euro",
+          "note": "a1.v13.08"
+        },
+        {
+          "text": "cent",
+          "note": "a1.v13.09"
+        },
+        {
+          "text": "price",
+          "note": "a1.v13.10"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "shop assistant",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "euro",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "cent",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: продавец / продавщица",
+      "objectiveIds": [
+        "a1.v13.06"
+      ],
+      "exercise": {
+        "skill": "a1.v13.06",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "cent",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "price",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "money",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: деньги",
+      "objectiveIds": [
+        "a1.v13.07"
+      ],
+      "exercise": {
+        "skill": "a1.v13.07",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "cash",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "euro",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "price",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: евро",
+      "objectiveIds": [
+        "a1.v13.08"
+      ],
+      "exercise": {
+        "skill": "a1.v13.08",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "cent",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "cash",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "card",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: цент",
+      "objectiveIds": [
+        "a1.v13.09"
+      ],
+      "exercise": {
+        "skill": "a1.v13.09",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "card",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "change (money)",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "price",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: цена",
+      "objectiveIds": [
+        "a1.v13.10"
+      ],
+      "exercise": {
+        "skill": "a1.v13.10",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "The bill, please.",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "drink (v)",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I'd like a coffee.",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: пить",
+      "objectiveIds": [
+        "a1.v12.23"
+      ],
+      "exercise": {
+        "skill": "a1.v12.23",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "order (v)",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "The bill, please.",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "Still water, please.",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: заказывать",
+      "objectiveIds": [
+        "a1.v12.24"
+      ],
+      "exercise": {
+        "skill": "a1.v12.24",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Still water, please.",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "Enjoy your meal!",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "I'd like a coffee.",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Я хотел бы кофе.",
+      "objectiveIds": [
+        "a1.v12.25"
+      ],
+      "exercise": {
+        "skill": "a1.v12.25",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "water",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "The bill, please.",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "Enjoy your meal!",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Счёт, пожалуйста.",
+      "objectiveIds": [
+        "a1.v12.26"
+      ],
+      "exercise": {
+        "skill": "a1.v12.26",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-10",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "Still water, please.",
+          "target": "word-11",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "water",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "milk",
+          "target": "word-10",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Воду без газа, пожалуйста.",
+      "objectiveIds": [
+        "a1.v12.27"
+      ],
+      "exercise": {
+        "skill": "a1.v12.27",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 10,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-11",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "milk",
+          "target": "word-11",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "tea",
+          "target": "word-11",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "Enjoy your meal!",
+          "target": "word-12",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: Приятного аппетита!",
+      "objectiveIds": [
+        "a1.v12.28"
+      ],
+      "exercise": {
+        "skill": "a1.v12.28",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 11,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-12",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "orange (fruit)",
+          "target": "word-12",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "fruit",
+          "target": "word-13",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "banana",
+          "target": "word-12",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: фрукты",
+      "objectiveIds": [
+        "a1.v11.17"
+      ],
+      "exercise": {
+        "skill": "a1.v11.17",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 12,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-13",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "apple",
+          "target": "word-14",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "orange (fruit)",
+          "target": "word-13",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "lemon",
+          "target": "word-13",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: яблоко",
+      "objectiveIds": [
+        "a1.v11.18"
+      ],
+      "exercise": {
+        "skill": "a1.v11.18",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 13,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-14",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "lemon",
+          "target": "word-14",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "soup",
+          "target": "word-14",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "banana",
+          "target": "word-15",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: банан",
+      "objectiveIds": [
+        "a1.v11.19"
+      ],
+      "exercise": {
+        "skill": "a1.v11.19",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 14,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-15",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "salt",
+          "target": "word-15",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "orange (fruit)",
+          "target": "word-16",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "soup",
+          "target": "word-15",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: апельсин",
+      "objectiveIds": [
+        "a1.v11.20"
+      ],
+      "exercise": {
+        "skill": "a1.v11.20",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 15,
+        "total": 16
+      }
+    },
+    {
+      "id": "word-16",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "lemon",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "salt",
+          "target": "word-16",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "pepper",
+          "target": "word-16",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: лимон",
+      "objectiveIds": [
+        "a1.v11.21"
+      ],
+      "exercise": {
+        "skill": "a1.v11.21",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 16,
+        "total": 16
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Спросите цену и уточните, подходят ли выбранные деньги.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "What is the price? Is this right?",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Of course. Look here.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-adc9a361a9036fd3d8664e10"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. That is right.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-2bfe42e7034ea73945a6d8aa"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "Please help me with this.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.152": true
+          },
+          "journalEntry": "Марта показывает нужные монеты; в 153 Илья сам проверяет сдачу."
+        },
+        {
+          "id": "choose-b",
+          "label": "I have the right money.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.152": false
+          },
+          "journalEntry": "Илья достаёт нужные деньги; в 153 получает сдачу и чек."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Покупка заканчивается сдачей и небольшим бумажным чеком.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g29",
+        "kind": "grammar",
+        "title": "Сколько",
+        "meaning": "How many — о считаемых предметах; how much — о веществе или цене. A lot of подходит обоим типам.",
+        "example": "How much is it? (цена)"
+      },
+      {
+        "key": "a1.v13.06",
+        "kind": "word",
+        "title": "shop assistant",
+        "meaning": "продавец / продавщица"
+      },
+      {
+        "key": "a1.v13.07",
+        "kind": "word",
+        "title": "money",
+        "meaning": "деньги"
+      },
+      {
+        "key": "a1.v13.08",
+        "kind": "word",
+        "title": "euro",
+        "meaning": "евро"
+      },
+      {
+        "key": "a1.v13.09",
+        "kind": "word",
+        "title": "cent",
+        "meaning": "цент"
+      },
+      {
+        "key": "a1.v13.10",
+        "kind": "word",
+        "title": "price",
+        "meaning": "цена"
+      },
+      {
+        "key": "a1.v12.23",
+        "kind": "word",
+        "title": "drink (v)",
+        "meaning": "пить"
+      },
+      {
+        "key": "a1.v12.24",
+        "kind": "word",
+        "title": "order (v)",
+        "meaning": "заказывать"
+      },
+      {
+        "key": "a1.v12.25",
+        "kind": "word",
+        "title": "I'd like a coffee.",
+        "meaning": "Я хотел бы кофе."
+      },
+      {
+        "key": "a1.v12.26",
+        "kind": "word",
+        "title": "The bill, please.",
+        "meaning": "Счёт, пожалуйста."
+      },
+      {
+        "key": "a1.v12.27",
+        "kind": "word",
+        "title": "Still water, please.",
+        "meaning": "Воду без газа, пожалуйста."
+      },
+      {
+        "key": "a1.v12.28",
+        "kind": "word",
+        "title": "Enjoy your meal!",
+        "meaning": "Приятного аппетита!"
+      },
+      {
+        "key": "a1.v11.17",
+        "kind": "word",
+        "title": "fruit",
+        "meaning": "фрукты"
+      },
+      {
+        "key": "a1.v11.18",
+        "kind": "word",
+        "title": "apple",
+        "meaning": "яблоко"
+      },
+      {
+        "key": "a1.v11.19",
+        "kind": "word",
+        "title": "banana",
+        "meaning": "банан"
+      },
+      {
+        "key": "a1.v11.20",
+        "kind": "word",
+        "title": "orange (fruit)",
+        "meaning": "апельсин"
+      },
+      {
+        "key": "a1.v11.21",
+        "kind": "word",
+        "title": "lemon",
+        "meaning": "лимон"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.152",
+    "carryFlags": [
+      "a1.decision.151"
+    ],
+    "contact": "marta",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Марта, лично. Знает, что иностранная монета осталась после дороги и не принимается здесь. Учебная цель: Спросите цену и уточните, подходят ли выбранные деньги.",
+    "reply": "Thank you.",
+    "openings": [
+      "Is this the right money?",
+      "What is the price?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Касса небольшого магазина",
+      "time": "Тот же день",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

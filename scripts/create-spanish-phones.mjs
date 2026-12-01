@@ -1,0 +1,14 @@
+import fs from 'node:fs';import {editorialJson} from './spanish-editorial-client.mjs';
+const read=p=>JSON.parse(fs.readFileSync(p)),write=(p,v)=>fs.writeFileSync(p,JSON.stringify(v,null,2)+'\n');
+const jobs=[];
+for(const level of ['a1','a2','b1']){const dir='content/editorial/es-'+level+'-v2/',us=read(dir+'units.json'),groups=read(dir+'play-groups.json'),phones=fs.existsSync(dir+'phones.json')?read(dir+'phones.json'):{},old=new Map();
+ for(const f of fs.readdirSync(dir+'dialogue-drafts')){const d=read(dir+'dialogue-drafts/'+f);if(d.phone)old.set(d.units.at(-1).source,d.phone);}
+ const manual=fs.existsSync(dir+'opening.json')?read(dir+'opening.json'):{};
+ for(const ns of groups)for(const route of us.some(u=>u.number===ns[0]&&u.route==='F')?['D','F']:['D']){const n=ns.at(-1),u=us.find(u=>u.number===n&&u.route===route)??us.find(u=>u.number===n&&u.route==='D'),key=String(n)+(u.route==='F'?'b':'');if(manual[key]?.phone||old.has(key)||phones[key])continue;jobs.push({level,dir,u,key});}
+}
+let next=0;await Promise.all(Array.from({length:3},async()=>{while(next<jobs.length){const {level,dir,u,key}=jobs[next++];try{
+ const raw=read('content/lessons/'+u.slug+'.json'),contact=raw.lesson.contact;
+ const p=await editorialJson('Напиши короткую законченную переписку после сцены языковой детективной новеллы на указанном уровне испанского. Первым пишет contact НИКИТЕ, игрок отвечает за Никиту. Дай конкретную небольшую цель по известным фактам: подтвердить точный вывод, решить небольшое бытовое дело, попросить уточнить уже замеченное. Не задавай вопрос, на который уже ответили в исходной сцене, без причины письменного подтверждения. Не придумывай новые доказательства, встречи, часы, номера, адреса, результаты проверки или действия за кадром. Используй знакомые слова сцены. После готового ответа контакт реагирует по существу, БЕЗ следующего вопроса, и урок можно закончить. Не повторяй знакомство. Не вставляй реплику контакта внутрь ответа Никиты. Верни JSON {"goal":"короткая ясная цель по-русски","opening":"первое сообщение контакта по-испански","translation":"перевод сообщения","answers":[{"text":"ответ Никиты","translation":"перевод","response":"ответ контакта без нового вопроса","responseTranslation":"перевод"}],"closing":"Hasta luego.","closingTranslation":"До скорого."}. Дай два подходящих ответа; каждый обязан содержать response и responseTranslation. Все испанские поля без кириллицы.',{level,contact,actors:u.actors,scene:u.block},6500);
+ if(!p.opening||!p.translation||!p.answers?.length||p.answers.some(a=>!a.text||!a.translation||!a.response||!a.responseTranslation||/[а-яё]/i.test(a.text+a.response)))throw Error('Invalid phone fields');
+ const file=dir+'phones.json',latest=fs.existsSync(file)?read(file):{};latest[key]={...p,contact};write(file,latest);console.log('phone',level,key);
+ }catch(e){console.log('phone failed',level,key,e.message);}}}));

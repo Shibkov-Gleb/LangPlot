@@ -1,0 +1,2290 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v2-001",
+    "version": "0.3.0",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "title": "Последний ряд",
+    "description": "Последняя перекличка · новая учебная редакция · урок 1"
+  },
+  "entrySceneId": "u1-arrival",
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "arrival",
+      "mediaType": "image",
+      "path": "assets/last-row/arrival.webp"
+    },
+    {
+      "id": "cabin",
+      "mediaType": "image",
+      "path": "assets/last-row/cabin.webp"
+    },
+    {
+      "id": "ticket",
+      "mediaType": "image",
+      "path": "assets/last-row/ticket.webp"
+    },
+    {
+      "id": "owen",
+      "mediaType": "image",
+      "path": "assets/last-row/owen.webp"
+    },
+    {
+      "id": "rain",
+      "mediaType": "audio",
+      "path": "assets/last-row/rain.wav"
+    },
+    {
+      "id": "radio",
+      "mediaType": "audio",
+      "path": "assets/last-row/radio.wav"
+    },
+    {
+      "id": "portrait-owen-1",
+      "path": "assets/last-row/owen.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-mae-1",
+      "path": "assets/first-act/mae.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ilya-1",
+      "path": "assets/last-row/ilya.webp",
+      "mediaType": "image"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "g04",
+      "description": "Present Simple и Present Continuous"
+    },
+    {
+      "id": "v15.02",
+      "description": "пассажир"
+    },
+    {
+      "id": "v15.04",
+      "description": "расписание"
+    },
+    {
+      "id": "v15.06",
+      "description": "плата за проезд"
+    },
+    {
+      "id": "v15.09",
+      "description": "билетная касса"
+    },
+    {
+      "id": "v15.11",
+      "description": "междугородний автобус"
+    },
+    {
+      "id": "v15.13",
+      "description": "метро"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u1-arrival",
+      "phase": "arrival",
+      "layout": "arrival",
+      "text": "Вечер пятницы. На конечной свет в салоне гаснет от передней двери к задней. Лев считает мокрые следы в проходе. Последняя пара следов ведёт к выходу. Обратно следов нет. Оуэн подбирает с подушки одну красную варежку.",
+      "resourceId": "arrival",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Войти в историю",
+          "target": "u1-line-1"
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false
+    },
+    {
+      "id": "u1-line-1",
+      "phase": "dialogue",
+      "layout": "line",
+      "text": "Last stop. Is this yours?",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-line-2"
+        }
+      ],
+      "speakerId": "owen",
+      "marks": [
+        {
+          "text": "Last stop",
+          "note": "last"
+        },
+        {
+          "text": "Is this yours?",
+          "note": "g04"
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [
+        "last",
+        "g04"
+      ],
+      "learningOnly": false,
+      "portraitId": "portrait-owen-1"
+    },
+    {
+      "id": "u1-line-2",
+      "phase": "dialogue",
+      "layout": "line",
+      "text": "No. Mine are in my bag.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-line-3"
+        }
+      ],
+      "speakerId": "lev",
+      "marks": [
+        {
+          "text": "Mine",
+          "note": "mine"
+        },
+        {
+          "text": "Mine are in my bag.",
+          "note": "g04"
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [
+        "mine",
+        "g04"
+      ],
+      "learningOnly": false
+    },
+    {
+      "id": "u1-line-3",
+      "cueId": "radio",
+      "phase": "dialogue",
+      "layout": "line",
+      "text": "Owen, try the old line. Read the first name.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-line-4"
+        }
+      ],
+      "speakerId": "mae",
+      "marks": [
+        {
+          "text": "old line",
+          "note": "line"
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [
+        "line"
+      ],
+      "learningOnly": false,
+      "portraitId": "portrait-mae-1"
+    },
+    {
+      "id": "u1-line-4",
+      "phase": "dialogue",
+      "layout": "line",
+      "text": "Dot Kerr?",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-line-5"
+        }
+      ],
+      "speakerId": "owen",
+      "marks": [],
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "portraitId": "portrait-owen-1"
+    },
+    {
+      "id": "u1-line-5",
+      "cueId": "radio",
+      "dimLights": true,
+      "phase": "dialogue",
+      "layout": "line",
+      "text": "Here.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-line-6"
+        }
+      ],
+      "speakerId": "voice",
+      "marks": [
+        {
+          "text": "Here",
+          "note": "here"
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [
+        "here"
+      ],
+      "learningOnly": false
+    },
+    {
+      "id": "u1-line-6",
+      "phase": "dialogue",
+      "layout": "line",
+      "text": "Is someone still on the bus?",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-line-7"
+        }
+      ],
+      "speakerId": "lev",
+      "marks": [
+        {
+          "text": "Is someone still on the bus?",
+          "note": "g04"
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [
+        "g04"
+      ],
+      "learningOnly": false
+    },
+    {
+      "id": "u1-line-7",
+      "phase": "dialogue",
+      "layout": "line",
+      "text": "Turn it up. Please.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-line-8"
+        }
+      ],
+      "speakerId": "ilya",
+      "marks": [],
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "portraitId": "portrait-ilya-1"
+    },
+    {
+      "id": "u1-line-8",
+      "phase": "dialogue",
+      "layout": "line",
+      "text": "Ilya, my radio is right here. You heard the speaker behind you.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-line-9"
+        }
+      ],
+      "speakerId": "owen",
+      "marks": [
+        {
+          "text": "speaker",
+          "note": "speaker"
+        },
+        {
+          "text": "behind you",
+          "note": "behind"
+        },
+        {
+          "text": "here",
+          "note": "here"
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [
+        "speaker",
+        "behind",
+        "here"
+      ],
+      "learningOnly": false,
+      "portraitId": "portrait-owen-1"
+    },
+    {
+      "id": "u1-line-9",
+      "phase": "dialogue",
+      "layout": "line",
+      "text": "Lev, you can ask him again. You don't have to say yes.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-grammar-read"
+        }
+      ],
+      "speakerId": "ilya",
+      "marks": [],
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false,
+      "portraitId": "portrait-ilya-1"
+    },
+    {
+      "id": "u1-grammar-read",
+      "phase": "grammar",
+      "layout": "line",
+      "text": "I usually take the train. Today I am taking the bus.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "learn-u1-grammar-example"
+        }
+      ],
+      "speakerId": "lev",
+      "marks": [
+        {
+          "text": "usually take",
+          "note": "g04"
+        },
+        {
+          "text": "am taking",
+          "note": "g04"
+        },
+        {
+          "text": "I usually take the train.",
+          "note": "g04"
+        },
+        {
+          "text": "Today I am taking the bus.",
+          "note": "g04"
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [
+        "g04",
+        "g04",
+        "g04",
+        "g04"
+      ],
+      "learningOnly": false
+    },
+    {
+      "id": "u1-ticket-choice",
+      "phase": "ticket",
+      "layout": "choice",
+      "text": "Оуэн протягивает руку. У Льва в ладони билет с полукруглой отметкой.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-keep",
+          "label": "I'll keep my ticket.",
+          "target": "u1-kept",
+          "setFlags": {
+            "kept": true
+          },
+          "journalEntry": "Лев оставил билет у себя. На нём видны время и отметка компостера.",
+          "translation": "Я оставлю свой билет."
+        },
+        {
+          "id": "u1-give",
+          "label": "You can have my ticket.",
+          "target": "u1-given",
+          "setFlags": {
+            "kept": false
+          },
+          "journalEntry": "Лев отдал билет Оуэну. Водитель положил его под красную варежку.",
+          "translation": "Можешь взять мой билет."
+        }
+      ],
+      "portraitId": "owen",
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": false
+    },
+    {
+      "id": "u1-kept",
+      "phase": "ticket",
+      "layout": "line",
+      "text": "Fold it once. The mark will stay dry.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-poster-intro"
+        }
+      ],
+      "speakerId": "owen",
+      "marks": [
+        {
+          "text": "Fold it once",
+          "note": "fold"
+        }
+      ],
+      "artifact": "ticket",
+      "settingVariants": [],
+      "introduces": [
+        "fold"
+      ],
+      "learningOnly": false,
+      "portraitId": "portrait-owen-1"
+    },
+    {
+      "id": "u1-given",
+      "phase": "ticket",
+      "layout": "line",
+      "text": "Then I'll put it under this glove. You saw me do it.",
+      "resourceId": "ticket",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-poster-intro"
+        }
+      ],
+      "speakerId": "owen",
+      "marks": [
+        {
+          "text": "glove",
+          "note": "glove"
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [
+        "glove"
+      ],
+      "learningOnly": false,
+      "portraitId": "portrait-owen-1"
+    },
+    {
+      "id": "u1-poster-intro",
+      "phase": "reading",
+      "layout": "line",
+      "text": "The old travel poster is my dad's. Read the ticket side to me first.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-poster-1"
+        }
+      ],
+      "speakerId": "owen",
+      "marks": [
+        {
+          "text": "ticket",
+          "note": "ticket"
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [
+        "ticket"
+      ],
+      "learningOnly": false,
+      "portraitId": "portrait-owen-1"
+    },
+    {
+      "id": "u1-poster-1",
+      "phase": "reading",
+      "layout": "reading",
+      "text": "I took public transport. I'm the last passenger. The station has one platform. The timetable shows our route.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-poster-2"
+        }
+      ],
+      "artifact": "poster",
+      "marks": [
+        {
+          "note": "v15.01",
+          "text": "public transport"
+        },
+        {
+          "note": "v15.02",
+          "text": "passenger"
+        },
+        {
+          "note": "v15.03",
+          "text": "platform"
+        },
+        {
+          "note": "v15.04",
+          "text": "timetable"
+        },
+        {
+          "note": "v15.05",
+          "text": "route"
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [
+        "v15.01",
+        "v15.02",
+        "v15.03",
+        "v15.04",
+        "v15.05"
+      ],
+      "learningOnly": false
+    },
+    {
+      "id": "u1-poster-2",
+      "phase": "reading",
+      "layout": "reading",
+      "text": "The fare is four dollars. Dad's British poster calls a one-way ticket a single ticket and a round-trip ticket a return ticket. Here the ticket office is by the bus stop.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "u1-poster-3"
+        }
+      ],
+      "artifact": "poster",
+      "marks": [
+        {
+          "note": "v15.06",
+          "text": "fare"
+        },
+        {
+          "note": "v15.07",
+          "text": "single ticket"
+        },
+        {
+          "note": "v15.08",
+          "text": "return ticket"
+        },
+        {
+          "note": "v15.09",
+          "text": "ticket office"
+        },
+        {
+          "note": "v15.10",
+          "text": "bus stop"
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [
+        "v15.06",
+        "v15.07",
+        "v15.08",
+        "v15.09",
+        "v15.10"
+      ],
+      "learningOnly": false
+    },
+    {
+      "id": "u1-poster-3",
+      "phase": "reading",
+      "layout": "reading",
+      "text": "The poster shows a coach, a tram and the subway. Our railroad closed years ago.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "u1-next",
+          "label": "Дальше",
+          "target": "learn-u1-word-1-example"
+        }
+      ],
+      "artifact": "poster",
+      "marks": [
+        {
+          "note": "v15.11",
+          "text": "coach"
+        },
+        {
+          "note": "v15.12",
+          "text": "tram"
+        },
+        {
+          "note": "v15.13",
+          "text": "subway"
+        },
+        {
+          "note": "v15.14",
+          "text": "railroad"
+        }
+      ],
+      "settingVariants": [],
+      "introduces": [
+        "v15.11",
+        "v15.12",
+        "v15.13",
+        "v15.14"
+      ],
+      "learningOnly": false
+    },
+    {
+      "id": "learn-u1-grammar-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "I usually take the train. Today I am taking the bus.",
+      "caption": "Привычное действие или факт — Present Simple. Действие сейчас — am, is или are + глагол с -ing. Know, like и want в этих значениях обычно употребляются в Simple.",
+      "resourceId": "cabin",
+      "marks": [
+        {
+          "text": "I usually take the train. Today I am taking the bus.",
+          "note": "g04"
+        }
+      ],
+      "introduces": [
+        "g04"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "learn-u1-grammar-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "learn-u1-grammar-together",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I usually take the train. Today I ____ the bus.",
+      "resourceId": "cabin",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "g04"
+      ],
+      "support": {
+        "model": "I usually take the train. Today I am taking the bus.",
+        "translation": "Я обычно еду на поезде.",
+        "explanation": "Привычное действие или факт — Present Simple. Действие сейчас — am, is или are + глагол с -ing. Know, like и want в этих значениях обычно употребляются в Simple."
+      },
+      "exercise": {
+        "skill": "g04",
+        "correct": "option-2",
+        "feedback": "Привычное действие или факт — Present Simple. Действие сейчас — am, is или are + глагол с -ing. Know, like и want в этих значениях обычно употребляются в Simple.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "am take",
+          "target": "learn-u1-grammar-together",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "am taking",
+          "target": "recall-u1-grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "option-3",
+          "label": "take yesterday",
+          "target": "learn-u1-grammar-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u1-grammar",
+      "phase": "practice",
+      "layout": "task",
+      "text": "I usually take the train. Today I ____ the bus.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "am take",
+          "target": "recall-u1-grammar"
+        },
+        {
+          "id": "option-2",
+          "label": "am taking",
+          "target": "u1-ticket-choice"
+        },
+        {
+          "id": "option-3",
+          "label": "take yesterday",
+          "target": "recall-u1-grammar"
+        }
+      ],
+      "speakerId": "lev",
+      "objectiveIds": [
+        "g04"
+      ],
+      "exercise": {
+        "skill": "g04",
+        "correct": "option-2",
+        "feedback": "Today, Lev. We're on the bus right now.",
+        "mode": "recall",
+        "requires": [
+          "g04"
+        ]
+      },
+      "marks": [],
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "caption": "Выберите форму по смыслу реплики",
+      "support": {
+        "model": "I usually take the train. Today I am taking the bus.",
+        "translation": "Я обычно еду на поезде.",
+        "explanation": "Привычное действие или факт — Present Simple. Действие сейчас — am, is или are + глагол с -ing. Know, like и want в этих значениях обычно употребляются в Simple."
+      }
+    },
+    {
+      "id": "learn-u1-word-1-example",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "The passenger asked the driver to stop here.",
+      "caption": "Пример в контексте · пассажир",
+      "resourceId": "cabin",
+      "marks": [
+        {
+          "text": "passenger",
+          "note": "v15.02"
+        }
+      ],
+      "introduces": [
+        "v15.02"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "learn-u1-word-1-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "learn-u1-word-1-together",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Какой смысл у выражения в этом примере?",
+      "resourceId": "cabin",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "v15.02"
+      ],
+      "support": {
+        "model": "The passenger asked the driver to stop here.",
+        "translation": "Пассажир попросил водителя остановиться здесь.",
+        "explanation": "пассажир"
+      },
+      "exercise": {
+        "skill": "v15.02",
+        "correct": "model",
+        "feedback": "пассажир",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "model",
+          "label": "пассажир",
+          "target": "learn-u1-word-2-example",
+          "setFlags": {}
+        },
+        {
+          "id": "other-1",
+          "label": "общественный транспорт",
+          "target": "learn-u1-word-1-together",
+          "setFlags": {}
+        },
+        {
+          "id": "other-2",
+          "label": "платформа",
+          "target": "learn-u1-word-1-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u1-word-1",
+      "phase": "practice",
+      "layout": "task",
+      "text": "The ____ asked the driver to stop here.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "single ticket",
+          "target": "recall-u1-word-1"
+        },
+        {
+          "id": "option-2",
+          "label": "coach",
+          "target": "recall-u1-word-1"
+        },
+        {
+          "id": "option-3",
+          "label": "passenger",
+          "target": "recall-u1-word-2"
+        }
+      ],
+      "speakerId": "lev",
+      "objectiveIds": [
+        "v15.02"
+      ],
+      "exercise": {
+        "skill": "v15.02",
+        "correct": "option-3",
+        "feedback": "It's the word on the ticket, Lev. Look at the next two words and try again.",
+        "number": 1,
+        "total": 6,
+        "mode": "recall",
+        "requires": [
+          "v15.02"
+        ]
+      },
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "marks": [],
+      "caption": "Восстановите знакомое выражение · пассажир",
+      "support": {
+        "model": "The passenger asked the driver to stop here.",
+        "translation": "Пассажир попросил водителя остановиться здесь.",
+        "explanation": "пассажир"
+      }
+    },
+    {
+      "id": "learn-u1-word-2-example",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "The new timetable starts next Monday.",
+      "caption": "Пример в контексте · расписание",
+      "resourceId": "cabin",
+      "marks": [
+        {
+          "text": "timetable",
+          "note": "v15.04"
+        }
+      ],
+      "introduces": [
+        "v15.04"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "learn-u1-word-2-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "learn-u1-word-2-together",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Какой смысл у выражения в этом примере?",
+      "resourceId": "cabin",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "v15.04"
+      ],
+      "support": {
+        "model": "The new timetable starts next Monday.",
+        "translation": "Новое расписание начинается в следующий понедельник.",
+        "explanation": "расписание"
+      },
+      "exercise": {
+        "skill": "v15.04",
+        "correct": "model",
+        "feedback": "расписание",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "model",
+          "label": "расписание",
+          "target": "learn-u1-word-3-example",
+          "setFlags": {}
+        },
+        {
+          "id": "other-1",
+          "label": "общественный транспорт",
+          "target": "learn-u1-word-2-together",
+          "setFlags": {}
+        },
+        {
+          "id": "other-2",
+          "label": "пассажир",
+          "target": "learn-u1-word-2-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u1-word-2",
+      "phase": "practice",
+      "layout": "task",
+      "text": "The new ____ starts next Monday.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "passenger",
+          "target": "recall-u1-word-2"
+        },
+        {
+          "id": "option-2",
+          "label": "railroad",
+          "target": "recall-u1-word-2"
+        },
+        {
+          "id": "option-3",
+          "label": "timetable",
+          "target": "recall-u1-word-3"
+        }
+      ],
+      "speakerId": "lev",
+      "objectiveIds": [
+        "v15.04"
+      ],
+      "exercise": {
+        "skill": "v15.04",
+        "correct": "option-3",
+        "feedback": "It's the word on the ticket, Lev. Look at the next two words and try again.",
+        "number": 2,
+        "total": 6,
+        "mode": "recall",
+        "requires": [
+          "v15.04"
+        ]
+      },
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "marks": [],
+      "caption": "Восстановите знакомое выражение · расписание",
+      "support": {
+        "model": "The new timetable starts next Monday.",
+        "translation": "Новое расписание начинается в следующий понедельник.",
+        "explanation": "расписание"
+      }
+    },
+    {
+      "id": "learn-u1-word-3-example",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "The fare to the airport is quite cheap.",
+      "caption": "Пример в контексте · плата за проезд",
+      "resourceId": "cabin",
+      "marks": [
+        {
+          "text": "fare",
+          "note": "v15.06"
+        }
+      ],
+      "introduces": [
+        "v15.06"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "learn-u1-word-3-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "learn-u1-word-3-together",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Какой смысл у выражения в этом примере?",
+      "resourceId": "cabin",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "v15.06"
+      ],
+      "support": {
+        "model": "The fare to the airport is quite cheap.",
+        "translation": "Плата за проезд в аэропорт довольно дешевая.",
+        "explanation": "плата за проезд"
+      },
+      "exercise": {
+        "skill": "v15.06",
+        "correct": "model",
+        "feedback": "плата за проезд",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "model",
+          "label": "плата за проезд",
+          "target": "learn-u1-word-4-example",
+          "setFlags": {}
+        },
+        {
+          "id": "other-1",
+          "label": "общественный транспорт",
+          "target": "learn-u1-word-3-together",
+          "setFlags": {}
+        },
+        {
+          "id": "other-2",
+          "label": "пассажир",
+          "target": "learn-u1-word-3-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u1-word-3",
+      "phase": "practice",
+      "layout": "task",
+      "text": "The ____ to the airport is quite cheap.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "public transport",
+          "target": "recall-u1-word-3"
+        },
+        {
+          "id": "option-2",
+          "label": "subway",
+          "target": "recall-u1-word-3"
+        },
+        {
+          "id": "option-3",
+          "label": "fare",
+          "target": "recall-u1-word-4"
+        }
+      ],
+      "speakerId": "lev",
+      "objectiveIds": [
+        "v15.06"
+      ],
+      "exercise": {
+        "skill": "v15.06",
+        "correct": "option-3",
+        "feedback": "It's the word on the ticket, Lev. Look at the next two words and try again.",
+        "number": 3,
+        "total": 6,
+        "mode": "recall",
+        "requires": [
+          "v15.06"
+        ]
+      },
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "marks": [],
+      "caption": "Восстановите знакомое выражение · плата за проезд",
+      "support": {
+        "model": "The fare to the airport is quite cheap.",
+        "translation": "Плата за проезд в аэропорт довольно дешевая.",
+        "explanation": "плата за проезд"
+      }
+    },
+    {
+      "id": "learn-u1-word-4-example",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "The ticket office is closed on Sundays.",
+      "caption": "Пример в контексте · билетная касса",
+      "resourceId": "cabin",
+      "marks": [
+        {
+          "text": "ticket office",
+          "note": "v15.09"
+        }
+      ],
+      "introduces": [
+        "v15.09"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "learn-u1-word-4-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "learn-u1-word-4-together",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Какой смысл у выражения в этом примере?",
+      "resourceId": "cabin",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "v15.09"
+      ],
+      "support": {
+        "model": "The ticket office is closed on Sundays.",
+        "translation": "Билеты закрываются по воскресеньям.",
+        "explanation": "билетная касса"
+      },
+      "exercise": {
+        "skill": "v15.09",
+        "correct": "model",
+        "feedback": "билетная касса",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "model",
+          "label": "билетная касса",
+          "target": "learn-u1-word-5-example",
+          "setFlags": {}
+        },
+        {
+          "id": "other-1",
+          "label": "общественный транспорт",
+          "target": "learn-u1-word-4-together",
+          "setFlags": {}
+        },
+        {
+          "id": "other-2",
+          "label": "пассажир",
+          "target": "learn-u1-word-4-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u1-word-4",
+      "phase": "practice",
+      "layout": "task",
+      "text": "The ____ is closed on Sundays.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "public transport",
+          "target": "recall-u1-word-4"
+        },
+        {
+          "id": "option-2",
+          "label": "ticket office",
+          "target": "recall-u1-word-5"
+        },
+        {
+          "id": "option-3",
+          "label": "railroad",
+          "target": "recall-u1-word-4"
+        }
+      ],
+      "speakerId": "lev",
+      "objectiveIds": [
+        "v15.09"
+      ],
+      "exercise": {
+        "skill": "v15.09",
+        "correct": "option-2",
+        "feedback": "It's the word on the ticket, Lev. Look at the next two words and try again.",
+        "number": 4,
+        "total": 6,
+        "mode": "recall",
+        "requires": [
+          "v15.09"
+        ]
+      },
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "marks": [],
+      "caption": "Восстановите знакомое выражение · билетная касса",
+      "support": {
+        "model": "The ticket office is closed on Sundays.",
+        "translation": "Билеты закрываются по воскресеньям.",
+        "explanation": "билетная касса"
+      }
+    },
+    {
+      "id": "learn-u1-word-5-example",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "We travelled by coach to the seaside.",
+      "caption": "Пример в контексте · междугородний автобус",
+      "resourceId": "cabin",
+      "marks": [
+        {
+          "text": "coach",
+          "note": "v15.11"
+        }
+      ],
+      "introduces": [
+        "v15.11"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "learn-u1-word-5-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "learn-u1-word-5-together",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Какой смысл у выражения в этом примере?",
+      "resourceId": "cabin",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "v15.11"
+      ],
+      "support": {
+        "model": "We travelled by coach to the seaside.",
+        "translation": "Мы путешествовали тренером на побережье.",
+        "explanation": "междугородний автобус"
+      },
+      "exercise": {
+        "skill": "v15.11",
+        "correct": "model",
+        "feedback": "междугородний автобус",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "model",
+          "label": "междугородний автобус",
+          "target": "learn-u1-word-6-example",
+          "setFlags": {}
+        },
+        {
+          "id": "other-1",
+          "label": "общественный транспорт",
+          "target": "learn-u1-word-5-together",
+          "setFlags": {}
+        },
+        {
+          "id": "other-2",
+          "label": "пассажир",
+          "target": "learn-u1-word-5-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u1-word-5",
+      "phase": "practice",
+      "layout": "task",
+      "text": "We travelled by ____ to the seaside.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "coach",
+          "target": "recall-u1-word-6"
+        },
+        {
+          "id": "option-2",
+          "label": "bus stop",
+          "target": "recall-u1-word-5"
+        },
+        {
+          "id": "option-3",
+          "label": "fare",
+          "target": "recall-u1-word-5"
+        }
+      ],
+      "speakerId": "lev",
+      "objectiveIds": [
+        "v15.11"
+      ],
+      "exercise": {
+        "skill": "v15.11",
+        "correct": "option-1",
+        "feedback": "It's the word on the ticket, Lev. Look at the next two words and try again.",
+        "number": 5,
+        "total": 6,
+        "mode": "recall",
+        "requires": [
+          "v15.11"
+        ]
+      },
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "marks": [],
+      "caption": "Восстановите знакомое выражение · междугородний автобус",
+      "support": {
+        "model": "We travelled by coach to the seaside.",
+        "translation": "Мы путешествовали тренером на побережье.",
+        "explanation": "междугородний автобус"
+      }
+    },
+    {
+      "id": "learn-u1-word-6-example",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "He takes the subway to school every day.",
+      "caption": "Пример в контексте · метро",
+      "resourceId": "cabin",
+      "marks": [
+        {
+          "text": "subway",
+          "note": "v15.13"
+        }
+      ],
+      "introduces": [
+        "v15.13"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "learn-u1-word-6-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "learn-u1-word-6-together",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Какой смысл у выражения в этом примере?",
+      "resourceId": "cabin",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "v15.13"
+      ],
+      "support": {
+        "model": "He takes the subway to school every day.",
+        "translation": "Он едет в метро в школу каждый день.",
+        "explanation": "метро"
+      },
+      "exercise": {
+        "skill": "v15.13",
+        "correct": "model",
+        "feedback": "метро",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "model",
+          "label": "метро",
+          "target": "recall-u1-word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "other-1",
+          "label": "общественный транспорт",
+          "target": "learn-u1-word-6-together",
+          "setFlags": {}
+        },
+        {
+          "id": "other-2",
+          "label": "пассажир",
+          "target": "learn-u1-word-6-together",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "recall-u1-word-6",
+      "phase": "practice",
+      "layout": "task",
+      "text": "He takes the ____ to school every day.",
+      "resourceId": "cabin",
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "ticket office",
+          "target": "recall-u1-word-6"
+        },
+        {
+          "id": "option-2",
+          "label": "subway",
+          "target": "read-fold"
+        },
+        {
+          "id": "option-3",
+          "label": "return ticket",
+          "target": "recall-u1-word-6"
+        }
+      ],
+      "speakerId": "lev",
+      "objectiveIds": [
+        "v15.13"
+      ],
+      "exercise": {
+        "skill": "v15.13",
+        "correct": "option-2",
+        "feedback": "It's the word on the ticket, Lev. Look at the next two words and try again.",
+        "number": 6,
+        "total": 6,
+        "mode": "recall",
+        "requires": [
+          "v15.13"
+        ]
+      },
+      "settingVariants": [],
+      "introduces": [],
+      "learningOnly": true,
+      "marks": [],
+      "caption": "Восстановите знакомое выражение · метро",
+      "support": {
+        "model": "He takes the subway to school every day.",
+        "translation": "Он едет в метро в школу каждый день.",
+        "explanation": "метро"
+      }
+    },
+    {
+      "id": "read-fold",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "Fold it once. The mark will stay dry.",
+      "caption": "сложи его один раз",
+      "resourceId": "arrival",
+      "marks": [
+        {
+          "text": "Fold it once",
+          "note": "fold"
+        }
+      ],
+      "introduces": [
+        "fold"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "read-glove",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "read-glove",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "Then I'll put it under this glove. You saw me do it.",
+      "caption": "перчатка; здесь — красная варежка",
+      "resourceId": "arrival",
+      "marks": [
+        {
+          "text": "glove",
+          "note": "glove"
+        }
+      ],
+      "introduces": [
+        "glove"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Подготовка к разговору",
+      "resourceId": "arrival",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Сообщите Мэй время на билете или подтвердите, что билет остался у Оуэна.",
+      "resourceId": "arrival",
+      "speakerId": "mae",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Смена закончена. В журнале остались ваш выбор и разговор с Мэй.",
+      "resourceId": "arrival",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v15.01",
+        "kind": "word",
+        "title": "public transport",
+        "meaning": "общественный транспорт"
+      },
+      {
+        "key": "v15.02",
+        "kind": "word",
+        "title": "passenger",
+        "meaning": "пассажир"
+      },
+      {
+        "key": "v15.03",
+        "kind": "word",
+        "title": "platform",
+        "meaning": "платформа"
+      },
+      {
+        "key": "v15.04",
+        "kind": "word",
+        "title": "timetable",
+        "meaning": "расписание"
+      },
+      {
+        "key": "v15.05",
+        "kind": "word",
+        "title": "route",
+        "meaning": "маршрут"
+      },
+      {
+        "key": "v15.06",
+        "kind": "word",
+        "title": "fare",
+        "meaning": "плата за проезд"
+      },
+      {
+        "key": "v15.07",
+        "kind": "word",
+        "title": "single ticket",
+        "meaning": "билет в одну сторону (британский вариант)"
+      },
+      {
+        "key": "v15.08",
+        "kind": "word",
+        "title": "return ticket",
+        "meaning": "билет туда и обратно (британский вариант)"
+      },
+      {
+        "key": "v15.09",
+        "kind": "word",
+        "title": "ticket office",
+        "meaning": "билетная касса"
+      },
+      {
+        "key": "v15.10",
+        "kind": "word",
+        "title": "bus stop",
+        "meaning": "автобусная остановка"
+      },
+      {
+        "key": "v15.11",
+        "kind": "word",
+        "title": "coach",
+        "meaning": "междугородний автобус"
+      },
+      {
+        "key": "v15.12",
+        "kind": "word",
+        "title": "tram",
+        "meaning": "трамвай"
+      },
+      {
+        "key": "v15.13",
+        "kind": "word",
+        "title": "subway",
+        "meaning": "метро"
+      },
+      {
+        "key": "v15.14",
+        "kind": "word",
+        "title": "railroad",
+        "meaning": "железная дорога"
+      },
+      {
+        "key": "last",
+        "kind": "word",
+        "title": "Last stop",
+        "meaning": "конечная остановка"
+      },
+      {
+        "key": "mine",
+        "kind": "word",
+        "title": "Mine",
+        "meaning": "мои, принадлежат мне"
+      },
+      {
+        "key": "line",
+        "kind": "word",
+        "title": "old line",
+        "meaning": "старая линия связи"
+      },
+      {
+        "key": "here",
+        "kind": "word",
+        "title": "Here",
+        "meaning": "Здесь. Так откликаются на перекличке."
+      },
+      {
+        "key": "speaker",
+        "kind": "word",
+        "title": "speaker",
+        "meaning": "динамик"
+      },
+      {
+        "key": "behind",
+        "kind": "word",
+        "title": "behind you",
+        "meaning": "позади тебя"
+      },
+      {
+        "key": "fold",
+        "kind": "word",
+        "title": "Fold it once",
+        "meaning": "сложи его один раз"
+      },
+      {
+        "key": "glove",
+        "kind": "word",
+        "title": "glove",
+        "meaning": "перчатка; здесь — красная варежка"
+      },
+      {
+        "key": "ticket",
+        "kind": "word",
+        "title": "ticket",
+        "meaning": "билет"
+      },
+      {
+        "key": "g04",
+        "kind": "grammar",
+        "title": "Present Simple и Present Continuous",
+        "meaning": "Привычное действие или факт — Present Simple. Действие сейчас — am, is или are + глагол с -ing. Know, like и want в этих значениях обычно употребляются в Simple.",
+        "example": "I usually take the train. Today I am taking the bus."
+      }
+    ],
+    "gate": "gate",
+    "ambienceId": "rain",
+    "phone": "phone",
+    "contact": "mae",
+    "reply": "Thanks, Lev. I'll check the station log.",
+    "decisionFlag": "kept",
+    "carryFlags": [],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "kept"
+    ],
+    "contactRole": "Диспетчер",
+    "phoneContext": "Сообщите Мэй время на билете или подтвердите, что билет остался у Оуэна.",
+    "openings": [
+      "Hi, Lev. It's Mae. What time is on your ticket?",
+      "Hi, Lev. It's Mae. Did you give Owen your ticket?"
+    ],
+    "presentation": {
+      "location": "Олдер-Свитч",
+      "time": "Вечер",
+      "finishTitle": "Последний ряд",
+      "duration": "10–15 минут"
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g04",
+        "title": "Present Simple и Present Continuous",
+        "overview": "Present Simple описывает привычки, факты и состояния. Present Continuous показывает действие сейчас или временную ситуацию вокруг настоящего момента. Сначала определяй смысл, затем выбирай форму.",
+        "sections": [
+          {
+            "title": "Привычка или временное действие",
+            "paragraphs": [
+              "Usually, often, every day часто сопровождают Present Simple. Now, right now, at the moment часто помогают узнать Present Continuous. Это подсказки, а не автоматические переключатели времени.",
+              "Today может обозначать временное исключение из привычки: обычно поезд, а сегодня автобус. Временная ситуация не обязана происходить буквально в секунду речи."
+            ],
+            "table": {
+              "headers": [
+                "Смысл",
+                "Время",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Привычка",
+                  "Present Simple",
+                  "I usually take the train."
+                ],
+                [
+                  "Действие сейчас",
+                  "Present Continuous",
+                  "I am taking the bus now."
+                ],
+                [
+                  "Постоянный факт",
+                  "Present Simple",
+                  "Owen works at the depot."
+                ],
+                [
+                  "Временная ситуация",
+                  "Present Continuous",
+                  "I am staying with my uncle this week."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Как строятся обе формы",
+            "paragraphs": [
+              "V1 — начальная форма. В Present Simple у he/she/it в утверждении добавляется -s/-es; после does/doesn’t окончание исчезает."
+            ],
+            "table": {
+              "headers": [
+                "Форма",
+                "Present Simple",
+                "Present Continuous"
+              ],
+              "rows": [
+                [
+                  "Утверждение",
+                  "I work. / She works.",
+                  "I am working. / She is working."
+                ],
+                [
+                  "Отрицание",
+                  "I don’t work. / She doesn’t work.",
+                  "I am not working. / She isn’t working."
+                ],
+                [
+                  "Вопрос",
+                  "Do you work? / Does she work?",
+                  "Are you working? / Is she working?"
+                ],
+                [
+                  "Короткий ответ",
+                  "Yes, I do. / No, she doesn’t.",
+                  "Yes, I am. / No, she isn’t."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Состояния, окончания и наречия",
+            "paragraphs": [
+              "Know, understand, want, need, like, believe в обычных значениях состояния обычно употребляются в Simple: I don’t understand. Не нужно добавлять am перед обычным смысловым глаголом.",
+              "Для -ing обычно убирается конечная немая e (take → taking), иногда удваивается согласная (sit → sitting). В Simple после -s, -sh, -ch, -x часто нужно -es: watches; согласная + y даёт -ies: studies.",
+              "Наречие частоты обычно стоит перед смысловым глаголом: I usually walk. После be: He is often late."
+            ],
+            "examples": [
+              {
+                "en": "I know the way, but I am checking the map.",
+                "ru": "Я знаю дорогу, но сейчас проверяю карту."
+              },
+              {
+                "en": "She usually drives. Today she is walking.",
+                "ru": "Обычно она ездит на машине. Сегодня она идёт пешком."
+              },
+              {
+                "en": "Does he work here? — Yes, he does.",
+                "ru": "Он здесь работает? — Да.",
+                "explanation": "Вопрос о постоянном месте работы, а не о действии в эту секунду."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "I am take the bus.",
+            "right": "I am taking the bus.",
+            "explanation": "После am в Continuous нужна форма -ing."
+          },
+          {
+            "wrong": "Does he works here?",
+            "right": "Does he work here?",
+            "explanation": "Окончание -s уже выражено вспомогательным does."
+          },
+          {
+            "wrong": "I am not understand.",
+            "right": "I don’t understand.",
+            "explanation": "Understand в этом значении — состояние в Present Simple."
+          }
+        ],
+        "recap": [
+          "Это привычка, факт или временное действие?",
+          "В Continuous есть и am/is/are, и -ing?",
+          "В Simple проверь -s у he/she/it и do/does в вопросе."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-last-row-phone",
+      "version": "1.0.0",
+      "goal": "Сообщите Мэй время на билете или подтвердите, что билет остался у Оуэна.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "ticket-kept",
+              "text": "It says 6:10 PM.",
+              "translation": "На нём написано 18:10.",
+              "intent": "report-ticket-time",
+              "response": [
+                {
+                  "text": "Thanks, Lev. I'll check the station log.",
+                  "translation": "Спасибо, Лев. Я проверю станционный журнал."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": [
+                "6:10",
+                "18:10",
+                "six ten"
+              ],
+              "when": {
+                "flag": "kept",
+                "equals": true
+              }
+            },
+            {
+              "id": "ticket-given",
+              "text": "Yes. Owen has my ticket.",
+              "translation": "Да. Мой билет у Оуэна.",
+              "intent": "report-ticket-given",
+              "response": [
+                {
+                  "text": "Thanks, Lev. I'll check the station log.",
+                  "translation": "Спасибо, Лев. Я проверю станционный журнал."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": [
+                "owen"
+              ],
+              "when": {
+                "flag": "kept",
+                "equals": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "thanks",
+              "text": "Thanks, Mae. Goodbye.",
+              "translation": "Спасибо, Мэй. До свидания.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Goodbye, Lev.",
+                  "translation": "До свидания, Лев."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Привет, Лев. Это Мэй. Какое время указано на твоём билете?",
+        "Привет, Лев. Это Мэй. Какое время указано на твоём билете?"
+      ],
+      "replies": [
+        {
+          "text": "It says 6:10 PM.",
+          "translation": "На нём написано 18:10."
+        }
+      ],
+      "patterns": [
+        "I know the way, but I am checking the map.",
+        "She usually drives. Today she is walking.",
+        "Does he work here? — Yes, he does."
+      ]
+    },
+    "reviewTemplates": [
+      {
+        "skill": "g04",
+        "prompt": "I usually take the train. Today I ____ the bus.",
+        "answer": "am taking",
+        "wrong": [
+          "am take",
+          "take yesterday"
+        ],
+        "feedback": "Today, Lev. We're on the bus right now.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v15.02",
+        "prompt": "The ____ asked the driver to stop here.",
+        "answer": "passenger",
+        "wrong": [
+          "single ticket",
+          "coach"
+        ],
+        "feedback": "It's the word on the ticket, Lev. Look at the next two words and try again.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v15.04",
+        "prompt": "The new ____ starts next Monday.",
+        "answer": "timetable",
+        "wrong": [
+          "passenger",
+          "railroad"
+        ],
+        "feedback": "It's the word on the ticket, Lev. Look at the next two words and try again.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v15.06",
+        "prompt": "The ____ to the airport is quite cheap.",
+        "answer": "fare",
+        "wrong": [
+          "public transport",
+          "subway"
+        ],
+        "feedback": "It's the word on the ticket, Lev. Look at the next two words and try again.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v15.09",
+        "prompt": "The ____ is closed on Sundays.",
+        "answer": "ticket office",
+        "wrong": [
+          "public transport",
+          "railroad"
+        ],
+        "feedback": "It's the word on the ticket, Lev. Look at the next two words and try again.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v15.11",
+        "prompt": "We travelled by ____ to the seaside.",
+        "answer": "coach",
+        "wrong": [
+          "bus stop",
+          "fare"
+        ],
+        "feedback": "It's the word on the ticket, Lev. Look at the next two words and try again.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v15.13",
+        "prompt": "He takes the ____ to school every day.",
+        "answer": "subway",
+        "wrong": [
+          "ticket office",
+          "return ticket"
+        ],
+        "feedback": "It's the word on the ticket, Lev. Look at the next two words and try again.",
+        "caption": "Повторение знакомой ситуации"
+      },
+      {
+        "skill": "v15.01",
+        "prompt": "I use ____ to go to work.",
+        "answer": "public transport",
+        "wrong": [
+          "passenger",
+          "platform"
+        ],
+        "feedback": "общественный транспорт",
+        "caption": "Вспомните знакомый пример · Я пользуюсь общественным транспортом для работы."
+      },
+      {
+        "skill": "v15.03",
+        "prompt": "We waited for the train on the ____.",
+        "answer": "platform",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "платформа",
+        "caption": "Вспомните знакомый пример · Мы ждали поезда на платформе."
+      },
+      {
+        "skill": "v15.05",
+        "prompt": "This ____ goes through the city centre.",
+        "answer": "route",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "маршрут",
+        "caption": "Вспомните знакомый пример · Этот маршрут проходит через центр города."
+      },
+      {
+        "skill": "v15.07",
+        "prompt": "I need a ____ to London, please.",
+        "answer": "single ticket",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "билет в одну сторону (британский вариант)",
+        "caption": "Вспомните знакомый пример · Мне нужен один билет в Лондон, пожалуйста."
+      },
+      {
+        "skill": "v15.08",
+        "prompt": "She bought a ____ to visit her parents.",
+        "answer": "return ticket",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "билет туда и обратно (британский вариант)",
+        "caption": "Вспомните знакомый пример · Она купила обратный билет, чтобы навестить родителей."
+      },
+      {
+        "skill": "v15.10",
+        "prompt": "There is a ____ near my house.",
+        "answer": "bus stop",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "автобусная остановка",
+        "caption": "Вспомните знакомый пример · Рядом с моим домом находится автобусная остановка."
+      },
+      {
+        "skill": "v15.12",
+        "prompt": "The ____ goes slowly down the street.",
+        "answer": "tram",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "трамвай",
+        "caption": "Вспомните знакомый пример · Трамвай медленно идет по улице."
+      },
+      {
+        "skill": "v15.14",
+        "prompt": "The old ____ runs along the river.",
+        "answer": "railroad",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "железная дорога",
+        "caption": "Вспомните знакомый пример · Старая железная дорога идет по реке."
+      },
+      {
+        "skill": "last",
+        "prompt": "____. Is this yours?",
+        "answer": "Last stop",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "конечная остановка",
+        "caption": "Вспомните знакомый пример · Последняя остановка. Это твоё?"
+      },
+      {
+        "skill": "mine",
+        "prompt": "No. ____ are in my bag.",
+        "answer": "Mine",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "мои, принадлежат мне",
+        "caption": "Вспомните знакомый пример · Нет. Мои в сумке."
+      },
+      {
+        "skill": "line",
+        "prompt": "Owen, try the ____. Read the first name.",
+        "answer": "old line",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "старая линия связи",
+        "caption": "Вспомните знакомый пример · Оуэн, попробуй старую линию. Прочитай первое имя."
+      },
+      {
+        "skill": "here",
+        "prompt": "____.",
+        "answer": "Here",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "Здесь. Так откликаются на перекличке.",
+        "caption": "Вспомните знакомый пример · Здесь."
+      },
+      {
+        "skill": "speaker",
+        "prompt": "Ilya, my radio is right here. You heard the ____ behind you.",
+        "answer": "speaker",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "динамик",
+        "caption": "Вспомните знакомый пример · Илья, моя рация прямо здесь. Ты слышал динамик у себя за спиной."
+      },
+      {
+        "skill": "behind",
+        "prompt": "Ilya, my radio is right here. You heard the speaker ____.",
+        "answer": "behind you",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "позади тебя",
+        "caption": "Вспомните знакомый пример · Илья, моя рация прямо здесь. Ты слышал динамик у себя за спиной."
+      },
+      {
+        "skill": "fold",
+        "prompt": "____. The mark will stay dry.",
+        "answer": "Fold it once",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "сложи его один раз",
+        "caption": "Вспомните знакомый пример · Сложи один раз. Отметка останется сухой."
+      },
+      {
+        "skill": "glove",
+        "prompt": "Then I'll put it under this ____. You saw me do it.",
+        "answer": "glove",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "перчатка; здесь — красная варежка",
+        "caption": "Вспомните знакомый пример · Тогда я положу это под перчатку. Ты видел, как я это сделал."
+      },
+      {
+        "skill": "ticket",
+        "prompt": "The old travel poster is my dad's. Read the ____ side to me first.",
+        "answer": "ticket",
+        "wrong": [
+          "public transport",
+          "passenger"
+        ],
+        "feedback": "билет",
+        "caption": "Вспомните знакомый пример · Старый плакат о путешествиях — папин. Сначала прочитай мне сторону с билетом."
+      }
+    ],
+    "phoneOpeningTranslations": [
+      {
+        "text": "Hi, Lev. It's Mae. What time is on your ticket?",
+        "translation": "Привет, Лев. Это Мэй. Какое время указано на твоём билете?"
+      },
+      {
+        "text": "Hi, Lev. It's Mae. Did you give Owen your ticket?",
+        "translation": "Привет, Лев. Это Мэй. Ты отдал свой билет Оуэну?"
+      }
+    ],
+    "interaction": "last-row"
+  }
+}

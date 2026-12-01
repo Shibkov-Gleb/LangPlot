@@ -1,0 +1,2287 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-035",
+    "version": "1.1.0",
+    "title": "Деньги и приказ",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 35"
+  },
+  "entrySceneId": "u37-arrival",
+  "resources": [
+    {
+      "id": "r37-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-37",
+      "path": "assets/season/depot.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-owen-37",
+      "path": "assets/last-row/owen.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ruth-37",
+      "path": "assets/first-act/ruth.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-8099c9df0e27c863b10aa58e",
+      "path": "assets/voices/en-a2-gemini/733820af582aa841b59ba173.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3abbb7f4a667a491113e2b28",
+      "path": "assets/voices/en-a2-gemini/1cc47ca9877a166a6e1ee860.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8fb5b57a6ca3cd23307512cf",
+      "path": "assets/voices/en-a2-gemini/72e4d934205ea95a9cd77159.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v13.15",
+      "description": "credit card"
+    },
+    {
+      "id": "v13.16",
+      "description": "debit card"
+    },
+    {
+      "id": "v13.17",
+      "description": "receipt"
+    },
+    {
+      "id": "v13.18",
+      "description": "discount"
+    },
+    {
+      "id": "v13.19",
+      "description": "sale"
+    },
+    {
+      "id": "v13.20",
+      "description": "special offer"
+    },
+    {
+      "id": "v13.21",
+      "description": "refund"
+    },
+    {
+      "id": "v13.22",
+      "description": "exchange"
+    },
+    {
+      "id": "v13.23",
+      "description": "return"
+    },
+    {
+      "id": "v13.24",
+      "description": "spend"
+    },
+    {
+      "id": "v13.25",
+      "description": "save"
+    },
+    {
+      "id": "v13.26",
+      "description": "pay in cash / by card"
+    },
+    {
+      "id": "v13.27",
+      "description": "How much does it cost?"
+    },
+    {
+      "id": "v13.28",
+      "description": "I'd like to return this."
+    },
+    {
+      "id": "g08",
+      "description": "Present Perfect и Past Simple"
+    },
+    {
+      "id": "g08-qc05c014b",
+      "description": "Present Perfect и Past Simple"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u37-arrival",
+      "text": "В ящике запчастей головки ключей размечены цветом. Один молочный бидон заменяет урну для бумаг. На дне служебная копия заказа на топливо с подписью Рут.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-37",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u37-next",
+          "label": "Дальше",
+          "target": "u37-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u37-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-37",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u37-choose-a",
+          "label": "Photograph the order.",
+          "target": "u37-response-0-0",
+          "setFlags": {
+            "e37d.a": true,
+            "known.e37d.a": true
+          },
+          "journalEntry": "The fuel order is dated.",
+          "translation": "Сфотографируйте заказ."
+        },
+        {
+          "id": "u37-choose-b",
+          "label": "Read the small line to Ruth.",
+          "target": "u37-response-1-0",
+          "setFlags": {
+            "e37d.a": false,
+            "known.e37d.a": true
+          },
+          "journalEntry": "Ruth confirmed what the money was for.",
+          "translation": "Прочитай Руфь маленькую линию."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u37-document-intro",
+      "text": "Read the supply receipt beside the fuel order. The same shop sold them both.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-37",
+      "marks": [
+        {
+          "text": "receipt",
+          "note": "v13.17"
+        }
+      ],
+      "choices": [
+        {
+          "id": "u37-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-37",
+      "voiceId": "voice-8099c9df0e27c863b10aa58e"
+    },
+    {
+      "id": "u37-response-0-0",
+      "text": "Get the top corner too. It has the date.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-37",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u37-next",
+          "label": "Дальше",
+          "target": "u37-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "owen",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-owen-37",
+      "voiceId": "voice-3abbb7f4a667a491113e2b28"
+    },
+    {
+      "id": "u37-response-1-0",
+      "text": "Yes. That's my writing. I bought gas for the school.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-37",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u37-next",
+          "label": "Дальше",
+          "target": "u37-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ruth",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-ruth-37",
+      "voiceId": "voice-8fb5b57a6ca3cd23307512cf"
+    },
+    {
+      "id": "u37-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "One tank of gas. Did they pay in cash or by card?",
+      "resourceId": "background-37",
+      "marks": [
+        {
+          "text": "pay in cash",
+          "note": "v13.26"
+        }
+      ],
+      "introduces": [
+        "v13.26",
+        "v13.26"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u37-line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u37-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "The school paid. The receipt is under that special offer.",
+      "resourceId": "background-37",
+      "marks": [
+        {
+          "text": "receipt",
+          "note": "v13.17"
+        },
+        {
+          "text": "special offer",
+          "note": "v13.20"
+        }
+      ],
+      "introduces": [
+        "v13.17",
+        "v13.17",
+        "v13.20",
+        "v13.20"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u37-line-2",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37"
+    },
+    {
+      "id": "u37-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "A sale on tools? There is a discount on the back.",
+      "resourceId": "background-37",
+      "marks": [
+        {
+          "text": "discount",
+          "note": "v13.18"
+        },
+        {
+          "text": "sale",
+          "note": "v13.19"
+        }
+      ],
+      "introduces": [
+        "v13.18",
+        "v13.18",
+        "v13.19",
+        "v13.19"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u37-line-3",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u37-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "They reused the paper. Read Ruth’s words under the price.",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u37-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37"
+    },
+    {
+      "id": "u37-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "For upper school only. I have found the payment, not the order.",
+      "resourceId": "background-37",
+      "marks": [
+        {
+          "text": "I have found the payment",
+          "note": "g08"
+        }
+      ],
+      "introduces": [
+        "g08",
+        "g08-qc05c014b"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u37-line-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u37-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Exactly. A debit card or a credit card tells you how they spent money. Not who they left below.",
+      "resourceId": "background-37",
+      "marks": [
+        {
+          "text": "credit card",
+          "note": "v13.15"
+        },
+        {
+          "text": "debit card",
+          "note": "v13.16"
+        },
+        {
+          "text": "spent",
+          "note": "v13.24"
+        }
+      ],
+      "introduces": [
+        "v13.15",
+        "v13.15",
+        "v13.16",
+        "v13.16",
+        "v13.24",
+        "v13.24"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u37-expanded-main-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37"
+    },
+    {
+      "id": "u37-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "How much does it cost to get the full page?",
+      "resourceId": "background-37",
+      "marks": [
+        {
+          "text": "How much does it cost",
+          "note": "v13.27"
+        }
+      ],
+      "introduces": [
+        "v13.27",
+        "v13.27"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u37-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u37-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Nothing. We can save it here. The return form beside it is mine.",
+      "resourceId": "background-37",
+      "marks": [
+        {
+          "text": "return",
+          "note": "v13.23"
+        },
+        {
+          "text": "save",
+          "note": "v13.25"
+        }
+      ],
+      "introduces": [
+        "v13.23",
+        "v13.23",
+        "v13.25",
+        "v13.25"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u37-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37"
+    },
+    {
+      "id": "u37-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I’d like to return this. Is that for the broken lamp?",
+      "resourceId": "background-37",
+      "marks": [
+        {
+          "text": "I’d like to return this",
+          "note": "v13.28"
+        }
+      ],
+      "introduces": [
+        "v13.28",
+        "v13.28"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u37-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u37-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Yes. I asked for a refund, not an exchange. The lamp never worked.",
+      "resourceId": "background-37",
+      "marks": [
+        {
+          "text": "refund",
+          "note": "v13.21"
+        },
+        {
+          "text": "exchange",
+          "note": "v13.22"
+        }
+      ],
+      "introduces": [
+        "v13.21",
+        "v13.21",
+        "v13.22",
+        "v13.22"
+      ],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u37-expanded-main-10",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37"
+    },
+    {
+      "id": "u37-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "You asked yesterday? Then we can leave that out of the old fuel story.",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u37-expanded-main-11",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u37-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "owen",
+      "text": "Right. One paper can have two very different days on it.",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-37-main-v13-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37"
+    },
+    {
+      "id": "practice-37-main-v13-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Exactly. A debit card or a ____ tells you how they spent money. Not who they left below.",
+      "speakerId": "owen",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «кредитная карта». Ищите подходящую форму.",
+      "support": {
+        "model": "Exactly. A debit card or a credit card tells you how they spent money. Not who they left below.",
+        "translation": "Именно. Дебетовая или кредитная карта показывает, как потратили деньги. Не то, кого оставили внизу.",
+        "explanation": "Восстановите выражение «кредитная карта» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v13.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «кредитная карта» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "credit card",
+          "target": "practice-37-main-v13-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "debit card",
+          "target": "practice-37-main-v13-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "receipt",
+          "target": "practice-37-main-v13-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37"
+    },
+    {
+      "id": "practice-37-main-v13-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I don't have enough cash, so I'll pay with my ____.",
+      "speakerId": "owen",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.15"
+      ],
+      "caption": "Учебная ситуация. В магазине у вас не хватает наличных, и вы решаете заплатить банковской картой.",
+      "exercise": {
+        "skill": "v13.15",
+        "correct": "pick-aa4953264c44",
+        "feedback": "После притяжательного местоимения my нужна форма единственного числа credit card — «кредитная карта».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d2c4af26cf6c",
+          "label": "credits card",
+          "target": "practice-37-main-v13-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-0bbd57075f35",
+          "label": "credit cards",
+          "target": "practice-37-main-v13-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-aa4953264c44",
+          "label": "credit card",
+          "target": "practice-37-main-v13-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37",
+      "practice": {
+        "hint": "банковская карта для оплаты покупок",
+        "solution": {
+          "text": "I don't have enough cash, so I'll pay with my credit card.",
+          "translation": "У меня недостаточно наличных, поэтому я заплачу кредитной картой.",
+          "explanation": "После притяжательного местоимения my нужна форма единственного числа credit card — «кредитная карта»."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-v13-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Exactly. A ____ or a credit card tells you how they spent money. Not who they left below.",
+      "speakerId": "owen",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «дебетовая карта». Ищите подходящую форму.",
+      "support": {
+        "model": "Exactly. A debit card or a credit card tells you how they spent money. Not who they left below.",
+        "translation": "Именно. Дебетовая или кредитная карта показывает, как потратили деньги. Не то, кого оставили внизу.",
+        "explanation": "Восстановите выражение «дебетовая карта» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v13.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «дебетовая карта» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "receipt",
+          "target": "practice-37-main-v13-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "debit card",
+          "target": "practice-37-main-v13-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "credit card",
+          "target": "practice-37-main-v13-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37"
+    },
+    {
+      "id": "practice-37-main-v13-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I usually pay with my ____, so I don't carry much cash.",
+      "speakerId": "owen",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.16"
+      ],
+      "caption": "Учебная ситуация. Вы объясняете, почему у вас обычно мало наличных.",
+      "exercise": {
+        "skill": "v13.16",
+        "correct": "pick-5424ea2e27f5",
+        "feedback": "После my нужна форма единственного числа debit card — «дебетовая карта».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5424ea2e27f5",
+          "label": "debit card",
+          "target": "practice-37-main-v13-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-477ed5cc111a",
+          "label": "debit cards",
+          "target": "practice-37-main-v13-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7b0666b66263",
+          "label": "debit card's",
+          "target": "practice-37-main-v13-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37",
+      "practice": {
+        "hint": "карта, привязанная к банковскому счёту",
+        "solution": {
+          "text": "I usually pay with my debit card, so I don't carry much cash.",
+          "translation": "Обычно я плачу своей дебетовой картой, поэтому я не ношу много наличных.",
+          "explanation": "После my нужна форма единственного числа debit card — «дебетовая карта»."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-v13-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "At the supermarket checkout the assistant gives Anna a small paper document after she pays. This document is a ____.",
+      "speakerId": "owen",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.17"
+      ],
+      "caption": "Учебная ситуация. В супермаркете Анна оплатила покупки, и кассир протягивает ей бумажный документ об оплате.",
+      "exercise": {
+        "skill": "v13.17",
+        "correct": "pick-764f19b9b088",
+        "feedback": "После оплаты покупателю выдают «receipt» — бумажный чек с суммой покупки. «Credit card» и «debit card» — это банковские карты, которыми платят, а не бумажный документ об оплате.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d8b19b12d3f2",
+          "label": "debit card",
+          "target": "practice-37-main-v13-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b460a8741df6",
+          "label": "credit card",
+          "target": "practice-37-main-v13-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-764f19b9b088",
+          "label": "receipt",
+          "target": "practice-37-main-v13-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37",
+      "practice": {
+        "hint": "бумажный документ, который выдают после оплаты покупки",
+        "solution": {
+          "text": "At the supermarket checkout the assistant gives Anna a small paper document after she pays. This document is a receipt.",
+          "translation": "На кассе в супермаркете продавец даёт Анне небольшой бумажный документ после того, как она платит. Этот документ — чек.",
+          "explanation": "После оплаты покупателю выдают «receipt» — бумажный чек с суммой покупки. «Credit card» и «debit card» — это банковские карты, которыми платят, а не бумажный документ об оплате."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-v13-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "There is a ____ on all winter coats this week.",
+      "speakerId": "lev",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.18"
+      ],
+      "caption": "Учебная ситуация. В магазине одежды вам сообщают о снижении цены.",
+      "exercise": {
+        "skill": "v13.18",
+        "correct": "pick-295081c94f0f",
+        "feedback": "После a нужна форма единственного числа discount — «скидка».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-295081c94f0f",
+          "label": "discount",
+          "target": "practice-37-main-v13-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-de164a3c9e17",
+          "label": "discounts",
+          "target": "practice-37-main-v13-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9fa14aa46eca",
+          "label": "discount's",
+          "target": "practice-37-main-v13-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "снижение цены",
+        "solution": {
+          "text": "There is a discount on all winter coats this week.",
+          "translation": "На этой неделе на все зимние пальто есть скидка.",
+          "explanation": "После a нужна форма единственного числа discount — «скидка»."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-v13-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The summer ____ begins on Monday, and many things are cheap.",
+      "speakerId": "lev",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.19"
+      ],
+      "caption": "Учебная ситуация. Магазин объявляет о периоде сниженных цен.",
+      "exercise": {
+        "skill": "v13.19",
+        "correct": "pick-f22c02b828d9",
+        "feedback": "После the summer нужна форма единственного числа sale — «распродажа».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f22c02b828d9",
+          "label": "sale",
+          "target": "practice-37-main-v13-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3e954b5bb6a0",
+          "label": "sales",
+          "target": "practice-37-main-v13-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e145eb9e5d20",
+          "label": "sale's",
+          "target": "practice-37-main-v13-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "период распродажи товаров",
+        "solution": {
+          "text": "The summer sale begins on Monday, and many things are cheap.",
+          "translation": "Летняя распродажа начинается в понедельник, и многие вещи дешёвые.",
+          "explanation": "После the summer нужна форма единственного числа sale — «распродажа»."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-v13-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In the shop window there is a big red sign: today all shoes are half price. This is a ____.",
+      "speakerId": "owen",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.20"
+      ],
+      "caption": "Учебная ситуация. Учебная ситуация о покупке в магазине.",
+      "exercise": {
+        "skill": "v13.20",
+        "correct": "pick-d872d572007e",
+        "feedback": "«Special offer» — это выгодное предложение магазина, например скидка на товар. «Credit card» и «debit card» — банковские карты, а не объявление о скидке.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d872d572007e",
+          "label": "special offer",
+          "target": "practice-37-main-v13-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a125d0fd619f",
+          "label": "debit card",
+          "target": "practice-37-main-v13-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e1fd7195140f",
+          "label": "credit card",
+          "target": "practice-37-main-v13-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37",
+      "practice": {
+        "hint": "выгодное предложение магазина, когда товар продают дешевле",
+        "solution": {
+          "text": "In the shop window there is a big red sign: today all shoes are half price. This is a special offer.",
+          "translation": "В витрине магазина висит большое красное объявление: сегодня вся обувь за полцены. Это специальное предложение.",
+          "explanation": "«Special offer» — это выгодное предложение магазина, например скидка на товар. «Credit card» и «debit card» — банковские карты, а не объявление о скидке."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-v13-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The lamp was broken, so I asked the shop for a ____.",
+      "speakerId": "owen",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.21"
+      ],
+      "caption": "Учебная ситуация. Купленная вещь оказалась неисправной, и вы хотите вернуть деньги.",
+      "exercise": {
+        "skill": "v13.21",
+        "correct": "pick-df971c662efe",
+        "feedback": "После a нужна форма единственного числа refund — «возврат денег».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-fdc5d1209142",
+          "label": "refund's",
+          "target": "practice-37-main-v13-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-df971c662efe",
+          "label": "refund",
+          "target": "practice-37-main-v13-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-16a51fa8f8c2",
+          "label": "refunds",
+          "target": "practice-37-main-v13-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37",
+      "practice": {
+        "hint": "возврат уплаченных денег",
+        "solution": {
+          "text": "The lamp was broken, so I asked the shop for a refund.",
+          "translation": "Лампа была сломана, поэтому я попросил в магазине возврат денег.",
+          "explanation": "После a нужна форма единственного числа refund — «возврат денег»."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-v13-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "These trousers are too small, so I'd like an ____ for a bigger size.",
+      "speakerId": "owen",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.22"
+      ],
+      "caption": "Учебная ситуация. Брюки не подходят по размеру, и вы хотите взять другие.",
+      "exercise": {
+        "skill": "v13.22",
+        "correct": "pick-518330b9e39a",
+        "feedback": "После an нужна форма единственного числа exchange — «обмен».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-518330b9e39a",
+          "label": "exchange",
+          "target": "practice-37-main-v13-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-62d1ed656a28",
+          "label": "exchange's",
+          "target": "practice-37-main-v13-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3f1e9bf3f8a9",
+          "label": "exchanges",
+          "target": "practice-37-main-v13-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37",
+      "practice": {
+        "hint": "обмен одной вещи на другую",
+        "solution": {
+          "text": "These trousers are too small, so I'd like an exchange for a bigger size.",
+          "translation": "Эти брюки слишком маленькие, поэтому я хотел бы обменять их на больший размер.",
+          "explanation": "После an нужна форма единственного числа exchange — «обмен»."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-v13-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "If the laptop is broken, you can ____ it and get your money back.",
+      "speakerId": "owen",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.23"
+      ],
+      "caption": "Учебная ситуация. Вам объясняют, что можно сделать с неисправной техникой.",
+      "exercise": {
+        "skill": "v13.23",
+        "correct": "pick-cfc94ca14b53",
+        "feedback": "После can нужен инфинитив return — «возвращать товар».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6eff0c72ec27",
+          "label": "returning",
+          "target": "practice-37-main-v13-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-35cc767700a0",
+          "label": "returns",
+          "target": "practice-37-main-v13-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cfc94ca14b53",
+          "label": "return",
+          "target": "practice-37-main-v13-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37",
+      "practice": {
+        "hint": "вернуть товар в магазин",
+        "solution": {
+          "text": "If the laptop is broken, you can return it and get your money back.",
+          "translation": "Если ноутбук сломан, вы можете вернуть его и получить свои деньги обратно.",
+          "explanation": "После can нужен инфинитив return — «возвращать товар»."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-v13-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Last weekend we ____ all our money on food and tickets.",
+      "speakerId": "owen",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.24"
+      ],
+      "caption": "Учебная ситуация. Вы вспоминаете, как прошли выходные.",
+      "exercise": {
+        "skill": "v13.24",
+        "correct": "pick-634eb154e4c9",
+        "feedback": "С обстоятельством Last weekend нужно прошедшее время: spent — форма Past Simple от spend.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-634eb154e4c9",
+          "label": "spent",
+          "target": "practice-37-main-v13-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a77abb6b121a",
+          "label": "spend",
+          "target": "practice-37-main-v13-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2f159e029e4f",
+          "label": "spending",
+          "target": "practice-37-main-v13-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37",
+      "practice": {
+        "hint": "потратили в прошлом",
+        "solution": {
+          "text": "Last weekend we spent all our money on food and tickets.",
+          "translation": "В прошлые выходные мы потратили все наши деньги на еду и билеты.",
+          "explanation": "С обстоятельством Last weekend нужно прошедшее время: spent — форма Past Simple от spend."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-v13-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I want to ____ some money every month for a new bike.",
+      "speakerId": "owen",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.25"
+      ],
+      "caption": "Учебная ситуация. Вы рассказываете о своей финансовой цели.",
+      "exercise": {
+        "skill": "v13.25",
+        "correct": "pick-23aefb6f41d1",
+        "feedback": "После want to нужен инфинитив save — «копить, откладывать деньги».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-23aefb6f41d1",
+          "label": "save",
+          "target": "practice-37-main-v13-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b07852e59a19",
+          "label": "saves",
+          "target": "practice-37-main-v13-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9fb6a295272b",
+          "label": "saving",
+          "target": "practice-37-main-v13-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-owen-37",
+      "practice": {
+        "hint": "откладывать деньги на будущее",
+        "solution": {
+          "text": "I want to save some money every month for a new bike.",
+          "translation": "Я хочу откладывать немного денег каждый месяц на новый велосипед.",
+          "explanation": "После want to нужен инфинитив save — «копить, откладывать деньги»."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-v13-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Ben has no card with him, only banknotes in his pocket. At the café he wants to ____ for his coffee.",
+      "speakerId": "lev",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.26"
+      ],
+      "caption": "Учебная ситуация. Учебная ситуация об оплате в кафе.",
+      "exercise": {
+        "skill": "v13.26",
+        "correct": "pick-76f60ec5b4d2",
+        "feedback": "«Pay in cash» значит расплатиться наличными — банкнотами и монетами, что подходит Бену, у которого нет карты. «Credit card» и «debit card» — это карты, а их у него с собой нет.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-76f60ec5b4d2",
+          "label": "pay in cash",
+          "target": "practice-37-main-v13-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-841969d656ff",
+          "label": "credit card",
+          "target": "practice-37-main-v13-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9b9257aa1ce4",
+          "label": "debit card",
+          "target": "practice-37-main-v13-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "расплатиться банкнотами и монетами, а не картой",
+        "solution": {
+          "text": "Ben has no card with him, only banknotes in his pocket. At the café he wants to pay in cash for his coffee.",
+          "translation": "У Бена нет с собой карты, только банкноты в кармане. В кафе он хочет заплатить наличными за свой кофе.",
+          "explanation": "«Pay in cash» значит расплатиться наличными — банкнотами и монетами, что подходит Бену, у которого нет карты. «Credit card» и «debit card» — это карты, а их у него с собой нет."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-v13-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "You like a small blue bag in the shop. You ask the shop assistant: \"____?\"",
+      "speakerId": "lev",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.27"
+      ],
+      "caption": "Учебная ситуация. В магазине вам понравилась сумка, и вы хотите узнать её цену.",
+      "exercise": {
+        "skill": "v13.27",
+        "correct": "pick-9efb284b39e8",
+        "feedback": "Вопрос о цене строится с does и инфинитивом cost: How much does it cost? Формы «do it cost» и «does it costs» неверны.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-553038a18dd7",
+          "label": "How much does it costs",
+          "target": "practice-37-main-v13-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9efb284b39e8",
+          "label": "How much does it cost",
+          "target": "practice-37-main-v13-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e61c4223b7ce",
+          "label": "How much do it cost",
+          "target": "practice-37-main-v13-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "вопрос о цене товара",
+        "solution": {
+          "text": "You like a small blue bag in the shop. You ask the shop assistant: \"How much does it cost?\"",
+          "translation": "Сколько это стоит?",
+          "explanation": "Вопрос о цене строится с does и инфинитивом cost: How much does it cost? Формы «do it cost» и «does it costs» неверны."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-v13-28-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Excuse me, ____ — the size is wrong for me.",
+      "speakerId": "lev",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v13.28"
+      ],
+      "caption": "Учебная ситуация. Вы принесли в магазин покупку, которая вам не подходит.",
+      "exercise": {
+        "skill": "v13.28",
+        "correct": "pick-581d36c5dc2e",
+        "feedback": "После I’d like to нужен инфинитив return: I’d like to return this — «я хотел бы вернуть это».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v13.28"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-64b23430affd",
+          "label": "I’d like to returns this",
+          "target": "practice-37-main-v13-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-342b4ac53053",
+          "label": "I’d like return this",
+          "target": "practice-37-main-v13-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-581d36c5dc2e",
+          "label": "I’d like to return this",
+          "target": "practice-37-main-g08-qc05c014b-supported",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "вежливая просьба вернуть вещь",
+        "solution": {
+          "text": "Excuse me, I’d like to return this — the size is wrong for me.",
+          "translation": "Извините, я хотел бы вернуть эту вещь — размер мне не подходит.",
+          "explanation": "После I’d like to нужен инфинитив return: I’d like to return this — «я хотел бы вернуть это»."
+        }
+      }
+    },
+    {
+      "id": "practice-37-main-g08-qc05c014b-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I ____ found the payment. Now we need the order.",
+      "speakerId": "lev",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g08-qc05c014b"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "For upper school only. I have found the payment, not the order.",
+        "translation": "«Только для школы наверху». Нашёл оплату, а не приказ.",
+        "explanation": "Have found сообщает результат сейчас. Для завершённого события с yesterday используем Past Simple: I found it yesterday. Здесь после пропуска уже стоит третья форма found."
+      },
+      "exercise": {
+        "skill": "g08-qc05c014b",
+        "correct": "option-0",
+        "feedback": "Have found сообщает результат сейчас. Для завершённого события с yesterday используем Past Simple: I found it yesterday. Здесь после пропуска уже стоит третья форма found.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "was",
+          "target": "practice-37-main-g08-qc05c014b-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "have",
+          "target": "practice-37-main-g08-qc05c014b-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "did",
+          "target": "practice-37-main-g08-qc05c014b-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-37-main-g08-qc05c014b-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I cannot find my ticket now, but I ____ already found the money for the trip.",
+      "speakerId": "lev",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g08-qc05c014b"
+      ],
+      "caption": "Учебная ситуация. Перед поездкой вы проверяете, что уже готово.",
+      "exercise": {
+        "skill": "g08-qc05c014b",
+        "correct": "pick-7809a6e427eb",
+        "feedback": "Слово already и результат, важный сейчас, требуют Present Perfect: I have already found. Формы did и was здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g08-qc05c014b"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-b6ba0b2ca8e9",
+          "label": "did",
+          "target": "practice-37-main-g08-qc05c014b-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-02e52561a2d8",
+          "label": "was",
+          "target": "practice-37-main-g08-qc05c014b-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7809a6e427eb",
+          "label": "have",
+          "target": "u37-decision",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "нужна форма для результата к настоящему моменту",
+        "solution": {
+          "text": "I cannot find my ticket now, but I have already found the money for the trip.",
+          "translation": "Я не могу найти свой билет сейчас, но я уже нашёл деньги на поездку.",
+          "explanation": "Слово already и результат, важный сейчас, требуют Present Perfect: I have already found. Формы did и was здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Рут отвечает только за ограничение расходов, приказ о людях пока не найден.",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-37",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v13.15",
+        "kind": "word",
+        "title": "credit card",
+        "meaning": "кредитная карта"
+      },
+      {
+        "key": "v13.16",
+        "kind": "word",
+        "title": "debit card",
+        "meaning": "дебетовая карта"
+      },
+      {
+        "key": "v13.17",
+        "kind": "word",
+        "title": "receipt",
+        "meaning": "кассовый чек"
+      },
+      {
+        "key": "v13.18",
+        "kind": "word",
+        "title": "discount",
+        "meaning": "скидка"
+      },
+      {
+        "key": "v13.19",
+        "kind": "word",
+        "title": "sale",
+        "meaning": "распродажа"
+      },
+      {
+        "key": "v13.20",
+        "kind": "word",
+        "title": "special offer",
+        "meaning": "специальное предложение, акция"
+      },
+      {
+        "key": "v13.21",
+        "kind": "word",
+        "title": "refund",
+        "meaning": "возврат денег; возвращать деньги"
+      },
+      {
+        "key": "v13.22",
+        "kind": "word",
+        "title": "exchange",
+        "meaning": "обмен; обменивать"
+      },
+      {
+        "key": "v13.23",
+        "kind": "word",
+        "title": "return",
+        "meaning": "возвращать товар"
+      },
+      {
+        "key": "v13.24",
+        "kind": "word",
+        "title": "spend",
+        "meaning": "тратить"
+      },
+      {
+        "key": "v13.25",
+        "kind": "word",
+        "title": "save",
+        "meaning": "копить; экономить деньги"
+      },
+      {
+        "key": "v13.26",
+        "kind": "word",
+        "title": "pay in cash / by card",
+        "meaning": "платить наличными / картой"
+      },
+      {
+        "key": "v13.27",
+        "kind": "word",
+        "title": "How much does it cost?",
+        "meaning": "Сколько это стоит?"
+      },
+      {
+        "key": "v13.28",
+        "kind": "word",
+        "title": "I'd like to return this.",
+        "meaning": "Я хотел бы вернуть эту вещь."
+      },
+      {
+        "key": "g08",
+        "kind": "grammar",
+        "title": "Present Perfect и Past Simple",
+        "meaning": "Оба времени могут описывать прошлое. Past Simple помещает событие в законченный прошлый период. Present Perfect рассматривает опыт или результат с точки зрения настоящего.",
+        "example": "For upper school only. I have found the payment, not the order."
+      },
+      {
+        "key": "g08-qc05c014b",
+        "kind": "grammar",
+        "title": "Present Perfect и Past Simple",
+        "meaning": "Оба времени могут описывать прошлое. Past Simple помещает событие в законченный прошлый период. Present Perfect рассматривает опыт или результат с точки зрения настоящего.",
+        "example": "For upper school only. I have found the payment, not the order."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e37d.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e37d.a",
+      "story.route-f"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v13.15",
+        "prompt": "Exactly. A debit card or a ____ tells you how they spent money. Not who they left below.",
+        "answer": "credit card",
+        "wrong": [
+          "debit card",
+          "receipt"
+        ],
+        "feedback": "Восстановите выражение «кредитная карта» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v13.16",
+        "prompt": "Exactly. A ____ or a credit card tells you how they spent money. Not who they left below.",
+        "answer": "debit card",
+        "wrong": [
+          "credit card",
+          "receipt"
+        ],
+        "feedback": "Восстановите выражение «дебетовая карта» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v13.17",
+        "prompt": "The school paid. The ____ is under that special offer.",
+        "answer": "receipt",
+        "wrong": [
+          "credit card",
+          "debit card"
+        ],
+        "feedback": "Восстановите выражение «кассовый чек» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v13.18",
+        "prompt": "A sale on tools? There is a ____ on the back.",
+        "answer": "discount",
+        "wrong": [
+          "credit card",
+          "debit card"
+        ],
+        "feedback": "Восстановите выражение «скидка» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v13.19",
+        "prompt": "A ____ on tools? There is a discount on the back.",
+        "answer": "sale",
+        "wrong": [
+          "credit card",
+          "debit card"
+        ],
+        "feedback": "Восстановите выражение «распродажа» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v13.20",
+        "prompt": "The school paid. The receipt is under that ____.",
+        "answer": "special offer",
+        "wrong": [
+          "credit card",
+          "debit card"
+        ],
+        "feedback": "Восстановите выражение «специальное предложение, акция» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v13.21",
+        "prompt": "Yes. I asked for a ____, not an exchange. The lamp never worked.",
+        "answer": "refund",
+        "wrong": [
+          "credit card",
+          "debit card"
+        ],
+        "feedback": "Восстановите выражение «возврат денег; возвращать деньги» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v13.22",
+        "prompt": "Yes. I asked for a refund, not an ____. The lamp never worked.",
+        "answer": "exchange",
+        "wrong": [
+          "credit card",
+          "debit card"
+        ],
+        "feedback": "Восстановите выражение «обмен; обменивать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v13.23",
+        "prompt": "Nothing. We can save it here. The ____ form beside it is mine.",
+        "answer": "return",
+        "wrong": [
+          "credit card",
+          "debit card"
+        ],
+        "feedback": "Восстановите выражение «возвращать товар» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v13.24",
+        "prompt": "Exactly. A debit card or a credit card tells you how they ____ money. Not who they left below.",
+        "answer": "spent",
+        "wrong": [
+          "credit card",
+          "debit card"
+        ],
+        "feedback": "Восстановите выражение «тратить» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v13.25",
+        "prompt": "Nothing. We can ____ it here. The return form beside it is mine.",
+        "answer": "save",
+        "wrong": [
+          "credit card",
+          "debit card"
+        ],
+        "feedback": "Восстановите выражение «копить; экономить деньги» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v13.26",
+        "prompt": "One tank of gas. Did they ____ or by card?",
+        "answer": "pay in cash",
+        "wrong": [
+          "credit card",
+          "debit card"
+        ],
+        "feedback": "Восстановите выражение «платить наличными / картой» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v13.27",
+        "prompt": "____ to get the full page?",
+        "answer": "How much does it cost",
+        "wrong": [
+          "credit card",
+          "debit card"
+        ],
+        "feedback": "Восстановите выражение «Сколько это стоит?» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v13.28",
+        "prompt": "____. Is that for the broken lamp?",
+        "answer": "I’d like to return this",
+        "wrong": [
+          "credit card",
+          "debit card"
+        ],
+        "feedback": "Восстановите выражение «Я хотел бы вернуть эту вещь.» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g08-qc05c014b",
+        "prompt": "I ____ found the payment. Now we need the order.",
+        "answer": "have",
+        "wrong": [
+          "did",
+          "was"
+        ],
+        "feedback": "Have found сообщает результат сейчас. Для завершённого события с yesterday используем Past Simple: I found it yesterday. Здесь после пропуска уже стоит третья форма found.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r37-rain",
+    "contact": "ruth",
+    "contactRole": "Спасательная служба",
+    "phoneContext": "Рут отвечает только за ограничение расходов, приказ о людях пока не найден.",
+    "openings": [
+      "The school paid for that fuel. The payment note is not a record of every passenger.",
+      "The school paid for that fuel. The payment note is not a record of every passenger."
+    ],
+    "reply": "Then keep the date beside it.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Депо, старые помещения",
+      "time": "Суббота, день и вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 37 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g08",
+        "title": "Present Perfect и Past Simple",
+        "overview": "Оба времени могут описывать прошлое. Past Simple помещает событие в законченный прошлый период. Present Perfect рассматривает опыт или результат с точки зрения настоящего.",
+        "sections": [
+          {
+            "title": "Сравни смысл",
+            "paragraphs": [
+              "Выбор времени зависит от того, о чём говорящий сообщает сейчас: о событии тогда или о результате и опыте до настоящего."
+            ],
+            "table": {
+              "headers": [
+                "Вопрос к смыслу",
+                "Past Simple",
+                "Present Perfect"
+              ],
+              "rows": [
+                [
+                  "Когда это случилось?",
+                  "I saw her last Friday.",
+                  "Точная законченная дата обычно не называется."
+                ],
+                [
+                  "Есть ли такой опыт?",
+                  "Я рассказываю о конкретной встрече.",
+                  "I have seen her before."
+                ],
+                [
+                  "Период закончился?",
+                  "I worked there in 2006.",
+                  "I have worked here since 2006."
+                ],
+                [
+                  "Какой результат сейчас?",
+                  "I lost the key yesterday.",
+                  "I have lost the key. I can’t open the door."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Как развивается разговор",
+            "paragraphs": [
+              "Часто разговор начинается с опыта в Present Perfect, а затем переходит к деталям в Past Simple. Это нормальная смена точки зрения, а не противоречие.",
+              "When did you see her? спрашивает о времени встречи. В обычной учебной модели вопрос When have you seen her? не используется для одной конкретной встречи."
+            ],
+            "examples": [
+              {
+                "en": "Have you been to the depot? — Yes, I have.",
+                "ru": "Ты бывал в депо? — Да."
+              },
+              {
+                "en": "When did you go? — I went last Friday.",
+                "ru": "Когда ты ходил? — В прошлую пятницу."
+              },
+              {
+                "en": "I haven’t finished yet, but I checked two pages yesterday.",
+                "ru": "Я ещё не закончил, но вчера проверил две страницы."
+              }
+            ]
+          },
+          {
+            "title": "Today, this week и американский английский",
+            "paragraphs": [
+              "Today и this week могут обозначать ещё продолжающийся период: I’ve seen her twice today. Если говорящий рассматривает встречу как отдельное завершённое событие, Past Simple тоже возможен: I saw her this morning. Учитывай контекст и время суток.",
+              "В американском английском Past Simple с just, already и yet встречается чаще, чем в некоторых учебных моделях. В заданиях следуй смыслу реплики и изучаемой конструкции; не делай вывод, что любой другой контекст с этим наречием неверен."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "I have met him in 2006.",
+            "right": "I met him in 2006.",
+            "explanation": "Конкретный законченный год требует Past Simple."
+          },
+          {
+            "wrong": "Did you ever been there?",
+            "right": "Have you ever been there?",
+            "explanation": "В вопросе об опыте до настоящего используй have + V3."
+          },
+          {
+            "wrong": "She has wrote it.",
+            "right": "She has written it.",
+            "explanation": "Present Perfect требует V3, а не Past Simple wrote."
+          }
+        ],
+        "recap": [
+          "Период закончен или включает настоящее?",
+          "Важна дата события или его результат/опыт?",
+          "Проверь пару вспомогательного глагола и формы: did + V1, have/has + V3."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-035-phone",
+      "version": "1.0.0",
+      "goal": "Рут отвечает только за ограничение расходов, приказ о людях пока не найден.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I have the payment. I am still looking for the order.",
+              "translation": "Оплата у меня есть. Приказ ещё ищу.",
+              "response": [
+                {
+                  "text": "Then keep the date beside it.",
+                  "translation": "Тогда оставьте рядом дату."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "The school paid for that fuel. The payment note is not a record of every passenger.",
+        "translation": "За то топливо заплатила школа. Запись об оплате не является списком всех пассажиров."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "За то топливо заплатила школа. Запись об оплате не является списком всех пассажиров.",
+        "За то топливо заплатила школа. Запись об оплате не является списком всех пассажиров."
+      ],
+      "replies": [
+        {
+          "text": "I have the payment. I am still looking for the order.",
+          "translation": "Оплата у меня есть. Приказ ещё ищу."
+        }
+      ],
+      "patterns": [
+        "I have the payment. I am still looking for the order.",
+        "One tank of gas. Did they pay in cash or by card?",
+        "The school paid. The receipt is under that special offer.",
+        "A sale on tools? There is a discount on the back.",
+        "They reused the paper. Read Ruth’s words under the price.",
+        "For upper school only. I have found the payment, not the order.",
+        "Exactly. A debit card or a credit card tells you how they spent money. Not who they left below.",
+        "How much does it cost to get the full page?",
+        "Nothing. We can save it here. The return form beside it is mine.",
+        "I’d like to return this. Is that for the broken lamp?",
+        "Yes. I asked for a refund, not an exchange. The lamp never worked.",
+        "You asked yesterday? Then we can leave that out of the old fuel story.",
+        "Right. One paper can have two very different days on it."
+      ]
+    }
+  }
+}

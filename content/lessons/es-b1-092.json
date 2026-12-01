@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.b1.es-b1-092",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "B1",
+    "title": "Повторение: «Потому что дорога закрыта»",
+    "status": "draft",
+    "description": "Последняя казна · урок 92"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "paloma",
+      "name": "Палома",
+      "knownFacts": []
+    },
+    {
+      "id": "denis",
+      "name": "Денис",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "treasury",
+      "path": "assets/spanish/treasury.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-dd0c513d497339775e10def0",
+      "path": "assets/voices/es-b1/dd0c513d497339775e10def0.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-588e90d3e0650a661de23646",
+      "path": "assets/voices/es-b1/588e90d3e0650a661de23646.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-2fa17586aa13ee738a090218",
+      "path": "assets/voices/es-b1/2fa17586aa13ee738a090218.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-c8e1a326d5a3f9e1861df513",
+      "path": "assets/voices/es-b1/c8e1a326d5a3f9e1861df513.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-5e5d5dbb86e671c51fda74ae",
+      "path": "assets/voices/es-b1/5e5d5dbb86e671c51fda74ae.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ad2f79142e58f2e21ba9275b",
+      "path": "assets/voices/es-b1/ad2f79142e58f2e21ba9275b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-9f9763e34f91cdb7f84ebba9",
+      "path": "assets/voices/es-b1/9f9763e34f91cdb7f84ebba9.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-22f25869ae7377bc90ebd508",
+      "path": "assets/voices/es-b1/22f25869ae7377bc90ebd508.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b8a9050cf6f4e1eb318c7489",
+      "path": "assets/voices/es-b1/b8a9050cf6f4e1eb318c7489.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e0d3fecda2f15b6164ac072d",
+      "path": "assets/voices/es-b1/e0d3fecda2f15b6164ac072d.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b931652565808df2a2fc22ce",
+      "path": "assets/voices/es-b1/b931652565808df2a2fc22ce.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.b1.g25",
+      "description": "Смысл ser/estar зависит от признака: es seguro — безопасно или надёжно; está seguro de… — уверен; es rico — богат; está rico — вкусно. Ser характеризует и определяет, estar обозначает состояние или результат, а также местонахождение. Не выбирайте по одному русскому переводу."
+    },
+    {
+      "id": "es.b1.v23.11",
+      "description": "местные жители"
+    },
+    {
+      "id": "es.b1.v23.12",
+      "description": "местный обычай"
+    },
+    {
+      "id": "es.b1.v23.13",
+      "description": "культурное различие"
+    },
+    {
+      "id": "es.b1.v23.14",
+      "description": "культурное недоразумение"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "В телефоне открыты два уже знакомых материала. Сегодня не нужно искать новую тайну: нужно проверить, что Никита действительно помнит и что может показать другому человеку. Материалы этой сверки: «Потому что дорога закрыта» и «Привычный звук». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-91",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-91",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-91",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-91",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero contar mi parte.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Prefiero escuchar hasta el final.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "El tramo está cerrado; por eso cambiamos el horario.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "paloma",
+      "voiceId": "voice-dd0c513d497339775e10def0"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces avisamos.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "denis",
+      "voiceId": "voice-588e90d3e0650a661de23646"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Era un experto en parecer seguro.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "denis",
+      "voiceId": "voice-2fa17586aa13ee738a090218"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "A veces.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-c8e1a326d5a3f9e1861df513"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Cierre → Nuevo horario / Parecer seguro / Estar perdido",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-5e5d5dbb86e671c51fda74ae",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la población local",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "la población local",
+          "note": "es.b1.v23.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-ad2f79142e58f2e21ba9275b",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «местные жители»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-wrong-0",
+          "label": "el itinerario",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-correct",
+          "label": "la población local",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "el destino",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v23.11"
+      ],
+      "exercise": {
+        "skill": "es.b1.v23.11",
+        "correct": "word-task-0-correct",
+        "feedback": "la población local — местные жители. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la costumbre local",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "la costumbre local",
+          "note": "es.b1.v23.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-9f9763e34f91cdb7f84ebba9",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «местный обычай»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-wrong-0",
+          "label": "el itinerario",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-correct",
+          "label": "la costumbre local",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "el destino",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v23.12"
+      ],
+      "exercise": {
+        "skill": "es.b1.v23.12",
+        "correct": "word-task-1-correct",
+        "feedback": "la costumbre local — местный обычай. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la diferencia cultural",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "la diferencia cultural",
+          "note": "es.b1.v23.13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-22f25869ae7377bc90ebd508",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «культурное различие»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-wrong-0",
+          "label": "el itinerario",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-correct",
+          "label": "la diferencia cultural",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "el destino",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v23.13"
+      ],
+      "exercise": {
+        "skill": "es.b1.v23.13",
+        "correct": "word-task-2-correct",
+        "feedback": "la diferencia cultural — культурное различие. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el malentendido cultural",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "el malentendido cultural",
+          "note": "es.b1.v23.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-b8a9050cf6f4e1eb318c7489",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «культурное недоразумение»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-wrong-0",
+          "label": "el itinerario",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-correct",
+          "label": "el malentendido cultural",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "el destino",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v23.14"
+      ],
+      "exercise": {
+        "skill": "es.b1.v23.14",
+        "correct": "word-task-3-correct",
+        "feedback": "el malentendido cultural — культурное недоразумение. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Она уверена в маршруте",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Она уверена в маршруте",
+          "note": "es.b1.g25"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-wrong-0",
+          "label": "Tiene segura de la ruta",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "Es segura de la ruta",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-correct",
+          "label": "Está segura de la ruta",
+          "target": "model-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.b1.g25"
+      ],
+      "exercise": {
+        "skill": "es.b1.g25",
+        "correct": "grammar-correct",
+        "feedback": "Está segura de la ruta. Для уверенности человека — estar seguro de.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "El paso es seguro.",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "El paso es seguro.",
+          "note": "es.b1.g25"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-e0d3fecda2f15b6164ac072d",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Paloma está segura de la ruta, pero no del mecanismo.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-b931652565808df2a2fc22ce",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Почему меняется не только линия на карте? Затем: Как показан рост Никиты?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Объезд влияет на прибытие, работу и возвращение. Затем: Он способен признать ошибку и не разрушить близость защитной бравадой.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Prefiero comprobar primero el documento.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.b1.choice-92": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "decision-1",
+          "label": "Prefiero escuchar antes de leer la transcripción.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.b1.choice-92": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.b1.g25",
+        "kind": "grammar",
+        "title": "Ser/estar: закрепление различий значения",
+        "meaning": "Смысл ser/estar зависит от признака: es seguro — безопасно или надёжно; está seguro de… — уверен; es rico — богат; está rico — вкусно. Ser характеризует и определяет, estar обозначает состояние или результат, а также местонахождение. Не выбирайте по одному русскому переводу.",
+        "example": "El paso es seguro."
+      },
+      {
+        "key": "es.b1.v23.11",
+        "kind": "word",
+        "title": "la población local",
+        "meaning": "местные жители"
+      },
+      {
+        "key": "es.b1.v23.12",
+        "kind": "word",
+        "title": "la costumbre local",
+        "meaning": "местный обычай"
+      },
+      {
+        "key": "es.b1.v23.13",
+        "kind": "word",
+        "title": "la diferencia cultural",
+        "meaning": "культурное различие"
+      },
+      {
+        "key": "es.b1.v23.14",
+        "kind": "word",
+        "title": "el malentendido cultural",
+        "meaning": "культурное недоразумение"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.b1.choice-92",
+    "openings": [
+      "¿Qué está confirmado y qué falta comprobar?",
+      "¿Qué está confirmado y qué falta comprobar?"
+    ],
+    "contact": "denis",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Потому что дорога закрыта». Запись: Cierre → Nuevo horario / Parecer seguro / Estar perdido. Подтверждённый ответ: Объезд влияет на прибытие, работу и возвращение. Затем: Он способен признать ошибку и не разрушить близость защитной бравадой.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "De acuerdo. Revisemos lo que está confirmado.",
+    "carryFlags": [
+      "es.b1.choice-1",
+      "es.b1.choice-2",
+      "es.b1.choice-3",
+      "es.b1.choice-4",
+      "es.b1.choice-5",
+      "es.b1.choice-6",
+      "es.b1.choice-7",
+      "es.b1.choice-8",
+      "es.b1.choice-9",
+      "es.b1.choice-10",
+      "es.b1.choice-11",
+      "es.b1.choice-12",
+      "es.b1.choice-13",
+      "es.b1.choice-14",
+      "es.b1.choice-15",
+      "es.b1.choice-16",
+      "es.b1.choice-17",
+      "es.b1.choice-18",
+      "es.b1.choice-19",
+      "es.b1.choice-20",
+      "es.b1.choice-21",
+      "es.b1.choice-22",
+      "es.b1.choice-23",
+      "es.b1.choice-24",
+      "es.b1.choice-25",
+      "es.b1.choice-26",
+      "es.b1.choice-27",
+      "es.b1.choice-28",
+      "es.b1.choice-29",
+      "es.b1.choice-30",
+      "es.b1.choice-31",
+      "es.b1.choice-32",
+      "es.b1.choice-33",
+      "es.b1.choice-34",
+      "es.b1.choice-35",
+      "es.b1.choice-36",
+      "es.b1.choice-37",
+      "es.b1.choice-38",
+      "es.b1.choice-39",
+      "es.b1.choice-40",
+      "es.b1.choice-41",
+      "es.b1.choice-42",
+      "es.b1.choice-43",
+      "es.b1.choice-44",
+      "es.b1.choice-45",
+      "es.b1.choice-46",
+      "es.b1.choice-47",
+      "es.b1.choice-48",
+      "es.b1.choice-49",
+      "es.b1.choice-50",
+      "es.b1.choice-51",
+      "es.b1.choice-52",
+      "es.b1.choice-53",
+      "es.b1.choice-54",
+      "es.b1.choice-55",
+      "es.b1.choice-56",
+      "es.b1.choice-57",
+      "es.b1.choice-58",
+      "es.b1.choice-59",
+      "es.b1.choice-60",
+      "es.b1.choice-61",
+      "es.b1.choice-62",
+      "es.b1.choice-63",
+      "es.b1.choice-64",
+      "es.b1.choice-65",
+      "es.b1.choice-66",
+      "es.b1.choice-67",
+      "es.b1.choice-68",
+      "es.b1.choice-69",
+      "es.b1.choice-70",
+      "es.b1.choice-71",
+      "es.b1.choice-72",
+      "es.b1.choice-73",
+      "es.b1.choice-74",
+      "es.b1.choice-75",
+      "es.b1.choice-76",
+      "es.b1.choice-77",
+      "es.b1.choice-78",
+      "es.b1.choice-79",
+      "es.b1.choice-80",
+      "es.b1.choice-81",
+      "es.b1.choice-82",
+      "es.b1.choice-83",
+      "es.b1.choice-84",
+      "es.b1.choice-85",
+      "es.b1.choice-86",
+      "es.b1.choice-87",
+      "es.b1.choice-88",
+      "es.b1.choice-89",
+      "es.b1.choice-90",
+      "es.b1.choice-91",
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Лима · горы",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 92 завершён"
+    }
+  }
+}

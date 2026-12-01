@@ -49,6 +49,7 @@ export const Mark = z
   .strict();
 export const LessonView = z.object({
   title: z.string(),
+  interaction:z.enum(['last-row']).optional(),
   phase: LessonPhase,
   layout: SceneLayout,
   text: z.string(),
@@ -59,25 +60,32 @@ export const LessonView = z.object({
   cue: z.string().optional(),
   speech: z
     .string()
-    .regex(/^\/assets\/voices\/en-a2\/[a-f0-9]{24}\.mp3$/)
+    .regex(/^\/assets\/voices\/(?:en|de|es)-(?:a1|a2|b1)(?:-gemini)?\/[a-f0-9]{24}\.mp3$/)
     .optional(),
   dimLights: z.boolean().optional(),
+  speechPending: z.boolean().optional(),
   portrait: z.string().optional(),
   notes: z.array(LessonNote),
   marks: z.array(Mark),
   grammarMarks: z.array(GrammarRange).optional(),
   grammarPreview: z.array(LessonNote).optional(),
   studySummary: LessonSummary.optional(),
-  choices: z.array(z.object({ id: z.string(), label: z.string() })),
+  choices: z.array(z.object({ id: z.string(), label: z.string(), translation: z.string().optional() })),
   step: z.number(),
   steps: z.number(),
   taskNumber: z.number().optional(),
   taskTotal: z.number().optional(),
   artifact: z.enum(['ticket', 'poster']).optional(),
   phoneAvailable: z.boolean(),
+  phoneMode:z.enum(['live','history']).optional(),
+  phoneHistory:z.object({label:z.string(),ownerName:z.string(),messages:z.array(z.object({from:z.enum(['contact','player']),text:z.string(),translation:z.string().optional()}))}).optional(),
   phonePractice: ChatPractice.optional(),
   postReview: z.boolean().optional(),
   caption: z.string().optional(),
+  learningSupport: z.object({ model: z.string(), translation: z.string(), explanation: z.string(), mode: z.enum(['supported', 'recall']) }).optional(),
+  practiceHint: z.string().optional(),
+  answerExplanation: z.object({text:z.string(),translation:z.string(),explanation:z.string(),correct:z.boolean()}).optional(),
+  phoneSupport: z.object({ mode: z.enum(['guided','free']), openingTranslation: z.string(), replies: z.array(z.object({text:z.string(),translation:z.string()})), patterns:z.array(z.string()) }).optional(),
   contact: z.object({ name: z.string(), role: z.string(), context: z.string() }).optional(),
   presentation: z
     .object({
@@ -93,10 +101,13 @@ export type LessonNote = z.infer<typeof LessonNote>;
 export const RunList = z.object({
   course: z
     .object({
-      language: z.enum(['en', 'de']),
+      language: z.enum(['en', 'de', 'es']),
       level: z.string(),
       title: z.string(),
       number: z.number().int().positive(),
+      finale: z.boolean().optional(),
+      edition: z.string().optional(),
+      archived: z.boolean().optional(),
       nextLesson: z.object({ slug: z.string(), title: z.string() }).optional(),
     })
     .optional(),

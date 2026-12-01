@@ -1,0 +1,2189 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-079",
+    "version": "1.1.0",
+    "title": "Красное поле журнала",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 79"
+  },
+  "entrySceneId": "u77-arrival",
+  "resources": [
+    {
+      "id": "background-77",
+      "path": "assets/season/hall.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-jo-77",
+      "path": "assets/first-act/jo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-fa8e6adc8b06d91c97ff2af2",
+      "path": "assets/voices/en-a2-gemini/f760a00572bed3091a27e4fd.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-455e71531b22f6ce274e523a",
+      "path": "assets/voices/en-a2-gemini/7fca43c0ae1da94563a4c43c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-7f491fc0c07bdeffe228d675",
+      "path": "assets/voices/en-a2-gemini/3e5a9097911ed74eb5358c8c.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v35.15",
+      "description": "almost"
+    },
+    {
+      "id": "v35.16",
+      "description": "nearly"
+    },
+    {
+      "id": "v35.17",
+      "description": "quite"
+    },
+    {
+      "id": "v35.18",
+      "description": "rather"
+    },
+    {
+      "id": "v35.19",
+      "description": "perhaps not"
+    },
+    {
+      "id": "v35.20",
+      "description": "anyway"
+    },
+    {
+      "id": "v35.21",
+      "description": "anywhere"
+    },
+    {
+      "id": "v35.22",
+      "description": "everywhere"
+    },
+    {
+      "id": "v35.23",
+      "description": "somewhere"
+    },
+    {
+      "id": "v35.24",
+      "description": "nowhere"
+    },
+    {
+      "id": "v35.25",
+      "description": "according to..."
+    },
+    {
+      "id": "v35.26",
+      "description": "in fact"
+    },
+    {
+      "id": "v35.27",
+      "description": "in my opinion"
+    },
+    {
+      "id": "g29",
+      "description": "Базовый пассив — is made, was given"
+    },
+    {
+      "id": "g29-qac8f3d0d",
+      "description": "Базовый пассив — is made, was given"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u77-arrival",
+      "text": "В школьном журнале осталась колонка, автоматически заполненная словами «safe at transfer». Джо берёт красный карандаш, но чинить старый лист не решается.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-77",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u77-next",
+          "label": "Дальше",
+          "target": "u77-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник"
+    },
+    {
+      "id": "u77-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-77",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u77-choose-a",
+          "label": "Leave the wrong words visible.",
+          "target": "u77-response-0-0",
+          "setFlags": {
+            "e77.a": true,
+            "known.e77.a": true
+          },
+          "journalEntry": "The old words can still be read.",
+          "translation": "Оставь не те слова видимыми."
+        },
+        {
+          "id": "u77-choose-b",
+          "label": "Make a correction on a new sheet.",
+          "target": "u77-response-1-0",
+          "setFlags": {
+            "e77.a": false,
+            "known.e77.a": true
+          },
+          "journalEntry": "The correction is tied to the original sheet.",
+          "translation": "Поправьте новый лист."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник"
+    },
+    {
+      "id": "u77-document-intro",
+      "text": "Read our correction slowly. I don't want an easy word to change what happened.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-77",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u77-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "portraitId": "portrait-jo-77",
+      "voiceId": "voice-fa8e6adc8b06d91c97ff2af2"
+    },
+    {
+      "id": "u77-response-0-0",
+      "text": "I'll draw it lightly. The paper is thin.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-77",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u77-next",
+          "label": "Дальше",
+          "target": "u77-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "portraitId": "portrait-jo-77",
+      "voiceId": "voice-455e71531b22f6ce274e523a"
+    },
+    {
+      "id": "u77-response-1-0",
+      "text": "Clip them together. Nobody gets to lose the first sheet again.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-77",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u77-next",
+          "label": "Дальше",
+          "target": "u77-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "jo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "portraitId": "portrait-jo-77",
+      "voiceId": "voice-7f491fc0c07bdeffe228d675"
+    },
+    {
+      "id": "u77-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Almost every row says safe at transfer. It looks quite clear until you ask who saw them.",
+      "resourceId": "background-77",
+      "marks": [
+        {
+          "text": "Almost",
+          "note": "v35.15"
+        },
+        {
+          "text": "quite",
+          "note": "v35.17"
+        }
+      ],
+      "introduces": [
+        "v35.15",
+        "v35.15",
+        "v35.17",
+        "v35.17"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u77-line-1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77"
+    },
+    {
+      "id": "u77-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Nearly the whole page. According to this, they reached the school.",
+      "resourceId": "background-77",
+      "marks": [
+        {
+          "text": "Nearly",
+          "note": "v35.16"
+        },
+        {
+          "text": "According to",
+          "note": "v35.25"
+        }
+      ],
+      "introduces": [
+        "v35.16",
+        "v35.16",
+        "v35.25",
+        "v35.25"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u77-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u77-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "In fact, that arrival was not confirmed. Ada did not see them. Ilya did not see them get off.",
+      "resourceId": "background-77",
+      "marks": [
+        {
+          "text": "In fact",
+          "note": "v35.26"
+        },
+        {
+          "text": "that arrival was not confirmed",
+          "note": "g29"
+        }
+      ],
+      "introduces": [
+        "v35.26",
+        "v35.26",
+        "g29",
+        "g29-qac8f3d0d"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u77-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77"
+    },
+    {
+      "id": "u77-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Should I write that nobody saw them anywhere?",
+      "resourceId": "background-77",
+      "marks": [
+        {
+          "text": "anywhere",
+          "note": "v35.21"
+        }
+      ],
+      "introduces": [
+        "v35.21",
+        "v35.21"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u77-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u77-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Perhaps not. We do not know what everybody saw. That would be another guess.",
+      "resourceId": "background-77",
+      "marks": [
+        {
+          "text": "Perhaps not",
+          "note": "v35.19"
+        }
+      ],
+      "introduces": [
+        "v35.19",
+        "v35.19"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u77-expanded-main-5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77"
+    },
+    {
+      "id": "u77-expanded-main-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "The same printed words are everywhere. They make every place look the same.",
+      "resourceId": "background-77",
+      "marks": [
+        {
+          "text": "everywhere",
+          "note": "v35.22"
+        }
+      ],
+      "introduces": [
+        "v35.22",
+        "v35.22"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u77-expanded-main-6",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u77-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "My father was somewhere on the lower road. That does not mean nowhere.",
+      "resourceId": "background-77",
+      "marks": [
+        {
+          "text": "somewhere",
+          "note": "v35.23"
+        },
+        {
+          "text": "nowhere",
+          "note": "v35.24"
+        }
+      ],
+      "introduces": [
+        "v35.23",
+        "v35.23",
+        "v35.24",
+        "v35.24"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u77-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77"
+    },
+    {
+      "id": "u77-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "In my opinion, a new line beside the old one is better than rubbing it out.",
+      "resourceId": "background-77",
+      "marks": [
+        {
+          "text": "In my opinion",
+          "note": "v35.27"
+        }
+      ],
+      "introduces": [
+        "v35.27",
+        "v35.27"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u77-expanded-main-8",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u77-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Yes. This red pencil is rather soft. It could hide the old letters. Give me the thin pen.",
+      "resourceId": "background-77",
+      "marks": [
+        {
+          "text": "rather",
+          "note": "v35.18"
+        }
+      ],
+      "introduces": [
+        "v35.18",
+        "v35.18"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u77-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77"
+    },
+    {
+      "id": "u77-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Arrival not confirmed. Is that exactly what you want?",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u77-expanded-main-10",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u77-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "jo",
+      "text": "Yes. Anyway, the old line stays. People need to see what we are correcting.",
+      "resourceId": "background-77",
+      "marks": [
+        {
+          "text": "Anyway",
+          "note": "v35.20"
+        }
+      ],
+      "introduces": [
+        "v35.20",
+        "v35.20"
+      ],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u77-expanded-main-11",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77"
+    },
+    {
+      "id": "u77-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I will date the correction too.",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-77-main-v35-15-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-77-main-v35-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ every seat in the small bus was full, so we stood near the door.",
+      "speakerId": "jo",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.15"
+      ],
+      "caption": "Учебная ситуация. В автобусе некуда сесть, и приходится стоять у двери.",
+      "exercise": {
+        "skill": "v35.15",
+        "correct": "pick-59da33f79f16",
+        "feedback": "«Almost» значит «почти» и хорошо сочетается с «every»: почти все места были заняты. «Quite» означает «довольно, вполне», а «Only» — «только»; с «every seat was full» они дают неверный смысл.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v35.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-9f623010e583",
+          "label": "Only",
+          "target": "practice-77-main-v35-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9004a0f66fcd",
+          "label": "Quite",
+          "target": "practice-77-main-v35-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-59da33f79f16",
+          "label": "Almost",
+          "target": "practice-77-main-v35-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77",
+      "practice": {
+        "hint": "Нужно слово, которое показывает, что свободных мест практически не осталось.",
+        "solution": {
+          "text": "Almost every seat in the small bus was full, so we stood near the door.",
+          "translation": "Почти все места в маленьком автобусе были заняты, поэтому мы стояли у двери.",
+          "explanation": "«Almost» значит «почти» и хорошо сочетается с «every»: почти все места были заняты. «Quite» означает «довольно, вполне», а «Only» — «только»; с «every seat was full» они дают неверный смысл."
+        }
+      }
+    },
+    {
+      "id": "practice-77-main-v35-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ the whole page. According to this, they reached the school.",
+      "speakerId": "lev",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «почти; приблизительно». Ищите подходящую форму.",
+      "support": {
+        "model": "Nearly the whole page. According to this, they reached the school.",
+        "translation": "Почти вся страница. Согласно ей, они добрались до школы.",
+        "explanation": "Восстановите выражение «почти; приблизительно» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v35.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «почти; приблизительно» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "Almost",
+          "target": "practice-77-main-v35-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "quite",
+          "target": "practice-77-main-v35-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "Nearly",
+          "target": "practice-77-main-v35-16-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-77-main-v35-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ everyone in the group agreed, so the plan was clear.",
+      "speakerId": "lev",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.16"
+      ],
+      "caption": "Учебная ситуация. Обсуждают общий план и то, сколько людей его поддержало.",
+      "exercise": {
+        "skill": "v35.16",
+        "correct": "pick-f416c65b6b51",
+        "feedback": "«Nearly» значит «почти» и естественно стоит перед «everyone»: согласились почти все. «Quite» значит «вполне, довольно» и в значении «почти все» не подходит; «Only everyone» неграмматично и не передаёт нужный смысл.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v35.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-c4ed636fb31b",
+          "label": "Only",
+          "target": "practice-77-main-v35-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e32e926fbad1",
+          "label": "Quite",
+          "target": "practice-77-main-v35-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f416c65b6b51",
+          "label": "Nearly",
+          "target": "practice-77-main-v35-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Нужно слово со значением «почти» перед словом «каждый».",
+        "solution": {
+          "text": "Nearly everyone in the group agreed, so the plan was clear.",
+          "translation": "Почти все в группе согласились, поэтому план был ясен.",
+          "explanation": "«Nearly» значит «почти» и естественно стоит перед «everyone»: согласились почти все. «Quite» значит «вполне, довольно» и в значении «почти все» не подходит; «Only everyone» неграмматично и не передаёт нужный смысл."
+        }
+      }
+    },
+    {
+      "id": "practice-77-main-v35-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The soup is ____ hot, so be careful.",
+      "speakerId": "jo",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.17"
+      ],
+      "caption": "Учебная ситуация. Предупреждение о температуре еды.",
+      "exercise": {
+        "skill": "v35.17",
+        "correct": "pick-e03aa5004cc5",
+        "feedback": "«Quite» означает «довольно» и подходит для описания степени горячности. «Almost» и «Nearly» значат «почти» и не сочетаются с прилагательным «hot» в этом смысле.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v35.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-e03aa5004cc5",
+          "label": "quite",
+          "target": "practice-77-main-v35-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-fb7582e9263a",
+          "label": "almost",
+          "target": "practice-77-main-v35-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f03e7dda9601",
+          "label": "nearly",
+          "target": "practice-77-main-v35-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77",
+      "practice": {
+        "hint": "наречие степени, означающее «довольно»",
+        "solution": {
+          "text": "The soup is quite hot, so be careful.",
+          "translation": "Суп довольно горячий, так что будь осторожен.",
+          "explanation": "«Quite» означает «довольно» и подходит для описания степени горячности. «Almost» и «Nearly» значат «почти» и не сочетаются с прилагательным «hot» в этом смысле."
+        }
+      }
+    },
+    {
+      "id": "practice-77-main-v35-18-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Yes. This red pencil is ____ soft. It could hide the old letters. Give me the thin pen.",
+      "speakerId": "jo",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.18"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «довольно; скорее». Ищите подходящую форму.",
+      "support": {
+        "model": "Yes. This red pencil is rather soft. It could hide the old letters. Give me the thin pen.",
+        "translation": "Да. Этот красный карандаш довольно мягкий. Может закрыть старые буквы. Дай тонкую ручку.",
+        "explanation": "Восстановите выражение «довольно; скорее» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v35.18",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «довольно; скорее» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "Nearly",
+          "target": "practice-77-main-v35-18-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "rather",
+          "target": "practice-77-main-v35-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "Almost",
+          "target": "practice-77-main-v35-18-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77"
+    },
+    {
+      "id": "practice-77-main-v35-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The movie was ____ boring, so we left early.",
+      "speakerId": "jo",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.18"
+      ],
+      "caption": "Учебная ситуация. Впечатление о фильме.",
+      "exercise": {
+        "skill": "v35.18",
+        "correct": "pick-8844fc6f4b93",
+        "feedback": "«Rather» означает «довольно, скорее» и подходит для выражения степени. «Almost» и «Nearly» значат «почти» и здесь не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v35.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1c8c1e4bf783",
+          "label": "almost",
+          "target": "practice-77-main-v35-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8844fc6f4b93",
+          "label": "rather",
+          "target": "practice-77-main-v35-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-93270573d8fd",
+          "label": "nearly",
+          "target": "practice-77-main-v35-18-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77",
+      "practice": {
+        "hint": "наречие, означающее «довольно» или «скорее»",
+        "solution": {
+          "text": "The movie was rather boring, so we left early.",
+          "translation": "Фильм был довольно скучным, поэтому мы ушли рано.",
+          "explanation": "«Rather» означает «довольно, скорее» и подходит для выражения степени. «Almost» и «Nearly» значат «почти» и здесь не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-77-main-v35-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Will you come to the party? ____, I have too much work.",
+      "speakerId": "jo",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.19"
+      ],
+      "caption": "Учебная ситуация. Ответ на приглашение.",
+      "exercise": {
+        "skill": "v35.19",
+        "correct": "pick-1c546ed755e5",
+        "feedback": "«Perhaps not» означает «возможно, нет» и является подходящим ответом. «Almost» и «Nearly» не являются ответами на вопрос.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v35.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1c546ed755e5",
+          "label": "Perhaps not",
+          "target": "practice-77-main-v35-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-315d799e4d91",
+          "label": "Nearly",
+          "target": "practice-77-main-v35-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e04b928c3e57",
+          "label": "Almost",
+          "target": "practice-77-main-v35-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77",
+      "practice": {
+        "hint": "выражение, означающее «возможно, нет»",
+        "solution": {
+          "text": "Will you come to the party? Perhaps not, I have too much work.",
+          "translation": "Ты придёшь на вечеринку? Возможно, нет, у меня слишком много работы.",
+          "explanation": "«Perhaps not» означает «возможно, нет» и является подходящим ответом. «Almost» и «Nearly» не являются ответами на вопрос."
+        }
+      }
+    },
+    {
+      "id": "practice-77-main-v35-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I know you are busy. ____, thank you for your help.",
+      "speakerId": "jo",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.20"
+      ],
+      "caption": "Учебная ситуация. Благодарность занятому человеку.",
+      "exercise": {
+        "skill": "v35.20",
+        "correct": "pick-df956aef433c",
+        "feedback": "«Anyway» означает «в любом случае» и связывает предложения. «Almost» и «Nearly» не подходят по смыслу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v35.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8fe49bcbd432",
+          "label": "Almost",
+          "target": "practice-77-main-v35-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4a96dc498923",
+          "label": "Nearly",
+          "target": "practice-77-main-v35-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-df956aef433c",
+          "label": "Anyway",
+          "target": "practice-77-main-v35-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77",
+      "practice": {
+        "hint": "наречие, означающее «в любом случае»",
+        "solution": {
+          "text": "I know you are busy. Anyway, thank you for your help.",
+          "translation": "Я знаю, что ты занят. В любом случае, спасибо за помощь.",
+          "explanation": "«Anyway» означает «в любом случае» и связывает предложения. «Almost» и «Nearly» не подходят по смыслу."
+        }
+      }
+    },
+    {
+      "id": "practice-77-main-v35-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I can't find my keys ____ in the house.",
+      "speakerId": "lev",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.21"
+      ],
+      "caption": "Учебная ситуация. Поиск потерянных ключей.",
+      "exercise": {
+        "skill": "v35.21",
+        "correct": "pick-45d8a6d3c81e",
+        "feedback": "«Anywhere» используется в отрицательных предложениях и означает «нигде». «Nearly» и «Almost» значат «почти» и не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v35.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-bd9f4c0a42ea",
+          "label": "nearly",
+          "target": "practice-77-main-v35-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-45d8a6d3c81e",
+          "label": "anywhere",
+          "target": "practice-77-main-v35-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ab535a35644d",
+          "label": "almost",
+          "target": "practice-77-main-v35-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "наречие места, означающее «где угодно»",
+        "solution": {
+          "text": "I can't find my keys anywhere in the house.",
+          "translation": "Я нигде в доме не могу найти свои ключи.",
+          "explanation": "«Anywhere» используется в отрицательных предложениях и означает «нигде». «Nearly» и «Almost» значат «почти» и не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-77-main-v35-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "There were flowers ____ in the garden.",
+      "speakerId": "lev",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.22"
+      ],
+      "caption": "Учебная ситуация. Описание сада.",
+      "exercise": {
+        "skill": "v35.22",
+        "correct": "pick-f2916d0ace6f",
+        "feedback": "«Everywhere» означает «повсюду» и подходит для описания сада. «Nearly» и «Almost» не являются наречиями места.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v35.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f2916d0ace6f",
+          "label": "everywhere",
+          "target": "practice-77-main-v35-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6a53085a43ed",
+          "label": "nearly",
+          "target": "practice-77-main-v35-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3b11a03f4429",
+          "label": "almost",
+          "target": "practice-77-main-v35-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "наречие места, означающее «повсюду»",
+        "solution": {
+          "text": "There were flowers everywhere in the garden.",
+          "translation": "В саду повсюду были цветы.",
+          "explanation": "«Everywhere» означает «повсюду» и подходит для описания сада. «Nearly» и «Almost» не являются наречиями места."
+        }
+      }
+    },
+    {
+      "id": "practice-77-main-v35-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I left my phone ____ in the living room, but I can't remember where.",
+      "speakerId": "jo",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.23"
+      ],
+      "caption": "Учебная ситуация. Забывчивость о месте телефона.",
+      "exercise": {
+        "skill": "v35.23",
+        "correct": "pick-a675b5eeeae7",
+        "feedback": "«Somewhere» означает «где-то» и подходит, когда точное место неизвестно. «Almost» и «Nearly» не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v35.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8e92f5745af0",
+          "label": "almost",
+          "target": "practice-77-main-v35-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a675b5eeeae7",
+          "label": "somewhere",
+          "target": "practice-77-main-v35-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-33391fe3c45e",
+          "label": "nearly",
+          "target": "practice-77-main-v35-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77",
+      "practice": {
+        "hint": "наречие места, означающее «где-то»",
+        "solution": {
+          "text": "I left my phone somewhere in the living room, but I can't remember where.",
+          "translation": "Я оставил телефон где-то в гостиной, но не помню где именно.",
+          "explanation": "«Somewhere» означает «где-то» и подходит, когда точное место неизвестно. «Almost» и «Nearly» не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-77-main-v35-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The cat is ____ to be seen. I think she is hiding.",
+      "speakerId": "jo",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.24"
+      ],
+      "caption": "Учебная ситуация. Кошка спряталась.",
+      "exercise": {
+        "skill": "v35.24",
+        "correct": "pick-647cd39f06ea",
+        "feedback": "«Nowhere» означает «нигде» и подходит по смыслу. «Almost» и «Nearly» не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v35.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-46743639de03",
+          "label": "almost",
+          "target": "practice-77-main-v35-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-540d3b99dfe6",
+          "label": "nearly",
+          "target": "practice-77-main-v35-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-647cd39f06ea",
+          "label": "nowhere",
+          "target": "practice-77-main-v35-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77",
+      "practice": {
+        "hint": "наречие места, означающее «нигде»",
+        "solution": {
+          "text": "The cat is nowhere to be seen. I think she is hiding.",
+          "translation": "Кошку нигде не видно. Думаю, она прячется.",
+          "explanation": "«Nowhere» означает «нигде» и подходит по смыслу. «Almost» и «Nearly» не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-77-main-v35-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ the weather forecast, it will rain tomorrow.",
+      "speakerId": "lev",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.25"
+      ],
+      "caption": "Учебная ситуация. Ссылка на прогноз погоды.",
+      "exercise": {
+        "skill": "v35.25",
+        "correct": "pick-ca6a93369fb8",
+        "feedback": "«According to» означает «согласно» и используется для ссылки на источник. «Almost» и «Nearly» не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v35.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ca6a93369fb8",
+          "label": "According to",
+          "target": "practice-77-main-v35-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-30108c78a018",
+          "label": "Almost",
+          "target": "practice-77-main-v35-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-91e28d2c3d73",
+          "label": "Nearly",
+          "target": "practice-77-main-v35-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "выражение, означающее «согласно»",
+        "solution": {
+          "text": "According to the weather forecast, it will rain tomorrow.",
+          "translation": "Согласно прогнозу погоды, завтра будет дождь.",
+          "explanation": "«According to» означает «согласно» и используется для ссылки на источник. «Almost» и «Nearly» не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-77-main-v35-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "He said he was tired. ____, he had been working all day.",
+      "speakerId": "jo",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.26"
+      ],
+      "caption": "Учебная ситуация. Объяснение усталости.",
+      "exercise": {
+        "skill": "v35.26",
+        "correct": "pick-95780810e438",
+        "feedback": "«In fact» означает «на самом деле» и уточняет причину. «Almost» и «Nearly» не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v35.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-4693e2d6fab3",
+          "label": "Almost",
+          "target": "practice-77-main-v35-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-95780810e438",
+          "label": "In fact",
+          "target": "practice-77-main-v35-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-732831e0e6de",
+          "label": "Nearly",
+          "target": "practice-77-main-v35-26-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-jo-77",
+      "practice": {
+        "hint": "вводное выражение, означающее «на самом деле»",
+        "solution": {
+          "text": "He said he was tired. In fact, he had been working all day.",
+          "translation": "Он сказал, что устал. На самом деле, он работал весь день.",
+          "explanation": "«In fact» означает «на самом деле» и уточняет причину. «Almost» и «Nearly» не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-77-main-v35-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____, this is the best solution.",
+      "speakerId": "lev",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "v35.27"
+      ],
+      "caption": "Учебная ситуация. Высказывание мнения.",
+      "exercise": {
+        "skill": "v35.27",
+        "correct": "pick-bbf1223f2d50",
+        "feedback": "«In my opinion» означает «по моему мнению» и вводит личное суждение. «Almost» и «Nearly» не подходят.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v35.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5cbc3c3f5ebb",
+          "label": "Almost",
+          "target": "practice-77-main-v35-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-bbf1223f2d50",
+          "label": "In my opinion",
+          "target": "practice-77-main-g29-qac8f3d0d-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3be7bb102fef",
+          "label": "Nearly",
+          "target": "practice-77-main-v35-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "выражение, означающее «по моему мнению»",
+        "solution": {
+          "text": "In my opinion, this is the best solution.",
+          "translation": "По моему мнению, это лучшее решение.",
+          "explanation": "«In my opinion» означает «по моему мнению» и вводит личное суждение. «Almost» и «Nearly» не подходят."
+        }
+      }
+    },
+    {
+      "id": "practice-77-main-g29-qac8f3d0d-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "That arrival ____ not confirmed.",
+      "speakerId": "lev",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "g29-qac8f3d0d"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "In fact, that arrival was not confirmed. Ada did not see them. Ilya did not see them get off.",
+        "translation": "На самом деле прибытие не подтвердили. Ада их не видела. Илья не видел, как они вышли.",
+        "explanation": "Was not confirmed — отрицательный пассив в Past Simple. Подлежащее arrival не совершает действие. Did not confirm потребовало бы того, кто проверял."
+      },
+      "exercise": {
+        "skill": "g29-qac8f3d0d",
+        "correct": "option-0",
+        "feedback": "Was not confirmed — отрицательный пассив в Past Simple. Подлежащее arrival не совершает действие. Did not confirm потребовало бы того, кто проверял.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "has",
+          "target": "practice-77-main-g29-qac8f3d0d-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "was",
+          "target": "practice-77-main-g29-qac8f3d0d-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "did",
+          "target": "practice-77-main-g29-qac8f3d0d-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-77-main-g29-qac8f3d0d-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The cake ____ made by my grandmother yesterday.",
+      "speakerId": "lev",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "objectiveIds": [
+        "g29-qac8f3d0d"
+      ],
+      "caption": "Учебная ситуация. Учебное задание о действии в прошлом.",
+      "exercise": {
+        "skill": "g29-qac8f3d0d",
+        "correct": "pick-9861472a556d",
+        "feedback": "В пассиве прошедшего времени используется «was» для единственного числа. «Did» и «has» не образуют пассив с причастием «made».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g29-qac8f3d0d"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7785f10c2e5e",
+          "label": "has",
+          "target": "practice-77-main-g29-qac8f3d0d-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9861472a556d",
+          "label": "was",
+          "target": "u77-decision",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-370db70ce288",
+          "label": "did",
+          "target": "practice-77-main-g29-qac8f3d0d-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "вспомогательный глагол для пассива в прошедшем времени",
+        "solution": {
+          "text": "The cake was made by my grandmother yesterday.",
+          "translation": "Торт был приготовлен моей бабушкой вчера.",
+          "explanation": "В пассиве прошедшего времени используется «was» для единственного числа. «Did» и «has» не образуют пассив с причастием «made»."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Джо исправляет подтверждаемость прибытия, сохраняя исходную ложную строку.",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-77",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v35.15",
+        "kind": "word",
+        "title": "almost",
+        "meaning": "почти"
+      },
+      {
+        "key": "v35.16",
+        "kind": "word",
+        "title": "nearly",
+        "meaning": "почти; приблизительно"
+      },
+      {
+        "key": "v35.17",
+        "kind": "word",
+        "title": "quite",
+        "meaning": "довольно; вполне по контексту"
+      },
+      {
+        "key": "v35.18",
+        "kind": "word",
+        "title": "rather",
+        "meaning": "довольно; скорее"
+      },
+      {
+        "key": "v35.19",
+        "kind": "word",
+        "title": "perhaps not",
+        "meaning": "возможно, нет"
+      },
+      {
+        "key": "v35.20",
+        "kind": "word",
+        "title": "anyway",
+        "meaning": "в любом случае; ладно, так или иначе"
+      },
+      {
+        "key": "v35.21",
+        "kind": "word",
+        "title": "anywhere",
+        "meaning": "где угодно; куда-нибудь"
+      },
+      {
+        "key": "v35.22",
+        "kind": "word",
+        "title": "everywhere",
+        "meaning": "повсюду"
+      },
+      {
+        "key": "v35.23",
+        "kind": "word",
+        "title": "somewhere",
+        "meaning": "где-то; куда-нибудь"
+      },
+      {
+        "key": "v35.24",
+        "kind": "word",
+        "title": "nowhere",
+        "meaning": "нигде; некуда"
+      },
+      {
+        "key": "v35.25",
+        "kind": "word",
+        "title": "according to...",
+        "meaning": "согласно...; по словам..."
+      },
+      {
+        "key": "v35.26",
+        "kind": "word",
+        "title": "in fact",
+        "meaning": "на самом деле; фактически"
+      },
+      {
+        "key": "v35.27",
+        "kind": "word",
+        "title": "in my opinion",
+        "meaning": "по моему мнению"
+      },
+      {
+        "key": "g29",
+        "kind": "grammar",
+        "title": "Базовый пассив — is made, was given",
+        "meaning": "Пассив ставит в начало предмет или человека, с которым что-то сделали. Исполнитель может быть неизвестен или менее важен. В этом блоке тренируются короткие формы настоящего и прошлого.",
+        "example": "In fact, that arrival was not confirmed. Ada did not see them. Ilya did not see them get off."
+      },
+      {
+        "key": "g29-qac8f3d0d",
+        "kind": "grammar",
+        "title": "Базовый пассив — is made, was given",
+        "meaning": "Пассив ставит в начало предмет или человека, с которым что-то сделали. Исполнитель может быть неизвестен или менее важен. В этом блоке тренируются короткие формы настоящего и прошлого.",
+        "example": "In fact, that arrival was not confirmed. Ada did not see them. Ilya did not see them get off."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e77.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e77.a"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v35.15",
+        "prompt": "____ every row says safe at transfer. It looks quite clear until you ask who saw them.",
+        "answer": "Almost",
+        "wrong": [
+          "Nearly",
+          "quite"
+        ],
+        "feedback": "Восстановите выражение «почти» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v35.16",
+        "prompt": "____ the whole page. According to this, they reached the school.",
+        "answer": "Nearly",
+        "wrong": [
+          "Almost",
+          "quite"
+        ],
+        "feedback": "Восстановите выражение «почти; приблизительно» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v35.17",
+        "prompt": "Almost every row says safe at transfer. It looks ____ clear until you ask who saw them.",
+        "answer": "quite",
+        "wrong": [
+          "Almost",
+          "Nearly"
+        ],
+        "feedback": "Восстановите выражение «довольно; вполне по контексту» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v35.18",
+        "prompt": "Yes. This red pencil is ____ soft. It could hide the old letters. Give me the thin pen.",
+        "answer": "rather",
+        "wrong": [
+          "Almost",
+          "Nearly"
+        ],
+        "feedback": "Восстановите выражение «довольно; скорее» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v35.19",
+        "prompt": "____. We do not know what everybody saw. That would be another guess.",
+        "answer": "Perhaps not",
+        "wrong": [
+          "Almost",
+          "Nearly"
+        ],
+        "feedback": "Восстановите выражение «возможно, нет» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v35.20",
+        "prompt": "Yes. ____, the old line stays. People need to see what we are correcting.",
+        "answer": "Anyway",
+        "wrong": [
+          "Almost",
+          "Nearly"
+        ],
+        "feedback": "Восстановите выражение «в любом случае; ладно, так или иначе» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v35.21",
+        "prompt": "Should I write that nobody saw them ____?",
+        "answer": "anywhere",
+        "wrong": [
+          "Almost",
+          "Nearly"
+        ],
+        "feedback": "Восстановите выражение «где угодно; куда-нибудь» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v35.22",
+        "prompt": "The same printed words are ____. They make every place look the same.",
+        "answer": "everywhere",
+        "wrong": [
+          "Almost",
+          "Nearly"
+        ],
+        "feedback": "Восстановите выражение «повсюду» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v35.23",
+        "prompt": "My father was ____ on the lower road. That does not mean nowhere.",
+        "answer": "somewhere",
+        "wrong": [
+          "Almost",
+          "Nearly"
+        ],
+        "feedback": "Восстановите выражение «где-то; куда-нибудь» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v35.24",
+        "prompt": "My father was somewhere on the lower road. That does not mean ____.",
+        "answer": "nowhere",
+        "wrong": [
+          "Almost",
+          "Nearly"
+        ],
+        "feedback": "Восстановите выражение «нигде; некуда» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v35.25",
+        "prompt": "Nearly the whole page. ____ this, they reached the school.",
+        "answer": "According to",
+        "wrong": [
+          "Almost",
+          "Nearly"
+        ],
+        "feedback": "Восстановите выражение «согласно...; по словам...» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v35.26",
+        "prompt": "____, that arrival was not confirmed. Ada did not see them. Ilya did not see them get off.",
+        "answer": "In fact",
+        "wrong": [
+          "Almost",
+          "Nearly"
+        ],
+        "feedback": "Восстановите выражение «на самом деле; фактически» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v35.27",
+        "prompt": "____, a new line beside the old one is better than rubbing it out.",
+        "answer": "In my opinion",
+        "wrong": [
+          "Almost",
+          "Nearly"
+        ],
+        "feedback": "Восстановите выражение «по моему мнению» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g29-qac8f3d0d",
+        "prompt": "That arrival ____ not confirmed.",
+        "answer": "was",
+        "wrong": [
+          "did",
+          "has"
+        ],
+        "feedback": "Was not confirmed — отрицательный пассив в Past Simple. Подлежащее arrival не совершает действие. Did not confirm потребовало бы того, кто проверял.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "contact": "jo",
+    "contactRole": "Кафе",
+    "phoneContext": "Джо исправляет подтверждаемость прибытия, сохраняя исходную ложную строку.",
+    "openings": [
+      "Please keep the old line readable. Put the correction beside it, with today’s date.",
+      "Please keep the old line readable. Put the correction beside it, with today’s date."
+    ],
+    "reply": "Yes. That is the difference I need to keep.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Верхняя школа",
+      "time": "Понедельник",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 77 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g29",
+        "title": "Базовый пассив — is made, was given",
+        "overview": "Пассив ставит в начало предмет или человека, с которым что-то сделали. Исполнитель может быть неизвестен или менее важен. В этом блоке тренируются короткие формы настоящего и прошлого.",
+        "sections": [
+          {
+            "title": "Смена точки зрения",
+            "paragraphs": [
+              "Актив: Ruth locked the door — Рут заперла дверь. Пассив: The door was locked by Ruth — дверь была заперта Рут. В обоих случаях действие то же, но внимание направлено на разное.",
+              "Пассив строится с be + V3. Для Present Simple это am/is/are, для Past Simple — was/were. V3 — третья форма: make–made, give–given, write–written, remove–removed."
+            ],
+            "table": {
+              "headers": [
+                "Время",
+                "Единственное число",
+                "Множественное число"
+              ],
+              "rows": [
+                [
+                  "Настоящее",
+                  "The door is checked daily.",
+                  "The doors are checked daily."
+                ],
+                [
+                  "Прошлое",
+                  "The cable was removed.",
+                  "The cables were removed."
+                ],
+                [
+                  "Отрицание в прошлом",
+                  "It wasn’t removed.",
+                  "They weren’t removed."
+                ],
+                [
+                  "Вопрос в прошлом",
+                  "Was it removed?",
+                  "Were they removed?"
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Исполнитель и материал",
+            "paragraphs": [
+              "By + исполнитель отвечает на вопрос «кем?»: by Owen. Если человек неизвестен или неважен, этот фрагмент опускается. With часто указывает инструмент: with a key — ключом.",
+              "Is made of обычно описывает видимый материал: The box is made of wood. Is made from используют, когда исходный материал переработан: Paper is made from wood. Достаточно узнавать эти частые выражения."
+            ],
+            "examples": [
+              {
+                "en": "The badge was given to Ruth in 2006.",
+                "ru": "Значок был вручён Рут в 2006 году."
+              },
+              {
+                "en": "Both cables were removed before the call.",
+                "ru": "Оба кабеля сняли до звонка."
+              },
+              {
+                "en": "The box is made of wood.",
+                "ru": "Коробка сделана из дерева."
+              }
+            ]
+          },
+          {
+            "title": "Как не спутать с активом",
+            "paragraphs": [
+              "Подлежащее пассива не выполняет действие: cables were removed — кабели сняли, они не снимали что-то сами. Be согласуется именно с этим подлежащим.",
+              "Не все глаголы допускают такой пассив. Для arrive, happen, go обычная модель is arrived/is happened не подходит: действие не направлено на дополнение. В этом уровне не требуются сложные времена пассива."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Both cables was removed.",
+            "right": "Both cables were removed.",
+            "explanation": "Подлежащее множественное, поэтому were."
+          },
+          {
+            "wrong": "The badge was give to Ruth.",
+            "right": "The badge was given to Ruth.",
+            "explanation": "После be в пассиве нужна V3."
+          },
+          {
+            "wrong": "The bus was arrived.",
+            "right": "The bus arrived.",
+            "explanation": "Arrive в обычном значении не образует такой пассив."
+          }
+        ],
+        "recap": [
+          "Подлежащее действует само или действие совершили с ним?",
+          "Выбрана форма be для времени и числа?",
+          "После be стоит V3; исполнитель с by добавлен только при необходимости?"
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-079-phone",
+      "version": "1.0.0",
+      "goal": "Джо исправляет подтверждаемость прибытия, сохраняя исходную ложную строку.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "I can write arrival not confirmed without claiming nobody saw them.",
+              "translation": "Могу написать «прибытие не подтверждено», не утверждая, что никто их не видел.",
+              "response": [
+                {
+                  "text": "Yes. That is the difference I need to keep.",
+                  "translation": "Да. Именно эту разницу нужно сохранить."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "Please keep the old line readable. Put the correction beside it, with today’s date.",
+        "translation": "Пожалуйста, сохрани старую строку читаемой. Исправление рядом, с сегодняшней датой."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Пожалуйста, сохрани старую строку читаемой. Исправление рядом, с сегодняшней датой.",
+        "Пожалуйста, сохрани старую строку читаемой. Исправление рядом, с сегодняшней датой."
+      ],
+      "replies": [
+        {
+          "text": "I can write arrival not confirmed without claiming nobody saw them.",
+          "translation": "Могу написать «прибытие не подтверждено», не утверждая, что никто их не видел."
+        }
+      ],
+      "patterns": [
+        "I can write arrival not confirmed without claiming nobody saw them.",
+        "Almost every row says safe at transfer. It looks quite clear until you ask who saw them.",
+        "Nearly the whole page. According to this, they reached the school.",
+        "In fact, that arrival was not confirmed. Ada did not see them. Ilya did not see them get off.",
+        "Should I write that nobody saw them anywhere?",
+        "Perhaps not. We do not know what everybody saw. That would be another guess.",
+        "The same printed words are everywhere. They make every place look the same.",
+        "My father was somewhere on the lower road. That does not mean nowhere.",
+        "In my opinion, a new line beside the old one is better than rubbing it out.",
+        "Yes. This red pencil is rather soft. It could hide the old letters. Give me the thin pen.",
+        "Arrival not confirmed. Is that exactly what you want?",
+        "Yes. Anyway, the old line stays. People need to see what we are correcting.",
+        "I will date the correction too."
+      ]
+    }
+  }
+}

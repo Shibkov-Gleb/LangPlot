@@ -19,6 +19,8 @@ import { db } from './db.js';
 import { ApiError } from './errors.js';
 import { profile, requireUser, requireOwner, requireStaff } from './session.js';
 import { readyLessons } from './course-catalog.js';
+import { marketingFlags } from './marketing-preferences.js';
+import { supportSummary } from './support-routes.js';
 
 const fields = {
   id: true,
@@ -32,6 +34,9 @@ const fields = {
   followUpAt: true,
   createdAt: true,
   lastLoginAt: true,
+  marketingDataConsentAt: true,
+  advertisingConsentAt: true,
+  marketingConsentVersion: true,
 } as const;
 type Person = Prisma.UserGetPayload<{ select: typeof fields }>;
 const accounts = { email: { not: null }, demoKey: null };
@@ -48,6 +53,10 @@ function contact(user: Person) {
     followUp: user.followUpAt?.toISOString().slice(0, 10) ?? null,
     createdAt: user.createdAt.toISOString(),
     lastLoginAt: user.lastLoginAt?.toISOString() ?? null,
+    marketingSubscribed: marketingFlags(user).marketingSubscribed,
+    marketingDataConsentAt: user.marketingDataConsentAt?.toISOString() ?? null,
+    advertisingConsentAt: user.advertisingConsentAt?.toISOString() ?? null,
+    marketingConsentVersion: user.marketingConsentVersion,
   };
 }
 function missing() {
@@ -96,22 +105,30 @@ export function registerAccountRoutes() {
   app.get('/api/admin/users/:id', async (req, res) => {
     const user = await findContact(String(req.params.id));
     const where = { userId: user.id, contentVersion: { status: { not: 'technical' } } };
-    const [runs, attempts, recent, history] = await db.$transaction([
-      db.playthrough.count({ where }),
-      db.learningAttempt.count({ where: { userId: user.id } }),
-      db.playthrough.findMany({
-        where,
-        orderBy: { updatedAt: 'desc' },
-        take: 6,
-        select: { id: true, updatedAt: true, contentVersion: { select: { packageId: true } } },
-      }),
-      db.crmEvent.findMany({
-        where: { userId: user.id },
-        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-        take: 50,
-        include: { author: { select: { name: true } } },
-      }),
-    ]);
+    const [runs, attempts, recent, history, supportTickets, supportTicketCount] =
+      await db.$transaction([
+        db.playthrough.count({ where }),
+        db.learningAttempt.count({ where: { userId: user.id } }),
+        db.playthrough.findMany({
+          where,
+          orderBy: { updatedAt: 'desc' },
+          take: 6,
+          select: { id: true, updatedAt: true, contentVersion: { select: { packageId: true } } },
+        }),
+        db.crmEvent.findMany({
+          where: { userId: user.id },
+          orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+          take: 50,
+          include: { author: { select: { name: true } } },
+        }),
+        db.supportTicket.findMany({
+          where: { userId: user.id },
+          orderBy: { updatedAt: 'desc' },
+          take: 10,
+          include: { user: { select: { name: true } } },
+        }),
+        db.supportTicket.count({ where: { userId: user.id } }),
+      ]);
     const titles = new Map(
       [...readyLessons.values()].map((l) => [l.content.manifest.id, l.content.manifest.title]),
     );
@@ -120,6 +137,8 @@ export function registerAccountRoutes() {
         user: contact(user),
         runs,
         attempts,
+        supportTickets: supportTickets.map(supportSummary),
+        supportTicketCount,
         lessons: recent.map((p) => ({
           id: p.id,
           title: titles.get(p.contentVersion.packageId) ?? p.contentVersion.packageId,

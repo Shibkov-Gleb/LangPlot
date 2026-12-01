@@ -1,0 +1,137 @@
+{
+  "inputHash": "0b0ff84f2c062524851e96665c5119f3b25d4f0482aeb73154f8af37416361a4",
+  "pass": 0,
+  "issues": [
+    "Use actual expression self-employed (работающий на себя) naturally in dialogue.",
+    "Use actual expression individual (отдельный человек) naturally in dialogue.",
+    "Use actual expression make a living (зарабатывать на жизнь) naturally in dialogue.",
+    "Use actual expression I'm responsible for customer enquiries. (Я отвечаю за обращения клиентов.) naturally in dialogue.",
+    "Use actual expression We work in shifts. (Мы работаем по сменам.) naturally in dialogue.",
+    "Use actual expression I'd like to take a day off. (Я хотел бы взять выходной.) naturally in dialogue.",
+    "Use actual expression inquiry (официальный запрос) naturally in dialogue.",
+    "Actual example needed for b1.g20 Косвенный вопрос in main",
+    "Missing grammar b1.g20",
+    "Phone must be one complete grounded exchange, four strings per answer, final response without a question.",
+    "Телефон: ответ Мэй сразу выдаёт список мест («Here are the places: the park, the cafe near the school, and the main square»), хотя вопрос был «можете прислать список». Это допустимо, но затем Нэлл говорит «Сначала проверю парк» — это преждевременный выбор/действие, не согласованный с постановкой, где Нэлл просит лишь список; кроме того, «проверю парк» может читаться как новая встреча/действие, не подтверждённое фактами.",
+    "Телефон: закрывающая реплика «Мэй, дайте знать, если найдёте что-то новое» исходит от Нэлл, но в opening уже был вопрос Нэлл; ответ Мэй «Sure, I’ll send it right away» не закрывает цель одним ответом — далее идёт ещё реплика Нэлл, что нарушает требование «один ответ закрывает цель без следующего вопроса».",
+    "Сцена 120: реплика Мэй «Not yet. We have no confirmed news about Ed» отвечает на вопрос, которого в сценарии не задавали (Лев спрашивает про срочные задачи, а не про новости об Эде). Нарушена логика «ответы друг на друга»: ответ не привязан к предшествующей реплике.",
+    "Сцена 120: реплика Нэлл «I’m employed and can’t stay longer» звучит неестественно для B1 в контексте («я работаю по найму» как объяснение, почему нельзя остаться) — смысл словарного контекста b1.v25.20 («работающий по найму») не мотивирован ситуацией; фраза не объясняет ограничение по времени.",
+    "Сцена 120: реплика Нэлл «The job gives me a chance to develop, but right now helping Ed is my priority» вводит новую биографическую/карьерную деталь («возможность развиваться») и оценку приоритетов, не подтверждённую постановкой; также «develop» в значении «развиваться» для B1 звучит неестественно.",
+    "Сцена 119: реплика Льва «You do not need to resign to prove you care» обращена к Нэлл, но в сцене присутствует руководитель; неясно, слышит ли руководитель этот разговор, и реплика может быть воспринята как сказанная при нём — двусмысленность адресата.",
+    "Сцена 119: Нэлл говорит «I’d like to take a part of the day off today» — по-английски естественнее «the rest of the day off» или «part of the day off»; «a part of the day» звучит неуклюже для B1.",
+    "Сцена 120: порядок реплик нарушает логику: Лев говорит «We should separate urgent tasks…», затем Мэй отвечает «Not yet…» про новости об Эде, хотя вопрос о новостях не задавался; ответ Мэй не следует из предыдущей реплики.",
+    "Сцена 120: реплика Льва «I’ll bring some food and leave a place for people who need to rest» — «leave a place» двусмысленно (оставить место или покинуть место); для B1 лучше «keep a place free», иначе возможен неверный смысл.",
+    "Словарный контекст b1.v25.22: значение указано «руководить», но в контексте «We can manage this afternoon» слово manage означает «справиться», а не «руководить» — несоответствие значения и контекста.",
+    "Словарный контекст b1.v25.28: значение сформулировано как целое предложение («Эта работа даёт мне возможность развиваться»), а не как значение слова; кроме того, в английском «develop» без дополнения в значении «развиваться» нетипично для B1 — конструкция сомнительна.",
+    "Грамматика: раздел пуст, хотя заявлено, что задание грамматики должно проверять конструкцию с одним правильным ответом — задание отсутствует, проверить нельзя.",
+    "Сцена 119: реплика руководителя «Tell us about tomorrow later» — «us» неясно (кто такие «us»), и это может подразумевать нескольких руководителей, что не подтверждено фактами."
+  ],
+  "script": {
+    "title": "Помощь в поисках",
+    "parts": [
+      {
+        "source": "119",
+        "id": "main",
+        "stage": "Нэлл звонит руководителю и просит отпустить её на часть дня, не объявляя немедленное увольнение. Лев поддерживает её",
+        "lines": [
+          [
+            "nell",
+            "Hello, this is Nell. I’d like to take a part of the day off today.",
+            "Здравствуйте, это Нэлл. Я хотела бы взять часть дня сегодня."
+          ],
+          [
+            "person-7991fe74",
+            "Can you tell me what has happened?",
+            "Можете сказать, что случилось?"
+          ],
+          [
+            "nell",
+            "A friend of mine is missing. I want to help look for him.",
+            "Мой друг пропал. Я хочу помочь его искать."
+          ],
+          [
+            "person-7991fe74",
+            "I understand. We can manage this afternoon. Tell us about tomorrow later.",
+            "Понимаю. Мы сможем справиться сегодня днём. Расскажите про завтра позже."
+          ],
+          [
+            "lev",
+            "You do not need to resign to prove you care.",
+            "Вам не нужно увольняться, чтобы доказать, что вам не всё равно."
+          ],
+          [
+            "nell",
+            "I know. I still needed to hear it. Thank you.",
+            "Я знаю. Мне всё равно было нужно это услышать. Спасибо."
+          ]
+        ]
+      },
+      {
+        "source": "120",
+        "id": "main",
+        "stage": "Нэлл выбирает посильную форму участия. В школьном кабинете Мэй собирает подтверждённые сведения для тех, кто помогает поискам. Лев приносит еду Джо и оставляет свободным место для людей, которым нужно отдохнуть",
+        "lines": [
+          [
+            "mae",
+            "We have a choice about how to use the next hour. We can either search online or visit a few places nearby.",
+            "У нас есть выбор, как использовать следующий час. Мы можем либо поискать в интернете, либо сходить в несколько мест поблизости."
+          ],
+          [
+            "nell",
+            "I can finish one task, then I need to go home. I’m employed and can’t stay longer.",
+            "Я могу выполнить одно задание, а потом мне нужно домой. Я работаю по найму и не могу остаться дольше."
+          ],
+          [
+            "lev",
+            "We should separate urgent tasks from things that can wait. Let’s focus on confirmed information first.",
+            "Мы должны отделить срочные задачи от тех, что могут подождать. Давайте сначала сосредоточимся на подтверждённой информации."
+          ],
+          [
+            "mae",
+            "Not yet. We have no confirmed news about Ed. But we will say so instead of filling the silence.",
+            "Пока нет. У нас нет подтверждённой информации об Эде. Но мы так и скажем, вместо того чтобы заполнять тишину."
+          ],
+          [
+            "lev",
+            "I’ll bring some food and leave a place for people who need to rest. It’s important to keep everyone’s energy up.",
+            "Я принесу немного еды и оставлю место для людей, которым нужно отдохнуть. Важно поддерживать энергию всех участников."
+          ],
+          [
+            "nell",
+            "That’s a good idea. The job gives me a chance to develop, but right now helping Ed is my priority.",
+            "Хорошая идея. Эта работа даёт мне возможность развиваться, но сейчас помощь Эду — мой приоритет."
+          ]
+        ]
+      }
+    ],
+    "grammar": [],
+    "phone": {
+      "goal": "Нэлл просит Мэй прислать список проверенных мест для поиска",
+      "opening": [
+        "Mae, can you send me a list of the places we’ve checked so far?",
+        "Мэй, можете прислать мне список мест, которые мы уже проверили?"
+      ],
+      "answers": [
+        [
+          "Nell",
+          "Mae, can you send me a list of the places we’ve checked so far? I want to see what we’ve covered already.",
+          "Нэлл: Мэй, можете прислать мне список мест, которые мы уже проверили? Я хочу посмотреть, что мы уже проверили."
+        ],
+        [
+          "Mae",
+          "Sure, I’ll send it right away. Here are the places: the park, the cafe near the school, and the main square.",
+          "Мэй: Конечно, сейчас пришлю. Вот места: парк, кафе возле школы и главная площадь."
+        ],
+        [
+          "Nell",
+          "Thanks! I’ll check the park first.",
+          "Нэлл: Спасибо! Сначала проверю парк."
+        ]
+      ],
+      "closing": [
+        "Mae, let me know if you find anything new.",
+        "Мэй, дайте знать, если найдёте что-то новое."
+      ]
+    }
+  }
+}

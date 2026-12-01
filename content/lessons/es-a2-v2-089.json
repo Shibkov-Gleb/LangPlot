@@ -1,0 +1,3173 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-089",
+    "version": "0.3.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Сообщение самому себе",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 89"
+  },
+  "entrySceneId": "u114-arrival",
+  "resources": [
+    {
+      "id": "setting-114",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "setting-115",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-dcfd353369860cd523e6b763",
+      "path": "assets/voices/es-a2-gemini/d8021936b6d5adc716b3db2d.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-74dce24896cbb179c41acda0",
+      "path": "assets/voices/es-a2-gemini/c9f12229965258201c5e8450.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mateo",
+      "path": "assets/spanish-v2/portrait-mateo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-b069b0b7d4047e27e7d302c8",
+      "path": "assets/voices/es-a2-gemini/d322c76ec7bd3463397fa8eb.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-nikita",
+      "path": "assets/spanish-v2/portrait-nikita.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-813146255d24c83be3e25689",
+      "path": "assets/voices/es-a2-gemini/539388fa3bd91d2d2be818e3.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    },
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g14",
+      "description": "Acabar de + infinitivo: недавнее событие"
+    },
+    {
+      "id": "es.a2.v30.01",
+      "description": "la red"
+    },
+    {
+      "id": "es.a2.v30.02",
+      "description": "las redes sociales"
+    },
+    {
+      "id": "es.a2.v30.03",
+      "description": "la cuenta de usuario"
+    },
+    {
+      "id": "es.a2.v30.04",
+      "description": "el nombre de usuario"
+    },
+    {
+      "id": "es.a2.v30.05",
+      "description": "la contraseña"
+    },
+    {
+      "id": "es.a2.v30.06",
+      "description": "el enlace"
+    },
+    {
+      "id": "es.a2.v30.07",
+      "description": "el buscador"
+    },
+    {
+      "id": "es.a2.v30.08",
+      "description": "la página de inicio"
+    },
+    {
+      "id": "es.a2.v30.09",
+      "description": "el correo no deseado"
+    },
+    {
+      "id": "es.a2.g14-qc421be3d",
+      "description": "Acabar de + infinitivo: недавнее событие"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u114-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Никита только что отправил запись с результатом проверки на второй адрес. Он не доверяет одному устройству, но и не обещает, что любой файл заменит память. Инес проверяет получение прежде, чем закрыть ноутбук.",
+      "resourceId": "setting-114",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u114-next-arrival",
+          "label": "Далее",
+          "target": "u114-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u114-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-114",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u114-memory-known-0",
+          "label": "Продолжить",
+          "target": "u114-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-113",
+            "equals": true
+          }
+        },
+        {
+          "id": "u114-memory-known-1",
+          "label": "Продолжить",
+          "target": "u114-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-113",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u114-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-114",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u114-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u114-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-113",
+            "equals": true
+          }
+        },
+        {
+          "id": "u114-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u114-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-113",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u114-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero guardar lo que sí aparece.».",
+      "resourceId": "setting-114",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u114-next-memory-a",
+          "label": "Далее",
+          "target": "u114-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u114-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero contrastar las palabras.».",
+      "resourceId": "setting-114",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u114-next-memory-b",
+          "label": "Далее",
+          "target": "u114-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u114-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-114",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u114-next-memory-neutral",
+          "label": "Далее",
+          "target": "u114-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u114-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Enviado / Recibido / Archivo abierto",
+      "resourceId": "setting-114",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u114-next-artifact",
+          "label": "Далее",
+          "target": "practice-114-es-a2-v30-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-dcfd353369860cd523e6b763"
+    },
+    {
+      "id": "u114-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Нужно подтвердить получение и возможность открыть нужный файл.",
+      "resourceId": "setting-114",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u114-next-meaning-check",
+          "label": "Далее",
+          "target": "u114-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u114-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-114",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u114-decision-0",
+          "label": "Quiero comprobar que se abre.",
+          "target": "u114-answer-0",
+          "setFlags": {
+            "es.a2.choice-114": true
+          },
+          "journalEntry": "Наличие файла подтверждено содержимым."
+        },
+        {
+          "id": "u114-decision-1",
+          "label": "Quiero guardar la fecha.",
+          "target": "u114-answer-1",
+          "setFlags": {
+            "es.a2.choice-114": false
+          },
+          "journalEntry": "Время привязано к конкретной версии."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u114-answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Funciona.",
+      "resourceId": "setting-114",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u114-next-answer-0",
+          "label": "Далее",
+          "target": "u114-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ines",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-74dce24896cbb179c41acda0"
+    },
+    {
+      "id": "u114-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Наличие файла подтверждено содержимым.",
+      "resourceId": "setting-114",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u114-next-consequence-0",
+          "label": "Далее",
+          "target": "u115-arrival",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u114-answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Está en el mensaje.",
+      "resourceId": "setting-114",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u114-next-answer-1",
+          "label": "Далее",
+          "target": "u114-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "mateo",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-b069b0b7d4047e27e7d302c8"
+    },
+    {
+      "id": "u114-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Время привязано к конкретной версии.",
+      "resourceId": "setting-114",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u114-next-consequence-1",
+          "label": "Далее",
+          "target": "u115-arrival",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u114-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Acabo de enviarlo a la red local.",
+      "speakerId": "nikita",
+      "resourceId": "setting-114",
+      "marks": [
+        {
+          "text": "la red",
+          "note": "es.a2.v30.01"
+        }
+      ],
+      "introduces": [
+        "es.a2.v30.01"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u114-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Lo acabo de recibir. Pero no veo el enlace.",
+      "speakerId": "ines",
+      "resourceId": "setting-114",
+      "marks": [
+        {
+          "text": "enlace",
+          "note": "es.a2.v30.06"
+        },
+        {
+          "text": "acabo de recibir",
+          "note": "es.a2.g14"
+        }
+      ],
+      "introduces": [
+        "es.a2.v30.06",
+        "es.a2.g14"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u114-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Hay una copia más? No quiero perder el archivo.",
+      "speakerId": "mateo",
+      "resourceId": "setting-114",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u114-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, fuera de este teléfono. También lo guardé en una cuenta de usuario.",
+      "speakerId": "nikita",
+      "resourceId": "setting-114",
+      "marks": [
+        {
+          "text": "cuenta de usuario",
+          "note": "es.a2.v30.03"
+        }
+      ],
+      "introduces": [
+        "es.a2.v30.03"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u114-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Qué nombre de usuario usaste? Necesito abrirlo.",
+      "speakerId": "ines",
+      "resourceId": "setting-114",
+      "marks": [
+        {
+          "text": "nombre de usuario",
+          "note": "es.a2.v30.04"
+        }
+      ],
+      "introduces": [
+        "es.a2.v30.04"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u114-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "El mismo de siempre. La contraseña es la que te di.",
+      "speakerId": "nikita",
+      "resourceId": "setting-114",
+      "marks": [
+        {
+          "text": "contraseña",
+          "note": "es.a2.v30.05"
+        }
+      ],
+      "introduces": [
+        "es.a2.v30.05"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u114-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y si el enlace no funciona? ¿Lo busco en el buscador?",
+      "speakerId": "mateo",
+      "resourceId": "setting-114",
+      "marks": [
+        {
+          "text": "buscador",
+          "note": "es.a2.v30.07"
+        },
+        {
+          "text": "enlace",
+          "note": "es.a2.v30.06"
+        }
+      ],
+      "introduces": [
+        "es.a2.v30.07"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u114-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, primero abre la página de inicio. Allí está el archivo.",
+      "speakerId": "ines",
+      "resourceId": "setting-114",
+      "marks": [
+        {
+          "text": "página de inicio",
+          "note": "es.a2.v30.08"
+        }
+      ],
+      "introduces": [
+        "es.a2.v30.08"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u114-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Revisa también el correo no deseado. A veces llega allí.",
+      "speakerId": "nikita",
+      "resourceId": "setting-114",
+      "marks": [
+        {
+          "text": "correo no deseado",
+          "note": "es.a2.v30.09"
+        }
+      ],
+      "introduces": [
+        "es.a2.v30.09"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u114-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ya lo hice. No hay nada. ¿Y las redes sociales?",
+      "speakerId": "mateo",
+      "resourceId": "setting-114",
+      "marks": [
+        {
+          "text": "las redes sociales",
+          "note": "es.a2.v30.02"
+        }
+      ],
+      "introduces": [
+        "es.a2.v30.02"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u114-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, no publiques nada. El archivo está en la red, pero es privado.",
+      "speakerId": "ines",
+      "resourceId": "setting-114",
+      "marks": [
+        {
+          "text": "la red",
+          "note": "es.a2.v30.01"
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u114-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Exacto. Acabo de enviarlo, pero no quiero que todos lo vean.",
+      "speakerId": "nikita",
+      "resourceId": "setting-114",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u114-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces, ¿confirmas que Inés lo recibió?",
+      "speakerId": "mateo",
+      "resourceId": "setting-114",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u114-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, lo acabo de recibir. Y puedo abrir el archivo.",
+      "speakerId": "ines",
+      "resourceId": "setting-114",
+      "marks": [
+        {
+          "text": "acabo de recibir",
+          "note": "es.a2.g14"
+        }
+      ],
+      "introduces": [
+        "es.a2.g14"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-expanded-14",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines"
+    },
+    {
+      "id": "u114-expanded-14",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Bien. Ahora cierra el portátil.",
+      "speakerId": "nikita",
+      "resourceId": "setting-114",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u114-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u115-arrival",
+      "layout": "reading",
+      "phase": "arrival",
+      "text": "Никита перечитывает короткие записи без фотографий. Некоторые детали вспоминаются слишком уверенно. Изображения открываются только после первого ответа: догадку легче заметить, когда она уже названа. Материалы этой сверки: «Окно в час» и «Сообщение самому себе». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "setting-115",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u115-next-arrival",
+          "label": "Далее",
+          "target": "u115-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u115-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-115",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u115-memory-known-0",
+          "label": "Продолжить",
+          "target": "u115-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-114",
+            "equals": true
+          }
+        },
+        {
+          "id": "u115-memory-known-1",
+          "label": "Продолжить",
+          "target": "u115-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-114",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u115-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-115",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u115-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u115-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-114",
+            "equals": true
+          }
+        },
+        {
+          "id": "u115-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u115-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-114",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u115-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero comprobar que se abre.».",
+      "resourceId": "setting-115",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u115-next-memory-a",
+          "label": "Далее",
+          "target": "u115-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u115-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero guardar la fecha.».",
+      "resourceId": "setting-115",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u115-next-memory-b",
+          "label": "Далее",
+          "target": "u115-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u115-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-115",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u115-next-memory-neutral",
+          "label": "Далее",
+          "target": "u115-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u115-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Pantalla apagada / Reflejo activo / Enviado / Recibido / Archivo abierto",
+      "resourceId": "setting-115",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u115-next-artifact",
+          "label": "Далее",
+          "target": "u115-meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-813146255d24c83be3e25689"
+    },
+    {
+      "id": "u115-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Никита наблюдает запись прежнего опыта как источник, но не переживает её заново как собственное воспоминание. Затем: Нужно подтвердить получение и возможность открыть нужный файл.",
+      "resourceId": "setting-115",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u115-next-meaning-check",
+          "label": "Далее",
+          "target": "u115-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u115-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-115",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u115-decision-0",
+          "label": "Primero voy a revisar este documento.",
+          "target": "u115-answer-0",
+          "setFlags": {
+            "es.a2.choice-115": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "u115-decision-1",
+          "label": "Primero quiero escuchar otra vez.",
+          "target": "u115-answer-1",
+          "setFlags": {
+            "es.a2.choice-115": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u115-answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "setting-115",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u115-next-answer-0",
+          "label": "Далее",
+          "target": "u115-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u115-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "setting-115",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u115-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u115-answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "setting-115",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u115-next-answer-1",
+          "label": "Далее",
+          "target": "u115-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u115-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "setting-115",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u115-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u115-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Le di la caja al hombre del muelle. Lo recuerdo, pero no sé si es mi recuerdo.",
+      "speakerId": "nikita",
+      "resourceId": "setting-115",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u115-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "La pantalla está apagada. ¿Qué ves ahora?",
+      "speakerId": "mateo",
+      "resourceId": "setting-115",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u115-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Acabo de enviarlo. Pero no estoy seguro de haberlo vivido.",
+      "speakerId": "nikita",
+      "resourceId": "setting-115",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u115-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y la red? ¿Crees que todo está conectado?",
+      "speakerId": "mateo",
+      "resourceId": "setting-115",
+      "marks": [
+        {
+          "text": "la red",
+          "note": "es.a2.v30.01"
+        }
+      ],
+      "introduces": [
+        "es.a2.v30.01"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u115-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, fuera de este teléfono. Pero no quiero publicarlo en las redes sociales.",
+      "speakerId": "nikita",
+      "resourceId": "setting-115",
+      "marks": [
+        {
+          "text": "las redes sociales",
+          "note": "es.a2.v30.02"
+        }
+      ],
+      "introduces": [
+        "es.a2.v30.02"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u115-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Usaste tu cuenta de usuario para guardarlo?",
+      "speakerId": "mateo",
+      "resourceId": "setting-115",
+      "marks": [
+        {
+          "text": "cuenta de usuario",
+          "note": "es.a2.v30.03"
+        }
+      ],
+      "introduces": [
+        "es.a2.v30.03"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u115-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, con el mismo nombre de usuario. Pero la contraseña es nueva.",
+      "speakerId": "nikita",
+      "resourceId": "setting-115",
+      "marks": [
+        {
+          "text": "nombre de usuario",
+          "note": "es.a2.v30.04"
+        }
+      ],
+      "introduces": [
+        "es.a2.v30.04"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-expanded-7",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u115-expanded-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "¿Y el enlace? ¿Lo tienes?",
+      "speakerId": "mateo",
+      "resourceId": "setting-115",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-expanded-8",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u115-expanded-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No, solo el archivo. Búscalo en el buscador si quieres.",
+      "speakerId": "nikita",
+      "resourceId": "setting-115",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-expanded-9",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u115-expanded-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Mejor abre la página de inicio. Allí está todo.",
+      "speakerId": "mateo",
+      "resourceId": "setting-115",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-expanded-10",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u115-expanded-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Vale. Pero revisa el correo no deseado, a veces llega allí.",
+      "speakerId": "nikita",
+      "resourceId": "setting-115",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-expanded-11",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u115-expanded-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Ya lo hice. No hay nada nuevo.",
+      "speakerId": "mateo",
+      "resourceId": "setting-115",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-expanded-12",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "u115-expanded-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Entonces, ¿confirmas que lo recibiste?",
+      "speakerId": "nikita",
+      "resourceId": "setting-115",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-expanded-13",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "id": "u115-expanded-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, lo acabo de recibir. Y puedo abrir el archivo.",
+      "speakerId": "mateo",
+      "resourceId": "setting-115",
+      "marks": [
+        {
+          "text": "acabo de recibir",
+          "note": "es.a2.g14"
+        }
+      ],
+      "introduces": [
+        "es.a2.g14"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u115-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Acabo de enviarlo a ____ local.",
+      "resourceId": "setting-114",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.01"
+      ],
+      "support": {
+        "model": "Acabo de enviarlo a la red local.",
+        "translation": "Я только что отправил это в локальную сеть.",
+        "explanation": "сеть"
+      },
+      "id": "practice-114-es-a2-v30-01-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v30.01",
+        "correct": "option-0",
+        "feedback": "сеть",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "cuenta de usuario",
+          "target": "practice-114-es-a2-v30-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-06-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Acabo de enviarlo a ____ local.",
+      "resourceId": "setting-114",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.01"
+      ],
+      "support": {
+        "model": "Acabo de enviarlo a la red local.",
+        "translation": "Я только что отправил это в локальную сеть.",
+        "explanation": "сеть"
+      },
+      "id": "practice-114-es-a2-v30-01-recall",
+      "caption": "Восстановите выражение: «сеть»",
+      "exercise": {
+        "skill": "es.a2.v30.01",
+        "correct": "option-0",
+        "feedback": "сеть",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v30.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "cuenta de usuario",
+          "target": "practice-114-es-a2-v30-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Lo acabo de recibir. Pero no veo el ____.",
+      "resourceId": "setting-114",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.06"
+      ],
+      "support": {
+        "model": "Lo acabo de recibir. Pero no veo el enlace.",
+        "translation": "Я только что это получила. Но я не вижу ссылку.",
+        "explanation": "ссылка"
+      },
+      "id": "practice-114-es-a2-v30-06-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v30.06",
+        "correct": "option-0",
+        "feedback": "ссылка",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "cuenta de usuario",
+          "target": "practice-114-es-a2-v30-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-06-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Lo acabo de recibir. Pero no veo el ____.",
+      "resourceId": "setting-114",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.06"
+      ],
+      "support": {
+        "model": "Lo acabo de recibir. Pero no veo el enlace.",
+        "translation": "Я только что это получила. Но я не вижу ссылку.",
+        "explanation": "ссылка"
+      },
+      "id": "practice-114-es-a2-v30-06-recall",
+      "caption": "Восстановите выражение: «ссылка»",
+      "exercise": {
+        "skill": "es.a2.v30.06",
+        "correct": "option-0",
+        "feedback": "ссылка",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v30.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "cuenta de usuario",
+          "target": "practice-114-es-a2-v30-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, fuera de este teléfono. También lo guardé en una ____.",
+      "resourceId": "setting-114",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.03"
+      ],
+      "support": {
+        "model": "Sí, fuera de este teléfono. También lo guardé en una cuenta de usuario.",
+        "translation": "Да, вне этого телефона. Я также сохранил это в учётной записи.",
+        "explanation": "учётная запись"
+      },
+      "id": "practice-114-es-a2-v30-03-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v30.03",
+        "correct": "option-0",
+        "feedback": "учётная запись",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "cuenta de usuario",
+          "target": "practice-114-es-a2-v30-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-03-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-03-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Sí, fuera de este teléfono. También lo guardé en una ____.",
+      "resourceId": "setting-114",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.03"
+      ],
+      "support": {
+        "model": "Sí, fuera de este teléfono. También lo guardé en una cuenta de usuario.",
+        "translation": "Да, вне этого телефона. Я также сохранил это в учётной записи.",
+        "explanation": "учётная запись"
+      },
+      "id": "practice-114-es-a2-v30-03-recall",
+      "caption": "Восстановите выражение: «учётная запись»",
+      "exercise": {
+        "skill": "es.a2.v30.03",
+        "correct": "option-0",
+        "feedback": "учётная запись",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v30.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "cuenta de usuario",
+          "target": "practice-114-es-a2-v30-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-03-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Qué ____ usaste? Necesito abrirlo.",
+      "resourceId": "setting-114",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.04"
+      ],
+      "support": {
+        "model": "¿Qué nombre de usuario usaste? Necesito abrirlo.",
+        "translation": "Какое имя пользователя ты использовал? Мне нужно это открыть.",
+        "explanation": "имя пользователя"
+      },
+      "id": "practice-114-es-a2-v30-04-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v30.04",
+        "correct": "option-0",
+        "feedback": "имя пользователя",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-04-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "nombre de usuario",
+          "target": "practice-114-es-a2-v30-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-04-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Qué ____ usaste? Necesito abrirlo.",
+      "resourceId": "setting-114",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.04"
+      ],
+      "support": {
+        "model": "¿Qué nombre de usuario usaste? Necesito abrirlo.",
+        "translation": "Какое имя пользователя ты использовал? Мне нужно это открыть.",
+        "explanation": "имя пользователя"
+      },
+      "id": "practice-114-es-a2-v30-04-recall",
+      "caption": "Восстановите выражение: «имя пользователя»",
+      "exercise": {
+        "skill": "es.a2.v30.04",
+        "correct": "option-0",
+        "feedback": "имя пользователя",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v30.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "nombre de usuario",
+          "target": "practice-114-es-a2-v30-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "El mismo de siempre. La ____ es la que te di.",
+      "resourceId": "setting-114",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.05"
+      ],
+      "support": {
+        "model": "El mismo de siempre. La contraseña es la que te di.",
+        "translation": "То же, что всегда. Пароль тот, что я тебе дал.",
+        "explanation": "пароль"
+      },
+      "id": "practice-114-es-a2-v30-05-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v30.05",
+        "correct": "option-0",
+        "feedback": "пароль",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-05-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "contraseña",
+          "target": "practice-114-es-a2-v30-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-05-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "El mismo de siempre. La ____ es la que te di.",
+      "resourceId": "setting-114",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.05"
+      ],
+      "support": {
+        "model": "El mismo de siempre. La contraseña es la que te di.",
+        "translation": "То же, что всегда. Пароль тот, что я тебе дал.",
+        "explanation": "пароль"
+      },
+      "id": "practice-114-es-a2-v30-05-recall",
+      "caption": "Восстановите выражение: «пароль»",
+      "exercise": {
+        "skill": "es.a2.v30.05",
+        "correct": "option-0",
+        "feedback": "пароль",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v30.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "contraseña",
+          "target": "practice-114-es-a2-v30-07-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y si el enlace no funciona? ¿Lo busco en el ____?",
+      "resourceId": "setting-114",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.07"
+      ],
+      "support": {
+        "model": "¿Y si el enlace no funciona? ¿Lo busco en el buscador?",
+        "translation": "А если ссылка не работает? Мне поискать это в поисковой системе?",
+        "explanation": "поисковая система"
+      },
+      "id": "practice-114-es-a2-v30-07-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v30.07",
+        "correct": "option-0",
+        "feedback": "поисковая система",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-07-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "buscador",
+          "target": "practice-114-es-a2-v30-08-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "¿Y si el enlace no funciona? ¿Lo busco en el ____?",
+      "resourceId": "setting-114",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.07"
+      ],
+      "support": {
+        "model": "¿Y si el enlace no funciona? ¿Lo busco en el buscador?",
+        "translation": "А если ссылка не работает? Мне поискать это в поисковой системе?",
+        "explanation": "поисковая система"
+      },
+      "id": "practice-114-es-a2-v30-07-recall",
+      "caption": "Восстановите выражение: «поисковая система»",
+      "exercise": {
+        "skill": "es.a2.v30.07",
+        "correct": "option-0",
+        "feedback": "поисковая система",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v30.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "buscador",
+          "target": "practice-114-es-a2-v30-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-07-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, primero abre la ____. Allí está el archivo.",
+      "resourceId": "setting-114",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.08"
+      ],
+      "support": {
+        "model": "No, primero abre la página de inicio. Allí está el archivo.",
+        "translation": "Нет, сначала открой главную страницу. Там находится файл.",
+        "explanation": "главная страница"
+      },
+      "id": "practice-114-es-a2-v30-08-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v30.08",
+        "correct": "option-0",
+        "feedback": "главная страница",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-08-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "página de inicio",
+          "target": "practice-114-es-a2-v30-09-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "No, primero abre la ____. Allí está el archivo.",
+      "resourceId": "setting-114",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.08"
+      ],
+      "support": {
+        "model": "No, primero abre la página de inicio. Allí está el archivo.",
+        "translation": "Нет, сначала открой главную страницу. Там находится файл.",
+        "explanation": "главная страница"
+      },
+      "id": "practice-114-es-a2-v30-08-recall",
+      "caption": "Восстановите выражение: «главная страница»",
+      "exercise": {
+        "skill": "es.a2.v30.08",
+        "correct": "option-0",
+        "feedback": "главная страница",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v30.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "página de inicio",
+          "target": "practice-114-es-a2-v30-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Revisa también el ____. A veces llega allí.",
+      "resourceId": "setting-114",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.09"
+      ],
+      "support": {
+        "model": "Revisa también el correo no deseado. A veces llega allí.",
+        "translation": "Проверь также нежелательную почту. Иногда это приходит туда.",
+        "explanation": "нежелательная почта"
+      },
+      "id": "practice-114-es-a2-v30-09-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v30.09",
+        "correct": "option-0",
+        "feedback": "нежелательная почта",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-09-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "correo no deseado",
+          "target": "practice-114-es-a2-v30-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-09-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Revisa también el ____. A veces llega allí.",
+      "resourceId": "setting-114",
+      "speakerId": "nikita",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.09"
+      ],
+      "support": {
+        "model": "Revisa también el correo no deseado. A veces llega allí.",
+        "translation": "Проверь также нежелательную почту. Иногда это приходит туда.",
+        "explanation": "нежелательная почта"
+      },
+      "id": "practice-114-es-a2-v30-09-recall",
+      "caption": "Восстановите выражение: «нежелательная почта»",
+      "exercise": {
+        "skill": "es.a2.v30.09",
+        "correct": "option-0",
+        "feedback": "нежелательная почта",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v30.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "correo no deseado",
+          "target": "practice-114-es-a2-v30-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nikita"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Ya lo hice. No hay nada. ¿Y ____?",
+      "resourceId": "setting-114",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.02"
+      ],
+      "support": {
+        "model": "Ya lo hice. No hay nada. ¿Y las redes sociales?",
+        "translation": "Я уже это сделал. Там ничего нет. А социальные сети?",
+        "explanation": "социальные сети"
+      },
+      "id": "practice-114-es-a2-v30-02-supported",
+      "caption": "Попробуйте с опорой на услышанную реплику",
+      "exercise": {
+        "skill": "es.a2.v30.02",
+        "correct": "option-0",
+        "feedback": "социальные сети",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "las redes sociales",
+          "target": "practice-114-es-a2-g14-qc421be3d-example",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Ya lo hice. No hay nada. ¿Y ____?",
+      "resourceId": "setting-114",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v30.02"
+      ],
+      "support": {
+        "model": "Ya lo hice. No hay nada. ¿Y las redes sociales?",
+        "translation": "Я уже это сделал. Там ничего нет. А социальные сети?",
+        "explanation": "социальные сети"
+      },
+      "id": "practice-114-es-a2-v30-02-recall",
+      "caption": "Восстановите выражение: «социальные сети»",
+      "exercise": {
+        "skill": "es.a2.v30.02",
+        "correct": "option-0",
+        "feedback": "социальные сети",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v30.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "las redes sociales",
+          "target": "practice-114-es-a2-g14-qc421be3d-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "la red",
+          "target": "practice-114-es-a2-v30-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "enlace",
+          "target": "practice-114-es-a2-v30-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo"
+    },
+    {
+      "id": "practice-114-es-a2-g14-qc421be3d-example",
+      "layout": "reading",
+      "phase": "grammar",
+      "text": "Acabo de recibir tu mensaje.",
+      "caption": "Acabar de + infinitivo в настоящем обозначает только что завершённое действие: acabo/acabas/acaba/acabamos/acabáis/acaban de llegar. Это не «заканчивать делать» в каждом контексте. Второе действие остаётся инфинитивом.",
+      "resourceId": "setting-114",
+      "marks": [
+        {
+          "text": "Acabo de recibir tu mensaje.",
+          "note": "es.a2.g14"
+        }
+      ],
+      "introduces": [
+        "es.a2.g14-qc421be3d",
+        "es.a2.g14"
+      ],
+      "learningOnly": true,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-114-es-a2-v30-01-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "Я только что пришёл",
+      "resourceId": "setting-114",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.g14-qc421be3d"
+      ],
+      "support": {
+        "model": "Acabo de recibir tu mensaje.",
+        "translation": "Я только что получил твое сообщение.",
+        "explanation": "Acabar de + infinitivo в настоящем обозначает только что завершённое действие: acabo/acabas/acaba/acabamos/acabáis/acaban de llegar. Это не «заканчивать делать» в каждом контексте. Второе действие остаётся инфинитивом."
+      },
+      "id": "practice-114-es-a2-g14-qc421be3d-recall",
+      "caption": "Выберите форму по смыслу реплики",
+      "exercise": {
+        "skill": "es.a2.g14-qc421be3d",
+        "correct": "option-1",
+        "feedback": "Acabar de + infinitivo в настоящем обозначает только что завершённое действие: acabo/acabas/acaba/acabamos/acabáis/acaban de llegar. Это не «заканчивать делать» в каждом контексте. Второе действие остаётся инфинитивом.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.g14-qc421be3d"
+        ]
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "Acabo llegar",
+          "target": "practice-114-es-a2-g14-qc421be3d-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "Acabo de llego",
+          "target": "practice-114-es-a2-g14-qc421be3d-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "Acabo de llegar",
+          "target": "u114-meaning-check",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-115",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Матео письменное подтверждение того, что он получил файл и может его открыть.",
+      "resourceId": "setting-115",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-115",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g14",
+        "kind": "grammar",
+        "title": "Acabar de + infinitivo: недавнее событие",
+        "meaning": "Acabar de + infinitivo в настоящем обозначает только что завершённое действие: acabo/acabas/acaba/acabamos/acabáis/acaban de llegar. Это не «заканчивать делать» в каждом контексте. Второе действие остаётся инфинитивом.",
+        "example": "Acabo de recibir tu mensaje."
+      },
+      {
+        "key": "es.a2.v30.01",
+        "kind": "word",
+        "title": "la red",
+        "meaning": "сеть",
+        "example": "¿Y la red? ¿Crees que todo está conectado?"
+      },
+      {
+        "key": "es.a2.v30.02",
+        "kind": "word",
+        "title": "las redes sociales",
+        "meaning": "социальные сети",
+        "example": "Sí, fuera de este teléfono. Pero no quiero publicarlo en las redes sociales."
+      },
+      {
+        "key": "es.a2.v30.03",
+        "kind": "word",
+        "title": "la cuenta de usuario",
+        "meaning": "учётная запись",
+        "example": "¿Usaste tu cuenta de usuario para guardarlo?"
+      },
+      {
+        "key": "es.a2.v30.04",
+        "kind": "word",
+        "title": "el nombre de usuario",
+        "meaning": "имя пользователя",
+        "example": "Sí, con el mismo nombre de usuario. Pero la contraseña es nueva."
+      },
+      {
+        "key": "es.a2.v30.05",
+        "kind": "word",
+        "title": "la contraseña",
+        "meaning": "пароль",
+        "example": "El mismo de siempre. La contraseña es la que te di."
+      },
+      {
+        "key": "es.a2.v30.06",
+        "kind": "word",
+        "title": "el enlace",
+        "meaning": "ссылка",
+        "example": "Lo acabo de recibir. Pero no veo el enlace."
+      },
+      {
+        "key": "es.a2.v30.07",
+        "kind": "word",
+        "title": "el buscador",
+        "meaning": "поисковая система",
+        "example": "¿Y si el enlace no funciona? ¿Lo busco en el buscador?"
+      },
+      {
+        "key": "es.a2.v30.08",
+        "kind": "word",
+        "title": "la página de inicio",
+        "meaning": "главная страница",
+        "example": "No, primero abre la página de inicio. Allí está el archivo."
+      },
+      {
+        "key": "es.a2.v30.09",
+        "kind": "word",
+        "title": "el correo no deseado",
+        "meaning": "нежелательная почта",
+        "example": "Revisa también el correo no deseado. A veces llega allí."
+      },
+      {
+        "key": "es.a2.g14-qc421be3d",
+        "kind": "grammar",
+        "title": "Acabar de + infinitivo: недавнее событие",
+        "meaning": "Acabar de + infinitivo в настоящем обозначает только что завершённое действие: acabo/acabas/acaba/acabamos/acabáis/acaban de llegar. Это не «заканчивать делать» в каждом контексте. Второе действие остаётся инфинитивом.",
+        "example": "Acabo de recibir tu mensaje."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-115",
+    "openings": [
+      "¿Puedes confirmarlo por escrito?",
+      "¿Puedes confirmarlo por escrito?"
+    ],
+    "contact": "mateo",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Окно в час». Запись: Pantalla apagada / Reflejo activo / Enviado / Recibido / Archivo abierto. Подтверждённый ответ: Никита наблюдает запись прежнего опыта как источник, но не переживает её заново как собственное воспоминание. Затем: Нужно подтвердить получение и возможность открыть нужный файл.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Матео письменное подтверждение того, что он получил файл и может его открыть.",
+    "reply": "Confirmado. Ya está escrito.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "es.a2.choice-94",
+      "es.a2.choice-95",
+      "es.a2.choice-96",
+      "es.a2.choice-97",
+      "es.a2.choice-98",
+      "es.a2.choice-99",
+      "es.a2.choice-100",
+      "es.a2.choice-101",
+      "es.a2.choice-102",
+      "es.a2.choice-103",
+      "es.a2.choice-104",
+      "es.a2.choice-105",
+      "es.a2.choice-106",
+      "es.a2.choice-107",
+      "es.a2.choice-108",
+      "es.a2.choice-109",
+      "es.a2.choice-110",
+      "es.a2.choice-111",
+      "es.a2.choice-112",
+      "es.a2.choice-113",
+      "story.route-f",
+      "es.a2.choice-114"
+    ],
+    "exportFlags": [
+      "es.a2.choice-114",
+      "story.route-f",
+      "es.a2.choice-115"
+    ],
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v30.01",
+        "prompt": "Acabo de enviarlo a ____ local.",
+        "answer": "la red",
+        "wrong": [
+          "enlace",
+          "cuenta de usuario"
+        ],
+        "feedback": "сеть",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v30.06",
+        "prompt": "Lo acabo de recibir. Pero no veo el ____.",
+        "answer": "enlace",
+        "wrong": [
+          "cuenta de usuario",
+          "la red"
+        ],
+        "feedback": "ссылка",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v30.03",
+        "prompt": "Sí, fuera de este teléfono. También lo guardé en una ____.",
+        "answer": "cuenta de usuario",
+        "wrong": [
+          "enlace",
+          "la red"
+        ],
+        "feedback": "учётная запись",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v30.04",
+        "prompt": "¿Qué ____ usaste? Necesito abrirlo.",
+        "answer": "nombre de usuario",
+        "wrong": [
+          "enlace",
+          "la red"
+        ],
+        "feedback": "имя пользователя",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v30.05",
+        "prompt": "El mismo de siempre. La ____ es la que te di.",
+        "answer": "contraseña",
+        "wrong": [
+          "enlace",
+          "la red"
+        ],
+        "feedback": "пароль",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v30.07",
+        "prompt": "¿Y si el enlace no funciona? ¿Lo busco en el ____?",
+        "answer": "buscador",
+        "wrong": [
+          "la red",
+          "enlace"
+        ],
+        "feedback": "поисковая система",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v30.08",
+        "prompt": "No, primero abre la ____. Allí está el archivo.",
+        "answer": "página de inicio",
+        "wrong": [
+          "la red",
+          "enlace"
+        ],
+        "feedback": "главная страница",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v30.09",
+        "prompt": "Revisa también el ____. A veces llega allí.",
+        "answer": "correo no deseado",
+        "wrong": [
+          "la red",
+          "enlace"
+        ],
+        "feedback": "нежелательная почта",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v30.02",
+        "prompt": "Ya lo hice. No hay nada. ¿Y ____?",
+        "answer": "las redes sociales",
+        "wrong": [
+          "la red",
+          "enlace"
+        ],
+        "feedback": "социальные сети",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.g14-qc421be3d",
+        "prompt": "Я только что пришёл\n____",
+        "answer": "Acabo de llegar",
+        "wrong": [
+          "Acabo llegar",
+          "Acabo de llego"
+        ],
+        "feedback": "Acabar de + infinitivo в настоящем обозначает только что завершённое действие: acabo/acabas/acaba/acabamos/acabáis/acaban de llegar. Это не «заканчивать делать» в каждом контексте. Второе действие остаётся инфинитивом.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 89 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g14",
+        "title": "Acabar de + infinitivo: только что завершённое действие",
+        "overview": "Конструкция acabar de + infinitivo в настоящем времени обозначает действие, которое завершилось буквально только что, непосредственно перед моментом речи. Спрягается только acabar, смысловой глагол остаётся в инфинитиве. Это не «заканчивать делать что-то» в общем смысле; для этого существует acabar + герундий или просто terminar.",
+        "sections": [
+          {
+            "title": "Значение: «только что» и его границы",
+            "paragraphs": [
+              "Acabar de + infinitivo переводится как «только что сделать что-то»: Acabo de llegar — «я только что пришёл». Действие уже завершено, но пауза между ним и моментом речи очень короткая.",
+              "Важно не путать с acabar + герундий (acabar haciendo — «в конце концов сделать») и с acabar + существительное (acabar el trabajo — «закончить работу»). В acabar de + infinitivo частица de обязательна.",
+              "В прошедшем времени (acababa de llegar, acabé de llegar) конструкция тоже возможна и означает «только что» относительно прошлого момента, но на A2 основной является форма настоящего времени."
+            ],
+            "examples": [
+              {
+                "en": "Acabo de recibir tu mensaje.",
+                "ru": "Я только что получил твоё сообщение.",
+                "explanation": "Действие завершилось мгновение назад; acabar спрягается, recibir — инфинитив."
+              },
+              {
+                "en": "Mateo acaba de salir.",
+                "ru": "Матео только что вышел.",
+                "explanation": "Третье лицо единственного числа: acaba de + salir."
+              },
+              {
+                "en": "Acabamos de terminar la reunión.",
+                "ru": "Мы только что закончили собрание.",
+                "explanation": "Nosotros: acabamos de + инфинитив."
+              },
+              {
+                "en": "Acaban de abrir la tienda.",
+                "ru": "Магазин только что открылся.",
+                "explanation": "Ellos/ustedes: acaban de + инфинитив."
+              },
+              {
+                "en": "Acabo de terminar el informe.",
+                "ru": "Я только что закончил отчёт.",
+                "explanation": "Здесь acabar de + terminar — «только что закончил»; не путать с acabar el informe."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Конструкция",
+                "Значение",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "acabar de + inf.",
+                  "только что сделать",
+                  "Acabo de llamar."
+                ],
+                [
+                  "acabar + gerundio",
+                  "в конце концов сделать",
+                  "Acabé aceptando."
+                ],
+                [
+                  "acabar + sustantivo",
+                  "закончить объект",
+                  "Acabé el trabajo."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Образование: спряжение acabar и место инфинитива",
+            "paragraphs": [
+              "Спрягается только acabar в presente de indicativo; смысловой глагол всегда в инфинитиве и стоит после de. Полная парадигма приведена в таблице.",
+              "Отрицание ставится перед acabar: No acabo de entenderlo — «я всё никак не пойму». Это отдельное значение: отрицание часто выражает не «не только что», а «никак не могу завершить/понять».",
+              "Вопрос: ¿Acabas de llegar? — «Ты только что пришёл?». Порядок слов обычный для вопроса."
+            ],
+            "examples": [
+              {
+                "en": "¿Acabas de llegar?",
+                "ru": "Ты только что пришёл?",
+                "explanation": "Вопрос с acabar в tú."
+              },
+              {
+                "en": "No acabo de entender esta frase.",
+                "ru": "Я никак не пойму эту фразу.",
+                "explanation": "Отрицание acabar de + inf. часто значит «никак не»."
+              },
+              {
+                "en": "Acabáis de ver la película, ¿verdad?",
+                "ru": "Вы только что посмотрели фильм, верно?",
+                "explanation": "Vosotros: acabáis de + инфинитив."
+              },
+              {
+                "en": "Acabo de enviar el correo.",
+                "ru": "Я только что отправил письмо.",
+                "explanation": "Инфинитив enviar после de, не enviado и не envío."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Лицо",
+                "acabar de + infinitivo"
+              ],
+              "rows": [
+                [
+                  "yo",
+                  "acabo de llegar"
+                ],
+                [
+                  "tú",
+                  "acabas de llegar"
+                ],
+                [
+                  "él/ella/usted",
+                  "acaba de llegar"
+                ],
+                [
+                  "nosotros/as",
+                  "acabamos de llegar"
+                ],
+                [
+                  "vosotros/as",
+                  "acabáis de llegar"
+                ],
+                [
+                  "ellos/ellas/ustedes",
+                  "acaban de llegar"
+                ]
+              ]
+            }
+          },
+          {
+            "title": "Ограничения и типичные ошибки",
+            "paragraphs": [
+              "Частица de обязательна: acabo llegar неверно, нужно acabo de llegar. Инфинитив не спрягается: acabo de llego неверно.",
+              "Нельзя вставлять между acabar и de другие слова: правильный порядок acabo de llegar.",
+              "Конструкция описывает недавнее завершённое действие, а не намерение. Для «собираюсь сделать» используется ir a + infinitivo: Voy a llamar.",
+              "В Латинской Америке и Испании форма одинакова; в разговорной речи в Испании можно услышать усиление justo: Acabo justo de llegar, но это факультативно."
+            ],
+            "examples": [
+              {
+                "en": "Acabo de llamar a mi madre.",
+                "ru": "Я только что позвонил маме.",
+                "explanation": "Правильный порядок: acabo + de + инфинитив."
+              },
+              {
+                "en": "Voy a llamar a mi madre.",
+                "ru": "Я собираюсь позвонить маме.",
+                "explanation": "Намерение передаётся через ir a, а не acabar de."
+              },
+              {
+                "en": "Acabamos de ver esa película.",
+                "ru": "Мы только что посмотрели этот фильм.",
+                "explanation": "Nosotros: acabamos de + ver."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Ошибка",
+                "Правильно",
+                "Почему"
+              ],
+              "rows": [
+                [
+                  "Acabo llegar.",
+                  "Acabo de llegar.",
+                  "Пропущена частица de."
+                ],
+                [
+                  "Acabo de llego.",
+                  "Acabo de llegar.",
+                  "После de нужен инфинитив."
+                ],
+                [
+                  "Acabo de llamar mañana.",
+                  "Voy a llamar mañana.",
+                  "Acabar de — прошедшее только что, не будущее."
+                ]
+              ]
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Acabo llegar.",
+            "right": "Acabo de llegar.",
+            "explanation": "Между acabar и инфинитивом обязательна частица de."
+          },
+          {
+            "wrong": "Acabo de llego.",
+            "right": "Acabo de llegar.",
+            "explanation": "Смысловой глагол после de стоит в инфинитиве, а не в личной форме."
+          },
+          {
+            "wrong": "Acabo de llamar mañana.",
+            "right": "Voy a llamar mañana.",
+            "explanation": "Acabar de обозначает только что завершённое действие, а не будущее намерение."
+          }
+        ],
+        "recap": [
+          "Acabar de + infinitivo = «только что сделать».",
+          "Спрягается только acabar: acabo, acabas, acaba, acabamos, acabáis, acaban.",
+          "Частица de обязательна, смысловой глагол — в инфинитиве.",
+          "Не путать с acabar + герундий и acabar + существительное.",
+          "Отрицание no acabo de + inf. часто значит «никак не»."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "¿Puedes confirmarlo por escrito?",
+        "translation": "Можешь подтвердить это письменно?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-089-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Матео письменное подтверждение того, что он получил файл и может его открыть.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, acabo de recibirlo. Escribo: «Recibido y abierto».",
+              "translation": "Да, я только что это получил. Пишу: «Получено и открыто».",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Confirmado. Ya está escrito.",
+                  "translation": "Подтверждено. Уже написано."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Claro. Acabo de escribir: «Archivo recibido y abierto».",
+              "translation": "Конечно. Я только что написал: «Файл получен и открыт».",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto. Lo veo.",
+                  "translation": "Отлично. Я это вижу."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias. Hasta luego.",
+              "translation": "Спасибо. До связи.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias. Hasta luego.",
+                  "translation": "Спасибо. До связи."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Можешь подтвердить это письменно?",
+        "Можешь подтвердить это письменно?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, acabo de recibirlo. Escribo: «Recibido y abierto».",
+          "translation": "Да, я только что это получил. Пишу: «Получено и открыто»."
+        },
+        {
+          "text": "Claro. Acabo de escribir: «Archivo recibido y abierto».",
+          "translation": "Конечно. Я только что написал: «Файл получен и открыт»."
+        }
+      ],
+      "patterns": [
+        "Sí, acabo de recibirlo. Escribo: «Recibido y abierto».",
+        "Claro. Acabo de escribir: «Archivo recibido y abierto».",
+        "Acabo de enviarlo a la red local.",
+        "Lo acabo de recibir. Pero no veo el enlace.",
+        "¿Hay una copia más? No quiero perder el archivo.",
+        "Sí, fuera de este teléfono. También lo guardé en una cuenta de usuario.",
+        "¿Qué nombre de usuario usaste? Necesito abrirlo.",
+        "El mismo de siempre. La contraseña es la que te di.",
+        "¿Y si el enlace no funciona? ¿Lo busco en el buscador?",
+        "No, primero abre la página de inicio. Allí está el archivo.",
+        "Revisa también el correo no deseado. A veces llega allí.",
+        "Ya lo hice. No hay nada. ¿Y las redes sociales?",
+        "No, no publiques nada. El archivo está en la red, pero es privado.",
+        "Exacto. Acabo de enviarlo, pero no quiero que todos lo vean.",
+        "Entonces, ¿confirmas que Inés lo recibió?",
+        "Sí, lo acabo de recibir. Y puedo abrir el archivo.",
+        "Bien. Ahora cierra el portátil.",
+        "Le di la caja al hombre del muelle. Lo recuerdo, pero no sé si es mi recuerdo.",
+        "La pantalla está apagada. ¿Qué ves ahora?",
+        "Acabo de enviarlo. Pero no estoy seguro de haberlo vivido."
+      ]
+    }
+  }
+}

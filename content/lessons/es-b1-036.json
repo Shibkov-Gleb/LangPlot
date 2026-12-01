@@ -1,0 +1,972 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.es.b1.es-b1-036",
+    "version": "1.0.0",
+    "language": "es",
+    "level": "B1",
+    "title": "Кому передали слова",
+    "status": "draft",
+    "description": "Последняя казна · урок 36"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "vidal",
+      "name": "Видаль",
+      "knownFacts": []
+    },
+    {
+      "id": "paloma",
+      "name": "Палома",
+      "knownFacts": []
+    },
+    {
+      "id": "nikita",
+      "name": "Никита",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "treasury",
+      "path": "assets/spanish/treasury.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-402c84b6f7231fc7dd9dc978",
+      "path": "assets/voices/es-b1/402c84b6f7231fc7dd9dc978.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e1b2cec400dcb8841a9900c2",
+      "path": "assets/voices/es-b1/e1b2cec400dcb8841a9900c2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-132e5faa7c1386481d04450b",
+      "path": "assets/voices/es-b1/132e5faa7c1386481d04450b.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-86a66e6669c95ed2424d4022",
+      "path": "assets/voices/es-b1/86a66e6669c95ed2424d4022.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-bcff4fe7d274db7729e8ca37",
+      "path": "assets/voices/es-b1/bcff4fe7d274db7729e8ca37.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-22ada6ad6a6b05c2798112e3",
+      "path": "assets/voices/es-b1/22ada6ad6a6b05c2798112e3.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-65b90c2ea772013a162ae4f7",
+      "path": "assets/voices/es-b1/65b90c2ea772013a162ae4f7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-e3be92ab9c70369d8afd5ab7",
+      "path": "assets/voices/es-b1/e3be92ab9c70369d8afd5ab7.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-f633cc720fc93f901fec87f0",
+      "path": "assets/voices/es-b1/f633cc720fc93f901fec87f0.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-3e707a3047b4f287d74fb3ae",
+      "path": "assets/voices/es-b1/3e707a3047b4f287d74fb3ae.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-b4f04960d0d6d2e2415316bf",
+      "path": "assets/voices/es-b1/b4f04960d0d6d2e2415316bf.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-bb6789a0c1deda0c82dbc1d1",
+      "path": "assets/voices/es-b1/bb6789a0c1deda0c82dbc1d1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-ecb2eab699af565b6364ee30",
+      "path": "assets/voices/es-b1/ecb2eab699af565b6364ee30.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.b1.g21",
+      "description": "При передаче чужих слов соотносите времена и местоимения с новой точкой зрения. Dijo: «Estoy aquí» → dijo que estaba allí; «He visto…» → dijo que había visto…; «Iré» → dijo que iría. Общезначимый действующий факт может сохранять настоящее. Вопрос без вопросительного слова вводится si, с ним — dónde/cómo…; порядок повествовательный."
+    },
+    {
+      "id": "es.b1.v09.11",
+      "description": "квалификация"
+    },
+    {
+      "id": "es.b1.v09.12",
+      "description": "навык общения"
+    },
+    {
+      "id": "es.b1.v09.13",
+      "description": "ответственная должность"
+    },
+    {
+      "id": "es.b1.v09.14",
+      "description": "стажировка; практика"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Видаль пересказывает согласие Паломы так, будто она приняла любой риск. Никита возвращается к её сообщению: согласован только осмотр доступного участка. Исправление делается при ней.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "memory-known",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-known-0",
+          "label": "Продолжить",
+          "target": "memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-35",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-known-1",
+          "label": "Продолжить",
+          "target": "memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.b1.choice-35",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "memory-choice-0",
+          "label": "Продолжить",
+          "target": "memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-35",
+            "equals": true
+          }
+        },
+        {
+          "id": "memory-choice-1",
+          "label": "Продолжить",
+          "target": "memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.b1.choice-35",
+            "equals": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero que consten las condiciones actuales.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-a",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Prefiero que Denis termine su explicación.».",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-b",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение"
+    },
+    {
+      "id": "memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-memory-neutral",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Paloma dijo que podía organizar el trabajo.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "vidal",
+      "voiceId": "voice-402c84b6f7231fc7dd9dc978"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Dije que podía organizar una revisión.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "paloma",
+      "voiceId": "voice-e1b2cec400dcb8841a9900c2"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No es lo mismo que aceptar toda la expedición.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nikita",
+      "voiceId": "voice-132e5faa7c1386481d04450b"
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Gracias por preguntármelo.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "artifact",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "paloma",
+      "voiceId": "voice-86a66e6669c95ed2424d4022"
+    },
+    {
+      "id": "artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Revisión autorizada / Expedición aún sin acuerdo",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-artifact",
+          "label": "Далее",
+          "target": "word-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-bcff4fe7d274db7729e8ca37",
+      "caption": "Предмет или запись · прочитайте источник"
+    },
+    {
+      "id": "word-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la cualificación",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "la cualificación",
+          "note": "es.b1.v09.11"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-0",
+          "label": "Далее",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-22ada6ad6a6b05c2798112e3",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-0",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «квалификация»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-0-correct",
+          "label": "la cualificación",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-1",
+          "label": "la vacante",
+          "target": "word-task-0",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-0-wrong-2",
+          "label": "el anuncio de empleo",
+          "target": "word-task-0",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v09.11"
+      ],
+      "exercise": {
+        "skill": "es.b1.v09.11",
+        "correct": "word-task-0-correct",
+        "feedback": "la cualificación — квалификация. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "la habilidad comunicativa",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "la habilidad comunicativa",
+          "note": "es.b1.v09.12"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-1",
+          "label": "Далее",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-65b90c2ea772013a162ae4f7",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «навык общения»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-1-correct",
+          "label": "la habilidad comunicativa",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-1",
+          "label": "la vacante",
+          "target": "word-task-1",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-1-wrong-2",
+          "label": "el anuncio de empleo",
+          "target": "word-task-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v09.12"
+      ],
+      "exercise": {
+        "skill": "es.b1.v09.12",
+        "correct": "word-task-1-correct",
+        "feedback": "la habilidad comunicativa — навык общения. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "el puesto de responsabilidad",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "el puesto de responsabilidad",
+          "note": "es.b1.v09.13"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-2",
+          "label": "Далее",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-e3be92ab9c70369d8afd5ab7",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «ответственная должность»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-2-correct",
+          "label": "el puesto de responsabilidad",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-1",
+          "label": "la vacante",
+          "target": "word-task-2",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-2-wrong-2",
+          "label": "el anuncio de empleo",
+          "target": "word-task-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v09.13"
+      ],
+      "exercise": {
+        "skill": "es.b1.v09.13",
+        "correct": "word-task-2-correct",
+        "feedback": "el puesto de responsabilidad — ответственная должность. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "las prácticas",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "las prácticas",
+          "note": "es.b1.v09.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-word-3",
+          "label": "Далее",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-f633cc720fc93f901fec87f0",
+      "caption": "Карточка слова · нажмите, чтобы открыть значение"
+    },
+    {
+      "id": "word-task-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Восстановите слово или фразу: «стажировка; практика»\n____",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "word-task-3-correct",
+          "label": "las prácticas",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-1",
+          "label": "la vacante",
+          "target": "word-task-3",
+          "setFlags": {}
+        },
+        {
+          "id": "word-task-3-wrong-2",
+          "label": "el anuncio de empleo",
+          "target": "word-task-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Лексика · ответьте по русскому смыслу.",
+      "objectiveIds": [
+        "es.b1.v09.14"
+      ],
+      "exercise": {
+        "skill": "es.b1.v09.14",
+        "correct": "word-task-3-correct",
+        "feedback": "las prácticas — стажировка; практика. Снова произнесите правильный вариант.",
+        "review": false
+      }
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Передайте «Estoy aquí» из прошлого",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Передайте «Estoy aquí» из прошлого",
+          "note": "es.b1.g21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "grammar-correct",
+          "label": "Dijo que estaba allí",
+          "target": "model-0",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-1",
+          "label": "Dijo que estoy allí él",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "grammar-wrong-2",
+          "label": "Dijo si estaba allí afirmación",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Выберите подходящую форму.",
+      "objectiveIds": [
+        "es.b1.g21"
+      ],
+      "exercise": {
+        "skill": "es.b1.g21",
+        "correct": "grammar-correct",
+        "feedback": "Dijo que estaba allí. Меняются лицо, время и точка места. Это сообщение, поэтому que.",
+        "review": false
+      }
+    },
+    {
+      "id": "model-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Paloma dijo que la cuerda estaba lista.",
+      "resourceId": "treasury",
+      "marks": [
+        {
+          "text": "Paloma dijo que la cuerda estaba lista.",
+          "note": "es.b1.g21"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-model-0",
+          "label": "Далее",
+          "target": "model-1",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-3e707a3047b4f287d74fb3ae",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "model-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Esteban preguntó si teníamos una copia.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-model-1",
+          "label": "Далее",
+          "target": "meaning",
+          "setFlags": {}
+        }
+      ],
+      "voiceId": "voice-b4f04960d0d6d2e2415316bf",
+      "caption": "Пример грамматической конструкции"
+    },
+    {
+      "id": "meaning",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Что изменилось в пересказе Видаля?\n\nНайдите ответ в репликах или записи. Затем откройте проверку.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning",
+          "label": "Далее",
+          "target": "meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Понимание сцены · ответьте своими словами"
+    },
+    {
+      "id": "meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Ограниченное согласие было расширено до всей экспедиции.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-meaning-check",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "decision-0",
+          "label": "Repetimos las palabras completas.",
+          "target": "answer-0",
+          "setFlags": {
+            "es.b1.choice-36": true
+          },
+          "journalEntry": "В протокол возвращается осмотр вместо общего обязательства."
+        },
+        {
+          "id": "decision-1",
+          "label": "Pedimos una confirmación nueva.",
+          "target": "answer-1",
+          "setFlags": {
+            "es.b1.choice-36": false
+          },
+          "journalEntry": "Видаль не получает расширенного согласия."
+        }
+      ]
+    },
+    {
+      "id": "answer-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Eso fue lo que dije.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-0",
+          "label": "Далее",
+          "target": "consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "paloma",
+      "voiceId": "voice-bb6789a0c1deda0c82dbc1d1"
+    },
+    {
+      "id": "consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В протокол возвращается осмотр вместо общего обязательства.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-0",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "answer-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Confirmo la revisión, nada más por ahora.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-1",
+          "label": "Далее",
+          "target": "consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "paloma",
+      "voiceId": "voice-ecb2eab699af565b6364ee30"
+    },
+    {
+      "id": "consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Видаль не получает расширенного согласия.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-consequence-1",
+          "label": "Далее",
+          "target": "production",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Подготовьте короткий ответ: что вы узнали из сцены и документа, откуда это известно и что ещё хотите уточнить. Используйте подходящие слова и грамматическую модель этой главы.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-production",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Свой ответ · подготовьте короткое сообщение"
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "dialogue",
+      "text": "Пауза перед разговором.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Новое сообщение",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. Теория и словарь остаются доступны на странице курса.",
+      "resourceId": "treasury",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.b1.g21",
+        "kind": "grammar",
+        "title": "Передача утверждений и вопросов в контексте прошлого",
+        "meaning": "При передаче чужих слов соотносите времена и местоимения с новой точкой зрения. Dijo: «Estoy aquí» → dijo que estaba allí; «He visto…» → dijo que había visto…; «Iré» → dijo que iría. Общезначимый действующий факт может сохранять настоящее. Вопрос без вопросительного слова вводится si, с ним — dónde/cómo…; порядок повествовательный.",
+        "example": "Paloma dijo que la cuerda estaba lista."
+      },
+      {
+        "key": "es.b1.v09.11",
+        "kind": "word",
+        "title": "la cualificación",
+        "meaning": "квалификация"
+      },
+      {
+        "key": "es.b1.v09.12",
+        "kind": "word",
+        "title": "la habilidad comunicativa",
+        "meaning": "навык общения"
+      },
+      {
+        "key": "es.b1.v09.13",
+        "kind": "word",
+        "title": "el puesto de responsabilidad",
+        "meaning": "ответственная должность"
+      },
+      {
+        "key": "es.b1.v09.14",
+        "kind": "word",
+        "title": "las prácticas",
+        "meaning": "стажировка; практика"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.b1.choice-36",
+    "openings": [
+      "¿Qué está confirmado y qué falta comprobar?",
+      "¿Qué está confirmado y qué falta comprobar?"
+    ],
+    "contact": "paloma",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Кому передали слова. Запись: Revisión autorizada / Expedición aún sin acuerdo. Подтверждённый ответ: Ограниченное согласие было расширено до всей экспедиции.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих. Учебные карточки не являются новыми уликами.",
+    "reply": "De acuerdo. Revisemos lo que está confirmado.",
+    "carryFlags": [
+      "es.b1.choice-1",
+      "es.b1.choice-2",
+      "es.b1.choice-3",
+      "es.b1.choice-4",
+      "es.b1.choice-5",
+      "es.b1.choice-6",
+      "es.b1.choice-7",
+      "es.b1.choice-8",
+      "es.b1.choice-9",
+      "es.b1.choice-10",
+      "es.b1.choice-11",
+      "es.b1.choice-12",
+      "es.b1.choice-13",
+      "es.b1.choice-14",
+      "es.b1.choice-15",
+      "es.b1.choice-16",
+      "es.b1.choice-17",
+      "es.b1.choice-18",
+      "es.b1.choice-19",
+      "es.b1.choice-20",
+      "es.b1.choice-21",
+      "es.b1.choice-22",
+      "es.b1.choice-23",
+      "es.b1.choice-24",
+      "es.b1.choice-25",
+      "es.b1.choice-26",
+      "es.b1.choice-27",
+      "es.b1.choice-28",
+      "es.b1.choice-29",
+      "es.b1.choice-30",
+      "es.b1.choice-31",
+      "es.b1.choice-32",
+      "es.b1.choice-33",
+      "es.b1.choice-34",
+      "es.b1.choice-35",
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "exportFlags": [
+      "story.route-f",
+      "es.b1.method",
+      "es.b1.operator",
+      "es.b1.operator-paloma",
+      "es.b1.evacuation",
+      "es.b1.service-exit",
+      "es.b1.safe-confirmed",
+      "es.b1.death-confirmed",
+      "es.b1.dead"
+    ],
+    "initialFlags": {},
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [],
+    "presentation": {
+      "location": "Лима · горы",
+      "time": "Тайна золотого груза",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок 36 завершён"
+    }
+  }
+}

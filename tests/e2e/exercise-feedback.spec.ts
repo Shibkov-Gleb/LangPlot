@@ -1,3 +1,4 @@
+import { registrationConsents } from '../registration-consents';
 import { test, expect } from '@playwright/test';
 import { PrismaClient } from '../../apps/api/node_modules/@prisma/client';
 import { randomUUID } from 'node:crypto';
@@ -16,7 +17,7 @@ test('ошибка показывает оба ответа, переживае�
   try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const signup = await context.request.post('/api/session/register', {
-      data: { name: 'Практика QA', email, password: 'Ab12!x' },
+      data: { ...registrationConsents, name: 'Практика QA', email, password: 'Ab12!x' },
     });
     expect(signup.ok()).toBe(true);
     await page.request.post('/api/billing/welcome', { data: {} });

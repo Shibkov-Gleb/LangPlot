@@ -1,0 +1,944 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-146",
+    "version": "1.0.0",
+    "title": "Меню между друзьями",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 146"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "person-d2a781e5",
+      "name": "Сотрудница кафе",
+      "knownFacts": []
+    },
+    {
+      "id": "marta",
+      "name": "Марта",
+      "knownFacts": []
+    },
+    {
+      "id": "person-b1f70156",
+      "name": "Сотрудница",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-89c588bd930509e53027b9b8",
+      "path": "assets/voices/en-a1/89c588bd930509e53027b9b8.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "diner",
+      "path": "assets/first-act/diner.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-abf1bc19971e5e40733dc7ae",
+      "path": "assets/voices/en-a1/abf1bc19971e5e40733dc7ae.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1cbd3d672fca5420acf3d49a",
+      "path": "assets/voices/en-a1/1cbd3d672fca5420acf3d49a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8c85505812f675d31d5cc10f",
+      "path": "assets/voices/en-a1/8c85505812f675d31d5cc10f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-806c611627d8ee3fdb4c2f37",
+      "path": "assets/voices/en-a1/806c611627d8ee3fdb4c2f37.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-320b7f0f356b746bd2b967d9",
+      "path": "assets/voices/en-a1/320b7f0f356b746bd2b967d9.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g28",
+      "description": "Some и any"
+    },
+    {
+      "id": "a1.v12.12",
+      "description": "restaurant"
+    },
+    {
+      "id": "a1.v12.13",
+      "description": "café"
+    },
+    {
+      "id": "a1.v12.14",
+      "description": "menu"
+    },
+    {
+      "id": "a1.v12.15",
+      "description": "waiter / waitress"
+    },
+    {
+      "id": "a1.v12.16",
+      "description": "bill"
+    },
+    {
+      "id": "a1.v12.17",
+      "description": "hungry"
+    },
+    {
+      "id": "a1.v18.20",
+      "description": "read"
+    },
+    {
+      "id": "a1.v18.21",
+      "description": "write"
+    },
+    {
+      "id": "a1.v18.22",
+      "description": "listen"
+    },
+    {
+      "id": "a1.v18.23",
+      "description": "repeat"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Сотрудница кладёт меню на середину стола. Илья не прячет его от Марты, чтобы сделать вид, будто всё уже умеет. Он выбирает несколько знакомых слов и задаёт один понятный вопрос. Марта не перебивает: ей тоже хочется спокойно посмотреть, что сегодня есть.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: Назовите своё имя по буквам. Партнёр записывает; затем сравните запись и исправьте одну букву, если нужно."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. And the bill later, please.",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "bill",
+          "note": "a1.v12.16"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-89c588bd930509e53027b9b8"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. Are you hungry?",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "hungry",
+          "note": "a1.v12.17"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-abf1bc19971e5e40733dc7ae"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Is there soup today?",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-1cbd3d672fca5420acf3d49a"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Here is the menu.",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "menu",
+          "note": "a1.v12.14"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-b1f70156",
+      "voiceId": "voice-8c85505812f675d31d5cc10f",
+      "caption": "Назовите своё имя по буквам. Партнёр записывает; затем сравните запись и исправьте одну букву, если нужно."
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "Do you have ____ bread?",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "any",
+          "target": "words",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "a",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "many",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Some и any»",
+      "objectiveIds": [
+        "a1.g28"
+      ],
+      "exercise": {
+        "skill": "a1.g28",
+        "correct": "answer-0",
+        "feedback": "Some обычно в утверждении и предложении; any — в вопросе о наличии и отрицании.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "restaurant\ncafé\nmenu\nwaiter / waitress\nbill\nhungry",
+      "resourceId": "diner",
+      "marks": [
+        {
+          "text": "restaurant",
+          "note": "a1.v12.12"
+        },
+        {
+          "text": "café",
+          "note": "a1.v12.13"
+        },
+        {
+          "text": "menu",
+          "note": "a1.v12.14"
+        },
+        {
+          "text": "waiter / waitress",
+          "note": "a1.v12.15"
+        },
+        {
+          "text": "bill",
+          "note": "a1.v12.16"
+        },
+        {
+          "text": "hungry",
+          "note": "a1.v12.17"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "restaurant",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "menu",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "waiter / waitress",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: ресторан",
+      "objectiveIds": [
+        "a1.v12.12"
+      ],
+      "exercise": {
+        "skill": "a1.v12.12",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "waiter / waitress",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "bill",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "café",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: кафе",
+      "objectiveIds": [
+        "a1.v12.13"
+      ],
+      "exercise": {
+        "skill": "a1.v12.13",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "hungry",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "menu",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "bill",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: меню",
+      "objectiveIds": [
+        "a1.v12.14"
+      ],
+      "exercise": {
+        "skill": "a1.v12.14",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "waiter / waitress",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "hungry",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "thirsty",
+          "target": "word-4",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: официант / официантка",
+      "objectiveIds": [
+        "a1.v12.15"
+      ],
+      "exercise": {
+        "skill": "a1.v12.15",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "thirsty",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "hot",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "bill",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: счёт к оплате",
+      "objectiveIds": [
+        "a1.v12.16"
+      ],
+      "exercise": {
+        "skill": "a1.v12.16",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "cold",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "hungry",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "hot",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: голодный",
+      "objectiveIds": [
+        "a1.v12.17"
+      ],
+      "exercise": {
+        "skill": "a1.v12.17",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 6,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "read",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "listen",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "repeat",
+          "target": "word-7",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: читать",
+      "objectiveIds": [
+        "a1.v18.20"
+      ],
+      "exercise": {
+        "skill": "a1.v18.20",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "repeat",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "understand",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "write",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: писать",
+      "objectiveIds": [
+        "a1.v18.21"
+      ],
+      "exercise": {
+        "skill": "a1.v18.21",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "I don't understand.",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "listen",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "understand",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: слушать; слышать",
+      "objectiveIds": [
+        "a1.v18.22"
+      ],
+      "exercise": {
+        "skill": "a1.v18.22",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-10",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "repeat",
+          "target": "your-answer",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "I don't understand.",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "Please say that again.",
+          "target": "word-10",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: повторять",
+      "objectiveIds": [
+        "a1.v18.23"
+      ],
+      "exercise": {
+        "skill": "a1.v18.23",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 10,
+        "total": 10
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Спросите об одном знакомом блюде в кафе.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Is there any soup today?",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "One soup.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d2a781e5",
+      "voiceId": "voice-806c611627d8ee3fdb4c2f37"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "A salad. Of course.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d2a781e5",
+      "voiceId": "voice-320b7f0f356b746bd2b967d9"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "Soup, please.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.146": true
+          },
+          "journalEntry": "Илья делает свой заказ; в 147 ест вместе с Мартой без дополнительного перевода."
+        },
+        {
+          "id": "choose-b",
+          "label": "The salad, please.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.146": false
+          },
+          "journalEntry": "Илья выбирает знакомый салат; в 147 Марта спрашивает, нравится ли ему еда."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "person-d2a781e5"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Заказ сделан, и разговор может вернуться к людям.",
+      "resourceId": "diner",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g28",
+        "kind": "grammar",
+        "title": "Some и any",
+        "meaning": "Some обычно в утверждении и предложении; any — в вопросе о наличии и отрицании. Is there any…? We have some…",
+        "example": "Do you have any bread?"
+      },
+      {
+        "key": "a1.v12.12",
+        "kind": "word",
+        "title": "restaurant",
+        "meaning": "ресторан"
+      },
+      {
+        "key": "a1.v12.13",
+        "kind": "word",
+        "title": "café",
+        "meaning": "кафе"
+      },
+      {
+        "key": "a1.v12.14",
+        "kind": "word",
+        "title": "menu",
+        "meaning": "меню"
+      },
+      {
+        "key": "a1.v12.15",
+        "kind": "word",
+        "title": "waiter / waitress",
+        "meaning": "официант / официантка"
+      },
+      {
+        "key": "a1.v12.16",
+        "kind": "word",
+        "title": "bill",
+        "meaning": "счёт к оплате"
+      },
+      {
+        "key": "a1.v12.17",
+        "kind": "word",
+        "title": "hungry",
+        "meaning": "голодный"
+      },
+      {
+        "key": "a1.v18.20",
+        "kind": "word",
+        "title": "read",
+        "meaning": "читать"
+      },
+      {
+        "key": "a1.v18.21",
+        "kind": "word",
+        "title": "write",
+        "meaning": "писать"
+      },
+      {
+        "key": "a1.v18.22",
+        "kind": "word",
+        "title": "listen",
+        "meaning": "слушать; слышать"
+      },
+      {
+        "key": "a1.v18.23",
+        "kind": "word",
+        "title": "repeat",
+        "meaning": "повторять"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.146",
+    "carryFlags": [
+      "a1.decision.145"
+    ],
+    "contact": "person-d2a781e5",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Сотрудница кафе, лично. Ждёт конкретный заказ, а не идеальный английский. Учебная цель: Спросите об одном знакомом блюде в кафе.",
+    "reply": "Thank you.",
+    "openings": [
+      "Would you like to see the menu?",
+      "Would you like to see the menu?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "То же кафе",
+      "time": "Обед",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

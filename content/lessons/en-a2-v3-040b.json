@@ -1,0 +1,2198 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-040b",
+    "version": "1.1.0",
+    "title": "Четыре доски",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "description": "Последняя перекличка · урок 40"
+  },
+  "entrySceneId": "u42-arrival",
+  "resources": [
+    {
+      "id": "r42-rain",
+      "path": "assets/last-row/rain.wav",
+      "mediaType": "audio"
+    },
+    {
+      "id": "background-42",
+      "path": "assets/season/trail.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-nell-42",
+      "path": "assets/first-act/nell.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ada-42",
+      "path": "assets/first-act/ada.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-8b169bd6fd333f5d71562364",
+      "path": "assets/voices/en-a2-gemini/9ad52f282a72d35a527fe92a.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-865be9646fbb8a8a84c415ac",
+      "path": "assets/voices/en-a2-gemini/5011e63e7684531d806a83ee.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-67f6c71cacc93da2c5f9e4ea",
+      "path": "assets/voices/en-a2-gemini/a1ce08251b99e15529505d99.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    },
+    {
+      "id": "anna",
+      "name": "Анна Сомова",
+      "knownFacts": []
+    },
+    {
+      "id": "voice",
+      "name": "Голос из линии",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v37.15",
+      "description": "unpack"
+    },
+    {
+      "id": "v37.16",
+      "description": "wrap"
+    },
+    {
+      "id": "v37.17",
+      "description": "lock"
+    },
+    {
+      "id": "v37.18",
+      "description": "unlock"
+    },
+    {
+      "id": "v37.19",
+      "description": "switch"
+    },
+    {
+      "id": "v37.20",
+      "description": "press"
+    },
+    {
+      "id": "v37.21",
+      "description": "fill"
+    },
+    {
+      "id": "v37.22",
+      "description": "empty"
+    },
+    {
+      "id": "v37.23",
+      "description": "clean up"
+    },
+    {
+      "id": "v37.24",
+      "description": "throw away"
+    },
+    {
+      "id": "v37.25",
+      "description": "look for"
+    },
+    {
+      "id": "v37.26",
+      "description": "put something back"
+    },
+    {
+      "id": "v37.27",
+      "description": "leave something behind"
+    },
+    {
+      "id": "v37.28",
+      "description": "be careful with..."
+    },
+    {
+      "id": "g26",
+      "description": "Инфинитив цели — to + глагол"
+    },
+    {
+      "id": "g26-q7b1fab2d",
+      "description": "Инфинитив цели — to + глагол"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u42-arrival",
+      "text": "Семья Дейл. От мостков остались только четыре сухие доски. Нэлл называет их вслух, по одной. У самой высокой старые пары насечек вытерты большим пальцем.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-42",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u42-next",
+          "label": "Дальше",
+          "target": "u42-line-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u42-decision",
+      "text": "Выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-42",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u42-choose-a",
+          "label": "Let Ada cross first.",
+          "target": "u42-response-0-0",
+          "setFlags": {
+            "e42f.a": true,
+            "known.e42f.a": true
+          },
+          "journalEntry": "Ada waited at the fourth board.",
+          "translation": "Сначала пусть Ада пересечет."
+        },
+        {
+          "id": "u42-choose-b",
+          "label": "Carry Nell's wet bag.",
+          "target": "u42-response-1-0",
+          "setFlags": {
+            "e42f.a": false,
+            "known.e42f.a": true
+          },
+          "journalEntry": "Nell's paper stayed flat across the creek.",
+          "translation": "Возьми мокрый пакет Нэлл."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер"
+    },
+    {
+      "id": "u42-document-intro",
+      "text": "Ben's old tool card is in the bag. Read it while I check the boards.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-42",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u42-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-nell-42",
+      "voiceId": "voice-8b169bd6fd333f5d71562364"
+    },
+    {
+      "id": "u42-response-0-0",
+      "text": "I'll wait at the last board. You make your own mark.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-42",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u42-next",
+          "label": "Дальше",
+          "target": "u42-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ada",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-ada-42",
+      "voiceId": "voice-865be9646fbb8a8a84c415ac"
+    },
+    {
+      "id": "u42-response-1-0",
+      "text": "Take the straps. The paper inside has to stay flat.",
+      "phase": "dialogue",
+      "layout": "line",
+      "resourceId": "background-42",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u42-next",
+          "label": "Дальше",
+          "target": "u42-document-intro",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "nell",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "portraitId": "portrait-nell-42",
+      "voiceId": "voice-67f6c71cacc93da2c5f9e4ea"
+    },
+    {
+      "id": "u42-line-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Four dry boards. I am looking for the old pair of marks.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "looking for",
+          "note": "v37.25"
+        }
+      ],
+      "introduces": [
+        "v37.25",
+        "v37.25"
+      ],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-line-1",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-42"
+    },
+    {
+      "id": "u42-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Here. Someone put a cover over them to keep the wood dry.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "to keep the wood dry",
+          "note": "g26"
+        }
+      ],
+      "introduces": [
+        "g26",
+        "g26-q7b1fab2d"
+      ],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u42-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ada",
+      "text": "Unwrap the cover. Do not throw it away. We use it again.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "throw it away",
+          "note": "v37.24"
+        }
+      ],
+      "introduces": [
+        "v37.24",
+        "v37.24"
+      ],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-42"
+    },
+    {
+      "id": "u42-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "Children wore these marks down with their thumbs. Before the town had a name.",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-line-4",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-42"
+    },
+    {
+      "id": "u42-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Each family counted the people coming back?",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-line-5",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u42-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "A little differently. Ada could fill a night with the ways we disagree.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "fill",
+          "note": "v37.21"
+        }
+      ],
+      "introduces": [
+        "v37.21",
+        "v37.21"
+      ],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-expanded-main-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-42"
+    },
+    {
+      "id": "u42-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ada",
+      "text": "Two nights. Empty your pockets of loose tools before you cross.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "Empty",
+          "note": "v37.22"
+        }
+      ],
+      "introduces": [
+        "v37.22",
+        "v37.22"
+      ],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-expanded-main-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-42"
+    },
+    {
+      "id": "u42-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I can unpack the tools and wrap them in cloth. We can lock the box and switch on the little light.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "unpack",
+          "note": "v37.15"
+        },
+        {
+          "text": "wrap",
+          "note": "v37.16"
+        },
+        {
+          "text": "lock",
+          "note": "v37.17"
+        },
+        {
+          "text": "switch",
+          "note": "v37.19"
+        }
+      ],
+      "introduces": [
+        "v37.15",
+        "v37.15",
+        "v37.16",
+        "v37.16",
+        "v37.17",
+        "v37.17",
+        "v37.19",
+        "v37.19"
+      ],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-expanded-main-8",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u42-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "nell",
+      "text": "I can unlock the box later. That lamp is broken; do not press it.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "unlock",
+          "note": "v37.18"
+        },
+        {
+          "text": "press",
+          "note": "v37.20"
+        }
+      ],
+      "introduces": [
+        "v37.18",
+        "v37.18",
+        "v37.20",
+        "v37.20"
+      ],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-expanded-main-9",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-42"
+    },
+    {
+      "id": "u42-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I can put the tools back after I cross. Be careful with that little light.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "put the tools back",
+          "note": "v37.26"
+        },
+        {
+          "text": "Be careful with",
+          "note": "v37.28"
+        }
+      ],
+      "introduces": [
+        "v37.26",
+        "v37.26",
+        "v37.28",
+        "v37.28"
+      ],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u42-expanded-main-10",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u42-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ada",
+      "text": "We can clean up after us. We will not leave anything behind. And nobody hurries somebody else’s feet.",
+      "resourceId": "background-42",
+      "marks": [
+        {
+          "text": "clean up",
+          "note": "v37.23"
+        },
+        {
+          "text": "leave anything behind",
+          "note": "v37.27"
+        }
+      ],
+      "introduces": [
+        "v37.23",
+        "v37.23",
+        "v37.27",
+        "v37.27"
+      ],
+      "learningOnly": false,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-42b-main-v37-15-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-42"
+    },
+    {
+      "id": "practice-42b-main-v37-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I can ____ the tools and wrap them in cloth. We can lock the box and switch on the little light.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «распаковывать». Ищите подходящую форму.",
+      "support": {
+        "model": "I can unpack the tools and wrap them in cloth. We can lock the box and switch on the little light.",
+        "translation": "Могу вынуть инструменты и завернуть в ткань. Можем запереть ящик и включить маленький фонарь.",
+        "explanation": "Восстановите выражение «распаковывать» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v37.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «распаковывать» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "lock",
+          "target": "practice-42b-main-v37-15-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-42b-main-v37-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "After the trip, I need to ____ my suitcase and put my clothes in the wardrobe.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.15"
+      ],
+      "caption": "Учебная ситуация. Вы вернулись из поездки, и чемодан нужно разобрать.",
+      "exercise": {
+        "skill": "v37.15",
+        "correct": "pick-af9b7bc91ee9",
+        "feedback": "Глагол unpack означает «распаковывать» и подходит по смыслу: разобрать чемодан после поездки. Wrap — «заворачивать», lock — «запирать»; они не подходят к чемодану в этом контексте.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3453ec281e3e",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-19c0ebfae356",
+          "label": "lock",
+          "target": "practice-42b-main-v37-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-af9b7bc91ee9",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-16-supported",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "действие с чемоданом после поездки",
+        "solution": {
+          "text": "After the trip, I need to unpack my suitcase and put my clothes in the wardrobe.",
+          "translation": "После поездки мне нужно распаковать чемодан и положить одежду в шкаф.",
+          "explanation": "Глагол unpack означает «распаковывать» и подходит по смыслу: разобрать чемодан после поездки. Wrap — «заворачивать», lock — «запирать»; они не подходят к чемодану в этом контексте."
+        }
+      }
+    },
+    {
+      "id": "practice-42b-main-v37-16-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I can unpack the tools and ____ them in cloth. We can lock the box and switch on the little light.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.16"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «заворачивать; упаковывать в обёртку». Ищите подходящую форму.",
+      "support": {
+        "model": "I can unpack the tools and wrap them in cloth. We can lock the box and switch on the little light.",
+        "translation": "Могу вынуть инструменты и завернуть в ткань. Можем запереть ящик и включить маленький фонарь.",
+        "explanation": "Восстановите выражение «заворачивать; упаковывать в обёртку» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v37.16",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «заворачивать; упаковывать в обёртку» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "lock",
+          "target": "practice-42b-main-v37-16-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-16-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-42b-main-v37-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The gift is in a box. Please ____ the box in paper before you give it to her.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.16"
+      ],
+      "caption": "Учебная ситуация. Вы готовите подарок и хотите упаковать коробку в бумагу.",
+      "exercise": {
+        "skill": "v37.16",
+        "correct": "pick-9a3d753e2e00",
+        "feedback": "Глагол wrap означает «заворачивать, упаковывать в обёртку» и подходит к коробке и бумаге. Unpack — «распаковывать», lock — «запирать»; с бумагой они не сочетаются.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f53ce8b994ec",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9a3d753e2e00",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b7fb616ca1d9",
+          "label": "lock",
+          "target": "practice-42b-main-v37-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "действие с коробкой и бумагой",
+        "solution": {
+          "text": "The gift is in a box. Please wrap the box in paper before you give it to her.",
+          "translation": "Подарок в коробке. Пожалуйста, заверни коробку в бумагу, прежде чем отдать его ей.",
+          "explanation": "Глагол wrap означает «заворачивать, упаковывать в обёртку» и подходит к коробке и бумаге. Unpack — «распаковывать», lock — «запирать»; с бумагой они не сочетаются."
+        }
+      }
+    },
+    {
+      "id": "practice-42b-main-v37-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Before you leave the house, remember to ____ the front door.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.17"
+      ],
+      "caption": "Учебная ситуация. Вы уходите из дома и думаете о безопасности.",
+      "exercise": {
+        "skill": "v37.17",
+        "correct": "pick-d40533e4257a",
+        "feedback": "Глагол lock означает «запирать» и логично сочетается с входной дверью. Unpack — «распаковывать», wrap — «заворачивать»; с дверью они не употребляются в этом значении.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-dee0ebfc2450",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d40533e4257a",
+          "label": "lock",
+          "target": "practice-42b-main-v37-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-cadb73da193c",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "действие с дверью, чтобы никто не вошёл",
+        "solution": {
+          "text": "Before you leave the house, remember to lock the front door.",
+          "translation": "Прежде чем выйти из дома, не забудь запереть входную дверь.",
+          "explanation": "Глагол lock означает «запирать» и логично сочетается с входной дверью. Unpack — «распаковывать», wrap — «заворачивать»; с дверью они не употребляются в этом значении."
+        }
+      }
+    },
+    {
+      "id": "practice-42b-main-v37-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I can't open this box because I lost the key. Can you help me ____ it?",
+      "speakerId": "nell",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.18"
+      ],
+      "caption": "Учебная ситуация. Коробка заперта, а ключ потерян.",
+      "exercise": {
+        "skill": "v37.18",
+        "correct": "pick-c99b3fdc2330",
+        "feedback": "Глагол unlock означает «отпирать» и подходит к ситуации с запертой коробкой и потерянным ключом. Unpack — «распаковывать», wrap — «заворачивать»; они не передают значение «открыть замок».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-b240c2436158",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-423c19be5cec",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c99b3fdc2330",
+          "label": "unlock",
+          "target": "practice-42b-main-v37-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-42",
+      "practice": {
+        "hint": "действие, обратное запиранию",
+        "solution": {
+          "text": "I can't open this box because I lost the key. Can you help me unlock it?",
+          "translation": "Я не могу открыть эту коробку, потому что потерял ключ. Можешь помочь мне отпереть её?",
+          "explanation": "Глагол unlock означает «отпирать» и подходит к ситуации с запертой коробкой и потерянным ключом. Unpack — «распаковывать», wrap — «заворачивать»; они не передают значение «открыть замок»."
+        }
+      }
+    },
+    {
+      "id": "practice-42b-main-v37-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "It's dark in the room. Please ____ on the light.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.19"
+      ],
+      "caption": "Учебная ситуация. В комнате темно, и вы просите включить свет.",
+      "exercise": {
+        "skill": "v37.19",
+        "correct": "pick-c4825853313e",
+        "feedback": "Глагол switch в сочетании switch on означает «включать» и подходит к ситуации с освещением. Wrap — «заворачивать», unpack — «распаковывать»; они не образуют фразу со значением «включить свет».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-c4825853313e",
+          "label": "switch",
+          "target": "practice-42b-main-v37-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2eb7050df482",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-12abc7db3d39",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "действие с выключателем, чтобы стало светло",
+        "solution": {
+          "text": "It's dark in the room. Please switch on the light.",
+          "translation": "В комнате темно. Пожалуйста, включи свет.",
+          "explanation": "Глагол switch в сочетании switch on означает «включать» и подходит к ситуации с освещением. Wrap — «заворачивать», unpack — «распаковывать»; они не образуют фразу со значением «включить свет»."
+        }
+      }
+    },
+    {
+      "id": "practice-42b-main-v37-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The button on this machine is broken. Do not ____ it.",
+      "speakerId": "nell",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.20"
+      ],
+      "caption": "Учебная ситуация. Кнопка на приборе сломана, и вы предупреждаете о ней.",
+      "exercise": {
+        "skill": "v37.20",
+        "correct": "pick-844b16c23690",
+        "feedback": "Глагол press означает «нажимать» и естественно сочетается с кнопкой. Wrap — «заворачивать», unpack — «распаковывать»; они не подходят к действию с кнопкой.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d43ec82cdcea",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d7d3b7b799aa",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-844b16c23690",
+          "label": "press",
+          "target": "practice-42b-main-v37-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-42",
+      "practice": {
+        "hint": "действие с кнопкой",
+        "solution": {
+          "text": "The button on this machine is broken. Do not press it.",
+          "translation": "Кнопка на этом приборе сломана. Не нажимай на неё.",
+          "explanation": "Глагол press означает «нажимать» и естественно сочетается с кнопкой. Wrap — «заворачивать», unpack — «распаковывать»; они не подходят к действию с кнопкой."
+        }
+      }
+    },
+    {
+      "id": "practice-42b-main-v37-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The glass is empty. Please ____ it with water.",
+      "speakerId": "nell",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.21"
+      ],
+      "caption": "Учебная ситуация. Стакан пуст, и вы просите налить воды.",
+      "exercise": {
+        "skill": "v37.21",
+        "correct": "pick-dfbd3102cf3b",
+        "feedback": "Глагол fill означает «наполнять» и точно подходит к стакану и воде. Unpack — «распаковывать», wrap — «заворачивать»; они не описывают наполнение стакана.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-dfbd3102cf3b",
+          "label": "fill",
+          "target": "practice-42b-main-v37-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-94a4270f66ec",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-bbe54a97c190",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-21-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-nell-42",
+      "practice": {
+        "hint": "действие, чтобы в стакане появилась вода",
+        "solution": {
+          "text": "The glass is empty. Please fill it with water.",
+          "translation": "Стакан пуст. Пожалуйста, наполни его водой.",
+          "explanation": "Глагол fill означает «наполнять» и точно подходит к стакану и воде. Unpack — «распаковывать», wrap — «заворачивать»; они не описывают наполнение стакана."
+        }
+      }
+    },
+    {
+      "id": "practice-42b-main-v37-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ your pockets before you wash your trousers.",
+      "speakerId": "ada",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.22"
+      ],
+      "caption": "Учебная ситуация. Перед стиркой брюк нужно проверить карманы.",
+      "exercise": {
+        "skill": "v37.22",
+        "correct": "pick-8862cde67874",
+        "feedback": "Глагол empty означает «опустошать» и подходит к карманам перед стиркой. Unpack — «распаковывать», wrap — «заворачивать»; они не передают значение «освободить карманы».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8862cde67874",
+          "label": "Empty",
+          "target": "practice-42b-main-v37-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-316fe772fc61",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b7371dee50be",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-42",
+      "practice": {
+        "hint": "сделать карманы пустыми",
+        "solution": {
+          "text": "Empty your pockets before you wash your trousers.",
+          "translation": "Опустоши карманы, прежде чем стирать брюки.",
+          "explanation": "Глагол empty означает «опустошать» и подходит к карманам перед стиркой. Unpack — «распаковывать», wrap — «заворачивать»; они не передают значение «освободить карманы»."
+        }
+      }
+    },
+    {
+      "id": "practice-42b-main-v37-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "After the party, we need to ____ the kitchen and put everything away.",
+      "speakerId": "ada",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.23"
+      ],
+      "caption": "Учебная ситуация. После вечеринки на кухне беспорядок.",
+      "exercise": {
+        "skill": "v37.23",
+        "correct": "pick-f995e22d8784",
+        "feedback": "Фразовый глагол clean up означает «убирать, приводить в порядок» и подходит к кухне после вечеринки. Wrap — «заворачивать», unpack — «распаковывать»; они не описывают уборку.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-0cd8f83127a0",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7c197e09b911",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f995e22d8784",
+          "label": "clean up",
+          "target": "practice-42b-main-v37-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-42",
+      "practice": {
+        "hint": "привести кухню в порядок",
+        "solution": {
+          "text": "After the party, we need to clean up the kitchen and put everything away.",
+          "translation": "После вечеринки нам нужно убрать на кухне и всё убрать на место.",
+          "explanation": "Фразовый глагол clean up означает «убирать, приводить в порядок» и подходит к кухне после вечеринки. Wrap — «заворачивать», unpack — «распаковывать»; они не описывают уборку."
+        }
+      }
+    },
+    {
+      "id": "practice-42b-main-v37-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The old box is empty and broken. We can ____ .",
+      "speakerId": "ada",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.24"
+      ],
+      "caption": "Учебная ситуация. Старая коробка пустая и сломана, она больше не нужна.",
+      "exercise": {
+        "skill": "v37.24",
+        "correct": "pick-d6ef53c4b7cd",
+        "feedback": "Фразовый глагол throw away означает «выбрасывать» и подходит к ненужной сломанной коробке. Unpack — «распаковывать», wrap — «заворачивать»; они не передают значение «избавиться».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-0c2c398fd5cd",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d6ef53c4b7cd",
+          "label": "throw it away",
+          "target": "practice-42b-main-v37-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-555e870d30f0",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-42",
+      "practice": {
+        "hint": "избавиться от ненужной вещи",
+        "solution": {
+          "text": "The old box is empty and broken. We can throw it away .",
+          "translation": "Старая коробка пустая и сломана. Мы можем выбросить её.",
+          "explanation": "Фразовый глагол throw away означает «выбрасывать» и подходит к ненужной сломанной коробке. Unpack — «распаковывать», wrap — «заворачивать»; они не передают значение «избавиться»."
+        }
+      }
+    },
+    {
+      "id": "practice-42b-main-v37-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "After you finish using the tools, please ____ in the box.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.26"
+      ],
+      "caption": "Учебная ситуация. Вы закончили работу инструментами и хотите вернуть их на место.",
+      "exercise": {
+        "skill": "v37.26",
+        "correct": "pick-3f661f16c473",
+        "feedback": "Выражение put something back означает «вернуть вещь на прежнее место» и подходит к инструментам и коробке. Wrap — «заворачивать», unpack — «распаковывать»; они не выражают возврат на место.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f1dbd719b2d8",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ebe8536bc073",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3f661f16c473",
+          "label": "put the tools back",
+          "target": "practice-42b-main-v37-27-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "вернуть инструменты на прежнее место",
+        "solution": {
+          "text": "After you finish using the tools, please put the tools back in the box.",
+          "translation": "После того как закончишь пользоваться инструментами, пожалуйста, положи их обратно в коробку.",
+          "explanation": "Выражение put something back означает «вернуть вещь на прежнее место» и подходит к инструментам и коробке. Wrap — «заворачивать», unpack — «распаковывать»; они не выражают возврат на место."
+        }
+      }
+    },
+    {
+      "id": "practice-42b-main-v37-27-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "When you leave the hotel, check your room carefully. Don't ____ .",
+      "speakerId": "ada",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.27"
+      ],
+      "caption": "Учебная ситуация. Вы уезжаете из гостиницы и проверяете номер.",
+      "exercise": {
+        "skill": "v37.27",
+        "correct": "pick-a270c9451fbd",
+        "feedback": "Выражение leave something behind означает «забыть вещь при уходе» и точно подходит к проверке номера перед выездом. Unpack — «распаковывать», wrap — «заворачивать»; они не передают значение «забыть». ",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.27"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f2a14d4f7e9a",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9b847869c3c6",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-27-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a270c9451fbd",
+          "label": "leave anything behind",
+          "target": "practice-42b-main-v37-28-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ada-42",
+      "practice": {
+        "hint": "не забыть вещи при уходе",
+        "solution": {
+          "text": "When you leave the hotel, check your room carefully. Don't leave anything behind .",
+          "translation": "Когда будешь выезжать из гостиницы, внимательно проверь номер. Не оставляй ничего.",
+          "explanation": "Выражение leave something behind означает «забыть вещь при уходе» и точно подходит к проверке номера перед выездом. Unpack — «распаковывать», wrap — «заворачивать»; они не передают значение «забыть». "
+        }
+      }
+    },
+    {
+      "id": "practice-42b-main-v37-28-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ the glass! It is very old and easy to break.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "v37.28"
+      ],
+      "caption": "Учебная ситуация. Вы предупреждаете об осторожном обращении со старым стеклом.",
+      "exercise": {
+        "skill": "v37.28",
+        "correct": "pick-38f641428a88",
+        "feedback": "Выражение be careful with означает «быть осторожным с чем-либо» и подходит к хрупкому стеклу. Unpack — «распаковывать», wrap — «заворачивать»; они не передают предупреждение об осторожности.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v37.28"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f2bf43e07481",
+          "label": "unpack",
+          "target": "practice-42b-main-v37-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3d16ceab0739",
+          "label": "wrap",
+          "target": "practice-42b-main-v37-28-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-38f641428a88",
+          "label": "Be careful with",
+          "target": "practice-42b-main-g26-q7b1fab2d-supported",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "предупреждение об осторожности с хрупким предметом",
+        "solution": {
+          "text": "Be careful with the glass! It is very old and easy to break.",
+          "translation": "Будь осторожен со стеклом! Оно очень старое и легко бьётся.",
+          "explanation": "Выражение be careful with означает «быть осторожным с чем-либо» и подходит к хрупкому стеклу. Unpack — «распаковывать», wrap — «заворачивать»; они не передают предупреждение об осторожности."
+        }
+      }
+    },
+    {
+      "id": "practice-42b-main-g26-q7b1fab2d-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "They covered the marks ____ the wood dry.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g26-q7b1fab2d"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "Here. Someone put a cover over them to keep the wood dry.",
+        "translation": "Вот. Их накрыли, чтобы дерево оставалось сухим.",
+        "explanation": "To keep выражает цель покрытия. После to нужна основная форма keep. For использовалось бы с другой моделью, например for protection."
+      },
+      "exercise": {
+        "skill": "g26-q7b1fab2d",
+        "correct": "option-0",
+        "feedback": "To keep выражает цель покрытия. После to нужна основная форма keep. For использовалось бы с другой моделью, например for protection.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "to keep",
+          "target": "practice-42b-main-g26-q7b1fab2d-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "for keep",
+          "target": "practice-42b-main-g26-q7b1fab2d-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "to kept",
+          "target": "practice-42b-main-g26-q7b1fab2d-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-42b-main-g26-q7b1fab2d-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I want to learn Spanish, so I listen to the radio every day ____ my Spanish strong.",
+      "speakerId": "lev",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "objectiveIds": [
+        "g26-q7b1fab2d"
+      ],
+      "caption": "Учебная ситуация. Вы хотите поддерживать свой испанский на хорошем уровне.",
+      "exercise": {
+        "skill": "g26-q7b1fab2d",
+        "correct": "pick-dc8084246886",
+        "feedback": "Инфинитив цели to keep объясняет, зачем нужно слушать радио. Форма to kept неверна, потому что после to нужна начальная форма глагола; for keep также неверна, так как после for не ставится глагол в начальной форме для выражения цели.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g26-q7b1fab2d"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-6082f8549be3",
+          "label": "for keep",
+          "target": "practice-42b-main-g26-q7b1fab2d-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-dc8084246886",
+          "label": "to keep",
+          "target": "u42-decision",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6d15bdf77c78",
+          "label": "to kept",
+          "target": "practice-42b-main-g26-q7b1fab2d-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "инфинитив цели после действия",
+        "solution": {
+          "text": "I want to learn Spanish, so I listen to the radio every day to keep my Spanish strong.",
+          "translation": "Я хочу выучить испанский, поэтому каждый день слушаю радио, чтобы поддерживать свой испанский на хорошем уровне.",
+          "explanation": "Инфинитив цели to keep объясняет, зачем нужно слушать радио. Форма to kept неверна, потому что после to нужна начальная форма глагола; for keep также неверна, так как после for не ставится глагол в начальной форме для выражения цели."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ада допускает собственный темп перехода и семейные различия без раскрытия всех древних знаний.",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-42",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v37.15",
+        "kind": "word",
+        "title": "unpack",
+        "meaning": "распаковывать"
+      },
+      {
+        "key": "v37.16",
+        "kind": "word",
+        "title": "wrap",
+        "meaning": "заворачивать; упаковывать в обёртку"
+      },
+      {
+        "key": "v37.17",
+        "kind": "word",
+        "title": "lock",
+        "meaning": "запирать; замок"
+      },
+      {
+        "key": "v37.18",
+        "kind": "word",
+        "title": "unlock",
+        "meaning": "отпирать"
+      },
+      {
+        "key": "v37.19",
+        "kind": "word",
+        "title": "switch",
+        "meaning": "выключатель; переключать"
+      },
+      {
+        "key": "v37.20",
+        "kind": "word",
+        "title": "press",
+        "meaning": "нажимать"
+      },
+      {
+        "key": "v37.21",
+        "kind": "word",
+        "title": "fill",
+        "meaning": "наполнять"
+      },
+      {
+        "key": "v37.22",
+        "kind": "word",
+        "title": "empty",
+        "meaning": "пустой; опустошать"
+      },
+      {
+        "key": "v37.23",
+        "kind": "word",
+        "title": "clean up",
+        "meaning": "убирать; очищать"
+      },
+      {
+        "key": "v37.24",
+        "kind": "word",
+        "title": "throw away",
+        "meaning": "выбрасывать"
+      },
+      {
+        "key": "v37.25",
+        "kind": "word",
+        "title": "look for",
+        "meaning": "искать что-либо"
+      },
+      {
+        "key": "v37.26",
+        "kind": "word",
+        "title": "put something back",
+        "meaning": "вернуть вещь на прежнее место"
+      },
+      {
+        "key": "v37.27",
+        "kind": "word",
+        "title": "leave something behind",
+        "meaning": "забыть вещь при уходе"
+      },
+      {
+        "key": "v37.28",
+        "kind": "word",
+        "title": "be careful with...",
+        "meaning": "быть осторожным с..."
+      },
+      {
+        "key": "g26",
+        "kind": "grammar",
+        "title": "Инфинитив цели — to + глагол",
+        "meaning": "To + начальная форма может отвечать на вопрос «зачем?». Эта короткая конструкция объясняет цель действия: I came to listen — я пришёл, чтобы послушать.",
+        "example": "Here. Someone put a cover over them to keep the wood dry."
+      },
+      {
+        "key": "g26-q7b1fab2d",
+        "kind": "grammar",
+        "title": "Инфинитив цели — to + глагол",
+        "meaning": "To + начальная форма может отвечать на вопрос «зачем?». Эта короткая конструкция объясняет цель действия: I came to listen — я пришёл, чтобы послушать.",
+        "example": "Here. Someone put a cover over them to keep the wood dry."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e42f.a",
+    "carryFlags": [
+      "e10.ruth",
+      "e06.call",
+      "e14.drawer",
+      "e03.hold",
+      "kept",
+      "e05.punch",
+      "e07.report",
+      "e13.time",
+      "e09.seat",
+      "e11.cook",
+      "e15.stay",
+      "e02.lock",
+      "e04.times",
+      "e12.trace",
+      "e08.own",
+      "e16.a",
+      "e17.a",
+      "e18.a",
+      "e19.a",
+      "e20.a",
+      "e21.a",
+      "e22.a",
+      "e23.a",
+      "e24.a",
+      "e25.a",
+      "e26.a",
+      "e27.a",
+      "e28.a",
+      "e29.a",
+      "e30.a",
+      "e31d.a",
+      "e32d.a",
+      "e33d.a",
+      "e34d.a",
+      "e35d.a",
+      "e36d.a",
+      "e37d.a",
+      "e38d.a",
+      "e39d.a",
+      "e40d.a",
+      "e41d.a",
+      "e42d.a",
+      "e43d.a",
+      "e44d.a",
+      "e45d.a",
+      "e31f.a",
+      "e32f.a",
+      "e33f.a",
+      "e34f.a",
+      "e35f.a",
+      "e36f.a",
+      "e37f.a",
+      "e38f.a",
+      "e39f.a",
+      "e40f.a",
+      "e41f.a",
+      "e42f.a",
+      "e43f.a",
+      "e44f.a",
+      "e45f.a",
+      "e46.a",
+      "e47.a",
+      "e48.a",
+      "e49.a",
+      "e50.a",
+      "e51.a",
+      "e52.a",
+      "e53.a",
+      "e54.a",
+      "e55.a",
+      "e56.a",
+      "e57.a",
+      "e58.a",
+      "e59.a",
+      "e60.a",
+      "e61.a",
+      "e62.a",
+      "e63.a",
+      "e64.a",
+      "e65.a",
+      "e66.a",
+      "e67.a",
+      "e68.a",
+      "e69.a",
+      "e70.a",
+      "e71.a",
+      "e72.a",
+      "e73.a",
+      "e74.a",
+      "e75.a",
+      "e76.a",
+      "e77.a",
+      "e78.a",
+      "e79.a",
+      "e80.a",
+      "e81.a",
+      "e82.a",
+      "e83.a",
+      "e84.a",
+      "e85.a",
+      "e86.a",
+      "e87.a",
+      "e88.a",
+      "e89.a",
+      "e90.a",
+      "story.route-f",
+      "owen.alive",
+      "ending.h",
+      "ending.f"
+    ],
+    "initialFlags": {
+      "story.route-f": true
+    },
+    "exportFlags": [
+      "e42f.a",
+      "story.route-f"
+    ],
+    "reviewTemplates": [
+      {
+        "skill": "v37.15",
+        "prompt": "I can ____ the tools and wrap them in cloth. We can lock the box and switch on the little light.",
+        "answer": "unpack",
+        "wrong": [
+          "wrap",
+          "lock"
+        ],
+        "feedback": "Восстановите выражение «распаковывать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.16",
+        "prompt": "I can unpack the tools and ____ them in cloth. We can lock the box and switch on the little light.",
+        "answer": "wrap",
+        "wrong": [
+          "unpack",
+          "lock"
+        ],
+        "feedback": "Восстановите выражение «заворачивать; упаковывать в обёртку» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.17",
+        "prompt": "I can unpack the tools and wrap them in cloth. We can ____ the box and switch on the little light.",
+        "answer": "lock",
+        "wrong": [
+          "unpack",
+          "wrap"
+        ],
+        "feedback": "Восстановите выражение «запирать; замок» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.18",
+        "prompt": "I can ____ the box later. That lamp is broken; do not press it.",
+        "answer": "unlock",
+        "wrong": [
+          "unpack",
+          "wrap"
+        ],
+        "feedback": "Восстановите выражение «отпирать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.19",
+        "prompt": "I can unpack the tools and wrap them in cloth. We can lock the box and ____ on the little light.",
+        "answer": "switch",
+        "wrong": [
+          "unpack",
+          "wrap"
+        ],
+        "feedback": "Восстановите выражение «выключатель; переключать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.20",
+        "prompt": "I can unlock the box later. That lamp is broken; do not ____ it.",
+        "answer": "press",
+        "wrong": [
+          "unpack",
+          "wrap"
+        ],
+        "feedback": "Восстановите выражение «нажимать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.21",
+        "prompt": "A little differently. Ada could ____ a night with the ways we disagree.",
+        "answer": "fill",
+        "wrong": [
+          "unpack",
+          "wrap"
+        ],
+        "feedback": "Восстановите выражение «наполнять» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.22",
+        "prompt": "Two nights. ____ your pockets of loose tools before you cross.",
+        "answer": "Empty",
+        "wrong": [
+          "unpack",
+          "wrap"
+        ],
+        "feedback": "Восстановите выражение «пустой; опустошать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.23",
+        "prompt": "We can ____ after us. We will not leave anything behind. And nobody hurries somebody else’s feet.",
+        "answer": "clean up",
+        "wrong": [
+          "unpack",
+          "wrap"
+        ],
+        "feedback": "Восстановите выражение «убирать; очищать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.24",
+        "prompt": "Unwrap the cover. Do not ____. We use it again.",
+        "answer": "throw it away",
+        "wrong": [
+          "unpack",
+          "wrap"
+        ],
+        "feedback": "Восстановите выражение «выбрасывать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.25",
+        "prompt": "Four dry boards. I am ____ the old pair of marks.",
+        "answer": "looking for",
+        "wrong": [
+          "unpack",
+          "wrap"
+        ],
+        "feedback": "Восстановите выражение «искать что-либо» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.26",
+        "prompt": "I can ____ after I cross. Be careful with that little light.",
+        "answer": "put the tools back",
+        "wrong": [
+          "unpack",
+          "wrap"
+        ],
+        "feedback": "Восстановите выражение «вернуть вещь на прежнее место» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.27",
+        "prompt": "We can clean up after us. We will not ____. And nobody hurries somebody else’s feet.",
+        "answer": "leave anything behind",
+        "wrong": [
+          "unpack",
+          "wrap"
+        ],
+        "feedback": "Восстановите выражение «забыть вещь при уходе» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v37.28",
+        "prompt": "I can put the tools back after I cross. ____ that little light.",
+        "answer": "Be careful with",
+        "wrong": [
+          "unpack",
+          "wrap"
+        ],
+        "feedback": "Восстановите выражение «быть осторожным с...» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g26-q7b1fab2d",
+        "prompt": "They covered the marks ____ the wood dry.",
+        "answer": "to keep",
+        "wrong": [
+          "for keep",
+          "to kept"
+        ],
+        "feedback": "To keep выражает цель покрытия. После to нужна основная форма keep. For использовалось бы с другой моделью, например for protection.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "ambienceId": "r42-rain",
+    "contact": "ada",
+    "contactRole": "Семья Дейл",
+    "phoneContext": "Ада допускает собственный темп перехода и семейные различия без раскрытия всех древних знаний.",
+    "openings": [
+      "You can stop before you cross. The marks will still be here.",
+      "You can stop before you cross. The marks will still be here."
+    ],
+    "reply": "Do that. We are not counting how fast you walk.",
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Подход к нижней диспетчерской",
+      "time": "Суббота, день и вечер",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 42 сохранена"
+    },
+    "settingVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g26",
+        "title": "Инфинитив цели — to + глагол",
+        "overview": "To + начальная форма может отвечать на вопрос «зачем?». Эта короткая конструкция объясняет цель действия: I came to listen — я пришёл, чтобы послушать.",
+        "sections": [
+          {
+            "title": "Цель действия",
+            "paragraphs": [
+              "После основного действия добавь to + V1. В простых сценах подразумевается тот же исполнитель: I came to listen — пришёл я и слушать собираюсь тоже я.",
+              "Более полная форма in order to означает ту же цель и звучит формальнее. Для A2 достаточно уверенно строить короткую форму to read, to help, to check."
+            ],
+            "table": {
+              "headers": [
+                "Часть",
+                "Роль",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Основное действие",
+                  "Что сделал или что нужно",
+                  "I need the lamp"
+                ],
+                [
+                  "Цель",
+                  "Зачем",
+                  "to read the small word."
+                ],
+                [
+                  "Готовое предложение",
+                  "Действие + цель",
+                  "I need the lamp to read the small word."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Цель, причина и назначение",
+            "paragraphs": [
+              "To + V1 сообщает намерение. Because + подлежащее + глагол сообщает причину: I came because Mae called. Эти ответы могут быть связаны, но не взаимозаменяемы.",
+              "For + существительное описывает назначение: a lamp for the desk, a ticket for the bus. For + V-ing может описывать применение предмета: a tool for cutting wire. Для цели собственного действия выбирай I came to check, а не I came for check."
+            ],
+            "examples": [
+              {
+                "en": "I brought a lamp to read the report.",
+                "ru": "Я принёс лампу, чтобы прочитать отчёт."
+              },
+              {
+                "en": "I came because Mae asked me.",
+                "ru": "Я пришёл, потому что Мэй попросила меня."
+              },
+              {
+                "en": "We went outside to check the light.",
+                "ru": "Мы вышли на улицу, чтобы проверить свет."
+              }
+            ]
+          },
+          {
+            "title": "Отрицательная цель и другой исполнитель",
+            "paragraphs": [
+              "In order not to + V1 удобно выражает отрицательную цель: I spoke quietly in order not to wake him — я говорил тихо, чтобы не разбудить его. Не ставь don’t после to.",
+              "Если цель должна выполняться другим человеком, короткая конструкция может быть двусмысленна. На этом уровне лучше сказать прямо: I brought a lamp. You can read now. Сложные придаточные цели не обязательны для прохождения."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "I came for listen.",
+            "right": "I came to listen.",
+            "explanation": "Для цели действия нужен to + V1."
+          },
+          {
+            "wrong": "I need the lamp to reading.",
+            "right": "I need the lamp to read.",
+            "explanation": "После инфинитивного to начальная форма."
+          },
+          {
+            "wrong": "I came because to help.",
+            "right": "I came to help.",
+            "explanation": "Because вводит полное предложение о причине, а to — цель."
+          }
+        ],
+        "recap": [
+          "Отвечает ли фрагмент на «зачем»?",
+          "После to стоит V1?",
+          "Если это причина, используй because и полное предложение."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-040b-phone",
+      "version": "1.0.0",
+      "goal": "Ада допускает собственный темп перехода и семейные различия без раскрытия всех древних знаний.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "Thank you. I can check the four boards before I move.",
+              "translation": "Спасибо. Могу проверить четыре доски перед движением.",
+              "response": [
+                {
+                  "text": "Do that. We are not counting how fast you walk.",
+                  "translation": "Проверь. Не считаем, как быстро ты идёшь."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "You can stop before you cross. The marks will still be here.",
+        "translation": "Перед переходом можешь остановиться. Отметки останутся здесь."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Перед переходом можешь остановиться. Отметки останутся здесь.",
+        "Перед переходом можешь остановиться. Отметки останутся здесь."
+      ],
+      "replies": [
+        {
+          "text": "Thank you. I can check the four boards before I move.",
+          "translation": "Спасибо. Могу проверить четыре доски перед движением."
+        }
+      ],
+      "patterns": [
+        "Thank you. I can check the four boards before I move.",
+        "Four dry boards. I am looking for the old pair of marks.",
+        "Here. Someone put a cover over them to keep the wood dry.",
+        "Unwrap the cover. Do not throw it away. We use it again.",
+        "Children wore these marks down with their thumbs. Before the town had a name.",
+        "Each family counted the people coming back?",
+        "A little differently. Ada could fill a night with the ways we disagree.",
+        "Two nights. Empty your pockets of loose tools before you cross.",
+        "I can unpack the tools and wrap them in cloth. We can lock the box and switch on the little light.",
+        "I can unlock the box later. That lamp is broken; do not press it.",
+        "I can put the tools back after I cross. Be careful with that little light.",
+        "We can clean up after us. We will not leave anything behind. And nobody hurries somebody else’s feet."
+      ]
+    }
+  }
+}

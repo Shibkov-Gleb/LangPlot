@@ -1,0 +1,2111 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-014",
+    "version": "1.1.0",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "title": "Мелкое слово",
+    "description": "Последняя перекличка · урок 14"
+  },
+  "entrySceneId": "u15-arrival",
+  "resources": [
+    {
+      "id": "r15-rain",
+      "mediaType": "audio",
+      "path": "assets/last-row/rain.wav"
+    },
+    {
+      "id": "background-15",
+      "path": "assets/first-act/workshop.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ilya-15",
+      "path": "assets/last-row/ilya.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ruth-15",
+      "path": "assets/first-act/ruth.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-a6728686f546f9b9b228dcac",
+      "path": "assets/voices/en-a2-gemini/0e3520e9087ecfe0dd7a861f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-1159e320cdb557e1cb2aeef4",
+      "path": "assets/voices/en-a2-gemini/bbc09c6d203f4eca433f102c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-69f4692f84a013e2e42e323a",
+      "path": "assets/voices/en-a2-gemini/07a33f9231b40ffb3bb0d7bd.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v05.01",
+      "description": "conversation"
+    },
+    {
+      "id": "v05.02",
+      "description": "discussion"
+    },
+    {
+      "id": "v05.03",
+      "description": "opinion"
+    },
+    {
+      "id": "v05.04",
+      "description": "suggestion"
+    },
+    {
+      "id": "v05.05",
+      "description": "request"
+    },
+    {
+      "id": "v05.06",
+      "description": "explanation"
+    },
+    {
+      "id": "v05.07",
+      "description": "reason"
+    },
+    {
+      "id": "v05.08",
+      "description": "meaning"
+    },
+    {
+      "id": "v05.09",
+      "description": "message"
+    },
+    {
+      "id": "v05.10",
+      "description": "reply"
+    },
+    {
+      "id": "v05.11",
+      "description": "explain"
+    },
+    {
+      "id": "v05.12",
+      "description": "describe"
+    },
+    {
+      "id": "v05.13",
+      "description": "discuss"
+    },
+    {
+      "id": "g26",
+      "description": "Инфинитив цели — to + глагол"
+    },
+    {
+      "id": "g26-qbd03082c",
+      "description": "Инфинитив цели — to + глагол"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u15-arrival",
+      "text": "Настольная лампа нагревает кальку. В подписи проступает короткое I. На другом краю бланка написано transfer. По телефону Рут переводит дыхание прежде, чем повторить это слово.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-15",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u15-next",
+          "label": "Дальше",
+          "target": "u15-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы"
+    },
+    {
+      "id": "u15-decision",
+      "text": "Признание Ильи — выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-15",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u15-choose-a",
+          "label": "Stay with Ilya.",
+          "target": "u15-answer-0-1",
+          "setFlags": {
+            "e15.stay": true,
+            "known.e15.stay": true
+          },
+          "journalEntry": "I stayed long enough to hear him say yes.",
+          "translation": "Оставайся с Ильей."
+        },
+        {
+          "id": "u15-choose-b",
+          "label": "Make a dated note first.",
+          "target": "u15-answer-1-1",
+          "setFlags": {
+            "e15.stay": false,
+            "known.e15.stay": true
+          },
+          "journalEntry": "I wrote down what he did not see.",
+          "translation": "Сначала запиши дату."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы"
+    },
+    {
+      "id": "u15-answer-0-1",
+      "text": "Pull up the blue chair. It's the one that doesn't move.",
+      "phase": "ticket",
+      "layout": "line",
+      "resourceId": "background-15",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u15-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "caption": "Запись в журнале — I stayed long enough to hear him say yes.",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "portraitId": "portrait-ilya-15",
+      "voiceId": "voice-a6728686f546f9b9b228dcac"
+    },
+    {
+      "id": "u15-answer-1-1",
+      "text": "Write “I didn't see them.” I can wait.",
+      "phase": "ticket",
+      "layout": "line",
+      "resourceId": "background-15",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u15-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "caption": "Запись в журнале — I wrote down what he did not see.",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "portraitId": "portrait-ilya-15",
+      "voiceId": "voice-1159e320cdb557e1cb2aeef4"
+    },
+    {
+      "id": "u15-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I can see an I under the lamp. Whose sentence is this?",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u15-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u15-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ilya",
+      "text": "Mine. I used this paper to write what they told me. I can discuss my words.",
+      "resourceId": "background-15",
+      "marks": [
+        {
+          "text": "discuss",
+          "note": "v05.13"
+        },
+        {
+          "text": "to write what they told me",
+          "note": "g26"
+        }
+      ],
+      "introduces": [
+        "v05.13",
+        "v05.13",
+        "g26",
+        "g26-qbd03082c"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u15-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-15"
+    },
+    {
+      "id": "u15-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "And “transfer.” What is the meaning here? Another bus?",
+      "resourceId": "background-15",
+      "marks": [
+        {
+          "text": "meaning",
+          "note": "v05.08"
+        }
+      ],
+      "introduces": [
+        "v05.08",
+        "v05.08"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u15-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u15-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ruth",
+      "text": "That is what the report says.",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u15-line-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Телефон на громкой связи. После ответа Рут слышно дыхание.",
+      "portraitId": "portrait-ruth-15"
+    },
+    {
+      "id": "u15-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "I am asking for an explanation, not your opinion of the report. Was there another bus?",
+      "resourceId": "background-15",
+      "marks": [
+        {
+          "text": "opinion",
+          "note": "v05.03"
+        },
+        {
+          "text": "explanation",
+          "note": "v05.06"
+        }
+      ],
+      "introduces": [
+        "v05.03",
+        "v05.03",
+        "v05.06",
+        "v05.06"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u15-line-6",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u15-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ruth",
+      "text": "There was one bus in town that night.",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u15-line-7",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-15",
+      "voiceId": "voice-69f4692f84a013e2e42e323a"
+    },
+    {
+      "id": "u15-line-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Then we need a conversation about that word. Can you describe the transfer?",
+      "resourceId": "background-15",
+      "marks": [
+        {
+          "text": "conversation",
+          "note": "v05.01"
+        },
+        {
+          "text": "describe",
+          "note": "v05.12"
+        }
+      ],
+      "introduces": [
+        "v05.01",
+        "v05.01",
+        "v05.12",
+        "v05.12"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u15-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u15-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ruth",
+      "text": "Make a written request. This discussion will not help Mae.",
+      "resourceId": "background-15",
+      "marks": [
+        {
+          "text": "discussion",
+          "note": "v05.02"
+        },
+        {
+          "text": "request",
+          "note": "v05.05"
+        }
+      ],
+      "introduces": [
+        "v05.02",
+        "v05.02",
+        "v05.05",
+        "v05.05"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u15-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-15"
+    },
+    {
+      "id": "u15-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "My suggestion is simple. Explain which people changed vehicles.",
+      "resourceId": "background-15",
+      "marks": [
+        {
+          "text": "suggestion",
+          "note": "v05.04"
+        },
+        {
+          "text": "Explain",
+          "note": "v05.11"
+        }
+      ],
+      "introduces": [
+        "v05.04",
+        "v05.04",
+        "v05.11",
+        "v05.11"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u15-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u15-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ilya",
+      "text": "She will not reply to that. Give me the paper, please.",
+      "resourceId": "background-15",
+      "marks": [
+        {
+          "text": "reply",
+          "note": "v05.10"
+        }
+      ],
+      "introduces": [
+        "v05.10",
+        "v05.10"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u15-expanded-main-10",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-15"
+    },
+    {
+      "id": "u15-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Did you leave Mae a message about it? Is that why she came?",
+      "resourceId": "background-15",
+      "marks": [
+        {
+          "text": "message",
+          "note": "v05.09"
+        }
+      ],
+      "introduces": [
+        "v05.09",
+        "v05.09"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u15-expanded-main-11",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u15-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ilya",
+      "text": "No. And I cannot give you her reason. I can tell you mine.",
+      "resourceId": "background-15",
+      "marks": [
+        {
+          "text": "reason",
+          "note": "v05.07"
+        }
+      ],
+      "introduces": [
+        "v05.07",
+        "v05.07"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u15-expanded-main-12",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-15"
+    },
+    {
+      "id": "u15-expanded-main-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Did you see them get off?",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u15-expanded-main-13",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u15-expanded-main-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ilya",
+      "text": "No. I signed it. I did not see them get off. Sit down if you want the rest.",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-15-main-v05-01-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-15"
+    },
+    {
+      "id": "practice-15-main-v05-01-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Then we need a ____ about that word. Can you describe the transfer?",
+      "speakerId": "lev",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.01"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «разговор, беседа». Ищите подходящую форму.",
+      "support": {
+        "model": "Then we need a conversation about that word. Can you describe the transfer?",
+        "translation": "Тогда нужно поговорить об этом слове. Можете описать пересадку?",
+        "explanation": "Восстановите выражение «разговор, беседа» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v05.01",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «разговор, беседа» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "discussion",
+          "target": "practice-15-main-v05-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "opinion",
+          "target": "practice-15-main-v05-01-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "conversation",
+          "target": "practice-15-main-v05-01-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-15-main-v05-01-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I need a short ____ with you about the new word.",
+      "speakerId": "lev",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.01"
+      ],
+      "caption": "Учебная ситуация. Учитель хочет немного поговорить с учеником об одном слове.",
+      "exercise": {
+        "skill": "v05.01",
+        "correct": "pick-f1df4f6f3225",
+        "feedback": "«Conversation» — это разговор, беседа, поэтому «a short conversation with you about the new word» звучит естественно. «Opinion» — мнение: о нём нельзя «поговорить» в значении беседы, а «water» — вода, совсем другое значение.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v05.01"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f1df4f6f3225",
+          "label": "conversation",
+          "target": "practice-15-main-v05-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-93fd1cdef795",
+          "label": "opinion",
+          "target": "practice-15-main-v05-01-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-531570f783cb",
+          "label": "water",
+          "target": "practice-15-main-v05-01-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "существительное: небольшой разговор",
+        "solution": {
+          "text": "I need a short conversation with you about the new word.",
+          "translation": "Мне нужен короткий разговор с тобой о новом слове.",
+          "explanation": "«Conversation» — это разговор, беседа, поэтому «a short conversation with you about the new word» звучит естественно. «Opinion» — мнение: о нём нельзя «поговорить» в значении беседы, а «water» — вода, совсем другое значение."
+        }
+      }
+    },
+    {
+      "id": "practice-15-main-v05-02-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Make a written request. This ____ will not help Mae.",
+      "speakerId": "ruth",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.02"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «обсуждение». Ищите подходящую форму.",
+      "support": {
+        "model": "Make a written request. This discussion will not help Mae.",
+        "translation": "Подайте письменный запрос. Это обсуждение не поможет Мэй.",
+        "explanation": "Восстановите выражение «обсуждение» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v05.02",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «обсуждение» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "discussion",
+          "target": "practice-15-main-v05-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "conversation",
+          "target": "practice-15-main-v05-02-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "opinion",
+          "target": "practice-15-main-v05-02-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-15"
+    },
+    {
+      "id": "practice-15-main-v05-02-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We need a short ____ about this question before we choose.",
+      "speakerId": "ruth",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.02"
+      ],
+      "caption": "Учебная ситуация. Перед выбором команда хочет вместе разобрать один вопрос.",
+      "exercise": {
+        "skill": "v05.02",
+        "correct": "pick-3a2be4374516",
+        "feedback": "Discussion означает «обсуждение» и точно подходит: команда вместе разбирает вопрос. Opinion — это «мнение» одного человека, а conversation — просто «разговор», здесь же нужен именно совместный разбор перед выбором.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v05.02"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-9a3dc54192b1",
+          "label": "opinion",
+          "target": "practice-15-main-v05-02-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-3a2be4374516",
+          "label": "discussion",
+          "target": "practice-15-main-v05-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7441f5c119da",
+          "label": "conversation",
+          "target": "practice-15-main-v05-02-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-15",
+      "practice": {
+        "hint": "Речь о совместном разборе вопроса, а не о чьём-то личном мнении.",
+        "solution": {
+          "text": "We need a short discussion about this question before we choose.",
+          "translation": "Нам нужно короткое обсуждение этого вопроса, прежде чем мы выберем.",
+          "explanation": "Discussion означает «обсуждение» и точно подходит: команда вместе разбирает вопрос. Opinion — это «мнение» одного человека, а conversation — просто «разговор», здесь же нужен именно совместный разбор перед выбором."
+        }
+      }
+    },
+    {
+      "id": "practice-15-main-v05-03-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In my ____, the blue jacket is very nice.",
+      "speakerId": "lev",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.03"
+      ],
+      "caption": "Учебная ситуация. Друг спрашивает, какая куртка красивее, и вы говорите своё мнение.",
+      "exercise": {
+        "skill": "v05.03",
+        "correct": "pick-80b41f4803df",
+        "feedback": "Оборот «in my opinion» означает «по моему мнению» и точно подходит к ситуации выбора.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v05.03"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-80b41f4803df",
+          "label": "opinion",
+          "target": "practice-15-main-v05-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-7af6ba9b1b5f",
+          "label": "meaning",
+          "target": "practice-15-main-v05-03-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d82ac5d459a7",
+          "label": "reason",
+          "target": "practice-15-main-v05-03-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "существительное: личное мнение",
+        "solution": {
+          "text": "In my opinion, the blue jacket is very nice.",
+          "translation": "По моему мнению, синяя куртка очень красивая.",
+          "explanation": "Оборот «in my opinion» означает «по моему мнению» и точно подходит к ситуации выбора."
+        }
+      }
+    },
+    {
+      "id": "practice-15-main-v05-04-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Her ____ was to take the early train.",
+      "speakerId": "lev",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.04"
+      ],
+      "caption": "Учебная ситуация. Коллега предложила идею, как поехать на встречу.",
+      "exercise": {
+        "skill": "v05.04",
+        "correct": "pick-b690343700a5",
+        "feedback": "«Her suggestion was to...» вводит предложенную идею; по смыслу это именно совет-предложение.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v05.04"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-dab1490c1a41",
+          "label": "explanation",
+          "target": "practice-15-main-v05-04-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b690343700a5",
+          "label": "suggestion",
+          "target": "practice-15-main-v05-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-00eccd5bd504",
+          "label": "reply",
+          "target": "practice-15-main-v05-04-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "существительное: предложение, идея",
+        "solution": {
+          "text": "Her suggestion was to take the early train.",
+          "translation": "Её предложением было сесть на ранний поезд.",
+          "explanation": "«Her suggestion was to...» вводит предложенную идею; по смыслу это именно совет-предложение."
+        }
+      }
+    },
+    {
+      "id": "practice-15-main-v05-05-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I have a ____ for two more chairs.",
+      "speakerId": "ruth",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.05"
+      ],
+      "caption": "Учебная ситуация. Вам нужно ещё два стула, и вы официально просите об этом.",
+      "exercise": {
+        "skill": "v05.05",
+        "correct": "pick-9384a563d22d",
+        "feedback": "«A request for two more chairs» — просьба о чём-либо; остальные варианты не передают официальную просьбу.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v05.05"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5555628d83d3",
+          "label": "conversation",
+          "target": "practice-15-main-v05-05-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9384a563d22d",
+          "label": "request",
+          "target": "practice-15-main-v05-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2c5d6759e5d1",
+          "label": "opinion",
+          "target": "practice-15-main-v05-05-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ruth-15",
+      "practice": {
+        "hint": "существительное: просьба, запрос",
+        "solution": {
+          "text": "I have a request for two more chairs.",
+          "translation": "У меня есть просьба о ещё двух стульях.",
+          "explanation": "«A request for two more chairs» — просьба о чём-либо; остальные варианты не передают официальную просьбу."
+        }
+      }
+    },
+    {
+      "id": "practice-15-main-v05-06-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Thank you for your ____; now I understand the problem.",
+      "speakerId": "lev",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.06"
+      ],
+      "caption": "Учебная ситуация. Кто-то подробно рассказал вам, почему возникла проблема.",
+      "exercise": {
+        "skill": "v05.06",
+        "correct": "pick-9db7a80676ac",
+        "feedback": "После благодарности за то, что помогло понять проблему, логично «explanation» — объяснение.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v05.06"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-9db7a80676ac",
+          "label": "explanation",
+          "target": "practice-15-main-v05-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-11b222a10d1b",
+          "label": "discussion",
+          "target": "practice-15-main-v05-06-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-13cdff239b6e",
+          "label": "suggestion",
+          "target": "practice-15-main-v05-06-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "существительное: объяснение",
+        "solution": {
+          "text": "Thank you for your explanation; now I understand the problem.",
+          "translation": "Спасибо за ваше объяснение; теперь я понимаю проблему.",
+          "explanation": "После благодарности за то, что помогло понять проблему, логично «explanation» — объяснение."
+        }
+      }
+    },
+    {
+      "id": "practice-15-main-v05-07-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "What is the ____ for the delay?",
+      "speakerId": "ilya",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.07"
+      ],
+      "caption": "Учебная ситуация. Поезд задержался, и вы спрашиваете, почему так произошло.",
+      "exercise": {
+        "skill": "v05.07",
+        "correct": "pick-89a2549a2553",
+        "feedback": "«The reason for the delay» — устойчивое сочетание со значением «причина задержки».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v05.07"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-56af683b0754",
+          "label": "request",
+          "target": "practice-15-main-v05-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-32fc02e3dc8f",
+          "label": "meaning",
+          "target": "practice-15-main-v05-07-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-89a2549a2553",
+          "label": "reason",
+          "target": "practice-15-main-v05-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-15",
+      "practice": {
+        "hint": "существительное: причина",
+        "solution": {
+          "text": "What is the reason for the delay?",
+          "translation": "Какова причина задержки?",
+          "explanation": "«The reason for the delay» — устойчивое сочетание со значением «причина задержки»."
+        }
+      }
+    },
+    {
+      "id": "practice-15-main-v05-08-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I don't know the ____ of this word.",
+      "speakerId": "lev",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.08"
+      ],
+      "caption": "Учебная ситуация. Вы встретили незнакомое слово и не понимаете, что оно значит.",
+      "exercise": {
+        "skill": "v05.08",
+        "correct": "pick-1e0d487a633b",
+        "feedback": "«The meaning of this word» — значение слова; именно об этом говорят, когда слово непонятно.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v05.08"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-1e0d487a633b",
+          "label": "meaning",
+          "target": "practice-15-main-v05-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b9b4c4ed4f7b",
+          "label": "opinion",
+          "target": "practice-15-main-v05-08-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-85b8d00edb5f",
+          "label": "reply",
+          "target": "practice-15-main-v05-08-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "существительное: значение слова",
+        "solution": {
+          "text": "I don't know the meaning of this word.",
+          "translation": "Я не знаю значения этого слова.",
+          "explanation": "«The meaning of this word» — значение слова; именно об этом говорят, когда слово непонятно."
+        }
+      }
+    },
+    {
+      "id": "practice-15-main-v05-09-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Please leave a ____ for Anna at the front desk.",
+      "speakerId": "lev",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.09"
+      ],
+      "caption": "Учебная ситуация. Вы хотите, чтобы Анне передали информацию на ресепшене.",
+      "exercise": {
+        "skill": "v05.09",
+        "correct": "pick-4dd0eca422f3",
+        "feedback": "«Leave a message for someone» — оставить сообщение для кого-то; это точное значение.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v05.09"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ec3aab10d69f",
+          "label": "suggestion",
+          "target": "practice-15-main-v05-09-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4dd0eca422f3",
+          "label": "message",
+          "target": "practice-15-main-v05-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-bc5378adf447",
+          "label": "discussion",
+          "target": "practice-15-main-v05-09-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "существительное: сообщение, которое передают",
+        "solution": {
+          "text": "Please leave a message for Anna at the front desk.",
+          "translation": "Пожалуйста, оставьте сообщение для Анны на стойке регистрации.",
+          "explanation": "«Leave a message for someone» — оставить сообщение для кого-то; это точное значение."
+        }
+      }
+    },
+    {
+      "id": "practice-15-main-v05-10-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I asked Marta a question, but she did not ____.",
+      "speakerId": "ilya",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.10"
+      ],
+      "caption": "Учебная ситуация. Учебное сообщение о реакции собеседника на вопрос.",
+      "exercise": {
+        "skill": "v05.10",
+        "correct": "pick-c00f052b5c32",
+        "feedback": "После «did not» нужен глагол в начальной форме; «reply» значит «отвечать», и по смыслу Марта не дала ответа на вопрос.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v05.10"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-95a3c7065db1",
+          "label": "discussion",
+          "target": "practice-15-main-v05-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-48d3c02ee185",
+          "label": "conversation",
+          "target": "practice-15-main-v05-10-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c00f052b5c32",
+          "label": "reply",
+          "target": "practice-15-main-v05-11-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-15",
+      "practice": {
+        "hint": "Нужен глагол со значением «отвечать».",
+        "solution": {
+          "text": "I asked Marta a question, but she did not reply.",
+          "translation": "Я задал Марте вопрос, но она не ответила.",
+          "explanation": "После «did not» нужен глагол в начальной форме; «reply» значит «отвечать», и по смыслу Марта не дала ответа на вопрос."
+        }
+      }
+    },
+    {
+      "id": "practice-15-main-v05-11-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ the question to me again, please.",
+      "speakerId": "lev",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.11"
+      ],
+      "caption": "Учебная ситуация. Вы не поняли вопрос и просите рассказать его ещё раз.",
+      "exercise": {
+        "skill": "v05.11",
+        "correct": "pick-c9c4a3abb3bb",
+        "feedback": "В просьбе-повелении нужен глагол в начальной форме; «explain» значит «объяснять».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v05.11"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-461baa22e004",
+          "label": "Discuss",
+          "target": "practice-15-main-v05-11-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-c9c4a3abb3bb",
+          "label": "Explain",
+          "target": "practice-15-main-v05-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4d7affb24f40",
+          "label": "Describe",
+          "target": "practice-15-main-v05-11-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "глагол в повелительной форме: объяснять",
+        "solution": {
+          "text": "Explain the question to me again, please.",
+          "translation": "Объясни мне вопрос ещё раз, пожалуйста.",
+          "explanation": "В просьбе-повелении нужен глагол в начальной форме; «explain» значит «объяснять»."
+        }
+      }
+    },
+    {
+      "id": "practice-15-main-v05-12-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Can you ____ your new flat to me?",
+      "speakerId": "lev",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.12"
+      ],
+      "caption": "Учебная ситуация. Друг переехал, и вы просите рассказать, как выглядит его квартира.",
+      "exercise": {
+        "skill": "v05.12",
+        "correct": "pick-d434a37979f6",
+        "feedback": "После «Can you» нужен глагол в начальной форме; «describe» — описывать, рассказывать, как что-то выглядит.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v05.12"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-0bdeb130a049",
+          "label": "reply",
+          "target": "practice-15-main-v05-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-6481d4fe980b",
+          "label": "discuss",
+          "target": "practice-15-main-v05-12-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d434a37979f6",
+          "label": "describe",
+          "target": "practice-15-main-v05-13-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "глагол: описывать",
+        "solution": {
+          "text": "Can you describe your new flat to me?",
+          "translation": "Можешь описать мне свою новую квартиру?",
+          "explanation": "После «Can you» нужен глагол в начальной форме; «describe» — описывать, рассказывать, как что-то выглядит."
+        }
+      }
+    },
+    {
+      "id": "practice-15-main-v05-13-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Let's ____ the plan at lunch.",
+      "speakerId": "ilya",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v05.13"
+      ],
+      "caption": "Учебная ситуация. Вы предлагаете поговорить о плане во время обеда.",
+      "exercise": {
+        "skill": "v05.13",
+        "correct": "pick-f20afb1075b9",
+        "feedback": "После «Let's» нужен глагол в начальной форме; «discuss» значит «обсуждать».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v05.13"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-562e4241003a",
+          "label": "describe",
+          "target": "practice-15-main-v05-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-42ef34a9fe3a",
+          "label": "reply",
+          "target": "practice-15-main-v05-13-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f20afb1075b9",
+          "label": "discuss",
+          "target": "practice-15-main-g26-qbd03082c-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-15",
+      "practice": {
+        "hint": "глагол: обсуждать",
+        "solution": {
+          "text": "Let's discuss the plan at lunch.",
+          "translation": "Давай обсудим план за обедом.",
+          "explanation": "После «Let's» нужен глагол в начальной форме; «discuss» значит «обсуждать»."
+        }
+      }
+    },
+    {
+      "id": "practice-15-main-g26-qbd03082c-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I used this paper ____ what they told me.",
+      "speakerId": "lev",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "g26-qbd03082c"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "Mine. I used this paper to write what they told me. I can discuss my words.",
+        "translation": "Моё. На этой бумаге я записал то, что мне сказали. Свои слова могу обсудить.",
+        "explanation": "Инфинитив to + основная форма отвечает на вопрос «зачем?»: used this paper to write. После to нужна write, не wrote. For требует другой конструкции, например for writing."
+      },
+      "exercise": {
+        "skill": "g26-qbd03082c",
+        "correct": "option-0",
+        "feedback": "Инфинитив to + основная форма отвечает на вопрос «зачем?»: used this paper to write. После to нужна write, не wrote. For требует другой конструкции, например for writing.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-0",
+          "label": "to write",
+          "target": "practice-15-main-g26-qbd03082c-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "for write",
+          "target": "practice-15-main-g26-qbd03082c-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "to wrote",
+          "target": "practice-15-main-g26-qbd03082c-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-15-main-g26-qbd03082c-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "I went to the shop ____ a card for my mother.",
+      "speakerId": "lev",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "g26-qbd03082c"
+      ],
+      "caption": "Учебная ситуация. Вы в магазине выбираете открытку для мамы.",
+      "exercise": {
+        "skill": "g26-qbd03082c",
+        "correct": "pick-71a06ec0cd98",
+        "feedback": "Конструкция «to + глагол» выражает цель действия: пошёл в магазин, чтобы написать открытку для мамы.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g26-qbd03082c"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-3b678d883d95",
+          "label": "writing",
+          "target": "practice-15-main-g26-qbd03082c-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-aa75c5ed0db0",
+          "label": "write",
+          "target": "practice-15-main-g26-qbd03082c-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-71a06ec0cd98",
+          "label": "to write",
+          "target": "u15-decision",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "инфинитив цели: чтобы + глагол",
+        "solution": {
+          "text": "I went to the shop to write a card for my mother.",
+          "translation": "Я пошёл в магазин, чтобы написать открытку для мамы.",
+          "explanation": "Конструкция «to + глагол» выражает цель действия: пошёл в магазин, чтобы написать открытку для мамы."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Илья отвечает за собственную подпись; не объясняет исчезновение Мэй догадкой.",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-15",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v05.01",
+        "kind": "word",
+        "title": "conversation",
+        "meaning": "разговор, беседа"
+      },
+      {
+        "key": "v05.02",
+        "kind": "word",
+        "title": "discussion",
+        "meaning": "обсуждение"
+      },
+      {
+        "key": "v05.03",
+        "kind": "word",
+        "title": "opinion",
+        "meaning": "мнение"
+      },
+      {
+        "key": "v05.04",
+        "kind": "word",
+        "title": "suggestion",
+        "meaning": "предложение, идея"
+      },
+      {
+        "key": "v05.05",
+        "kind": "word",
+        "title": "request",
+        "meaning": "просьба; запрос"
+      },
+      {
+        "key": "v05.06",
+        "kind": "word",
+        "title": "explanation",
+        "meaning": "объяснение"
+      },
+      {
+        "key": "v05.07",
+        "kind": "word",
+        "title": "reason",
+        "meaning": "причина; довод"
+      },
+      {
+        "key": "v05.08",
+        "kind": "word",
+        "title": "meaning",
+        "meaning": "значение, смысл"
+      },
+      {
+        "key": "v05.09",
+        "kind": "word",
+        "title": "message",
+        "meaning": "сообщение; переданная информация"
+      },
+      {
+        "key": "v05.10",
+        "kind": "word",
+        "title": "reply",
+        "meaning": "отвечать; ответ"
+      },
+      {
+        "key": "v05.11",
+        "kind": "word",
+        "title": "explain",
+        "meaning": "объяснять"
+      },
+      {
+        "key": "v05.12",
+        "kind": "word",
+        "title": "describe",
+        "meaning": "описывать"
+      },
+      {
+        "key": "v05.13",
+        "kind": "word",
+        "title": "discuss",
+        "meaning": "обсуждать"
+      },
+      {
+        "key": "g26",
+        "kind": "grammar",
+        "title": "Инфинитив цели — to + глагол",
+        "meaning": "To + начальная форма может отвечать на вопрос «зачем?». Эта короткая конструкция объясняет цель действия: I came to listen — я пришёл, чтобы послушать.",
+        "example": "Mine. I used this paper to write what they told me. I can discuss my words."
+      },
+      {
+        "key": "g26-qbd03082c",
+        "kind": "grammar",
+        "title": "Инфинитив цели — to + глагол",
+        "meaning": "To + начальная форма может отвечать на вопрос «зачем?». Эта короткая конструкция объясняет цель действия: I came to listen — я пришёл, чтобы послушать.",
+        "example": "Mine. I used this paper to write what they told me. I can discuss my words."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e15.stay",
+    "carryFlags": [
+      "kept",
+      "e02.lock",
+      "e03.hold",
+      "e04.times",
+      "e05.punch",
+      "e06.call",
+      "e07.report",
+      "e08.own",
+      "e09.seat",
+      "e10.ruth",
+      "e11.cook",
+      "e12.trace",
+      "e13.time",
+      "e14.drawer"
+    ],
+    "ambienceId": "r15-rain",
+    "contact": "ilya",
+    "contactRole": "Мастерская",
+    "phoneContext": "Илья отвечает за собственную подпись; не объясняет исчезновение Мэй догадкой.",
+    "openings": [
+      "I wrote the I. I did not see those people leave the bus.",
+      "I wrote the I. I did not see those people leave the bus."
+    ],
+    "reply": "All right. Start with where I drove that night.",
+    "presentation": {
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 15 сохранена"
+    },
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e15.stay"
+    ],
+    "settingVariants": [],
+    "phoneVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g26",
+        "title": "Инфинитив цели — to + глагол",
+        "overview": "To + начальная форма может отвечать на вопрос «зачем?». Эта короткая конструкция объясняет цель действия: I came to listen — я пришёл, чтобы послушать.",
+        "sections": [
+          {
+            "title": "Цель действия",
+            "paragraphs": [
+              "После основного действия добавь to + V1. В простых сценах подразумевается тот же исполнитель: I came to listen — пришёл я и слушать собираюсь тоже я.",
+              "Более полная форма in order to означает ту же цель и звучит формальнее. Для A2 достаточно уверенно строить короткую форму to read, to help, to check."
+            ],
+            "table": {
+              "headers": [
+                "Часть",
+                "Роль",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "Основное действие",
+                  "Что сделал или что нужно",
+                  "I need the lamp"
+                ],
+                [
+                  "Цель",
+                  "Зачем",
+                  "to read the small word."
+                ],
+                [
+                  "Готовое предложение",
+                  "Действие + цель",
+                  "I need the lamp to read the small word."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Цель, причина и назначение",
+            "paragraphs": [
+              "To + V1 сообщает намерение. Because + подлежащее + глагол сообщает причину: I came because Mae called. Эти ответы могут быть связаны, но не взаимозаменяемы.",
+              "For + существительное описывает назначение: a lamp for the desk, a ticket for the bus. For + V-ing может описывать применение предмета: a tool for cutting wire. Для цели собственного действия выбирай I came to check, а не I came for check."
+            ],
+            "examples": [
+              {
+                "en": "I brought a lamp to read the report.",
+                "ru": "Я принёс лампу, чтобы прочитать отчёт."
+              },
+              {
+                "en": "I came because Mae asked me.",
+                "ru": "Я пришёл, потому что Мэй попросила меня."
+              },
+              {
+                "en": "We went outside to check the light.",
+                "ru": "Мы вышли на улицу, чтобы проверить свет."
+              }
+            ]
+          },
+          {
+            "title": "Отрицательная цель и другой исполнитель",
+            "paragraphs": [
+              "In order not to + V1 удобно выражает отрицательную цель: I spoke quietly in order not to wake him — я говорил тихо, чтобы не разбудить его. Не ставь don’t после to.",
+              "Если цель должна выполняться другим человеком, короткая конструкция может быть двусмысленна. На этом уровне лучше сказать прямо: I brought a lamp. You can read now. Сложные придаточные цели не обязательны для прохождения."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "I came for listen.",
+            "right": "I came to listen.",
+            "explanation": "Для цели действия нужен to + V1."
+          },
+          {
+            "wrong": "I need the lamp to reading.",
+            "right": "I need the lamp to read.",
+            "explanation": "После инфинитивного to начальная форма."
+          },
+          {
+            "wrong": "I came because to help.",
+            "right": "I came to help.",
+            "explanation": "Because вводит полное предложение о причине, а to — цель."
+          }
+        ],
+        "recap": [
+          "Отвечает ли фрагмент на «зачем»?",
+          "После to стоит V1?",
+          "Если это причина, используй because и полное предложение."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-014-phone",
+      "version": "1.0.0",
+      "goal": "Илья отвечает за собственную подпись; не объясняет исчезновение Мэй догадкой.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "Then tell me what you did see. I can write it separately.",
+              "translation": "Тогда расскажи, что видел. Могу записать это отдельно.",
+              "response": [
+                {
+                  "text": "All right. Start with where I drove that night.",
+                  "translation": "Хорошо. Начни с того, куда я ехал той ночью."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "I wrote the I. I did not see those people leave the bus.",
+        "translation": "I написал я. Я не видел, как те люди вышли из автобуса."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "I написал я. Я не видел, как те люди вышли из автобуса.",
+        "I написал я. Я не видел, как те люди вышли из автобуса."
+      ],
+      "replies": [
+        {
+          "text": "Then tell me what you did see. I can write it separately.",
+          "translation": "Тогда расскажи, что видел. Могу записать это отдельно."
+        }
+      ],
+      "patterns": [
+        "Then tell me what you did see. I can write it separately.",
+        "I can see an I under the lamp. Whose sentence is this?",
+        "Mine. I used this paper to write what they told me. I can discuss my words.",
+        "And “transfer.” What is the meaning here? Another bus?",
+        "That is what the report says.",
+        "I am asking for an explanation, not your opinion of the report. Was there another bus?",
+        "There was one bus in town that night.",
+        "Then we need a conversation about that word. Can you describe the transfer?",
+        "Make a written request. This discussion will not help Mae.",
+        "My suggestion is simple. Explain which people changed vehicles.",
+        "She will not reply to that. Give me the paper, please.",
+        "Did you leave Mae a message about it? Is that why she came?",
+        "No. And I cannot give you her reason. I can tell you mine.",
+        "Did you see them get off?",
+        "No. I signed it. I did not see them get off. Sit down if you want the rest."
+      ]
+    },
+    "reviewTemplates": [
+      {
+        "skill": "v05.01",
+        "prompt": "Then we need a ____ about that word. Can you describe the transfer?",
+        "answer": "conversation",
+        "wrong": [
+          "discussion",
+          "opinion"
+        ],
+        "feedback": "Восстановите выражение «разговор, беседа» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v05.02",
+        "prompt": "Make a written request. This ____ will not help Mae.",
+        "answer": "discussion",
+        "wrong": [
+          "conversation",
+          "opinion"
+        ],
+        "feedback": "Восстановите выражение «обсуждение» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v05.03",
+        "prompt": "I am asking for an explanation, not your ____ of the report. Was there another bus?",
+        "answer": "opinion",
+        "wrong": [
+          "conversation",
+          "discussion"
+        ],
+        "feedback": "Восстановите выражение «мнение» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v05.04",
+        "prompt": "My ____ is simple. Explain which people changed vehicles.",
+        "answer": "suggestion",
+        "wrong": [
+          "conversation",
+          "discussion"
+        ],
+        "feedback": "Восстановите выражение «предложение, идея» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v05.05",
+        "prompt": "Make a written ____. This discussion will not help Mae.",
+        "answer": "request",
+        "wrong": [
+          "conversation",
+          "discussion"
+        ],
+        "feedback": "Восстановите выражение «просьба; запрос» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v05.06",
+        "prompt": "I am asking for an ____, not your opinion of the report. Was there another bus?",
+        "answer": "explanation",
+        "wrong": [
+          "conversation",
+          "discussion"
+        ],
+        "feedback": "Восстановите выражение «объяснение» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v05.07",
+        "prompt": "No. And I cannot give you her ____. I can tell you mine.",
+        "answer": "reason",
+        "wrong": [
+          "conversation",
+          "discussion"
+        ],
+        "feedback": "Восстановите выражение «причина; довод» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v05.08",
+        "prompt": "And “transfer.” What is the ____ here? Another bus?",
+        "answer": "meaning",
+        "wrong": [
+          "conversation",
+          "discussion"
+        ],
+        "feedback": "Восстановите выражение «значение, смысл» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v05.09",
+        "prompt": "Did you leave Mae a ____ about it? Is that why she came?",
+        "answer": "message",
+        "wrong": [
+          "conversation",
+          "discussion"
+        ],
+        "feedback": "Восстановите выражение «сообщение; переданная информация» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v05.10",
+        "prompt": "She will not ____ to that. Give me the paper, please.",
+        "answer": "reply",
+        "wrong": [
+          "conversation",
+          "discussion"
+        ],
+        "feedback": "Восстановите выражение «отвечать; ответ» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v05.11",
+        "prompt": "My suggestion is simple. ____ which people changed vehicles.",
+        "answer": "Explain",
+        "wrong": [
+          "conversation",
+          "discussion"
+        ],
+        "feedback": "Восстановите выражение «объяснять» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v05.12",
+        "prompt": "Then we need a conversation about that word. Can you ____ the transfer?",
+        "answer": "describe",
+        "wrong": [
+          "conversation",
+          "discussion"
+        ],
+        "feedback": "Восстановите выражение «описывать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v05.13",
+        "prompt": "Mine. I used this paper to write what they told me. I can ____ my words.",
+        "answer": "discuss",
+        "wrong": [
+          "conversation",
+          "discussion"
+        ],
+        "feedback": "Восстановите выражение «обсуждать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g26-qbd03082c",
+        "prompt": "I used this paper ____ what they told me.",
+        "answer": "to write",
+        "wrong": [
+          "for write",
+          "to wrote"
+        ],
+        "feedback": "Инфинитив to + основная форма отвечает на вопрос «зачем?»: used this paper to write. После to нужна write, не wrote. For требует другой конструкции, например for writing.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ]
+  }
+}

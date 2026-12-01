@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": 4,
+  "manifest": {
+    "id": "langplot.en.a1.a1-150",
+    "version": "1.0.0",
+    "title": "Последний список покупок",
+    "language": "en",
+    "level": "A1",
+    "status": "draft",
+    "description": "Дальний рейс · Урок 150"
+  },
+  "entrySceneId": "arrival",
+  "characters": [
+    {
+      "id": "marta",
+      "name": "Марта",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья",
+      "knownFacts": []
+    }
+  ],
+  "resources": [
+    {
+      "id": "voice-2234a6c74cc2ecca14133812",
+      "path": "assets/voices/en-a1/2234a6c74cc2ecca14133812.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "post",
+      "path": "assets/season/lowerpost.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-86e3490cb9c748e463733c20",
+      "path": "assets/voices/en-a1/86e3490cb9c748e463733c20.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-5e1ef3551db0a89c7c14b4d2",
+      "path": "assets/voices/en-a1/5e1ef3551db0a89c7c14b4d2.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-06bb47de27dcc9ff7a94ebdd",
+      "path": "assets/voices/en-a1/06bb47de27dcc9ff7a94ebdd.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-41cf57bb818d56c58e671aa1",
+      "path": "assets/voices/en-a1/41cf57bb818d56c58e671aa1.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-8ac59aa44cf835427644c92f",
+      "path": "assets/voices/en-a1/8ac59aa44cf835427644c92f.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "a1.g29",
+      "description": "Сколько"
+    },
+    {
+      "id": "a1.v13.01",
+      "description": "shop"
+    },
+    {
+      "id": "a1.v13.02",
+      "description": "supermarket"
+    },
+    {
+      "id": "a1.v13.03",
+      "description": "market"
+    },
+    {
+      "id": "a1.v13.04",
+      "description": "bakery"
+    },
+    {
+      "id": "a1.v13.05",
+      "description": "customer"
+    },
+    {
+      "id": "a1.v11.12",
+      "description": "tomato"
+    },
+    {
+      "id": "a1.v11.13",
+      "description": "carrot"
+    },
+    {
+      "id": "a1.v11.14",
+      "description": "onion"
+    },
+    {
+      "id": "a1.v11.15",
+      "description": "salad"
+    },
+    {
+      "id": "a1.v11.16",
+      "description": "vegetables"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Марта готовится к отъезду постепенно: сегодня ей нужны всего несколько вещей. Она выбирает знакомые небольшие магазины, где можно поговорить с людьми, которых будет видеть реже. Илья идёт рядом и начинает понимать, что её переезд состоит не из одного прощания, а из многих обыкновенных дел.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-arrival",
+          "label": "Далее",
+          "target": "previous-known",
+          "setFlags": {}
+        }
+      ],
+      "caption": "На слух: В bag и back не добавляйте гласную после последнего звука. Произнесите медленно, затем в короткой фразе."
+    },
+    {
+      "id": "line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "There are many customers today.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-line-4",
+          "label": "Далее",
+          "target": "grammar",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-2234a6c74cc2ecca14133812"
+    },
+    {
+      "id": "line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "No. I like this market.",
+      "resourceId": "post",
+      "marks": [
+        {
+          "text": "market",
+          "note": "a1.v13.03"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-3",
+          "label": "Далее",
+          "target": "line-4",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-86e3490cb9c748e463733c20"
+    },
+    {
+      "id": "line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Not the supermarket?",
+      "resourceId": "post",
+      "marks": [
+        {
+          "text": "supermarket",
+          "note": "a1.v13.02"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-2",
+          "label": "Далее",
+          "target": "line-3",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "voiceId": "voice-5e1ef3551db0a89c7c14b4d2"
+    },
+    {
+      "id": "line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "The bakery first. Then the shop.",
+      "resourceId": "post",
+      "marks": [
+        {
+          "text": "shop",
+          "note": "a1.v13.01"
+        },
+        {
+          "text": "bakery",
+          "note": "a1.v13.04"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-line-1",
+          "label": "Далее",
+          "target": "line-2",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-06bb47de27dcc9ff7a94ebdd",
+      "caption": "В bag и back не добавляйте гласную после последнего звука. Произнесите медленно, затем в короткой фразе."
+    },
+    {
+      "id": "previous-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья уточняет ответ; в 150 выходит из кафе вместе с Мартой.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-0",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Илья благодарит сотрудницу; в 150 она прощается с ними у двери.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-previous-1",
+          "label": "Далее",
+          "target": "line-1",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-choice-0",
+          "label": "Продолжить",
+          "target": "previous-0",
+          "condition": {
+            "flag": "a1.decision.149",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-choice-1",
+          "label": "Продолжить",
+          "target": "previous-1",
+          "condition": {
+            "flag": "a1.decision.149",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "previous-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "previous-known-0",
+          "label": "Продолжить",
+          "target": "previous-choice",
+          "condition": {
+            "flag": "known.a1.decision.149",
+            "equals": true
+          },
+          "setFlags": {}
+        },
+        {
+          "id": "previous-known-1",
+          "label": "Продолжить",
+          "target": "line-1",
+          "condition": {
+            "flag": "known.a1.decision.149",
+            "equals": false
+          },
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "layout": "task",
+      "phase": "grammar",
+      "text": "We have a lot ____ time.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "to",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "at",
+          "target": "grammar",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "of",
+          "target": "words",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Модель «Сколько»",
+      "objectiveIds": [
+        "a1.g29"
+      ],
+      "exercise": {
+        "skill": "a1.g29",
+        "correct": "answer-2",
+        "feedback": "How many — о считаемых предметах; how much — о веществе или цене.",
+        "review": false,
+        "number": 1,
+        "total": 1
+      }
+    },
+    {
+      "id": "words",
+      "layout": "reading",
+      "phase": "reading",
+      "text": "shop\nsupermarket\nmarket\nbakery\ncustomer",
+      "resourceId": "post",
+      "marks": [
+        {
+          "text": "shop",
+          "note": "a1.v13.01"
+        },
+        {
+          "text": "supermarket",
+          "note": "a1.v13.02"
+        },
+        {
+          "text": "market",
+          "note": "a1.v13.03"
+        },
+        {
+          "text": "bakery",
+          "note": "a1.v13.04"
+        },
+        {
+          "text": "customer",
+          "note": "a1.v13.05"
+        }
+      ],
+      "choices": [
+        {
+          "id": "next-words",
+          "label": "Далее",
+          "target": "word-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Нажмите на слово, чтобы увидеть перевод."
+    },
+    {
+      "id": "word-1",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "market",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "bakery",
+          "target": "word-1",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "shop",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: магазин",
+      "objectiveIds": [
+        "a1.v13.01"
+      ],
+      "exercise": {
+        "skill": "a1.v13.01",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 1,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-2",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "customer",
+          "target": "word-2",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "supermarket",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "bakery",
+          "target": "word-2",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: супермаркет",
+      "objectiveIds": [
+        "a1.v13.02"
+      ],
+      "exercise": {
+        "skill": "a1.v13.02",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 2,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-3",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "market",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "customer",
+          "target": "word-3",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "shop assistant",
+          "target": "word-3",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: рынок",
+      "objectiveIds": [
+        "a1.v13.03"
+      ],
+      "exercise": {
+        "skill": "a1.v13.03",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 3,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-4",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "shop assistant",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "money",
+          "target": "word-4",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "bakery",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: пекарня; булочная",
+      "objectiveIds": [
+        "a1.v13.04"
+      ],
+      "exercise": {
+        "skill": "a1.v13.04",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 4,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-5",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "euro",
+          "target": "word-5",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "customer",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "money",
+          "target": "word-5",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: покупатель / покупательница",
+      "objectiveIds": [
+        "a1.v13.05"
+      ],
+      "exercise": {
+        "skill": "a1.v13.05",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": false,
+        "number": 5,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-6",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "tomato",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "onion",
+          "target": "word-6",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "salad",
+          "target": "word-6",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: помидор",
+      "objectiveIds": [
+        "a1.v11.12"
+      ],
+      "exercise": {
+        "skill": "a1.v11.12",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 6,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-7",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "salad",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "vegetables",
+          "target": "word-7",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "carrot",
+          "target": "word-8",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: морковь",
+      "objectiveIds": [
+        "a1.v11.13"
+      ],
+      "exercise": {
+        "skill": "a1.v11.13",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 7,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-8",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "fruit",
+          "target": "word-8",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "onion",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "vegetables",
+          "target": "word-8",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: лук; луковица",
+      "objectiveIds": [
+        "a1.v11.14"
+      ],
+      "exercise": {
+        "skill": "a1.v11.14",
+        "correct": "answer-1",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 8,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-9",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "salad",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "fruit",
+          "target": "word-9",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "apple",
+          "target": "word-9",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: салат",
+      "objectiveIds": [
+        "a1.v11.15"
+      ],
+      "exercise": {
+        "skill": "a1.v11.15",
+        "correct": "answer-0",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 9,
+        "total": 10
+      }
+    },
+    {
+      "id": "word-10",
+      "layout": "task",
+      "phase": "practice",
+      "text": "____",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "answer-0",
+          "label": "apple",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-1",
+          "label": "banana",
+          "target": "word-10",
+          "setFlags": {}
+        },
+        {
+          "id": "answer-2",
+          "label": "vegetables",
+          "target": "your-answer",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Восстановите по смыслу: овощи",
+      "objectiveIds": [
+        "a1.v11.16"
+      ],
+      "exercise": {
+        "skill": "a1.v11.16",
+        "correct": "answer-2",
+        "feedback": "Сопоставьте варианты с русским значением.",
+        "review": true,
+        "number": 10,
+        "total": 10
+      }
+    },
+    {
+      "id": "your-answer",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "Назовите два места покупки в выбранном порядке.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-your-answer",
+          "label": "Далее",
+          "target": "answer-sample",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сформулируйте свой ответ. На следующем экране — один из возможных образцов."
+    },
+    {
+      "id": "answer-sample",
+      "layout": "reading",
+      "phase": "practice",
+      "text": "First the bakery. Then the market.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-answer-sample",
+          "label": "Далее",
+          "target": "decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Сравните с образцом и произнесите свою фразу ещё раз."
+    },
+    {
+      "id": "response-0",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Yes. Come with me.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-41cf57bb818d56c58e671aa1"
+    },
+    {
+      "id": "response-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Thank you. It is next to us.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-response-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta",
+      "voiceId": "voice-8ac59aa44cf835427644c92f"
+    },
+    {
+      "id": "decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как поступит Илья?",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "choose-a",
+          "label": "The bakery first.",
+          "target": "response-0",
+          "setFlags": {
+            "a1.decision.150": true
+          },
+          "journalEntry": "Они начинают с пекарни; в 151 Илья несёт небольшую покупку Марты."
+        },
+        {
+          "id": "choose-b",
+          "label": "I can go to the shop.",
+          "target": "response-1",
+          "setFlags": {
+            "a1.decision.150": false
+          },
+          "journalEntry": "Илья берёт простое поручение; в 151 они встречаются у соседней двери."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "practice",
+      "text": "Повторение",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "next-gate",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Ответьте собеседнику.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Далее",
+          "target": "end",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "marta"
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "С покупками они встречают человека, которого Марта тоже хочет поблагодарить.",
+      "resourceId": "post",
+      "marks": [],
+      "choices": [],
+      "terminal": true
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "a1.g29",
+        "kind": "grammar",
+        "title": "Сколько",
+        "meaning": "How many — о считаемых предметах; how much — о веществе или цене. A lot of подходит обоим типам.",
+        "example": "We have a lot of time."
+      },
+      {
+        "key": "a1.v13.01",
+        "kind": "word",
+        "title": "shop",
+        "meaning": "магазин"
+      },
+      {
+        "key": "a1.v13.02",
+        "kind": "word",
+        "title": "supermarket",
+        "meaning": "супермаркет"
+      },
+      {
+        "key": "a1.v13.03",
+        "kind": "word",
+        "title": "market",
+        "meaning": "рынок"
+      },
+      {
+        "key": "a1.v13.04",
+        "kind": "word",
+        "title": "bakery",
+        "meaning": "пекарня; булочная"
+      },
+      {
+        "key": "a1.v13.05",
+        "kind": "word",
+        "title": "customer",
+        "meaning": "покупатель / покупательница"
+      },
+      {
+        "key": "a1.v11.12",
+        "kind": "word",
+        "title": "tomato",
+        "meaning": "помидор"
+      },
+      {
+        "key": "a1.v11.13",
+        "kind": "word",
+        "title": "carrot",
+        "meaning": "морковь"
+      },
+      {
+        "key": "a1.v11.14",
+        "kind": "word",
+        "title": "onion",
+        "meaning": "лук; луковица"
+      },
+      {
+        "key": "a1.v11.15",
+        "kind": "word",
+        "title": "salad",
+        "meaning": "салат"
+      },
+      {
+        "key": "a1.v11.16",
+        "kind": "word",
+        "title": "vegetables",
+        "meaning": "овощи"
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "a1.decision.150",
+    "carryFlags": [
+      "a1.decision.149"
+    ],
+    "contact": "marta",
+    "contactRole": "Короткий контакт",
+    "phoneContext": "Илья отвечает по известным фактам. Марта, лично. Готовится к переезду без спешки и любит местные небольшие магазины. Учебная цель: Назовите два места покупки в выбранном порядке.",
+    "reply": "Thank you.",
+    "openings": [
+      "Where is the bakery?",
+      "Do you go to this shop often?"
+    ],
+    "initialFlags": {},
+    "exportFlags": [],
+    "settingVariants": [],
+    "reviewTemplates": [],
+    "phoneVariants": [],
+    "presentation": {
+      "location": "Улица с небольшими магазинами",
+      "time": "Конец августа",
+      "duration": "10–15 минут",
+      "finishTitle": "Урок завершён"
+    }
+  }
+}

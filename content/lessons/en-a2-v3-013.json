@@ -1,0 +1,2105 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.en.a2.en-a2-v3-013",
+    "version": "1.1.0",
+    "language": "en",
+    "level": "A2",
+    "status": "draft",
+    "title": "Цепочка снаружи",
+    "description": "Последняя перекличка · урок 13"
+  },
+  "entrySceneId": "u14-arrival",
+  "resources": [
+    {
+      "id": "r14-rain",
+      "mediaType": "audio",
+      "path": "assets/last-row/rain.wav"
+    },
+    {
+      "id": "background-14",
+      "path": "assets/first-act/workshop.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "portrait-ilya-14",
+      "path": "assets/last-row/ilya.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-887b8cc0f9ff3d3d9a0dfe3c",
+      "path": "assets/voices/en-a2-gemini/28f791769ebb9f0dc8fa8cbe.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-2c02ee60b1423efb31682786",
+      "path": "assets/voices/en-a2-gemini/5e3adfd1fa9cc4ab3e38f27c.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "lev",
+      "name": "Лев Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "ilya",
+      "name": "Илья Сомов",
+      "knownFacts": []
+    },
+    {
+      "id": "mae",
+      "name": "Мэй Роу",
+      "knownFacts": []
+    },
+    {
+      "id": "owen",
+      "name": "Оуэн",
+      "knownFacts": []
+    },
+    {
+      "id": "nell",
+      "name": "Нэлл Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "jo",
+      "name": "Джо Парк",
+      "knownFacts": []
+    },
+    {
+      "id": "ada",
+      "name": "Ада Дейл",
+      "knownFacts": []
+    },
+    {
+      "id": "ruth",
+      "name": "Рут Белл",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "v06.14",
+      "description": "gate"
+    },
+    {
+      "id": "v06.15",
+      "description": "fence"
+    },
+    {
+      "id": "v06.16",
+      "description": "neighbourhood"
+    },
+    {
+      "id": "v06.17",
+      "description": "rent"
+    },
+    {
+      "id": "v06.18",
+      "description": "landlord / landlady"
+    },
+    {
+      "id": "v06.19",
+      "description": "bill"
+    },
+    {
+      "id": "v06.20",
+      "description": "heating"
+    },
+    {
+      "id": "v06.21",
+      "description": "electricity"
+    },
+    {
+      "id": "v06.22",
+      "description": "gas"
+    },
+    {
+      "id": "v06.23",
+      "description": "available"
+    },
+    {
+      "id": "v06.24",
+      "description": "move in / move out"
+    },
+    {
+      "id": "v06.25",
+      "description": "pay the rent"
+    },
+    {
+      "id": "v06.26",
+      "description": "share a flat"
+    },
+    {
+      "id": "g19",
+      "description": "Too и enough — слишком и достаточно"
+    },
+    {
+      "id": "g19-q24bd4053",
+      "description": "Too и enough — слишком и достаточно"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u14-arrival",
+      "text": "Илья примеряет картонку с ценой к входу в мастерскую. Цепочка натянута снаружи. Под ней тонкая полоска свежей синей краски от куртки Рут.",
+      "phase": "arrival",
+      "layout": "arrival",
+      "resourceId": "background-14",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u14-next",
+          "label": "Дальше",
+          "target": "u14-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы"
+    },
+    {
+      "id": "u14-decision",
+      "text": "Ящик дяди — выберите реплику Льва.",
+      "phase": "ticket",
+      "layout": "choice",
+      "resourceId": "background-14",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u14-choose-a",
+          "label": "Let him open the drawer.",
+          "target": "u14-answer-0-1",
+          "setFlags": {
+            "e14.drawer": true,
+            "known.e14.drawer": true
+          },
+          "journalEntry": "Ilya opened his own drawer.",
+          "translation": "Дай ему открыть ящик."
+        },
+        {
+          "id": "u14-choose-b",
+          "label": "Ask for the desk key.",
+          "target": "u14-answer-1-1",
+          "setFlags": {
+            "e14.drawer": false,
+            "known.e14.drawer": true
+          },
+          "journalEntry": "I borrowed the key for one night.",
+          "translation": "Спроси ключ от стола."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы"
+    },
+    {
+      "id": "u14-answer-0-1",
+      "text": "Stay there. I want you to see me do it.",
+      "phase": "ticket",
+      "layout": "line",
+      "resourceId": "background-14",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u14-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "caption": "Запись в журнале — Ilya opened his own drawer.",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "portraitId": "portrait-ilya-14",
+      "voiceId": "voice-887b8cc0f9ff3d3d9a0dfe3c"
+    },
+    {
+      "id": "u14-answer-1-1",
+      "text": "I'll give it to you for one night. Bring it back to me.",
+      "phase": "ticket",
+      "layout": "line",
+      "resourceId": "background-14",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u14-next",
+          "label": "Дальше",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "speakerId": "ilya",
+      "caption": "Запись в журнале — I borrowed the key for one night.",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "portraitId": "portrait-ilya-14",
+      "voiceId": "voice-2c02ee60b1423efb31682786"
+    },
+    {
+      "id": "u14-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "That gate was open yesterday. Who put the chain outside?",
+      "resourceId": "background-14",
+      "marks": [
+        {
+          "text": "gate",
+          "note": "v06.14"
+        }
+      ],
+      "introduces": [
+        "v06.14",
+        "v06.14"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u14-line-2",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u14-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ilya",
+      "text": "Ruth came. She wants the desk, not the workshop.",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u14-line-3",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-14"
+    },
+    {
+      "id": "u14-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "There is blue paint on the chain, by the fence. From her jacket?",
+      "resourceId": "background-14",
+      "marks": [
+        {
+          "text": "fence",
+          "note": "v06.15"
+        }
+      ],
+      "introduces": [
+        "v06.15",
+        "v06.15"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u14-line-4",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u14-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ilya",
+      "text": "Maybe. A color is not enough to tell us that.",
+      "resourceId": "background-14",
+      "marks": [
+        {
+          "text": "not enough",
+          "note": "g19"
+        }
+      ],
+      "introduces": [
+        "g19",
+        "g19-q24bd4053"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u14-line-5",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-14"
+    },
+    {
+      "id": "u14-line-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Are you still moving out of this neighborhood?",
+      "resourceId": "background-14",
+      "marks": [
+        {
+          "text": "neighborhood",
+          "note": "v06.16"
+        },
+        {
+          "text": "moving out",
+          "note": "v06.24"
+        }
+      ],
+      "introduces": [
+        "v06.16",
+        "v06.16",
+        "v06.24",
+        "v06.24"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u14-line-6",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u14-line-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ilya",
+      "text": "Out of the workshop. My room is available until the end of the month.",
+      "resourceId": "background-14",
+      "marks": [
+        {
+          "text": "available",
+          "note": "v06.23"
+        }
+      ],
+      "introduces": [
+        "v06.23",
+        "v06.23"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u14-expanded-main-6",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-14"
+    },
+    {
+      "id": "u14-expanded-main-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Do you rent it? Who is the landlord?",
+      "resourceId": "background-14",
+      "marks": [
+        {
+          "text": "rent",
+          "note": "v06.17"
+        },
+        {
+          "text": "landlord",
+          "note": "v06.18"
+        }
+      ],
+      "introduces": [
+        "v06.17",
+        "v06.17",
+        "v06.18",
+        "v06.18"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u14-expanded-main-7",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u14-expanded-main-7",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ilya",
+      "text": "The same owner. I pay the rent upstairs and a bill for heating downstairs.",
+      "resourceId": "background-14",
+      "marks": [
+        {
+          "text": "bill",
+          "note": "v06.19"
+        },
+        {
+          "text": "heating",
+          "note": "v06.20"
+        },
+        {
+          "text": "pay the rent",
+          "note": "v06.25"
+        }
+      ],
+      "introduces": [
+        "v06.19",
+        "v06.19",
+        "v06.20",
+        "v06.20",
+        "v06.25",
+        "v06.25"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u14-expanded-main-8",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-14"
+    },
+    {
+      "id": "u14-expanded-main-8",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "Gas or electricity? I can write down what we need to close.",
+      "resourceId": "background-14",
+      "marks": [
+        {
+          "text": "electricity",
+          "note": "v06.21"
+        },
+        {
+          "text": "Gas",
+          "note": "v06.22"
+        }
+      ],
+      "introduces": [
+        "v06.21",
+        "v06.21",
+        "v06.22",
+        "v06.22"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u14-expanded-main-9",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u14-expanded-main-9",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ilya",
+      "text": "Electricity upstairs. Gas for the workshop. Do not close either today.",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u14-expanded-main-10",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-14"
+    },
+    {
+      "id": "u14-expanded-main-10",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "You said we could share a flat after the sale. Move in somewhere smaller.",
+      "resourceId": "background-14",
+      "marks": [
+        {
+          "text": "share a flat",
+          "note": "v06.26"
+        }
+      ],
+      "introduces": [
+        "v06.26",
+        "v06.26"
+      ],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u14-expanded-main-11",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u14-expanded-main-11",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ilya",
+      "text": "That was the plan. Now I need to open this drawer first.",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u14-expanded-main-12",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-14"
+    },
+    {
+      "id": "u14-expanded-main-12",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "lev",
+      "text": "What is inside, besides paid bills? The old bus report?",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u14-expanded-main-13",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "u14-expanded-main-13",
+      "layout": "line",
+      "phase": "dialogue",
+      "speakerId": "ilya",
+      "text": "And the hand that signed it. I am not ready to throw that away.",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "practice-14-main-v06-14-supported",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-14"
+    },
+    {
+      "id": "practice-14-main-v06-14-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "That ____ was open yesterday. Who put the chain outside?",
+      "speakerId": "lev",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.14"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «ворота; калитка». Ищите подходящую форму.",
+      "support": {
+        "model": "That gate was open yesterday. Who put the chain outside?",
+        "translation": "Вчера те ворота были открыты. Кто повесил цепочку снаружи?",
+        "explanation": "Восстановите выражение «ворота; калитка» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v06.14",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «ворота; калитка» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "fence",
+          "target": "practice-14-main-v06-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "neighborhood",
+          "target": "practice-14-main-v06-14-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "gate",
+          "target": "practice-14-main-v06-14-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-14-main-v06-14-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ is broken, so cars cannot drive into the garden.",
+      "speakerId": "lev",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.14"
+      ],
+      "caption": "Учебная ситуация. В сад нельзя въехать на машине: то, что открывают для проезда, сломано.",
+      "exercise": {
+        "skill": "v06.14",
+        "correct": "pick-1dd4c5603da2",
+        "feedback": "«Gate» — это ворота, через которые въезжают машины; если они сломаны, проезда нет. «Fence» — забор целиком, а «door» — дверь дома; машина в сад через них не въезжает.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v06.14"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-89360554fdb0",
+          "label": "door",
+          "target": "practice-14-main-v06-14-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1dd4c5603da2",
+          "label": "gate",
+          "target": "practice-14-main-v06-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-ef3fc96d12e6",
+          "label": "fence",
+          "target": "practice-14-main-v06-14-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Проём в заборе для проезда машин.",
+        "solution": {
+          "text": "The gate is broken, so cars cannot drive into the garden.",
+          "translation": "Ворота сломаны, поэтому машины не могут въехать в сад.",
+          "explanation": "«Gate» — это ворота, через которые въезжают машины; если они сломаны, проезда нет. «Fence» — забор целиком, а «door» — дверь дома; машина в сад через них не въезжает."
+        }
+      }
+    },
+    {
+      "id": "practice-14-main-v06-15-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "There is blue paint on the chain, by the ____. From her jacket?",
+      "speakerId": "lev",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.15"
+      ],
+      "caption": "Продолжите реплику. В пропуске — «забор». Ищите подходящую форму.",
+      "support": {
+        "model": "There is blue paint on the chain, by the fence. From her jacket?",
+        "translation": "На цепочке возле забора синяя краска. С её куртки?",
+        "explanation": "Восстановите выражение «забор» в знакомой реплике."
+      },
+      "exercise": {
+        "skill": "v06.15",
+        "correct": "option-0",
+        "feedback": "Восстановите выражение «забор» в знакомой реплике.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-2",
+          "label": "neighborhood",
+          "target": "practice-14-main-v06-15-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "fence",
+          "target": "practice-14-main-v06-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "option-1",
+          "label": "gate",
+          "target": "practice-14-main-v06-15-supported",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-14-main-v06-15-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ around the garden is old and needs new paint.",
+      "speakerId": "lev",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.15"
+      ],
+      "caption": "Учебная ситуация. Хозяин дома говорит об ограждении вокруг сада.",
+      "exercise": {
+        "skill": "v06.15",
+        "correct": "pick-f023db764b2c",
+        "feedback": "«Fence» — это забор вокруг участка. «Gate» — только ворота, а «wall» — стена, поэтому по смыслу подходит именно забор.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v06.15"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7b242eaae274",
+          "label": "wall",
+          "target": "practice-14-main-v06-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e807143b633d",
+          "label": "gate",
+          "target": "practice-14-main-v06-15-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f023db764b2c",
+          "label": "fence",
+          "target": "practice-14-main-v06-16-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Ограждение по краю участка.",
+        "solution": {
+          "text": "The fence around the garden is old and needs new paint.",
+          "translation": "Забор вокруг сада старый и нуждается в новой краске.",
+          "explanation": "«Fence» — это забор вокруг участка. «Gate» — только ворота, а «wall» — стена, поэтому по смыслу подходит именно забор."
+        }
+      }
+    },
+    {
+      "id": "practice-14-main-v06-16-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Our ____ has a small park and a shop, and everyone knows everyone.",
+      "speakerId": "lev",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.16"
+      ],
+      "caption": "Учебная ситуация. Человек описывает место, где он живёт: там есть парк, магазин и все друг друга знают.",
+      "exercise": {
+        "skill": "v06.16",
+        "correct": "pick-dc43258e14a8",
+        "feedback": "«Neighborhood» — это район проживания, где есть парк, магазин и люди знают друг друга. «Gate» — ворота, а «fence» — забор; они не могут иметь парк и магазин.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v06.16"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-2ca94665df5b",
+          "label": "gate",
+          "target": "practice-14-main-v06-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-8e936ba07dde",
+          "label": "fence",
+          "target": "practice-14-main-v06-16-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-dc43258e14a8",
+          "label": "neighborhood",
+          "target": "practice-14-main-v06-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Район, где находится дом.",
+        "solution": {
+          "text": "Our neighborhood has a small park and a shop, and everyone knows everyone.",
+          "translation": "В нашем районе есть небольшой парк и магазин, и все знают друг друга.",
+          "explanation": "«Neighborhood» — это район проживания, где есть парк, магазин и люди знают друг друга. «Gate» — ворота, а «fence» — забор; они не могут иметь парк и магазин."
+        }
+      }
+    },
+    {
+      "id": "practice-14-main-v06-17-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We ____ a small flat near the station, and it is not expensive.",
+      "speakerId": "lev",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.17"
+      ],
+      "caption": "Учебная ситуация. Пара рассказывает, как они получили жильё рядом со станцией.",
+      "exercise": {
+        "skill": "v06.17",
+        "correct": "pick-a9445bbc8989",
+        "feedback": "«Rent» означает снимать жильё за плату. «Pay» — просто платить, а «share» — делить жильё с кем-то; здесь речь именно об аренде квартиры.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v06.17"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-eed4c2ad13fe",
+          "label": "pay",
+          "target": "practice-14-main-v06-17-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-a9445bbc8989",
+          "label": "rent",
+          "target": "practice-14-main-v06-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-bccd4f331d76",
+          "label": "share",
+          "target": "practice-14-main-v06-17-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Брать жильё за регулярную плату.",
+        "solution": {
+          "text": "We rent a small flat near the station, and it is not expensive.",
+          "translation": "Мы снимаем небольшую квартиру рядом со станцией, и она недорогая.",
+          "explanation": "«Rent» означает снимать жильё за плату. «Pay» — просто платить, а «share» — делить жильё с кем-то; здесь речь именно об аренде квартиры."
+        }
+      }
+    },
+    {
+      "id": "practice-14-main-v06-18-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ lives in the flat above us and comes for the rent every Friday.",
+      "speakerId": "lev",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.18"
+      ],
+      "caption": "Учебная ситуация. Жильцы дома обсуждают человека, которому каждую пятницу платят за квартиру.",
+      "exercise": {
+        "skill": "v06.18",
+        "correct": "pick-9ee6b18d221a",
+        "feedback": "«Landlord» — арендодатель, который сдаёт жильё и получает плату за него. «Neighbor» — сосед, «manager» — управляющий; по смыслу с оплатой за квартиру подходит именно арендодатель.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v06.18"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7b3930d461c1",
+          "label": "manager",
+          "target": "practice-14-main-v06-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-1bf456a833b2",
+          "label": "neighbor",
+          "target": "practice-14-main-v06-18-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-9ee6b18d221a",
+          "label": "landlord",
+          "target": "practice-14-main-v06-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Тот, кто сдаёт жильё и получает плату.",
+        "solution": {
+          "text": "The landlord lives in the flat above us and comes for the rent every Friday.",
+          "translation": "Арендодатель живёт в квартире над нами и приходит за платой каждую пятницу.",
+          "explanation": "«Landlord» — арендодатель, который сдаёт жильё и получает плату за него. «Neighbor» — сосед, «manager» — управляющий; по смыслу с оплатой за квартиру подходит именно арендодатель."
+        }
+      }
+    },
+    {
+      "id": "practice-14-main-v06-19-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ for the water came this morning, and we must pay it this week.",
+      "speakerId": "ilya",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.19"
+      ],
+      "caption": "Учебная ситуация. В дом пришёл документ с суммой к оплате за воду.",
+      "exercise": {
+        "skill": "v06.19",
+        "correct": "pick-5619ec169a1a",
+        "feedback": "«Bill» — счёт к оплате за услугу. «Receipt» — квитанция об уже произведённой оплате, а «price» — цена товара; здесь нужен именно счёт за воду.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v06.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-8cf37c5af8a4",
+          "label": "receipt",
+          "target": "practice-14-main-v06-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5619ec169a1a",
+          "label": "bill",
+          "target": "practice-14-main-v06-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2dd607e88e9e",
+          "label": "price",
+          "target": "practice-14-main-v06-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-14",
+      "practice": {
+        "hint": "Сумма, которую нужно оплатить за услугу.",
+        "solution": {
+          "text": "The bill for the water came this morning, and we must pay it this week.",
+          "translation": "Счёт за воду пришёл сегодня утром, и мы должны оплатить его на этой неделе.",
+          "explanation": "«Bill» — счёт к оплате за услугу. «Receipt» — квитанция об уже произведённой оплате, а «price» — цена товара; здесь нужен именно счёт за воду."
+        }
+      }
+    },
+    {
+      "id": "practice-14-main-v06-20-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "In winter the ____ in our flat works well, so the rooms are warm.",
+      "speakerId": "ilya",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.20"
+      ],
+      "caption": "Учебная ситуация. Зимой в квартире тепло, и человек объясняет почему.",
+      "exercise": {
+        "skill": "v06.20",
+        "correct": "pick-25f1ce0d106e",
+        "feedback": "«Heating» — отопление, которое делает комнаты тёплыми. «Electricity» — электричество, а «weather» — погода; причиной тепла в квартире является отопление.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v06.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-25f1ce0d106e",
+          "label": "heating",
+          "target": "practice-14-main-v06-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-2650848f6fad",
+          "label": "weather",
+          "target": "practice-14-main-v06-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-d121b84218b4",
+          "label": "electricity",
+          "target": "practice-14-main-v06-20-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-14",
+      "practice": {
+        "hint": "Система, которая делает помещение тёплым.",
+        "solution": {
+          "text": "In winter the heating in our flat works well, so the rooms are warm.",
+          "translation": "Зимой отопление в нашей квартире работает хорошо, поэтому комнаты тёплые.",
+          "explanation": "«Heating» — отопление, которое делает комнаты тёплыми. «Electricity» — электричество, а «weather» — погода; причиной тепла в квартире является отопление."
+        }
+      }
+    },
+    {
+      "id": "practice-14-main-v06-21-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We use ____ for the lights and the television, and the bill is not high.",
+      "speakerId": "lev",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.21"
+      ],
+      "caption": "Учебная ситуация. Человек говорит, что нужно для света и телевизора.",
+      "exercise": {
+        "skill": "v06.21",
+        "correct": "pick-5cb7560c77e7",
+        "feedback": "«Electricity» — электричество, от которого работают лампы и телевизор. «Gas» — газ, а «heating» — отопление; для света и телевизора нужна именно электроэнергия.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v06.21"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-7ea41f47c01b",
+          "label": "gas",
+          "target": "practice-14-main-v06-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-4646fc2da63d",
+          "label": "heating",
+          "target": "practice-14-main-v06-21-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5cb7560c77e7",
+          "label": "electricity",
+          "target": "practice-14-main-v06-22-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Энергия, которая идёт по проводам.",
+        "solution": {
+          "text": "We use electricity for the lights and the television, and the bill is not high.",
+          "translation": "Мы используем электричество для света и телевизора, и счёт небольшой.",
+          "explanation": "«Electricity» — электричество, от которого работают лампы и телевизор. «Gas» — газ, а «heating» — отопление; для света и телевизора нужна именно электроэнергия."
+        }
+      }
+    },
+    {
+      "id": "practice-14-main-v06-22-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The ____ is cheap here, so we cook on the stove every day.",
+      "speakerId": "lev",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.22"
+      ],
+      "caption": "Учебная ситуация. Человек рассказывает, почему дома часто готовят на плите.",
+      "exercise": {
+        "skill": "v06.22",
+        "correct": "pick-14175652e936",
+        "feedback": "«Gas» — газ, на котором работает плита. «Electricity» — электричество, «heating» — отопление; с готовкой на плите и низкой ценой по смыслу сочетается газ.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v06.22"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-873d7338766a",
+          "label": "heating",
+          "target": "practice-14-main-v06-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-638f9a8e3a48",
+          "label": "electricity",
+          "target": "practice-14-main-v06-22-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-14175652e936",
+          "label": "gas",
+          "target": "practice-14-main-v06-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Топливо, на котором работает плита на кухне.",
+        "solution": {
+          "text": "The gas is cheap here, so we cook on the stove every day.",
+          "translation": "Газ здесь дешёвый, поэтому мы каждый день готовим на плите.",
+          "explanation": "«Gas» — газ, на котором работает плита. «Electricity» — электричество, «heating» — отопление; с готовкой на плите и низкой ценой по смыслу сочетается газ."
+        }
+      }
+    },
+    {
+      "id": "practice-14-main-v06-23-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The hotel has a free room for you tonight, so it is ____.",
+      "speakerId": "ilya",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.23"
+      ],
+      "caption": "Учебная ситуация. В отеле уточняют, есть ли для гостя свободный номер на сегодня.",
+      "exercise": {
+        "skill": "v06.23",
+        "correct": "pick-f1785db239d6",
+        "feedback": "«Available» значит доступный, свободный для использования: номер можно занять. «Broken» — сломанный, «closed» — закрытый; они не подходят к свободному номеру в отеле.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v06.23"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-f1785db239d6",
+          "label": "available",
+          "target": "practice-14-main-v06-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-b09212898a62",
+          "label": "closed",
+          "target": "practice-14-main-v06-23-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-496950cd7f6d",
+          "label": "broken",
+          "target": "practice-14-main-v06-23-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-14",
+      "practice": {
+        "hint": "О номере, который можно занять.",
+        "solution": {
+          "text": "The hotel has a free room for you tonight, so it is available.",
+          "translation": "В отеле есть для тебя свободная комната на сегодня, так что она доступна.",
+          "explanation": "«Available» значит доступный, свободный для использования: номер можно занять. «Broken» — сломанный, «closed» — закрытый; они не подходят к свободному номеру в отеле."
+        }
+      }
+    },
+    {
+      "id": "practice-14-main-v06-24-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "We are ____ next Friday, so the flat will be empty after that.",
+      "speakerId": "lev",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.24"
+      ],
+      "caption": "Учебная ситуация. Жильцы сообщают, что покидают квартиру в следующую пятницу.",
+      "exercise": {
+        "skill": "v06.24",
+        "correct": "pick-283f104fb342",
+        "feedback": "«Moving out» — съезжать из жилья. «Moving» без out не передаёт уход, а «arriving» — приезжать; после отъезда квартира останется пустой.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v06.24"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-283f104fb342",
+          "label": "moving out",
+          "target": "practice-14-main-v06-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-dda0a41e4507",
+          "label": "moving",
+          "target": "practice-14-main-v06-24-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e6bf230c3b03",
+          "label": "arriving",
+          "target": "practice-14-main-v06-24-recall",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Покидать жильё.",
+        "solution": {
+          "text": "We are moving out next Friday, so the flat will be empty after that.",
+          "translation": "Мы съезжаем в следующую пятницу, так что после этого квартира будет пустой.",
+          "explanation": "«Moving out» — съезжать из жилья. «Moving» без out не передаёт уход, а «arriving» — приезжать; после отъезда квартира останется пустой."
+        }
+      }
+    },
+    {
+      "id": "practice-14-main-v06-25-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "Every month we ____ on the first day, and the landlord lives upstairs.",
+      "speakerId": "ilya",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.25"
+      ],
+      "caption": "Учебная ситуация. Жильцы объясняют, что делают первого числа каждого месяца.",
+      "exercise": {
+        "skill": "v06.25",
+        "correct": "pick-d96482113f7b",
+        "feedback": "«Pay the rent» — платить за аренду жилья. «Pay the bill» — оплачивать счёт за услуги, а «share a flat» — делить квартиру с кем-то; здесь речь о регулярной плате за жильё.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v06.25"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-d96482113f7b",
+          "label": "pay the rent",
+          "target": "practice-14-main-v06-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5b2bbdee7808",
+          "label": "share a flat",
+          "target": "practice-14-main-v06-25-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-e27cc44df290",
+          "label": "pay the bill",
+          "target": "practice-14-main-v06-25-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ilya-14",
+      "practice": {
+        "hint": "Вносить плату за жильё.",
+        "solution": {
+          "text": "Every month we pay the rent on the first day, and the landlord lives upstairs.",
+          "translation": "Каждый месяц мы платим за аренду первого числа, а арендодатель живёт наверху.",
+          "explanation": "«Pay the rent» — платить за аренду жилья. «Pay the bill» — оплачивать счёт за услуги, а «share a flat» — делить квартиру с кем-то; здесь речь о регулярной плате за жильё."
+        }
+      }
+    },
+    {
+      "id": "practice-14-main-v06-26-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "My sister and I ____ near the university, so the cost is lower for both of us.",
+      "speakerId": "lev",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "v06.26"
+      ],
+      "caption": "Учебная ситуация. Две сестры живут в одной квартире, и поэтому расходы меньше.",
+      "exercise": {
+        "skill": "v06.26",
+        "correct": "pick-09ebac183439",
+        "feedback": "«Share a flat» — жить в одной квартире совместно, деля расходы. «Pay the rent» — просто платить за аренду, а «move out» — съезжать; именно совместное проживание снижает расходы.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "v06.26"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-5a76f16ab32d",
+          "label": "move out",
+          "target": "practice-14-main-v06-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-37130b947b97",
+          "label": "pay the rent",
+          "target": "practice-14-main-v06-26-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-09ebac183439",
+          "label": "share a flat",
+          "target": "practice-14-main-g19-q24bd4053-supported",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Жить в одной квартире с кем-то и делить расходы.",
+        "solution": {
+          "text": "My sister and I share a flat near the university, so the cost is lower for both of us.",
+          "translation": "Мы с сестрой снимаем квартиру вместе рядом с университетом, поэтому расходы ниже для нас обеих.",
+          "explanation": "«Share a flat» — жить в одной квартире совместно, деля расходы. «Pay the rent» — просто платить за аренду, а «move out» — съезжать; именно совместное проживание снижает расходы."
+        }
+      }
+    },
+    {
+      "id": "practice-14-main-g19-q24bd4053-supported",
+      "layout": "task",
+      "phase": "practice",
+      "text": "A color is not ____ to tell us who touched the chain.",
+      "speakerId": "lev",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "g19-q24bd4053"
+      ],
+      "caption": "Попробуйте с опорой на прозвучавшую реплику.",
+      "support": {
+        "model": "Maybe. A color is not enough to tell us that.",
+        "translation": "Может быть. Одного цвета недостаточно, чтобы это знать.",
+        "explanation": "Enough после not означает «недостаточно». С прилагательным порядок adjective + enough: clear enough. Too перед прилагательным означает избыток: too dark. Здесь после пропуска нет прилагательного."
+      },
+      "exercise": {
+        "skill": "g19-q24bd4053",
+        "correct": "option-0",
+        "feedback": "Enough после not означает «недостаточно». С прилагательным порядок adjective + enough: clear enough. Too перед прилагательным означает избыток: too dark. Здесь после пропуска нет прилагательного.",
+        "review": false,
+        "mode": "supported",
+        "requires": []
+      },
+      "choices": [
+        {
+          "id": "option-1",
+          "label": "too",
+          "target": "practice-14-main-g19-q24bd4053-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-2",
+          "label": "very",
+          "target": "practice-14-main-g19-q24bd4053-supported",
+          "setFlags": {}
+        },
+        {
+          "id": "option-0",
+          "label": "enough",
+          "target": "practice-14-main-g19-q24bd4053-recall",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "practice-14-main-g19-q24bd4053-recall",
+      "layout": "task",
+      "phase": "practice",
+      "text": "The tea is not hot ____, so I would like another cup.",
+      "speakerId": "lev",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "objectiveIds": [
+        "g19-q24bd4053"
+      ],
+      "caption": "Учебная ситуация. Чай в чашке остыл, и человек просит ещё одну чашку.",
+      "exercise": {
+        "skill": "g19-q24bd4053",
+        "correct": "pick-111818ec726f",
+        "feedback": "«Enough» после прилагательного показывает достаточность: not hot enough — недостаточно горячий. «Too» означало бы «слишком», а «much» здесь не образует нужной конструкции.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "g19-q24bd4053"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-ee763d5e0ce5",
+          "label": "much",
+          "target": "practice-14-main-g19-q24bd4053-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-5d770d02d525",
+          "label": "too",
+          "target": "practice-14-main-g19-q24bd4053-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-111818ec726f",
+          "label": "enough",
+          "target": "u14-decision",
+          "setFlags": {}
+        }
+      ],
+      "practice": {
+        "hint": "Достаточно; слово ставится после признака.",
+        "solution": {
+          "text": "The tea is not hot enough, so I would like another cup.",
+          "translation": "Чай недостаточно горячий, поэтому я хотел бы ещё одну чашку.",
+          "explanation": "«Enough» после прилагательного показывает достаточность: not hot enough — недостаточно горячий. «Too» означало бы «слишком», а «much» здесь не образует нужной конструкции."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Илья знает о визите Рут и собственном столе. Он не знает, куда исчезла Мэй.",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "background-14",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "v06.14",
+        "kind": "word",
+        "title": "gate",
+        "meaning": "ворота; калитка"
+      },
+      {
+        "key": "v06.15",
+        "kind": "word",
+        "title": "fence",
+        "meaning": "забор"
+      },
+      {
+        "key": "v06.16",
+        "kind": "word",
+        "title": "neighbourhood",
+        "meaning": "район; ближайшие окрестности"
+      },
+      {
+        "key": "v06.17",
+        "kind": "word",
+        "title": "rent",
+        "meaning": "арендная плата; арендовать"
+      },
+      {
+        "key": "v06.18",
+        "kind": "word",
+        "title": "landlord / landlady",
+        "meaning": "арендодатель"
+      },
+      {
+        "key": "v06.19",
+        "kind": "word",
+        "title": "bill",
+        "meaning": "счёт к оплате за услуги"
+      },
+      {
+        "key": "v06.20",
+        "kind": "word",
+        "title": "heating",
+        "meaning": "отопление"
+      },
+      {
+        "key": "v06.21",
+        "kind": "word",
+        "title": "electricity",
+        "meaning": "электричество"
+      },
+      {
+        "key": "v06.22",
+        "kind": "word",
+        "title": "gas",
+        "meaning": "газ"
+      },
+      {
+        "key": "v06.23",
+        "kind": "word",
+        "title": "available",
+        "meaning": "доступный; имеющийся в наличии"
+      },
+      {
+        "key": "v06.24",
+        "kind": "word",
+        "title": "move in / move out",
+        "meaning": "въехать / съехать"
+      },
+      {
+        "key": "v06.25",
+        "kind": "word",
+        "title": "pay the rent",
+        "meaning": "платить за аренду"
+      },
+      {
+        "key": "v06.26",
+        "kind": "word",
+        "title": "share a flat",
+        "meaning": "снимать или занимать квартиру совместно"
+      },
+      {
+        "key": "g19",
+        "kind": "grammar",
+        "title": "Too и enough — слишком и достаточно",
+        "meaning": "Too показывает избыток, который часто мешает действию. Enough показывает достаточность. Положение enough зависит от того, относится оно к признаку или к существительному.",
+        "example": "Maybe. A color is not enough to tell us that."
+      },
+      {
+        "key": "g19-q24bd4053",
+        "kind": "grammar",
+        "title": "Too и enough — слишком и достаточно",
+        "meaning": "Too показывает избыток, который часто мешает действию. Enough показывает достаточность. Положение enough зависит от того, относится оно к признаку или к существительному.",
+        "example": "Maybe. A color is not enough to tell us that."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "e14.drawer",
+    "carryFlags": [
+      "kept",
+      "e02.lock",
+      "e03.hold",
+      "e04.times",
+      "e05.punch",
+      "e06.call",
+      "e07.report",
+      "e08.own",
+      "e09.seat",
+      "e10.ruth",
+      "e11.cook",
+      "e12.trace",
+      "e13.time"
+    ],
+    "ambienceId": "r14-rain",
+    "contact": "ilya",
+    "contactRole": "Мастерская",
+    "phoneContext": "Илья знает о визите Рут и собственном столе. Он не знает, куда исчезла Мэй.",
+    "openings": [
+      "Leave the bills where they are. The paper we need is in the desk.",
+      "Leave the bills where they are. The paper we need is in the desk."
+    ],
+    "reply": "Then sit with me. I need to read it too.",
+    "presentation": {
+      "location": "Мастерская Ильи",
+      "time": "Утро субботы",
+      "duration": "10–15 минут",
+      "finishTitle": "Запись 14 сохранена"
+    },
+    "initialFlags": {
+      "story.route-f": false
+    },
+    "exportFlags": [
+      "e14.drawer"
+    ],
+    "settingVariants": [],
+    "phoneVariants": [],
+    "phoneMode": "live",
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "g19",
+        "title": "Too и enough — слишком и достаточно",
+        "overview": "Too показывает избыток, который часто мешает действию. Enough показывает достаточность. Положение enough зависит от того, относится оно к признаку или к существительному.",
+        "sections": [
+          {
+            "title": "Порядок слов",
+            "paragraphs": [
+              "Too ставится перед прилагательным или наречием. Enough идёт после прилагательного/наречия, но перед существительным."
+            ],
+            "table": {
+              "headers": [
+                "Шаблон",
+                "Пример",
+                "Значение"
+              ],
+              "rows": [
+                [
+                  "too + прилагательное",
+                  "The gap is too narrow.",
+                  "Проём слишком узкий."
+                ],
+                [
+                  "прилагательное + enough",
+                  "The chain is long enough.",
+                  "Цепочка достаточно длинная."
+                ],
+                [
+                  "наречие + enough",
+                  "He spoke clearly enough.",
+                  "Он говорил достаточно понятно."
+                ],
+                [
+                  "enough + существительное",
+                  "We have enough time.",
+                  "У нас достаточно времени."
+                ],
+                [
+                  "not + прилагательное + enough",
+                  "It isn’t warm enough.",
+                  "Недостаточно тепло."
+                ]
+              ]
+            },
+            "examples": []
+          },
+          {
+            "title": "Для кого и для какого действия",
+            "paragraphs": [
+              "For + человек/предмет уточняет, кому мешает избыток или для кого чего-то достаточно. To + глагол обозначает действие, которое возможно или невозможно.",
+              "Too heavy to carry означает, что нести мешает чрезмерный вес. Light enough to carry означает, что веса достаточно мало, чтобы нести. В этих сочетаниях не требуется повторять it после carry, если предмет уже подлежащее."
+            ],
+            "examples": [
+              {
+                "en": "The shoes are too small for me.",
+                "ru": "Эта обувь слишком мала для меня."
+              },
+              {
+                "en": "The chain isn’t long enough to reach the hook.",
+                "ru": "Цепочка недостаточно длинная, чтобы достать до крючка."
+              },
+              {
+                "en": "We have enough light to read.",
+                "ru": "У нас достаточно света, чтобы читать."
+              }
+            ]
+          },
+          {
+            "title": "Too much, too many и very",
+            "paragraphs": [
+              "Для избыточного количества используй too much + неисчисляемое и too many + исчисляемое множественное: too much water, too many people. Enough подходит к обоим типам: enough water, enough people.",
+              "Very усиливает признак без обязательной проблемы: very cold — очень холодно. Too cold — слишком холодно для определённой цели. В конце I want one too слово too означает «тоже» — это другое употребление."
+            ],
+            "examples": []
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "The chain is enough long.",
+            "right": "The chain is long enough.",
+            "explanation": "После прилагательного enough ставится справа."
+          },
+          {
+            "wrong": "We have enough times to wait.",
+            "right": "We have enough time to wait.",
+            "explanation": "Time в значении запаса времени неисчисляемое; times означает отдельные разы."
+          },
+          {
+            "wrong": "There are too much people.",
+            "right": "There are too many people.",
+            "explanation": "People — исчисляемое множественное."
+          }
+        ],
+        "recap": [
+          "Это избыток или достаточность?",
+          "Enough стоит после признака, но перед существительным?",
+          "Если указан результат, проверь to + V1 и подходящее for."
+        ]
+      }
+    ],
+    "phoneFlow": {
+      "id": "en-a2-v3-013-phone",
+      "version": "1.0.0",
+      "goal": "Илья знает о визите Рут и собственном столе. Он не знает, куда исчезла Мэй.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "intent": "answer-0",
+              "text": "All right. I want to read what you signed.",
+              "translation": "Хорошо. Хочу прочитать то, что ты подписал.",
+              "response": [
+                {
+                  "text": "Then sit with me. I need to read it too.",
+                  "translation": "Тогда садись со мной. Мне тоже нужно это прочитать."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "intent": "goodbye",
+              "text": "Goodbye.",
+              "translation": "До свидания.",
+              "response": [
+                {
+                  "text": "Goodbye.",
+                  "translation": "До свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneOpeningTranslations": [
+      {
+        "text": "Leave the bills where they are. The paper we need is in the desk.",
+        "translation": "Оставь счета на месте. Нужная нам бумага в столе."
+      }
+    ],
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Оставь счета на месте. Нужная нам бумага в столе.",
+        "Оставь счета на месте. Нужная нам бумага в столе."
+      ],
+      "replies": [
+        {
+          "text": "All right. I want to read what you signed.",
+          "translation": "Хорошо. Хочу прочитать то, что ты подписал."
+        }
+      ],
+      "patterns": [
+        "All right. I want to read what you signed.",
+        "That gate was open yesterday. Who put the chain outside?",
+        "Ruth came. She wants the desk, not the workshop.",
+        "There is blue paint on the chain, by the fence. From her jacket?",
+        "Maybe. A color is not enough to tell us that.",
+        "Are you still moving out of this neighborhood?",
+        "Out of the workshop. My room is available until the end of the month.",
+        "Do you rent it? Who is the landlord?",
+        "The same owner. I pay the rent upstairs and a bill for heating downstairs.",
+        "Gas or electricity? I can write down what we need to close.",
+        "Electricity upstairs. Gas for the workshop. Do not close either today.",
+        "You said we could share a flat after the sale. Move in somewhere smaller.",
+        "That was the plan. Now I need to open this drawer first.",
+        "What is inside, besides paid bills? The old bus report?",
+        "And the hand that signed it. I am not ready to throw that away."
+      ]
+    },
+    "reviewTemplates": [
+      {
+        "skill": "v06.14",
+        "prompt": "That ____ was open yesterday. Who put the chain outside?",
+        "answer": "gate",
+        "wrong": [
+          "fence",
+          "neighborhood"
+        ],
+        "feedback": "Восстановите выражение «ворота; калитка» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v06.15",
+        "prompt": "There is blue paint on the chain, by the ____. From her jacket?",
+        "answer": "fence",
+        "wrong": [
+          "gate",
+          "neighborhood"
+        ],
+        "feedback": "Восстановите выражение «забор» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v06.16",
+        "prompt": "Are you still moving out of this ____?",
+        "answer": "neighborhood",
+        "wrong": [
+          "gate",
+          "fence"
+        ],
+        "feedback": "Восстановите выражение «район; ближайшие окрестности» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v06.17",
+        "prompt": "Do you ____ it? Who is the landlord?",
+        "answer": "rent",
+        "wrong": [
+          "gate",
+          "fence"
+        ],
+        "feedback": "Восстановите выражение «арендная плата; арендовать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v06.18",
+        "prompt": "Do you rent it? Who is the ____?",
+        "answer": "landlord",
+        "wrong": [
+          "gate",
+          "fence"
+        ],
+        "feedback": "Восстановите выражение «арендодатель» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v06.19",
+        "prompt": "The same owner. I pay the rent upstairs and a ____ for heating downstairs.",
+        "answer": "bill",
+        "wrong": [
+          "gate",
+          "fence"
+        ],
+        "feedback": "Восстановите выражение «счёт к оплате за услуги» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v06.20",
+        "prompt": "The same owner. I pay the rent upstairs and a bill for ____ downstairs.",
+        "answer": "heating",
+        "wrong": [
+          "gate",
+          "fence"
+        ],
+        "feedback": "Восстановите выражение «отопление» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v06.21",
+        "prompt": "Gas or ____? I can write down what we need to close.",
+        "answer": "electricity",
+        "wrong": [
+          "gate",
+          "fence"
+        ],
+        "feedback": "Восстановите выражение «электричество» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v06.22",
+        "prompt": "____ or electricity? I can write down what we need to close.",
+        "answer": "Gas",
+        "wrong": [
+          "gate",
+          "fence"
+        ],
+        "feedback": "Восстановите выражение «газ» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v06.23",
+        "prompt": "Out of the workshop. My room is ____ until the end of the month.",
+        "answer": "available",
+        "wrong": [
+          "gate",
+          "fence"
+        ],
+        "feedback": "Восстановите выражение «доступный; имеющийся в наличии» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v06.24",
+        "prompt": "Are you still ____ of this neighborhood?",
+        "answer": "moving out",
+        "wrong": [
+          "gate",
+          "fence"
+        ],
+        "feedback": "Восстановите выражение «въехать / съехать» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v06.25",
+        "prompt": "The same owner. I ____ upstairs and a bill for heating downstairs.",
+        "answer": "pay the rent",
+        "wrong": [
+          "gate",
+          "fence"
+        ],
+        "feedback": "Восстановите выражение «платить за аренду» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "v06.26",
+        "prompt": "You said we could ____ after the sale. Move in somewhere smaller.",
+        "answer": "share a flat",
+        "wrong": [
+          "gate",
+          "fence"
+        ],
+        "feedback": "Восстановите выражение «снимать или занимать квартиру совместно» в знакомой реплике.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "g19-q24bd4053",
+        "prompt": "A color is not ____ to tell us who touched the chain.",
+        "answer": "enough",
+        "wrong": [
+          "too",
+          "very"
+        ],
+        "feedback": "Enough после not означает «недостаточно». С прилагательным порядок adjective + enough: clear enough. Too перед прилагательным означает избыток: too dark. Здесь после пропуска нет прилагательного.",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ]
+  }
+}

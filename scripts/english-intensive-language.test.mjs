@@ -1,0 +1,16 @@
+import assert from'node:assert/strict';import{findSurface,wordUse}from'./english-intensive-language.mjs';
+assert.equal(findSurface('My name is Ilya.','My name is …'),'My name is');
+assert.equal(findSurface('I am thirty-two years old.',"I'm … years old"),'I am thirty-two years old');
+assert.equal(findSurface('A ticket to Alder Switch, please.','A ticket to …, please'),'ticket to Alder Switch, please');
+assert.equal(findSurface('Wait… I drove home.','drive'),'drove');
+assert.equal(findSurface('The children are in school.','arrive at / in'),undefined);
+assert.equal(findSurface('We arrive in town.','arrive at / in'),'arrive in');
+assert.equal(findSurface('Her grandchildren are here.','grandchild, grandchildren'),'grandchildren');
+assert.equal(findSurface('I made up my mind.',"make up one's mind"),'made up my mind');
+assert.equal(findSurface('I stopped here.','stop'),'stopped');
+assert.equal(findSurface('The train was canceled.','cancelled'),'canceled');
+assert.equal(findSurface('I can pick it up.','pick up'),'pick it up');
+assert.equal(findSurface('Please put the little box down.','put down'),'put the little box down');
+assert.equal(findSurface('Pick a path. Go up the hill.','pick up'),undefined);
+const u=wordUse({key:'d',title:'drive',meaning:'ехать за рулём'},'1','main',[['ilya','Wait… I drove home.','Подожди… Я поехал домой за рулём.','']],0,[]);assert.equal(u.practice[1],'Wait… I ____ home.');
+console.log('Lexical binding checks passed.');

@@ -1,0 +1,1225 @@
+{
+  "schemaVersion": 7,
+  "manifest": {
+    "id": "langplot.es.a2.es-a2-v2-047b",
+    "version": "1.1.0",
+    "language": "es",
+    "level": "A2",
+    "title": "Модель лодки",
+    "status": "draft",
+    "description": "Кабинет отражений · учебная редакция · урок 47"
+  },
+  "entrySceneId": "u94-arrival",
+  "resources": [
+    {
+      "id": "setting-94",
+      "path": "assets/spanish-v2/veracruz-port.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-64f60ec9cd2ab9770f03029f",
+      "path": "assets/voices/es-a2-gemini/b78a340b3bbca10d23d05b3f.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-mateo",
+      "path": "assets/spanish-v2/portrait-mateo.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-03854d04ad92fc51b5286df9",
+      "path": "assets/voices/es-a2-gemini/a9acc931e7a841cc79ab6e07.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "portrait-ines",
+      "path": "assets/spanish-v2/portrait-ines.webp",
+      "mediaType": "image"
+    },
+    {
+      "id": "voice-ce171c33c635a97429141d83",
+      "path": "assets/voices/es-a2-gemini/2e112c916e950256c95a6650.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-61721f45ed695564d2f276cc",
+      "path": "assets/voices/es-a2-gemini/812b3423dd7474ccc95bd222.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-aa03e30cc598e119d9903040",
+      "path": "assets/voices/es-a2-gemini/4d86851ae67996f7f6596772.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-277e867e5912c43e046ce080",
+      "path": "assets/voices/es-a2-gemini/5b050a1b7f6e57b85b2d3345.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-656b1496fd35f6a142ff5d24",
+      "path": "assets/voices/es-a2-gemini/9209ac78d508b3e6f7b1b29c.mp3",
+      "mediaType": "audio"
+    },
+    {
+      "id": "voice-d17a432eae0f24f3e40ee7b7",
+      "path": "assets/voices/es-a2-gemini/d3dfa37cbc5e95d3bcf7446f.mp3",
+      "mediaType": "audio"
+    }
+  ],
+  "characters": [
+    {
+      "id": "mateo",
+      "name": "Матео",
+      "knownFacts": []
+    },
+    {
+      "id": "ines",
+      "name": "Инес",
+      "knownFacts": []
+    }
+  ],
+  "learningObjectives": [
+    {
+      "id": "es.a2.g29",
+      "description": "Частотное управление глагола и предлога"
+    },
+    {
+      "id": "es.a2.v24.19",
+      "description": "disfrutar de"
+    },
+    {
+      "id": "es.a2.v24.20",
+      "description": "aburrirse"
+    },
+    {
+      "id": "es.a2.v24.21",
+      "description": "apuntarse"
+    },
+    {
+      "id": "es.a2.v24.22",
+      "description": "pasarlo bien"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "u94-arrival",
+      "layout": "arrival",
+      "phase": "arrival",
+      "text": "Никита перечитывает короткие записи без фотографий. Некоторые детали вспоминаются слишком уверенно. Изображения открываются только после первого ответа: догадку легче заметить, когда она уже названа. Материалы этой сверки: «Модель лодки» и «Письмо с двумя приложениями». Это повтор уже состоявшихся сцен, а не новое посещение прежнего места.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-arrival",
+          "label": "Далее",
+          "target": "u94-memory-known",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-memory-known",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-memory-known-0",
+          "label": "Продолжить",
+          "target": "u94-memory-choice",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-93",
+            "equals": true
+          }
+        },
+        {
+          "id": "u94-memory-known-1",
+          "label": "Продолжить",
+          "target": "u94-memory-neutral",
+          "setFlags": {},
+          "condition": {
+            "flag": "known.es.a2.choice-93",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-memory-choice",
+      "layout": "branch",
+      "phase": "dialogue",
+      "text": "Продолжить",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-memory-choice-0",
+          "label": "Продолжить",
+          "target": "u94-memory-a",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-93",
+            "equals": true
+          }
+        },
+        {
+          "id": "u94-memory-choice-1",
+          "label": "Продолжить",
+          "target": "u94-memory-b",
+          "setFlags": {},
+          "condition": {
+            "flag": "es.a2.choice-93",
+            "equals": false
+          }
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-memory-a",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Enviamos el registro completo.».",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-memory-a",
+          "label": "Далее",
+          "target": "u94-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-memory-b",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В прошлой встрече вы выбрали: «Quiero revisar los adjuntos.».",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-memory-b",
+          "label": "Далее",
+          "target": "u94-line-1",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Личный журнал · прежнее решение",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-memory-neutral",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "В журнале пока нет личной записи предыдущей встречи.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-memory-neutral",
+          "label": "Далее",
+          "target": "u94-line-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-artifact",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Modelo de barco / Una pieza pendiente / Registro de transporte / Foto / Informe de Inés",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-artifact",
+          "label": "Далее",
+          "target": "practice-94-es-a2-v24-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Предмет или запись · прочитайте источник",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "voiceId": "voice-64f60ec9cd2ab9770f03029f"
+    },
+    {
+      "id": "u94-meaning-check",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Как Матео отдыхает и к чему стремится. Затем: Перевозочная цепочка, фотография исходной маркировки и полное заключение Инес.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-meaning-check",
+          "label": "Далее",
+          "target": "u94-decision",
+          "setFlags": {}
+        }
+      ],
+      "caption": "Проверьте свой ответ",
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-decision",
+      "layout": "choice",
+      "phase": "ticket",
+      "text": "Как вы поступите?",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-decision-0",
+          "label": "Primero voy a revisar este documento.",
+          "target": "u94-answer-0",
+          "setFlags": {
+            "es.a2.choice-94": true
+          },
+          "journalEntry": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио."
+        },
+        {
+          "id": "u94-decision-1",
+          "label": "Primero quiero escuchar otra vez.",
+          "target": "u94-answer-1",
+          "setFlags": {
+            "es.a2.choice-94": false
+          },
+          "journalEntry": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется."
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-answer-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с письменного материала.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-answer-0",
+          "label": "Далее",
+          "target": "u94-consequence-0",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-consequence-0",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст остаётся открытым. Сначала проверяется смысл записи, затем звучит аудио.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-consequence-0",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-answer-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Начать с голоса.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-answer-1",
+          "label": "Далее",
+          "target": "u94-consequence-1",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-consequence-1",
+      "layout": "reading",
+      "phase": "dialogue",
+      "text": "Текст скрыт до первого ответа, затем открывается для сверки; никаких сюжетных сведений не теряется.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "choices": [
+        {
+          "id": "u94-next-consequence-1",
+          "label": "Далее",
+          "target": "gate",
+          "setFlags": {}
+        }
+      ],
+      "introduces": [],
+      "learningOnly": false,
+      "location": "Веракрус",
+      "time": "Тайна золотого груза"
+    },
+    {
+      "id": "u94-line-1",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Me encanta hacer estas cosas. Disfruto de cada detalle.",
+      "speakerId": "mateo",
+      "resourceId": "setting-94",
+      "marks": [
+        {
+          "text": "Disfruto de",
+          "note": "es.a2.v24.19"
+        }
+      ],
+      "introduces": [
+        "es.a2.v24.19"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-line-2",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-03854d04ad92fc51b5286df9"
+    },
+    {
+      "id": "u94-line-2",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "A mí no me aburre revisar, pero a veces necesito parar.",
+      "speakerId": "ines",
+      "resourceId": "setting-94",
+      "marks": [
+        {
+          "text": "aburre",
+          "note": "es.a2.v24.20"
+        }
+      ],
+      "introduces": [
+        "es.a2.v24.20"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-line-3",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-ce171c33c635a97429141d83"
+    },
+    {
+      "id": "u94-line-3",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Solo falta una pieza. ¿Quieres apuntarte conmigo a buscarla?",
+      "speakerId": "mateo",
+      "resourceId": "setting-94",
+      "marks": [
+        {
+          "text": "apuntarte",
+          "note": "es.a2.v24.21"
+        }
+      ],
+      "introduces": [
+        "es.a2.v24.21"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-line-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-61721f45ed695564d2f276cc"
+    },
+    {
+      "id": "u94-line-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Sí, me apunto. Así lo pasamos bien.",
+      "speakerId": "ines",
+      "resourceId": "setting-94",
+      "marks": [
+        {
+          "text": "lo pasamos bien",
+          "note": "es.a2.v24.22"
+        }
+      ],
+      "introduces": [
+        "es.a2.v24.22"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-4",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-aa03e30cc598e119d9903040"
+    },
+    {
+      "id": "u94-expanded-4",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Estoy aprendiendo a bailar, pero lo hago para descansar.",
+      "speakerId": "mateo",
+      "resourceId": "setting-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-5",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-277e867e5912c43e046ce080"
+    },
+    {
+      "id": "u94-expanded-5",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Confío en una revisión independiente. Antes coleccionaba sellos, ahora colecciono pruebas.",
+      "speakerId": "ines",
+      "resourceId": "setting-94",
+      "marks": [
+        {
+          "text": "Confío en",
+          "note": "es.a2.g29"
+        }
+      ],
+      "introduces": [
+        "es.a2.g29"
+      ],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-expanded-6",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-ines",
+      "voiceId": "voice-656b1496fd35f6a142ff5d24"
+    },
+    {
+      "id": "u94-expanded-6",
+      "layout": "line",
+      "phase": "dialogue",
+      "text": "Exactamente. Y yo respondo por este registro.",
+      "speakerId": "mateo",
+      "resourceId": "setting-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "u94-artifact",
+          "setFlags": {}
+        }
+      ],
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "portraitId": "portrait-mateo",
+      "voiceId": "voice-d17a432eae0f24f3e40ee7b7"
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "____ cada detalle de este trabajo.",
+      "resourceId": "setting-94",
+      "speakerId": "mateo",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v24.19"
+      ],
+      "id": "practice-94-es-a2-v24-19-recall",
+      "caption": "Учебная ситуация. Кто-то рассказывает о своей новой работе и о том, что ему нравится в ней.",
+      "exercise": {
+        "skill": "es.a2.v24.19",
+        "correct": "pick-bcee064147f0",
+        "feedback": "«Disfruto de» — форма первого лица единственного числа от «disfrutar de»; она согласуется с подразумеваемым «yo» и управляет предлогом «de» перед «cada detalle».",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v24.19"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-96a1b325aa33",
+          "label": "Aburre",
+          "target": "practice-94-es-a2-v24-19-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-bcee064147f0",
+          "label": "Disfruto de",
+          "target": "practice-94-es-a2-v24-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-f49f19b979ce",
+          "label": "Apuntarte",
+          "target": "practice-94-es-a2-v24-19-recall",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-mateo",
+      "practice": {
+        "hint": "Нужна форма от глагола со значением «наслаждаться» с предлогом.",
+        "solution": {
+          "text": "Disfruto de cada detalle de este trabajo.",
+          "translation": "Я наслаждаюсь каждой деталью этой работы.",
+          "explanation": "«Disfruto de» — форма первого лица единственного числа от «disfrutar de»; она согласуется с подразумеваемым «yo» и управляет предлогом «de» перед «cada detalle»."
+        }
+      }
+    },
+    {
+      "layout": "task",
+      "phase": "practice",
+      "text": "A Mateo no le ____ nada de este trabajo.",
+      "resourceId": "setting-94",
+      "speakerId": "ines",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": true,
+      "objectiveIds": [
+        "es.a2.v24.20"
+      ],
+      "id": "practice-94-es-a2-v24-20-recall",
+      "caption": "Учебная ситуация. Говорят о Матео и о том, что ему не нравится в его работе.",
+      "exercise": {
+        "skill": "es.a2.v24.20",
+        "correct": "pick-be012f9260f9",
+        "feedback": "В конструкции «a Mateo no le aburre nada de este trabajo» глагол «aburrir» стоит в третьем лице единственного числа; подлежащее — «nada de este trabajo», а «a Mateo» — косвенное дополнение с «le». Форма «aburre» верна.",
+        "review": false,
+        "mode": "recall",
+        "requires": [
+          "es.a2.v24.20"
+        ]
+      },
+      "choices": [
+        {
+          "id": "pick-38c59065ed2d",
+          "label": "apuntarte",
+          "target": "practice-94-es-a2-v24-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-272cc7ff7791",
+          "label": "disfruto de",
+          "target": "practice-94-es-a2-v24-20-recall",
+          "setFlags": {}
+        },
+        {
+          "id": "pick-be012f9260f9",
+          "label": "aburre",
+          "target": "u94-meaning-check",
+          "setFlags": {}
+        }
+      ],
+      "portraitId": "portrait-ines",
+      "practice": {
+        "hint": "Нужен глагол со значением «скучать/наскучить» в конструкции с косвенным дополнением; проверьте, кто/что является подлежащим.",
+        "solution": {
+          "text": "A Mateo no le aburre nada de este trabajo.",
+          "translation": "Матео ничто в этой работе не скучает.",
+          "explanation": "В конструкции «a Mateo no le aburre nada de este trabajo» глагол «aburrir» стоит в третьем лице единственного числа; подлежащее — «nada de este trabajo», а «a Mateo» — косвенное дополнение с «le». Форма «aburre» верна."
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "gate",
+      "phase": "phone",
+      "text": "Сообщение после сцены",
+      "resourceId": "setting-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "next",
+          "label": "Далее",
+          "target": "phone",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "layout": "phone",
+      "phase": "phone",
+      "text": "Получить от Инес письменное подтверждение её устного заявления о доверии независимой проверке.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Завершить урок",
+          "target": "end",
+          "setFlags": {}
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "layout": "end",
+      "phase": "end",
+      "text": "Урок завершён. История, теория и переписка сохранены.",
+      "resourceId": "setting-94",
+      "marks": [],
+      "introduces": [],
+      "learningOnly": false,
+      "terminal": true,
+      "choices": []
+    }
+  ],
+  "lesson": {
+    "notes": [
+      {
+        "key": "es.a2.g29",
+        "kind": "grammar",
+        "title": "Частотное управление глагола и предлога",
+        "meaning": "Учите глагол вместе с предлогом: pensar en, hablar de/con, depender de, empezar a, ayudar a, quedar con, acordarse de. После предлога обычно существительное или инфинитив. Знакомое русское управление не переносится автоматически.",
+        "example": "Pienso en la hora que falta."
+      },
+      {
+        "key": "es.a2.v24.19",
+        "kind": "word",
+        "title": "disfrutar de",
+        "meaning": "наслаждаться",
+        "example": "Me encanta hacer estas cosas. Disfruto de cada detalle."
+      },
+      {
+        "key": "es.a2.v24.20",
+        "kind": "word",
+        "title": "aburrirse",
+        "meaning": "скучать",
+        "example": "A mí no me aburre revisar, pero a veces necesito parar."
+      },
+      {
+        "key": "es.a2.v24.21",
+        "kind": "word",
+        "title": "apuntarse",
+        "meaning": "записываться; присоединяться",
+        "example": "Solo falta una pieza. ¿Quieres apuntarte conmigo a buscarla?"
+      },
+      {
+        "key": "es.a2.v24.22",
+        "kind": "word",
+        "title": "pasarlo bien",
+        "meaning": "хорошо проводить время",
+        "example": "Sí, me apunto. Así lo pasamos bien."
+      }
+    ],
+    "gate": "gate",
+    "phone": "phone",
+    "decisionFlag": "es.a2.choice-94",
+    "openings": [
+      "Hola, Nikita. ¿Puedes confirmar por escrito que confías en una revisión independiente?",
+      "Hola, Nikita. ¿Puedes confirmar por escrito que confías en una revisión independiente?"
+    ],
+    "contact": "ines",
+    "contactRole": "Короткая беседа после сцены",
+    "phoneContext": "Текущая сцена: Повторение: «Модель лодки». Запись: Modelo de barco / Una pieza pendiente / Registro de transporte / Foto / Informe de Inés. Подтверждённый ответ: Как Матео отдыхает и к чему стремится. Затем: Перевозочная цепочка, фотография исходной маркировки и полное заключение Инес.. Вы знаете только увиденные текущие источники; не изобретайте будущие события или ответы отсутствующих.\nЦель переписки: Получить от Инес письменное подтверждение её устного заявления о доверии независимой проверке.",
+    "reply": "Gracias. Con esto me basta.",
+    "carryFlags": [
+      "es.a2.choice-1",
+      "es.a2.choice-2",
+      "es.a2.choice-3",
+      "es.a2.choice-4",
+      "es.a2.choice-5",
+      "es.a2.choice-6",
+      "es.a2.choice-7",
+      "es.a2.choice-8",
+      "es.a2.choice-9",
+      "es.a2.choice-10",
+      "es.a2.choice-11",
+      "es.a2.choice-12",
+      "es.a2.choice-13",
+      "es.a2.choice-14",
+      "es.a2.choice-15",
+      "es.a2.choice-16",
+      "es.a2.choice-17",
+      "es.a2.choice-18",
+      "es.a2.choice-19",
+      "es.a2.choice-20",
+      "es.a2.choice-21",
+      "es.a2.choice-22",
+      "es.a2.choice-23",
+      "es.a2.choice-24",
+      "es.a2.choice-25",
+      "es.a2.choice-26",
+      "es.a2.choice-27",
+      "es.a2.choice-28",
+      "es.a2.choice-29",
+      "es.a2.choice-30",
+      "es.a2.choice-31",
+      "es.a2.choice-32",
+      "es.a2.choice-33",
+      "es.a2.choice-34",
+      "es.a2.choice-35",
+      "es.a2.choice-36",
+      "es.a2.choice-37",
+      "es.a2.choice-38",
+      "es.a2.choice-39",
+      "es.a2.choice-40",
+      "es.a2.choice-41",
+      "es.a2.choice-42",
+      "es.a2.choice-43",
+      "es.a2.choice-44",
+      "es.a2.choice-45",
+      "es.a2.choice-46",
+      "es.a2.choice-47",
+      "es.a2.choice-48",
+      "es.a2.choice-49",
+      "es.a2.choice-50",
+      "es.a2.choice-51",
+      "es.a2.choice-52",
+      "es.a2.choice-53",
+      "es.a2.choice-54",
+      "es.a2.choice-55",
+      "es.a2.choice-56",
+      "es.a2.choice-57",
+      "es.a2.choice-58",
+      "es.a2.choice-59",
+      "es.a2.choice-60",
+      "es.a2.choice-61",
+      "es.a2.choice-62",
+      "es.a2.choice-63",
+      "es.a2.choice-64",
+      "es.a2.choice-65",
+      "es.a2.choice-66",
+      "es.a2.choice-67",
+      "es.a2.choice-68",
+      "es.a2.choice-69",
+      "es.a2.choice-70",
+      "es.a2.choice-71",
+      "es.a2.choice-72",
+      "es.a2.choice-73",
+      "es.a2.choice-74",
+      "es.a2.choice-75",
+      "es.a2.choice-76",
+      "es.a2.choice-77",
+      "es.a2.choice-78",
+      "es.a2.choice-79",
+      "es.a2.choice-80",
+      "es.a2.choice-81",
+      "es.a2.choice-82",
+      "es.a2.choice-83",
+      "es.a2.choice-84",
+      "es.a2.choice-85",
+      "es.a2.choice-86",
+      "es.a2.choice-87",
+      "es.a2.choice-88",
+      "es.a2.choice-89",
+      "es.a2.choice-90",
+      "es.a2.choice-91",
+      "es.a2.choice-92",
+      "es.a2.choice-93",
+      "story.route-f"
+    ],
+    "exportFlags": [
+      "es.a2.choice-94",
+      "story.route-f"
+    ],
+    "initialFlags": {
+      "story.route-f": true
+    },
+    "settingVariants": [],
+    "phoneVariants": [],
+    "reviewTemplates": [
+      {
+        "skill": "es.a2.v24.19",
+        "prompt": "Me encanta hacer estas cosas. ____ cada detalle.",
+        "answer": "Disfruto de",
+        "wrong": [
+          "apuntarte",
+          "aburre"
+        ],
+        "feedback": "наслаждаться",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      },
+      {
+        "skill": "es.a2.v24.20",
+        "prompt": "A mí no me ____ revisar, pero a veces necesito parar.",
+        "answer": "aburre",
+        "wrong": [
+          "apuntarte",
+          "Disfruto de"
+        ],
+        "feedback": "скучать",
+        "caption": "Знакомая ситуация · восстановите реплику"
+      }
+    ],
+    "presentation": {
+      "location": "Веракрус",
+      "time": "Тайна золотого груза",
+      "duration": "3–5 минут",
+      "finishTitle": "Урок 47 завершён"
+    },
+    "assumedSkills": [],
+    "grammarGuides": [
+      {
+        "key": "es.a2.g29",
+        "title": "Управление глаголов предлогами: частотные модели",
+        "overview": "В испанском многие глаголы требуют после себя определённого предлога, и этот предлог не всегда совпадает с русским. На уровне A2 важно выучить несколько частотных пар «глагол + предлог» наизусть и использовать после предлога существительное или инфинитив.",
+        "sections": [
+          {
+            "title": "Глаголы с фиксированным предлогом",
+            "paragraphs": [
+              "Некоторые глаголы всегда или почти всегда употребляются с определённым предлогом: pensar en (думать о), hablar de (говорить о), depender de (зависеть от), empezar a (начинать), ayudar a (помогать), quedar con (встречаться с), acordarse de (помнить о).",
+              "После предлога может стоять существительное, местоимение или инфинитив. Например: Pienso en ti (существительное/местоимение), Empiezo a entender (инфинитив)."
+            ],
+            "examples": [
+              {
+                "en": "Pienso en la hora que falta.",
+                "ru": "Я думаю о том, сколько времени осталось.",
+                "explanation": "Pensar en — думать о чём-то."
+              },
+              {
+                "en": "Hablamos de la película.",
+                "ru": "Мы говорим о фильме.",
+                "explanation": "Hablar de — говорить о чём-то."
+              },
+              {
+                "en": "Depende de ti.",
+                "ru": "Зависит от тебя.",
+                "explanation": "Depender de — зависеть от."
+              },
+              {
+                "en": "Empiezo a entender.",
+                "ru": "Я начинаю понимать.",
+                "explanation": "Empezar a + инфинитив — начинать что-то делать."
+              },
+              {
+                "en": "Quedé con Mateo.",
+                "ru": "Я встретился с Матео.",
+                "explanation": "Quedar con — встречаться с кем-то."
+              },
+              {
+                "en": "Me acuerdo de tu cumpleaños.",
+                "ru": "Я помню о твоём дне рождения.",
+                "explanation": "Acordarse de — помнить о."
+              }
+            ],
+            "table": {
+              "headers": [
+                "Глагол + предлог",
+                "Значение",
+                "Пример"
+              ],
+              "rows": [
+                [
+                  "pensar en",
+                  "думать о",
+                  "Pienso en ti."
+                ],
+                [
+                  "hablar de",
+                  "говорить о",
+                  "Hablamos de trabajo."
+                ],
+                [
+                  "depender de",
+                  "зависеть от",
+                  "Depende del tiempo."
+                ],
+                [
+                  "empezar a",
+                  "начинать",
+                  "Empiezo a trabajar."
+                ],
+                [
+                  "ayudar a",
+                  "помогать",
+                  "Ayudo a mi hermano."
+                ],
+                [
+                  "quedar con",
+                  "встречаться с",
+                  "Quedo con Ana."
+                ],
+                [
+                  "acordarse de",
+                  "помнить о",
+                  "Me acuerdo de eso."
+                ]
+              ]
+            }
+          },
+          {
+            "title": "После предлога: существительное или инфинитив",
+            "paragraphs": [
+              "Если после глагола с предлогом нужно поставить глагол в неопределённой форме, используется инфинитив. Например: Empiezo a entender (не «empiezo entender»).",
+              "С существительными и местоимениями предлог сохраняется: Pienso en ella, hablo de política."
+            ],
+            "examples": [
+              {
+                "en": "Ayudo a limpiar la casa.",
+                "ru": "Я помогаю убирать дом.",
+                "explanation": "Ayudar a + инфинитив."
+              },
+              {
+                "en": "Insisto en pagar.",
+                "ru": "Я настаиваю на том, чтобы заплатить.",
+                "explanation": "Insistir en + инфинитив."
+              },
+              {
+                "en": "Me acuerdo de llamar.",
+                "ru": "Я помню, что нужно позвонить.",
+                "explanation": "Acordarse de + инфинитив."
+              }
+            ]
+          },
+          {
+            "title": "Утверждение, отрицание, вопрос",
+            "paragraphs": [
+              "Предлог не исчезает в отрицаниях и вопросах. В вопросах с вопросительным словом предлог может стоять перед ним: ¿En qué piensas? — О чём ты думаешь? ¿De qué hablas? — О чём ты говоришь?",
+              "В утвердительных и отрицательных предложениях порядок слов обычный: No pienso en eso. — Я об этом не думаю."
+            ],
+            "examples": [
+              {
+                "en": "¿En qué piensas?",
+                "ru": "О чём ты думаешь?",
+                "explanation": "Вопрос с предлогом en перед qué."
+              },
+              {
+                "en": "No depende de mí.",
+                "ru": "Это не зависит от меня.",
+                "explanation": "Отрицание, предлог de сохраняется."
+              },
+              {
+                "en": "¿Hablas de mí?",
+                "ru": "Ты говоришь обо мне?",
+                "explanation": "Вопрос с предлогом de."
+              }
+            ]
+          },
+          {
+            "title": "Границы и региональные различия",
+            "paragraphs": [
+              "Некоторые глаголы могут иметь разное управление в зависимости от значения: например, hablar de (говорить о) и hablar con (говорить с).",
+              "В разных регионах возможны небольшие колебания, но основные пары из списка A2 стабильны. Не переносите русское управление: «думать о» — pensar en, а не pensar de; «зависеть от» — depender de, а не depender en."
+            ],
+            "examples": [
+              {
+                "en": "Hablo con mi jefe.",
+                "ru": "Я говорю с начальником.",
+                "explanation": "Hablar con — говорить с кем-то (не de)."
+              },
+              {
+                "en": "Pienso en cambiar de trabajo.",
+                "ru": "Я думаю о смене работы.",
+                "explanation": "Pensar en + инфинитив."
+              }
+            ]
+          }
+        ],
+        "mistakes": [
+          {
+            "wrong": "Empiezo entender.",
+            "right": "Empiezo a entender.",
+            "explanation": "Глагол empezar требует предлога a перед инфинитивом."
+          },
+          {
+            "wrong": "Pienso de ti.",
+            "right": "Pienso en ti.",
+            "explanation": "Pensar управляется предлогом en, а не de, хотя по-русски «думать о»."
+          }
+        ],
+        "recap": [
+          "Учите глагол вместе с предлогом: pensar en, hablar de, depender de, empezar a, ayudar a, quedar con, acordarse de.",
+          "После предлога ставьте существительное, местоимение или инфинитив.",
+          "В вопросах предлог сохраняется и может выноситься: ¿En qué piensas?",
+          "Не переносите русское управление автоматически.",
+          "Различайте hablar de (о чём) и hablar con (с кем)."
+        ]
+      }
+    ],
+    "phoneMode": "live",
+    "phoneOpeningTranslations": [
+      {
+        "text": "Hola, Nikita. ¿Puedes confirmar por escrito que confías en una revisión independiente?",
+        "translation": "Привет, Никита. Можешь письменно подтвердить, что ты полагаешься на независимую проверку?"
+      }
+    ],
+    "phoneFlow": {
+      "id": "es-a2-v2-047b-phone",
+      "version": "1.0.0",
+      "goal": "Получить от Инес письменное подтверждение её устного заявления о доверии независимой проверке.",
+      "entry": "start",
+      "nodes": [
+        {
+          "id": "start",
+          "replies": [
+            {
+              "id": "answer-0",
+              "text": "Sí, confío en una revisión independiente. Te lo escribo aquí.",
+              "translation": "Да, я полагаюсь на независимую проверку. Пишу тебе это здесь.",
+              "intent": "answer-goal-0",
+              "response": [
+                {
+                  "text": "Gracias. Con esto me basta.",
+                  "translation": "Спасибо. Мне этого достаточно."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            },
+            {
+              "id": "answer-1",
+              "text": "Claro. Confío en una revisión independiente, como dije.",
+              "translation": "Конечно. Я полагаюсь на независимую проверку, как и сказал.",
+              "intent": "answer-goal-1",
+              "response": [
+                {
+                  "text": "Perfecto. Queda registrado.",
+                  "translation": "Отлично. Записано."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "replies": [
+            {
+              "id": "goodbye",
+              "text": "Gracias, hasta luego.",
+              "translation": "Спасибо, до свидания.",
+              "intent": "goodbye",
+              "response": [
+                {
+                  "text": "Gracias, hasta luego.",
+                  "translation": "Спасибо, до свидания."
+                }
+              ],
+              "next": "done",
+              "completes": true,
+              "evidenceAny": []
+            }
+          ]
+        }
+      ]
+    },
+    "phoneSupport": {
+      "mode": "free",
+      "openingTranslation": [
+        "Привет, Никита. Можешь письменно подтвердить, что ты полагаешься на независимую проверку?",
+        "Привет, Никита. Можешь письменно подтвердить, что ты полагаешься на независимую проверку?"
+      ],
+      "replies": [
+        {
+          "text": "Sí, confío en una revisión independiente. Te lo escribo aquí.",
+          "translation": "Да, я полагаюсь на независимую проверку. Пишу тебе это здесь."
+        },
+        {
+          "text": "Claro. Confío en una revisión independiente, como dije.",
+          "translation": "Конечно. Я полагаюсь на независимую проверку, как и сказал."
+        }
+      ],
+      "patterns": [
+        "Sí, confío en una revisión independiente. Te lo escribo aquí.",
+        "Claro. Confío en una revisión independiente, como dije.",
+        "Me encanta hacer estas cosas. Disfruto de cada detalle.",
+        "A mí no me aburre revisar, pero a veces necesito parar.",
+        "Solo falta una pieza. ¿Quieres apuntarte conmigo a buscarla?",
+        "Sí, me apunto. Así lo pasamos bien.",
+        "Estoy aprendiendo a bailar, pero lo hago para descansar.",
+        "Confío en una revisión independiente. Antes coleccionaba sellos, ahora colecciono pruebas.",
+        "Exactamente. Y yo respondo por este registro."
+      ]
+    }
+  }
+}

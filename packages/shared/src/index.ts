@@ -18,3 +18,8 @@ export * from './crm';
 
 export * from './reports';
 export * from './legal';
+export * from './support';
+export * from './learning-sequence';
+export * from './phone-flow';
+export * from './review-timeline';
+export { courseVocabularyRange } from './course-vocabulary';

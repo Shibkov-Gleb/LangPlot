@@ -1,0 +1,4 @@
+import assert from'node:assert/strict';import fs from'node:fs';import{read,write,hash}from'./german-intensive-data.mjs';import{germanReleaseIssues,germanBaselineIssues}from'./german-intensive-release.mjs';
+assert.deepEqual(germanBaselineIssues(),[]);const baseline={};
+for(const level of['a1','a2','b1']){assert.deepEqual(germanReleaseIssues(level),[]);const root='content/editorial/de-'+level+'-v4/',e=read(root+'edition.json');assert(read('content/courses/editions.json').some(r=>r.id===e.id&&r.active));e.published=true;write(root+'edition.json',e);for(const c of read(root+'curriculum.json')){const path='content/lessons/'+c.slug+'.json';baseline[path]=hash(fs.readFileSync(path));}}
+write('.local/german-intensive-20261124/published-packages.json',baseline);console.log('Sealed '+Object.keys(baseline).length+' immutable lesson variants.');

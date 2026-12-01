@@ -1,0 +1,7 @@
+import{read,write}from'./english-intensive-data.mjs';import{wordUse}from'./english-intensive-language.mjs';
+const p='content/editorial/en-b1-v3/',gs=read(p+'groups.json'),vs=read(p+'vocabulary.json');
+for(const[title,from,to,source,lines]of[
+ ['According to the article, prices have risen.',73,22,74,[['lev','According to the article, prices have risen. We can check today’s costs instead of treating old bills as a plan.','Согласно статье, цены выросли. Можем проверить сегодняшние расходы вместо плана по старым счетам.','']]],
+ ['election',74,72,null,[]]
+]){const word=vs.find(w=>w.title===title);for(const f of['words','newVocabulary']){gs[from-1][f]=gs[from-1][f].filter(k=>k!==word.key);if(!gs[to-1][f].includes(word.key))gs[to-1][f].push(word.key);}if(source){const file=p+'drafts/'+String(to).padStart(3,'0')+'.json',d=read(file),seg=d.units.find(u=>u.source===String(source)).segments[0];for(const l of lines)if(!seg.lines.some(x=>x[1]===l[1]))seg.lines.push(l);const line=seg.lines.findIndex(l=>l[1]===lines[0][1]);d.uses=d.uses.filter(u=>u.key!==word.key);d.uses.push(wordUse(word,String(source),'main',seg.lines,line,gs[to-1].words.map(k=>vs.find(w=>w.key===k))));write(file,d);}}
+const key='b1.scene.evacuee';if(!vs.some(w=>w.key===key))vs.push({key,title:'evacuee',meaning:'человек, которого эвакуируют',novel:true});for(const f of['words','newVocabulary'])if(!gs[73][f].includes(key))gs[73][f].push(key);write(p+'groups.json',gs);write(p+'vocabulary.json',vs);

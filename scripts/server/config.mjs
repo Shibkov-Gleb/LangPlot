@@ -106,14 +106,28 @@ export async function configuration(root, { keyRequired = false } = {}) {
       'Задайте отдельный пароль PostgreSQL из букв, цифр, _ и -. Команда init создаёт его автоматически.',
     );
   if (
-    !['local', 'none', 'deepseek'].includes(raw.CHAT_PROVIDER || 'deepseek') ||
+    !['local', 'none', 'deepseek', 'yandex'].includes(raw.CHAT_PROVIDER || 'yandex') ||
     !['local', 'none'].includes(raw.COURSE_PROVIDER || 'local') ||
     !/^deepseek-[a-z0-9.-]+$/.test(raw.DEEPSEEK_MODEL || 'deepseek-flash')
   )
     throw Error('Проверьте CHAT_PROVIDER, COURSE_PROVIDER и DEEPSEEK_MODEL в окружении.');
+  if ((raw.CHAT_PROVIDER || 'yandex') === 'yandex') {
+    if (raw.YANDEX_FOLDER_ID && !/^[a-z0-9]{20}$/.test(raw.YANDEX_FOLDER_ID))
+      throw Error('Некорректный YANDEX_FOLDER_ID.');
+    if (
+      !/^deepseek-[a-z0-9.-]+(?:\/[a-z0-9.-]+)?$/.test(
+        raw.YANDEX_MODEL || 'deepseek-v4.1-flash/latest',
+      )
+    )
+      throw Error('Некорректный YANDEX_MODEL.');
+    if (keyRequired && (!raw.YANDEX_API_KEY || !raw.YANDEX_FOLDER_ID))
+      throw Error(
+        'Добавьте YANDEX_API_KEY и YANDEX_FOLDER_ID в серверное окружение. Действующие контейнеры не изменены.',
+      );
+  }
   if (
     keyRequired &&
-    (raw.CHAT_PROVIDER || 'deepseek') === 'deepseek' &&
+    (raw.CHAT_PROVIDER || 'yandex') === 'deepseek' &&
     !(raw.DEEPSEEK_API_KEY || raw.DEEPSEEK_API)
   )
     throw Error(

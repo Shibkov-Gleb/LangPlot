@@ -7,6 +7,7 @@ import {
   Compass,
   ChartNoAxesCombined,
   Settings2,
+  Mail,
   UsersRound,
   LogOut,
   LoaderCircle,
@@ -35,6 +36,7 @@ const nav = [
   { href: '/dashboard/materials', text: 'Материалы', icon: BookOpen },
   { href: '/dashboard/settings', text: 'Настройки', icon: Settings2 },
   { href: '/dashboard/subscription', text: 'Подписка', icon: CreditCard },
+  { href: '/dashboard/contact', text: 'Связаться с нами', icon: Mail },
 ];
 export function Workspace({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<Profile | null>(null);
@@ -48,7 +50,9 @@ export function Workspace({ children }: { children: React.ReactNode }) {
       ? '/dashboard'
       : pathname.startsWith('/dashboard/materials/')
         ? '/dashboard/materials'
-        : pathname;
+        : pathname.startsWith('/dashboard/contact/')
+          ? '/dashboard/contact'
+          : pathname;
   const router = useRouter();
   const load = useCallback(async () => {
     setError('');
@@ -166,7 +170,9 @@ export function Workspace({ children }: { children: React.ReactNode }) {
                 /{' '}
                 {pathname === '/courses'
                   ? 'Все курсы'
-                  : (nav.find((x) => x.href === activeNav)?.text ?? 'LangPlot')}
+                  : pathname.startsWith('/admin/support')
+                    ? 'Обращения'
+                    : (nav.find((x) => x.href === activeNav)?.text ?? 'LangPlot')}
               </span>
             </span>
             <div className="workspace-account">

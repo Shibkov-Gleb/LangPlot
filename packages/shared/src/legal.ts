@@ -1,12 +1,13 @@
 import { z } from 'zod';
 
-export const LEGAL_VERSION = '1.10-2026-11-30';
+export const LEGAL_VERSION = '1.11-2026-12-04';
 // Clarifying purchase/refund terms does not change marketing purposes or processors.
 export const MARKETING_CONSENT_VERSIONS = [
   '1.6-2026-11-20',
   '1.7-2026-11-22',
   '1.8-2026-11-22',
   '1.9-2026-11-25',
+  '1.10-2026-11-30',
   LEGAL_VERSION,
 ] as const;
 export const legalLinks = {

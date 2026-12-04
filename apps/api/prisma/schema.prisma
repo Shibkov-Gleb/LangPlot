@@ -387,6 +387,13 @@ model BillingCard {
   createdAt DateTime @default(now())
 }
 model BillingOrder {
+  invoiceId Int @unique @default(autoincrement())
+  providerTest Boolean @default(false)
+  merchantLogin String?
+  dispatchState String?
+  dispatchAt DateTime?
+  lastCheckedAt DateTime?
+  paymentMethod String?
   id String @id @default(uuid())
   userId String
   user User @relation(fields:[userId], references:[id], onDelete:Cascade)
@@ -428,6 +435,11 @@ model BillingConsent {
   @@unique([userId,requestId])
 }
 model BillingRefund {
+  providerRequestId String? @unique
+  dispatchState String?
+  dispatchAt DateTime?
+  approvedAt DateTime?
+  providerError String?
   id String @id @default(uuid())
   userId String
   user User @relation(fields:[userId], references:[id], onDelete:Cascade)
@@ -446,6 +458,10 @@ model BillingRefund {
   @@index([status,dueAt])
 }
 model BillingNotice {
+  email String?
+  mailStatus String @default("NONE")
+  mailAttempts Int @default(0)
+  mailAttemptAt DateTime?
   id String @id @default(uuid())
   userId String
   user User @relation(fields:[userId], references:[id], onDelete:Cascade)

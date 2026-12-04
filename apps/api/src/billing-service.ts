@@ -16,6 +16,7 @@ import { db } from './db.js';
 import { config } from './config.js';
 import { ApiError } from './errors.js';
 import { StubBillingGateway, type BillingGateway } from './billing-provider.js';
+import { robokassaAvailability, requireRobokassaReady } from './robokassa.js';
 type Tx = Prisma.TransactionClient;
 const gateway = new StubBillingGateway();
 export const billingMode = () => config.BILLING_MODE;
@@ -92,7 +93,7 @@ export async function subscriptionSnapshot(user: User) {
   ]);
   const state = accessState(account, user.role);
   return BillingResponse.parse({
-    mode: billingMode(),
+    ...robokassaAvailability(),
     plan: { id: plan.id, amount: plan.amount, hours: plan.hours, currency: 'RUB' },
     state,
     access: ['STAFF', 'LEGACY', 'TRIAL', 'ACTIVE'].includes(state),
@@ -115,7 +116,13 @@ export async function subscriptionSnapshot(user: User) {
       start: date(o.periodStart),
       end: date(o.periodEnd),
       autoRenew: o.autoRenew,
-      simulated: o.provider === 'stub',
+      simulated: o.provider === 'stub' || o.providerTest,
+      invoiceId: o.invoiceId,
+      checkoutAvailable:
+        o.provider === 'robokassa' &&
+        o.kind === 'PURCHASE' &&
+        o.status === 'PENDING' &&
+        o.createdAt.getTime() + 900000 > Date.now(),
       receiptStatus: o.receiptStatus,
       failure: o.failure,
     })),
@@ -137,7 +144,7 @@ export async function subscriptionSnapshot(user: User) {
     })),
   });
 }
-async function locked<T>(
+export async function locked<T>(
   userId: string,
   operation: (tx: Tx, user: User, account: BillingAccount) => Promise<T>,
 ) {
@@ -151,14 +158,39 @@ async function locked<T>(
     { timeout: 15000 },
   );
 }
-async function notice(tx: Tx, userId: string, key: string, kind: string, text: string) {
+export async function notice(
+  tx: Tx,
+  userId: string,
+  key: string,
+  kind: string,
+  text: string,
+  email?: string,
+) {
+  const recipient =
+    billingMode() === 'robokassa'
+      ? (email ??
+        (await tx.user.findUnique({ where: { id: userId }, select: { email: true } }))?.email)
+      : null;
   await tx.billingNotice.upsert({
     where: { key },
     update: {},
-    create: { userId, key, kind, text },
+    create: {
+      userId,
+      key,
+      kind,
+      text,
+      email: recipient,
+      mailStatus: recipient ? 'PENDING' : 'NONE',
+    },
   });
 }
-async function consent(tx: Tx, userId: string, requestId: string, kind: string, text: string) {
+export async function consent(
+  tx: Tx,
+  userId: string,
+  requestId: string,
+  kind: string,
+  text: string,
+) {
   const existing = await tx.billingConsent.findUnique({
     where: { userId_requestId: { userId, requestId } },
   });
@@ -186,7 +218,7 @@ function configured() {
       'Платёжная форма пока недоступна. Деньги не списываются.',
     );
 }
-async function cancelPending(tx: Tx, userId: string) {
+export async function cancelPending(tx: Tx, userId: string) {
   await tx.billingOrder.updateMany({
     where: { userId, status: 'PENDING' },
     data: { status: 'CANCELLED', failure: 'ACCOUNT_CHANGED' },
@@ -224,7 +256,9 @@ export async function attachStubCard(userId: string, requestId: string) {
   });
 }
 export async function createCheckout(userId: string, input: z.infer<typeof CheckoutInput>) {
-  configured();
+  const real = billingMode() === 'robokassa';
+  if (real) requireRobokassaReady();
+  else configured();
   return locked(userId, async (tx, user, account) => {
     const existing = await tx.billingOrder.findUnique({
       where: { userId_requestId: { userId, requestId: input.requestId } },
@@ -259,11 +293,25 @@ export async function createCheckout(userId: string, input: z.infer<typeof Check
         'Разрешение регулярных списаний должно быть отдельным и явным.',
       );
     const card = account.cardId
-      ? await tx.billingCard.findFirst({ where: { id: account.cardId, userId, revokedAt: null } })
+      ? await tx.billingCard.findFirst({
+          where: {
+            id: account.cardId,
+            userId,
+            revokedAt: null,
+            provider: real ? 'robokassa' : 'stub',
+          },
+        })
       : null;
-    if (input.autoRenew && !card)
+    if (input.autoRenew && real && !robokassaAvailability().recurringAvailable)
+      throw new ApiError(
+        409,
+        'RECURRING_UNAVAILABLE',
+        'Автопродление пока недоступно. Можно оплатить один период.',
+      );
+    if (input.autoRenew && !card && !real)
       throw new ApiError(409, 'CARD_REQUIRED', 'Сначала добавьте способ оплаты.');
-    const text = `Тестовый заказ: ${rubles(plan.amount)} за ${plan.hours} часов. ${input.autoRenew ? 'Разрешаю ООО «РОБОКАССА» (ИНН 5047063929) по поручению исполнителя списывать эту сумму каждые 30 суток до отключения.' : 'Один период, без регулярных списаний.'} Редакция ${input.legalVersion}.`;
+    if (real) await cancelPending(tx, userId);
+    const text = `${real ? 'Заказ' : 'Тестовый заказ'}: ${rubles(plan.amount)} за ${plan.hours} часов. ${input.autoRenew ? 'Разрешаю ООО «РОБОКАССА» (ИНН 5047063929) по поручению исполнителя списывать эту сумму каждые 30 суток до отключения.' : 'Один период, без регулярных списаний.'} Редакция ${input.legalVersion}.`;
     const order = await tx.billingOrder.create({
       data: {
         userId,
@@ -277,13 +325,24 @@ export async function createCheckout(userId: string, input: z.infer<typeof Check
         autoRenew: input.autoRenew,
         cardId: card?.id,
         accountRevision: account.revision,
+        provider: real ? 'robokassa' : 'stub',
+        providerTest: real && config.ROBOKASSA_TEST_MODE === 'true',
+        merchantLogin: real ? config.ROBOKASSA_MERCHANT_LOGIN : null,
+        receiptStatus: real ? 'PENDING' : 'SIMULATED',
       },
     });
     await consent(tx, userId, input.requestId, input.autoRenew ? 'RECURRING' : 'PURCHASE', text);
     return order;
   });
 }
-async function grant(tx: Tx, user: User, account: BillingAccount, order: BillingOrder, at: Date) {
+export async function grant(
+  tx: Tx,
+  user: User,
+  account: BillingAccount,
+  order: BillingOrder,
+  at: Date,
+  paymentId?: string,
+) {
   const start = account.accessUntil && account.accessUntil >= at ? account.accessUntil : at;
   const end = new Date(start.getTime() + order.hours * 3600000);
   await tx.billingOrder.update({
@@ -293,7 +352,9 @@ async function grant(tx: Tx, user: User, account: BillingAccount, order: Billing
       paidAt: at,
       periodStart: start,
       periodEnd: end,
-      providerPaymentId: 'stub:' + order.id,
+      providerPaymentId: paymentId ?? 'stub:' + order.id,
+      receiptStatus:
+        order.provider === 'robokassa' ? (order.providerTest ? 'TEST' : 'SUBMITTED') : 'SIMULATED',
     },
   });
   await tx.billingAccount.update({
@@ -305,6 +366,7 @@ async function grant(tx: Tx, user: User, account: BillingAccount, order: Billing
       nextPaymentAt: order.autoRenew ? end : null,
       planId: order.planId,
       consentId: order.kind === 'RENEWAL' ? account.consentId : order.requestId,
+      ...(order.provider === 'robokassa' ? { cardId: order.autoRenew ? order.cardId : null } : {}),
       revision: { increment: 1 },
     },
   });
@@ -313,12 +375,20 @@ async function grant(tx: Tx, user: User, account: BillingAccount, order: Billing
       where: { id: user.id },
       data: { role: 'SUBSCRIBER', subscribedAt: at },
     });
+  if (order.provider === 'robokassa' && !order.providerTest)
+    await tx.firstPayment.createMany({
+      data: [{ userId: user.id, confirmationId: 'robokassa:' + order.invoiceId, paidAt: at }],
+      skipDuplicates: true,
+    });
   await notice(
     tx,
     user.id,
     'paid:' + order.id,
     'PAYMENT',
-    `Тестовый период ${rubles(order.amount)} открыт до ${billingDate(end)}. ${order.autoRenew ? 'Следующая тестовая оплата — ' + billingDate(end) + '.' : 'Автопродление выключено.'} Реального платежа и чека НПД не было.`,
+    order.provider === 'robokassa'
+      ? `${order.providerTest ? 'Тестовый платёж подтверждён' : 'Оплата подтверждена'}: ${rubles(order.amount)}. Доступ до ${billingDate(end)}. ${order.autoRenew ? 'Следующее списание — ' + billingDate(end) + '.' : 'Автопродление выключено.'} ${order.providerTest ? 'Деньги не списывались.' : 'Чек направляет Robokassa на указанную при оплате почту.'}`
+      : `Тестовый период ${rubles(order.amount)} открыт до ${billingDate(end)}. ${order.autoRenew ? 'Следующая тестовая оплата — ' + billingDate(end) + '.' : 'Автопродление выключено.'} Реального платежа и чека НПД не было.`,
+    order.email,
   );
 }
 export async function settleStub(
@@ -330,6 +400,8 @@ export async function settleStub(
   await locked(userId, async (tx, user, account) => {
     const order = await tx.billingOrder.findFirst({ where: { id: orderId, userId } });
     if (!order) throw new ApiError(404, 'ORDER_NOT_FOUND', 'Заказ не найден.');
+    if (order.provider !== 'stub')
+      throw new ApiError(409, 'REAL_ORDER', 'Этот заказ подтверждается только платёжной системой.');
     if (order.status !== 'PENDING') return;
     const now = new Date();
     if (
@@ -430,6 +502,12 @@ async function refundRemaining(
   });
 }
 export async function terminateNow(userId: string, requestId: string, now = new Date()) {
+  const active = await db.billingOrder.findFirst({
+    where: { userId, status: 'SUCCEEDED', periodStart: { lte: now }, periodEnd: { gt: now } },
+    orderBy: { periodEnd: 'desc' },
+  });
+  if (active?.provider === 'robokassa')
+    return (await import('./robokassa-service.js')).terminateReal(userId, requestId, now);
   await locked(userId, async (tx, user, account) => {
     if (account.terminatedAt) return;
     const event = await consent(
@@ -506,7 +584,11 @@ export async function requestRefund(
       where: { id: input.orderId, userId, status: 'SUCCEEDED' },
     });
     if (!order) throw new ApiError(404, 'ORDER_NOT_FOUND', 'Подтверждённый заказ не найден.');
-    if (await tx.billingRefund.findFirst({ where: { orderId: order.id, status: 'REQUESTED' } }))
+    if (
+      await tx.billingRefund.findFirst({
+        where: { orderId: order.id, status: { in: ['REQUESTED', 'PROCESSING', 'UNKNOWN'] } },
+      })
+    )
       throw new ApiError(409, 'REFUND_PENDING', 'Обращение по этому заказу уже рассматривается.');
     const sum = await tx.billingRefund.aggregate({
       where: { orderId: order.id, status: 'SUCCEEDED' },
@@ -540,6 +622,17 @@ export async function processRefund(
   decision: 'approve' | 'reject',
   explanation = '',
 ) {
+  const targetOrder = await db.billingRefund.findUnique({
+    where: { id: refundId },
+    select: { order: { select: { provider: true } } },
+  });
+  if (targetOrder?.order.provider === 'robokassa')
+    return (await import('./robokassa-service.js')).decideRealRefund(
+      refundId,
+      actorId,
+      decision,
+      explanation,
+    );
   const row = await db.billingRefund.findUnique({ where: { id: refundId } });
   if (!row) throw new ApiError(404, 'REFUND_NOT_FOUND', 'Обращение не найдено.');
   await locked(row.userId, async (tx, user, account) => {
@@ -614,6 +707,7 @@ export async function processBillingDue(now = new Date(), provider: BillingGatew
     },
     data: { role: 'USER', subscribedAt: null },
   });
+  await (await import('./robokassa-service.js')).processRealBilling(now);
   if (billingMode() !== 'stub') return;
   const upcoming = await db.billingAccount.findMany({
     where: {
@@ -639,6 +733,11 @@ export async function processBillingDue(now = new Date(), provider: BillingGatew
   for (const candidate of due)
     await locked(candidate.userId, async (tx, user, account) => {
       if (!account.autoRenew || !account.nextPaymentAt || account.nextPaymentAt > now) return;
+      if (
+        account.cardId &&
+        (await tx.billingCard.findUnique({ where: { id: account.cardId } }))?.provider !== 'stub'
+      )
+        return;
       const plan = await currentPlan(tx),
         card = account.cardId
           ? await tx.billingCard.findFirst({

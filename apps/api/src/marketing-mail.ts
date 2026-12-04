@@ -6,17 +6,21 @@ export const escapeHtml = (s: string) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!,
   );
-export function mailConfiguration(kind: 'marketing' | 'support' | 'account' = 'marketing') {
+export function mailConfiguration(
+  kind: 'marketing' | 'support' | 'account' | 'billing' = 'marketing',
+) {
   const freeDomain =
     /@(mail\.ru|inbox\.ru|bk\.ru|list\.ru|gmail\.com|yandex\.(ru|com)|ya\.ru|rambler\.ru|outlook\.com|hotmail\.com)$/i.test(
       config.MAIL_FROM_EMAIL,
     );
   const configured =
-    (kind === 'marketing'
-      ? config.MARKETING_ENABLED
-      : kind === 'support'
-        ? config.SUPPORT_EMAIL_ENABLED
-        : config.PASSWORD_RECOVERY_ENABLED) === 'true' &&
+    (kind === 'billing'
+      ? config.BILLING_EMAIL_ENABLED
+      : kind === 'marketing'
+        ? config.MARKETING_ENABLED
+        : kind === 'support'
+          ? config.SUPPORT_EMAIL_ENABLED
+          : config.PASSWORD_RECOVERY_ENABLED) === 'true' &&
     config.MAIL_PROVIDER === 'unisender-go' &&
     !!config.UNISENDER_GO_API_KEY &&
     !/replace|change_me|placeholder/i.test(config.UNISENDER_GO_API_KEY) &&

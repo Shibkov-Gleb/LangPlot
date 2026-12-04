@@ -40,6 +40,8 @@ beforeAll(async () => {
   process.env.DATABASE_URL = url.toString();
   process.env.NODE_ENV = 'test';
   process.env.BILLING_MODE = 'stub';
+  process.env.ROBOKASSA_PASSWORD2 = '';
+  process.env.ROBOKASSA_TEST_PASSWORD2 = '';
   process.env.CHAT_PROVIDER = 'local';
   process.env.LOCAL_DEMO_MODE = 'true';
   execFileSync(

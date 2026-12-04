@@ -29,25 +29,5 @@ export class StubBillingGateway implements BillingGateway {
     );
   }
 }
-// No endpoint, credentials or network calls until the real adapter is commissioned.
-export class RobokassaBillingGateway implements BillingGateway {
-  readonly kind = 'robokassa';
-  private unavailable(): never {
-    throw new ApiError(503, 'PAYMENT_PROVIDER_NOT_CONFIGURED', 'Robokassa пока не подключена.');
-  }
-  async checkout(_orderId: string): Promise<never> {
-    return this.unavailable();
-  }
-  async recurring(_orderId: string, _token: string): Promise<never> {
-    return this.unavailable();
-  }
-  async refund(_refundId: string, _paymentId: string, _amount: number): Promise<never> {
-    return this.unavailable();
-  }
-  async revoke(_token: string): Promise<never> {
-    return this.unavailable();
-  }
-  async verifyNotification(_body: unknown): Promise<never> {
-    return this.unavailable();
-  }
-}
+// Real payments use RobokassaClient and the durable workflow in robokassa-service.
+// Unlike the simulator, accepting a recurring/refund request is not a settlement.

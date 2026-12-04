@@ -119,7 +119,7 @@ export function purgeStatements(plan, schema = 'public') {
     RAISE EXCEPTION 'Unknown table; purge cancelled';
   END IF;
 END $purge_guard$`,
-    `TRUNCATE TABLE ${targets} RESTART IDENTITY RESTRICT`,
+    `TRUNCATE TABLE ${targets} CONTINUE IDENTITY RESTRICT`,
   ];
 }
 export function purgeSql(plan, schema = 'public') {

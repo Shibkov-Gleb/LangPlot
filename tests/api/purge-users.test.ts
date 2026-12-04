@@ -169,6 +169,10 @@ it('clears all accounts including admins, orphan visits and restricted reference
   expect(await db.contentVersion.findUnique({ where: { id: content.id } })).toEqual(content);
   expect(await db.billingPlan.findMany()).toEqual(plans);
   expect(after._prisma_migrations).toBe(migrationCount);
+  const [sequence] = await db.$queryRawUnsafe<{ value: bigint }[]>(
+    `SELECT nextval(pg_get_serial_sequence('${table('BillingOrder')}', 'invoiceId')) AS value`,
+  );
+  expect(Number(sequence!.value)).toBeGreaterThan(order.invoiceId);
   await purge(purgePlan({ counts: after })); // A retry over an already empty database is safe.
 });
 

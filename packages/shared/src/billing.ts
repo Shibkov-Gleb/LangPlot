@@ -46,19 +46,24 @@ export const BillingOrder = z.object({
   simulated: z.boolean(),
   receiptStatus: z.string(),
   failure: z.string().nullable(),
+  invoiceId: z.number().int().optional(),
+  checkoutAvailable: z.boolean().default(false),
 });
 export const BillingRefund = z.object({
   id: z.string(),
   orderId: z.string(),
   amount: z.number().int(),
   reason: z.string(),
-  status: z.enum(['REQUESTED', 'SUCCEEDED', 'FAILED', 'REJECTED']),
+  status: z.enum(['REQUESTED', 'PROCESSING', 'UNKNOWN', 'SUCCEEDED', 'FAILED', 'REJECTED']),
   requestedAt: date,
   dueAt: date,
   processedAt: date.nullable(),
 });
 export const BillingResponse = z.object({
-  mode: z.enum(['stub', 'disabled']),
+  mode: z.enum(['stub', 'disabled', 'robokassa']),
+  testMode: z.boolean().default(false),
+  configured: z.boolean().default(false),
+  recurringAvailable: z.boolean().default(false),
   plan: BillingPlan,
   state: z.enum(['STAFF', 'LEGACY', 'TRIAL', 'ACTIVE', 'EXPIRED', 'TERMINATED']),
   access: z.boolean(),

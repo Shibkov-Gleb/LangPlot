@@ -58,7 +58,7 @@ test('rejects unknown schemas and produces a transactional, explicit RESTRICT pu
   assert.match(statement, /^BEGIN;/);
   assert.match(
     statement,
-    /TRUNCATE TABLE "public"\."Session", "public"\."User" RESTART IDENTITY RESTRICT;/,
+    /TRUNCATE TABLE "public"\."Session", "public"\."User" CONTINUE IDENTITY RESTRICT;/,
   );
   assert(!statement.includes('CASCADE'));
   assert(!statement.includes('TRUNCATE TABLE "public"."ContentVersion"'));

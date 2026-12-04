@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { randomBytes } from 'node:crypto';
 import {
   BillingRequest,
   CheckoutInput,
@@ -11,6 +12,9 @@ import { app } from './app.js';
 import { db } from './db.js';
 import { ApiError } from './errors.js';
 import { requireUser, requireStaff } from './session.js';
+import { ROBOKASSA_PAY_URL, robokassaAvailability } from './robokassa.js';
+import { checkoutFields, reconcileRefund } from './robokassa-service.js';
+import { escapeHtml, mailConfiguration } from './marketing-mail.js';
 import {
   subscriptionSnapshot,
   hasCourseAccess,
@@ -24,6 +28,7 @@ import {
   processBillingDue,
 } from './billing-service.js';
 export function registerBillingRoutes() {
+  app.get('/api/billing/availability', (_req, res) => res.json(robokassaAvailability()));
   app.use('/api', async (req, _res, next) => {
     if (
       req.user &&
@@ -57,7 +62,7 @@ export function registerBillingRoutes() {
         o.id,
         o.status,
         o.amount,
-        'Тестовый',
+        o.provider === 'stub' || o.providerTest ? 'Тестовый' : 'Реальный',
         o.createdAt.toISOString(),
         o.periodStart?.toISOString(),
         o.periodEnd?.toISOString(),
@@ -82,7 +87,32 @@ export function registerBillingRoutes() {
   });
   app.post('/api/billing/checkout', requireUser, async (req, res) => {
     const order = await createCheckout(req.user!.id, CheckoutInput.parse(req.body));
-    res.json({ orderId: order.id });
+    res.json({
+      orderId: order.id,
+      checkoutUrl:
+        order.provider === 'robokassa' ? '/api/billing/orders/' + order.id + '/pay' : null,
+    });
+  });
+  app.get('/api/billing/orders/:id/pay', requireUser, async (req, res) => {
+    const fields = await checkoutFields(req.user!.id, z.string().uuid().parse(req.params.id));
+    const nonce = randomBytes(18).toString('base64');
+    res.setHeader(
+      'Content-Security-Policy',
+      `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; form-action https://auth.robokassa.ru; base-uri 'none'; frame-ancestors 'none'`,
+    );
+    res.setHeader('Referrer-Policy', 'no-referrer');
+    res.type('html').send(
+      `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Переход к оплате — LangPlot</title><style nonce="${nonce}">body{background:#0b1116;color:#edf4ee;font:16px/1.7 system-ui;max-width:560px;padding:60px 24px;margin:auto}button{padding:14px 20px;font:inherit;background:#b5edcf;border:0;border-radius:8px;cursor:pointer}a{color:#b5edcf}</style><h1>Переходим к оплате</h1><p>Данные карты вводятся на защищённой странице Robokassa.</p><form method="post" action="${ROBOKASSA_PAY_URL}">${Object.entries(
+        fields,
+      )
+        .map(
+          ([key, value]) =>
+            `<input type="hidden" name="${escapeHtml(key)}" value="${escapeHtml(value)}">`,
+        )
+        .join(
+          '',
+        )}<button>Открыть Robokassa</button></form><p><a href="/dashboard/subscription">Вернуться к подписке</a></p><script nonce="${nonce}">document.forms[0].submit()</script></html>`,
+    );
   });
   app.post('/api/billing/orders/:id/simulate', requireUser, async (req, res) => {
     await settleStub(req.user!.id, String(req.params.id), StubOutcome.parse(req.body).outcome);
@@ -103,13 +133,6 @@ export function registerBillingRoutes() {
   app.post('/api/billing/refunds', requireUser, async (req, res) => {
     await requestRefund(req.user!.id, RefundInput.parse(req.body));
     await send(req, res);
-  });
-  app.post('/api/billing/robokassa/notification', (_req, _res) => {
-    throw new ApiError(
-      503,
-      'PAYMENT_PROVIDER_NOT_CONFIGURED',
-      'Robokassa пока не подключена. Уведомление не принято.',
-    );
   });
   app.get('/api/admin/billing', requireUser, requireStaff, async (req, res) => {
     const filter = z
@@ -132,7 +155,7 @@ export function registerBillingRoutes() {
       }),
       db.billingOrder.count({ where }),
       db.billingRefund.findMany({
-        where: { status: { in: ['REQUESTED', 'FAILED'] } },
+        where: { status: { in: ['REQUESTED', 'PROCESSING', 'UNKNOWN', 'FAILED'] } },
         orderBy: { dueAt: 'asc' },
         take: 100,
       }),
@@ -153,7 +176,9 @@ export function registerBillingRoutes() {
       page: filter.page,
       refunds,
       metrics: { trial, legacy, active },
-      simulated: true,
+      simulated: robokassaAvailability().testMode,
+      provider: robokassaAvailability(),
+      billingMail: mailConfiguration('billing').configured,
     });
   });
   app.get('/api/admin/billing/export', requireUser, requireStaff, async (req, res) => {
@@ -174,10 +199,12 @@ export function registerBillingRoutes() {
       '"';
     const columns = [
       'Заказ',
+      'Счёт Robokassa',
       'Псевдонимный ID ученика',
       'Статус',
       'Сумма, коп.',
       'Провайдер',
+      'Режим',
       'Создан',
       'Оплачен',
       'Начало доступа',
@@ -185,10 +212,12 @@ export function registerBillingRoutes() {
     ];
     const rows = orders.map((o) => [
       o.id,
+      o.invoiceId,
       o.userId,
       o.status,
       o.amount,
       o.provider,
+      o.provider === 'stub' || o.providerTest ? 'Тестовый' : 'Реальный',
       o.createdAt.toISOString(),
       o.paidAt?.toISOString(),
       o.periodStart?.toISOString(),
@@ -213,4 +242,23 @@ export function registerBillingRoutes() {
     await processBillingDue();
     res.json({ ok: true });
   });
+  app.post(
+    '/api/admin/billing/refunds/:id/reconcile',
+    requireUser,
+    requireStaff,
+    async (req, res) => {
+      if (req.user!.role !== 'SUPERADMIN')
+        throw new ApiError(
+          403,
+          'SUPERADMIN_REQUIRED',
+          'Ручная сверка доступна главному администратору.',
+        );
+      const input = z
+        .object({ providerRequestId: z.string().uuid(), confirmedInDashboard: z.literal(true) })
+        .strict()
+        .parse(req.body);
+      await reconcileRefund(String(req.params.id), input.providerRequestId, req.user!.id);
+      res.json({ ok: true });
+    },
+  );
 }

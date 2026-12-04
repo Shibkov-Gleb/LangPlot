@@ -2,10 +2,17 @@ import express from 'express';
 import { ensureVisit } from './visits.js';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
+import { handleRobokassaNotification } from './robokassa-service.js';
 import rateLimit from 'express-rate-limit';
 import { ProfileResponse, SessionResponse } from '@langplot/shared';
 import { config, localMode } from './config.js';
-import { requestPasswordRecovery, recoveryAvailable, recoverySessionStatus, finishPasswordRecovery, changePassword } from './password-recovery.js';
+import {
+  requestPasswordRecovery,
+  recoveryAvailable,
+  recoverySessionStatus,
+  finishPasswordRecovery,
+  changePassword,
+} from './password-recovery.js';
 import { db } from './db.js';
 import { ApiError, errorHandler } from './errors.js';
 import { unsubscribe, unsubscribePage } from './marketing-preferences.js';
@@ -24,6 +31,40 @@ export const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', config.TRUST_PROXY);
 app.use(helmet());
+// Signed payment callbacks are server-to-server and must precede browser CSRF/session checks.
+app.all(
+  '/api/billing/robokassa/notification',
+  express.urlencoded({ extended: false, limit: '16kb', parameterLimit: 30 }),
+  express.json({ limit: '16kb' }),
+  async (req, res) => {
+    if (!['GET', 'POST'].includes(req.method)) {
+      res.sendStatus(405);
+      return;
+    }
+    res.setHeader('Cache-Control', 'no-store');
+    const result = await handleRobokassaNotification(req.method === 'GET' ? req.query : req.body);
+    res.type('text/plain').send(result);
+  },
+);
+for (const result of ['success', 'fail'])
+  app.all(
+    '/api/billing/robokassa/' + result,
+    express.urlencoded({ extended: false, limit: '16kb', parameterLimit: 30 }),
+    (req, res) => {
+      if (!['GET', 'POST'].includes(req.method)) {
+        res.sendStatus(405);
+        return;
+      }
+      // A browser redirect never changes payment/access state.
+      res.setHeader('Cache-Control', 'no-store');
+      res.redirect(
+        303,
+        config.WEB_ORIGIN +
+          '/dashboard/subscription?payment=' +
+          (result === 'success' ? 'return' : 'fail'),
+      );
+    },
+  );
 // Mail clients post RFC 8058 opt-outs without cookies or an Origin header.
 app.get('/api/marketing/unsubscribe/:token', unsubscribePage);
 app.post(
@@ -102,7 +143,18 @@ app.post('/api/guest/start', startGuest);
 app.post('/api/session/register', authLimit, (req, res) => createAccount(req, res));
 app.post('/api/session/owner', authLimit, (req, res) => createAccount(req, res, true));
 app.post('/api/session/login', authLimit, login);
-const recoveryLimit = rateLimit({ windowMs: 15 * 60000, limit: 8, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: { code: 'RECOVERY_RATE_LIMITED', message: 'Слишком много запросов. Попробуйте через 15 минут.' } } });
+const recoveryLimit = rateLimit({
+  windowMs: 15 * 60000,
+  limit: 8,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: {
+    error: {
+      code: 'RECOVERY_RATE_LIMITED',
+      message: 'Слишком много запросов. Попробуйте через 15 минут.',
+    },
+  },
+});
 app.get('/api/session/recovery', (_req, res) => res.json({ available: recoveryAvailable() }));
 app.post('/api/session/forgot-password', recoveryLimit, requestPasswordRecovery);
 app.get('/api/session/reset-password', recoverySessionStatus);

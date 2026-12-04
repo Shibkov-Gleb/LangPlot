@@ -36,7 +36,7 @@ export async function atomicWrite(file, data, mode = 0o600) {
 export async function patchEnv(file, changes) {
   let text = await readFile(file, 'utf8');
   for (const [key, value] of Object.entries(changes)) {
-    if (!/^[A-Z_]+$/.test(key) || /[\r\n]/.test(value))
+    if (!/^[A-Z_][A-Z0-9_]*$/.test(key) || /[\r\n]/.test(value))
       throw Error('Некорректное изменение окружения.');
     const line = key + '=' + value;
     const pattern = new RegExp('^' + key + '=.*$', 'm');
@@ -133,6 +133,39 @@ export async function configuration(root, { keyRequired = false } = {}) {
     throw Error(
       `Добавьте DEEPSEEK_API_KEY в ${path.basename(file)}. Действующие контейнеры не изменены.`,
     );
+  const billing = raw.BILLING_MODE || 'disabled';
+  if (!['stub', 'disabled', 'robokassa'].includes(billing))
+    throw Error('Некорректный BILLING_MODE.');
+  if (billing === 'robokassa') {
+    if (!['SHA256', 'SHA512', 'MD5'].includes(raw.ROBOKASSA_HASH || 'SHA256'))
+      throw Error('Проверьте ROBOKASSA_HASH.');
+    for (const flag of [
+      'ROBOKASSA_TEST_MODE',
+      'PAYMENTS_ENABLED',
+      'ROBOKASSA_FISCAL_READY',
+      'ROBOKASSA_RECURRING_ENABLED',
+    ]) {
+      if (raw[flag] && !['true', 'false'].includes(raw[flag]))
+        throw Error('Некорректный ' + flag + '.');
+    }
+    const test = raw.ROBOKASSA_TEST_MODE !== 'false';
+    const keys = test
+      ? ['ROBOKASSA_TEST_PASSWORD1', 'ROBOKASSA_TEST_PASSWORD2']
+      : ['ROBOKASSA_PASSWORD1', 'ROBOKASSA_PASSWORD2', 'ROBOKASSA_PASSWORD3'];
+    if (
+      !raw.ROBOKASSA_MERCHANT_LOGIN ||
+      keys.some((key) => !raw[key] || /^(CHANGE_ME|your_|replace)/i.test(raw[key]))
+    )
+      throw Error('Добавьте реквизиты Robokassa для выбранного режима. См. docs/ROBOKASSA.md.');
+    if (!test && (raw.PAYMENTS_ENABLED !== 'true' || raw.ROBOKASSA_FISCAL_READY !== 'true'))
+      throw Error(
+        'Для реальной оплаты нужны PAYMENTS_ENABLED=true и ROBOKASSA_FISCAL_READY=true после настройки магазина.',
+      );
+    if (test && raw.ROBOKASSA_RECURRING_ENABLED === 'true')
+      throw Error(
+        'Автопродление включается только в рабочем магазине после согласования Robokassa.',
+      );
+  }
   const identity = createHash('sha256')
     .update(JSON.stringify([project, user, database, raw.POSTGRES_PASSWORD]))
     .digest('hex');

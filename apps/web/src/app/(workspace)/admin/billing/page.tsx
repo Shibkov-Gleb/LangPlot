@@ -6,6 +6,7 @@ import { Download, RefreshCw } from 'lucide-react';
 import { billingDate, rubles, OkResponse } from '@langplot/shared';
 import { api, body, errorText } from '@/lib/api';
 import { Dialog } from '@/components/dialog';
+import { useProfile } from '@/components/workspace';
 const Response = z.object({
   orders: z.array(
     z.object({
@@ -15,6 +16,10 @@ const Response = z.object({
       status: z.string(),
       kind: z.string(),
       createdAt: z.string(),
+      invoiceId: z.number(),
+      provider: z.string(),
+      providerTest: z.boolean(),
+      dispatchState: z.string().nullable(),
     }),
   ),
   total: z.number(),
@@ -29,12 +34,26 @@ const Response = z.object({
       requestedAt: z.string(),
       dueAt: z.string(),
       calculation: z.unknown(),
+      status: z.string(),
+      approvedAt: z.string().nullable(),
+      providerError: z.string().nullable(),
     }),
   ),
   metrics: z.object({ trial: z.number(), legacy: z.number(), active: z.number() }),
   simulated: z.boolean(),
+  provider: z.object({
+    mode: z.string(),
+    testMode: z.boolean(),
+    configured: z.boolean(),
+    recurringAvailable: z.boolean(),
+  }),
+  billingMail: z.boolean(),
 });
 export default function BillingAdmin() {
+  const { user } = useProfile();
+  const [reconcile, setReconcile] = useState<string | null>(null),
+    [providerId, setProviderId] = useState(''),
+    [matched, setMatched] = useState(false);
   const [data, setData] = useState<z.infer<typeof Response> | null>(null),
     [status, setStatus] = useState(''),
     [page, setPage] = useState(1),
@@ -65,6 +84,7 @@ export default function BillingAdmin() {
       await api('/admin/billing/' + path, OkResponse, { method: 'POST', body: body(input) });
       await reload();
       setDecision(null);
+      setReconcile(null);
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -78,12 +98,21 @@ export default function BillingAdmin() {
         <div>
           <span className="eyebrow">Администрирование</span>
           <h1>Подписки и операции</h1>
-          <p>Сроки доступа, тестовые заказы и обращения о возврате.</p>
+          <p>Сроки доступа, платежи и обращения о возврате.</p>
         </div>
       </header>
       <div className="billing-mode">
-        Robokassa не подключена. Все операции и суммы тестовые; они не являются выручкой и не
-        попадают в конверсию подтверждённых оплат.
+        {data
+          ? data.provider.mode === 'robokassa'
+            ? data.provider.configured
+              ? data.provider.testMode
+                ? 'Robokassa: тестовый режим. Реальных списаний нет.'
+                : 'Robokassa: реальные платежи. Тестовые заказы отмечены отдельно.'
+              : 'Robokassa: настройка не завершена. Новые оплаты недоступны.'
+            : data.provider.mode === 'stub'
+              ? 'Платёжный симулятор. Тестовые заказы не являются выручкой.'
+              : 'Приём новых платежей выключен.'
+          : 'Проверяем платёжные настройки…'}
       </div>
       {error && (
         <p className="error-box" role="alert">
@@ -97,12 +126,17 @@ export default function BillingAdmin() {
               <strong>{data.metrics.trial}</strong>На пробном доступе
             </div>
             <div>
-              <strong>{data.metrics.active}</strong>Активных тестовых подписок
+              <strong>{data.metrics.active}</strong>Активных подписок
             </div>
             <div>
               <strong>{data.metrics.legacy}</strong>Сохранённых бесплатных аккаунтов
             </div>
           </div>
+          <p>
+            Автопродление: {data.provider.recurringAvailable ? 'доступно' : 'выключено'} · Служебные
+            письма:{' '}
+            {data.billingMail ? 'настроены' : 'не настроены; подтверждения сохраняются в кабинете'}
+          </p>
           <section className="panel billing-history">
             <h2>Обращения о возврате · {data.refunds.length}</h2>
             {!data.refunds.length ? (
@@ -122,6 +156,17 @@ export default function BillingAdmin() {
                   </strong>
                   <Link href={'/admin/' + r.userId}>Карточка ученика</Link>
                   <span>Заказ {r.orderId}</span>
+                  <span>
+                    {(
+                      {
+                        REQUESTED: 'Рассмотрение',
+                        PROCESSING: 'Обработка у провайдера',
+                        UNKNOWN: 'Требуется ручная сверка',
+                        FAILED: 'Ошибка исполнения',
+                      } as Record<string, string>
+                    )[r.status] ?? r.status}
+                    {r.approvedAt ? ' · одобрен' : ''}
+                  </span>
                   <small>
                     Принято {billingDate(r.requestedAt)} · срок {billingDate(r.dueAt)}
                   </small>
@@ -132,28 +177,62 @@ export default function BillingAdmin() {
                       ? String(r.calculation.comment)
                       : 'Обращение по заказу'}
                   </p>
-                  <div className="billing-admin-filters">
-                    <button
-                      className="button primary"
-                      disabled={busy}
-                      onClick={() => {
-                        setExplanation('');
-                        setDecision({ id: r.id, amount: r.amount, action: 'approve' });
-                      }}
-                    >
-                      Подтвердить тестовый возврат
-                    </button>
+                  {['REQUESTED', 'FAILED'].includes(r.status) && !r.approvedAt && (
+                    <div className="billing-admin-filters">
+                      <button
+                        className="button primary"
+                        disabled={busy}
+                        onClick={() => {
+                          setExplanation('');
+                          setDecision({ id: r.id, amount: r.amount, action: 'approve' });
+                        }}
+                      >
+                        Одобрить возврат
+                      </button>
+                      <button
+                        className="button secondary"
+                        disabled={busy}
+                        onClick={() => {
+                          setExplanation('');
+                          setDecision({ id: r.id, amount: r.amount, action: 'reject' });
+                        }}
+                      >
+                        Завершить рассмотрение без возврата
+                      </button>
+                    </div>
+                  )}
+                  {r.status === 'FAILED' && r.approvedAt && (
                     <button
                       className="button secondary"
                       disabled={busy}
-                      onClick={() => {
-                        setExplanation('');
-                        setDecision({ id: r.id, amount: r.amount, action: 'reject' });
-                      }}
+                      onClick={() =>
+                        void process('refunds/' + r.id, {
+                          decision: 'approve',
+                          explanation: 'Повтор после подтверждённого отказа провайдера',
+                        })
+                      }
                     >
-                      Завершить рассмотрение без возврата
+                      Повторить после отказа
                     </button>
-                  </div>
+                  )}
+                  {r.status === 'UNKNOWN' && (
+                    <p>
+                      Не создавайте повторный возврат: первый запрос мог быть принят. Сверьте
+                      операцию в кабинете Robokassa.
+                      {user.role === 'SUPERADMIN' && (
+                        <button
+                          className="button secondary"
+                          onClick={() => {
+                            setReconcile(r.id);
+                            setProviderId('');
+                            setMatched(false);
+                          }}
+                        >
+                          Указать найденный возврат
+                        </button>
+                      )}
+                    </p>
+                  )}
                 </article>
               ))
             )}
@@ -206,8 +285,11 @@ export default function BillingAdmin() {
                   {data.orders.map((o) => (
                     <tr key={o.id}>
                       <td>
-                        {o.id.slice(0, 8)}
-                        <small>{o.kind === 'RENEWAL' ? 'Продление' : 'Покупка'}</small>
+                        №{o.invoiceId} · {o.id.slice(0, 8)}
+                        <small>
+                          {o.kind === 'RENEWAL' ? 'Продление' : 'Покупка'} ·{' '}
+                          {o.provider === 'stub' || o.providerTest ? 'Тест' : o.provider}
+                        </small>
                       </td>
                       <td>
                         <Link href={'/admin/' + o.userId}>{o.userId.slice(0, 8)}</Link>
@@ -245,7 +327,10 @@ export default function BillingAdmin() {
           title={decision.action === 'approve' ? 'Подтвердить возврат?' : 'Решение по обращению'}
           onClose={() => setDecision(null)}
         >
-          <p>Сумма обращения: {rubles(decision.amount)}. Операция тестовая.</p>
+          <p>
+            Сумма обращения: {rubles(decision.amount)}. После одобрения реальный возврат передаётся
+            в Robokassa. Выполнение подтверждается отдельно.
+          </p>
           <label className="billing-field">
             Пояснение для пользователя
             <textarea
@@ -275,6 +360,43 @@ export default function BillingAdmin() {
           )}
         </Dialog>
       )}
+      {reconcile && (
+        <Dialog title="Сверка возврата с Robokassa" onClose={() => setReconcile(null)}>
+          <p>
+            Найдите возврат именно по этому платежу в кабинете Robokassa. Укажите UUID заявки. Сумма
+            и уникальность идентификатора будут проверены сервером.
+          </p>
+          <label className="billing-field">
+            UUID возврата
+            <input value={providerId} onChange={(e) => setProviderId(e.target.value.trim())} />
+          </label>
+          <label className="billing-consent">
+            <input
+              type="checkbox"
+              checked={matched}
+              onChange={(e) => setMatched(e.target.checked)}
+            />
+            <span>Проверил магазин, платёж и сумму в кабинете Robokassa.</span>
+          </label>
+          <button
+            className="button primary"
+            disabled={busy || !matched || !z.string().uuid().safeParse(providerId).success}
+            onClick={() =>
+              void process('refunds/' + reconcile + '/reconcile', {
+                providerRequestId: providerId,
+                confirmedInDashboard: true,
+              })
+            }
+          >
+            Сверить и обновить статус
+          </button>
+          {error && (
+            <p role="alert" className="error-box">
+              {error}
+            </p>
+          )}
+        </Dialog>
+      )}
       {exporting && data && (
         <Dialog title="Выгрузка операций" onClose={() => setExporting(false)}>
           <p>
@@ -282,8 +404,9 @@ export default function BillingAdmin() {
             Текущая страница не ограничивает выгрузку.
           </p>
           <p>
-            Столбцы: заказ, псевдонимный ID ученика, статус, сумма в копейках, провайдер, дата
-            заказа и оплаты, начало и конец доступа. Имена и email не включаются.
+            Столбцы: заказ, счёт Robokassa, псевдонимный ID ученика, статус, сумма в копейках,
+            провайдер, режим, дата заказа и оплаты, начало и конец доступа. Имена и email не
+            включаются.
           </p>
           <p>UTF-8 с BOM, разделитель «;».</p>
           <a

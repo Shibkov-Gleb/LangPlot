@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PaymentAvailability } from '@/components/payment-availability';
 import { ArrowRight, Check, ShieldCheck } from 'lucide-react';
 import { Brand } from '@/components/brand';
 import { LandingAccountLink } from '@/components/landing-account-link';
@@ -98,9 +99,7 @@ export default function PublicSubscription() {
               </section>
             </aside>
           </div>
-          <div className="billing-mode" style={{ marginTop: 24 }}>
-            Пока действует тестовая форма: Robokassa не подключена, реальные деньги не списываются.
-          </div>
+          <PaymentAvailability />
           <nav className="billing-legal" aria-label="Условия подписки">
             <Link href="/">На главную</Link>
             <Link href="/purchase#service">Что входит в услугу</Link>

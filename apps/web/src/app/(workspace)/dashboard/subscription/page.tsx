@@ -40,10 +40,46 @@ export default function SubscriptionPage() {
   const [refundOrder, setRefundOrder] = useState(''),
     [reason, setReason] = useState('service_issue'),
     [comment, setComment] = useState('');
+  const [returnId, setReturnId] = useState<string | null>(null);
+  useEffect(() => {
+    if (new URLSearchParams(query).has('payment')) {
+      try {
+        setReturnId(sessionStorage.getItem('langplot-checkout'));
+      } catch {}
+    }
+  }, [query]);
+  const returnedOrder = billing?.orders.find((o) => o.id === returnId);
+  useEffect(() => {
+    if (!returnedOrder) return;
+    if (returnedOrder.status === 'SUCCEEDED')
+      setMessage(
+        returnedOrder.end
+          ? 'Оплата подтверждена. Доступ открыт до ' + billingDate(returnedOrder.end) + '.'
+          : 'Платёж получен после отмены заказа. Обращение на возврат доступно в истории.',
+      );
+    else if (['FAILED', 'CANCELLED'].includes(returnedOrder.status))
+      setMessage(
+        'Оплата не подтверждена. Новый период не открыт. Если деньги списались, напишите в поддержку.',
+      );
+  }, [returnedOrder?.status, returnedOrder?.end]);
   useEffect(() => {
     const params = new URLSearchParams(query);
-    if (params.has('card')) setDialog('card');
-    if (params.get('order')) setOrder(params.get('order'));
+    if (params.has('card') && billing?.mode === 'stub') setDialog('card');
+    if (params.get('order') && billing?.mode === 'stub') setOrder(params.get('order'));
+    if (params.get('payment') === 'fail')
+      setMessage(
+        'Оплата не завершена. Если деньги списались, дождитесь подтверждения в истории или напишите в поддержку.',
+      );
+    if (params.get('payment') === 'return') {
+      setMessage('Проверяем подтверждение оплаты. Результат появится в истории операций.');
+      void reload();
+      let attempts = 0;
+      const timer = setInterval(() => {
+        void reload();
+        if (++attempts >= 30) clearInterval(timer);
+      }, 3000);
+      return () => clearInterval(timer);
+    }
   }, [query]);
   async function act(path: string, input: unknown = {}, success = 'Изменения сохранены.') {
     if (busy) return;
@@ -71,18 +107,29 @@ export default function SubscriptionPage() {
     setBusy(true);
     setError('');
     try {
-      const result = await api('/billing/checkout', z.object({ orderId: z.string() }), {
-        method: 'POST',
-        body: body({
-          requestId: crypto.randomUUID(),
-          planId: billing.plan.id,
-          legalVersion: LEGAL_VERSION,
-          accepted,
-          autoRenew: auto,
-          recurringConsent: recurring,
-          email,
-        }),
-      });
+      const result = await api(
+        '/billing/checkout',
+        z.object({ orderId: z.string(), checkoutUrl: z.string().nullable() }),
+        {
+          method: 'POST',
+          body: body({
+            requestId: crypto.randomUUID(),
+            planId: billing.plan.id,
+            legalVersion: LEGAL_VERSION,
+            accepted,
+            autoRenew: auto,
+            recurringConsent: recurring,
+            email,
+          }),
+        },
+      );
+      if (result.checkoutUrl) {
+        try {
+          sessionStorage.setItem('langplot-checkout', result.orderId);
+        } catch {}
+        window.location.assign(result.checkoutUrl);
+        return;
+      }
       setOrder(result.orderId);
       await reload();
     } catch (e) {
@@ -125,7 +172,7 @@ export default function SubscriptionPage() {
     current?.start && current.end
       ? unusedAmount(current.amount, new Date(current.start), new Date(current.end), new Date())
       : 0;
-  const payable = ['EXPIRED', 'TERMINATED'].includes(billing.state) && billing.mode === 'stub';
+  const payable = ['EXPIRED', 'TERMINATED'].includes(billing.state) && billing.configured;
   const pending = billing.orders.find((o) => o.id === order);
   return (
     <div className="billing-page">
@@ -147,8 +194,18 @@ export default function SubscriptionPage() {
       <div className="billing-mode">
         <ShieldCheck size={18} />
         <span>
-          <strong>Тестовый режим оплаты.</strong> Robokassa пока не подключена. Настоящие карты и
-          деньги не используются.
+          {billing.mode === 'disabled' || !billing.configured ? (
+            'Оплата временно недоступна. Ваш прогресс сохранён.'
+          ) : billing.testMode ? (
+            <>
+              <strong>Тестовый режим оплаты.</strong> Реальные деньги не списываются.
+            </>
+          ) : (
+            <>
+              <strong>Оплата через Robokassa.</strong> Данные карты вводятся на защищённой платёжной
+              странице.
+            </>
+          )}
         </span>
       </div>
       {message && (
@@ -234,7 +291,7 @@ export default function SubscriptionPage() {
               </p>
               <p>
                 {billing.autoRenew && billing.nextPaymentAt
-                  ? 'Следующая тестовая оплата ' +
+                  ? (billing.testMode ? 'Следующая тестовая оплата ' : 'Следующая оплата ') +
                     rubles(billing.plan.amount) +
                     ' — ' +
                     billingDate(billing.nextPaymentAt)
@@ -262,26 +319,28 @@ export default function SubscriptionPage() {
                     rubles(billing.plan.amount) +
                       ' каждые 30 суток. Можно отключить в любой момент.',
                   ],
-                ].map(([value, title, text]) => (
-                  <label
-                    key={String(value)}
-                    className={'billing-renewal ' + (auto === value ? 'selected' : '')}
-                  >
-                    <input
-                      type="radio"
-                      name="renewal"
-                      checked={auto === value}
-                      onChange={() => {
-                        setAuto(Boolean(value));
-                        setRecurring(false);
-                      }}
-                    />
-                    <span>
-                      <strong>{title}</strong>
-                      <small>{text}</small>
-                    </span>
-                  </label>
-                ))}
+                ]
+                  .filter(([value]) => !value || billing.recurringAvailable)
+                  .map(([value, title, text]) => (
+                    <label
+                      key={String(value)}
+                      className={'billing-renewal ' + (auto === value ? 'selected' : '')}
+                    >
+                      <input
+                        type="radio"
+                        name="renewal"
+                        checked={auto === value}
+                        onChange={() => {
+                          setAuto(Boolean(value));
+                          setRecurring(false);
+                        }}
+                      />
+                      <span>
+                        <strong>{title}</strong>
+                        <small>{text}</small>
+                      </span>
+                    </label>
+                  ))}
               </fieldset>
               <label className="billing-field">
                 Email для подтверждения и чека
@@ -308,7 +367,12 @@ export default function SubscriptionPage() {
                   .
                 </span>
               </label>
-              <Link className="billing-purchase-link" href="/purchase" target="_blank" rel="noreferrer">
+              <Link
+                className="billing-purchase-link"
+                href="/purchase"
+                target="_blank"
+                rel="noreferrer"
+              >
                 Состав доступа, порядок оплаты и возврата
               </Link>
               {auto && (
@@ -322,11 +386,11 @@ export default function SubscriptionPage() {
                   <span>
                     Разрешаю ООО «РОБОКАССА» (ИНН 5047063929) по поручению исполнителя списывать{' '}
                     {rubles(billing.plan.amount)} с выбранного способа оплаты каждые 30 суток до
-                    отключения. В этом режиме операции тестовые.
+                    отключения. {billing.testMode && 'В этом режиме операции тестовые.'}
                   </span>
                 </label>
               )}
-              {auto && !billing.card && (
+              {auto && !billing.card && billing.mode === 'stub' && (
                 <p>
                   Для автопродления{' '}
                   <button
@@ -340,7 +404,8 @@ export default function SubscriptionPage() {
                 </p>
               )}
               <p className="billing-fine">
-                Первый период начнётся после подтверждения тестового платежа.{' '}
+                Первый период начнётся после подтверждения {billing.testMode ? 'тестового ' : ''}
+                платежа.{' '}
                 {auto
                   ? 'При подтверждении сейчас следующее продление — ' +
                     billingDate(new Date(Date.now() + billing.plan.hours * 3600000)) +
@@ -349,13 +414,21 @@ export default function SubscriptionPage() {
               </p>
               <button
                 className="button primary"
-                disabled={busy || !accepted || (auto && (!recurring || !billing.card))}
+                disabled={
+                  busy ||
+                  !accepted ||
+                  (auto &&
+                    (!recurring ||
+                      !billing.recurringAvailable ||
+                      (billing.mode === 'stub' && !billing.card)))
+                }
               >
-                К тестовой оплате · {rubles(billing.plan.amount)} <ArrowRight size={16} />
+                {billing.testMode ? 'К тестовой оплате' : 'Перейти к оплате'} ·{' '}
+                {rubles(billing.plan.amount)} <ArrowRight size={16} />
               </button>
             </form>
           )}
-          {!billing.access && billing.mode === 'disabled' && (
+          {!billing.access && !billing.configured && (
             <p>
               Платёжная форма пока недоступна. Окончание доступа не создаёт задолженности.{' '}
               <Link href="/dashboard/contact">Напишите в поддержку</Link>.
@@ -370,10 +443,15 @@ export default function SubscriptionPage() {
               <>
                 <p>
                   <strong>
-                    {billing.card.brand} •••• {billing.card.last4}
+                    {billing.card.brand}
+                    {billing.card.last4 ? ' •••• ' + billing.card.last4 : ' · автопродление'}
                   </strong>
                 </p>
-                <small>Тестовый идентификатор. Полные реквизиты не вводились и не хранятся.</small>
+                <small>
+                  {billing.card.simulated
+                    ? 'Тестовый способ оплаты.'
+                    : 'Разрешение на продление через Robokassa. Номер карты и CVV в LangPlot не хранятся.'}
+                </small>
                 <button className="billing-text-button" onClick={() => setDialog('revoke')}>
                   Запретить списания с этого способа оплаты
                 </button>
@@ -382,16 +460,19 @@ export default function SubscriptionPage() {
               <>
                 <p>Карта не добавлена</p>
                 <small>
-                  Можно добавить сейчас или при оформлении подписки. Само добавление не включает
-                  автопродление.
+                  {billing.mode === 'stub'
+                    ? 'Можно добавить тестовый способ оплаты.'
+                    : 'Выберите способ на странице Robokassa при оплате первого периода. Во время бесплатного срока карта не требуется.'}
                 </small>
-                <button
-                  className="button secondary"
-                  disabled={billing.mode !== 'stub'}
-                  onClick={() => setDialog('card')}
-                >
-                  Добавить способ оплаты
-                </button>
+                {billing.mode === 'stub' && (
+                  <button
+                    className="button secondary"
+                    disabled={billing.mode !== 'stub'}
+                    onClick={() => setDialog('card')}
+                  >
+                    Добавить способ оплаты
+                  </button>
+                )}
               </>
             )}
           </section>
@@ -441,7 +522,9 @@ export default function SubscriptionPage() {
         <header>
           <div>
             <h2>История операций</h2>
-            <p>Тестовые заказы, подтверждения и обращения о возврате.</p>
+            <p>
+              Платежи, подтверждения и обращения о возврате. Тестовые операции отмечены отдельно.
+            </p>
           </div>
           <a className="button secondary" href="/api/billing/export">
             <Download size={16} /> Полная история CSV
@@ -473,7 +556,9 @@ export default function SubscriptionPage() {
                     </td>
                     <td>
                       {rubles(o.amount)}
-                      <small>Тестовая операция</small>
+                      <small>
+                        {o.simulated ? 'Тестовая операция' : 'Robokassa · счёт ' + o.invoiceId}
+                      </small>
                     </td>
                     <td>
                       {
@@ -484,11 +569,24 @@ export default function SubscriptionPage() {
                           CANCELLED: 'Отменён',
                         }[o.status]
                       }
-                      <small>Чек НПД не формировался</small>
+                      <small>
+                        {o.receiptStatus === 'SUBMITTED'
+                          ? 'Данные для чека переданы Robokassa'
+                          : o.simulated
+                            ? 'Реального чека нет'
+                            : 'Чек после оплаты'}
+                      </small>
                     </td>
                     <td>{o.end ? billingDate(o.end) : 'Не открыт'}</td>
                     <td>
-                      {o.status === 'PENDING' ? (
+                      {o.checkoutAvailable && billing.mode === 'robokassa' ? (
+                        <a
+                          className="billing-text-button"
+                          href={'/api/billing/orders/' + o.id + '/pay'}
+                        >
+                          Продолжить оплату
+                        </a>
+                      ) : o.status === 'PENDING' && billing.mode === 'stub' && o.simulated ? (
                         <button className="billing-text-button" onClick={() => setOrder(o.id)}>
                           Открыть
                         </button>
@@ -517,7 +615,11 @@ export default function SubscriptionPage() {
               {
                 {
                   REQUESTED: 'Обращение рассматривается',
-                  SUCCEEDED: 'Тестовый возврат подтверждён',
+                  PROCESSING: 'Возврат обрабатывается платёжной системой',
+                  UNKNOWN: 'Поддержка сверяет результат с платёжной системой',
+                  SUCCEEDED: billing.orders.find((o) => o.id === r.orderId)?.simulated
+                    ? 'Тестовый возврат подтверждён'
+                    : 'Возврат выполнен',
                   FAILED: 'Требует повторной обработки',
                   REJECTED: 'Решение принято — свяжитесь с поддержкой',
                 }[r.status]
@@ -548,7 +650,7 @@ export default function SubscriptionPage() {
         </a>
         <span>Все даты — по Москве (UTC+3)</span>
       </footer>
-      {dialog === 'card' && (
+      {dialog === 'card' && billing.mode === 'stub' && (
         <PaymentDialog error={error} title="Добавить способ оплаты" onClose={() => setDialog(null)}>
           <p>
             Настоящая карта будет добавляться на защищённой странице Robokassa. Сейчас доступна
@@ -615,7 +717,10 @@ export default function SubscriptionPage() {
             <strong>{rubles(estimated)}</strong>
             <small>
               Пропорционально оставшемуся времени, без дополнительных удержаний. Точная сумма
-              рассчитывается в момент подтверждения. В заглушке возврат тестовый.
+              рассчитывается в момент подтверждения.{' '}
+              {current?.simulated
+                ? 'Возврат тестовый.'
+                : 'Возврат — не позднее 10 календарных дней.'}
             </small>
           </div>
           <button
@@ -676,7 +781,7 @@ export default function SubscriptionPage() {
           </form>
         </PaymentDialog>
       )}
-      {order && (
+      {order && billing.mode === 'stub' && (
         <PaymentDialog
           error={error}
           title="Подтверждение тестового заказа"

@@ -99,14 +99,18 @@ export function BillingShell({ user, children }: { user: Profile; children: Reac
           <button className="button primary" disabled={busy} onClick={() => void welcome()}>
             Начать учиться <ArrowRight size={17} />
           </button>
-          <button
-            className="billing-text-button"
-            disabled={busy}
-            onClick={() => void welcome(true)}
-          >
-            Добавить способ оплаты сейчас
-          </button>
-          <small>Пока платежи работают в тестовом режиме. Реальных списаний нет.</small>
+          {billing.mode === 'stub' && (
+            <button
+              className="billing-text-button"
+              disabled={busy}
+              onClick={() => void welcome(true)}
+            >
+              Добавить способ оплаты сейчас
+            </button>
+          )}
+          {billing.testMode && (
+            <small>Платежи работают в тестовом режиме. Реальных списаний нет.</small>
+          )}
           {error && (
             <p className="error-box" role="alert">
               {error}

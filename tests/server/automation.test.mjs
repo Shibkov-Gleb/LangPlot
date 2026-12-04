@@ -112,6 +112,29 @@ test('release updates preserve the database password and operator-provided keys 
   assert.equal(updated.APP_TAG, 'release-2');
   await assert.rejects(patchEnv(file, { APP_TAG: 'bad\nDATABASE=x' }));
 });
+
+test('payment preflight separates sandbox keys and refuses an incomplete live shop', async () => {
+  const root = await fixture('payments'),
+    file = await initialize(root, 'learn.example.ru');
+  await patchEnv(file, { BILLING_MODE: 'robokassa', ROBOKASSA_MERCHANT_LOGIN: 'qa-shop' });
+  await assert.rejects(configuration(root), /реквизиты/);
+  await patchEnv(file, {
+    ROBOKASSA_TEST_PASSWORD1: 'qa-test-1',
+    ROBOKASSA_TEST_PASSWORD2: 'qa-test-2',
+  });
+  await configuration(root);
+  await patchEnv(file, {
+    ROBOKASSA_TEST_MODE: 'false',
+    ROBOKASSA_PASSWORD1: 'qa-password-1',
+    ROBOKASSA_PASSWORD2: 'qa-password-2',
+    ROBOKASSA_PASSWORD3: 'qa-password-3',
+  });
+  await assert.rejects(configuration(root), /PAYMENTS_ENABLED/);
+  await patchEnv(file, { PAYMENTS_ENABLED: 'true', ROBOKASSA_FISCAL_READY: 'true' });
+  await configuration(root);
+  await patchEnv(file, { ROBOKASSA_HASH: 'SHA1' });
+  await assert.rejects(configuration(root), /ROBOKASSA_HASH/);
+});
 test('migration compatibility accepts line-ending differences and refuses changed SQL or newer schemas', async () => {
   const root = await fixture('migrations'),
     dir = path.join(root, 'apps/api/prisma/migrations/001_initial');

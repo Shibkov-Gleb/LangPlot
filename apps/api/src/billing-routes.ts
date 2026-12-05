@@ -7,6 +7,7 @@ import {
   StubOutcome,
   RefundInput,
   isStaff,
+  AdminAccessInput,
 } from '@langplot/shared';
 import { app } from './app.js';
 import { db } from './db.js';
@@ -26,6 +27,7 @@ import {
   requestRefund,
   processRefund,
   processBillingDue,
+  grantComplimentaryAccess,
 } from './billing-service.js';
 export function registerBillingRoutes() {
   app.get('/api/billing/availability', (_req, res) => res.json(robokassaAvailability()));
@@ -50,6 +52,24 @@ export function registerBillingRoutes() {
       await subscriptionSnapshot(await db.user.findUniqueOrThrow({ where: { id: req.user!.id } })),
     );
   app.get('/api/billing', requireUser, send);
+  app.get('/api/admin/users/:id/billing', requireUser, requireStaff, async (req, res) => {
+    const user = await db.user.findFirst({
+      where: { id: z.string().uuid().parse(req.params.id), email: { not: null }, demoKey: null },
+    });
+    if (!user) throw new ApiError(404, 'ACCOUNT_NOT_FOUND', 'Аккаунт не найден.');
+    res.json(await subscriptionSnapshot(user, new Date(), true));
+  });
+  app.post('/api/admin/users/:id/access', requireUser, requireStaff, async (req, res) => {
+    const userId = z.string().uuid().parse(req.params.id);
+    await grantComplimentaryAccess(userId, req.user!.id, AdminAccessInput.parse(req.body));
+    res.json(
+      await subscriptionSnapshot(
+        await db.user.findUniqueOrThrow({ where: { id: userId } }),
+        new Date(),
+        true,
+      ),
+    );
+  });
   app.get('/api/billing/export', requireUser, async (req, res) => {
     const orders = await db.billingOrder.findMany({
       where: { userId: req.user!.id },

@@ -45,6 +45,7 @@ export const userTables = [
   'BillingConsent',
   'BillingRefund',
   'BillingNotice',
+  'BillingGrant',
   'PasswordRecovery',
 ];
 

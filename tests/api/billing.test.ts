@@ -485,3 +485,191 @@ it('ends access after a failed renewal without opening another period or keeping
   await service.processBillingDue(now, provider);
   expect(await db.billingOrder.count({ where: { userId: u.id, kind: 'RENEWAL' } })).toBe(1);
 });
+
+it('lets both staff roles grant fixed days once, records CRM history, and never creates a payment', async () => {
+  const actor = await account(),
+    u = await expired(),
+    input = { requestId: randomUUID(), days: 17, reason: 'Компенсация за технический сбой' };
+  expect((await call('/admin/users/' + u.id + '/access', 'POST', input, u.cookie)).status).toBe(
+    403,
+  );
+  expect((await call('/admin/users/' + u.id + '/billing', 'GET', undefined, u.cookie)).status).toBe(
+    403,
+  );
+  await db.user.update({ where: { id: actor.id }, data: { role: 'ADMIN' } });
+  const first = await call('/admin/users/' + u.id + '/access', 'POST', input, actor.cookie);
+  expect(first.status).toBe(200);
+  expect(first.data.state).toBe('ACTIVE');
+  expect(first.data.autoRenew).toBe(false);
+  const before = first.data.accessUntil;
+  const replay = await call('/admin/users/' + u.id + '/access', 'POST', input, actor.cookie);
+  expect(replay.status).toBe(200);
+  expect(replay.data.accessUntil).toBe(before);
+  expect(await db.billingGrant.count({ where: { userId: u.id } })).toBe(1);
+  expect(await db.crmEvent.count({ where: { userId: u.id, authorId: actor.id } })).toBe(1);
+  expect((await call('/billing', 'GET', undefined, u.cookie)).data.grants[0]).toMatchObject({
+    reason: '',
+    actorName: 'Команда LangPlot',
+  });
+  expect(
+    (await call('/admin/users/' + u.id + '/billing', 'GET', undefined, actor.cookie)).data.grants[0]
+      .reason,
+  ).toBe(input.reason);
+  expect(await db.billingOrder.count({ where: { userId: u.id } })).toBe(0);
+  expect(await db.firstPayment.count({ where: { userId: u.id } })).toBe(0);
+  expect(
+    (await call('/admin/users/' + u.id + '/access', 'POST', { ...input, days: 2 }, actor.cookie))
+      .status,
+  ).toBe(409);
+  expect(
+    (
+      await call(
+        '/admin/users/' + u.id + '/access',
+        'POST',
+        { ...input, requestId: randomUUID(), days: 0 },
+        actor.cookie,
+      )
+    ).status,
+  ).toBe(400);
+  await db.user.update({ where: { id: actor.id }, data: { role: 'SUPERADMIN' } });
+  const extra = await call(
+    '/admin/users/' + u.id + '/access',
+    'POST',
+    { ...input, requestId: randomUUID(), days: 3 },
+    actor.cookie,
+  );
+  expect(extra.status).toBe(200);
+  expect(Date.parse(extra.data.accessUntil) - Date.parse(before)).toBe(3 * BILLING_DAY);
+  const user = await db.user.findUniqueOrThrow({ where: { id: u.id } });
+  expect(await service.hasCourseAccess(user, new Date(extra.data.accessUntil))).toBe(false);
+});
+
+it('serializes simultaneous grants without losing the previous paid or free days', async () => {
+  const actor = await account(),
+    u = await account();
+  await db.user.update({ where: { id: actor.id }, data: { role: 'ADMIN' } });
+  const before = await db.billingAccount.findUniqueOrThrow({ where: { userId: u.id } });
+  const results = await Promise.all(
+    [7, 30].map((days) =>
+      call(
+        '/admin/users/' + u.id + '/access',
+        'POST',
+        { requestId: randomUUID(), days, reason: 'Ранний доступ' },
+        actor.cookie,
+      ),
+    ),
+  );
+  expect(results.map((r) => r.status)).toEqual([200, 200]);
+  const updatedAccount = await db.billingAccount.findUniqueOrThrow({ where: { userId: u.id } });
+  expect(updatedAccount.accessUntil!.getTime() - before.trialEndsAt!.getTime()).toBe(
+    37 * BILLING_DAY,
+  );
+  await db.user.update({ where: { id: actor.id }, data: { role: 'USER' } });
+  await expect(
+    service.grantComplimentaryAccess(u.id, actor.id, {
+      requestId: randomUUID(),
+      days: 1,
+      reason: 'Уже нет прав',
+    }),
+  ).rejects.toMatchObject({ status: 403 });
+});
+
+it('does not replace administrator rights when a role changes during a grant', async () => {
+  const actor = await account(),
+    u = await expired();
+  await db.user.update({ where: { id: actor.id }, data: { role: 'ADMIN' } });
+  let release!: () => void, signal!: () => void;
+  const gate = new Promise<void>((r) => {
+      release = r;
+    }),
+    ready = new Promise<void>((r) => {
+      signal = r;
+    });
+  const promotion = db.$transaction(
+    async (tx) => {
+      await tx.user.update({ where: { id: u.id }, data: { role: 'ADMIN' } });
+      signal();
+      await gate;
+    },
+    { timeout: 10000 },
+  );
+  await ready;
+  const result = service
+    .grantComplimentaryAccess(u.id, actor.id, {
+      requestId: randomUUID(),
+      days: 7,
+      reason: 'Проверка изменения прав',
+    })
+    .then(
+      () => null,
+      (e) => e,
+    );
+  try {
+    await new Promise((r) => setTimeout(r, 200));
+  } finally {
+    release();
+  }
+  await promotion;
+  expect(await result).toMatchObject({ status: 409 });
+  expect((await db.user.findUniqueOrThrow({ where: { id: u.id } })).role).toBe('ADMIN');
+  expect(await db.billingGrant.count({ where: { userId: u.id } })).toBe(0);
+});
+
+it('shows expiry reminders only inside 48 hours and suppresses them when access is extended', async () => {
+  const u = await account(),
+    actor = await account(),
+    now = new Date(),
+    end = new Date(now.getTime() + 49 * 3600000);
+  await db.billingAccount.update({ where: { userId: u.id }, data: { trialEndsAt: end } });
+  const user = await db.user.findUniqueOrThrow({ where: { id: u.id } });
+  expect((await service.subscriptionSnapshot(user, now)).reminder).toBeNull();
+  expect(
+    (await service.subscriptionSnapshot(user, new Date(now.getTime() + 3600000))).reminder,
+  ).toMatchObject({ kind: 'trial', endsAt: end.toISOString() });
+  expect((await service.subscriptionSnapshot(user, end)).reminder).toBeNull();
+  await db.user.update({ where: { id: actor.id }, data: { role: 'ADMIN' } });
+  await service.grantComplimentaryAccess(
+    u.id,
+    actor.id,
+    { requestId: randomUUID(), days: 7, reason: 'Продление раннего доступа' },
+    now,
+  );
+  expect(
+    (await service.subscriptionSnapshot(user, new Date(now.getTime() + 3600000))).reminder,
+  ).toBeNull();
+  const deadline = new Date(end.getTime() + 7 * BILLING_DAY);
+  expect(
+    (await service.subscriptionSnapshot(user, new Date(deadline.getTime() - BILLING_DAY))).reminder,
+  ).toMatchObject({ kind: 'access', endsAt: deadline.toISOString() });
+});
+
+it('preserves every complimentary day when a paid period is refunded', async () => {
+  const actor = await account(),
+    u = await paid();
+  await db.user.update({ where: { id: actor.id }, data: { role: 'ADMIN' } });
+  const order = await db.billingOrder.findUniqueOrThrow({ where: { id: u.order } });
+  await service.grantComplimentaryAccess(u.id, actor.id, {
+    requestId: randomUUID(),
+    days: 7,
+    reason: 'Компенсация за участие',
+  });
+  const gift = await db.billingGrant.findFirstOrThrow({ where: { userId: u.id } });
+  expect(gift.startAt).toEqual(order.periodEnd);
+  await service.requestRefund(u.id, {
+    requestId: randomUUID(),
+    orderId: order.id,
+    reason: 'service_issue',
+    comment: 'Полный возврат по обращению',
+  });
+  const refund = await db.billingRefund.findFirstOrThrow({ where: { userId: u.id } });
+  await service.processRefund(refund.id, actor.id, 'approve', 'Полный возврат без удержаний');
+  const changed = await db.billingGrant.findUniqueOrThrow({ where: { id: gift.id } }),
+    updated = await db.billingAccount.findUniqueOrThrow({ where: { userId: u.id } });
+  expect(changed.endAt.getTime() - changed.startAt.getTime()).toBe(7 * BILLING_DAY);
+  expect(updated.accessUntil).toEqual(changed.endAt);
+  expect(changed.startAt.getTime()).toBeLessThanOrEqual(Date.now());
+  expect(updated.accessUntil!.getTime()).toBeGreaterThan(Date.now() + 6 * BILLING_DAY);
+  expect(
+    (await db.billingOrder.findUniqueOrThrow({ where: { id: order.id } })).accessCancelledAt,
+  ).not.toBeNull();
+});

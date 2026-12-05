@@ -9,6 +9,7 @@ import {
   billingDate,
   rubles,
   unusedAmount,
+  nextAccessStart,
   type CheckoutInput,
 } from '@langplot/shared';
 import type { z } from 'zod';
@@ -66,10 +67,14 @@ export async function hasCourseAccess(user: User, now = new Date()) {
   const account = await ensure(db, user);
   return ['STAFF', 'LEGACY', 'TRIAL', 'ACTIVE'].includes(accessState(account, user.role, now));
 }
-export async function subscriptionSnapshot(user: User) {
+export async function subscriptionSnapshot(
+  user: User,
+  now = new Date(),
+  includeGrantAudit = false,
+) {
   const account = await ensure(db, user),
     plan = await currentPlan();
-  const [card, orders, refunds, notices] = await Promise.all([
+  const [card, orders, refunds, notices, grants] = await Promise.all([
     account.cardId
       ? db.billingCard.findFirst({
           where: { id: account.cardId, userId: user.id, revokedAt: null },
@@ -90,10 +95,41 @@ export async function subscriptionSnapshot(user: User) {
       orderBy: { createdAt: 'desc' },
       take: 30,
     }),
+    db.billingGrant.findMany({
+      where: { userId: user.id },
+      orderBy: { createdAt: 'desc' },
+      take: 30,
+    }),
   ]);
-  const state = accessState(account, user.role);
+  const state = accessState(account, user.role, now);
+  const start = nextAccessStart(account, now);
+  const deadline = nextAccessStart(account, now);
+  const remind =
+    ['TRIAL', 'ACTIVE'].includes(state) &&
+    deadline.getTime() > now.getTime() &&
+    deadline.getTime() - now.getTime() <= 2 * BILLING_DAY;
   return BillingResponse.parse({
     ...robokassaAvailability(),
+    extensionStartsAt: start.toISOString(),
+    reminder: remind
+      ? {
+          kind:
+            state === 'TRIAL' && deadline.getTime() === account.trialEndsAt?.getTime()
+              ? 'trial'
+              : 'access',
+          endsAt: deadline.toISOString(),
+        }
+      : null,
+    grants: grants.map((g) => ({
+      id: g.id,
+      days: g.days,
+      reason: includeGrantAudit ? g.reason : '',
+      actorName: includeGrantAudit ? g.actorName : 'Команда LangPlot',
+      startAt: g.startAt.toISOString(),
+      endAt: g.endAt.toISOString(),
+      revokedAt: date(g.revokedAt),
+      createdAt: g.createdAt.toISOString(),
+    })),
     plan: { id: plan.id, amount: plan.amount, hours: plan.hours, currency: 'RUB' },
     state,
     access: ['STAFF', 'LEGACY', 'TRIAL', 'ACTIVE'].includes(state),
@@ -125,6 +161,7 @@ export async function subscriptionSnapshot(user: User) {
         o.createdAt.getTime() + 900000 > Date.now(),
       receiptStatus: o.receiptStatus,
       failure: o.failure,
+      accessCancelledAt: date(o.accessCancelledAt),
     })),
     refunds: refunds.map((r) => ({
       id: r.id,
@@ -150,10 +187,15 @@ export async function locked<T>(
 ) {
   return db.$transaction(
     async (tx) => {
-      const user = await tx.user.findUniqueOrThrow({ where: { id: userId } });
+      const user = await tx.user.findUnique({ where: { id: userId } });
+      if (!user) throw new ApiError(404, 'ACCOUNT_NOT_FOUND', 'Аккаунт не найден.');
       await ensure(tx, user);
       await tx.$queryRaw`SELECT "userId" FROM "BillingAccount" WHERE "userId"=${userId} FOR UPDATE`;
-      return operation(tx, user, await tx.billingAccount.findUniqueOrThrow({ where: { userId } }));
+      return operation(
+        tx,
+        await tx.user.findUniqueOrThrow({ where: { id: userId } }),
+        await tx.billingAccount.findUniqueOrThrow({ where: { userId } }),
+      );
     },
     { timeout: 15000 },
   );
@@ -478,36 +520,165 @@ export async function stopRenewal(userId: string, requestId: string, revoke = fa
     );
   });
 }
-async function refundRemaining(
-  tx: Tx,
-  order: BillingOrder,
-  amount: number,
-  requestId: string,
-  reason: string,
-  calculation: Prisma.InputJsonValue,
+export async function grantComplimentaryAccess(
+  userId: string,
+  actorId: string,
+  input: { requestId: string; days: number; reason: string },
+  now = new Date(),
 ) {
-  const now = new Date();
-  return tx.billingRefund.create({
-    data: {
-      userId: order.userId,
-      orderId: order.id,
-      requestId,
-      amount,
-      reason,
-      dueAt: new Date(now.getTime() + 10 * BILLING_DAY),
-      status: 'SUCCEEDED',
-      processedAt: now,
-      calculation,
-    },
+  return locked(userId, async (tx, user, account) => {
+    const actor = await tx.user.findUnique({ where: { id: actorId } });
+    if (!actor || !isStaff(actor.role))
+      throw new ApiError(403, 'ADMIN_REQUIRED', 'Выдача доступа доступна администраторам.');
+    if (!user.email || user.demoKey)
+      throw new ApiError(404, 'ACCOUNT_NOT_FOUND', 'Аккаунт не найден.');
+    const replay = await tx.billingGrant.findUnique({
+      where: { userId_requestId: { userId, requestId: input.requestId } },
+    });
+    if (replay) {
+      if (
+        replay.days !== input.days ||
+        replay.reason !== input.reason ||
+        replay.actorId !== actorId
+      )
+        throw new ApiError(
+          409,
+          'BILLING_IDEMPOTENCY_CONFLICT',
+          'Запрос уже использован для другой выдачи доступа.',
+        );
+      return replay;
+    }
+    if (isStaff(user.role) || account.legacyFree)
+      throw new ApiError(409, 'UNLIMITED_ACCESS', 'У аккаунта уже есть бессрочный доступ.');
+    const start = nextAccessStart(account, now),
+      end = new Date(start.getTime() + input.days * BILLING_DAY);
+    const grant = await tx.billingGrant.create({
+      data: {
+        userId,
+        actorId,
+        actorName: actor.name,
+        requestId: input.requestId,
+        days: input.days,
+        reason: input.reason,
+        startAt: start,
+        endAt: end,
+      },
+    });
+    await tx.billingAccount.update({
+      where: { userId },
+      data: {
+        accessUntil: end,
+        terminatedAt: null,
+        autoRenew: false,
+        nextPaymentAt: null,
+        consentId: null,
+        revision: { increment: 1 },
+      },
+    });
+    await cancelPending(tx, userId);
+    const changed = await tx.user.updateMany({
+      where: { id: userId, role: user.role },
+      data: { role: 'SUBSCRIBER', subscribedAt: user.subscribedAt ?? now },
+    });
+    if (!changed.count)
+      throw new ApiError(409, 'ROLE_CHANGED', 'Права аккаунта изменились. Обновите карточку.');
+    await tx.crmEvent.create({
+      data: {
+        userId,
+        authorId: actorId,
+        text: `Выдан бесплатный доступ на ${input.days} суток: с ${billingDate(start)} до ${billingDate(end)}. Основание: ${input.reason}`,
+      },
+    });
+    await notice(
+      tx,
+      userId,
+      'grant:' + grant.id,
+      'ACCESS_GRANTED',
+      `Команда LangPlot добавила ${input.days} суток доступа. Новый срок — до ${billingDate(end)}. Оплата не требуется, автопродление выключено.`,
+    );
+    return grant;
   });
 }
-export async function terminateNow(userId: string, requestId: string, now = new Date()) {
-  const active = await db.billingOrder.findFirst({
-    where: { userId, status: 'SUCCEEDED', periodStart: { lte: now }, periodEnd: { gt: now } },
-    orderBy: { periodEnd: 'desc' },
+
+// Remove only the unused part of a refunded period; keep all later paid/gift days.
+export async function removePaidEntitlement(tx: Tx, order: BillingOrder, now = new Date()) {
+  if (order.accessCancelledAt || !order.periodStart || !order.periodEnd) return;
+  await tx.billingOrder.update({ where: { id: order.id }, data: { accessCancelledAt: now } });
+  const removed = Math.max(
+    0,
+    order.periodEnd.getTime() - Math.max(now.getTime(), order.periodStart.getTime()),
+  );
+  if (!removed) return;
+  const [following, gifts, account, user] = await Promise.all([
+    tx.billingOrder.findMany({
+      where: {
+        userId: order.userId,
+        status: 'SUCCEEDED',
+        accessCancelledAt: null,
+        periodStart: { gte: order.periodEnd },
+      },
+    }),
+    tx.billingGrant.findMany({
+      where: { userId: order.userId, revokedAt: null, startAt: { gte: order.periodEnd } },
+    }),
+    tx.billingAccount.findUniqueOrThrow({ where: { userId: order.userId } }),
+    tx.user.findUniqueOrThrow({ where: { id: order.userId } }),
+  ]);
+  for (const row of following)
+    await tx.billingOrder.update({
+      where: { id: row.id },
+      data: {
+        periodStart: new Date(row.periodStart!.getTime() - removed),
+        periodEnd: new Date(row.periodEnd!.getTime() - removed),
+      },
+    });
+  for (const row of gifts)
+    await tx.billingGrant.update({
+      where: { id: row.id },
+      data: {
+        startAt: new Date(row.startAt.getTime() - removed),
+        endAt: new Date(row.endAt.getTime() - removed),
+      },
+    });
+  const end = new Date(
+    Math.max(
+      now.getTime(),
+      (account.accessUntil?.getTime() ?? now.getTime()) - removed,
+      account.terminatedAt ? 0 : (account.trialEndsAt?.getTime() ?? 0),
+    ),
+  );
+  await tx.billingAccount.update({
+    where: { userId: order.userId },
+    data: {
+      accessUntil: end,
+      terminatedAt: end > now ? null : now,
+      autoRenew: false,
+      nextPaymentAt: null,
+      revision: { increment: 1 },
+    },
   });
-  if (active?.provider === 'robokassa')
-    return (await import('./robokassa-service.js')).terminateReal(userId, requestId, now);
+  await cancelPending(tx, order.userId);
+  const remainingPaid = await tx.billingOrder.count({
+    where: {
+      userId: order.userId,
+      status: 'SUCCEEDED',
+      accessCancelledAt: null,
+      periodEnd: { gt: now },
+    },
+  });
+  const remainingGifts = await tx.billingGrant.count({
+    where: { userId: order.userId, revokedAt: null, endAt: { gt: now } },
+  });
+  if (!isStaff(user.role))
+    await tx.user.update({
+      where: { id: order.userId },
+      data: {
+        role: remainingPaid || remainingGifts ? 'SUBSCRIBER' : 'USER',
+        subscribedAt: remainingPaid || remainingGifts ? user.subscribedAt : null,
+      },
+    });
+}
+export async function terminateNow(userId: string, requestId: string, now = new Date()) {
   await locked(userId, async (tx, user, account) => {
     if (account.terminatedAt) return;
     const event = await consent(
@@ -518,34 +689,69 @@ export async function terminateNow(userId: string, requestId: string, now = new 
       'Прекратить платную подписку немедленно и вернуть предоплату за оставшееся время.',
     );
     if (event.replayed) return;
-    const order = await tx.billingOrder.findFirst({
-      where: { userId, status: 'SUCCEEDED', periodStart: { lte: now }, periodEnd: { gt: now } },
-      orderBy: { periodEnd: 'desc' },
+    const orders = await tx.billingOrder.findMany({
+      where: { userId, status: 'SUCCEEDED', accessCancelledAt: null, periodEnd: { gt: now } },
+      orderBy: { periodStart: 'asc' },
     });
-    if (!order)
-      throw new ApiError(409, 'NO_ACTIVE_PAID_PERIOD', 'Действующего оплаченного периода нет.');
-    const refunded = await tx.billingRefund.aggregate({
-      where: { orderId: order.id, status: 'SUCCEEDED' },
-      _sum: { amount: true },
+    const gifts = await tx.billingGrant.count({
+      where: { userId, revokedAt: null, endAt: { gt: now } },
     });
-    const remaining = Math.max(
-      0,
-      unusedAmount(order.amount, order.periodStart!, order.periodEnd!, now) -
-        (refunded._sum.amount ?? 0),
-    );
-    await refundRemaining(tx, order, remaining, requestId, 'UNUSED_TIME', {
-      price: order.amount,
-      periodStart: order.periodStart!.toISOString(),
-      periodEnd: order.periodEnd!.toISOString(),
-      terminatedAt: now.toISOString(),
-      additionalExpenses: 0,
-      formula: 'price × remaining milliseconds / period milliseconds',
+    if (!orders.length && !gifts)
+      throw new ApiError(
+        409,
+        'NO_ACTIVE_PAID_PERIOD',
+        'Действующего или заранее оплаченного периода нет.',
+      );
+    let total = 0;
+    for (const order of orders) {
+      const reserved = await tx.billingRefund.aggregate({
+        where: {
+          orderId: order.id,
+          status: { in: ['SUCCEEDED', 'REQUESTED', 'PROCESSING', 'UNKNOWN'] },
+        },
+        _sum: { amount: true },
+      });
+      const amount = Math.max(
+        0,
+        unusedAmount(order.amount, order.periodStart!, order.periodEnd!, now) -
+          (reserved._sum.amount ?? 0),
+      );
+      const simulated = order.provider === 'stub' || order.providerTest;
+      if (amount > 0)
+        await tx.billingRefund.create({
+          data: {
+            userId,
+            orderId: order.id,
+            requestId: orders.length === 1 ? requestId : randomUUID(),
+            amount,
+            reason: 'UNUSED_TIME',
+            approvedAt: now,
+            dueAt: new Date(now.getTime() + 10 * BILLING_DAY),
+            status: simulated ? 'SUCCEEDED' : 'REQUESTED',
+            processedAt: simulated ? now : null,
+            calculation: {
+              price: order.amount,
+              periodStart: order.periodStart!.toISOString(),
+              periodEnd: order.periodEnd!.toISOString(),
+              terminatedAt: now.toISOString(),
+              terminationRequestId: requestId,
+              additionalExpenses: 0,
+            },
+          },
+        });
+      total += amount;
+      await tx.billingOrder.update({ where: { id: order.id }, data: { accessCancelledAt: now } });
+    }
+    await tx.billingGrant.updateMany({
+      where: { userId, revokedAt: null, endAt: { gt: now } },
+      data: { revokedAt: now },
     });
     await tx.billingAccount.update({
       where: { userId },
       data: {
         accessUntil: now,
         terminatedAt: now,
+        trialEndsAt: account.trialEndsAt && account.trialEndsAt > now ? now : account.trialEndsAt,
         autoRenew: false,
         nextPaymentAt: null,
         revision: { increment: 1 },
@@ -554,12 +760,22 @@ export async function terminateNow(userId: string, requestId: string, now = new 
     await cancelPending(tx, userId);
     if (!isStaff(user.role))
       await tx.user.update({ where: { id: userId }, data: { role: 'USER', subscribedAt: null } });
+    const simulated = orders.every((o) => o.provider === 'stub' || o.providerTest);
     await notice(
       tx,
       userId,
       event.record.id,
       'TERMINATED',
-      `Доступ прекращён ${billingDate(now)}, продление отключено. Тестовый возврат за оставшееся время — ${rubles(remaining)}. Дополнительных удержаний нет. Реальные деньги не перемещались.`,
+      'Доступ прекращён ' +
+        billingDate(now) +
+        ', продление отключено. ' +
+        (simulated ? 'Тестовый возврат' : 'Возврат') +
+        ' за оставшееся время и ещё не начавшиеся периоды — ' +
+        rubles(total) +
+        '. Дополнительных удержаний нет. ' +
+        (simulated
+          ? 'Реальные деньги не перемещались.'
+          : 'Заявки приняты; срок возврата — до 10 календарных дней.'),
     );
   });
 }
@@ -668,24 +884,7 @@ export async function processRefund(
         } as Prisma.InputJsonValue,
       },
     });
-    if (decision === 'approve' && account.accessUntil?.getTime() === order.periodEnd?.getTime()) {
-      await tx.billingAccount.update({
-        where: { userId: user.id },
-        data: {
-          accessUntil: new Date(),
-          terminatedAt: new Date(),
-          autoRenew: false,
-          nextPaymentAt: null,
-          revision: { increment: 1 },
-        },
-      });
-      await cancelPending(tx, user.id);
-      if (!isStaff(user.role))
-        await tx.user.update({
-          where: { id: user.id },
-          data: { role: 'USER', subscribedAt: null },
-        });
-    }
+    if (decision === 'approve') await removePaidEntitlement(tx, order);
     await notice(
       tx,
       user.id,

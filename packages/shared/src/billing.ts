@@ -4,6 +4,18 @@ export const BILLING_DAY = 86_400_000;
 export const TRIAL_HOURS = 168;
 export const PERIOD_HOURS = 720;
 export const PRICE_KOPEKS = 49_900;
+export function nextAccessStart(
+  account: { accessUntil: Date | null; trialEndsAt: Date | null; terminatedAt: Date | null },
+  now = new Date(),
+) {
+  return new Date(
+    Math.max(
+      now.getTime(),
+      account.terminatedAt ? 0 : (account.accessUntil?.getTime() ?? 0),
+      account.terminatedAt ? 0 : (account.trialEndsAt?.getTime() ?? 0),
+    ),
+  );
+}
 export const billingDate = (value: string | Date) =>
   new Intl.DateTimeFormat('ru-RU', {
     timeZone: 'Europe/Moscow',
@@ -48,7 +60,19 @@ export const BillingOrder = z.object({
   failure: z.string().nullable(),
   invoiceId: z.number().int().optional(),
   checkoutAvailable: z.boolean().default(false),
+  accessCancelledAt: date.nullable().default(null),
 });
+export const AccessGrant = z.object({
+  id: z.string(),
+  days: z.number().int(),
+  reason: z.string(),
+  actorName: z.string(),
+  startAt: date,
+  endAt: date,
+  revokedAt: date.nullable(),
+  createdAt: date,
+});
+export const AccessReminder = z.object({ kind: z.enum(['trial', 'access']), endsAt: date });
 export const BillingRefund = z.object({
   id: z.string(),
   orderId: z.string(),
@@ -64,6 +88,9 @@ export const BillingResponse = z.object({
   testMode: z.boolean().default(false),
   configured: z.boolean().default(false),
   recurringAvailable: z.boolean().default(false),
+  extensionStartsAt: date.optional(),
+  reminder: AccessReminder.nullable().default(null),
+  grants: z.array(AccessGrant).default([]),
   plan: BillingPlan,
   state: z.enum(['STAFF', 'LEGACY', 'TRIAL', 'ACTIVE', 'EXPIRED', 'TERMINATED']),
   access: z.boolean(),
@@ -84,6 +111,10 @@ export const BillingResponse = z.object({
 });
 export type Billing = z.infer<typeof BillingResponse>;
 export const BillingRequest = z.object({ requestId: z.string().uuid() }).strict();
+export const AdminAccessInput = BillingRequest.extend({
+  days: z.number().int().min(1).max(3650),
+  reason: z.string().trim().min(3).max(500),
+}).strict();
 export const CheckoutInput = BillingRequest.extend({
   planId: z.string(),
   legalVersion: z.literal(LEGAL_VERSION),

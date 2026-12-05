@@ -40,6 +40,7 @@ model User {
   billingConsents BillingConsent[]
   billingRefunds BillingRefund[]
   billingNotices BillingNotice[]
+  billingGrants BillingGrant[]
   email String? @unique
   passwordHash String?
   role AccountRole @default(USER)
@@ -387,6 +388,7 @@ model BillingCard {
   createdAt DateTime @default(now())
 }
 model BillingOrder {
+  accessCancelledAt DateTime?
   invoiceId Int @unique @default(autoincrement())
   providerTest Boolean @default(false)
   merchantLogin String?
@@ -469,6 +471,23 @@ model BillingNotice {
   kind String
   text String
   createdAt DateTime @default(now())
+}
+
+model BillingGrant {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  actorId String
+  actorName String
+  requestId String
+  days Int
+  reason String
+  startAt DateTime
+  endAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+  @@unique([userId,requestId])
+  @@index([userId,endAt])
 }
 
 model PasswordRecovery {

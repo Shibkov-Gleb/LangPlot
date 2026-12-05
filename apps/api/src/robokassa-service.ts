@@ -1,17 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
-import {
-  BILLING_DAY,
-  LEGAL_VERSION,
-  billingDate,
-  isStaff,
-  rubles,
-  unusedAmount,
-} from '@langplot/shared';
+import { BILLING_DAY, LEGAL_VERSION, billingDate, rubles } from '@langplot/shared';
 import { db } from './db.js';
 import { config } from './config.js';
 import { ApiError } from './errors.js';
-import { locked, currentPlan, grant, notice, consent, cancelPending } from './billing-service.js';
+import { locked, currentPlan, grant, notice, removePaidEntitlement } from './billing-service.js';
 import { RobokassaClient, requireRobokassaReady, robokassaAvailability } from './robokassa.js';
 import { mailConfiguration, sendGoMessage, escapeHtml } from './marketing-mail.js';
 
@@ -173,98 +166,6 @@ export async function checkoutFields(
   });
 }
 
-async function endAccess(
-  tx: Prisma.TransactionClient,
-  userId: string,
-  orderEnd: Date | null,
-  now = new Date(),
-) {
-  const account = await tx.billingAccount.findUniqueOrThrow({ where: { userId } });
-  if (!orderEnd || account.accessUntil?.getTime() !== orderEnd.getTime()) return;
-  await tx.billingAccount.update({
-    where: { userId },
-    data: {
-      accessUntil: now,
-      terminatedAt: now,
-      autoRenew: false,
-      nextPaymentAt: null,
-      revision: { increment: 1 },
-    },
-  });
-  await cancelPending(tx, userId);
-  const user = await tx.user.findUniqueOrThrow({ where: { id: userId } });
-  if (!isStaff(user.role))
-    await tx.user.update({ where: { id: userId }, data: { role: 'USER', subscribedAt: null } });
-}
-
-export async function terminateReal(userId: string, requestId: string, now = new Date()) {
-  await locked(userId, async (tx, _user, account) => {
-    if (account.terminatedAt) return;
-    const accepted = await consent(
-      tx,
-      userId,
-      requestId,
-      'TERMINATE',
-      'Прекратить платную подписку немедленно и вернуть предоплату за оставшееся время.',
-    );
-    if (accepted.replayed) return;
-    const order = await tx.billingOrder.findFirst({
-      where: {
-        userId,
-        provider: 'robokassa',
-        status: 'SUCCEEDED',
-        periodStart: { lte: now },
-        periodEnd: { gt: now },
-      },
-      orderBy: { periodEnd: 'desc' },
-    });
-    if (!order)
-      throw new ApiError(409, 'NO_ACTIVE_PAID_PERIOD', 'Действующего оплаченного периода нет.');
-    const reserved = await tx.billingRefund.aggregate({
-      where: {
-        orderId: order.id,
-        status: { in: ['SUCCEEDED', 'REQUESTED', 'PROCESSING', 'UNKNOWN'] },
-      },
-      _sum: { amount: true },
-    });
-    const amount = Math.max(
-      0,
-      unusedAmount(order.amount, order.periodStart!, order.periodEnd!, now) -
-        (reserved._sum.amount ?? 0),
-    );
-    if (amount > 0)
-      await tx.billingRefund.create({
-        data: {
-          userId,
-          orderId: order.id,
-          requestId,
-          amount,
-          reason: 'UNUSED_TIME',
-          approvedAt: now,
-          dueAt: new Date(now.getTime() + 10 * BILLING_DAY),
-          status: order.providerTest ? 'SUCCEEDED' : 'REQUESTED',
-          processedAt: order.providerTest ? now : null,
-          calculation: {
-            price: order.amount,
-            periodStart: order.periodStart!.toISOString(),
-            periodEnd: order.periodEnd!.toISOString(),
-            terminatedAt: now.toISOString(),
-            additionalExpenses: 0,
-          },
-        },
-      });
-    await endAccess(tx, userId, order.periodEnd, now);
-    await notice(
-      tx,
-      userId,
-      accepted.record.id,
-      'TERMINATED',
-      `Доступ прекращён ${billingDate(now)}, продление отключено. ${order.providerTest ? 'Тестовый возврат' : 'Возврат'} за оставшееся время — ${rubles(amount)}. Дополнительных удержаний нет. ${order.providerTest ? 'Реальные деньги не перемещались.' : 'Заявка на возврат принята; срок — до 10 календарных дней.'}`,
-      order.email,
-    );
-  });
-}
-
 export async function decideRealRefund(
   id: string,
   actorId: string,
@@ -316,7 +217,7 @@ export async function decideRealRefund(
         } as Prisma.InputJsonValue,
       },
     });
-    if (decision === 'approve') await endAccess(tx, order.userId, order.periodEnd);
+    if (decision === 'approve') await removePaidEntitlement(tx, order);
     await notice(
       tx,
       order.userId,

@@ -129,6 +129,18 @@ it('clears all accounts including admins, orphan visits and restricted reference
   });
   const plan = await db.billingPlan.findFirstOrThrow();
   await db.billingAccount.create({ data: { userId: student.id } });
+  await db.billingGrant.create({
+    data: {
+      userId: student.id,
+      actorId: owner.id,
+      actorName: 'Owner',
+      requestId: randomUUID(),
+      days: 7,
+      reason: 'Проверка очистки',
+      startAt: new Date(),
+      endAt: new Date(Date.now() + 7 * 86400000),
+    },
+  });
   const order = await db.billingOrder.create({
     data: {
       userId: student.id,

@@ -7,6 +7,7 @@ import { billingDate, rubles, OkResponse } from '@langplot/shared';
 import { api, body, errorText } from '@/lib/api';
 import { Dialog } from '@/components/dialog';
 import { useProfile } from '@/components/workspace';
+import { RobokassaNotifications } from '@/components/robokassa-notifications';
 const Response = z.object({
   orders: z.array(
     z.object({
@@ -46,6 +47,7 @@ const Response = z.object({
     testMode: z.boolean(),
     configured: z.boolean(),
     recurringAvailable: z.boolean(),
+    subscriptionsMode: z.enum(['merchant', 'hosted']).default('merchant'),
   }),
   billingMail: z.boolean(),
 });
@@ -103,15 +105,17 @@ export default function BillingAdmin() {
       </header>
       <div className="billing-mode">
         {data
-          ? data.provider.mode === 'robokassa'
-            ? data.provider.configured
-              ? data.provider.testMode
-                ? 'Robokassa: тестовый режим. Реальных списаний нет.'
-                : 'Robokassa: реальные платежи. Тестовые заказы отмечены отдельно.'
-              : 'Robokassa: настройка не завершена. Новые оплаты недоступны.'
-            : data.provider.mode === 'stub'
-              ? 'Платёжный симулятор. Тестовые заказы не являются выручкой.'
-              : 'Приём новых платежей выключен.'
+          ? data.provider.subscriptionsMode === 'hosted'
+            ? 'Готовые подписки Robokassa: приём Result2 подготовлен. Новые оплаты закрыты до проверки платёжной ссылки и привязки к ученику. Собственные повторные списания выключены.'
+            : data.provider.mode === 'robokassa'
+              ? data.provider.configured
+                ? data.provider.testMode
+                  ? 'Robokassa: тестовый режим. Реальных списаний нет.'
+                  : 'Robokassa: реальные платежи. Тестовые заказы отмечены отдельно.'
+                : 'Robokassa: настройка не завершена. Новые оплаты недоступны.'
+              : data.provider.mode === 'stub'
+                ? 'Платёжный симулятор. Тестовые заказы не являются выручкой.'
+                : 'Приём новых платежей выключен.'
           : 'Проверяем платёжные настройки…'}
       </div>
       {error && (
@@ -322,6 +326,7 @@ export default function BillingAdmin() {
           </section>
         </>
       )}
+      <RobokassaNotifications owner={user.role === 'SUPERADMIN'} />
       {decision && (
         <Dialog
           title={decision.action === 'approve' ? 'Подтвердить возврат?' : 'Решение по обращению'}

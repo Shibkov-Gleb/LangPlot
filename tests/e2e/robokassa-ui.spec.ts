@@ -41,7 +41,7 @@ function snapshot() {
 }
 async function intercept(
   page: Page,
-  opts: { trial?: boolean; admin?: boolean; reminder?: boolean } = {},
+  opts: { trial?: boolean; admin?: boolean; reminder?: boolean; ordinaryAdmin?: boolean } = {},
 ) {
   const billing: any = {
     ...snapshot(),
@@ -72,7 +72,13 @@ async function intercept(
       path = url.pathname;
     let json: unknown = { ok: true };
     if (path === '/api/session')
-      json = { user: { ...profile, role: opts.admin ? 'SUPERADMIN' : 'USER' }, localMode: false };
+      json = {
+        user: {
+          ...profile,
+          role: opts.ordinaryAdmin ? 'ADMIN' : opts.admin ? 'SUPERADMIN' : 'USER',
+        },
+        localMode: false,
+      };
     else if (path === '/api/billing/availability')
       json = { mode: 'robokassa', testMode: false, configured: true, recurringAvailable: false };
     else if (path === '/api/billing') json = billing;
@@ -150,6 +156,26 @@ async function intercept(
         body: '<!doctype html><html lang="ru"><title>Переход к оплате</title><h1>Переход к Robokassa — тест интерфейса</h1></html>',
       });
       return;
+    } else if (path === '/api/admin/billing/subscriptions/notifications') {
+      const rows =
+        url.searchParams.get('status') === 'IGNORED'
+          ? []
+          : [
+              {
+                id: orderId,
+                shop: 'qa-hosted',
+                opKey: '12345678-ABCD-EFAB-CDEF-123456789012-LongOperationKey',
+                invoiceId: '700001',
+                state: 'OK',
+                amount: 49900,
+                paymentMethod: 'BankCard',
+                providerAt: new Date().toISOString(),
+                receivedAt: new Date().toISOString(),
+                status: 'UNMATCHED',
+                orderId: null,
+              },
+            ];
+      json = { rows, total: rows.length, page: 1 };
     } else if (path === '/api/admin/billing')
       json = {
         orders: [],
@@ -184,6 +210,33 @@ async function intercept(
   });
   return { checkout: () => checkout, grant: () => grant };
 }
+
+test('готовые подписки: очередь Result2, фильтр и ограничение выгрузки JSON', async ({
+  page,
+}, info) => {
+  await intercept(page, { admin: true });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/admin/billing');
+  const inbox = page.getByRole('region', { name: 'Уведомления готовых подписок' });
+  await expect(inbox.getByText('№700001')).toBeVisible();
+  await expect(inbox.getByRole('link', { name: 'Скачать JSON' })).toHaveAttribute(
+    'href',
+    '/api/admin/billing/subscriptions/notifications/' + orderId + '/payload',
+  );
+  await inbox.getByLabel('Статус уведомления').selectOption('IGNORED');
+  await expect(inbox).toContainText('В этом списке уведомлений пока нет.');
+  await inbox.getByLabel('Статус уведомления').selectOption('UNMATCHED');
+  await expect(inbox.getByText('№700001')).toBeVisible();
+  await inbox.getByRole('button', { name: 'Обновить уведомления' }).focus();
+  await expect(inbox.getByRole('button', { name: 'Обновить уведомления' })).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: info.outputPath('result2-inbox.png'), fullPage: true });
+  await page.unroute('**/api/**');
+  await intercept(page, { admin: true, ordinaryAdmin: true });
+  await page.reload();
+  await expect(inbox.getByText('№700001')).toBeVisible();
+  await expect(inbox.getByRole('link', { name: 'Скачать JSON' })).toHaveCount(0);
+});
 test('рабочая оплата: понятная цена, отдельное согласие и переход без симулятора', async ({
   page,
 }, info) => {

@@ -3,6 +3,7 @@ import { ensureVisit } from './visits.js';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { handleRobokassaNotification } from './robokassa-service.js';
+import { acceptHostedNotification } from './robokassa-hosted.js';
 import rateLimit from 'express-rate-limit';
 import { ProfileResponse, SessionResponse } from '@langplot/shared';
 import { config, localMode } from './config.js';
@@ -32,6 +33,17 @@ app.disable('x-powered-by');
 app.set('trust proxy', config.TRUST_PROXY);
 app.use(helmet());
 // Signed payment callbacks are server-to-server and must precede browser CSRF/session checks.
+app.post(
+  '/api/billing/robokassa/subscriptions/result',
+  express.text({
+    type: ['application/json', 'application/jose', 'application/jwt', 'text/plain'],
+    limit: '24kb',
+  }),
+  async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.type('text/plain').send(await acceptHostedNotification(req.body));
+  },
+);
 app.all(
   '/api/billing/robokassa/notification',
   express.urlencoded({ extended: false, limit: '16kb', parameterLimit: 30 }),

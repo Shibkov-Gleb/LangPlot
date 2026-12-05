@@ -388,6 +388,7 @@ model BillingCard {
   createdAt DateTime @default(now())
 }
 model BillingOrder {
+  providerInvoiceId String?
   accessCancelledAt DateTime?
   invoiceId Int @unique @default(autoincrement())
   providerTest Boolean @default(false)
@@ -424,6 +425,28 @@ model BillingOrder {
   @@unique([userId,requestId])
   @@unique([userId,renewalFor])
   @@index([status,createdAt])
+  @@unique([merchantLogin,providerInvoiceId])
+}
+
+// Result2 is a durable inbox. A signed payment is not an account identifier.
+model RobokassaNotification {
+  id String @id @default(uuid())
+  shop String
+  opKey String
+  invoiceId String
+  state String
+  amount Int
+  paymentMethod String
+  providerAt DateTime
+  receivedAt DateTime @default(now())
+  payload Json
+  status String @default("UNMATCHED")
+  orderId String? @unique
+  actorId String?
+  resolvedAt DateTime?
+  resolution String?
+  @@unique([shop,opKey,state])
+  @@index([status,receivedAt])
 }
 model BillingConsent {
   id String @id @default(uuid())

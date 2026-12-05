@@ -141,6 +141,18 @@ it('clears all accounts including admins, orphan visits and restricted reference
       endAt: new Date(Date.now() + 7 * 86400000),
     },
   });
+  await db.robokassaNotification.create({
+    data: {
+      shop: 'purge-test',
+      opKey: randomUUID(),
+      invoiceId: '123',
+      state: 'OK',
+      amount: 49900,
+      paymentMethod: 'BankCard',
+      providerAt: new Date(),
+      payload: { privateEmail: student.email },
+    },
+  });
   const order = await db.billingOrder.create({
     data: {
       userId: student.id,

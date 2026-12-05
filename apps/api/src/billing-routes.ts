@@ -8,6 +8,8 @@ import {
   RefundInput,
   isStaff,
   AdminAccessInput,
+  RobokassaInboxFilter,
+  RobokassaInboxResponse,
 } from '@langplot/shared';
 import { app } from './app.js';
 import { db } from './db.js';
@@ -30,6 +32,67 @@ import {
   grantComplimentaryAccess,
 } from './billing-service.js';
 export function registerBillingRoutes() {
+  app.get(
+    '/api/admin/billing/subscriptions/notifications',
+    requireUser,
+    requireStaff,
+    async (req, res) => {
+      const filter = RobokassaInboxFilter.parse(req.query);
+      const where = filter.status ? { status: filter.status } : {};
+      const [rows, total] = await db.$transaction([
+        db.robokassaNotification.findMany({
+          where,
+          select: {
+            id: true,
+            shop: true,
+            opKey: true,
+            invoiceId: true,
+            state: true,
+            amount: true,
+            paymentMethod: true,
+            providerAt: true,
+            receivedAt: true,
+            status: true,
+            orderId: true,
+          },
+          orderBy: [{ receivedAt: 'desc' }, { id: 'desc' }],
+          skip: (filter.page - 1) * 30,
+          take: 30,
+        }),
+        db.robokassaNotification.count({ where }),
+      ]);
+      res.json(
+        RobokassaInboxResponse.parse({
+          rows: rows.map((row) => ({
+            ...row,
+            providerAt: row.providerAt.toISOString(),
+            receivedAt: row.receivedAt.toISOString(),
+          })),
+          total,
+          page: filter.page,
+        }),
+      );
+    },
+  );
+  app.get(
+    '/api/admin/billing/subscriptions/notifications/:id/payload',
+    requireUser,
+    requireStaff,
+    async (req, res) => {
+      if (req.user!.role !== 'SUPERADMIN')
+        throw new ApiError(
+          403,
+          'SUPERADMIN_REQUIRED',
+          'Данные уведомления доступны главному администратору.',
+        );
+      const row = await db.robokassaNotification.findUnique({
+        where: { id: z.string().uuid().parse(req.params.id) },
+      });
+      if (!row) throw new ApiError(404, 'NOTIFICATION_NOT_FOUND', 'Уведомление не найдено.');
+      res.setHeader('Content-Disposition', 'attachment; filename="robokassa-result2.json"');
+      res.json(row.payload);
+    },
+  );
   app.get('/api/billing/availability', (_req, res) => res.json(robokassaAvailability()));
   app.use('/api', async (req, _res, next) => {
     if (

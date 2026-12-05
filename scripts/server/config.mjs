@@ -137,6 +137,12 @@ export async function configuration(root, { keyRequired = false } = {}) {
   if (!['stub', 'disabled', 'robokassa'].includes(billing))
     throw Error('Некорректный BILLING_MODE.');
   if (billing === 'robokassa') {
+    if (!['merchant', 'hosted'].includes(raw.ROBOKASSA_SUBSCRIPTIONS_MODE || 'merchant'))
+      throw Error('Проверьте ROBOKASSA_SUBSCRIPTIONS_MODE.');
+    if (raw.ROBOKASSA_SUBSCRIPTIONS_MODE === 'hosted' && raw.ROBOKASSA_RECURRING_ENABLED === 'true')
+      throw Error(
+        'Готовые подписки управляют списаниями сами. Установите ROBOKASSA_RECURRING_ENABLED=false.',
+      );
     if (!['SHA256', 'SHA512', 'MD5'].includes(raw.ROBOKASSA_HASH || 'SHA256'))
       throw Error('Проверьте ROBOKASSA_HASH.');
     for (const flag of [

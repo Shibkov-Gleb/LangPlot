@@ -299,6 +299,12 @@ export async function attachStubCard(userId: string, requestId: string) {
 }
 export async function createCheckout(userId: string, input: z.infer<typeof CheckoutInput>) {
   const real = billingMode() === 'robokassa';
+  if (real && config.ROBOKASSA_SUBSCRIPTIONS_MODE === 'hosted')
+    throw new ApiError(
+      503,
+      'HOSTED_SUBSCRIPTIONS_SETUP',
+      'Настройка подписок Robokassa ещё не завершена. Обратитесь в поддержку.',
+    );
   if (real) requireRobokassaReady();
   else configured();
   return locked(userId, async (tx, user, account) => {

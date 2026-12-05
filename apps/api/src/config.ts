@@ -15,6 +15,7 @@ const schema = z.object({
   ROBOKASSA_TEST_MODE: z.enum(['true', 'false']).default('true'),
   ROBOKASSA_HASH: z.enum(['SHA256', 'SHA512', 'MD5']).default('SHA256'),
   ROBOKASSA_RECURRING_ENABLED: z.enum(['true', 'false']).default('false'),
+  ROBOKASSA_SUBSCRIPTIONS_MODE: z.enum(['merchant', 'hosted']).default('merchant'),
   ROBOKASSA_FISCAL_READY: z.enum(['true', 'false']).default('false'),
   BILLING_EMAIL_ENABLED: z.enum(['true', 'false']).default('true'),
   PASSWORD_RECOVERY_ENABLED: z.enum(['true', 'false']).default('true'),

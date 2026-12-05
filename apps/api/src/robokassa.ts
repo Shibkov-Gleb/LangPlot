@@ -10,6 +10,7 @@ const REFUND_URL = 'https://services.robokassa.ru/RefundService/Refund/';
 export type RoboOrder = {
   id: string;
   invoiceId: number;
+  providerInvoiceId?: string | null;
   amount: number;
   hours: number;
   email: string;
@@ -39,6 +40,7 @@ export function robokassaAvailability() {
       : config.ROBOKASSA_PASSWORD1 && config.ROBOKASSA_PASSWORD2 && config.ROBOKASSA_PASSWORD3);
   const ready =
     config.BILLING_MODE === 'robokassa' &&
+    config.ROBOKASSA_SUBSCRIPTIONS_MODE !== 'hosted' &&
     credentials &&
     (test || (config.PAYMENTS_ENABLED === 'true' && config.ROBOKASSA_FISCAL_READY === 'true'));
   return {
@@ -47,7 +49,11 @@ export function robokassaAvailability() {
     configured: config.BILLING_MODE === 'stub' || ready,
     recurringAvailable:
       config.BILLING_MODE === 'stub' ||
-      (ready && !test && config.ROBOKASSA_RECURRING_ENABLED === 'true'),
+      (ready &&
+        !test &&
+        config.ROBOKASSA_SUBSCRIPTIONS_MODE === 'merchant' &&
+        config.ROBOKASSA_RECURRING_ENABLED === 'true'),
+    subscriptionsMode: config.ROBOKASSA_SUBSCRIPTIONS_MODE,
   };
 }
 export function requireRobokassaReady() {
@@ -209,12 +215,17 @@ export class RobokassaClient {
   async state(order: RoboOrder) {
     this.assertMerchant(order);
     if (order.providerTest) return null; // OpStateExt does not support sandbox operations.
+    return this.stateByInvoice(order.providerInvoiceId ?? String(order.invoiceId));
+  }
+  async stateByInvoice(invoiceId: string) {
+    if (!/^[1-9]\d{0,19}$/.test(invoiceId))
+      throw new ApiError(400, 'INVALID_INVOICE', 'Некорректный номер счёта.');
     const url = new URL(STATE_URL);
     url.search = new URLSearchParams({
       MerchantLogin: this.settings.ROBOKASSA_MERCHANT_LOGIN,
-      InvoiceID: String(order.invoiceId),
+      InvoiceID: invoiceId,
       Signature: this.hash(
-        `${this.settings.ROBOKASSA_MERCHANT_LOGIN}:${order.invoiceId}:${this.password(2, false)}`,
+        `${this.settings.ROBOKASSA_MERCHANT_LOGIN}:${invoiceId}:${this.password(2, false)}`,
       ),
     }).toString();
     const body = await this.request(url.href);
@@ -233,6 +244,7 @@ export class RobokassaClient {
       amount: sum && Number(sum) > 0 ? amountInKopeks(sum) : 0,
       paymentId: section('OpKey', info),
       method: section('Code', section('PaymentMethod', info)),
+      paidAt: section('StateDate', section('State')),
     };
   }
   async refund(order: RoboOrder, opKey: string, amount: number) {

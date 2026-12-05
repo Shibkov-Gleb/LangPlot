@@ -111,6 +111,31 @@ export const BillingResponse = z.object({
 });
 export type Billing = z.infer<typeof BillingResponse>;
 export const BillingRequest = z.object({ requestId: z.string().uuid() }).strict();
+export const RobokassaInboxFilter = z
+  .object({
+    page: z.coerce.number().int().min(1).max(100000).default(1),
+    status: z.enum(['UNMATCHED', 'IGNORED', 'APPLIED']).optional(),
+  })
+  .strict();
+export const RobokassaInboxResponse = z.object({
+  rows: z.array(
+    z.object({
+      id: z.string().uuid(),
+      shop: z.string(),
+      opKey: z.string(),
+      invoiceId: z.string(),
+      state: z.string(),
+      amount: z.number().int(),
+      paymentMethod: z.string(),
+      providerAt: date,
+      receivedAt: date,
+      status: z.enum(['UNMATCHED', 'IGNORED', 'APPLIED']),
+      orderId: z.string().nullable(),
+    }),
+  ),
+  total: z.number().int().nonnegative(),
+  page: z.number().int().positive(),
+});
 export const AdminAccessInput = BillingRequest.extend({
   days: z.number().int().min(1).max(3650),
   reason: z.string().trim().min(3).max(500),

@@ -21,6 +21,7 @@ import { studyReturnPath } from '@/lib/course-paths';
 import { Brand } from './brand';
 import { BillingShell, BillingGate, BillingBadge } from './billing-shell';
 import { applyMotionPreference } from '@/lib/preferences';
+import { WorkspaceAccessReminder } from './access-reminder';
 const Context = createContext<{
   user: Profile;
   setUser: (user: Profile) => void;
@@ -217,7 +218,7 @@ export function Workspace({ children }: { children: React.ReactNode }) {
                 </Link>
               </section>
             ) : (
-              <BillingGate>{children}</BillingGate>
+              <BillingGate>{(pathname==='/dashboard'||pathname==='/courses')&&<WorkspaceAccessReminder/>}{children}</BillingGate>
             )}
           </main>
         </div>

@@ -16,6 +16,7 @@ import { Brand } from '@/components/brand';
 import { RevealController } from '@/components/reveal';
 import { LandingAccountLink } from '@/components/landing-account-link';
 import { SiteFooter } from '@/components/site-footer';
+import { LandingAccessReminder } from '@/components/access-reminder';
 
 const faqs = [
   [
@@ -67,6 +68,7 @@ export default function HomePage() {
           </div>
           <div className="hero-shade" />
           <div className="hero-content wrap">
+            <LandingAccessReminder/>
             <div className="eyebrow">
               <span className="live-dot" /> НОВЫЙ СПОСОБ ПРОЖИТЬ ЯЗЫК
             </div>

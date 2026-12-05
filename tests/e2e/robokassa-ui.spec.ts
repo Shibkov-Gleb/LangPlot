@@ -21,6 +21,9 @@ function snapshot() {
     testMode: false,
     configured: true,
     recurringAvailable: false,
+    extensionStartsAt: new Date().toISOString(),
+    grants: [],
+    reminder: null,
     plan: { id: 'base', amount: 49900, hours: 720, currency: 'RUB' },
     state: 'EXPIRED',
     access: false,
@@ -36,8 +39,11 @@ function snapshot() {
     notices: [],
   };
 }
-async function intercept(page: Page, opts: { trial?: boolean; admin?: boolean } = {}) {
-  const billing = {
+async function intercept(
+  page: Page,
+  opts: { trial?: boolean; admin?: boolean; reminder?: boolean } = {},
+) {
+  const billing: any = {
     ...snapshot(),
     ...(opts.trial
       ? {
@@ -48,7 +54,18 @@ async function intercept(page: Page, opts: { trial?: boolean; admin?: boolean } 
         }
       : {}),
   };
+  if (opts.reminder) {
+    billing.state = 'TRIAL';
+    billing.access = true;
+    billing.welcomeSeen = true;
+    billing.trialEndsAt = new Date(Date.now() + 47 * 3600000).toISOString();
+    billing.reminder = { kind: 'trial', endsAt: billing.trialEndsAt };
+  }
+  if (opts.trial || opts.reminder) {
+    billing.extensionStartsAt = billing.trialEndsAt;
+  }
   let checkout: any = null;
+  let grant: any = null;
   await page.route('https://**', (route) => route.abort());
   await page.route('**/api/**', async (route) => {
     const url = new URL(route.request().url()),
@@ -59,6 +76,68 @@ async function intercept(page: Page, opts: { trial?: boolean; admin?: boolean } 
     else if (path === '/api/billing/availability')
       json = { mode: 'robokassa', testMode: false, configured: true, recurringAvailable: false };
     else if (path === '/api/billing') json = billing;
+    else if (path === '/api/my-courses')
+      json = {
+        courses: [
+          {
+            language: 'en',
+            level: 'A2',
+            title: 'Последняя перекличка',
+            completedLessons: 1,
+            totalLessons: 90,
+            progress: 1,
+            continueLesson: { slug: 'last-row', title: 'Последний ряд', number: 1, started: true },
+          },
+        ],
+      };
+    else if (path === '/api/admin/users/' + userId + '/billing') json = billing;
+    else if (path === '/api/admin/users/' + userId + '/access') {
+      grant = route.request().postDataJSON();
+      const start = billing.extensionStartsAt,
+        end = new Date(Date.parse(start) + grant.days * 86400000).toISOString();
+      Object.assign(billing, {
+        state: 'ACTIVE',
+        access: true,
+        accessUntil: end,
+        extensionStartsAt: end,
+        grants: [
+          {
+            id: randomUUID(),
+            days: grant.days,
+            reason: grant.reason,
+            actorName: 'Администратор QA',
+            startAt: start,
+            endAt: end,
+            revokedAt: null,
+            createdAt: new Date().toISOString(),
+          },
+        ],
+      });
+      json = billing;
+    } else if (path === '/api/admin/users/' + userId)
+      json = {
+        user: {
+          ...profile,
+          role: grant ? 'SUBSCRIBER' : 'USER',
+          stage: 'NEW',
+          followUp: null,
+          createdAt: new Date().toISOString(),
+          lastLoginAt: null,
+        },
+        runs: 0,
+        attempts: 0,
+        lessons: [],
+        history: grant
+          ? [
+              {
+                id: randomUUID(),
+                author: 'Администратор QA',
+                text: 'Выдан бесплатный доступ: ' + grant.reason,
+                createdAt: new Date().toISOString(),
+              },
+            ]
+          : [],
+      };
     else if (path === '/api/billing/welcome') {
       billing.welcomeSeen = true;
       json = billing;
@@ -103,7 +182,7 @@ async function intercept(page: Page, opts: { trial?: boolean; admin?: boolean } 
       };
     await route.fulfill({ json });
   });
-  return { checkout: () => checkout };
+  return { checkout: () => checkout, grant: () => grant };
 }
 test('рабочая оплата: понятная цена, отдельное согласие и переход без симулятора', async ({
   page,
@@ -149,6 +228,57 @@ test('семь дней: окно без карты и преждевремен�
   await dialog.getByRole('button', { name: /Начать учиться/ }).click();
   await expect(dialog).toBeHidden();
   await expect(page.getByRole('button', { name: /Перейти к оплате/ })).toHaveCount(0);
+});
+
+test('напоминание видно на главной и в моих курсах, с переходом к подписке', async ({
+  page,
+}, info) => {
+  await intercept(page, { reminder: true });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of ['/', '/dashboard']) {
+    await page.goto(path);
+    const notice = page.getByRole('status', { name: 'Срок доступа' });
+    await expect(notice).toBeVisible();
+    await expect(notice).toContainText('Бесплатный период скоро закончится');
+    if (path === '/') {
+      const nav = await page.locator('.landing-nav').boundingBox(),
+        box = await notice.boundingBox();
+      expect(box!.y).toBeGreaterThanOrEqual(nav!.y + nav!.height + 12);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    await page.screenshot({
+      path: info.outputPath(path === '/' ? 'landing-reminder.png' : 'dashboard-reminder.png'),
+      fullPage: true,
+    });
+  }
+  await page.getByRole('link', { name: 'Моя подписка', exact: true }).click();
+  await expect(page).toHaveURL(/dashboard\/subscription/);
+  await expect(page.locator('.billing-status-card')).toContainText('Пробный доступ');
+});
+
+test('администратор выдаёт доступ на нужное число суток и видит запись в истории', async ({
+  page,
+}, info) => {
+  const mocked = await intercept(page, { admin: true });
+  await page.goto('/admin/' + userId);
+  const panel = page
+    .locator('section')
+    .filter({ has: page.getByRole('heading', { name: 'Доступ к занятиям' }) });
+  await panel.getByLabel('Количество суток').fill('14');
+  await panel.getByLabel('Основание выдачи').fill('Компенсация за сбой');
+  const submit = panel.getByRole('button', { name: 'Выдать доступ бесплатно' });
+  await submit.focus();
+  await page.keyboard.press('Enter');
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Бесплатный доступ выдан' }),
+  ).toBeVisible();
+  expect(mocked.grant()).toMatchObject({ days: 14, reason: 'Компенсация за сбой' });
+  await expect(page.locator('.admin-access-history')).toContainText('14 суток');
+  await expect(panel.getByLabel('Количество суток')).toHaveValue('');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: info.outputPath('admin-access-grant.png'), fullPage: true });
 });
 test('администратор видит неизвестный результат возврата и отдельную сверку', async ({
   page,

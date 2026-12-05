@@ -13,6 +13,7 @@ import {
 } from '@langplot/shared';
 import { useProfile } from '@/components/workspace';
 import { Dialog } from '@/components/dialog';
+import { AdminAccessPanel } from '@/components/admin-access-panel';
 import { api, body, errorText } from '@/lib/api';
 const date = (value: string | null) => (value ? new Date(value).toLocaleDateString('ru-RU') : '—');
 export default function ContactPage({ params }: { params: Promise<{ id: string }> }) {
@@ -75,6 +76,15 @@ export default function ContactPage({ params }: { params: Promise<{ id: string }
       setBusy(false);
     }
   }
+  async function accessChanged() {
+    setMessage('Бесплатный доступ выдан. Действие записано в историю.');
+    setError('');
+    try {
+      setData(await api(path, CrmDetail));
+    } catch (e) {
+      setError('Доступ выдан. Не удалось обновить историю: ' + errorText(e));
+    }
+  }
   const u = data?.user;
   return (
     <div className="crm">
@@ -102,6 +112,7 @@ export default function ContactPage({ params }: { params: Promise<{ id: string }
             </div>
             <span className="crm-pill">{roleNames[u.role]}</span>
           </header>
+          <AdminAccessPanel userId={id} onChanged={accessChanged} />
           <div className="crm-pair">
             <section className="panel crm-panel">
               <h2>Профиль</h2>

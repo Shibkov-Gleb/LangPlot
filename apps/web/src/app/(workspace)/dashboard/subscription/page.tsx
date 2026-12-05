@@ -166,7 +166,12 @@ export default function SubscriptionPage() {
       </section>
     );
   const current = billing.orders.find(
-    (o) => o.status === 'SUCCEEDED' && o.start && o.end && Date.parse(o.end) > Date.now(),
+    (o) =>
+      o.status === 'SUCCEEDED' &&
+      !o.accessCancelledAt &&
+      o.start &&
+      o.end &&
+      Date.parse(o.end) > Date.now(),
   );
   const estimated =
     current?.start && current.end
@@ -577,7 +582,9 @@ export default function SubscriptionPage() {
                             : 'Чек после оплаты'}
                       </small>
                     </td>
-                    <td>{o.end ? billingDate(o.end) : 'Не открыт'}</td>
+                    <td>
+                      {o.accessCancelledAt ? 'Прекращён' : o.end ? billingDate(o.end) : 'Не открыт'}
+                    </td>
                     <td>
                       {o.checkoutAvailable && billing.mode === 'robokassa' ? (
                         <a
@@ -632,6 +639,22 @@ export default function SubscriptionPage() {
         ))}
       </section>
       <section className="billing-notices panel">
+        {billing.grants.length > 0 && (
+          <>
+            <h2>Доступ от команды LangPlot</h2>
+            {billing.grants.map((g) => (
+              <article key={g.id}>
+                <strong>{g.days} суток бесплатно</strong>
+                <p>
+                  {g.revokedAt
+                    ? 'Доступ прекращён'
+                    : `${billingDate(g.startAt)} — ${billingDate(g.endAt)}`}
+                  . Оплаты и списания по этой выдаче нет.
+                </p>
+              </article>
+            ))}
+          </>
+        )}
         <h2>Подтверждения</h2>
         {billing.notices.length ? (
           billing.notices.map((n) => (

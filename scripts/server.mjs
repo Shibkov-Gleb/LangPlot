@@ -19,6 +19,7 @@ import {
   databaseInfo,
   maintenance,
   secretText,
+  buildImages,
 } from './server/runtime.mjs';
 import { backup, unpack, appFiles, removeWorkspace } from './server/archive.mjs';
 import { purgeOptions, purgeUsers, assertPurgeFinished } from './server/purge-users.mjs';
@@ -141,8 +142,7 @@ async function deploy() {
     tag,
     commit,
   };
-  await stage('Сборка образов при работающем сайте');
-  await compose(config, ['build', 'api', 'web'], { tag });
+  await buildImages(config, tag, compose, stage);
   await compose(config, ['up', '-d', '--no-deps', '--wait', 'postgres'], { tag });
   compatibleMigrations((await databaseInfo(config)).migrations, await localMigrations(config));
   if (existing) {
@@ -206,8 +206,7 @@ async function restore(supplied) {
     await save();
     // Build and validate credentials before creating any destination data volume.
     const tag = 'restored-' + Date.now() + '-' + randomBytes(4).toString('hex');
-    await stage('Сборка целевого выпуска');
-    await compose(config, ['build', 'api', 'web'], { tag });
+    await buildImages(config, tag, compose, stage);
     await stage('Восстановление базы');
     await compose(config, ['up', '-d', '--no-deps', '--wait', 'postgres'], { tag });
     await compose(
@@ -308,9 +307,18 @@ try {
     assertPurgeFinished(state, command);
     if (command === 'purge-users')
       await purgeUsers({
-        config, state, options: purgeOptions(process.argv.slice(3)),
-        identity, currentTag, stopWriters, start, stage, save,
-        onBegin: () => { tracking = true; },
+        config,
+        state,
+        options: purgeOptions(process.argv.slice(3)),
+        identity,
+        currentTag,
+        stopWriters,
+        start,
+        stage,
+        save,
+        onBegin: () => {
+          tracking = true;
+        },
         openSite: () => maintenance(config, false),
       });
     if (command === 'deploy') await deploy();
@@ -356,7 +364,11 @@ try {
       if (state.operation?.backup || state.userPurge?.backup)
         console.log('Последний архив: ' + (state.operation?.backup || state.userPurge.backup));
       if (state.userPurge?.pending)
-        console.log('Очистка пользователей не завершена. Продолжение: ./langplot purge-users --confirm ' + config.project + (state.userPurge.noBackup ? ' --no-backup' : ''));
+        console.log(
+          'Очистка пользователей не завершена. Продолжение: ./langplot purge-users --confirm ' +
+            config.project +
+            (state.userPurge.noBackup ? ' --no-backup' : ''),
+        );
     }
   }
 } catch (error) {
@@ -368,11 +380,19 @@ try {
   if (state.userPurge?.pending)
     console.error(
       'Очистка не завершена; сайт остаётся в обслуживании. Повторите ./langplot purge-users --confirm ' +
-      config.project + (state.userPurge.noBackup ? ' --no-backup' : '') +
-      '. Часть данных уже могла быть удалена. Диагностика: ./langplot status и ./langplot logs.',
+        config.project +
+        (state.userPurge.noBackup ? ' --no-backup' : '') +
+        '. Часть данных уже могла быть удалена. Диагностика: ./langplot status и ./langplot logs.',
     );
-  else if (command === 'purge-users' && tracking && state.userPurge?.verifiedAt && state.mode === 'maintenance')
-    console.error('Очистка данных завершена, но сайт ещё закрыт. Проверьте ./langplot status и ./langplot logs; для запуска используйте ./langplot resume.');
+  else if (
+    command === 'purge-users' &&
+    tracking &&
+    state.userPurge?.verifiedAt &&
+    state.mode === 'maintenance'
+  )
+    console.error(
+      'Очистка данных завершена, но сайт ещё закрыт. Проверьте ./langplot status и ./langplot logs; для запуска используйте ./langplot resume.',
+    );
   else if (state.mode === 'maintenance' || state.mode === 'transfer')
     console.error(
       'Запись остаётся закрытой. Данные и резервные копии сохранены. Диагностика: ./langplot status и ./langplot logs.',

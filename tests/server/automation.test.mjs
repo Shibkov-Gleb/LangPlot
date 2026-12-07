@@ -13,7 +13,12 @@ import {
   domainName,
   compatibleMigrations,
 } from '../../scripts/server/config.mjs';
-import { localMigrations, secretText, processCommand } from '../../scripts/server/runtime.mjs';
+import {
+  localMigrations,
+  secretText,
+  processCommand,
+  buildImages,
+} from '../../scripts/server/runtime.mjs';
 import {
   validateManifest,
   checksum,
@@ -268,4 +273,29 @@ test('diagnostics redact configured credentials', () => {
     }),
     'key [скрыто], password [скрыто], alias [скрыто]',
   );
+});
+
+test('builds API and web sequentially and stops before web if the API build fails', async () => {
+  const calls = [];
+  let running = 0;
+  await buildImages({}, 'release-test', async (_config, args, options) => {
+    assert.equal(++running, 1);
+    assert.equal(options.tag, 'release-test');
+    calls.push(args);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    running--;
+  });
+  assert.deepEqual(calls, [
+    ['build', 'api'],
+    ['build', 'web'],
+  ]);
+  const failed = [];
+  await assert.rejects(
+    buildImages({}, 'failed-test', async (_config, args) => {
+      failed.push(args);
+      throw Error('build failed');
+    }),
+    /build failed/,
+  );
+  assert.deepEqual(failed, [['build', 'api']]);
 });

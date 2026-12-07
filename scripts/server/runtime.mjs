@@ -84,6 +84,16 @@ export function composeArgs(config, args) {
 }
 export const compose = (config, args, options) =>
   docker(config, composeArgs(config, args), options);
+export async function buildImages(config, tag, run = compose, stage = async () => {}) {
+  // Two simultaneous dependency installs/compilers can exhaust a small VPS.
+  // Keep the existing application running and reuse Docker's layer caches.
+  for (const service of ['api', 'web']) {
+    await stage(
+      service === 'api' ? 'Сборка API при работающем сайте' : 'Сборка сайта при работающем сайте',
+    );
+    await run(config, ['build', service], { tag });
+  }
+}
 export async function container(config, service) {
   const { stdout } = await compose(config, ['ps', '-a', '-q', service], {
     capture: true,

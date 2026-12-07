@@ -8,6 +8,9 @@ LangPlot — управление сервером (Linux, Docker Compose v2, Gi
   ./langplot init example.ru  — создать серверный .env, затем добавьте DeepSeek-ключ
   ./langplot deploy           — собрать и запустить; перед обновлением создаётся архив
   ./langplot update           — git pull --ff-only и deploy
+  ./langplot update --background — обновить в фоне, независимо от SSH
+  ./langplot deploy --background — собрать и запустить в фоне
+  ./langplot progress         — журнал фоновой операции (Ctrl+C закрывает только просмотр)
   ./langplot backup           — архив базы, постоянных файлов и контрольных сумм
   ./langplot transfer         — остановить запись и создать финальный архив переноса
   ./langplot restore FILE     — восстановить архив на чистом сервере и запустить
@@ -22,15 +25,57 @@ LANGPLOT_ENV_FILE выбирает другой файл окружения; с�
 HELP
   exit 0
 fi
+if [[ "$task" == progress ]]; then
+  latest=.local/server/jobs/latest
+  [[ -f "$latest" ]] || { echo 'Фоновых операций ещё нет.'; exit 0; }
+  job="$(cat -- "$latest")"
+  [[ "$job" =~ ^[0-9]{8}T[0-9]{6}Z-[0-9]+$ ]] || { echo 'Некорректный идентификатор журнала.' >&2; exit 1; }
+  log=".local/server/jobs/$job.log"
+  [[ -f "$log" ]] || { echo 'Журнал ещё создаётся; повторите progress.'; exit 1; }
+  if [[ -f ".local/server/jobs/$job.exit" ]]; then
+    tail -n 100 -- "$log"
+    code="$(cat -- ".local/server/jobs/$job.exit")"
+    echo "Код завершения операции: $code"
+    [[ "$code" == 0 ]]
+  else
+    echo 'Просмотр журнала. Ctrl+C не прерывает обновление.'
+    exec tail -n 100 -f -- "$log"
+  fi
+  exit
+fi
+background=0
+if [[ "${2:-}" == --background ]]; then
+  [[ "$task" == update || "$task" == deploy ]] && [[ $# == 2 ]] || { echo '--background поддерживается для update и deploy без других аргументов.' >&2; exit 1; }
+  background=1
+  set -- "$task"
+fi
 command -v docker >/dev/null || { echo 'Установите Docker Engine с Compose v2.' >&2; exit 1; }
 docker info >/dev/null 2>&1 || { echo 'Нет доступа к Docker. Запустите его и проверьте права пользователя.' >&2; exit 1; }
 docker compose version >/dev/null
 command -v flock >/dev/null || { echo 'Нужен flock (пакет util-linux).' >&2; exit 1; }
 mkdir -p .local
-if [[ "${LANGPLOT_LOCK_HELD:-0}" != 1 ]]; then
+readonly=0
+if [[ "$task" == status || "$task" == logs ]]; then readonly=1; fi
+if [[ "$readonly" != 1 && "${LANGPLOT_LOCK_HELD:-0}" != 1 ]]; then
   exec 9>.local/langplot-manager.lock
   flock -n 9 || { echo 'Уже выполняется другая серверная операция.' >&2; exit 1; }
   export LANGPLOT_LOCK_HELD=1
+fi
+if [[ "$background" == 1 ]]; then
+  command -v setsid >/dev/null || { echo 'Нужен setsid (пакет util-linux).' >&2; exit 1; }
+  command -v nohup >/dev/null || { echo 'Нужен nohup (пакет coreutils).' >&2; exit 1; }
+  umask 077
+  mkdir -p .local/server/jobs
+  job="$(date -u +%Y%m%dT%H%M%SZ)-$$"
+  # FD 9 and LANGPLOT_LOCK_HELD pass to the detached worker. The lock remains
+  # held throughout git pull, manager bootstrap and deployment.
+  nohup setsid bash scripts/server-job.sh "$task" "$job" >".local/server/jobs/$job.log" 2>&1 < /dev/null &
+  printf '%s\n' "$job" >.local/server/jobs/latest.tmp
+  mv -- .local/server/jobs/latest.tmp .local/server/jobs/latest
+  echo 'Фоновая операция запущена. Это ещё не подтверждение успешного обновления.'
+  echo 'Ход и результат: ./langplot progress'
+  echo "Журнал: .local/server/jobs/$job.log"
+  exit 0
 fi
 if [[ "$task" == update ]]; then
   command -v git >/dev/null || { echo 'Для update нужен Git; для скопированного кода используйте deploy.' >&2; exit 1; }
@@ -47,7 +92,10 @@ esac
 [[ -S "$socket" ]] || { echo 'Не найден локальный Docker socket.' >&2; exit 1; }
 name="${LANGPLOT_MANAGER_NAME:-langplot-manager}"
 [[ "$name" =~ ^[a-z0-9][a-z0-9_-]*$ ]] || { echo 'Некорректное имя manager.' >&2; exit 1; }
-docker build --quiet -t langplot-manager:local -f deploy/manager.Dockerfile . >/dev/null
+if [[ "$readonly" == 1 ]]; then name="$name-read-$$"; fi
+# The manager has no local COPY instructions: sending the course/media tree
+# as its build context wastes time on every status/deploy invocation.
+docker build --quiet -t langplot-manager:local - <deploy/manager.Dockerfile >/dev/null
 commit="unknown"
 if command -v git >/dev/null; then commit="$(git rev-parse HEAD 2>/dev/null || echo unknown)"; fi
 options=(--rm --init --name "$name" --network host --user "$(id -u):$(id -g)"

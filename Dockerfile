@@ -25,7 +25,7 @@ RUN --mount=type=cache,id=langplot-pnpm-v10,target=/pnpm/store,sharing=locked \
 RUN pnpm --filter @langplot/api exec prisma generate --schema=/opt/api/prisma/schema.prisma
 
 FROM dependencies AS web-build
-ENV NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_TELEMETRY_DISABLED=1 LANGPLOT_LOW_MEMORY_BUILD=1
 COPY tsconfig.base.json ./
 COPY packages/shared ./packages/shared
 COPY apps/web/src ./apps/web/src
@@ -39,9 +39,7 @@ COPY --from=api-build --chown=node:node /opt/api/node_modules ./apps/api/node_mo
 COPY --from=api-build --chown=node:node /app/apps/api/package.json ./apps/api/
 COPY --from=api-build --chown=node:node /app/apps/api/dist ./apps/api/dist
 COPY --from=api-build --chown=node:node /app/apps/api/prisma ./apps/api/prisma
-COPY --chown=node:node content ./content
-COPY --chown=node:node apps/web/public/assets/voices/en-a2/manifest.json ./apps/web/public/assets/voices/en-a2/manifest.json
-RUN mkdir -p /app/var && chown node:node /app/var
+RUN mkdir -p /app/var /app/content /app/apps/web/public && chown node:node /app/var
 USER node
 EXPOSE 4000
 CMD ["node", "--use-system-ca", "apps/api/dist/server.mjs"]
@@ -50,8 +48,7 @@ FROM base AS web
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
 COPY --from=web-build --chown=node:node /app/apps/web/.next/standalone ./
 COPY --from=web-build --chown=node:node /app/apps/web/.next/static ./apps/web/.next/static
-COPY --chown=node:node apps/web/public ./apps/web/public
-RUN mkdir -p /app/apps/web/.next/cache && chown -R node:node /app/apps/web/.next/cache
+RUN mkdir -p /app/apps/web/public /app/apps/web/.next/cache && chown -R node:node /app/apps/web/.next/cache
 USER node
 EXPOSE 3000
 CMD ["node", "apps/web/server.js"]

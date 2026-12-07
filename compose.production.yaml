@@ -94,6 +94,8 @@ services:
       LANGCHAIN_TRACING_V2: 'false'
     volumes:
       - api-data:/app/var
+      - ${LANGPLOT_CONTENT_DIR:-./content}:/app/content:ro
+      - ${LANGPLOT_PUBLIC_DIR:-./apps/web/public}:/app/apps/web/public:ro
     networks: [frontend, database]
     depends_on:
       migrate:
@@ -124,6 +126,7 @@ services:
       target: web
     volumes:
       - web-cache:/app/apps/web/.next/cache
+      - ${LANGPLOT_PUBLIC_DIR:-./apps/web/public}:/app/apps/web/public:ro
     networks: [frontend]
     depends_on:
       api:

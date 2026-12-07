@@ -4,6 +4,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { pipeline } from 'node:stream/promises';
 import { createReadStream, createWriteStream } from 'node:fs';
 import path from 'node:path';
+import { releaseMounts } from './release-files.mjs';
 
 export function secretText(text, config) {
   let result = String(text);
@@ -26,6 +27,8 @@ export function processCommand(
       ...config.raw,
       DEEPSEEK_API_KEY: config.raw.DEEPSEEK_API_KEY || config.raw.DEEPSEEK_API || '',
       ...(tag ? { APP_TAG: tag } : {}),
+      ...(config.stateDir ? releaseMounts(config, tag || config.raw.APP_TAG) : {}),
+      BUILDX_GIT_INFO: '0',
     },
     stdio: ['pipe', 'pipe', 'pipe'],
   });

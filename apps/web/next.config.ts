@@ -6,6 +6,10 @@ const config: NextConfig = {
   outputFileTracingRoot: path.resolve(__dirname, '../..'),
   poweredByHeader: false,
   devIndicators: false,
+  experimental:
+    process.env.LANGPLOT_LOW_MEMORY_BUILD === '1'
+      ? { cpus: 1, webpackMemoryOptimizations: true }
+      : undefined,
   images: { qualities: [75, 90] },
   transpilePackages: ['@langplot/shared'],
   async rewrites() {

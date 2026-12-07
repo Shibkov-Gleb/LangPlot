@@ -12,6 +12,7 @@ const child = spawn(
   [
     require.resolve('next/dist/bin/next'),
     command,
+    ...(command === 'build' && process.env.LANGPLOT_LOW_MEMORY_BUILD === '1' ? ['--webpack'] : []),
     ...(command === 'build' ? [] : ['--hostname', hostname, '--port', port]),
   ],
   { stdio: 'inherit', windowsHide: true },

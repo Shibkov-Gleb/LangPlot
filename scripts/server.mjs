@@ -23,6 +23,7 @@ import {
 } from './server/runtime.mjs';
 import { backup, unpack, appFiles, removeWorkspace } from './server/archive.mjs';
 import { purgeOptions, purgeUsers, assertPurgeFinished } from './server/purge-users.mjs';
+import { prepareReleaseFiles } from './server/release-files.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const command = process.argv[2] || 'status';
@@ -142,6 +143,8 @@ async function deploy() {
     tag,
     commit,
   };
+  await stage('Подготовка ресурсов выпуска без Docker');
+  await prepareReleaseFiles(config, tag, console.log);
   await buildImages(config, tag, compose, stage);
   await compose(config, ['up', '-d', '--no-deps', '--wait', 'postgres'], { tag });
   compatibleMigrations((await databaseInfo(config)).migrations, await localMigrations(config));
@@ -206,6 +209,8 @@ async function restore(supplied) {
     await save();
     // Build and validate credentials before creating any destination data volume.
     const tag = 'restored-' + Date.now() + '-' + randomBytes(4).toString('hex');
+    await stage('Подготовка ресурсов выпуска без Docker');
+    await prepareReleaseFiles(config, tag, console.log);
     await buildImages(config, tag, compose, stage);
     await stage('Восстановление базы');
     await compose(config, ['up', '-d', '--no-deps', '--wait', 'postgres'], { tag });

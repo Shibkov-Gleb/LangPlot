@@ -51,6 +51,7 @@ const Response = z.object({
     configured: z.boolean(),
     recurringAvailable: z.boolean(),
     subscriptionsMode: z.enum(['merchant', 'hosted']).default('merchant'),
+    hostedSetupReady: z.boolean().default(false),
     hostedNotificationsConfirmed: z.boolean().default(false),
   }),
   billingMail: z.boolean(),
@@ -112,7 +113,9 @@ export default function BillingAdmin() {
           ? data.provider.subscriptionsMode === 'hosted'
             ? data.provider.configured
               ? 'Готовые подписки Robokassa. Повторными списаниями управляет Robokassa; LangPlot проверяет уведомления и открывает доступ.'
-              : 'Готовые подписки Robokassa: выполните контрольную оплату и проверьте оба уведомления перед открытием оплаты ученикам. Собственный планировщик списаний выключен.'
+              : !data.provider.hostedSetupReady
+                ? 'Подготовка Robokassa не завершена. Проверьте серверные реквизиты магазина, разрешение оплаты и настройку служебной почты. Контрольная оплата будет доступна после заполнения настроек.'
+                : 'Серверные настройки заполнены. Осталась контрольная оплата: проверьте ResultURL и Result2, чек и отмену автопродления перед открытием оплаты ученикам.'
             : data.provider.mode === 'robokassa'
               ? data.provider.configured
                 ? data.provider.testMode
@@ -143,8 +146,11 @@ export default function BillingAdmin() {
             </div>
           </div>
           <p>
-            Автопродление: {data.provider.recurringAvailable ? 'доступно' : 'выключено'} · Служебные
-            письма:{' '}
+            {data.provider.subscriptionsMode === 'hosted'
+              ? 'Расписание повторных списаний: Robokassa; внутренний планировщик LangPlot выключен'
+              : 'Автопродление: ' +
+                (data.provider.recurringAvailable ? 'доступно' : 'выключено')}{' '}
+            · Служебные письма:{' '}
             {data.billingMail ? 'настроены' : 'не настроены; подтверждения сохраняются в кабинете'}
           </p>
           <section className="panel billing-history">

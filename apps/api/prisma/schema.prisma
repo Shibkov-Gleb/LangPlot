@@ -477,9 +477,14 @@ model HostedSubscription {
   stoppedAt DateTime?
   cancelActorId String?
   cancelEvidence String?
+  providerSubscriberId String?
+  stopAttemptAt DateTime?
+  stopAttempts Int @default(0)
+  stopError String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@index([status,cancelRequestedAt])
+  @@index([status,stopAttemptAt])
 }
 model BillingConsent {
   id String @id @default(uuid())

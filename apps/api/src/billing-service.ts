@@ -552,6 +552,7 @@ export async function stopRenewal(userId: string, requestId: string, revoke = fa
       `${revoke ? 'Использование сохранённых реквизитов запрещено, включая повторные списания.' : 'Автопродление отключено.'} ${account.accessUntil ? 'Доступ сохраняется до ' + billingDate(account.accessUntil) + '.' : 'Бесплатный доступ не изменился.'}`,
     );
   });
+  await (await import('./hosted-cancellation.js')).dispatchHostedStop(userId);
 }
 export async function grantComplimentaryAccess(
   userId: string,
@@ -809,7 +810,7 @@ export async function terminateNow(userId: string, requestId: string, now = new 
       'Доступ прекращён ' +
         billingDate(now) +
         (hostedStop
-          ? ', запрос на отключение списаний Robokassa зарегистрирован. '
+          ? ', отключение списаний автоматически отправляется в Robokassa. '
           : ', продление отключено. ') +
         (simulated ? 'Тестовый возврат' : 'Возврат') +
         ' за оставшееся время и ещё не начавшиеся периоды — ' +
@@ -820,6 +821,7 @@ export async function terminateNow(userId: string, requestId: string, now = new 
           : 'Заявки приняты; срок возврата — до 10 календарных дней.'),
     );
   });
+  await (await import('./hosted-cancellation.js')).dispatchHostedStop(userId);
 }
 export async function requestRefund(
   userId: string,

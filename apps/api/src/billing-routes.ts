@@ -20,12 +20,7 @@ import { requireUser, requireStaff } from './session.js';
 import { ROBOKASSA_PAY_URL, robokassaAvailability } from './robokassa.js';
 import { checkoutFields, reconcileRefund } from './robokassa-service.js';
 import { escapeHtml, mailConfiguration } from './marketing-mail.js';
-import {
-  sendHostedCode,
-  verifyHostedEmail,
-  beginHostedCheckout,
-  confirmHostedStop,
-} from './hosted-subscriptions.js';
+import { sendHostedCode, verifyHostedEmail, beginHostedCheckout } from './hosted-subscriptions.js';
 import { applyHostedPayment } from './hosted-payments.js';
 import {
   subscriptionSnapshot,
@@ -67,27 +62,18 @@ export function registerBillingRoutes() {
     async (_req, res) => {
       const rows = await db.hostedSubscription.findMany({
         where: { status: 'STOP_REQUESTED' },
-        select: { id: true, userId: true, cancelRequestedAt: true },
+        select: {
+          id: true,
+          userId: true,
+          cancelRequestedAt: true,
+          stopAttempts: true,
+          stopAttemptAt: true,
+          stopError: true,
+        },
         orderBy: { cancelRequestedAt: 'asc' },
         take: 100,
       });
       res.json({ rows });
-    },
-  );
-  app.post(
-    '/api/admin/billing/subscriptions/:id/stopped',
-    requireUser,
-    requireStaff,
-    async (req, res) => {
-      const input = z
-        .object({
-          confirmedInProvider: z.literal(true),
-          evidence: z.string().trim().min(10).max(1000),
-        })
-        .strict()
-        .parse(req.body);
-      await confirmHostedStop(z.string().uuid().parse(req.params.id), req.user!.id, input.evidence);
-      res.json({ ok: true });
     },
   );
   app.post(

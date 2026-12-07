@@ -1,7 +1,6 @@
 import { createHmac, randomInt, timingSafeEqual } from 'node:crypto';
 import type { Prisma } from '@prisma/client';
 import { LEGAL_VERSION, PRICE_KOPEKS, PERIOD_HOURS, rubles } from '@langplot/shared';
-import { db } from './db.js';
 import { config } from './config.js';
 import { ApiError } from './errors.js';
 import { hostedSetupReady, hostedPaymentUrl } from './robokassa.js';
@@ -183,7 +182,7 @@ export async function beginHostedCheckout(
       userId,
       input.requestId,
       'HOSTED_RECURRING',
-      `Разрешаю оплату готовой подписки Robokassa ${row.subscriptionId}: ${rubles(plan.amount)} каждые 30 суток до отмены. Отмена по ссылке из письма Robokassa или обращением из кабинета LangPlot. Почта ${row.email}. Редакция ${LEGAL_VERSION}.`,
+      `Разрешаю оплату готовой подписки Robokassa ${row.subscriptionId}: ${rubles(plan.amount)} каждые 30 суток до отмены. Отключение автопродления в кабинете LangPlot или по ссылке из письма Robokassa. Почта ${row.email}. Редакция ${LEGAL_VERSION}.`,
     );
     if (!row.consentAt) {
       await tx.billingAccount.update({
@@ -212,57 +211,20 @@ export async function requestHostedStop(tx: Tx, userId: string, requestId: strin
   );
   await tx.hostedSubscription.update({
     where: { id: row.id },
-    data: { status: 'STOP_REQUESTED', cancelRequestedAt: new Date() },
+    data: {
+      status: 'STOP_REQUESTED',
+      cancelRequestedAt: new Date(),
+      stopAttemptAt: null,
+      stopAttempts: 0,
+      stopError: null,
+    },
   });
   await notice(
     tx,
     userId,
     'hosted-stop:' + row.id,
     'RENEWAL_STOP_REQUESTED',
-    'Запрос на отключение списаний зарегистрирован. Подписку также можно сразу отменить по ссылке из письма Robokassa. Команда LangPlot проверит отключение; оплаченный доступ сохраняется.',
+    'Отзыв согласия на списания сохранён. LangPlot автоматически отправляет отключение в Robokassa. Оплаченный доступ сохраняется; результат будет показан в кабинете.',
   );
   return true;
-}
-export async function confirmHostedStop(id: string, actorId: string, evidence: string) {
-  const source = await db.hostedSubscription.findUniqueOrThrow({ where: { id } });
-  await locked(source.userId, async (tx) => {
-    const actor = await tx.user.findUniqueOrThrow({ where: { id: actorId } });
-    if (actor.role !== 'SUPERADMIN')
-      throw new ApiError(
-        403,
-        'SUPERADMIN_REQUIRED',
-        'Подтверждение доступно главному администратору.',
-      );
-    const row = await tx.hostedSubscription.findUniqueOrThrow({ where: { id } });
-    if (row.status === 'STOPPED') return;
-    if (!row.cancelRequestedAt)
-      throw new ApiError(
-        409,
-        'STOP_NOT_REQUESTED',
-        'Сначала должен быть зарегистрирован запрос пользователя.',
-      );
-    await tx.hostedSubscription.update({
-      where: { id },
-      data: {
-        status: 'STOPPED',
-        stoppedAt: new Date(),
-        cancelActorId: actorId,
-        cancelEvidence: evidence,
-      },
-    });
-    await tx.crmEvent.create({
-      data: {
-        userId: row.userId,
-        authorId: actorId,
-        text: 'Отключение готовой подписки проверено в Robokassa: ' + evidence,
-      },
-    });
-    await notice(
-      tx,
-      row.userId,
-      'hosted-stopped:' + id,
-      'RENEWAL_STOPPED',
-      'Отключение подписки в Robokassa подтверждено. Новые списания запрещены. Оплаченный доступ сохраняется до окончания срока.',
-    );
-  });
 }

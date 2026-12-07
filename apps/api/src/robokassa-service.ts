@@ -559,6 +559,7 @@ async function paymentMail(now: Date) {
 }
 
 export async function processRealBilling(now = new Date(), client = new RobokassaClient()) {
+  await (await import('./hosted-cancellation.js')).processHostedStops(now);
   // Recover crashed dispatches without creating a second charge/refund.
   await db.billingRefund.updateMany({
     where: {

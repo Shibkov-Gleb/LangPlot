@@ -22,6 +22,9 @@ const realFetch = globalThis.fetch;
 const external: string[] = [];
 const states = new Map<string, { opKey: string; amount?: string; paidAt?: Date }>();
 const codes = new Map<string, string>();
+const subscribers = new Map<string, string>();
+const stopTargets: string[] = [];
+let stopFailure: 'none' | 'offline' | 'invalid' = 'none';
 function payload(overrides: Record<string, unknown> = {}) {
   return {
     header: {
@@ -108,6 +111,25 @@ beforeAll(async () => {
     const url = new URL(String(input));
     if (url.hostname === '127.0.0.1') return realFetch(input, init);
     external.push(url.origin + url.pathname);
+    if (url.pathname.endsWith('/SubscriberGetOrCreate')) {
+      expect(init?.method).toBe('POST');
+      expect(url.hostname).toBe('auth.robokassa.ru');
+      const email = url.searchParams.get('email')!;
+      expect(
+        await db.hostedSubscription.findFirst({
+          where: { email, verifiedAt: { not: null }, consentAt: { not: null } },
+        }),
+      ).not.toBeNull();
+      if (!subscribers.has(email)) subscribers.set(email, randomUUID());
+      return Response.json({ subscriberId: subscribers.get(email) });
+    }
+    if (url.pathname.endsWith('/UnsubscribeSubscriber')) {
+      expect(init?.method).toBe('POST');
+      stopTargets.push(url.searchParams.get('subscriberId')!);
+      if (stopFailure === 'offline') throw new Error('Simulated timeout after dispatch');
+      if (stopFailure === 'invalid') return Response.json({ success: 'true' });
+      return Response.json({ success: true });
+    }
     if (url.pathname.endsWith('/OpStateExt')) {
       const state = states.get(url.searchParams.get('InvoiceID')!);
       return new Response(
@@ -509,7 +531,7 @@ it('adds consecutive renewal periods and queues full refunds for any charge afte
   ).toBe(200);
   expect(
     (await db.hostedSubscription.findUniqueOrThrow({ where: { userId: paidUser.id } })).status,
-  ).toBe('STOP_REQUESTED');
+  ).toBe('STOPPED');
   states.set('900004', { opKey: randomUUID(), paidAt: new Date(Date.now() + 1000) });
   await classic('900004', paidUser.email);
   expect(
@@ -524,27 +546,104 @@ it('adds consecutive renewal periods and queues full refunds for any charge afte
     status: 'REQUESTED',
   });
 });
-it('requires a superadmin and provider evidence for stopping, and preserves purchased access', async () => {
+it('allows the subscriber to stop directly without an admin and preserves purchased access', async () => {
   const row = await db.hostedSubscription.findUniqueOrThrow({ where: { userId: paidUser.id } });
-  const owner = await buyer('SUPERADMIN'),
-    admin = await buyer();
-  await db.user.update({ where: { id: admin.id }, data: { role: 'ADMIN' } });
-  const endpoint = '/admin/billing/subscriptions/' + row.id + '/stopped',
-    input = {
-      confirmedInProvider: true,
-      evidence: 'Покупатель и отключение проверены в кабинете Robokassa',
-    };
-  expect((await call(endpoint, 'POST', input, admin.cookie)).status).toBe(403);
-  expect((await call(endpoint, 'POST', input, owner.cookie)).status).toBe(200);
+  const before = await db.billingAccount.findUniqueOrThrow({ where: { userId: paidUser.id } });
+  expect(
+    (await call('/billing/renewal/stop', 'POST', { requestId: randomUUID() }, paidUser.cookie))
+      .status,
+  ).toBe(200);
   expect((await db.hostedSubscription.findUniqueOrThrow({ where: { id: row.id } })).status).toBe(
     'STOPPED',
   );
-  expect((await call('/billing', 'GET', undefined, paidUser.cookie)).data.access).toBe(true);
+  expect(
+    (await db.billingAccount.findUniqueOrThrow({ where: { userId: paidUser.id } })).accessUntil,
+  ).toEqual(before.accessUntil);
+  const current = await call('/billing', 'GET', undefined, paidUser.cookie);
+  expect(current.data.access).toBe(true);
+  expect(current.data.hosted.providerSubscriberId).toBeUndefined();
+  const calls = stopTargets.length;
+  const requestId = randomUUID();
+  await Promise.all([
+    call('/billing/renewal/stop', 'POST', { requestId }, paidUser.cookie),
+    call('/billing/renewal/stop', 'POST', { requestId }, paidUser.cookie),
+  ]);
+  expect(stopTargets.length).toBe(calls);
+  expect(
+    (await call('/admin/billing/subscriptions/' + row.id + '/stopped', 'POST', {}, paidUser.cookie))
+      .status,
+  ).not.toBe(200);
   states.set('900010', { opKey: randomUUID(), paidAt: new Date(Date.now() + 1000) });
   expect((await classic('900010', paidUser.email)).status).toBe(200);
   expect((await db.hostedSubscription.findUniqueOrThrow({ where: { id: row.id } })).status).toBe(
     'STOP_REQUESTED',
   );
+});
+
+it('recovers provider outages and interrupted cancellation commands without admin approval', async () => {
+  const cancellation = await import('../../apps/api/src/hosted-cancellation');
+  const user = await buyer();
+  await verifyBuyer(user);
+  await call('/billing/hosted/checkout', 'POST', checkoutInput(), user.cookie);
+  stopFailure = 'offline';
+  const requestId = randomUUID();
+  const failed = await call('/billing/renewal/stop', 'POST', { requestId }, user.cookie);
+  expect(failed.status).toBe(200);
+  expect(failed.data.hosted.status).toBe('STOP_REQUESTED');
+  let row = await db.hostedSubscription.findUniqueOrThrow({ where: { userId: user.id } });
+  expect(row).toMatchObject({
+    stopAttempts: 1,
+    stopError: 'PROVIDER_UNAVAILABLE',
+    stoppedAt: null,
+  });
+  expect(row.providerSubscriberId).toBe(subscribers.get(user.email));
+  const count = stopTargets.length;
+  await call('/billing/renewal/stop', 'POST', { requestId }, user.cookie);
+  expect(stopTargets.length).toBe(count);
+  stopFailure = 'invalid';
+  await db.hostedSubscription.update({
+    where: { id: row.id },
+    data: { stopAttemptAt: new Date(0) },
+  });
+  await cancellation.dispatchHostedStop(user.id);
+  row = await db.hostedSubscription.findUniqueOrThrow({ where: { id: row.id } });
+  expect(row).toMatchObject({
+    status: 'STOP_REQUESTED',
+    stopError: 'PROVIDER_STOP_UNCONFIRMED',
+    stoppedAt: null,
+  });
+  await db.hostedSubscription.update({
+    where: { id: row.id },
+    data: { stopAttemptAt: new Date(0) },
+  });
+  stopFailure = 'none';
+  await Promise.all([cancellation.processHostedStops(), cancellation.dispatchHostedStop(user.id)]);
+  row = await db.hostedSubscription.findUniqueOrThrow({ where: { id: row.id } });
+  expect(row).toMatchObject({
+    status: 'STOPPED',
+    stopError: null,
+    cancelActorId: null,
+    stopAttempts: 3,
+  });
+  expect(stopTargets.filter((id) => id === row.providerSubscriberId)).toHaveLength(3);
+  expect(
+    await db.billingNotice.count({ where: { userId: user.id, kind: 'RENEWAL_STOPPED' } }),
+  ).toBe(1);
+  const calls = stopTargets.length;
+  expect((await call('/billing/renewal/stop', 'POST', { requestId: randomUUID() })).status).toBe(
+    401,
+  );
+  expect(
+    (
+      await call(
+        '/billing/renewal/stop',
+        'POST',
+        { requestId: randomUUID(), subscriberId: row.providerSubscriberId },
+        user.cookie,
+      )
+    ).status,
+  ).toBe(400);
+  expect(stopTargets.length).toBe(calls);
 });
 
 it('keeps recipientless payments in review and only allows audited superadmin matching', async () => {

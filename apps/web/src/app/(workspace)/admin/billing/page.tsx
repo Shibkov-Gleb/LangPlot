@@ -8,6 +8,8 @@ import { api, body, errorText } from '@/lib/api';
 import { Dialog } from '@/components/dialog';
 import { useProfile } from '@/components/workspace';
 import { RobokassaNotifications } from '@/components/robokassa-notifications';
+import { HostedSubscription } from '@/components/hosted-subscription';
+import { HostedAdmin } from '@/components/hosted-admin';
 const Response = z.object({
   orders: z.array(
     z.object({
@@ -18,6 +20,7 @@ const Response = z.object({
       kind: z.string(),
       createdAt: z.string(),
       invoiceId: z.number(),
+      providerInvoiceId: z.string().nullable().default(null),
       provider: z.string(),
       providerTest: z.boolean(),
       dispatchState: z.string().nullable(),
@@ -48,6 +51,7 @@ const Response = z.object({
     configured: z.boolean(),
     recurringAvailable: z.boolean(),
     subscriptionsMode: z.enum(['merchant', 'hosted']).default('merchant'),
+    hostedNotificationsConfirmed: z.boolean().default(false),
   }),
   billingMail: z.boolean(),
 });
@@ -106,7 +110,9 @@ export default function BillingAdmin() {
       <div className="billing-mode">
         {data
           ? data.provider.subscriptionsMode === 'hosted'
-            ? 'Готовые подписки Robokassa: приём Result2 подготовлен. Новые оплаты закрыты до проверки платёжной ссылки и привязки к ученику. Собственные повторные списания выключены.'
+            ? data.provider.configured
+              ? 'Готовые подписки Robokassa. Повторными списаниями управляет Robokassa; LangPlot проверяет уведомления и открывает доступ.'
+              : 'Готовые подписки Robokassa: выполните контрольную оплату и проверьте оба уведомления перед открытием оплаты ученикам. Собственный планировщик списаний выключен.'
             : data.provider.mode === 'robokassa'
               ? data.provider.configured
                 ? data.provider.testMode
@@ -289,7 +295,7 @@ export default function BillingAdmin() {
                   {data.orders.map((o) => (
                     <tr key={o.id}>
                       <td>
-                        №{o.invoiceId} · {o.id.slice(0, 8)}
+                        №{o.providerInvoiceId ?? o.invoiceId} · {o.id.slice(0, 8)}
                         <small>
                           {o.kind === 'RENEWAL' ? 'Продление' : 'Покупка'} ·{' '}
                           {o.provider === 'stub' || o.providerTest ? 'Тест' : o.provider}
@@ -326,6 +332,8 @@ export default function BillingAdmin() {
           </section>
         </>
       )}
+      {user.role === 'SUPERADMIN' && <HostedSubscription probe />}
+      <HostedAdmin owner={user.role === 'SUPERADMIN'} />
       <RobokassaNotifications owner={user.role === 'SUPERADMIN'} />
       {decision && (
         <Dialog

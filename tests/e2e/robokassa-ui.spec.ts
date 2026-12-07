@@ -41,7 +41,14 @@ function snapshot() {
 }
 async function intercept(
   page: Page,
-  opts: { trial?: boolean; admin?: boolean; reminder?: boolean; ordinaryAdmin?: boolean } = {},
+  opts: {
+    trial?: boolean;
+    admin?: boolean;
+    reminder?: boolean;
+    ordinaryAdmin?: boolean;
+    hosted?: boolean;
+    hostedActive?: boolean;
+  } = {},
 ) {
   const billing: any = {
     ...snapshot(),
@@ -65,6 +72,25 @@ async function intercept(
     billing.extensionStartsAt = billing.trialEndsAt;
   }
   let checkout: any = null;
+  if (opts.hosted || opts.hostedActive) {
+    billing.subscriptionsMode = 'hosted';
+    billing.hosted = null;
+    if (opts.hostedActive)
+      Object.assign(billing, {
+        state: 'ACTIVE',
+        access: true,
+        accessUntil: new Date(Date.now() + 30 * 86400000).toISOString(),
+        hosted: {
+          status: 'ACTIVE',
+          email: profile.email,
+          emailVerified: true,
+          consentAt: new Date().toISOString(),
+          lastPaidAt: new Date().toISOString(),
+          cancelRequestedAt: null,
+          stoppedAt: null,
+        },
+      });
+  }
   let grant: any = null;
   await page.route('https://**', (route) => route.abort());
   await page.route('**/api/**', async (route) => {
@@ -82,7 +108,30 @@ async function intercept(
     else if (path === '/api/billing/availability')
       json = { mode: 'robokassa', testMode: false, configured: true, recurringAvailable: false };
     else if (path === '/api/billing') json = billing;
-    else if (path === '/api/my-courses')
+    else if (path === '/api/admin/billing/subscriptions/stops') json = { rows: [] };
+    else if (path === '/api/billing/hosted/email/code')
+      billing.hosted = {
+        status: 'AWAITING_PAYMENT',
+        email: profile.email,
+        emailVerified: false,
+        consentAt: null,
+        lastPaidAt: null,
+        cancelRequestedAt: null,
+        stoppedAt: null,
+      };
+    else if (path === '/api/billing/hosted/email/verify') billing.hosted.emailVerified = true;
+    else if (path === '/api/billing/renewal/stop' && opts.hostedActive) {
+      billing.hosted.status = 'STOP_REQUESTED';
+      billing.hosted.cancelRequestedAt = new Date().toISOString();
+      json = billing;
+    } else if (path === '/api/billing/hosted/checkout') {
+      checkout = route.request().postDataJSON();
+      json = {
+        checkoutUrl:
+          'https://auth.robokassa.ru/RecurringSubscriptionPage/Subscription/Subscribe?SubscriptionId=bd37398d-1179-44f3-a40c-720a45720f17',
+        email: profile.email,
+      };
+    } else if (path === '/api/my-courses')
       json = {
         courses: [
           {
@@ -210,6 +259,50 @@ async function intercept(
   });
   return { checkout: () => checkout, grant: () => grant };
 }
+
+test('готовая подписка: подтверждение почты, два согласия и переход на заданную подписку', async ({
+  page,
+}, info) => {
+  const mocked = await intercept(page, { hosted: true });
+  await page.route('https://auth.robokassa.ru/**', (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<h1>Robokassa — локальный макет</h1>' }),
+  );
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/dashboard/subscription');
+  const panel = page.getByRole('region', { name: 'Подписка через Robokassa' });
+  await panel.getByRole('button', { name: 'Получить код на почту' }).click();
+  await panel.getByLabel('Код из письма').fill('123456');
+  await panel.getByRole('button', { name: 'Подтвердить почту' }).click();
+  const pay = panel.getByRole('button', { name: 'Оформить подписку в Robokassa' });
+  await expect(pay).toBeDisabled();
+  await panel.getByRole('checkbox').nth(0).check();
+  await expect(pay).toBeDisabled();
+  await panel.getByRole('checkbox').nth(1).check();
+  await expect(pay).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: info.outputPath('hosted-checkout.png'), fullPage: true });
+  await pay.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/SubscriptionId=bd37398d-1179-44f3-a40c-720a45720f17/);
+  expect(mocked.checkout()).toMatchObject({ accepted: true, recurringConsent: true });
+});
+test('готовая подписка: запрос на отмену сохраняет доступ и показывает ожидание Robokassa', async ({
+  page,
+}, info) => {
+  await intercept(page, { hostedActive: true });
+  await page.goto('/dashboard/subscription');
+  await page.getByRole('button', { name: 'Запросить отключение списаний' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Отключение списаний Robokassa' });
+  await expect(dialog).toContainText('Оплаченный доступ сохраняется');
+  await dialog.getByRole('button', { name: 'Отправить запрос на отключение' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole('region', { name: 'Подписка через Robokassa' })).toContainText(
+    'Проверяем остановку в Robokassa',
+  );
+  await expect(page.getByText('Карта хранится в Robokassa')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: info.outputPath('hosted-stop.png'), fullPage: true });
+});
 
 test('готовые подписки: очередь Result2, фильтр и ограничение выгрузки JSON', async ({
   page,

@@ -23,6 +23,7 @@ import { useBilling } from '@/components/billing-shell';
 import { useProfile } from '@/components/workspace';
 import { Dialog } from '@/components/dialog';
 import { api, body, errorText } from '@/lib/api';
+import { HostedSubscription } from '@/components/hosted-subscription';
 export default function SubscriptionPage() {
   const query = useSearchParams().toString();
   const { billing, setBilling, error: loadError, reload } = useBilling();
@@ -223,6 +224,7 @@ export default function SubscriptionPage() {
           {error || loadError}
         </p>
       )}
+      <HostedSubscription />
       <div className="billing-grid">
         <section className="billing-plan">
           <div className="billing-plan-heading">
@@ -295,21 +297,27 @@ export default function SubscriptionPage() {
                 Доступ до <strong>{billingDate(billing.accessUntil!)}</strong>.
               </p>
               <p>
-                {billing.autoRenew && billing.nextPaymentAt
-                  ? (billing.testMode ? 'Следующая тестовая оплата ' : 'Следующая оплата ') +
-                    rubles(billing.plan.amount) +
-                    ' — ' +
-                    billingDate(billing.nextPaymentAt)
-                  : 'Автопродление выключено. Следующего списания не будет.'}
+                {billing.hosted?.consentAt && billing.hosted.status !== 'STOPPED'
+                  ? 'Списаниями управляет Robokassa. Управление и отмена — выше в разделе подписки.'
+                  : billing.autoRenew && billing.nextPaymentAt
+                    ? (billing.testMode ? 'Следующая тестовая оплата ' : 'Следующая оплата ') +
+                      rubles(billing.plan.amount) +
+                      ' — ' +
+                      billingDate(billing.nextPaymentAt)
+                    : 'Автопродление выключено. Следующего списания не будет.'}
               </p>
               <Link className="button primary" href="/dashboard">
                 Продолжить историю <ArrowRight size={16} />
               </Link>
             </div>
           )}
-          {payable && (
+          {payable && (!billing.hosted?.consentAt || billing.hosted.status === 'STOPPED') && (
             <form onSubmit={checkout} className="billing-checkout">
-              <h3>Как вам удобнее?</h3>
+              <h3>
+                {billing.subscriptionsMode === 'hosted'
+                  ? 'Оплатить один период без автопродления'
+                  : 'Как вам удобнее?'}
+              </h3>
               <fieldset>
                 <legend className="sr-only">Режим продления</legend>
                 {[
@@ -463,11 +471,15 @@ export default function SubscriptionPage() {
               </>
             ) : (
               <>
-                <p>Карта не добавлена</p>
+                <p>
+                  {billing.hosted?.consentAt ? 'Карта хранится в Robokassa' : 'Карта не добавлена'}
+                </p>
                 <small>
-                  {billing.mode === 'stub'
-                    ? 'Можно добавить тестовый способ оплаты.'
-                    : 'Выберите способ на странице Robokassa при оплате первого периода. Во время бесплатного срока карта не требуется.'}
+                  {billing.hosted?.consentAt
+                    ? 'Управление картой и отмена подписки — по ссылкам в письмах Robokassa. Номер карты и CVV в LangPlot не передаются.'
+                    : billing.mode === 'stub'
+                      ? 'Можно добавить тестовый способ оплаты.'
+                      : 'Выберите способ на странице Robokassa при оплате первого периода. Во время бесплатного срока карта не требуется.'}
                 </small>
                 {billing.mode === 'stub' && (
                   <button
@@ -732,8 +744,10 @@ export default function SubscriptionPage() {
           onClose={() => setDialog(null)}
         >
           <p>
-            Доступ к курсам закроется сразу, дальнейшее продление прекратится. Прогресс останется в
-            аккаунте.
+            Доступ к курсам закроется сразу. Прогресс останется в аккаунте.
+            {billing.hosted?.consentAt && billing.hosted.status !== 'STOPPED'
+              ? ' Запрос на остановку списаний передадим команде LangPlot. Также отмените подписку по ссылке из письма Robokassa; её расписанием управляет платёжный сервис.'
+              : ' Дальнейшее продление прекратится.'}
           </p>
           <div className="billing-refund-preview">
             <span>Предварительный возврат</span>

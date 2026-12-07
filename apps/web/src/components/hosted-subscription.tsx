@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { z } from 'zod';
 import { LEGAL_VERSION, OkResponse, BillingResponse, rubles } from '@langplot/shared';
 import { api, body, errorText } from '@/lib/api';
@@ -14,6 +14,11 @@ export function HostedSubscription({ probe = false }: { probe?: boolean }) {
     [error, setError] = useState(''),
     [message, setMessage] = useState(''),
     [stopping, setStopping] = useState(false);
+  useEffect(() => {
+    if (billing?.hosted?.status !== 'STOP_REQUESTED') return;
+    const timer = setInterval(() => void reload(), 10000);
+    return () => clearInterval(timer);
+  }, [billing?.hosted?.status, reload]);
   if (!billing || billing.subscriptionsMode !== 'hosted') return null;
   const subscription = billing.hosted;
   const current = !!subscription?.consentAt;
@@ -84,7 +89,7 @@ export function HostedSubscription({ probe = false }: { probe?: boolean }) {
             {subscription!.status === 'STOPPED'
               ? 'Отключение в Robokassa подтверждено.'
               : subscription!.status === 'STOP_REQUESTED'
-                ? 'Запрос на отключение принят. Проверяем остановку в Robokassa.'
+                ? 'Отключение отправляется в Robokassa. Если связь недоступна, повторим автоматически. Подтверждение появится здесь.'
                 : subscription!.status === 'ACTIVE'
                   ? 'Оплата подтверждена. Расписание списаний ведёт Robokassa.'
                   : 'Ожидаем подтверждение первой оплаты. Если вы ещё не оплатили, можно вернуться к оформлению.'}
@@ -96,14 +101,13 @@ export function HostedSubscription({ probe = false }: { probe?: boolean }) {
           )}
           {subscription!.status !== 'STOPPED' && (
             <p>
-              Для самостоятельной отмены откройте письмо Robokassa о подписке и перейдите по ссылке
-              отмены. Если письма нет, отправьте запрос ниже — команда LangPlot отключит подписку в
-              кабинете Robokassa и подтвердит результат.
+              Отключите автопродление здесь — команда будет передана прямо в Robokassa. Оплаченный
+              доступ сохранится до конца срока.
             </p>
           )}
           {!subscription!.cancelRequestedAt && subscription!.status !== 'STOPPED' && (
             <button className="button secondary" onClick={() => setStopping(true)}>
-              Запросить отключение списаний
+              Отключить автопродление
             </button>
           )}
           <button className="button secondary" disabled={busy} onClick={() => void reload()}>
@@ -183,8 +187,8 @@ export function HostedSubscription({ probe = false }: { probe?: boolean }) {
                 />
                 <span>
                   Разрешаю Robokassa списывать {rubles(billing.plan.amount)} каждые 30 суток до
-                  отмены подписки. Отменить можно по ссылке из письма Robokassa или обращением из
-                  кабинета LangPlot.
+                  отмены подписки. Отключить автопродление можно в кабинете LangPlot или по ссылке
+                  из письма Robokassa.
                 </span>
               </label>
               <button
@@ -219,9 +223,8 @@ export function HostedSubscription({ probe = false }: { probe?: boolean }) {
       {stopping && (
         <Dialog title="Отключение списаний Robokassa" onClose={() => setStopping(false)}>
           <p>
-            Запрос сразу сохранится в LangPlot. Отключение расписания проверит администратор в
-            Robokassa. Для немедленной самостоятельной отмены используйте ссылку в письме Robokassa.
-            Оплаченный доступ сохраняется.
+            Мы передадим отключение прямо в Robokassa и покажем подтверждение. Оплаченный доступ
+            сохранится до конца срока. Если связь прервётся, повторим команду автоматически.
           </p>
           <button
             className="button primary"
@@ -231,13 +234,13 @@ export function HostedSubscription({ probe = false }: { probe?: boolean }) {
                 await act(
                   '/billing/renewal/stop',
                   { requestId: crypto.randomUUID() },
-                  'Запрос на отключение зарегистрирован.',
+                  'Отзыв согласия сохранён. Результат отключения показан в статусе подписки.',
                 )
               )
                 setStopping(false);
             }}
           >
-            Отправить запрос на отключение
+            {busy ? 'Отключаем…' : 'Подтвердить отключение'}
           </button>
           {error && (
             <p className="error-box" role="alert">

@@ -333,7 +333,7 @@ export default function BillingAdmin() {
         </>
       )}
       {user.role === 'SUPERADMIN' && <HostedSubscription probe />}
-      <HostedAdmin owner={user.role === 'SUPERADMIN'} />
+      <HostedAdmin />
       <RobokassaNotifications owner={user.role === 'SUPERADMIN'} />
       {decision && (
         <Dialog

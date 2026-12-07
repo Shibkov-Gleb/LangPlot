@@ -48,6 +48,7 @@ async function intercept(
     ordinaryAdmin?: boolean;
     hosted?: boolean;
     hostedActive?: boolean;
+    stopPending?: boolean;
   } = {},
 ) {
   const billing: any = {
@@ -121,8 +122,9 @@ async function intercept(
       };
     else if (path === '/api/billing/hosted/email/verify') billing.hosted.emailVerified = true;
     else if (path === '/api/billing/renewal/stop' && opts.hostedActive) {
-      billing.hosted.status = 'STOP_REQUESTED';
+      billing.hosted.status = opts.stopPending ? 'STOP_REQUESTED' : 'STOPPED';
       billing.hosted.cancelRequestedAt = new Date().toISOString();
+      billing.hosted.stoppedAt = opts.stopPending ? null : new Date().toISOString();
       json = billing;
     } else if (path === '/api/billing/hosted/checkout') {
       checkout = route.request().postDataJSON();
@@ -286,22 +288,36 @@ test('готовая подписка: подтверждение почты, д
   await expect(page).toHaveURL(/SubscriptionId=bd37398d-1179-44f3-a40c-720a45720f17/);
   expect(mocked.checkout()).toMatchObject({ accepted: true, recurringConsent: true });
 });
-test('готовая подписка: запрос на отмену сохраняет доступ и показывает ожидание Robokassa', async ({
+test('готовая подписка: пользователь сам отключает автопродление и сохраняет доступ', async ({
   page,
 }, info) => {
   await intercept(page, { hostedActive: true });
   await page.goto('/dashboard/subscription');
-  await page.getByRole('button', { name: 'Запросить отключение списаний' }).click();
+  await page.getByRole('button', { name: 'Отключить автопродление', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Отключение списаний Robokassa' });
-  await expect(dialog).toContainText('Оплаченный доступ сохраняется');
-  await dialog.getByRole('button', { name: 'Отправить запрос на отключение' }).click();
+  await expect(dialog).toContainText('Оплаченный доступ сохранится');
+  await dialog.getByRole('button', { name: 'Подтвердить отключение' }).click();
   await expect(dialog).toBeHidden();
   await expect(page.getByRole('region', { name: 'Подписка через Robokassa' })).toContainText(
-    'Проверяем остановку в Robokassa',
+    'Отключение в Robokassa подтверждено',
   );
   await expect(page.getByText('Карта хранится в Robokassa')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: info.outputPath('hosted-stop.png'), fullPage: true });
+});
+
+test('готовая подписка: сбой провайдера показывает автоматический повтор без ложного подтверждения', async ({
+  page,
+}) => {
+  await intercept(page, { hostedActive: true, stopPending: true });
+  await page.goto('/dashboard/subscription');
+  await page.getByRole('button', { name: 'Отключить автопродление', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Подтвердить отключение' }).click();
+  const region = page.getByRole('region', { name: 'Подписка через Robokassa' });
+  await expect(region).toContainText('повторим автоматически');
+  await expect(region).not.toContainText('Отключение в Robokassa подтверждено');
+  await expect(region).not.toContainText('администратор');
 });
 
 test('готовые подписки: очередь Result2, фильтр и ограничение выгрузки JSON', async ({

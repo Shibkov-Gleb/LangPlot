@@ -16,6 +16,8 @@ const schema = z.object({
   ROBOKASSA_HASH: z.enum(['SHA256', 'SHA512', 'MD5']).default('SHA256'),
   ROBOKASSA_RECURRING_ENABLED: z.enum(['true', 'false']).default('false'),
   ROBOKASSA_SUBSCRIPTIONS_MODE: z.enum(['merchant', 'hosted']).default('merchant'),
+  ROBOKASSA_SUBSCRIPTION_ID: z.union([z.literal(''), z.string().uuid()]).default(''),
+  ROBOKASSA_HOSTED_NOTIFICATIONS_CONFIRMED: z.enum(['true', 'false']).default('false'),
   ROBOKASSA_FISCAL_READY: z.enum(['true', 'false']).default('false'),
   BILLING_EMAIL_ENABLED: z.enum(['true', 'false']).default('true'),
   PASSWORD_RECOVERY_ENABLED: z.enum(['true', 'false']).default('true'),
@@ -95,6 +97,14 @@ export function readConfig(env: NodeJS.ProcessEnv) {
   )
     throw Error('Для CHAT_PROVIDER=yandex задайте YANDEX_API_KEY и YANDEX_FOLDER_ID.');
   if (env.NODE_ENV === 'production') {
+    if (
+      parsed.data.BILLING_MODE === 'robokassa' &&
+      parsed.data.ROBOKASSA_SUBSCRIPTIONS_MODE === 'hosted' &&
+      parsed.data.TRUST_PROXY !== 1
+    )
+      throw Error(
+        'Для готовых подписок нужны TRUST_PROXY=1, штатный Caddy и закрытый порт Express.',
+      );
     if (!parsed.data.WEB_ORIGIN.startsWith('https://'))
       throw Error('WEB_ORIGIN должен использовать HTTPS в production.');
     if (parsed.data.CHAT_PROVIDER === 'deepseek' && !(env.DEEPSEEK_API_KEY || env.DEEPSEEK_API))

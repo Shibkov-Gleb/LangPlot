@@ -41,6 +41,7 @@ model User {
   billingRefunds BillingRefund[]
   billingNotices BillingNotice[]
   billingGrants BillingGrant[]
+  hostedSubscription HostedSubscription?
   email String? @unique
   passwordHash String?
   role AccountRole @default(USER)
@@ -430,6 +431,12 @@ model BillingOrder {
 
 // Result2 is a durable inbox. A signed payment is not an account identifier.
 model RobokassaNotification {
+  attempts Int @default(0)
+  lastAttemptAt DateTime?
+  source String @default("RESULT2")
+  classicPayload Json?
+  recipientEmail String?
+  settlementAmount Int?
   id String @id @default(uuid())
   shop String
   opKey String
@@ -447,6 +454,32 @@ model RobokassaNotification {
   resolution String?
   @@unique([shop,opKey,state])
   @@index([status,receivedAt])
+}
+
+model HostedSubscription {
+  id String @id @default(uuid())
+  userId String @unique
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  subscriptionId String
+  merchantLogin String
+  email String @unique
+  status String @default("AWAITING_PAYMENT")
+  verifiedAt DateTime?
+  codeHash String?
+  codeRequestId String?
+  codeExpiresAt DateTime?
+  codeSentAt DateTime?
+  codeAttempts Int @default(0)
+  consentAt DateTime?
+  consentId String?
+  lastPaidAt DateTime?
+  cancelRequestedAt DateTime?
+  stoppedAt DateTime?
+  cancelActorId String?
+  cancelEvidence String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status,cancelRequestedAt])
 }
 model BillingConsent {
   id String @id @default(uuid())

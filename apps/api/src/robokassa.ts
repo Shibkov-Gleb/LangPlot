@@ -2,6 +2,7 @@ import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
 import { config } from './config.js';
 import { ApiError } from './errors.js';
+import { mailConfiguration } from './marketing-mail.js';
 
 export const ROBOKASSA_PAY_URL = 'https://auth.robokassa.ru/Merchant/Index.aspx';
 const RECURRING_URL = 'https://auth.robokassa.ru/Merchant/Recurring';
@@ -46,7 +47,10 @@ export function robokassaAvailability() {
   return {
     mode: config.BILLING_MODE,
     testMode: config.BILLING_MODE === 'stub' || test,
-    configured: config.BILLING_MODE === 'stub' || ready,
+    configured:
+      config.BILLING_MODE === 'stub' ||
+      ready ||
+      (hostedSetupReady() && config.ROBOKASSA_HOSTED_NOTIFICATIONS_CONFIRMED === 'true'),
     recurringAvailable:
       config.BILLING_MODE === 'stub' ||
       (ready &&
@@ -54,7 +58,36 @@ export function robokassaAvailability() {
         config.ROBOKASSA_SUBSCRIPTIONS_MODE === 'merchant' &&
         config.ROBOKASSA_RECURRING_ENABLED === 'true'),
     subscriptionsMode: config.ROBOKASSA_SUBSCRIPTIONS_MODE,
+    hostedSetupReady: hostedSetupReady(),
+    hostedNotificationsConfirmed: config.ROBOKASSA_HOSTED_NOTIFICATIONS_CONFIRMED === 'true',
   };
+}
+export function hostedSetupReady() {
+  return (
+    config.BILLING_MODE === 'robokassa' &&
+    config.ROBOKASSA_SUBSCRIPTIONS_MODE === 'hosted' &&
+    config.ROBOKASSA_TEST_MODE === 'false' &&
+    config.PAYMENTS_ENABLED === 'true' &&
+    config.ROBOKASSA_FISCAL_READY === 'true' &&
+    !!config.ROBOKASSA_SUBSCRIPTION_ID &&
+    !!config.ROBOKASSA_MERCHANT_LOGIN &&
+    !!config.ROBOKASSA_PASSWORD1 &&
+    !!config.ROBOKASSA_PASSWORD2 &&
+    !!config.ROBOKASSA_PASSWORD3 &&
+    mailConfiguration('billing').configured
+  );
+}
+export function hostedPaymentUrl() {
+  if (!hostedSetupReady())
+    throw new ApiError(
+      503,
+      'HOSTED_SUBSCRIPTIONS_SETUP',
+      'Настройка подписок Robokassa ещё не завершена.',
+    );
+  return (
+    'https://auth.robokassa.ru/RecurringSubscriptionPage/Subscription/Subscribe?SubscriptionId=' +
+    config.ROBOKASSA_SUBSCRIPTION_ID
+  );
 }
 export function requireRobokassaReady() {
   if (config.BILLING_MODE !== 'robokassa' || !robokassaAvailability().configured)

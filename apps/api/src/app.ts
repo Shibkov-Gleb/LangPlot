@@ -54,7 +54,11 @@ app.all(
       return;
     }
     res.setHeader('Cache-Control', 'no-store');
-    const result = await handleRobokassaNotification(req.method === 'GET' ? req.query : req.body);
+    const result = await handleRobokassaNotification(
+      req.method === 'GET' ? req.query : req.body,
+      undefined,
+      req.ip,
+    );
     res.type('text/plain').send(result);
   },
 );

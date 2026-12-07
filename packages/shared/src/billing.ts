@@ -59,6 +59,7 @@ export const BillingOrder = z.object({
   receiptStatus: z.string(),
   failure: z.string().nullable(),
   invoiceId: z.number().int().optional(),
+  providerInvoiceId: z.string().nullable().default(null),
   checkoutAvailable: z.boolean().default(false),
   accessCancelledAt: date.nullable().default(null),
 });
@@ -84,6 +85,19 @@ export const BillingRefund = z.object({
   processedAt: date.nullable(),
 });
 export const BillingResponse = z.object({
+  subscriptionsMode: z.enum(['merchant', 'hosted']).default('merchant'),
+  hosted: z
+    .object({
+      status: z.enum(['AWAITING_PAYMENT', 'ACTIVE', 'STOP_REQUESTED', 'STOPPED']),
+      email: z.string().email(),
+      emailVerified: z.boolean(),
+      consentAt: date.nullable(),
+      cancelRequestedAt: date.nullable(),
+      stoppedAt: date.nullable(),
+      lastPaidAt: date.nullable(),
+    })
+    .nullable()
+    .default(null),
   mode: z.enum(['stub', 'disabled', 'robokassa']),
   testMode: z.boolean().default(false),
   configured: z.boolean().default(false),
@@ -131,11 +145,22 @@ export const RobokassaInboxResponse = z.object({
       receivedAt: date,
       status: z.enum(['UNMATCHED', 'IGNORED', 'APPLIED']),
       orderId: z.string().nullable(),
+      source: z.string().default('RESULT2'),
+      resolution: z.string().nullable().default(null),
     }),
   ),
   total: z.number().int().nonnegative(),
   page: z.number().int().positive(),
 });
+export const HostedEmailCode = z.object({ code: z.string().regex(/^\d{6}$/) }).strict();
+export const HostedCheckout = z
+  .object({
+    requestId: z.string().uuid(),
+    legalVersion: z.literal(LEGAL_VERSION),
+    accepted: z.literal(true),
+    recurringConsent: z.literal(true),
+  })
+  .strict();
 export const AdminAccessInput = BillingRequest.extend({
   days: z.number().int().min(1).max(3650),
   reason: z.string().trim().min(3).max(500),

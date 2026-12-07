@@ -153,6 +153,16 @@ it('clears all accounts including admins, orphan visits and restricted reference
       payload: { privateEmail: student.email },
     },
   });
+  await db.hostedSubscription.create({
+    data: {
+      userId: student.id,
+      subscriptionId: randomUUID(),
+      merchantLogin: 'purge-test',
+      email: student.email!,
+      verifiedAt: new Date(),
+      codeHash: 'private-test-hash',
+    },
+  });
   const order = await db.billingOrder.create({
     data: {
       userId: student.id,

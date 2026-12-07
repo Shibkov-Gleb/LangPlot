@@ -74,7 +74,7 @@ export async function subscriptionSnapshot(
 ) {
   const account = await ensure(db, user),
     plan = await currentPlan();
-  const [card, orders, refunds, notices, grants] = await Promise.all([
+  const [card, orders, refunds, notices, grants, hosted] = await Promise.all([
     account.cardId
       ? db.billingCard.findFirst({
           where: { id: account.cardId, userId: user.id, revokedAt: null },
@@ -100,6 +100,7 @@ export async function subscriptionSnapshot(
       orderBy: { createdAt: 'desc' },
       take: 30,
     }),
+    db.hostedSubscription.findUnique({ where: { userId: user.id } }),
   ]);
   const state = accessState(account, user.role, now);
   const start = nextAccessStart(account, now);
@@ -110,6 +111,17 @@ export async function subscriptionSnapshot(
     deadline.getTime() - now.getTime() <= 2 * BILLING_DAY;
   return BillingResponse.parse({
     ...robokassaAvailability(),
+    hosted: hosted
+      ? {
+          status: hosted.status,
+          email: hosted.email,
+          emailVerified: !!hosted.verifiedAt,
+          consentAt: date(hosted.consentAt),
+          cancelRequestedAt: date(hosted.cancelRequestedAt),
+          stoppedAt: date(hosted.stoppedAt),
+          lastPaidAt: date(hosted.lastPaidAt),
+        }
+      : null,
     extensionStartsAt: start.toISOString(),
     reminder: remind
       ? {
@@ -154,6 +166,7 @@ export async function subscriptionSnapshot(
       autoRenew: o.autoRenew,
       simulated: o.provider === 'stub' || o.providerTest,
       invoiceId: o.invoiceId,
+      providerInvoiceId: o.providerInvoiceId,
       checkoutAvailable:
         o.provider === 'robokassa' &&
         o.kind === 'PURCHASE' &&
@@ -490,6 +503,8 @@ export async function settleStub(
 }
 export async function stopRenewal(userId: string, requestId: string, revoke = false) {
   await locked(userId, async (tx, _user, account) => {
+    if (await (await import('./hosted-subscriptions.js')).requestHostedStop(tx, userId, requestId))
+      return;
     const event = await consent(
       tx,
       userId,
@@ -600,7 +615,7 @@ export async function grantComplimentaryAccess(
       userId,
       'grant:' + grant.id,
       'ACCESS_GRANTED',
-      `Команда LangPlot добавила ${input.days} суток доступа. Новый срок — до ${billingDate(end)}. Оплата не требуется, автопродление выключено.`,
+      `Команда LangPlot добавила ${input.days} суток доступа. Новый срок — до ${billingDate(end)}. ${(await tx.hostedSubscription.count({ where: { userId, consentAt: { not: null }, status: { not: 'STOPPED' } } })) ? 'Подаренные дни не меняют расписание Robokassa. Его можно отменить в разделе подписки.' : 'Оплата не требуется, автопродление выключено.'}`,
     );
     return grant;
   });
@@ -609,6 +624,10 @@ export async function grantComplimentaryAccess(
 // Remove only the unused part of a refunded period; keep all later paid/gift days.
 export async function removePaidEntitlement(tx: Tx, order: BillingOrder, now = new Date()) {
   if (order.accessCancelledAt || !order.periodStart || !order.periodEnd) return;
+  if (order.providerInvoiceId)
+    await (
+      await import('./hosted-subscriptions.js')
+    ).requestHostedStop(tx, order.userId, 'refund-stop:' + order.id);
   await tx.billingOrder.update({ where: { id: order.id }, data: { accessCancelledAt: now } });
   const removed = Math.max(
     0,
@@ -695,6 +714,9 @@ export async function terminateNow(userId: string, requestId: string, now = new 
       'Прекратить платную подписку немедленно и вернуть предоплату за оставшееся время.',
     );
     if (event.replayed) return;
+    const hostedStop = await (
+      await import('./hosted-subscriptions.js')
+    ).requestHostedStop(tx, userId, 'terminate:' + requestId);
     const orders = await tx.billingOrder.findMany({
       where: { userId, status: 'SUCCEEDED', accessCancelledAt: null, periodEnd: { gt: now } },
       orderBy: { periodStart: 'asc' },
@@ -774,7 +796,9 @@ export async function terminateNow(userId: string, requestId: string, now = new 
       'TERMINATED',
       'Доступ прекращён ' +
         billingDate(now) +
-        ', продление отключено. ' +
+        (hostedStop
+          ? ', запрос на отключение списаний Robokassa зарегистрирован. '
+          : ', продление отключено. ') +
         (simulated ? 'Тестовый возврат' : 'Возврат') +
         ' за оставшееся время и ещё не начавшиеся периоды — ' +
         rubles(total) +

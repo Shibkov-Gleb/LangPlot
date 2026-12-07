@@ -1,5 +1,5 @@
 import { beforeAll, afterAll, it, expect, vi } from 'vitest';
-import { randomUUID, createSign } from 'node:crypto';
+import { randomUUID, createSign, createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import type { Server } from 'node:http';
@@ -20,6 +20,8 @@ let worker: (typeof import('../../apps/api/src/robokassa-service'))['processReal
 let availability: (typeof import('../../apps/api/src/robokassa'))['robokassaAvailability'];
 const realFetch = globalThis.fetch;
 const external: string[] = [];
+const states = new Map<string, { opKey: string; amount?: string; paidAt?: Date }>();
+const codes = new Map<string, string>();
 function payload(overrides: Record<string, unknown> = {}) {
   return {
     header: {
@@ -89,6 +91,7 @@ beforeAll(async () => {
     CHAT_PROVIDER: 'local',
     WEB_ORIGIN: 'http://localhost:3000',
     LOCAL_DEMO_MODE: 'true',
+    TRUST_PROXY: '1',
   });
   execFileSync(
     process.execPath,
@@ -105,6 +108,19 @@ beforeAll(async () => {
     const url = new URL(String(input));
     if (url.hostname === '127.0.0.1') return realFetch(input, init);
     external.push(url.origin + url.pathname);
+    if (url.pathname.endsWith('/OpStateExt')) {
+      const state = states.get(url.searchParams.get('InvoiceID')!);
+      return new Response(
+        state
+          ? `<OperationStateResponse><Result><Code>0</Code></Result><State><Code>100</Code><StateDate>${(state.paidAt ?? new Date()).toISOString()}</StateDate></State><Info><OutSum>${state.amount ?? '499.000000'}</OutSum><OpKey>${state.opKey}</OpKey><PaymentMethod><Code>BankCard</Code></PaymentMethod></Info></OperationStateResponse>`
+          : '<Response><Result><Code>3</Code></Result></Response>',
+      );
+    }
+    if (url.hostname === 'goapi.unisender.ru') {
+      const message = JSON.parse(String(init?.body)).message;
+      codes.set(message.recipients[0].email, /\d{6}/.exec(message.body.plaintext)![0]);
+      return Response.json({ status: 'success', job_id: randomUUID() });
+    }
     throw Error('EXTERNAL_NETWORK_FORBIDDEN');
   });
   ({ db } = await import('../../apps/api/src/db'));
@@ -243,8 +259,8 @@ it('protects notification lists, payload exports and preserves pagination/filter
   ).toBe(403);
   await db.user.update({ where: { id: user.id }, data: { role: 'SUPERADMIN' } });
   expect(
-    (await call(route + '/' + first.rows[0].id + '/payload', 'GET', undefined, cookie)).data.header
-      .type,
+    (await call(route + '/' + first.rows[0].id + '/payload', 'GET', undefined, cookie)).data.result2
+      .header.type,
   ).toBe('PaymentStateNotification');
   await db.robokassaNotification.createMany({
     data: Array.from({ length: 35 }, (_, i) => ({
@@ -290,4 +306,328 @@ it('disables the LangPlot charge scheduler and checkout when hosted mode has not
       recurringConsent: true,
     }),
   ).rejects.toMatchObject({ code: 'HOSTED_SUBSCRIPTIONS_SETUP' });
+});
+
+function enableHosted() {
+  Object.assign(settings, {
+    ROBOKASSA_SUBSCRIPTION_ID: 'bd37398d-1179-44f3-a40c-720a45720f17',
+    ROBOKASSA_HOSTED_NOTIFICATIONS_CONFIRMED: 'false',
+    MAIL_PROVIDER: 'unisender-go',
+    UNISENDER_GO_API_KEY: 'test-key',
+    MAIL_FROM_EMAIL: 'billing@langplot.test',
+    BILLING_EMAIL_ENABLED: 'true',
+  });
+}
+async function buyer(role: 'USER' | 'SUPERADMIN' = 'USER') {
+  const email = randomUUID() + '@test.invalid';
+  const result = await call('/session/register', 'POST', {
+    name: 'Hosted QA',
+    email,
+    password: 'Test!42',
+    legalVersion: LEGAL_VERSION,
+    termsAccepted: true,
+    personalDataConsent: true,
+  });
+  expect(result.status).toBe(200);
+  const id = result.data.user.id,
+    cookie = result.headers.get('set-cookie')!.split(';')[0]!;
+  if (role === 'SUPERADMIN')
+    await db.user.updateMany({ where: { role: 'SUPERADMIN' }, data: { role: 'ADMIN' } });
+  await db.user.update({ where: { id }, data: { role } });
+  await db.billingAccount.update({
+    where: { userId: id },
+    data: { legacyFree: false, trialEndsAt: new Date(0) },
+  });
+  return { id, email, cookie };
+}
+const checkoutInput = () => ({
+  requestId: randomUUID(),
+  legalVersion: LEGAL_VERSION,
+  accepted: true,
+  recurringConsent: true,
+});
+async function verifyBuyer(user: Awaited<ReturnType<typeof buyer>>) {
+  expect(
+    (await call('/billing/hosted/email/code', 'POST', { requestId: randomUUID() }, user.cookie))
+      .status,
+  ).toBe(200);
+  expect(
+    (
+      await call(
+        '/billing/hosted/email/verify',
+        'POST',
+        { code: codes.get(user.email) },
+        user.cookie,
+      )
+    ).status,
+  ).toBe(200);
+}
+async function classic(invoice: string, email: string, ip = '185.59.216.65', sum = '499.000000') {
+  const sign = createHash('sha256')
+    .update(sum + ':' + invoice + ':' + settings.ROBOKASSA_PASSWORD2)
+    .digest('hex');
+  const response = await fetch(base + '/billing/robokassa/notification', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Forwarded-For': ip },
+    body: new URLSearchParams({ InvId: invoice, OutSum: sum, EMail: email, SignatureValue: sign }),
+  });
+  return { status: response.status, text: await response.text() };
+}
+it('verifies mailbox ownership once, persists wrong-code attempts and enforces cooldown/rollout', async () => {
+  enableHosted();
+  const user = await buyer();
+  const requestId = randomUUID();
+  expect(
+    (await call('/billing/hosted/email/code', 'POST', { requestId }, user.cookie)).status,
+  ).toBe(200);
+  const code = codes.get(user.email)!;
+  expect(
+    (await call('/billing/hosted/email/code', 'POST', { requestId }, user.cookie)).status,
+  ).toBe(200);
+  expect(
+    (await call('/billing/hosted/email/code', 'POST', { requestId: randomUUID() }, user.cookie))
+      .status,
+  ).toBe(429);
+  for (let i = 0; i < 5; i++)
+    expect(
+      (await call('/billing/hosted/email/verify', 'POST', { code: '000000' }, user.cookie)).status,
+    ).toBe(400);
+  expect((await call('/billing/hosted/email/verify', 'POST', { code }, user.cookie)).status).toBe(
+    400,
+  );
+  expect(
+    (await db.hostedSubscription.findUniqueOrThrow({ where: { userId: user.id } })).codeAttempts,
+  ).toBe(5);
+  await db.hostedSubscription.update({
+    where: { userId: user.id },
+    data: { codeSentAt: new Date(0) },
+  });
+  await verifyBuyer(user);
+  expect(
+    (await call('/billing/hosted/checkout', 'POST', checkoutInput(), user.cookie)).data.error.code,
+  ).toBe('HOSTED_PROBE_REQUIRED');
+  settings.ROBOKASSA_HOSTED_NOTIFICATIONS_CONFIRMED = 'true';
+  expect(
+    (await call('/billing/hosted/checkout', 'POST', checkoutInput(), user.cookie)).data.error.code,
+  ).toBe('HOSTED_PROBE_REQUIRED');
+  expect(
+    (await call('/admin/billing/subscriptions/probe', 'POST', checkoutInput(), user.cookie)).status,
+  ).toBe(403);
+});
+let paidUser: Awaited<ReturnType<typeof buyer>>;
+it('records explicit admin consent and credits one real-protocol payment exactly once across callbacks', async () => {
+  const owner = await buyer('SUPERADMIN');
+  await verifyBuyer(owner);
+  const probe = await call(
+    '/admin/billing/subscriptions/probe',
+    'POST',
+    checkoutInput(),
+    owner.cookie,
+  );
+  expect(probe.data.checkoutUrl).toBe(
+    'https://auth.robokassa.ru/RecurringSubscriptionPage/Subscription/Subscribe?SubscriptionId=' +
+      settings.ROBOKASSA_SUBSCRIPTION_ID,
+  );
+  const opKey = randomUUID(),
+    invoice = '900001';
+  states.set(invoice, { opKey });
+  expect((await classic(invoice, owner.email, '203.0.113.1')).status).toBe(403);
+  expect((await notify(jwt(payload({ opKey, invId: invoice, incSum: '504.00' })))).status).toBe(
+    200,
+  );
+  const results = await Promise.all([classic(invoice, owner.email), classic(invoice, owner.email)]);
+  expect(results.map((r) => r.status)).toEqual([200, 200]);
+  const row = await db.robokassaNotification.findFirstOrThrow({ where: { opKey } });
+  expect(row).toMatchObject({
+    source: 'BOTH',
+    status: 'APPLIED',
+    amount: 50400,
+    settlementAmount: 49900,
+  });
+  expect(await db.billingOrder.count({ where: { providerPaymentId: opKey } })).toBe(1);
+  expect(await db.firstPayment.count({ where: { userId: owner.id } })).toBe(0);
+  paidUser = await buyer();
+  await verifyBuyer(paidUser);
+  expect(
+    (await call('/billing/hosted/checkout', 'POST', checkoutInput(), paidUser.cookie)).status,
+  ).toBe(200);
+  const payment = randomUUID();
+  states.set('900002', { opKey: payment });
+  expect((await classic('900002', paidUser.email)).status).toBe(200);
+  expect((await notify(jwt(payload({ opKey: payment, invId: '900002' })))).status).toBe(200);
+  const access = await db.billingAccount.findUniqueOrThrow({ where: { userId: paidUser.id } });
+  expect(access.autoRenew).toBe(false);
+  expect(access.nextPaymentAt).toBeNull();
+  expect((await call('/billing', 'GET', undefined, paidUser.cookie)).data.hosted.status).toBe(
+    'ACTIVE',
+  );
+  expect(await db.firstPayment.count({ where: { userId: paidUser.id } })).toBe(1);
+  await classic('900002', paidUser.email);
+  expect(
+    (await db.billingAccount.findUniqueOrThrow({ where: { userId: paidUser.id } })).accessUntil,
+  ).toEqual(access.accessUntil);
+});
+it('adds consecutive renewal periods and queues full refunds for any charge after withdrawal', async () => {
+  const before = await db.billingAccount.findUniqueOrThrow({ where: { userId: paidUser.id } });
+  const binding = await db.hostedSubscription.findUniqueOrThrow({ where: { userId: paidUser.id } });
+  const originalConsent = await db.billingConsent.update({
+    where: { id: binding.consentId! },
+    data: { legalVersion: 'historic-terms' },
+  });
+  states.set('900003', { opKey: randomUUID() });
+  await classic('900003', paidUser.email);
+  const renewed = await db.billingAccount.findUniqueOrThrow({ where: { userId: paidUser.id } });
+  expect(await db.billingOrder.findFirst({ where: { providerInvoiceId: '900003' } })).toMatchObject(
+    { legalVersion: 'historic-terms', consentText: originalConsent.text },
+  );
+  expect(renewed.accessUntil!.getTime() - before.accessUntil!.getTime()).toBe(30 * 86400000);
+  expect(await db.firstPayment.count({ where: { userId: paidUser.id } })).toBe(1);
+  expect(
+    (await call('/billing/renewal/stop', 'POST', { requestId: randomUUID() }, paidUser.cookie))
+      .status,
+  ).toBe(200);
+  expect(
+    (await db.hostedSubscription.findUniqueOrThrow({ where: { userId: paidUser.id } })).status,
+  ).toBe('STOP_REQUESTED');
+  states.set('900004', { opKey: randomUUID(), paidAt: new Date(Date.now() + 1000) });
+  await classic('900004', paidUser.email);
+  expect(
+    (await db.billingAccount.findUniqueOrThrow({ where: { userId: paidUser.id } })).accessUntil,
+  ).toEqual(renewed.accessUntil);
+  const order = await db.billingOrder.findFirstOrThrow({
+    where: { userId: paidUser.id, providerInvoiceId: '900004' },
+  });
+  expect(await db.billingRefund.findFirst({ where: { orderId: order.id } })).toMatchObject({
+    amount: 49900,
+    reason: 'LATE_PAYMENT',
+    status: 'REQUESTED',
+  });
+});
+it('requires a superadmin and provider evidence for stopping, and preserves purchased access', async () => {
+  const row = await db.hostedSubscription.findUniqueOrThrow({ where: { userId: paidUser.id } });
+  const owner = await buyer('SUPERADMIN'),
+    admin = await buyer();
+  await db.user.update({ where: { id: admin.id }, data: { role: 'ADMIN' } });
+  const endpoint = '/admin/billing/subscriptions/' + row.id + '/stopped',
+    input = {
+      confirmedInProvider: true,
+      evidence: 'Покупатель и отключение проверены в кабинете Robokassa',
+    };
+  expect((await call(endpoint, 'POST', input, admin.cookie)).status).toBe(403);
+  expect((await call(endpoint, 'POST', input, owner.cookie)).status).toBe(200);
+  expect((await db.hostedSubscription.findUniqueOrThrow({ where: { id: row.id } })).status).toBe(
+    'STOPPED',
+  );
+  expect((await call('/billing', 'GET', undefined, paidUser.cookie)).data.access).toBe(true);
+});
+
+it('keeps recipientless payments in review and only allows audited superadmin matching', async () => {
+  const user = await buyer();
+  await verifyBuyer(user);
+  await call('/billing/hosted/checkout', 'POST', checkoutInput(), user.cookie);
+  const owner = await buyer('SUPERADMIN'),
+    other = await buyer();
+  await db.user.update({ where: { id: other.id }, data: { role: 'ADMIN' } });
+  const opKey = randomUUID(),
+    invoice = '900005';
+  states.set(invoice, { opKey });
+  await notify(jwt(payload({ opKey, invId: invoice })));
+  const row = await db.robokassaNotification.findFirstOrThrow({ where: { opKey } });
+  const endpoint = '/admin/billing/subscriptions/notifications/' + row.id + '/match',
+    input = {
+      userId: user.id,
+      confirmedInProvider: true,
+      evidence: 'В Robokassa сверен получатель и номер операции',
+    };
+  expect((await call(endpoint, 'POST', input, other.cookie)).status).toBe(403);
+  expect(
+    (await call(endpoint, 'POST', { ...input, confirmedInProvider: false }, owner.cookie)).status,
+  ).toBe(400);
+  expect((await call(endpoint, 'POST', input, owner.cookie)).status).toBe(200);
+  expect((await call(endpoint, 'POST', input, owner.cookie)).status).toBe(200);
+  expect(await db.billingOrder.count({ where: { providerPaymentId: opKey } })).toBe(1);
+  expect(
+    (await db.robokassaNotification.findUniqueOrThrow({ where: { id: row.id } })).actorId,
+  ).toBe(owner.id);
+});
+it('never reopens terminated access for an earlier payment delivered after termination', async () => {
+  const user = await buyer();
+  await verifyBuyer(user);
+  await call('/billing/hosted/checkout', 'POST', checkoutInput(), user.cookie);
+  states.set('900006', { opKey: randomUUID() });
+  await classic('900006', user.email);
+  const earlier = new Date();
+  expect(
+    (await call('/billing/terminate', 'POST', { requestId: randomUUID() }, user.cookie)).status,
+  ).toBe(200);
+  states.set('900007', { opKey: randomUUID(), paidAt: earlier });
+  await classic('900007', user.email);
+  const account = await db.billingAccount.findUniqueOrThrow({ where: { userId: user.id } });
+  expect(account.terminatedAt).not.toBeNull();
+  const late = await db.billingOrder.findFirstOrThrow({
+    where: { userId: user.id, providerInvoiceId: '900007' },
+  });
+  expect(late.periodEnd).toBeNull();
+  expect(await db.billingRefund.findFirst({ where: { orderId: late.id } })).toMatchObject({
+    amount: 49900,
+  });
+});
+
+it('retains a verified payment with the wrong price for review without granting access', async () => {
+  const user = await buyer();
+  await verifyBuyer(user);
+  await call('/billing/hosted/checkout', 'POST', checkoutInput(), user.cookie);
+  const opKey = randomUUID();
+  states.set('900008', { opKey, amount: '998.000000' });
+  expect((await classic('900008', user.email, '185.59.216.65', '998.000000')).status).toBe(200);
+  expect(await db.billingOrder.count({ where: { providerPaymentId: opKey } })).toBe(0);
+  expect(
+    (await db.robokassaNotification.findFirstOrThrow({ where: { opKey } })).resolution,
+  ).toContain('сверки');
+});
+it('recovers a durable verified inbox item after interruption, without applying it twice', async () => {
+  const user = await buyer();
+  await verifyBuyer(user);
+  await call('/billing/hosted/checkout', 'POST', checkoutInput(), user.cookie);
+  const opKey = randomUUID();
+  states.set('900009', { opKey });
+  const row = await db.robokassaNotification.create({
+    data: {
+      shop: settings.ROBOKASSA_MERCHANT_LOGIN,
+      opKey,
+      invoiceId: '900009',
+      state: 'OK',
+      amount: 49900,
+      paymentMethod: 'BankCard',
+      providerAt: new Date(),
+      source: 'RESULTURL',
+      recipientEmail: user.email,
+      settlementAmount: 49900,
+      classicPayload: { verifiedBeforeInterruption: true },
+      payload: {},
+    },
+  });
+  const payments = await import('../../apps/api/src/hosted-payments');
+  await db.robokassaNotification.createMany({
+    data: Array.from({ length: 25 }, (_, i) => ({
+      shop: settings.ROBOKASSA_MERCHANT_LOGIN,
+      opKey: randomUUID(),
+      invoiceId: String(920000 + i),
+      state: 'OK',
+      amount: 49900,
+      paymentMethod: 'BankCard',
+      providerAt: new Date(),
+      receivedAt: new Date(0),
+      source: 'RESULTURL',
+      recipientEmail: 'unregistered-' + i + '@test.invalid',
+      payload: {},
+      classicPayload: { verified: true },
+    })),
+  });
+  await payments.processHostedInbox();
+  await payments.processHostedInbox();
+  expect((await db.robokassaNotification.findUniqueOrThrow({ where: { id: row.id } })).status).toBe(
+    'APPLIED',
+  );
+  expect(await db.billingOrder.count({ where: { providerPaymentId: opKey } })).toBe(1);
 });

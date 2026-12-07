@@ -10,6 +10,8 @@ import {
   AdminAccessInput,
   RobokassaInboxFilter,
   RobokassaInboxResponse,
+  HostedCheckout,
+  HostedEmailCode,
 } from '@langplot/shared';
 import { app } from './app.js';
 import { db } from './db.js';
@@ -18,6 +20,13 @@ import { requireUser, requireStaff } from './session.js';
 import { ROBOKASSA_PAY_URL, robokassaAvailability } from './robokassa.js';
 import { checkoutFields, reconcileRefund } from './robokassa-service.js';
 import { escapeHtml, mailConfiguration } from './marketing-mail.js';
+import {
+  sendHostedCode,
+  verifyHostedEmail,
+  beginHostedCheckout,
+  confirmHostedStop,
+} from './hosted-subscriptions.js';
+import { applyHostedPayment } from './hosted-payments.js';
 import {
   subscriptionSnapshot,
   hasCourseAccess,
@@ -32,6 +41,81 @@ import {
   grantComplimentaryAccess,
 } from './billing-service.js';
 export function registerBillingRoutes() {
+  app.post('/api/billing/hosted/email/code', requireUser, async (req, res) => {
+    await sendHostedCode(req.user!.id, BillingRequest.parse(req.body).requestId);
+    res.json({ ok: true });
+  });
+  app.post('/api/billing/hosted/email/verify', requireUser, async (req, res) => {
+    await verifyHostedEmail(req.user!.id, HostedEmailCode.parse(req.body).code);
+    res.json({ ok: true });
+  });
+  app.post('/api/billing/hosted/checkout', requireUser, async (req, res) => {
+    res.json(await beginHostedCheckout(req.user!.id, HostedCheckout.parse(req.body)));
+  });
+  app.post(
+    '/api/admin/billing/subscriptions/probe',
+    requireUser,
+    requireStaff,
+    async (req, res) => {
+      res.json(await beginHostedCheckout(req.user!.id, HostedCheckout.parse(req.body), true));
+    },
+  );
+  app.get(
+    '/api/admin/billing/subscriptions/stops',
+    requireUser,
+    requireStaff,
+    async (_req, res) => {
+      const rows = await db.hostedSubscription.findMany({
+        where: { status: 'STOP_REQUESTED' },
+        select: { id: true, userId: true, cancelRequestedAt: true },
+        orderBy: { cancelRequestedAt: 'asc' },
+        take: 100,
+      });
+      res.json({ rows });
+    },
+  );
+  app.post(
+    '/api/admin/billing/subscriptions/:id/stopped',
+    requireUser,
+    requireStaff,
+    async (req, res) => {
+      const input = z
+        .object({
+          confirmedInProvider: z.literal(true),
+          evidence: z.string().trim().min(10).max(1000),
+        })
+        .strict()
+        .parse(req.body);
+      await confirmHostedStop(z.string().uuid().parse(req.params.id), req.user!.id, input.evidence);
+      res.json({ ok: true });
+    },
+  );
+  app.post(
+    '/api/admin/billing/subscriptions/notifications/:id/match',
+    requireUser,
+    requireStaff,
+    async (req, res) => {
+      if (req.user!.role !== 'SUPERADMIN')
+        throw new ApiError(
+          403,
+          'SUPERADMIN_REQUIRED',
+          'Привязка доступна главному администратору.',
+        );
+      const input = z
+        .object({
+          userId: z.string().uuid(),
+          confirmedInProvider: z.literal(true),
+          evidence: z.string().trim().min(10).max(1000),
+        })
+        .strict()
+        .parse(req.body);
+      await applyHostedPayment(z.string().uuid().parse(req.params.id), input.userId, undefined, {
+        actorId: req.user!.id,
+        evidence: input.evidence,
+      });
+      res.json({ ok: true });
+    },
+  );
   app.get(
     '/api/admin/billing/subscriptions/notifications',
     requireUser,
@@ -54,6 +138,8 @@ export function registerBillingRoutes() {
             receivedAt: true,
             status: true,
             orderId: true,
+            source: true,
+            resolution: true,
           },
           orderBy: [{ receivedAt: 'desc' }, { id: 'desc' }],
           skip: (filter.page - 1) * 30,
@@ -90,7 +176,7 @@ export function registerBillingRoutes() {
       });
       if (!row) throw new ApiError(404, 'NOTIFICATION_NOT_FOUND', 'Уведомление не найдено.');
       res.setHeader('Content-Disposition', 'attachment; filename="robokassa-result2.json"');
-      res.json(row.payload);
+      res.json({ result2: row.payload, resultUrl: row.classicPayload });
     },
   );
   app.get('/api/billing/availability', (_req, res) => res.json(robokassaAvailability()));
@@ -295,7 +381,7 @@ export function registerBillingRoutes() {
     ];
     const rows = orders.map((o) => [
       o.id,
-      o.invoiceId,
+      o.providerInvoiceId ?? o.invoiceId,
       o.userId,
       o.status,
       o.amount,

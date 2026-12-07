@@ -114,7 +114,11 @@ export async function confirmedPayment(orderId: string, client = new RobokassaCl
   });
 }
 
-export async function handleRobokassaNotification(body: unknown, client = new RobokassaClient()) {
+export async function handleRobokassaNotification(
+  body: unknown,
+  client = new RobokassaClient(),
+  sourceIp?: string,
+) {
   if (!config.ROBOKASSA_PASSWORD2 && !config.ROBOKASSA_TEST_PASSWORD2)
     throw new ApiError(
       503,
@@ -123,6 +127,13 @@ export async function handleRobokassaNotification(body: unknown, client = new Ro
     );
   if (!body || typeof body !== 'object' || Array.isArray(body))
     throw new ApiError(400, 'INVALID_PAYMENT', 'Некорректное уведомление.');
+  // Hosted invoices are allocated by Robokassa, independently of local serials.
+  if (
+    !(body as Record<string, unknown>).Shp_order &&
+    (config.ROBOKASSA_SUBSCRIPTIONS_MODE === 'hosted' ||
+      (await db.hostedSubscription.count({ where: { consentAt: { not: null } } })))
+  )
+    return (await import('./hosted-payments.js')).acceptHostedClassic(body, sourceIp, client);
   const id = (body as Record<string, unknown>).InvId;
   if (typeof id !== 'string' || !/^[1-9]\d{0,9}$/.test(id) || Number(id) > 2147483647)
     throw new ApiError(400, 'INVALID_INVOICE', 'Некорректный номер счёта.');
@@ -630,6 +641,7 @@ export async function processRealBilling(now = new Date(), client = new Robokass
         );
     }
   }
+  await (await import('./hosted-payments.js')).processHostedInbox(now, client);
   const refunds = await db.billingRefund.findMany({
     where: {
       order: { provider: 'robokassa', providerTest: false },

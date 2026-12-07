@@ -31,6 +31,7 @@ beforeAll(async () => {
     DATABASE_URL: url.toString(),
     NODE_ENV: 'test',
     BILLING_MODE: 'robokassa',
+    ROBOKASSA_SUBSCRIPTIONS_MODE: 'merchant',
     PAYMENTS_ENABLED: 'true',
     ROBOKASSA_TEST_MODE: 'false',
     ROBOKASSA_FISCAL_READY: 'true',

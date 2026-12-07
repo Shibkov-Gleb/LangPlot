@@ -143,6 +143,16 @@ export async function configuration(root, { keyRequired = false } = {}) {
       throw Error(
         'Готовые подписки управляют списаниями сами. Установите ROBOKASSA_RECURRING_ENABLED=false.',
       );
+    if (raw.ROBOKASSA_SUBSCRIPTIONS_MODE === 'hosted') {
+      if (
+        !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(raw.ROBOKASSA_SUBSCRIPTION_ID || '')
+      )
+        throw Error('Укажите ROBOKASSA_SUBSCRIPTION_ID из активной подписки.');
+      if (raw.ROBOKASSA_TEST_MODE !== 'false')
+        throw Error(
+          'Готовые подписки не поддерживают sandbox; установите ROBOKASSA_TEST_MODE=false.',
+        );
+    }
     if (!['SHA256', 'SHA512', 'MD5'].includes(raw.ROBOKASSA_HASH || 'SHA256'))
       throw Error('Проверьте ROBOKASSA_HASH.');
     for (const flag of [
@@ -150,6 +160,7 @@ export async function configuration(root, { keyRequired = false } = {}) {
       'PAYMENTS_ENABLED',
       'ROBOKASSA_FISCAL_READY',
       'ROBOKASSA_RECURRING_ENABLED',
+      'ROBOKASSA_HOSTED_NOTIFICATIONS_CONFIRMED',
     ]) {
       if (raw[flag] && !['true', 'false'].includes(raw[flag]))
         throw Error('Некорректный ' + flag + '.');

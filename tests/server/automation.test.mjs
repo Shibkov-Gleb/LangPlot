@@ -137,7 +137,10 @@ test('payment preflight separates sandbox keys and refuses an incomplete live sh
     ROBOKASSA_RECURRING_ENABLED: 'true',
   });
   await assert.rejects(configuration(root), /Готовые подписки/);
-  await patchEnv(file, { ROBOKASSA_RECURRING_ENABLED: 'false' });
+  await patchEnv(file, {
+    ROBOKASSA_RECURRING_ENABLED: 'false',
+    ROBOKASSA_SUBSCRIPTION_ID: 'bd37398d-1179-44f3-a40c-720a45720f17',
+  });
   await configuration(root);
   await patchEnv(file, { ROBOKASSA_SUBSCRIPTIONS_MODE: 'invalid' });
   await assert.rejects(configuration(root), /ROBOKASSA_SUBSCRIPTIONS_MODE/);

@@ -312,15 +312,27 @@ export async function attachStubCard(userId: string, requestId: string) {
 }
 export async function createCheckout(userId: string, input: z.infer<typeof CheckoutInput>) {
   const real = billingMode() === 'robokassa';
-  if (real && config.ROBOKASSA_SUBSCRIPTIONS_MODE === 'hosted')
+  if (real && config.ROBOKASSA_SUBSCRIPTIONS_MODE === 'hosted' && input.autoRenew)
     throw new ApiError(
       503,
       'HOSTED_SUBSCRIPTIONS_SETUP',
-      'Настройка подписок Robokassa ещё не завершена. Обратитесь в поддержку.',
+      'Регулярные списания оформляются через готовую подписку Robokassa.',
     );
   if (real) requireRobokassaReady();
   else configured();
   return locked(userId, async (tx, user, account) => {
+    if (
+      real &&
+      config.ROBOKASSA_SUBSCRIPTIONS_MODE === 'hosted' &&
+      (await tx.hostedSubscription.count({
+        where: { userId, consentAt: { not: null }, status: { not: 'STOPPED' } },
+      }))
+    )
+      throw new ApiError(
+        409,
+        'HOSTED_SUBSCRIPTION_EXISTS',
+        'Сначала отключите готовую подписку Robokassa, чтобы отдельная оплата не пересеклась с её списаниями.',
+      );
     const existing = await tx.billingOrder.findUnique({
       where: { userId_requestId: { userId, requestId: input.requestId } },
     });

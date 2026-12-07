@@ -446,6 +446,27 @@ it('records explicit admin consent and credits one real-protocol payment exactly
   });
   expect(await db.billingOrder.count({ where: { providerPaymentId: opKey } })).toBe(1);
   expect(await db.firstPayment.count({ where: { userId: owner.id } })).toBe(0);
+  const single = await buyer();
+  const singlePlan = await db.billingPlan.findFirstOrThrow({ where: { active: true } });
+  const oneTime = await call(
+    '/billing/checkout',
+    'POST',
+    {
+      requestId: randomUUID(),
+      planId: singlePlan.id,
+      legalVersion: LEGAL_VERSION,
+      accepted: true,
+      email: single.email,
+      autoRenew: false,
+      recurringConsent: false,
+    },
+    single.cookie,
+  );
+  expect(oneTime.status).toBe(200);
+  expect(await db.billingOrder.findUnique({ where: { id: oneTime.data.orderId } })).toMatchObject({
+    autoRenew: false,
+    providerInvoiceId: null,
+  });
   paidUser = await buyer();
   await verifyBuyer(paidUser);
   expect(
@@ -519,6 +540,11 @@ it('requires a superadmin and provider evidence for stopping, and preserves purc
     'STOPPED',
   );
   expect((await call('/billing', 'GET', undefined, paidUser.cookie)).data.access).toBe(true);
+  states.set('900010', { opKey: randomUUID(), paidAt: new Date(Date.now() + 1000) });
+  expect((await classic('900010', paidUser.email)).status).toBe(200);
+  expect((await db.hostedSubscription.findUniqueOrThrow({ where: { id: row.id } })).status).toBe(
+    'STOP_REQUESTED',
+  );
 });
 
 it('keeps recipientless payments in review and only allows audited superadmin matching', async () => {

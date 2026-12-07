@@ -272,6 +272,10 @@ export async function applyHostedPayment(
       },
     });
     if (cancelled) {
+      await tx.hostedSubscription.update({
+        where: { id: binding.id },
+        data: { status: 'STOP_REQUESTED' },
+      });
       await tx.billingRefund.create({
         data: {
           userId,

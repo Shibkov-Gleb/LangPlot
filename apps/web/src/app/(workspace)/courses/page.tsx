@@ -2,12 +2,13 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Check, BookOpen, X } from 'lucide-react';
 import {
   CatalogResponse,
   MyCoursesResponse,
   ProfileResponse,
+  Language,
   catalogLevels,
   languageNames,
   levelDescriptions,
@@ -21,7 +22,8 @@ import { courseCover, coursePitch, levelPitch } from '@/lib/course-presentation'
 export default function CourseCatalog() {
   const { user, setUser } = useProfile();
   const router = useRouter();
-  const [language, setLanguage] = useState(user.language);
+  const requested = Language.safeParse(useSearchParams().get('language'));
+  const [language, setLanguage] = useState(requested.success ? requested.data : user.language);
   const [level, setLevel] = useState<(typeof catalogLevels)[number]>(
     catalogLevels.find((level) => level === user.level) ?? 'A2',
   );
@@ -166,7 +168,7 @@ export default function CourseCatalog() {
                         : world.levels
                             .filter((level) => level.status === 'available')
                             .map((level) => level.level)
-                            .join(' · ') + ' · доступен'}
+                            .join(' · ')}
                     </span>
                     <h2>{world.name}</h2>
                     <p>

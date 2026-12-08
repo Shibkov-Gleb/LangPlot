@@ -825,7 +825,7 @@ export default function SubscriptionPage() {
           onClose={() => setOrder(null)}
         >
           <p>
-            К оплате в заглушке: <strong>{rubles(pending?.amount ?? billing.plan.amount)}</strong>{' '}
+            Сумма тестового заказа <strong>{rubles(pending?.amount ?? billing.plan.amount)}</strong>{' '}
             за 30 суток.
           </p>
           <p>

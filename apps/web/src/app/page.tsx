@@ -2,14 +2,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowUpRight,
-  ArrowRight,
   ArrowDown,
   Headphones,
   MessagesSquare,
   GitBranch,
   Sparkles,
   BookOpen,
-  Globe2,
   Check,
 } from 'lucide-react';
 import { Brand } from '@/components/brand';
@@ -17,27 +15,28 @@ import { RevealController } from '@/components/reveal';
 import { LandingAccountLink } from '@/components/landing-account-link';
 import { SiteFooter } from '@/components/site-footer';
 import { LandingAccessReminder } from '@/components/access-reminder';
+import { LandingWorlds } from '@/components/landing-worlds';
 
 const faqs = [
   [
     'Что такое LangPlot?',
-    'Мы создаём браузерную игру для изучения языков в формате визуальной новеллы. Диалоги, выборы и переписка станут частью одной истории — вместе с лексикой и грамматикой.',
+    'LangPlot — браузерная визуальная новелла для изучения языков. Вы слушаете диалоги, принимаете решения и переписываетесь с персонажами, а лексику и грамматику разбираете на примерах из истории.',
   ],
   [
-    'Можно ли уже начать учиться?',
-    'Да. Откройте английский A2 и начните «Последнюю перекличку». После урока в кабинете появятся его слова и грамматика.',
+    'Как начать учиться?',
+    'Выберите язык и уровень в каталоге. В карточке курса можно прочитать завязку и посмотреть программу. Слова и грамматика пройденных уроков появятся в материалах.',
   ],
   [
-    'Какие языки и уровни планируются?',
-    'Начинаем с английского и немецкого для русскоязычной аудитории. Каждый язык — отдельный мир. В каталоге представлены уровни A1–B1. Сейчас открыт английский A2. Остальные курсы в разработке.',
+    'Какие языки и уровни доступны?',
+    'В каталоге есть английский, немецкий и испанский уровней A1, A2 и B1. Начните с A1, если только знакомитесь с языком, или выберите уровень, который соответствует вашему опыту.',
   ],
   [
-    'Как будет работать персонализация?',
+    'Как повторять пройденное?',
     'В кабинете сохраняются результаты практики. В пройденных уроках можно вернуться к словам, правилам и заданиям на повторение.',
   ],
   [
-    'Нужно ли что-то устанавливать?',
-    'Первый урок можно пройти в браузере без регистрации. После него создайте аккаунт, чтобы сохранить результат и продолжить курс.',
+    'Можно ли попробовать без регистрации?',
+    'Да, в браузере доступен пробный урок «Последний ряд» из английского A2. В конце можно создать аккаунт, сохранить результат и продолжить обучение.',
   ],
 ];
 export default function HomePage() {
@@ -68,7 +67,7 @@ export default function HomePage() {
           </div>
           <div className="hero-shade" />
           <div className="hero-content wrap">
-            <LandingAccessReminder/>
+            <LandingAccessReminder />
             <div className="eyebrow">
               <span className="live-dot" /> НОВЫЙ СПОСОБ ПРОЖИТЬ ЯЗЫК
             </div>
@@ -84,8 +83,8 @@ export default function HomePage() {
               Выбрать язык <ArrowUpRight size={21} />
             </Link>
             <div className="hero-note">
-              <span>EN / DE</span>
-              <i /> Открыт английский A2
+              <span>EN / DE / ES</span>
+              <i /> Курсы A1–B1
             </div>
           </div>
           <div className="hero-caption">
@@ -217,8 +216,7 @@ export default function HomePage() {
                 Путь — только ваш.
               </h3>
               <p>
-                Сложные темы будут возвращаться в новых ситуациях. Знакомые — оставлять больше места
-                для следующего открытия.
+                Возвращайтесь к словам, правилам и заданиям из пройденных уроков, когда вам удобно.
               </p>
               <div className="skill-tags">
                 <span>Лексика</span>
@@ -240,75 +238,10 @@ export default function HomePage() {
                 </h2>
               </div>
               <p>
-                От первых слов до тонких смыслов. <br />
-                Каждый уровень — новая часть пути. <br />
-                <span className="small muted-text">
-                  Первый курс — «Последняя перекличка», английский A2.
-                </span>
+                Выберите английский, немецкий или испанский. На каждом уровне вас ждёт своя история.
               </p>
             </div>
-            <div className="world-grid">
-              {[
-                {
-                  code: 'EN',
-                  name: 'Английский',
-                  sub: 'Последняя перекличка',
-                  image: '/assets/last-row/arrival.webp',
-                  lang: 'en',
-                },
-                {
-                  code: 'DE',
-                  name: 'Немецкий',
-                  sub: 'Готовим первые истории',
-                  image: '/images/german-world.webp',
-                  lang: 'de',
-                },
-              ].map((world) => {
-                const available = world.lang === 'en';
-                const card = (
-                  <>
-                    <Image src={world.image} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" />
-                    <div className="world-overlay" />
-                    <div className="world-top">
-                      <span className="world-code">{world.code}</span>
-                      <span className="tag">
-                        {world.lang === 'en' ? 'A2 · Доступен' : 'В разработке'}
-                      </span>
-                    </div>
-                    <div className="world-bottom">
-                      <div>
-                        <span className="world-levels">
-                          {world.lang === 'en'
-                            ? 'A1 и B1 в разработке'
-                            : 'Уровни A1–B1 в разработке'}
-                        </span>
-                        <h3>{world.name}</h3>
-                        <p>{world.sub}</p>
-                      </div>
-                      {available && (
-                        <span className="round-arrow">
-                          <ArrowUpRight size={24} />
-                        </span>
-                      )}
-                    </div>
-                  </>
-                );
-                return available ? (
-                  <Link
-                    href="/courses/en/a2"
-                    className="world-card world-live"
-                    key={world.code}
-                    data-reveal
-                  >
-                    {card}
-                  </Link>
-                ) : (
-                  <article className="world-card in-development" key={world.code} data-reveal>
-                    {card}
-                  </article>
-                );
-              })}
-            </div>
+            <LandingWorlds />
           </div>
         </section>
         <section className="section wrap learning-section" data-reveal>
@@ -336,8 +269,8 @@ export default function HomePage() {
               <span className="soft">Продолжение вас.</span>
             </h2>
             <p className="section-intro">
-              Мы строим обучение, которое замечает ваш прогресс. Слова и конструкции появляются в
-              нужный момент — чтобы вы могли применить их, а не только узнать.
+              LangPlot сохраняет прогресс. Продолжайте с последней главы или вернитесь к пройденному
+              уроку, чтобы повторить материал.
             </p>
             <div className="learning-note">
               <BookOpen size={21} />
@@ -368,18 +301,6 @@ export default function HomePage() {
               </details>
             ))}
           </div>
-        </section>
-        <section className="wrap closing" data-reveal>
-          <Globe2 size={30} />
-          <div className="eyebrow">ВАША ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
-          <h2>
-            А что, если следующая глава <br />
-            будет на другом языке?
-          </h2>
-          <Link className="button primary" href="/login">
-            Открыть свои миры <ArrowUpRight size={20} />
-          </Link>
-          <p>Начните с английского A2.</p>
         </section>
       </main>
       <SiteFooter />

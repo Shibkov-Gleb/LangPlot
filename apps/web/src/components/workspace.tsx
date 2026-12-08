@@ -61,7 +61,8 @@ export function Workspace({ children }: { children: React.ReactNode }) {
       const result = await api('/session', SessionResponse);
       if (!result.user) {
         setUser(null);
-        const target = studyReturnPath(pathname);
+        const target =
+          studyReturnPath(pathname + window.location.search) ?? studyReturnPath(pathname);
         router.replace(
           pathname === '/play/last-row'
             ? '/login?lesson=last-row'

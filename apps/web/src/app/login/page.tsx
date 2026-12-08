@@ -89,7 +89,7 @@ export default function LoginPage() {
         return;
       }
       const target = destination(),
-        course = target.match(/^\/courses\/(en|de)\/(a1|a2|b1|b2|c1|c2)$/);
+        course = target.match(/^\/courses\/(en|de|es)\/(a1|a2|b1|b2|c1|c2)$/);
       const language = course?.[1] ?? new URLSearchParams(window.location.search).get('language');
       if (language === 'en' || language === 'de' || language === 'es')
         await api('/profile/selection', ProfileResponse, {

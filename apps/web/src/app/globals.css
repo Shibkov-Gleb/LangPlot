@@ -670,7 +670,7 @@ p {
 }
 .world-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 .world-card {
@@ -704,6 +704,9 @@ p {
   align-items: center;
 }
 .world-code {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14px;
   font-weight: 650;
   letter-spacing: 0.12em;
@@ -718,11 +721,6 @@ p {
   justify-content: space-between;
   gap: 12px;
 }
-.world-levels {
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  color: #aec6c8;
-}
 .world-bottom h3 {
   font-size: 37px;
   margin-top: 12px;
@@ -733,6 +731,7 @@ p {
   color: #b7c4c7;
 }
 .round-arrow {
+  flex: 0 0 auto;
   width: 43px;
   height: 43px;
   border: 1px solid #e6eee951;
@@ -903,37 +902,6 @@ p {
   font-size: 13px;
   line-height: 1.85;
   padding: 0 25px 22px 0;
-}
-.closing {
-  border: 1px solid #2b423b;
-  border-radius: 16px;
-  background: radial-gradient(ellipse at 50% 0%, #29473855, transparent 80%), #101d1d;
-  padding: 65px 30px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 80px;
-}
-.closing > svg {
-  color: #a9c9b6;
-  margin-inline: auto;
-  margin-bottom: 22px;
-}
-.closing > .eyebrow {
-  justify-content: center;
-  color: #99b6a7;
-  margin-bottom: 19px;
-}
-.closing h2 {
-  font-size: clamp(27px, 3.1vw, 43px);
-  line-height: 1.25;
-}
-.closing .button {
-  margin-top: 28px;
-}
-.closing > p {
-  font-size: 10px;
-  margin-top: 18px;
 }
 .footer {
   border-top: 1px solid var(--line);
@@ -1123,6 +1091,9 @@ p {
   }
 }
 @media (max-width: 1100px) {
+  .world-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .wrap {
     width: calc(100% - 64px);
   }
@@ -1348,9 +1319,6 @@ p {
   .world-bottom p {
     font-size: 10px;
   }
-  .world-levels {
-    font-size: 8px;
-  }
   .round-arrow {
     width: 33px;
     height: 33px;
@@ -1381,13 +1349,6 @@ p {
   }
   .faq-list summary {
     font-size: 13px;
-  }
-  .closing {
-    padding: 48px 20px;
-    margin-bottom: 55px;
-  }
-  .closing .eyebrow {
-    font-size: 8px;
   }
   .footer {
     flex-wrap: wrap;
@@ -1583,18 +1544,6 @@ p {
   }
   .footer > a:last-child {
     margin-left: auto;
-  }
-  .closing h2 {
-    font-size: 27px;
-  }
-  .closing h2 br {
-    display: none;
-  }
-  .closing .button {
-    gap: 20px;
-  }
-  .closing .eyebrow {
-    font-size: 7px;
   }
   .section {
     padding-block: 65px;

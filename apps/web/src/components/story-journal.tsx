@@ -34,7 +34,7 @@ export function StoryJournal({
   const { data: story, error, reload } = useStudyResource(endpoint, StoryResponse);
   const [tab, setTab] = useState('now');
   const [background, setBackground] = useState(false);
-  const [selected, setSelected] = useState('lev');
+  const [selected, setSelected] = useState<string>();
   const [search, setSearch] = useState('');
   if (error)
     return (
@@ -55,8 +55,12 @@ export function StoryJournal({
     (c.name + ' ' + c.role).toLowerCase().includes(search.toLowerCase()),
   );
   const character = characters.find((c) => c.id === selected) ?? characters[0];
+  const routeNames =
+    story.title === 'Последняя перекличка'
+      ? { D: 'Депо с Оуэном', F: 'Семьи с Нэлл' }
+      : { D: 'Основной маршрут', F: 'Альтернативный маршрут' };
   return (
-    <section className="story-journal" aria-label="Сюжет Последней переклички">
+    <section className="story-journal" aria-label={'Сюжет · ' + story.title}>
       <header className="story-heading">
         <div>
           <span className="study-kicker">Ваш сюжетный журнал</span>
@@ -79,7 +83,7 @@ export function StoryJournal({
       </header>
       {background && (
         <section className="story-background" aria-label="Предыстория">
-          <h3>До первого рейса</h3>
+          <h3>Предыстория</h3>
           {story.prologue.map((page) => (
             <article key={page.id}>
               <img
@@ -118,11 +122,16 @@ export function StoryJournal({
         {tab === 'now' ? (
           <>
             <article className="story-current">
-              <span>
-                <MapPin size={15} />
-                {story.current?.location ?? 'Пермь → Олдер-Свитч'}
-                {story.route && <b>{story.route === 'D' ? 'Путь с Оуэном' : 'Путь с Нэлл'}</b>}
-              </span>
+              {(story.current?.location || story.route) && (
+                <span>
+                  {story.current?.location && (
+                    <>
+                      <MapPin size={15} /> {story.current.location}
+                    </>
+                  )}
+                  {story.route && <b>{routeNames[story.route]}</b>}
+                </span>
+              )}
               <h3>
                 {story.current
                   ? 'Урок ' + story.current.number + ' · ' + story.current.title
@@ -147,8 +156,8 @@ export function StoryJournal({
               </section>
             ) : (
               <p className="story-caption">
-                События появятся здесь после знакомства с первым рейсом. Пока можно прочитать
-                предысторию и познакомиться с героями.
+                События появятся здесь по мере прохождения. Начните с предыстории и знакомства с
+                героями.
               </p>
             )}
             {story.questions.length > 0 && (
@@ -173,14 +182,7 @@ export function StoryJournal({
                       <summary>
                         <span>
                           Урок {chapter.number}
-                          {chapter.route &&
-                            (language !== 'en'
-                              ? chapter.route === 'D'
-                                ? ' · Основной маршрут'
-                                : ' · Альтернативный маршрут'
-                              : chapter.route === 'D'
-                                ? ' · Депо с Оуэном'
-                                : ' · Семьи с Нэлл')}
+                          {chapter.route && ' · ' + routeNames[chapter.route]}
                           <strong>{chapter.title}</strong>
                         </span>
                         <span className="story-chapter-status">
@@ -228,9 +230,7 @@ export function StoryJournal({
             ) : (
               <div className="story-empty">
                 <BookOpen size={28} />
-                <p>
-                  Первый рейс ещё впереди. Хроника будет дополняться по мере знакомства с историей.
-                </p>
+                <p>Здесь появятся события пройденных глав.</p>
               </div>
             )}
           </>

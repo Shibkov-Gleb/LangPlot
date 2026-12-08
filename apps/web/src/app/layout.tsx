@@ -18,7 +18,7 @@ import './commerce.css';
 export const metadata: Metadata = {
   title: { default: 'LangPlot — у каждого языка своя история', template: '%s · LangPlot' },
   description:
-    'Изучайте язык внутри истории: слушайте, выбирайте и общайтесь. Английский A2 в истории «Последняя перекличка».',
+    'Изучайте английский, немецкий и испанский внутри интерактивных историй. Сюжетные курсы A1–B1 с озвучкой, практикой и перепиской с персонажами.',
   robots: { index: false, follow: false },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {

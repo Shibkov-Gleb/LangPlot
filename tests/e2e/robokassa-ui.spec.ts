@@ -109,6 +109,24 @@ async function intercept(
     else if (path === '/api/billing/availability')
       json = { mode: 'robokassa', testMode: false, configured: true, recurringAvailable: false };
     else if (path === '/api/billing') json = billing;
+    else if (path === '/api/admin/metrics')
+      json = { accounts: 1, subscribed: 0, recentLogins: 1, due: 0 };
+    else if (path === '/api/admin/users')
+      json = {
+        users: [
+          {
+            ...profile,
+            role: 'USER',
+            stage: 'NEW',
+            followUp: null,
+            createdAt: new Date().toISOString(),
+            lastLoginAt: null,
+          },
+        ],
+        total: 1,
+        page: 1,
+        pageSize: 30,
+      };
     else if (path === '/api/admin/billing/subscriptions/stops') json = { rows: [] };
     else if (path === '/api/billing/hosted/email/code')
       billing.hosted = {
@@ -424,13 +442,25 @@ test('администратор выдаёт доступ на нужное ч�
   page,
 }, info) => {
   const mocked = await intercept(page, { admin: true });
-  await page.goto('/admin/' + userId);
+  await page.goto('/admin/billing');
+  await page.getByRole('link', { name: 'Выбрать ученика', exact: true }).click();
+  await Promise.all([
+    page.waitForResponse(
+      (response) =>
+        new URL(response.url()).pathname === '/api/admin/users' &&
+        new URL(response.url()).searchParams.get('search') === profile.email &&
+        response.ok(),
+    ),
+    page.getByLabel('Поиск по имени или почте').fill(profile.email),
+  ]);
+  await page.getByRole('link', { name: 'Выдать подписку', exact: true }).click();
+  await expect(page).toHaveURL(/#subscription-access$/);
   const panel = page
     .locator('section')
-    .filter({ has: page.getByRole('heading', { name: 'Доступ к занятиям' }) });
+    .filter({ has: page.getByRole('heading', { name: 'Подписка и доступ' }) });
   await panel.getByLabel('Количество суток').fill('14');
   await panel.getByLabel('Основание выдачи').fill('Компенсация за сбой');
-  const submit = panel.getByRole('button', { name: 'Выдать доступ бесплатно' });
+  const submit = panel.getByRole('button', { name: 'Выдать подписку бесплатно' });
   await submit.focus();
   await page.keyboard.press('Enter');
   await expect(

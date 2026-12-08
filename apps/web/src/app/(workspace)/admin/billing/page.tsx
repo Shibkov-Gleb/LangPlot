@@ -108,6 +108,16 @@ export default function BillingAdmin() {
           <p>Сроки доступа, платежи и обращения о возврате.</p>
         </div>
       </header>
+      <section className="panel billing-history" aria-labelledby="grant-subscription-title">
+        <h2 id="grant-subscription-title">Выдать подписку бесплатно</h2>
+        <p>
+          Выберите ученика, укажите число суток и основание выдачи. Дни добавятся к текущему
+          доступу. Подключение Robokassa для этого не требуется.
+        </p>
+        <Link className="button primary" href="/admin/students">
+          Выбрать ученика
+        </Link>
+      </section>
       <div className="billing-mode">
         {data
           ? data.provider.subscriptionsMode === 'hosted'

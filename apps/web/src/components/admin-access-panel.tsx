@@ -16,6 +16,13 @@ export function AdminAccessPanel({
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false);
   const request = useRef<{ signature: string; id: string } | null>(null);
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (window.location.hash === '#subscription-access') {
+      panel.current?.scrollIntoView({ block: 'start' });
+      panel.current?.focus({ preventScroll: true });
+    }
+  }, [userId]);
   useEffect(() => {
     const c = new AbortController();
     void api('/admin/users/' + userId + '/billing', BillingResponse, { signal: c.signal })
@@ -57,9 +64,14 @@ export function AdminAccessPanel({
     }
   }
   return (
-    <section className="panel crm-panel">
+    <section
+      id="subscription-access"
+      ref={panel}
+      tabIndex={-1}
+      className="panel crm-panel scroll-mt-24"
+    >
       <h2>
-        <Gift size={18} /> Доступ к занятиям
+        <Gift size={18} /> Подписка и доступ
       </h2>
       {error && (
         <p className="error-box" role="alert">
@@ -72,9 +84,9 @@ export function AdminAccessPanel({
         <>
           <p>
             {billing.state === 'STAFF'
-              ? 'Доступ администратора без ограничения срока.'
+              ? 'Администратору доступны все занятия без ограничения срока. Выдавать временную подписку не требуется.'
               : billing.state === 'LEGACY'
-                ? 'Сохранён бессрочный бесплатный доступ.'
+                ? 'У этого аккаунта уже есть бессрочный бесплатный доступ ко всем занятиям. Выдавать временную подписку не требуется.'
                 : billing.state === 'TRIAL'
                   ? 'Пробный доступ до ' +
                     billingDate(billing.trialEndsAt!) +
@@ -127,7 +139,7 @@ export function AdminAccessPanel({
                 className="button primary"
                 disabled={busy || !valid || reason.trim().length < 3}
               >
-                {busy ? 'Выдаём доступ…' : 'Выдать доступ бесплатно'}
+                {busy ? 'Выдаём подписку…' : 'Выдать подписку бесплатно'}
               </button>
             </form>
           )}

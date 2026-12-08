@@ -66,8 +66,8 @@ export default function StudentsPage() {
     const controller = new AbortController();
     setLoading(true);
     setError('');
+    window.history.replaceState(null, '', '/admin/students' + (query ? '?' + query : ''));
     const timer = setTimeout(() => {
-      window.history.replaceState(null, '', '/admin/students' + (query ? '?' + query : ''));
       api('/admin/users?' + query, CrmList, { signal: controller.signal })
         .then((data) => {
           if (!controller.signal.aborted) {
@@ -132,6 +132,10 @@ export default function StudentsPage() {
           </Link>
         </p>
       )}
+      <p className="report-note">
+        Чтобы выдать бесплатную подписку на нужное число суток, найдите ученика и нажмите «Выдать
+        подписку» в строке его аккаунта.
+      </p>
       <section className="crm-directory">
         <header>
           <div>
@@ -275,7 +279,21 @@ export default function StudentsPage() {
                         </span>
                       </Link>
                     </td>
-                    <td>{roleNames[u.role]}</td>
+                    <td>
+                      <div className="flex flex-col items-start gap-2">
+                        <span>{roleNames[u.role]}</span>
+                        {(u.role === 'USER' || u.role === 'SUBSCRIBER') && (
+                          <Link
+                            className="text-link"
+                            href={
+                              '/admin/' + u.id + (query ? '?' + query : '') + '#subscription-access'
+                            }
+                          >
+                            Выдать подписку
+                          </Link>
+                        )}
+                      </div>
+                    </td>
                     <td>{u.marketingSubscribed ? 'Согласие получено' : 'Не подписан'}</td>
                     <td>
                       {stageNames[u.stage]}

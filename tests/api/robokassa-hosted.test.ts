@@ -803,3 +803,71 @@ it('recovers a durable verified inbox item after interruption, without applying 
   );
   expect(await db.billingOrder.count({ where: { providerPaymentId: opKey } })).toBe(1);
 });
+
+it('reopens checkout after an audited owner match without faking a callback or trusting the next invoice', async () => {
+  const { refreshHostedHealth } = await import('../../apps/api/src/robokassa');
+  enableHosted();
+  const shop = 'qa-reconciled';
+  settings.ROBOKASSA_MERCHANT_LOGIN = shop;
+  try {
+    await refreshHostedHealth();
+    const owner = await buyer();
+    await verifyBuyer(owner);
+    expect(
+      (await call('/billing/hosted/checkout', 'POST', checkoutInput(), owner.cookie)).status,
+    ).toBe(200);
+    await db.user.updateMany({ where: { role: 'SUPERADMIN' }, data: { role: 'ADMIN' } });
+    await db.user.update({ where: { id: owner.id }, data: { role: 'SUPERADMIN' } });
+    const opKey = randomUUID(),
+      invId = '930001';
+    states.set(invId, { opKey });
+    await notify(jwt(payload({ shop, invId, opKey })));
+    await refreshHostedHealth();
+    expect(availability().hostedCheckoutAvailable).toBe(false);
+    const row = await db.robokassaNotification.findFirstOrThrow({ where: { opKey } });
+    const endpoint = '/admin/billing/subscriptions/notifications/' + row.id + '/match';
+    const input = {
+      userId: owner.id,
+      confirmedInProvider: true,
+      evidence: 'Проверены операция и почта плательщика в магазине',
+    };
+    expect((await call(endpoint, 'POST', input, owner.cookie)).status).toBe(200);
+    expect((await call(endpoint, 'POST', input, owner.cookie)).status).toBe(200);
+    expect(availability().hostedCheckoutAvailable).toBe(true);
+    expect(await db.robokassaNotification.findUnique({ where: { id: row.id } })).toMatchObject({
+      source: 'RESULT2',
+      recipientEmail: null,
+      classicPayload: null,
+      status: 'APPLIED',
+      actorId: owner.id,
+    });
+    expect(await db.billingOrder.count({ where: { providerPaymentId: opKey } })).toBe(1);
+    expect(await db.hostedSubscription.findUnique({ where: { userId: owner.id } })).toMatchObject({
+      status: 'ACTIVE',
+    });
+    states.set(invId, { opKey, amount: '1.00' });
+    await refreshHostedHealth();
+    expect(availability().hostedCheckoutAvailable).toBe(false);
+    states.set(invId, { opKey });
+    await refreshHostedHealth();
+    const student = await buyer();
+    await verifyBuyer(student);
+    expect(
+      (await call('/billing/hosted/checkout', 'POST', checkoutInput(), student.cookie)).status,
+    ).toBe(200);
+    const nextKey = randomUUID();
+    states.set('930002', { opKey: nextKey });
+    await notify(jwt(payload({ shop, invId: '930002', opKey: nextKey })));
+    await refreshHostedHealth();
+    expect(availability().hostedCheckoutAvailable).toBe(false);
+    expect(await db.billingOrder.count({ where: { providerPaymentId: nextKey } })).toBe(0);
+    expect((await classic('930002', student.email)).status).toBe(200);
+    await refreshHostedHealth();
+    expect(availability().hostedCheckoutAvailable).toBe(true);
+    expect(
+      await db.billingOrder.count({ where: { providerPaymentId: nextKey, userId: student.id } }),
+    ).toBe(1);
+  } finally {
+    settings.ROBOKASSA_MERCHANT_LOGIN = 'qa-hosted';
+  }
+});

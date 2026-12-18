@@ -48,7 +48,16 @@ export async function refreshHostedHealth(client = new RobokassaClient()) {
     const latest = await db.robokassaNotification.findFirst({
       where: { shop, state: 'OK', source: { in: ['RESULT2', 'BOTH'] } },
       orderBy: { receivedAt: 'desc' },
-      select: { invoiceId: true, opKey: true, recipientEmail: true },
+      select: {
+        invoiceId: true,
+        opKey: true,
+        recipientEmail: true,
+        status: true,
+        actorId: true,
+        orderId: true,
+        resolvedAt: true,
+        resolution: true,
+      },
     });
     // With no past notifications "invoice not found" also verifies the signature.
     const state = await client.stateByInvoice(latest?.invoiceId ?? '2147483647');
@@ -56,9 +65,36 @@ export async function refreshHostedHealth(client = new RobokassaClient()) {
       hostedHealth = 'unavailable';
       return;
     }
+    // A reconciled historical payment can predate the shop's correct ResultURL.
+    // Keep its original notification intact. This exception is per operation.
+    const reconciled =
+      latest &&
+      !latest.recipientEmail &&
+      latest.status === 'APPLIED' &&
+      latest.actorId &&
+      latest.resolvedAt &&
+      latest.resolution &&
+      latest.orderId &&
+      state?.status === 100 &&
+      (await db.billingOrder.findFirst({
+        where: {
+          id: latest.orderId,
+          merchantLogin: shop,
+          provider: 'robokassa',
+          providerTest: false,
+          providerInvoiceId: latest.invoiceId,
+          providerPaymentId: latest.opKey,
+          amount: state.amount,
+          status: 'SUCCEEDED',
+          autoRenew: true,
+          periodEnd: { not: null },
+        },
+        select: { id: true },
+      }));
     const missingEmail =
       latest &&
       !latest.recipientEmail &&
+      !reconciled &&
       !(await db.robokassaNotification.findFirst({
         where: { shop, source: 'BOTH', recipientEmail: { not: null }, status: 'APPLIED' },
         select: { id: true },

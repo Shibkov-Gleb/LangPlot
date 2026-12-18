@@ -17,7 +17,12 @@ import { app } from './app.js';
 import { db } from './db.js';
 import { ApiError } from './errors.js';
 import { requireUser, requireStaff } from './session.js';
-import { ROBOKASSA_PAY_URL, robokassaAvailability, hostedDiagnostics } from './robokassa.js';
+import {
+  ROBOKASSA_PAY_URL,
+  robokassaAvailability,
+  hostedDiagnostics,
+  refreshHostedHealth,
+} from './robokassa.js';
 import { checkoutFields, reconcileRefund } from './robokassa-service.js';
 import { escapeHtml, mailConfiguration } from './marketing-mail.js';
 import { sendHostedCode, verifyHostedEmail, beginHostedCheckout } from './hosted-subscriptions.js';
@@ -91,6 +96,7 @@ export function registerBillingRoutes() {
         actorId: req.user!.id,
         evidence: input.evidence,
       });
+      await refreshHostedHealth();
       res.json({ ok: true });
     },
   );

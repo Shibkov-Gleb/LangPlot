@@ -20,8 +20,9 @@ COPY apps/api/src ./apps/api/src
 COPY apps/api/prisma ./apps/api/prisma
 COPY scripts/build-api.mjs ./scripts/build-api.mjs
 RUN pnpm --filter @langplot/api db:generate && pnpm --filter @langplot/api build
+# BuildKit can evict the store mount independently of the cached install layer.
 RUN --mount=type=cache,id=langplot-pnpm-v10,target=/pnpm/store,sharing=locked \
-    pnpm --store-dir=/pnpm/store --config.inject-workspace-packages=true --filter @langplot/api deploy --prod --offline /opt/api
+    pnpm --store-dir=/pnpm/store --config.inject-workspace-packages=true --filter @langplot/api deploy --prod --prefer-offline /opt/api
 RUN pnpm --filter @langplot/api exec prisma generate --schema=/opt/api/prisma/schema.prisma
 
 FROM dependencies AS web-build

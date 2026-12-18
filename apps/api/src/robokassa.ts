@@ -32,6 +32,48 @@ export type RoboSettings = Pick<
   | 'ROBOKASSA_HASH'
   | 'WEB_ORIGIN'
 >;
+type HostedHealth = 'checking' | 'ready' | 'signature' | 'shop' | 'unavailable' | 'missing_email';
+let hostedHealth: HostedHealth = 'checking';
+export function hostedDiagnostics() {
+  return hostedConfigured() ? hostedHealth : null;
+}
+
+// Keep provider requests off the browser path. A signed Result2 has no payer email.
+// The status check never grants access and never triggers a charge.
+export async function refreshHostedHealth(client = new RobokassaClient()) {
+  if (!hostedConfigured()) return;
+  try {
+    const { db } = await import('./db.js');
+    const shop = config.ROBOKASSA_MERCHANT_LOGIN;
+    const latest = await db.robokassaNotification.findFirst({
+      where: { shop, state: 'OK', source: { in: ['RESULT2', 'BOTH'] } },
+      orderBy: { receivedAt: 'desc' },
+      select: { invoiceId: true, opKey: true, recipientEmail: true },
+    });
+    // With no past notifications "invoice not found" also verifies the signature.
+    const state = await client.stateByInvoice(latest?.invoiceId ?? '2147483647');
+    if (latest && (!state || state.paymentId !== latest.opKey)) {
+      hostedHealth = 'unavailable';
+      return;
+    }
+    const missingEmail =
+      latest &&
+      !latest.recipientEmail &&
+      !(await db.robokassaNotification.findFirst({
+        where: { shop, source: 'BOTH', recipientEmail: { not: null }, status: 'APPLIED' },
+        select: { id: true },
+      }));
+    hostedHealth = missingEmail ? 'missing_email' : 'ready';
+  } catch (e) {
+    hostedHealth =
+      e instanceof Error && e.message === 'ROBOKASSA_STATE_SIGNATURE'
+        ? 'signature'
+        : e instanceof Error && e.message === 'ROBOKASSA_STATE_SHOP'
+          ? 'shop'
+          : 'unavailable';
+  }
+}
+
 export function robokassaAvailability() {
   const test = config.ROBOKASSA_TEST_MODE === 'true';
   const credentials =
@@ -50,7 +92,9 @@ export function robokassaAvailability() {
     configured:
       config.BILLING_MODE === 'stub' ||
       ready ||
-      (hostedSetupReady() && config.ROBOKASSA_HOSTED_NOTIFICATIONS_CONFIRMED === 'true'),
+      (hostedConfigured() && (hostedHealth === 'ready' || hostedHealth === 'missing_email')),
+    hostedCheckoutAvailable: hostedSetupReady(),
+    // This flag controls the merchant scheduler only. Hosted renewals run at Robokassa.
     recurringAvailable:
       config.BILLING_MODE === 'stub' ||
       (ready &&
@@ -58,11 +102,12 @@ export function robokassaAvailability() {
         config.ROBOKASSA_SUBSCRIPTIONS_MODE === 'merchant' &&
         config.ROBOKASSA_RECURRING_ENABLED === 'true'),
     subscriptionsMode: config.ROBOKASSA_SUBSCRIPTIONS_MODE,
-    hostedSetupReady: hostedSetupReady(),
-    hostedNotificationsConfirmed: config.ROBOKASSA_HOSTED_NOTIFICATIONS_CONFIRMED === 'true',
   };
 }
 export function hostedSetupReady() {
+  return hostedConfigured() && hostedHealth === 'ready';
+}
+function hostedConfigured() {
   return (
     config.BILLING_MODE === 'robokassa' &&
     config.ROBOKASSA_SUBSCRIPTIONS_MODE === 'hosted' &&
@@ -269,6 +314,8 @@ export class RobokassaClient {
       )?.[1] ?? '';
     const result = section('Code', section('Result'));
     if (result === '3') return null;
+    if (result === '1') throw new Error('ROBOKASSA_STATE_SIGNATURE');
+    if (result === '2') throw new Error('ROBOKASSA_STATE_SHOP');
     if (result !== '0') throw new Error('ROBOKASSA_STATE_ERROR');
     const info = section('Info');
     const sum = section('OutSum', info);

@@ -17,7 +17,7 @@ import { app } from './app.js';
 import { db } from './db.js';
 import { ApiError } from './errors.js';
 import { requireUser, requireStaff } from './session.js';
-import { ROBOKASSA_PAY_URL, robokassaAvailability } from './robokassa.js';
+import { ROBOKASSA_PAY_URL, robokassaAvailability, hostedDiagnostics } from './robokassa.js';
 import { checkoutFields, reconcileRefund } from './robokassa-service.js';
 import { escapeHtml, mailConfiguration } from './marketing-mail.js';
 import { sendHostedCode, verifyHostedEmail, beginHostedCheckout } from './hosted-subscriptions.js';
@@ -47,14 +47,6 @@ export function registerBillingRoutes() {
   app.post('/api/billing/hosted/checkout', requireUser, async (req, res) => {
     res.json(await beginHostedCheckout(req.user!.id, HostedCheckout.parse(req.body)));
   });
-  app.post(
-    '/api/admin/billing/subscriptions/probe',
-    requireUser,
-    requireStaff,
-    async (req, res) => {
-      res.json(await beginHostedCheckout(req.user!.id, HostedCheckout.parse(req.body), true));
-    },
-  );
   app.get(
     '/api/admin/billing/subscriptions/stops',
     requireUser,
@@ -165,7 +157,9 @@ export function registerBillingRoutes() {
       res.json({ result2: row.payload, resultUrl: row.classicPayload });
     },
   );
-  app.get('/api/billing/availability', (_req, res) => res.json(robokassaAvailability()));
+  app.get('/api/billing/availability', (_req, res) =>
+    res.set('Cache-Control', 'no-store').json(robokassaAvailability()),
+  );
   app.use('/api', async (req, _res, next) => {
     if (
       req.user &&
@@ -332,7 +326,7 @@ export function registerBillingRoutes() {
       refunds,
       metrics: { trial, legacy, active },
       simulated: robokassaAvailability().testMode,
-      provider: robokassaAvailability(),
+      provider: { ...robokassaAvailability(), hostedHealth: hostedDiagnostics() },
       billingMail: mailConfiguration('billing').configured,
     });
   });

@@ -160,7 +160,6 @@ export async function configuration(root, { keyRequired = false } = {}) {
       'PAYMENTS_ENABLED',
       'ROBOKASSA_FISCAL_READY',
       'ROBOKASSA_RECURRING_ENABLED',
-      'ROBOKASSA_HOSTED_NOTIFICATIONS_CONFIRMED',
     ]) {
       if (raw[flag] && !['true', 'false'].includes(raw[flag]))
         throw Error('Некорректный ' + flag + '.');

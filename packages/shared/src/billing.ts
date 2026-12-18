@@ -102,6 +102,7 @@ export const BillingResponse = z.object({
   testMode: z.boolean().default(false),
   configured: z.boolean().default(false),
   recurringAvailable: z.boolean().default(false),
+  hostedCheckoutAvailable: z.boolean().default(false),
   extensionStartsAt: date.optional(),
   reminder: AccessReminder.nullable().default(null),
   grants: z.array(AccessGrant).default([]),

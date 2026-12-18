@@ -119,37 +119,13 @@ export async function verifyHostedEmail(userId: string, code: string) {
 export async function beginHostedCheckout(
   userId: string,
   input: { requestId: string; legalVersion: string; accepted: true; recurringConsent: true },
-  probe = false,
 ) {
   ready();
   return locked(userId, async (tx, user, account) => {
-    if (probe && user.role !== 'SUPERADMIN')
-      throw new ApiError(
-        403,
-        'SUPERADMIN_REQUIRED',
-        'Контрольная оплата доступна главному администратору.',
-      );
-    if (!probe && config.ROBOKASSA_HOSTED_NOTIFICATIONS_CONFIRMED !== 'true')
-      throw new ApiError(
-        503,
-        'HOSTED_PROBE_REQUIRED',
-        'Проверяем подключение оплаты. Ваш прогресс сохранён.',
-      );
-    if (
-      !probe &&
-      !(
-        await tx.$queryRaw<
-          { id: string }[]
-        >`SELECT n."id" FROM "RobokassaNotification" n JOIN "BillingOrder" o ON o."id"=n."orderId" JOIN "HostedSubscription" h ON h."userId"=o."userId" WHERE n."source"='BOTH' AND n."status"='APPLIED' AND n."shop"=${config.ROBOKASSA_MERCHANT_LOGIN} AND h."subscriptionId"=${config.ROBOKASSA_SUBSCRIPTION_ID} AND o."providerInvoiceId" IS NOT NULL AND o."periodEnd" IS NOT NULL AND o."failure" IS NULL LIMIT 1`
-      ).length
-    )
-      throw new ApiError(
-        503,
-        'HOSTED_PROBE_REQUIRED',
-        'Контрольная оплата ещё не подтверждена обоими уведомлениями.',
-      );
-    if (!probe && !['EXPIRED', 'TERMINATED'].includes(accessState(account, user.role)))
+    if (!['EXPIRED', 'TERMINATED'].includes(accessState(account, user.role)))
       throw new ApiError(409, 'BILLING_NOT_DUE', 'Оплачивать новый период сейчас не требуется.');
+    if (!user.email || user.demoKey)
+      throw new ApiError(403, 'ACCOUNT_REQUIRED', 'Войдите в зарегистрированный аккаунт.');
     const row = await tx.hostedSubscription.findUnique({ where: { userId } });
     if (!row?.verifiedAt || row.email !== user.email?.toLowerCase())
       throw new ApiError(409, 'BILLING_EMAIL_REQUIRED', 'Сначала подтвердите почту аккаунта.');

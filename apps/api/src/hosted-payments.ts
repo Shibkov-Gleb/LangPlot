@@ -336,7 +336,7 @@ export async function applyHostedPayment(
         userId,
         'paid:' + order.id,
         'PAYMENT',
-        `Оплата подтверждена: ${rubles(order.amount)}. Доступ до ${billingDate(end)}. Регулярными списаниями управляет Robokassa; отмена доступна по ссылке из её письма или обращением из кабинета.`,
+        `Оплата подтверждена: ${rubles(order.amount)}. Доступ до ${billingDate(end)}. Регулярными списаниями управляет Robokassa; отключить автопродление можно в кабинете LangPlot или по ссылке из письма Robokassa.`,
       );
     }
     await tx.robokassaNotification.update({

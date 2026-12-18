@@ -333,7 +333,6 @@ it('disables the LangPlot charge scheduler and checkout when hosted mode has not
 function enableHosted() {
   Object.assign(settings, {
     ROBOKASSA_SUBSCRIPTION_ID: 'bd37398d-1179-44f3-a40c-720a45720f17',
-    ROBOKASSA_HOSTED_NOTIFICATIONS_CONFIRMED: 'false',
     MAIL_PROVIDER: 'unisender-go',
     UNISENDER_GO_API_KEY: 'test-key',
     MAIL_FROM_EMAIL: 'billing@langplot.test',
@@ -395,7 +394,33 @@ async function classic(invoice: string, email: string, ip = '185.59.216.65', sum
   });
   return { status: response.status, text: await response.text() };
 }
-it('verifies mailbox ownership once, persists wrong-code attempts and enforces cooldown/rollout', async () => {
+it('verifies the live signature and isolates a missing hosted email from one-time payments', async () => {
+  const { refreshHostedHealth, hostedDiagnostics, RobokassaClient } =
+    await import('../../apps/api/src/robokassa');
+  enableHosted();
+  // Use a separate test shop so previous inbox fixtures do not establish readiness.
+  settings.ROBOKASSA_MERCHANT_LOGIN = 'qa-initial';
+  await refreshHostedHealth(
+    new RobokassaClient(settings, async () => new Response('<Result><Code>1</Code></Result>')),
+  );
+  expect(hostedDiagnostics()).toBe('signature');
+  expect(availability().configured).toBe(false);
+  await refreshHostedHealth();
+  expect(availability()).toMatchObject({ configured: true, hostedCheckoutAvailable: true });
+  const opKey = randomUUID();
+  states.set('850001', { opKey });
+  expect((await notify(jwt(payload({ shop: 'qa-initial', invId: '850001', opKey })))).status).toBe(
+    200,
+  );
+  await refreshHostedHealth();
+  expect(hostedDiagnostics()).toBe('missing_email');
+  expect(availability()).toMatchObject({ configured: true, hostedCheckoutAvailable: false });
+  expect((await classic('850001', 'check@test.invalid')).status).toBe(200);
+  await refreshHostedHealth();
+  expect(availability()).toMatchObject({ configured: true, hostedCheckoutAvailable: true });
+  settings.ROBOKASSA_MERCHANT_LOGIN = 'qa-hosted';
+});
+it('verifies mailbox ownership once, persists wrong-code attempts and opens checkout without admin activation', async () => {
   enableHosted();
   const user = await buyer();
   const requestId = randomUUID();
@@ -424,29 +449,51 @@ it('verifies mailbox ownership once, persists wrong-code attempts and enforces c
     where: { userId: user.id },
     data: { codeSentAt: new Date(0) },
   });
+  expect(
+    (await call('/billing/hosted/checkout', 'POST', checkoutInput(), user.cookie)).data.error.code,
+  ).toBe('BILLING_EMAIL_REQUIRED');
   await verifyBuyer(user);
+  expect((await call('/billing/availability')).data).toMatchObject({
+    configured: true,
+    recurringAvailable: false,
+    subscriptionsMode: 'hosted',
+    testMode: false,
+  });
+  const input = checkoutInput();
   expect(
-    (await call('/billing/hosted/checkout', 'POST', checkoutInput(), user.cookie)).data.error.code,
-  ).toBe('HOSTED_PROBE_REQUIRED');
-  settings.ROBOKASSA_HOSTED_NOTIFICATIONS_CONFIRMED = 'true';
+    (
+      await call(
+        '/billing/hosted/checkout',
+        'POST',
+        { ...input, recurringConsent: false },
+        user.cookie,
+      )
+    ).status,
+  ).toBe(400);
+  await db.billingAccount.update({
+    where: { userId: user.id },
+    data: { trialEndsAt: new Date(Date.now() + 600000) },
+  });
+  expect((await call('/billing/hosted/checkout', 'POST', input, user.cookie)).data.error.code).toBe(
+    'BILLING_NOT_DUE',
+  );
+  await db.billingAccount.update({
+    where: { userId: user.id },
+    data: { trialEndsAt: new Date(0) },
+  });
+  expect((await call('/billing/hosted/checkout', 'POST', input, user.cookie)).status).toBe(200);
+  expect((await call('/billing/hosted/checkout', 'POST', input, user.cookie)).status).toBe(200);
   expect(
-    (await call('/billing/hosted/checkout', 'POST', checkoutInput(), user.cookie)).data.error.code,
-  ).toBe('HOSTED_PROBE_REQUIRED');
-  expect(
-    (await call('/admin/billing/subscriptions/probe', 'POST', checkoutInput(), user.cookie)).status,
-  ).toBe(403);
+    await db.billingConsent.count({ where: { userId: user.id, kind: 'HOSTED_RECURRING' } }),
+  ).toBe(1);
+  expect((await call('/billing', 'GET', undefined, user.cookie)).data.access).toBe(false);
 });
 let paidUser: Awaited<ReturnType<typeof buyer>>;
-it('records explicit admin consent and credits one real-protocol payment exactly once across callbacks', async () => {
-  const owner = await buyer('SUPERADMIN');
+it('credits a student payment exactly once across callbacks without any admin action', async () => {
+  const owner = await buyer();
   await verifyBuyer(owner);
-  const probe = await call(
-    '/admin/billing/subscriptions/probe',
-    'POST',
-    checkoutInput(),
-    owner.cookie,
-  );
-  expect(probe.data.checkoutUrl).toBe(
+  const checkout = await call('/billing/hosted/checkout', 'POST', checkoutInput(), owner.cookie);
+  expect(checkout.data.checkoutUrl).toBe(
     'https://auth.robokassa.ru/RecurringSubscriptionPage/Subscription/Subscribe?SubscriptionId=' +
       settings.ROBOKASSA_SUBSCRIPTION_ID,
   );
@@ -467,7 +514,7 @@ it('records explicit admin consent and credits one real-protocol payment exactly
     settlementAmount: 49900,
   });
   expect(await db.billingOrder.count({ where: { providerPaymentId: opKey } })).toBe(1);
-  expect(await db.firstPayment.count({ where: { userId: owner.id } })).toBe(0);
+  expect(await db.firstPayment.count({ where: { userId: owner.id } })).toBe(1);
   const single = await buyer();
   const singlePlan = await db.billingPlan.findFirstOrThrow({ where: { active: true } });
   const oneTime = await call(

@@ -8,7 +8,6 @@ import { api, body, errorText } from '@/lib/api';
 import { Dialog } from '@/components/dialog';
 import { useProfile } from '@/components/workspace';
 import { RobokassaNotifications } from '@/components/robokassa-notifications';
-import { HostedSubscription } from '@/components/hosted-subscription';
 import { HostedAdmin } from '@/components/hosted-admin';
 const Response = z.object({
   orders: z.array(
@@ -51,8 +50,9 @@ const Response = z.object({
     configured: z.boolean(),
     recurringAvailable: z.boolean(),
     subscriptionsMode: z.enum(['merchant', 'hosted']).default('merchant'),
-    hostedSetupReady: z.boolean().default(false),
-    hostedNotificationsConfirmed: z.boolean().default(false),
+    hostedHealth: z
+      .enum(['ready', 'missing_email', 'signature', 'shop', 'unavailable', 'checking'])
+      .nullish(),
   }),
   billingMail: z.boolean(),
 });
@@ -121,11 +121,20 @@ export default function BillingAdmin() {
       <div className="billing-mode">
         {data
           ? data.provider.subscriptionsMode === 'hosted'
-            ? data.provider.configured
-              ? 'Готовые подписки Robokassa. Повторными списаниями управляет Robokassa; LangPlot проверяет уведомления и открывает доступ.'
-              : !data.provider.hostedSetupReady
-                ? 'Подготовка Robokassa не завершена. Проверьте серверные реквизиты магазина, разрешение оплаты и настройку служебной почты. Контрольная оплата будет доступна после заполнения настроек.'
-                : 'Серверные настройки заполнены. Осталась контрольная оплата: проверьте ResultURL и Result2, чек и отмену автопродления перед открытием оплаты ученикам.'
+            ? data.provider.hostedHealth
+              ? {
+                  ready:
+                    'Robokassa подключена. Разовые платежи и подписки доступны после окончания бесплатного доступа. Оплаченные периоды открываются автоматически.',
+                  missing_email:
+                    'Разовые платежи доступны. Для автопродления не пришла почта плательщика. Проверьте ResultURL магазина и повторите доставку уведомления по оплаченному счёту в Robokassa.',
+                  signature:
+                    'Robokassa отклонила подпись сверки. Проверьте рабочий пароль №2 и алгоритм хеширования магазина. Новые платежи приостановлены.',
+                  shop: 'Robokassa не распознала магазин. Проверьте его идентификатор и статус активации.',
+                  unavailable:
+                    'Не удалось сверить операцию с Robokassa. Следующая проверка пройдёт автоматически в течение минуты.',
+                  checking: 'Сверяем настройки с Robokassa. Обновите статус через минуту.',
+                }[data.provider.hostedHealth]
+              : 'Приём платежей приостановлен. Проверьте реквизиты, тариф, фискализацию и служебную почту.'
             : data.provider.mode === 'robokassa'
               ? data.provider.configured
                 ? data.provider.testMode
@@ -157,7 +166,7 @@ export default function BillingAdmin() {
           </div>
           <p>
             {data.provider.subscriptionsMode === 'hosted'
-              ? 'Расписание повторных списаний: Robokassa; внутренний планировщик LangPlot выключен'
+              ? 'Автопродлением управляет Robokassa'
               : 'Автопродление: ' +
                 (data.provider.recurringAvailable ? 'доступно' : 'выключено')}{' '}
             · Служебные письма:{' '}
@@ -348,7 +357,6 @@ export default function BillingAdmin() {
           </section>
         </>
       )}
-      {user.role === 'SUPERADMIN' && <HostedSubscription probe />}
       <HostedAdmin />
       <RobokassaNotifications owner={user.role === 'SUPERADMIN'} />
       {decision && (

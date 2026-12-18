@@ -44,9 +44,8 @@ export function RobokassaNotifications({ owner }: { owner: boolean }) {
     <section className="panel billing-history" aria-labelledby="result2-title">
       <h2 id="result2-title">Уведомления готовых подписок</h2>
       <p>
-        Платёж связывается с подтверждённой почтой через ResultURL. Result2 дополняет запись
-        подписанными данными операции. Непривязанные оплаты требуют сверки; повторное уведомление не
-        добавляет доступ.
+        Доступ открывается автоматически после проверки платежа и получателя. Здесь можно сверить
+        задержанные уведомления. Повторный ответ не продлевает срок дважды.
       </p>
       <div className="billing-admin-filters">
         <label className="billing-field">

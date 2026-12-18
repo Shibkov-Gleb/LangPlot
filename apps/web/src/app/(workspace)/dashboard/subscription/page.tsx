@@ -28,6 +28,7 @@ export default function SubscriptionPage() {
   const query = useSearchParams().toString();
   const { billing, setBilling, error: loadError, reload } = useBilling();
   const { user } = useProfile();
+  const [hostedSelected, setHostedSelected] = useState(false);
   const [auto, setAuto] = useState(false),
     [accepted, setAccepted] = useState(false),
     [recurring, setRecurring] = useState(false),
@@ -179,6 +180,13 @@ export default function SubscriptionPage() {
       ? unusedAmount(current.amount, new Date(current.start), new Date(current.end), new Date())
       : 0;
   const payable = ['EXPIRED', 'TERMINATED'].includes(billing.state) && billing.configured;
+  const hosted = billing.mode === 'robokassa' && billing.subscriptionsMode === 'hosted';
+  const canChoose =
+    hosted && billing.hostedCheckoutAvailable && payable && !billing.hosted?.consentAt;
+  const showSubscription = !!billing.hosted?.consentAt || (canChoose && hostedSelected);
+  const openOrder =
+    billing.mode === 'robokassa' &&
+    billing.orders.find((o) => o.checkoutAvailable && o.status === 'PENDING');
   const pending = billing.orders.find((o) => o.id === order);
   return (
     <div className="billing-page">
@@ -186,13 +194,15 @@ export default function SubscriptionPage() {
         <div>
           <span className="eyebrow">Подписка LangPlot</span>
           <h1>
-            Пусть история
-            <br />
-            продолжается.
+            {billing.state === 'TRIAL'
+              ? 'Пробный доступ'
+              : billing.access
+                ? 'Моя подписка'
+                : 'Продолжить обучение'}
           </h1>
           <p>
-            Один доступ ко всем опубликованным курсам. Учитесь в своём ритме, продолжайте с любого
-            устройства.
+            Все языки, сюжетные уроки и практика в одной подписке. Прогресс сохранится, даже если вы
+            сделаете паузу.
           </p>
         </div>
         <img src="/assets/brand/parrot.svg" width="100" height="94" alt="" />
@@ -224,34 +234,46 @@ export default function SubscriptionPage() {
           {error || loadError}
         </p>
       )}
-      <HostedSubscription />
       <div className="billing-grid">
         <section className="billing-plan">
           <div className="billing-plan-heading">
-            <span className="billing-pill">Весь LangPlot</span>
-            <h2>
-              Больше историй.
-              <br />
-              Больше живого языка.
-            </h2>
+            <span className="billing-pill">Все курсы LangPlot</span>
             <div className="billing-price">
               {rubles(billing.plan.amount)} <span>/ 30 суток</span>
             </div>
-            <p>720 часов доступа. Окончательная цена за период.</p>
+            <p>720 часов доступа. Цена за весь период.</p>
           </div>
-          <ul className="billing-features">
-            {[
-              'Все опубликованные языки и уровни',
-              'Сюжетные уроки, аудирование и переписка',
-              'Материалы и персональная практика',
-              'Прогресс между устройствами',
-            ].map((text) => (
-              <li key={text}>
-                <Check size={17} />
-                {text}
-              </li>
-            ))}
-          </ul>
+          {canChoose && (
+            <fieldset className="billing-choice" disabled={busy}>
+              <legend>Как вам удобнее?</legend>
+              {[false, true].map((value) => (
+                <label
+                  key={String(value)}
+                  className={'billing-renewal ' + (hostedSelected === value ? 'selected' : '')}
+                >
+                  <input
+                    type="radio"
+                    name="payment-kind"
+                    checked={hostedSelected === value}
+                    onChange={() => {
+                      setHostedSelected(value);
+                      setAccepted(false);
+                      setError('');
+                    }}
+                  />
+                  <span>
+                    <strong>{value ? 'С автопродлением' : 'Один период'}</strong>
+                    <small>
+                      {value
+                        ? 'Каждые 30 суток. Отключение в кабинете.'
+                        : 'Один платёж без следующих списаний.'}
+                    </small>
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+          )}
+          {showSubscription && <HostedSubscription />}
           {billing.state === 'TRIAL' && (
             <div className="billing-status-card">
               <Clock3 size={22} />
@@ -298,7 +320,7 @@ export default function SubscriptionPage() {
               </p>
               <p>
                 {billing.hosted?.consentAt && billing.hosted.status !== 'STOPPED'
-                  ? 'Списаниями управляет Robokassa. Управление и отмена — выше в разделе подписки.'
+                  ? 'Списаниями управляет Robokassa.'
                   : billing.autoRenew && billing.nextPaymentAt
                     ? (billing.testMode ? 'Следующая тестовая оплата ' : 'Следующая оплата ') +
                       rubles(billing.plan.amount) +
@@ -311,50 +333,58 @@ export default function SubscriptionPage() {
               </Link>
             </div>
           )}
-          {payable && (!billing.hosted?.consentAt || billing.hosted.status === 'STOPPED') && (
+          {payable && (!showSubscription || billing.hosted?.status === 'STOPPED') && (
             <form onSubmit={checkout} className="billing-checkout">
-              <h3>
-                {billing.subscriptionsMode === 'hosted'
-                  ? 'Оплатить один период без автопродления'
-                  : 'Как вам удобнее?'}
-              </h3>
-              <fieldset>
-                <legend className="sr-only">Режим продления</legend>
-                {[
-                  [
-                    false,
-                    'Один период',
-                    rubles(billing.plan.amount) + ' один раз. Следующего списания нет.',
-                  ],
-                  [
-                    true,
-                    'С автопродлением',
-                    rubles(billing.plan.amount) +
-                      ' каждые 30 суток. Можно отключить в любой момент.',
-                  ],
-                ]
-                  .filter(([value]) => !value || billing.recurringAvailable)
-                  .map(([value, title, text]) => (
-                    <label
-                      key={String(value)}
-                      className={'billing-renewal ' + (auto === value ? 'selected' : '')}
-                    >
-                      <input
-                        type="radio"
-                        name="renewal"
-                        checked={auto === value}
-                        onChange={() => {
-                          setAuto(Boolean(value));
-                          setRecurring(false);
-                        }}
-                      />
-                      <span>
-                        <strong>{title}</strong>
-                        <small>{text}</small>
-                      </span>
-                    </label>
-                  ))}
-              </fieldset>
+              {hosted && !canChoose && <h3>Оплатить один период без автопродления</h3>}
+              {openOrder && (
+                <div className="billing-message" role="status">
+                  У вас уже есть незавершённый заказ. Если деньги списались, дождитесь
+                  подтверждения.{' '}
+                  <a href={'/api/billing/orders/' + openOrder.id + '/pay'}>Продолжить оплату</a>
+                </div>
+              )}
+              {!hosted && (
+                <>
+                  <h3>Как вам удобнее?</h3>
+                  <fieldset>
+                    <legend className="sr-only">Режим продления</legend>
+                    {[
+                      [
+                        false,
+                        'Один период',
+                        rubles(billing.plan.amount) + ' один раз. Следующего списания нет.',
+                      ],
+                      [
+                        true,
+                        'С автопродлением',
+                        rubles(billing.plan.amount) +
+                          ' каждые 30 суток. Можно отключить в любой момент.',
+                      ],
+                    ]
+                      .filter(([value]) => !value || billing.recurringAvailable)
+                      .map(([value, title, text]) => (
+                        <label
+                          key={String(value)}
+                          className={'billing-renewal ' + (auto === value ? 'selected' : '')}
+                        >
+                          <input
+                            type="radio"
+                            name="renewal"
+                            checked={auto === value}
+                            onChange={() => {
+                              setAuto(Boolean(value));
+                              setRecurring(false);
+                            }}
+                          />
+                          <span>
+                            <strong>{title}</strong>
+                            <small>{text}</small>
+                          </span>
+                        </label>
+                      ))}
+                  </fieldset>
+                </>
+              )}
               <label className="billing-field">
                 Email для подтверждения и чека
                 <input
@@ -436,8 +466,12 @@ export default function SubscriptionPage() {
                       (billing.mode === 'stub' && !billing.card)))
                 }
               >
-                {billing.testMode ? 'К тестовой оплате' : 'Перейти к оплате'} ·{' '}
-                {rubles(billing.plan.amount)} <ArrowRight size={16} />
+                {busy
+                  ? 'Готовим заказ…'
+                  : billing.testMode
+                    ? 'К тестовой оплате'
+                    : 'Перейти к оплате'}{' '}
+                · {rubles(billing.plan.amount)} <ArrowRight size={16} />
               </button>
             </form>
           )}
@@ -450,49 +484,60 @@ export default function SubscriptionPage() {
         </section>
         <aside className="billing-manage">
           <section className="panel">
-            <CreditCard size={22} />
-            <h2>Способ оплаты</h2>
-            {billing.card ? (
-              <>
-                <p>
-                  <strong>
-                    {billing.card.brand}
-                    {billing.card.last4 ? ' •••• ' + billing.card.last4 : ' · автопродление'}
-                  </strong>
-                </p>
-                <small>
-                  {billing.card.simulated
-                    ? 'Тестовый способ оплаты.'
-                    : 'Разрешение на продление через Robokassa. Номер карты и CVV в LangPlot не хранятся.'}
-                </small>
-                <button className="billing-text-button" onClick={() => setDialog('revoke')}>
-                  Запретить списания с этого способа оплаты
-                </button>
-              </>
-            ) : (
-              <>
-                <p>
-                  {billing.hosted?.consentAt ? 'Карта хранится в Robokassa' : 'Карта не добавлена'}
-                </p>
-                <small>
-                  {billing.hosted?.consentAt
-                    ? 'Автопродление отключается в разделе подписки выше. Управление картой — по ссылкам в письмах Robokassa. Номер карты и CVV в LangPlot не передаются.'
-                    : billing.mode === 'stub'
-                      ? 'Можно добавить тестовый способ оплаты.'
-                      : 'Выберите способ на странице Robokassa при оплате первого периода. Во время бесплатного срока карта не требуется.'}
-                </small>
-                {billing.mode === 'stub' && (
-                  <button
-                    className="button secondary"
-                    disabled={billing.mode !== 'stub'}
-                    onClick={() => setDialog('card')}
-                  >
-                    Добавить способ оплаты
-                  </button>
-                )}
-              </>
-            )}
+            <h2>Что входит в подписку</h2>
+            <ul className="billing-features">
+              {[
+                'Все опубликованные языки и уровни',
+                'Сюжетные уроки и аудирование',
+                'Переписка с персонажами',
+                'Материалы и персональная практика',
+              ].map((text) => (
+                <li key={text}>
+                  <Check size={17} />
+                  {text}
+                </li>
+              ))}
+            </ul>
+            <Link href="/purchase">Оплата, условия доступа и возврат</Link>
           </section>
+          {(billing.card || billing.mode === 'stub') && (
+            <section className="panel">
+              <CreditCard size={22} />
+              <h2>Способ оплаты</h2>
+              {billing.card ? (
+                <>
+                  <p>
+                    <strong>
+                      {billing.card.brand}
+                      {billing.card.last4 ? ' •••• ' + billing.card.last4 : ' · автопродление'}
+                    </strong>
+                  </p>
+                  <small>
+                    {billing.card.simulated
+                      ? 'Тестовый способ оплаты.'
+                      : 'Разрешение на продление через Robokassa. Номер карты и CVV в LangPlot не хранятся.'}
+                  </small>
+                  <button className="billing-text-button" onClick={() => setDialog('revoke')}>
+                    Запретить списания с этого способа оплаты
+                  </button>
+                </>
+              ) : (
+                <>
+                  <p>Карта не добавлена</p>
+                  <small>Можно добавить тестовый способ оплаты.</small>
+                  {billing.mode === 'stub' && (
+                    <button
+                      className="button secondary"
+                      disabled={billing.mode !== 'stub'}
+                      onClick={() => setDialog('card')}
+                    >
+                      Добавить способ оплаты
+                    </button>
+                  )}
+                </>
+              )}
+            </section>
+          )}
           <section className="panel">
             <h2>Вы управляете подпиской</h2>
             {billing.autoRenew && (
@@ -574,7 +619,9 @@ export default function SubscriptionPage() {
                     <td>
                       {rubles(o.amount)}
                       <small>
-                        {o.simulated ? 'Тестовая операция' : 'Robokassa · счёт ' + o.invoiceId}
+                        {o.simulated
+                          ? 'Тестовая операция'
+                          : 'Robokassa · счёт ' + (o.providerInvoiceId ?? o.invoiceId)}
                       </small>
                     </td>
                     <td>

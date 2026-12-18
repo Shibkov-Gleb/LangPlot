@@ -75,6 +75,7 @@ async function intercept(
   let checkout: any = null;
   if (opts.hosted || opts.hostedActive) {
     billing.subscriptionsMode = 'hosted';
+    billing.hostedCheckoutAvailable = true;
     billing.hosted = null;
     if (opts.hostedActive)
       Object.assign(billing, {
@@ -146,6 +147,7 @@ async function intercept(
       json = billing;
     } else if (path === '/api/billing/hosted/checkout') {
       checkout = route.request().postDataJSON();
+      billing.hosted.consentAt = new Date().toISOString();
       json = {
         checkoutUrl:
           'https://auth.robokassa.ru/RecurringSubscriptionPage/Subscription/Subscribe?SubscriptionId=bd37398d-1179-44f3-a40c-720a45720f17',
@@ -277,18 +279,34 @@ async function intercept(
       };
     await route.fulfill({ json });
   });
-  return { checkout: () => checkout, grant: () => grant };
+  return {
+    checkout: () => checkout,
+    grant: () => grant,
+    confirmHosted: () => {
+      billing.hosted.status = 'ACTIVE';
+      billing.hosted.lastPaidAt = new Date().toISOString();
+      billing.state = 'ACTIVE';
+      billing.access = true;
+      billing.accessUntil = new Date(Date.now() + 30 * 86400000).toISOString();
+    },
+  };
 }
 
 test('готовая подписка: подтверждение почты, два согласия и переход на заданную подписку', async ({
   page,
 }, info) => {
   const mocked = await intercept(page, { hosted: true });
-  await page.route('https://auth.robokassa.ru/**', (route) =>
-    route.fulfill({ contentType: 'text/html', body: '<h1>Robokassa — локальный макет</h1>' }),
-  );
+  await page
+    .context()
+    .route('https://auth.robokassa.ru/**', (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<h1>Robokassa — локальный макет</h1>' }),
+    );
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/dashboard/subscription');
+  await expect(page.getByRole('radio', { name: /Один период/ })).toBeChecked();
+  await expect(page.getByRole('button', { name: /Перейти к оплате/ })).toBeVisible();
+  await page.getByRole('radio', { name: /С автопродлением/ }).check();
+  await expect(page.getByRole('button', { name: /Перейти к оплате/ })).toHaveCount(0);
   const panel = page.getByRole('region', { name: 'Подписка через Robokassa' });
   await panel.getByRole('button', { name: 'Получить код на почту' }).click();
   await panel.getByLabel('Код из письма').fill('123456');
@@ -302,8 +320,20 @@ test('готовая подписка: подтверждение почты, д
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: info.outputPath('hosted-checkout.png'), fullPage: true });
   await pay.focus();
+  const newTab = page.waitForEvent('popup');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/SubscriptionId=bd37398d-1179-44f3-a40c-720a45720f17/);
+  const tab = await newTab;
+  await expect(tab).toHaveURL(/SubscriptionId=bd37398d-1179-44f3-a40c-720a45720f17/);
+  expect(await tab.evaluate(() => window.opener === null)).toBe(true);
+  await tab.close();
+  await expect(panel).toContainText('Ждём подтверждения оплаты');
+  await expect(page.getByRole('radio', { name: /Один период/ })).toHaveCount(0);
+  await page.reload();
+  await expect(panel).toContainText('не платите повторно');
+  mocked.confirmHosted();
+  await panel.getByRole('button', { name: 'Проверить оплату' }).click();
+  await expect(panel).toContainText('Оплата подтверждена');
+  await expect(page.getByRole('link', { name: /Продолжить историю/ })).toBeVisible();
   expect(mocked.checkout()).toMatchObject({ accepted: true, recurringConsent: true });
 });
 test('готовая подписка: пользователь сам отключает автопродление и сохраняет доступ', async ({
@@ -319,7 +349,7 @@ test('готовая подписка: пользователь сам откл�
   await expect(page.getByRole('region', { name: 'Подписка через Robokassa' })).toContainText(
     'Отключение в Robokassa подтверждено',
   );
-  await expect(page.getByText('Карта хранится в Robokassa')).toBeVisible();
+  await expect(page.getByText('Карта хранится в Robokassa')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: info.outputPath('hosted-stop.png'), fullPage: true });
 });

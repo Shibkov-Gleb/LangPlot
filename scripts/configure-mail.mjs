@@ -2,6 +2,15 @@ const apply = process.argv.includes('--apply');
 const apiBase = 'https://goapi.unisender.ru/ru/transactional/api/v1/';
 const events = ['delivered', 'unsubscribed', 'soft_bounced', 'hard_bounced', 'spam'];
 
+function webhookReady(hooks, url) {
+  const current = hooks.objects?.find((item) => item.url === url);
+  return (
+    current?.status === 'active' &&
+    current.event_format === 'json_post' &&
+    events.every((event) => current.events?.email_status?.includes(event))
+  );
+}
+
 async function provider(method, body = {}) {
   const response = await fetch(apiBase + method + '.json', {
     method: 'POST',
@@ -56,11 +65,20 @@ try {
     const body = await probe.json().catch(() => null);
     callback = body?.ok === true;
   }
-  const current = hooks.objects?.find((item) => item.url === url);
-  const hookReady =
-    current?.status === 'active' &&
-    current.event_format === 'json_post' &&
-    events.every((event) => current.events?.email_status?.includes(event));
+  let hookReady = webhookReady(hooks, url);
+  if (apply && verified && dkim && callback && !hookReady) {
+    await provider('webhook/set', {
+      url,
+      status: 'active',
+      event_format: 'json_post',
+      delivery_info: 0,
+      single_event: 0,
+      // Unisender Go accepts 5–100 simultaneous requests (API error 2707).
+      max_parallel: 5,
+      events: { email_status: events },
+    });
+    hookReady = webhookReady(await provider('webhook/list'), url);
+  }
   console.log(
     JSON.stringify(
       {
@@ -79,28 +97,13 @@ try {
     throw Error(
       'Сначала подтвердите DNS и опубликуйте новую версию API. Изменения настроек и отправка писем не выполнены.',
     );
-  if (apply) {
-    const result = await provider('webhook/set', {
-      url,
-      status: 'active',
-      event_format: 'json_post',
-      delivery_info: 0,
-      single_event: 0,
-      max_parallel: 1,
-      events: { email_status: events },
-    });
-    if (result.object?.url !== url || result.object?.status !== 'active')
-      throw Error('Провайдер не подтвердил активацию обработчика событий.');
-    console.log(
-      'Обработчик Unisender Go подключён. Можно включить MARKETING_ENABLED и перезапустить API.',
-    );
-  } else {
-    console.log(
-      hookReady
-        ? 'Подключение проверено.'
-        : 'Проверки пройдены. Для подключения обработчика добавьте --apply.',
-    );
-  }
+  if (apply && !hookReady)
+    throw Error('Провайдер не подтвердил активацию всех событий для обработчика.');
+  console.log(
+    hookReady
+      ? 'Подключение проверено.'
+      : 'Проверки пройдены. Для подключения обработчика добавьте --apply.',
+  );
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

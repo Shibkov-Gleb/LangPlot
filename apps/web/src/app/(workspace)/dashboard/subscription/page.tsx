@@ -200,8 +200,9 @@ export default function SubscriptionPage() {
                 : 'Продолжить обучение'}
           </h1>
           <p>
-            Все языки, сюжетные уроки и практика в одной подписке. Прогресс сохранится, даже если вы
-            сделаете паузу.
+            {trial
+              ? '7 дней без карты и списаний.'
+              : 'Все языки, сюжетные уроки и практика в одной подписке. Прогресс сохранится, даже если вы сделаете паузу.'}
           </p>
         </div>
         <img src="/assets/brand/parrot.svg" width="100" height="94" alt="" />
@@ -224,9 +225,11 @@ export default function SubscriptionPage() {
               {rubles(billing.plan.amount)} <span>/ 30 суток</span>
             </div>
             <p>
-              {billing.testMode && payable
-                ? 'Тестовая оплата без списания денег.'
-                : '720 часов доступа. Цена за весь период.'}
+              {trial
+                ? 'Цена после пробного периода.'
+                : billing.testMode && payable
+                  ? 'Тестовая оплата без списания денег.'
+                  : '720 часов доступа. Цена за весь период.'}
             </p>
           </div>
           {trial && billing.trialEndsAt && (
@@ -238,8 +241,7 @@ export default function SubscriptionPage() {
                 Пробный доступ до <strong>{billingDate(billing.trialEndsAt)}</strong>.
               </p>
               <p>
-                После этой даты здесь можно будет оплатить 30 суток или оформить подписку с
-                автопродлением. Без вашего подтверждения деньги не спишутся. Прогресс сохранится.
+                Затем можно будет оплатить 30 суток или выбрать автопродление.
               </p>
               <Link className="button primary" href="/dashboard">
                 Продолжить учиться <ArrowRight size={16} />

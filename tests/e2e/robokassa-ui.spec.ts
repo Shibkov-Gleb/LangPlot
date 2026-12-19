@@ -437,7 +437,15 @@ test('в пробный период нет привязки карты, дос�
   await dialog.getByRole('button', { name: /Начать учиться/ }).click();
   await expect(dialog).toBeHidden();
   await expect(page.locator('.trial-schedule')).toContainText('Пробный доступ до');
-  await expect(page.getByRole('link', { name: 'Продолжить учиться' })).toBeVisible();
+  const resume = page.getByRole('link', { name: 'Продолжить учиться' });
+  await expect(resume).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  expect(
+    await resume.evaluate((link) => {
+      const { left, width, bottom } = link.getBoundingClientRect();
+      return link.contains(document.elementFromPoint(left + width / 2, bottom - 4));
+    }),
+  ).toBe(true);
   await expect(
     page.getByRole('button', { name: /Перейти к оплате|Получить код|Оформить подписку/ }),
   ).toHaveCount(0);

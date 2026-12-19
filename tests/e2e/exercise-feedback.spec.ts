@@ -2,7 +2,9 @@ import { registrationConsents } from '../registration-consents';
 import { test, expect } from '@playwright/test';
 import { PrismaClient } from '../../apps/api/node_modules/@prisma/client';
 import { randomUUID } from 'node:crypto';
-import source from '../../content/lessons/last-row.json';
+import { load } from './english-a2';
+import { lessonScene } from '../../packages/shared/src/lesson-engine';
+const source = load('en-a2-v3-001');
 
 test('ошибка показывает оба ответа, переживает обновление и не даёт вторую попытку', async ({
   page,
@@ -25,22 +27,35 @@ test('ошибка показывает оба ответа, переживае�
     const response = await context.request.post('/api/lessons/last-row/plays', { data: {} });
     expect(response.ok()).toBe(true);
     const initial = (await response.json()).play;
-    for (const id of ['grammar', 'word-1', 'review-g04']) {
-      const scene = source.scenes.find((s) => s.id === id)!;
+    for (const id of [
+      'practice-1-grammar-g04-q24d963ac-recall',
+      'practice-1-main-last-recall',
+      'review.v15.01',
+    ]) {
+      const scene = lessonScene(source, id)!;
       const wrong = scene.choices.find((c) => c.id !== scene.exercise!.correct)!;
       await db.playthrough.update({
         where: { id: initial.id },
         data: {
           revision: { increment: 1 },
-          state: { ...initial.state, sceneId: id, visited: ['arrival', id], reviewQueue: [] },
+          state: {
+            ...initial.state,
+            sceneId: id,
+            visited: [source.entrySceneId, id],
+            reviewQueue: [],
+          },
         },
       });
       const attemptsBefore = await db.learningAttempt.count({ where: { userId } });
       await page.goto('/play/last-row');
       const answers = page.locator('.lr-options > button');
-      await answers.nth(scene.choices.findIndex((c) => c.id === wrong.id)).click();
-      await expect(page.locator('.lr-feedback')).toContainText('Неверный ответ');
-      await expect(page.locator('.lr-feedback')).not.toContainText(/try again|попробуйте ещ[её] раз/i);
+      await answers.getByText(wrong.label, { exact: true }).click();
+      await expect(page.locator('.lr-feedback')).toContainText(
+        scene.exercise!.review ? 'Неверный ответ' : 'Разберём ответ',
+      );
+      await expect(page.locator('.lr-feedback')).not.toContainText(
+        /try again|попробуйте ещ[её] раз/i,
+      );
       const incorrect = answers.filter({ hasText: 'Неверно' });
       const correct = answers.filter({ hasText: 'Верный ответ' });
       await expect(incorrect).toContainText(wrong.label);
@@ -68,7 +83,7 @@ test('ошибка показывает оба ответа, переживае�
       expect(await db.learningAttempt.count({ where: { userId } })).toBe(attemptsBefore + 1);
       const continued = (await (await context.request.get('/api/plays/' + initial.id)).json()).play;
       expect(continued.state.exerciseResult).toBeUndefined();
-      if (id === 'word-1') {
+      if (id === 'practice-1-main-last-recall') {
         await expect(answers).toHaveCount(3);
         for (const answer of await answers.all()) await expect(answer).toBeEnabled();
       }

@@ -28,6 +28,9 @@ registerChatRoutes();
 registerStudioRoutes();
 finishRoutes();
 const server = app.listen(config.PORT, config.HOST);
+// The web proxy pools connections between page loads. Keep idle API sockets
+// alive across the gaps between bursts of session, billing and lesson requests.
+server.keepAliveTimeout = 65_000;
 server.on('listening', () => console.log(`LangPlot API: http://${config.HOST}:${config.PORT}`));
 server.on('error', (error) => {
   console.error('Не удалось запустить LangPlot API:', error.message);

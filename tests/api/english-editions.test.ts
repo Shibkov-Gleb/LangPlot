@@ -29,6 +29,10 @@ it('keeps the new last-row alias available to a guest and limits the guest to th
  }finally{cookie=accountCookie;}
 });
 
-it('marks missing modern English audio without falling back to the legacy recording',async()=>{
- const content=read('content/lessons/en-b1-v3-089.json');const missing=content.scenes.find((s:any)=>s.layout==='line'&&!s.voiceId);const row=await seed('en-b1-v3-089',{},missing.id);const r=await request('/plays/'+row.id);expect(r.status,JSON.stringify(r.data)).toBe(200);expect(r.data.play.view.speech).toBeUndefined();expect(r.data.play.view.speechPending).toBe(true);
+it('uses English edition audio and rejects a recording for a changed line', async () => {
+  const { checkEditionAudio } = await import('./edition-audio');
+  const row = await seed('en-b1-v3-089', {}, 'u286-r-response-0');
+  const r = await request('/plays/' + row.id);
+  expect(r.status).toBe(200);
+  await checkEditionAudio(db, row.id, r.data.play.view.speech);
 });

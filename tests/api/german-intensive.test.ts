@@ -147,10 +147,12 @@ it('pins known true and false facts from archived A1 and carries the snapshot th
 });
 
 it('binds only exact existing recordings and marks changed lines as awaiting audio', async () => {
-  const p = pkg('de-b1-v4-001'), fresh = p.scenes.find(s => s.layout === 'line' && !s.voiceId)!, exact = p.scenes.find(s => s.layout === 'line' && s.voiceId)!;
-  expect(fresh).toBeTruthy(); expect(exact).toBeTruthy();
-  for (const scene of [fresh, exact]) {
-    const row = await seed('de-b1-v4-001', {}, { sceneId: scene.id }); const r = await request('/plays/' + row.id); expect(r.status).toBe(200);
-    expect(r.data.play.view.speechPending).toBe(!scene.voiceId); expect(!!r.data.play.view.speech).toBe(!!scene.voiceId);
+  const { checkEditionAudio } = await import('./edition-audio');
+  const lines = pkg('de-b1-v4-001').scenes.filter(s => s.layout === 'line');
+  for (const scene of [lines.find(s => !s.voiceId)!, lines.find(s => s.voiceId)!]) {
+    const row = await seed('de-b1-v4-001', {}, { sceneId: scene.id });
+    const r = await request('/plays/' + row.id);
+    expect(r.status).toBe(200);
+    await checkEditionAudio(db, row.id, r.data.play.view.speech);
   }
 });

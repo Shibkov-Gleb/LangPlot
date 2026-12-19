@@ -45,7 +45,13 @@ export function ReportHeader({ active }: { active: string }) {
     </>
   );
 }
-export function ReportFilters({ sources = [] }: { sources?: string[] }) {
+export function ReportFilters({
+  sources = [],
+  children,
+}: {
+  sources?: string[];
+  children?: React.ReactNode;
+}) {
   const params = useSearchParams(),
     router = useRouter(),
     path = usePathname();
@@ -103,6 +109,7 @@ export function ReportFilters({ sources = [] }: { sources?: string[] }) {
           <option value="first-scene">Пробная сцена</option>
         </select>
       </label>
+      {children}
       <button className="button secondary">Применить</button>
     </form>
   );

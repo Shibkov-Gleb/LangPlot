@@ -15,7 +15,8 @@ let server: Server;
 let db: PrismaClient;
 const schema = 'langplot_story_' + randomUUID().replaceAll('-', '');
 async function request(route: string, method = 'GET', data?: unknown, cookie = '') {
-  if (['/session/register','/session/owner'].includes(route) && data && typeof data==='object') data={...registrationConsents,...data};
+  if (['/session/register', '/session/owner'].includes(route) && data && typeof data === 'object')
+    data = { ...registrationConsents, ...data };
   const response = await fetch(base + route, {
     method,
     headers: {
@@ -81,14 +82,14 @@ describe('Story and prologue API', () => {
     ).toEqual(['en', 'de', 'es']);
     expect((await call('/my-courses', 'POST', { language: 'es', level: 'A1' })).status).toBe(200);
     for (const [level, count] of [
-      ['a1', 152],
-      ['a2', 160],
-      ['b1', 180],
+      ['a1', 68],
+      ['a2', 75],
+      ['b1', 97],
     ] as const) {
       const course = CourseResponse.parse((await call('/courses/es/' + level)).data);
       expect(course.lessons).toHaveLength(count);
       expect(course.lessons[0]).toMatchObject({ locked: false, theoryOpen: true });
-      const slug = 'es-' + level + '-001';
+      const slug = course.lessons[0]!.slug!;
       const theory = TheoryResponse.parse((await call('/lessons/' + slug + '/theory')).data);
       expect(theory.language).toBe('es');
       expect(theory.grammarGuides[0]!.sections.length).toBeGreaterThan(3);
@@ -105,7 +106,9 @@ describe('Story and prologue API', () => {
         new RegExp('^/assets/voices/es-' + level + '(?:-gemini)?/'),
       );
       expect((await call('/plays/' + play.id + '/story')).status).toBe(200);
-      expect((await call('/lessons/es-' + level + '-002/plays', 'POST', {})).status).toBe(403);
+      expect(
+        (await call('/lessons/' + course.lessons[1]!.slug + '/plays', 'POST', {})).status,
+      ).toBe(403);
     }
   });
   it('saves the illustrated prologue separately and projects only owned observed story', async () => {
@@ -158,7 +161,7 @@ describe('Story and prologue API', () => {
     expect(await db.playEvent.count({ where: { playthroughId: play.id } })).toBe(0);
     expect((await call(route)).data.play).toMatchObject({
       revision: 0,
-      state: { sceneId: 'arrival' },
+      state: { sceneId: 'u1-arrival' },
     });
     expect((await call('/my-courses')).data.courses[0].completedLessons).toBe(0);
     expect(
@@ -168,7 +171,7 @@ describe('Story and prologue API', () => {
     expect((await call(route + '/prologue')).data.required).toBe(false);
     for (let n = 0; n < 5; n++) {
       const action = await call(route + '/actions', 'POST', {
-        choiceId: 'next',
+        choiceId: play.view.choices[0].id,
         revision: play.revision,
         requestId: randomUUID(),
       });
@@ -228,26 +231,30 @@ describe('Story and prologue API', () => {
     const call = (route: string, method = 'GET', data?: unknown) =>
       request(route, method, data, session);
     for (const [level, size] of [
-      ['a1', 216],
-      ['b1', 288],
+      ['a1', 70],
+      ['b1', 89],
     ] as const) {
       const catalog = CourseResponse.parse((await call('/courses/en/' + level)).data);
       expect(catalog.lessons).toHaveLength(size);
       expect(catalog.lessons[0]).toMatchObject({ locked: false, theoryOpen: true });
       expect(catalog.lessons[1]).toMatchObject({ locked: true });
-      const theory = TheoryResponse.parse((await call('/lessons/' + level + '-001/theory')).data);
+      const theory = TheoryResponse.parse(
+        (await call('/lessons/' + catalog.lessons[0]!.slug + '/theory')).data,
+      );
       expect(theory.grammarGuides[0]?.sections.some((section) => section.table)).toBe(true);
-      expect((await call('/lessons/' + level + '-002/plays', 'POST', {})).status).toBe(403);
+      expect(
+        (await call('/lessons/' + catalog.lessons[1]!.slug + '/plays', 'POST', {})).status,
+      ).toBe(403);
       expect((await call('/courses/en/' + level + '/story')).status).toBe(200);
     }
-    const a1 = await call('/lessons/a1-001/plays', 'POST', {});
+    const a1 = await call('/lessons/en-a1-v3-001/plays', 'POST', {});
     const line = await call('/plays/' + a1.data.play.id + '/actions', 'POST', {
       requestId: randomUUID(),
       revision: a1.data.play.revision,
-      choiceId: 'next-arrival',
+      choiceId: a1.data.play.view.choices[0].id,
     });
-    expect(line.data.play.view.speech).toMatch(/^\/assets\/voices\/en-a1\//);
-    expect(line.data.play.view.translation).toBe('Здравствуйте.');
+    expect(line.data.play.view.speech).toMatch(/^\/assets\/voices\/en-a1-gemini\//);
+    expect(line.data.play.view.translation).toMatch(/Джейн/);
 
     const finale = PlayablePackage.parse(
       JSON.parse(readFileSync('content/lessons/episode-90.json', 'utf8')),
@@ -284,7 +291,7 @@ describe('Story and prologue API', () => {
         },
       },
     });
-    const b1 = await call('/lessons/b1-001/plays', 'POST', {});
+    const b1 = await call('/lessons/en-b1-v3-001/plays', 'POST', {});
     expect(b1.status).toBe(200);
     expect(b1.data.play.state.flags).toMatchObject({
       'a2.owen-alive': false,
@@ -311,14 +318,14 @@ describe('Story and prologue API', () => {
     const call = (route: string, method = 'GET', data?: unknown) =>
       request(route, method, data, cookie);
     for (const [level, count] of [
-      ['a1', 95],
-      ['a2', 121],
-      ['b1', 135],
+      ['a1', 65],
+      ['a2', 75],
+      ['b1', 85],
     ] as const) {
       const course = CourseResponse.parse((await call('/courses/de/' + level)).data);
       expect(course.lessons).toHaveLength(count);
       expect(course.lessons[0]).toMatchObject({ locked: false, theoryOpen: true });
-      const slug = 'de-' + level + '-v3-001';
+      const slug = course.lessons[0]!.slug!;
       const theory = TheoryResponse.parse((await call('/lessons/' + slug + '/theory')).data);
       expect(theory.language).toBe('de');
       expect(theory.grammarGuides[0]!.sections.length).toBeGreaterThan(3);
@@ -348,7 +355,7 @@ describe('Story and prologue API', () => {
         new RegExp('^/assets/voices/de-' + level + '(?:-gemini)?/'),
       );
       expect((await call('/plays/' + play.id + '/story')).status).toBe(200);
-      const nextSlug = 'de-' + level + '-v3-002';
+      const nextSlug = course.lessons[1]!.slug!;
       expect((await call('/lessons/' + nextSlug + '/plays', 'POST', {})).status).toBe(403);
     }
   });

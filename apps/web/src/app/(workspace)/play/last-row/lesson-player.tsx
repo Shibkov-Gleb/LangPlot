@@ -921,7 +921,7 @@ function Player({
       )}
       {panel === 'theory' && guest && (
         <Dialog title="Теория урока" className="lr-theory-dialog" onClose={() => setPanel(null)}>
-          <TheoryPage slug={slug} onBack={() => setPanel(null)} />
+          <TheoryPage slug={slug} playId={play?.id} onBack={() => setPanel(null)} />
         </Dialog>
       )}
       {play && layout === 'end' && chatHistoryFor === play.id && (

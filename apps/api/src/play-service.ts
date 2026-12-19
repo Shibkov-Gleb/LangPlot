@@ -22,9 +22,11 @@ export async function ownedPlay(id: string, userId: string, role: Role) {
   await assertPackageAccess(play.contentVersion.packageId, userId, role);
   return play;
 }
-export function playDto(play: Awaited<ReturnType<typeof ownedPlay>>) {
-  const c = ContentPackage.parse(play.contentVersion.data),
-    state = GameState.parse(play.state);
+export function playDto(
+  play: Awaited<ReturnType<typeof ownedPlay>>,
+  c = ContentPackage.parse(play.contentVersion.data),
+) {
+  const state = GameState.parse(play.state);
   const lesson = [...allLessons.values()].find(
     (lesson) => lesson.content.manifest.id === c.manifest.id,
   );

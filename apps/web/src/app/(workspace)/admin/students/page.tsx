@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   CalendarClock,
@@ -169,10 +169,10 @@ export default function StudentsPage() {
           >
             <option value="">Все ученики и сотрудники</option>
             <option value="not-started">Зарегистрировался, но не начал</option>
-            <option value="stalled">Не завершил за 48 часов</option>
-            <option value="completed">Завершил первый урок</option>
+            <option value="stalled">Английский A2 · не завершил первый урок за 48 часов</option>
+            <option value="completed">Английский A2 · завершил первый урок</option>
             <option value="registered">Регистрации из воронки</option>
-            <option value="completed7">Завершил за 7 дней</option>
+            <option value="completed7">Английский A2 · завершил первый урок за 7 дней</option>
           </select>
           <label className="crm-search">
             <Search size={17} />
@@ -240,13 +240,17 @@ export default function StudentsPage() {
             <button
               className="button secondary"
               onClick={() => {
-                window.history.replaceState(null, '', '/admin/students');
-                setSegment('');
-                setQ('');
-                setRole('');
-                setStage('');
-                setDue(false);
-                setPage(1);
+                // Keep Next's search params and the controlled inputs in one render.
+                startTransition(() => {
+                  window.history.replaceState(null, '', '/admin/students');
+                  setSegment('');
+                  setMarketing('');
+                  setQ('');
+                  setRole('');
+                  setStage('');
+                  setDue(false);
+                  setPage(1);
+                });
               }}
             >
               Сбросить фильтры

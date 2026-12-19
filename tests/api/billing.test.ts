@@ -335,7 +335,11 @@ it('preserves earlier free accounts and protects admin exports and refund proces
       createdAt: new Date('2020-01-01'),
     },
   });
-  expect((await service.subscriptionSnapshot(old)).state).toBe('LEGACY');
+  const snapshots = await Promise.all(
+    Array.from({ length: 5 }, () => service.subscriptionSnapshot(old)),
+  );
+  expect(snapshots.every((snapshot) => snapshot.state === 'LEGACY')).toBe(true);
+  expect(await db.billingAccount.count({ where: { userId: old.id } })).toBe(1);
   const u = await paid();
   const refund = await call(
     '/billing/refunds',

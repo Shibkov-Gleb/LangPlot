@@ -2,15 +2,24 @@ import { createHash, randomBytes } from 'node:crypto';
 import type { Request, Response } from 'express';
 import type { Prisma, User } from '@prisma/client';
 import { z } from 'zod';
+import { allowsVisits, analyticsChoice, analyticsCookie, analyticsLifetime } from '@langplot/shared';
 import { db } from './db.js';
 import { config, isQaRequest } from './config.js';
 export const variant = config.UI_VARIANT;
 export const visitCookie = 'langplot_visit_' + variant;
-export function visitKey(req: Request) {
+function visitAllowed(req: Request) {
+  return allowsVisits(analyticsChoice(req.cookies?.[analyticsCookie]));
+}
+function visitKey(req: Request) {
   const value = req.cookies?.[visitCookie];
   return typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)
     ? createHash('sha256').update(value).digest('hex')
     : undefined;
+}
+export async function forgetVisit(req: Request, res: Response) {
+  const id = visitKey(req);
+  if (id) await db.productVisit.deleteMany({ where: { id } });
+  res.clearCookie(visitCookie, { path: '/api' });
 }
 const sourceSchema = z
   .object({
@@ -21,6 +30,7 @@ const sourceSchema = z
   })
   .strict();
 export async function ensureVisit(req: Request, res: Response) {
+  if (!visitAllowed(req)) return;
   const { source } = sourceSchema.parse(req.body);
   const prior = visitKey(req);
   if (prior && (await db.productVisit.findUnique({ where: { id: prior }, select: { id: true } })))
@@ -40,7 +50,7 @@ export async function ensureVisit(req: Request, res: Response) {
     sameSite: 'lax',
     secure: config.WEB_ORIGIN.startsWith('https:'),
     path: '/api',
-    maxAge: 365 * 86400000,
+    maxAge: analyticsLifetime * 1000,
   });
   return id;
 }
@@ -50,6 +60,7 @@ export async function attributeAccount(
   user: User,
   newAccount: boolean,
 ) {
+  if (!visitAllowed(req)) return;
   const id = visitKey(req);
   if (!id) return;
   const eligible =

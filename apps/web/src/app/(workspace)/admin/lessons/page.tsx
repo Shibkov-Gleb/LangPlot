@@ -9,7 +9,27 @@ export default function Lessons() {
   return (
     <div className="crm">
       <ReportHeader active="lessons" />
-      <ReportFilters />
+      <ReportFilters>
+        {data && (
+          <label className="field report-course">
+            Курс и редакция
+            <select name="course" defaultValue={data.course.id}>
+              {['Текущие курсы', 'Архив'].map((group, i) => (
+                <optgroup key={group} label={group}>
+                  {data.courses
+                    .filter((item) => item.archived === (i === 1))
+                    .map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.label}
+                        {item.archived ? ' · ' + item.edition : ''}
+                      </option>
+                    ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+        )}
+      </ReportFilters>
       {error && (
         <p role="alert">
           {error} <button onClick={reload}>Повторить</button>
@@ -19,7 +39,10 @@ export default function Lessons() {
         <>
           <section className="crm-directory">
             <header>
-              <h2>Английский A2 · движение по курсу</h2>
+              <h2>
+                {data.course.label}
+                {data.course.archived && ' · Архив'}
+              </h2>
             </header>
             <p className="report-note">
               Уникальные ученики с действием в соответствующей попытке. Начало, завершение и переход
@@ -54,7 +77,7 @@ export default function Lessons() {
           </section>
           <section className="crm-directory">
             <header>
-              <h2>Последний ряд · действия по сценам</h2>
+              <h2>{data.lessons[0]?.title} · действия по сценам</h2>
             </header>
             <ExportButton type="scenes" query={query} label="CSV по сценам" />
             <div className="crm-table-scroll">

@@ -227,7 +227,7 @@ export function registerCoreRoutes() {
           }
         }
         const updated = await tx.playthrough.updateMany({
-          where: { id, userId: req.user!.id, revision: input.revision },
+          where: { id, userId: req.user!.id, revision: input.revision, contentVersionId: current.contentVersionId },
           data: { state: json(nextState), revision: { increment: 1 } },
         });
         if (updated.count !== 1)
@@ -236,11 +236,10 @@ export function registerCoreRoutes() {
             'REVISION_CONFLICT',
             'Сохранение уже изменилось. Загрузите актуальную сцену.',
           );
-        const saved = await tx.playthrough.findUniqueOrThrow({
-          where: { id },
-          include: { contentVersion: true },
-        });
-        const result = PlayResponse.parse({ play: playDto(saved) });
+        // The guarded update changes only state and revision in the response.
+        // Reuse the pinned package instead of fetching and parsing it twice per click.
+        const saved = { ...current, state: nextState, revision: current.revision + 1 };
+        const result = PlayResponse.parse({ play: playDto(saved, parsedContent) });
         await tx.playEvent.create({
           data: {
             playthroughId: id,

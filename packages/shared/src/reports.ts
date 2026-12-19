@@ -18,6 +18,12 @@ export const ReportFilter = DateFilters.strict().refine(
   'Проверьте период',
 );
 export type ReportFilter = z.infer<typeof ReportFilter>;
+export const LessonReportFilter = DateFilters.extend({
+  course: z.string().min(1).max(128).optional(),
+})
+  .strict()
+  .refine((q) => !q.from || !q.to || q.from <= q.to, 'Проверьте период');
+export type LessonReportFilter = z.infer<typeof LessonReportFilter>;
 export const Metric = z.object({
   key: z.string(),
   label: z.string(),
@@ -36,7 +42,15 @@ export const Overview = z.object({
   previous: z.array(Metric),
   sources: z.array(z.string()),
 });
+const ReportCourse = z.object({
+  id: z.string(),
+  label: z.string(),
+  edition: z.string(),
+  archived: z.boolean(),
+});
 export const LessonsReport = z.object({
+  course: ReportCourse,
+  courses: z.array(ReportCourse),
   lessons: z.array(
     z.object({
       number: z.number(),

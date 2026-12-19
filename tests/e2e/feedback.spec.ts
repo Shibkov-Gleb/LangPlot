@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { PrismaClient } from '../../apps/api/node_modules/@prisma/client';
+import { load, act } from './english-a2';
 import { randomUUID } from 'node:crypto';
 
 test.use({ hasTouch: true });
@@ -18,14 +19,14 @@ test('ранний доступ: пробелы, мобильный бренд, 
   });
   const button = (name: string) => page.getByRole('button', { name, exact: true });
   const next = () => button('Дальше').click();
-  const option = (name: string) =>
-    page.locator('.lr-options button').filter({ hasText: name }).click();
   try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await expect(page.getByRole('link', { name: 'Войти', exact: true })).toBeVisible();
     await expect(page.locator('.section-heading > p').first()).toHaveText(/списком\.\s+Они/);
-    await expect(page.locator('#worlds .section-heading > p')).toHaveText(/смыслов\.\s+Каждый/);
+    await expect(page.locator('#worlds .section-heading > p')).toHaveText(
+      /испанский\.\s+На каждом/,
+    );
     await expect(page.locator('.card-topline')).not.toContainText(['01', '02', '03', '04']);
     await page.getByRole('link', { name: 'Выбрать язык', exact: true }).click();
     await button('Создать аккаунт').click();
@@ -36,11 +37,16 @@ test('ранний доступ: пробелы, мобильный бренд, 
     await page.locator('input[name="termsAccepted"]').check();
     await page.locator('input[name="personalDataConsent"]').check();
     await button('Зарегистрироваться').click();
-    await page.getByRole('dialog', { name: 'Семь дней — ваша история' })
-      .getByRole('button', { name: /Начать учиться/ }).click();
+    await page
+      .getByRole('dialog', { name: 'Семь дней — ваша история' })
+      .getByRole('button', { name: /Начать учиться/ })
+      .click();
     await expect(page).toHaveURL(/\/courses$/);
     await page.getByRole('button', { name: 'Подробнее: Английский A2', exact: true }).click();
-    await page.getByRole('dialog').getByRole('button', { name: 'Открыть курс', exact: true }).click();
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: 'Открыть курс', exact: true })
+      .click();
     await expect(page).toHaveURL(/\/courses\/en\/a2$/);
     await page.getByRole('link', { name: 'Мои курсы', exact: true }).last().click();
     await expect(page.getByRole('heading', { name: 'Мои курсы', exact: true })).toBeVisible();
@@ -69,12 +75,12 @@ test('ранний доступ: пробелы, мобильный бренд, 
     for (let i = 0; i < 8; i++) await next();
     await expect(page.locator('.lr-options')).toBeVisible();
     await expect(button('Перевести реплику')).toHaveCount(0);
-    await option('am taking');
-    await next();
-    await option("I'll keep my ticket.");
-    for (let i = 0; i < 5; i++) await next();
     const previous = await page.locator('.lr-speech').textContent();
-    await option('passenger');
+    const scene = load('en-a2-v3-001').scenes.find((s) => s.id === 'practice-1-main-last-recall')!;
+    const answer = scene.choices.find((c) => c.id === scene.exercise!.correct)!;
+    await act(page, page.locator('.lr-options').getByText(answer.label, { exact: true }));
+    await expect(page.locator('.lr-feedback')).toContainText('Верно');
+    await act(page, button('Продолжить'));
     await expect(page.locator('.lr-speech')).not.toHaveText(previous!);
     await expect(page.locator('.lr-options button:focus')).toHaveCount(0);
     const colors = await page

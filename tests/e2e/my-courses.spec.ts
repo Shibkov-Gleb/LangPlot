@@ -68,14 +68,20 @@ test('мои курсы: выбор сохраняется, повторы не 
       true,
     );
     const catalog = await (await page.request.get('/api/catalog')).json();
-    const current = catalog.worlds.find((w: any) => w.language === 'en').levels.find((l: any) => l.level === 'A2');
-    const lesson = JSON.parse(readFileSync('content/lessons/' + current.lesson.slug + '.json', 'utf8'));
+    const current = catalog.worlds
+      .find((w: any) => w.language === 'en')
+      .levels.find((l: any) => l.level === 'A2');
+    const lesson = JSON.parse(
+      readFileSync('content/lessons/' + current.lesson.slug + '.json', 'utf8'),
+    );
     await page.getByRole('button', { name: 'Подробнее: Английский A2', exact: true }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.getByRole('button', { name: 'Открыть курс', exact: true }).click();
     await expect(page).toHaveURL(/\/courses\/en\/a2$/);
     await page.goto('/dashboard');
-    await expect(page.locator('.my-course-progress')).toContainText('0 из ' + current.course.lessonCount);
+    await expect(page.locator('.my-course-progress')).toContainText(
+      '0 из ' + current.course.lessonCount,
+    );
     await page.getByRole('link', { name: 'Все курсы', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Все курсы', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'DE Немецкий' }).click();
@@ -87,8 +93,15 @@ test('мои курсы: выбор сохраняется, повторы не 
     await page.reload();
     await expect(page.locator('.my-course-card')).toHaveCount(1);
     await expect(page.locator('.my-course-language')).toContainText('Английский');
+    const entry = lesson.scenes.find((scene: { id: string }) => scene.id === lesson.entrySceneId);
+    const firstLine = lesson.scenes.find(
+      (scene: { id: string }) => scene.id === entry.choices[0].target,
+    );
+    expect(firstLine.layout).toBe('line');
     const first = (
-      await (await page.request.post('/api/lessons/' + current.lesson.slug + '/plays', { data: {} })).json()
+      await (
+        await page.request.post('/api/lessons/' + current.lesson.slug + '/plays', { data: {} })
+      ).json()
     ).play;
     await db.playthrough.update({
       where: { id: first.id },
@@ -100,11 +113,17 @@ test('мои курсы: выбор сохраняется, повторы не 
     await db.playthrough.update({
       where: { id: repeat.id },
       data: {
-        state: { ...repeat.state, sceneId: firstLine.id, visited: [lesson.entrySceneId, firstLine.id] },
+        state: {
+          ...repeat.state,
+          sceneId: firstLine.id,
+          visited: [lesson.entrySceneId, firstLine.id],
+        },
       },
     });
     await page.reload();
-    await expect(page.locator('.my-course-progress')).toContainText('1 из ' + current.course.lessonCount);
+    await expect(page.locator('.my-course-progress')).toContainText(
+      '1 из ' + current.course.lessonCount,
+    );
     await expect(page.getByRole('progressbar')).toHaveAttribute('value', '1');
     await page.screenshot({ path: info.outputPath('my-course-progress.png'), fullPage: true });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(

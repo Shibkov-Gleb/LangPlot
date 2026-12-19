@@ -167,8 +167,7 @@ export function registerLessonRoutes() {
       typeof req.query.playId === 'string'
         ? await ownedPlay(req.query.playId, req.user!.id, req.user!.role)
         : undefined;
-    const slug=String(req.params.slug);
-    const lesson=slug==='last-row'&&selected?.contentVersion.packageId===currentLastRow().content.manifest.id?currentLastRow():getLesson(slug);
+    const lesson = resolveLesson(String(req.params.slug), selected?.contentVersion.packageId);
     if (selected && selected.contentVersion.packageId !== lesson.content.manifest.id)
       throw new ApiError(404, 'PLAY_NOT_FOUND', 'Прохождение не относится к этому уроку.');
     const histories = await readCourseHistory([lesson], req.user!.id);
@@ -209,7 +208,7 @@ export function registerLessonRoutes() {
     );
   });
   app.post('/api/lessons/:slug/plays', requireLessonPlayer, async (req, res) => {
-    const lesson = req.params.slug==='last-row'?currentLastRow():getLesson(String(req.params.slug));
+    const lesson = resolveLesson(String(req.params.slug));
     await assertLessonAccess(lesson, req.user!.id, req.user!.role);
     if (lesson.archived)
       throw new ApiError(
@@ -232,7 +231,7 @@ export function registerLessonRoutes() {
   });
   app.get('/api/lessons/:slug/runs', requireLessonPlayer, async (req, res) => {
     const explicit=typeof req.query.playId==='string'?await ownedPlay(req.query.playId,req.user!.id,req.user!.role):undefined;
-    const lesson = req.params.slug==='last-row'&&explicit?.contentVersion.packageId!=='langplot.en.a2.last-row'?currentLastRow():getLesson(String(req.params.slug));
+    const lesson = resolveLesson(String(req.params.slug), explicit?.contentVersion.packageId);
     if(explicit&&explicit.contentVersion.packageId!==lesson.content.manifest.id)throw new ApiError(404,'PLAY_NOT_FOUND','Прохождение не относится к этому уроку.');
     await assertLessonAccess(lesson, req.user!.id, req.user!.role);
     const plays = await db.playthrough.findMany({
@@ -314,6 +313,13 @@ export function registerLessonRoutes() {
     );
     res.json(PlayResponse.parse({ play: playDto(play) }));
   });
+}
+
+// The public trial URL follows the live edition. Only an owned legacy run selects the archive.
+function resolveLesson(slug: string, savedPackage?: string) {
+  if (slug !== 'last-row') return getLesson(slug);
+  if (savedPackage && savedPackage === getLesson(slug).content.manifest.id) return getLesson(slug);
+  return currentLastRow();
 }
 
 export async function recordLessonAttempt(

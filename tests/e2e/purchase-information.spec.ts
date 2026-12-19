@@ -33,7 +33,9 @@ test('условия, цена, контакты и возврат доступ�
   await expect(page).toHaveURL(/\/purchase$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('До вашего решения');
   await expect(page.locator('#price')).toContainText('499 ₽ за 30 суток');
-  await expect(page.locator('#order')).toContainText('Приём реальных платежей пока не запущен');
+  await expect(page.locator('#order')).toContainText('После бесплатного периода');
+  await expect(page.locator('#order')).toContainText('через защищённую платёжную страницу Robokassa');
+  await expect(page.locator('#order')).toContainText('Автопродление — только по вашему выбору');
   await expect(page.locator('#access')).toContainText('720 часов');
   await expect(page.locator('#refund')).toContainText(
     'не позднее 10 календарных дней с получения требования',

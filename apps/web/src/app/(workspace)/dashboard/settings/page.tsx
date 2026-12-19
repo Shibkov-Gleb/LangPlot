@@ -13,6 +13,7 @@ import { MarketingChoices } from '@/components/legal-consents';
 import { useProfile } from '@/components/workspace';
 import { api, body, errorText } from '@/lib/api';
 import { AccountSecurity } from '@/components/account-security';
+import { CookieSettingsButton } from '@/components/visit';
 export default function SettingsPage() {
   const { user, setUser } = useProfile();
   const [values, setValues] = useState(
@@ -144,6 +145,11 @@ export default function SettingsPage() {
           >
             Сохранить выбор для рассылки
           </button>
+        </section>
+        <section className="panel">
+          <h2>Аналитика посещений</h2>
+          <p>Выбор для LangPlot и VK Рекламы действует только в этом браузере.</p>
+          <CookieSettingsButton />
         </section>
         <section className="panel subscription-panel">
           <h2>Подписка</h2>

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { catalogLevels, Language, languageNames } from '@langplot/shared';
+import { catalogLevels, Language, languageNames } from '../../packages/shared/src/index';
 
 test('главная показывает опубликованные уровни и сохраняет выбранный язык при входе', async ({
   page,

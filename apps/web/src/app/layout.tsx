@@ -14,6 +14,7 @@ import './story.css';
 import './billing.css';
 import './learner.css';
 import './commerce.css';
+import './cookies.css';
 
 export const metadata: Metadata = {
   title: { default: 'LangPlot — у каждого языка своя история', template: '%s · LangPlot' },
@@ -26,11 +27,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ru" data-scroll-behavior="smooth">
       <body>
         <PreferencesController />
-        <VisitTracker />
         <a className="skip-link" href="#main">
           К содержимому
         </a>
         {children}
+        <VisitTracker />
       </body>
     </html>
   );

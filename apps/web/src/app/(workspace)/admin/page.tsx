@@ -55,6 +55,8 @@ export default function AdminPage() {
                 timeZone: 'Europe/Moscow',
               })}
               . За более ранние даты данных о посещениях нет.
+              Показатели первого урока учитывают все редакции английского A2.
+              Возвраты к учёбе на D1 и D7 учитывают занятия на любом курсе.
             </p>
             <div className="crm-table-scroll">
               <table className="report-table">

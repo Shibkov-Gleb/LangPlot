@@ -1,15 +1,15 @@
 import { test, expect, type BrowserContext } from '@playwright/test';
 import { PrismaClient } from '../../apps/api/node_modules/@prisma/client';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import source from '../../content/lessons/last-row.json';
-import { ContentPackageV2 } from '../../packages/shared/src/content';
+import source from '../../content/lessons/en-a2-v3-001.json';
+import { PlayablePackage } from '../../packages/shared/src/content';
 import { initialState } from '../../packages/shared/src/engine';
 import { phoneOpening } from '../../packages/shared/src/lesson-engine';
 
 async function fixture(context: BrowserContext, baseURL: string) {
   process.loadEnvFile('.env');
   const db = new PrismaClient();
-  const content = ContentPackageV2.parse(source);
+  const content = PlayablePackage.parse(source);
   const actor = await db.user.create({
     data: {
       email: randomUUID() + '@playwright.invalid',
@@ -38,7 +38,15 @@ async function fixture(context: BrowserContext, baseURL: string) {
     ...initialState(content),
     sceneId: 'phone',
     flags: { kept: true },
-    visited: ['arrival', 'line-1', 'line-2', 'line-3', 'phone'],
+    visited: [
+      'u1-arrival',
+      'u1-line-1',
+      'u1-line-2',
+      'u1-line-3',
+      'u1-grammar-read',
+      'u1-poster-3',
+      'phone',
+    ],
   };
   const play = await db.playthrough.create({
     data: { userId: actor.id, contentVersionId: version.id, language: 'en', state },
@@ -61,6 +69,7 @@ async function fixture(context: BrowserContext, baseURL: string) {
       sameSite: 'Lax',
     },
   ]);
+  expect((await context.request.post('/api/billing/welcome', { data: {} })).ok()).toBe(true);
   return {
     db,
     play,
@@ -129,9 +138,11 @@ test('сообщения приходят отдельными пузырями,
     });
     await page.goto('/play/last-row');
     await expect(page.getByText('Old saved reply.', { exact: true })).toBeVisible();
-    await page.getByRole('textbox', { name: 'Сообщение Мэй' }).fill('My ticket says 6:10 PM.');
+    await page
+      .getByRole('textbox', { name: 'Сообщение — Мэй Роу' })
+      .fill('My ticket says 6:10 PM.');
     await page.getByRole('button', { name: 'Отправить сообщение' }).click();
-    await expect(page.getByRole('status', { name: 'Мэй печатает' })).toBeVisible();
+    await expect(page.getByRole('status', { name: 'Мэй Роу печатает' })).toBeVisible();
     await page.getByRole('button', { name: 'Повторить отправку' }).click();
     for (const line of ['Thanks, Lev.', 'I will check the log.', 'Keep your ticket.'])
       await expect(page.locator('.lr-bubble.incoming').filter({ hasText: line })).toHaveCount(1);
@@ -141,7 +152,7 @@ test('сообщения приходят отдельными пузырями,
     await expect(page.getByText('Keep your ticket.', { exact: true })).toBeVisible();
     await expect(page.getByText('Old saved reply.', { exact: true })).toBeVisible();
     await expect(page.locator('.lr-bubble.outgoing')).toHaveCount(2);
-    await page.getByRole('textbox', { name: 'Сообщение Мэй' }).fill('Can you check it?');
+    await page.getByRole('textbox', { name: 'Сообщение — Мэй Роу' }).fill('Can you check it?');
     const accepted = page.waitForResponse(
       (response) => response.url().endsWith('/messages') && response.request().method() === 'POST',
     );
@@ -179,22 +190,28 @@ test('переписка находится в центре отдельного
     ).toBeLessThan(3);
     await expect(page.getByRole('button', { name: 'Завершить урок', exact: true })).toBeDisabled();
     await page.getByText('Слова и грамматика для ответа', { exact: true }).click();
-    await expect(page.locator('.lr-phone-practice')).toContainText('passenger');
-    await expect(page.locator('.lr-phone-practice')).toContainText('Present Simple');
+    await expect(page.locator('.lr-phone-practice:not(.lr-phone-examples)')).toContainText(
+      'passenger',
+    );
+    await expect(page.locator('.lr-phone-practice:not(.lr-phone-examples)')).toContainText(
+      'Present Simple',
+    );
     await page.getByText('Слова и грамматика для ответа', { exact: true }).click();
     await page.screenshot({ path: info.outputPath('phone-stage.png'), fullPage: true });
-    await page.getByRole('textbox', { name: 'Сообщение Мэй' }).fill('My ticket says 6:10 PM.');
+    const examples = page.locator('.lr-phone-examples');
+    if ((await examples.getAttribute('open')) === null) await examples.locator('summary').click();
+    await examples.getByText('It says 6:10 PM.', { exact: true }).click();
     await page.getByRole('button', { name: 'Отправить сообщение' }).click();
     await expect(page.getByRole('button', { name: 'Завершить урок', exact: true })).toBeEnabled();
     await page.getByRole('button', { name: 'Завершить урок', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Конец смены' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Урок завершён' })).toBeVisible();
     await expect(page.locator('.lr-phone')).toHaveCount(0);
     await page.getByRole('button', { name: 'Перечитать переписку', exact: true }).click();
-    await expect(page.getByRole('dialog')).toContainText('My ticket says 6:10 PM.');
+    await expect(page.getByRole('dialog')).toContainText('It says 6:10 PM.');
     await expect(page.getByRole('textbox')).toHaveCount(0);
     await page.keyboard.press('Escape');
     await page.reload();
-    await expect(page.getByRole('heading', { name: 'Конец смены' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Урок завершён' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
@@ -214,7 +231,7 @@ test('DeepSeek отвечает в игровом телефоне и сохра
   try {
     await page.goto('/play/last-row');
     const send = async (text: string, count: number) => {
-      await page.getByRole('textbox', { name: 'Сообщение Мэй' }).fill(text);
+      await page.getByRole('textbox', { name: 'Сообщение — Мэй Роу' }).fill(text);
       await page.getByRole('button', { name: 'Отправить сообщение' }).click();
       await expect
         .poll(
@@ -238,7 +255,7 @@ test('DeepSeek отвечает в игровом телефоне и сохра
           )
           .toBe(count);
       }
-      await expect(page.getByRole('status', { name: 'Мэй печатает' })).toHaveCount(0);
+      await expect(page.getByRole('status', { name: 'Мэй Роу печатает' })).toHaveCount(0);
       await expect(page.locator('.lr-message-failure')).toHaveCount(0);
     };
     await send('My ticket says 6:10 PM. I kept it.', 1);

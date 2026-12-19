@@ -42,18 +42,22 @@ export async function initializeTrial(tx: Tx, userId: string, at: Date) {
   });
 }
 async function ensure(tx: Tx, user: User) {
+  const where = { userId: user.id };
+  const existing = await tx.billingAccount.findUnique({ where });
+  if (existing) return existing;
   const first = await tx.billingPlan.findFirst({ orderBy: { offeredAt: 'asc' } });
   const legacy = !!first && user.createdAt < first.offeredAt;
-  return tx.billingAccount.upsert({
-    where: { userId: user.id },
-    update: {},
-    create: {
+  // The profile and access middleware can initialize a legacy account concurrently.
+  await tx.billingAccount.createMany({
+    skipDuplicates: true,
+    data: {
       userId: user.id,
       legacyFree: legacy,
       trialStartedAt: legacy ? null : user.createdAt,
       trialEndsAt: legacy ? null : new Date(user.createdAt.getTime() + TRIAL_HOURS * 3600000),
     },
   });
+  return tx.billingAccount.findUniqueOrThrow({ where });
 }
 export function accessState(account: BillingAccount, role: User['role'], now = new Date()) {
   if (isStaff(role)) return 'STAFF' as const;

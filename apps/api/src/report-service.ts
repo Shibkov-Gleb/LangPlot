@@ -1,9 +1,16 @@
 import { guestPrefix } from './guest-lesson.js';
 import { Prisma } from '@prisma/client';
-import { DAY, moscowDay, type ReportFilter, type CrmFilter } from '@langplot/shared';
+import {
+  DAY,
+  languageNames,
+  moscowDay,
+  type ReportFilter,
+  type LessonReportFilter,
+  type CrmFilter,
+} from '@langplot/shared';
 import { db } from './db.js';
 import { config } from './config.js';
-import { readyLessons, getLesson } from './course-catalog.js';
+import { allLessons, currentLastRow, type ReadyLesson } from './course-catalog.js';
 import { ApiError } from './errors.js';
 export type Tx = Prisma.TransactionClient;
 export const eligible: Prisma.UserWhereInput = {
@@ -24,8 +31,31 @@ const learningActor: Prisma.UserWhereInput = {
     },
   ],
 };
-const first = getLesson('last-row').content.manifest.id;
-const byPackage = new Map([...readyLessons.values()].map((l) => [l.content.manifest.id, l]));
+const courseKey = ({ language, level, edition }: ReadyLesson['course']) =>
+  [language, level, edition].join('/');
+const defaultCourse = courseKey(currentLastRow().course);
+const editions = new Map<string, ReadyLesson[]>();
+const byPackage = new Map<string, ReadyLesson>();
+const trialPackages = new Set<string>();
+for (const lesson of allLessons.values()) {
+  const { course, content, number } = lesson;
+  const id = courseKey(course);
+  if (!editions.has(id)) editions.set(id, []);
+  editions.get(id)!.push(lesson);
+  byPackage.set(content.manifest.id, lesson);
+  // Keep the historical trial funnel without counting lesson 1 of another course.
+  if (course.language === 'en' && course.level === 'A2' && number === 1)
+    trialPackages.add(content.manifest.id);
+}
+const reportCourses = [...editions].map(([id, lessons]) => {
+  const { course, archived } = lessons[0]!;
+  return {
+    id,
+    label: languageNames[course.language] + ' ' + course.level + ' · ' + course.title,
+    edition: course.edition,
+    archived: !!archived,
+  };
+});
 export function period(q: ReportFilter, now: Date) {
   const to = q.to ?? moscowDay(now),
     from = q.from ?? moscowDay(new Date(Date.parse(to) - 27 * DAY));
@@ -46,7 +76,11 @@ const actionFields = {
     select: { userId: true, runNumber: true, contentVersion: { select: { packageId: true } } },
   },
 } as const;
-async function activity(tx: Tx, where: Prisma.PlayEventWhereInput) {
+async function activity(
+  tx: Tx,
+  where: Prisma.PlayEventWhereInput,
+  packages = [...byPackage.keys()],
+) {
   return tx.playEvent.findMany({
     where: {
       ...where,
@@ -54,7 +88,7 @@ async function activity(tx: Tx, where: Prisma.PlayEventWhereInput) {
       playthrough: {
         ...(where.playthrough as Prisma.PlaythroughWhereInput),
         user: learningActor,
-        contentVersion: { packageId: { in: [...byPackage.keys()] } },
+        contentVersion: { packageId: { in: packages } },
       },
     },
     select: actionFields,
@@ -70,7 +104,7 @@ function facts(rows: Action[]) {
     const p = people.get(id) ?? ({ days: new Set<string>() } as PersonFacts);
     p.days.add(moscowDay(e.createdAt));
     p.anyStart ??= e.createdAt;
-    if (e.playthrough.contentVersion.packageId === first) {
+    if (trialPackages.has(e.playthrough.contentVersion.packageId)) {
       p.firstStart ??= e.createdAt;
       if (e.terminal) p.firstFinish ??= e.createdAt;
     }
@@ -228,7 +262,10 @@ export async function overview(tx: Tx, q: ReportFilter, now: Date) {
     payments,
   };
 }
-export async function lessonReport(tx: Tx, q: ReportFilter, now: Date) {
+export async function lessonReport(tx: Tx, q: LessonReportFilter, now: Date) {
+  const course = reportCourses.find((item) => item.id === (q.course ?? defaultCourse));
+  if (!course) throw new ApiError(400, 'REPORT_COURSE', 'Выберите курс из списка.');
+  const lessons = editions.get(course.id)!;
   const span = period(q, now);
   const attributed =
     q.variant || q.source
@@ -238,10 +275,14 @@ export async function lessonReport(tx: Tx, q: ReportFilter, now: Date) {
     where: { ...learningActor, ...attributed },
     select: { id: true },
   });
-  const events = await activity(tx, {
-    createdAt: { lt: span.end },
-    playthrough: { userId: { in: ids.map((u) => u.id) } },
-  });
+  const events = await activity(
+    tx,
+    {
+      createdAt: { lt: span.end },
+      playthrough: { userId: { in: ids.map((u) => u.id) } },
+    },
+    lessons.map((l) => l.content.manifest.id),
+  );
   const chapters = new Map<
     number,
     {
@@ -253,16 +294,16 @@ export async function lessonReport(tx: Tx, q: ReportFilter, now: Date) {
     }
   >();
   const scenes = new Map(
-    getLesson('last-row').content.scenes.map((s) => [
+    lessons[0]!.content.scenes.map((s) => [
       s.id,
       { id: s.id, text: s.text, users: new Set<string>(), actions: 0, mistakes: 0 },
     ]),
   );
-  for (const l of readyLessons.values())
+  for (const l of lessons)
     if (!chapters.has(l.number))
       chapters.set(l.number, {
         number: l.number,
-        title: l.route ? 'Два пути расследования' : l.content.manifest.title,
+        title: l.content.manifest.title,
         starts: new Map(),
         finishes: new Map(),
         replays: new Set(),
@@ -295,6 +336,8 @@ export async function lessonReport(tx: Tx, q: ReportFilter, now: Date) {
     }
   }
   return {
+    course,
+    courses: reportCourses,
     lessons: [...chapters.values()].map((c) => {
       const next = chapters.get(c.number + 1);
       return {
@@ -360,6 +403,7 @@ export async function segmentIds(tx: Tx, q: CrmFilter, now: Date) {
             !!u.visit &&
             !!p?.firstFinish &&
             now.getTime() - u.visit.firstAt.getTime() >= 7 * DAY &&
+            p.firstFinish >= u.visit.firstAt &&
             p.firstFinish.getTime() - u.visit.firstAt.getTime() <= 7 * DAY
           );
         default:

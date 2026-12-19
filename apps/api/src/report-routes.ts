@@ -1,7 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { z } from 'zod';
-import { CrmFilter, ReportFilter, stageNames, roleNames, moscowDay } from '@langplot/shared';
+import {
+  CrmFilter,
+  LessonReportFilter,
+  ReportFilter,
+  stageNames,
+  roleNames,
+  moscowDay,
+} from '@langplot/shared';
 import { app } from './app.js';
 import { db } from './db.js';
 import { marketingAudience } from './marketing-preferences.js';
@@ -96,7 +103,7 @@ async function exportData(tx: Tx, type: Kind, input: unknown, now: Date) {
       ]),
     };
   }
-  const q = ReportFilter.parse(input);
+  const q = type === 'cohorts' ? ReportFilter.parse(input) : LessonReportFilter.parse(input);
   const { period } = await import('./report-service.js');
   const span = period(q, now),
     label = span.from + ' — ' + span.to;
@@ -135,16 +142,28 @@ async function exportData(tx: Tx, type: Kind, input: unknown, now: Date) {
     };
   }
   const report = await lessonReport(tx, q, now);
+  const course = [report.course.label, report.course.edition];
+  const description = [label, ...course].join(' · ');
   if (type === 'scenes')
     return {
-      period: label,
-      columns: ['Сцена', 'Реплика', 'Ученики', 'Действия', 'Ошибки'],
-      rows: report.scenes.map((s) => [s.id, s.text, s.people, s.actions, s.mistakes]),
+      period: description,
+      columns: ['Курс', 'Редакция', 'Сцена', 'Реплика', 'Ученики', 'Действия', 'Ошибки'],
+      rows: report.scenes.map((s) => [...course, s.id, s.text, s.people, s.actions, s.mistakes]),
     };
   return {
-    period: label,
-    columns: ['Урок', 'Название', 'Начали', 'Завершили', 'Перешли дальше', 'Повторы'],
+    period: description,
+    columns: [
+      'Курс',
+      'Редакция',
+      'Урок',
+      'Название',
+      'Начали',
+      'Завершили',
+      'Перешли дальше',
+      'Повторы',
+    ],
     rows: report.lessons.map((l) => [
+      ...course,
       l.number,
       l.title,
       l.started,
@@ -163,7 +182,9 @@ export function reportRoutes() {
     ),
   );
   app.get('/api/admin/reports/lessons', async (req, res) =>
-    res.json(await snapshot((tx) => lessonReport(tx, ReportFilter.parse(req.query), new Date()))),
+    res.json(
+      await snapshot((tx) => lessonReport(tx, LessonReportFilter.parse(req.query), new Date())),
+    ),
   );
   app.post('/api/admin/exports', async (req, res) => {
     const { type, filters } = z

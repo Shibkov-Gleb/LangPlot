@@ -8,6 +8,9 @@ beforeAll(async () => {
   Object.assign(process.env, parseEnv(readFileSync('.env', 'utf8')));
   if (process.env.TEST_DATABASE_URL) process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
   process.env.WEB_ORIGIN = 'https://localhost:3000';
+  process.env.BILLING_MODE = 'stub';
+  process.env.PAYMENTS_ENABLED = 'false';
+  process.env.CHAT_PROVIDER = 'local';
   process.env.LOCAL_DEMO_MODE = 'true';
   process.env.NODE_ENV = 'production';
   const { app, finishRoutes } = await import('../../apps/api/src/app.js');
@@ -19,7 +22,7 @@ beforeAll(async () => {
   const address = server.address();
   if (!address || typeof address === 'string') throw new Error('Address missing');
   base = `http://127.0.0.1:${address.port}/api`;
-}, 45000);
+}, 120000);
 afterAll(async () => {
   if (server) await new Promise<void>((resolve) => server.close(() => resolve()));
   const { db } = await import('../../apps/api/src/db.js');

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { ArrowRight, BookOpen, ChevronRight, Search, X } from 'lucide-react';
 import {
   LearnerMaterialsResponse as MaterialsResponse,
@@ -15,31 +15,33 @@ import { useStudyResource } from '@/lib/use-study-resource';
 
 export default function MaterialsPage() {
   const { data, error, reload } = useStudyResource('/materials', MaterialsResponse);
-  const search = useSearchParams(),
-    router = useRouter();
+  const search = useSearchParams();
   const language = search.get('language') ?? '',
     level = search.get('level') ?? '',
     queryTerm = search.get('q') ?? '';
   const [term, setTerm] = useState(queryTerm);
-  const queryKey = search.toString();
+  // A second filter can change before React has rendered the first one.
+  function replaceQuery(query: URLSearchParams) {
+    window.history.replaceState(null, '', '/dashboard/materials' + (query.size ? '?' + query : ''));
+  }
   useEffect(() => setTerm(queryTerm), [queryTerm]);
   useEffect(() => {
     if (term === queryTerm) return;
     const timer = setTimeout(() => {
-      const query = new URLSearchParams(queryKey);
+      const query = new URLSearchParams(window.location.search);
       if (term) query.set('q', term);
       else query.delete('q');
-      router.replace('/dashboard/materials' + (query.size ? '?' + query : ''), { scroll: false });
+      replaceQuery(query);
     }, 250);
     return () => clearTimeout(timer);
-  }, [term, queryTerm, queryKey, router]);
+  }, [term, queryTerm]);
   function filter(key: string, value: string) {
-    const query = new URLSearchParams(search.toString());
+    const query = new URLSearchParams(window.location.search);
     if (term) query.set('q', term);
     else query.delete('q');
     if (value) query.set(key, value);
     else query.delete(key);
-    router.replace('/dashboard/materials' + (query.size ? '?' + query : ''), { scroll: false });
+    replaceQuery(query);
   }
   const languages = [...Language.options].sort((a, b) =>
     languageNames[a].localeCompare(languageNames[b], 'ru'),

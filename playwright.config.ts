@@ -1,4 +1,6 @@
 import { defineConfig } from '@playwright/test';
+import { analyticsCookie } from './packages/shared/src/analytics';
+const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000';
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: false,
@@ -8,7 +10,23 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     extraHTTPHeaders: { 'X-LangPlot-QA': '1' },
-    baseURL: process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:3000',
+    baseURL,
+    // Returning visitors have already declined. The consent suite starts with a clean profile.
+    storageState: {
+      cookies: [
+        {
+          name: analyticsCookie,
+          value: 'none.' + Date.now(),
+          domain: new URL(baseURL).hostname,
+          path: '/',
+          expires: -1,
+          httpOnly: false,
+          secure: false,
+          sameSite: 'Lax',
+        },
+      ],
+      origins: [],
+    },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     browserName: 'chromium',

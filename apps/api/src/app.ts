@@ -1,12 +1,12 @@
 import express from 'express';
-import { ensureVisit } from './visits.js';
+import { ensureVisit, forgetVisit } from './visits.js';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { handleRobokassaNotification } from './robokassa-service.js';
 import { acceptHostedNotification } from './robokassa-hosted.js';
 import rateLimit from 'express-rate-limit';
 import { ProfileResponse, SessionResponse } from '@langplot/shared';
-import { config, localMode } from './config.js';
+import { config, isQaRequest, localMode } from './config.js';
 import {
   requestPasswordRecovery,
   recoveryAvailable,
@@ -126,6 +126,8 @@ app.use(
   rateLimit({
     windowMs: 60000,
     limit: 300,
+    // A local lesson walkthrough can submit hundreds of actions in a minute.
+    skip: (req) => localMode && config.HOST === '127.0.0.1' && isQaRequest(req),
     standardHeaders: 'draft-8',
     legacyHeaders: false,
     message: {
@@ -140,6 +142,10 @@ app.get('/api/health', async (_req, res) => {
 app.use('/api', session);
 app.post('/api/visit', async (req, res) => {
   await ensureVisit(req, res);
+  res.json({ ok: true });
+});
+app.delete('/api/visit', async (req, res) => {
+  await forgetVisit(req, res);
   res.json({ ok: true });
 });
 const authLimit = rateLimit({

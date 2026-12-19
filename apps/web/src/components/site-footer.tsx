@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { legalLinks } from '@langplot/shared';
 import { Brand } from './brand';
+import { CookieSettingsButton } from './visit';
 import { commerce } from '@/lib/commerce';
 
 export function SiteFooter() {
@@ -14,6 +15,7 @@ export function SiteFooter() {
           <Link href="/purchase#contacts">Контакты и реквизиты</Link>
           <a href={legalLinks.terms}>Публичная оферта</a>
           <a href={legalLinks.privacy}>Персональные данные</a>
+          <CookieSettingsButton />
         </nav>
       </div>
       <div className="commerce-footer-details">

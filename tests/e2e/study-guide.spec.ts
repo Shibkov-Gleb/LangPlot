@@ -4,11 +4,15 @@ import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { StudyGuide } from '../../packages/shared/src/study-guide';
-import { CourseResponse, TheoryResponse } from '../../packages/shared/src/courses';
+import {
+  type CourseLesson,
+  CourseResponse,
+  TheoryResponse,
+} from '../../packages/shared/src/courses';
 import { PlayablePackage } from '../../packages/shared/src/content';
 
 const read = (file: string) => JSON.parse(readFileSync(file, 'utf8'));
-const guide = StudyGuide.parse(read('content/courses/en-a2-study-guide.json'));
+const guide = StudyGuide.parse(read('content/courses/en-a2-v3-study-guide.json'));
 
 test('shows lesson topics and all grammar articles, including previously completed versions', async ({
   page,
@@ -48,12 +52,13 @@ test('shows lesson topics and all grammar articles, including previously complet
         sameSite: 'Lax',
       },
     ]);
+    expect((await context.request.post('/api/billing/welcome', { data: {} })).ok()).toBe(true);
     const course = CourseResponse.parse(
       await (await context.request.get('/api/courses/en/a2')).json(),
     );
-    expect(course.lessons).toHaveLength(90);
-    const entries = course.lessons.flatMap((l) => l.routeLessons ?? [l]);
-    expect(entries).toHaveLength(105);
+    expect(course.lessons).toHaveLength(86);
+    const entries = course.lessons.flatMap<CourseLesson>((l) => l.routeLessons ?? [l]);
+    expect(entries).toHaveLength(100);
     for (const lesson of entries) {
       expect(lesson.topics!.grammar).toEqual(
         guide.lessons[lesson.slug!]!.grammarKeys.map(
@@ -63,14 +68,12 @@ test('shows lesson topics and all grammar articles, including previously complet
       expect(lesson.topics!.vocabulary).toEqual(guide.lessons[lesson.slug!]!.vocabulary);
     }
     expect((await context.request.get('/api/lessons/last-row/theory')).status()).toBe(200);
-    expect((await context.request.get('/api/lessons/letter-l/theory')).status()).toBe(403);
+    expect((await context.request.get('/api/lessons/en-a2-v3-002/theory')).status()).toBe(403);
 
     await page.goto('/courses/en/a2');
     await expect(page.getByRole('heading', { name: 'Уроки курса' })).toBeVisible();
-    await expect(page.locator('.course-lessons .study-topics')).toHaveCount(105);
-    await expect(page.locator('.course-lessons > li').first()).toContainText(
-      'Общественный транспорт и маршрут',
-    );
+    await expect(page.locator('.course-lessons .study-topics')).toHaveCount(100);
+    await expect(page.locator('.course-lessons > li').first()).toContainText('Транспорт и билеты');
     await page.screenshot({ path: info.outputPath('lesson-topics.png') });
     const routes = page.locator('.course-section').nth(2);
     await routes.locator('summary').click();
@@ -85,7 +88,7 @@ test('shows lesson topics and all grammar articles, including previously complet
         if (!representatives.has(key)) representatives.set(key, slug);
     for (const slug of new Set(representatives.values())) {
       const content = PlayablePackage.parse(read('content/lessons/' + slug + '.json'));
-      if (slug === 'last-row') {
+      if (slug === 'en-a2-v3-001') {
         content.manifest.version = '0.8.88';
         content.lesson.notes.find((n) => n.kind === 'grammar')!.meaning =
           'Краткая заметка из завершённой версии.';
@@ -123,15 +126,20 @@ test('shows lesson topics and all grammar articles, including previously complet
     for (const [key, slug] of representatives) {
       const article = guide.grammar.find((g) => g.key === key)!;
       await page.goto('/dashboard/materials/' + slug + '#grammar');
-      await expect(page.getByRole('heading', { name: article.title, exact: true })).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'Частые ошибки', exact: true })).toBeVisible();
+      const section = page.getByRole('article', { name: article.title, exact: true });
       await expect(
-        page.getByRole('heading', { name: 'Как проверить себя', exact: true }),
+        section.getByRole('heading', { name: article.title, exact: true }),
       ).toBeVisible();
-      await expect(page.locator('.grammar-article table')).toHaveCount(
+      await expect(
+        section.getByRole('heading', { name: 'Частые ошибки', exact: true }),
+      ).toBeVisible();
+      await expect(
+        section.getByRole('heading', { name: 'Как проверить себя', exact: true }),
+      ).toBeVisible();
+      await expect(section.locator('table')).toHaveCount(
         article.sections.filter((s) => s.table).length,
       );
-      await expect(page.locator('.grammar-examples li')).toHaveCount(
+      await expect(section.locator('.grammar-examples li')).toHaveCount(
         article.sections.flatMap((s) => s.examples).length,
       );
       const dimensions = await page.evaluate(() => ({
@@ -157,7 +165,7 @@ test('shows lesson topics and all grammar articles, including previously complet
       }
     }
     await page.reload();
-    await expect(page.locator('.grammar-article')).toBeVisible();
+    await expect(page.locator('.grammar-article').first()).toBeVisible();
     expect(errors).toEqual([]);
   } finally {
     await db.user.delete({ where: { id: actor.id } });

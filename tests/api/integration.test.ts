@@ -1,4 +1,5 @@
 import { registrationConsents } from '../registration-consents';
+import { analyticsCookie, analyticsLifetime } from '../../packages/shared/src/analytics';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -9,7 +10,8 @@ import { createDraft } from '../../packages/shared/src/content.js';
 import { readFileSync } from 'node:fs';
 import { PlayablePackage } from '../../packages/shared/src/content.js';
 import { lessonScene } from '../../packages/shared/src/lesson-engine.js';
-import lessonPackage from '../../content/lessons/last-row.json';
+import lessonPackage from '../../content/lessons/en-a2-v3-001.json';
+import legacyPackage from '../../content/lessons/last-row.json';
 import { CourseResponse, TheoryResponse } from '../../packages/shared/src/courses.js';
 import { fixtureFor, initialState } from '../../packages/shared/src/engine';
 let base = '';
@@ -20,12 +22,14 @@ let recoverJobs: () => Promise<void>;
 let recoverChats: () => Promise<void>;
 const schema = `langplot_test_${randomUUID().replaceAll('-', '')}`;
 async function request(route: string, method = 'GET', data?: unknown, sessionCookie = cookie) {
-  if (['/session/register','/session/owner'].includes(route) && data && typeof data==='object') data={...registrationConsents,...data};
+  if (['/session/register', '/session/owner'].includes(route) && data && typeof data === 'object')
+    data = { ...registrationConsents, ...data };
   const response = await fetch(`${base}${route}`, {
     method,
     headers: {
       'Content-Type': 'application/json',
       Origin: 'http://localhost:3000',
+      ...(route.endsWith('/actions') ? { 'X-LangPlot-QA': '1' } : {}),
       ...(sessionCookie ? { Cookie: sessionCookie } : {}),
     },
     body: data === undefined ? undefined : JSON.stringify(data),
@@ -56,7 +60,10 @@ beforeAll(async () => {
   url.searchParams.set('schema', schema);
   process.env.DATABASE_URL = url.toString();
   process.env.LOCAL_DEMO_MODE = 'true';
+  process.env.HOST = '127.0.0.1';
   process.env.CHAT_PROVIDER = 'local';
+  process.env.PAYMENTS_ENABLED = 'false';
+  process.env.BILLING_MODE = 'stub';
   process.env.NODE_ENV = 'test';
   execFileSync(
     process.execPath,
@@ -165,7 +172,7 @@ describe.sequential('PostgreSQL API integration', () => {
       call('/subscription/test', 'POST', {}),
       call('/subscription/test', 'POST', {}),
     ]);
-    expect(subscriptions.map((r) => r.status)).toEqual([410,410]);
+    expect(subscriptions.map((r) => r.status)).toEqual([410, 410]);
     expect((await call('/billing')).data.state).toBe('TRIAL');
     expect((await call('/courses/en/a2')).status).toBe(200);
     expect((await call('/studio/jobs')).status).toBe(403);
@@ -258,8 +265,8 @@ describe.sequential('PostgreSQL API integration', () => {
           kind: 'choice',
           input: {},
           result: {},
-          fromScene: 'arrival',
-          toScene: n === 1 ? 'line-1' : 'end',
+          fromScene: lessonPackage.scenes[0]!.id,
+          toScene: n === 1 ? 'u1-ticket-choice' : 'end',
           terminal: n === 7,
           createdAt: new Date(old.getTime() + n * day),
         })),
@@ -274,12 +281,78 @@ describe.sequential('PostgreSQL API integration', () => {
     expect(metric('paid30').enabled).toBe(false);
     const l = (await request('/admin/reports/lessons?' + q)).data;
     expect(l.lessons[0]).toMatchObject({ started: 8, finished: 8, replays: 0 });
+    expect(l.lessons).toHaveLength(86);
+    expect(l.scenes.find((s: { id: string }) => s.id === 'u1-arrival')).toMatchObject({
+      people: 8,
+      actions: 16,
+    });
     const filters = { source: 'fixture', variant: 'original' };
     const list = (await request('/admin/users?' + q)).data;
     expect(list.total).toBe(40);
     expect(list.users).toHaveLength(20);
     const prepare = async (type: string, f: Record<string, string> = filters) =>
       (await request('/admin/exports', 'POST', { type, filters: f })).data;
+    // Same learner, same chapter number, different course and different English edition.
+    const { getLesson } = await import('../../apps/api/src/course-catalog.js');
+    for (const slug of ['de-a1-v4-001', 'last-row']) {
+      const { content, course } = getLesson(slug);
+      const version = await db.contentVersion.create({
+        data: {
+          packageId: content.manifest.id,
+          version: 'test-report',
+          language: course.language,
+          level: course.level,
+          data: JSON.parse(JSON.stringify(content)),
+        },
+      });
+      const run = await db.playthrough.create({
+        data: {
+          userId: ids[9]!,
+          contentVersionId: version.id,
+          language: course.language,
+          state: {},
+        },
+      });
+      await db.playEvent.create({
+        data: {
+          playthroughId: run.id,
+          requestId: randomUUID(),
+          kind: 'choice',
+          input: {},
+          result: {},
+          fromScene: content.scenes[0]!.id,
+          toScene: 'end',
+          terminal: true,
+          createdAt: yesterday,
+        },
+      });
+    }
+    const current = (await request('/admin/reports/lessons?' + q)).data;
+    expect(current.lessons).toEqual(l.lessons);
+    expect(current.scenes).toEqual(l.scenes);
+    const historical = (await request('/admin/reports/overview?' + q)).data.metrics;
+    expect(historical.find((m: { key: string }) => m.key === 'finished').count).toBe(9);
+    expect(historical.find((m: { key: string }) => m.key === 'completed7').count).toBe(8);
+    for (const [course, size] of [
+      ['de/A1/first-day-intensive-2026', 65],
+      ['en/A2/legacy', 90],
+    ] as const) {
+      const report = (
+        await request('/admin/reports/lessons?' + q + '&course=' + encodeURIComponent(course))
+      ).data;
+      expect(report.course.id).toBe(course);
+      expect(report.lessons).toHaveLength(size);
+      expect(report.lessons[0]).toMatchObject({ started: 1, finished: 1, replays: 0 });
+      const csv = await prepare('lessons', { ...filters, course });
+      expect(csv.count).toBe(size);
+      const text = await (
+        await fetch(base + '/admin/exports/' + csv.id, { headers: { Cookie: cookie } })
+      ).text();
+      expect(text).toContain(report.course.edition);
+      expect(text).toContain(report.course.label);
+      expect((await prepare('scenes', { ...filters, course })).count).toBe(report.scenes.length);
+    }
+    expect((await request('/admin/reports/lessons?course=unknown')).status).toBe(400);
     const pre = await prepare('contacts');
     expect(pre.count).toBe(40);
     const bytes = Buffer.from(
@@ -453,6 +526,42 @@ describe.sequential('PostgreSQL API integration', () => {
       413,
     );
   });
+  it('only creates visits with a current LangPlot opt-in, independently of VK and guest access', async () => {
+    const source = 'cookie-preferences';
+    const data = { source };
+    for (const value of [
+      '',
+      'none.' + Date.now(),
+      'vk.' + Date.now(),
+      'all.invalid',
+      'all.' + (Date.now() - analyticsLifetime * 1000),
+    ]) {
+      const { headers } = await request(
+        '/visit',
+        'POST',
+        data,
+        value && analyticsCookie + '=' + value,
+      );
+      expect(headers.get('set-cookie')).toBeNull();
+    }
+    const guest = await request('/guest/start', 'POST', data, '');
+    expect(guest.data).toEqual({ guest: true });
+    expect(guest.headers.get('set-cookie')).not.toContain('langplot_visit_');
+    const count = () => db.productVisit.count({ where: { source } });
+    expect(await count()).toBe(0);
+    const accepted = await request(
+      '/visit',
+      'POST',
+      data,
+      analyticsCookie + '=local.' + Date.now(),
+    );
+    expect(accepted.headers.get('set-cookie')).toContain('Max-Age=' + analyticsLifetime);
+    expect(await count()).toBe(1);
+    const token = accepted.headers.getSetCookie()[0]!.split(';')[0]!;
+    const revoked = await request('/visit', 'DELETE', {}, token);
+    expect(revoked.status).toBe(200);
+    expect(await count()).toBe(0);
+  });
   it('limits guests to their own first lesson and claims their run only after valid authentication', async () => {
     const sessionCookie = (headers: Headers) =>
       headers
@@ -460,7 +569,12 @@ describe.sequential('PostgreSQL API integration', () => {
         .find((value) => value.startsWith('langplot_session='))!
         .split(';')[0]!;
     const start = async () => {
-      const res = await request('/guest/start', 'POST', { source: 'guest-entry' }, '');
+      const res = await request(
+        '/guest/start',
+        'POST',
+        { source: 'guest-entry' },
+        analyticsCookie + '=all.' + Date.now(),
+      );
       expect(res.data).toEqual({ guest: true });
       return sessionCookie(res.headers);
     };
@@ -481,10 +595,17 @@ describe.sequential('PostgreSQL API integration', () => {
     expect((await as(guest, '/guest/start', 'POST', {})).headers.get('set-cookie')).toBeNull();
     const play = (await as(guest, '/lessons/last-row/plays', 'POST', {})).data.play;
     const route = '/plays/' + play.id;
+    const theory = await as(guest, '/lessons/last-row/theory?playId=' + play.id);
+    expect(theory.data).toMatchObject({ slug: 'en-a2-v3-001', completed: false });
+    expect((await as(other, '/lessons/last-row/theory?playId=' + play.id)).status).not.toBe(200);
     expect((await as(other, route)).status).toBe(403);
     expect((await as(other, route + '/messages')).status).toBe(403);
     expect((await as(guest, route + '/replay', 'POST', {})).status).toBe(401);
-    const next = { requestId: randomUUID(), choiceId: 'next', revision: play.revision };
+    const next = {
+      requestId: randomUUID(),
+      choiceId: play.view.choices[0].id,
+      revision: play.revision,
+    };
     expect((await as(guest, route + '/actions', 'POST', next)).data.play.revision).toBe(1);
     const counts = async () => {
       const report = await request('/admin/reports/overview?source=guest-entry');
@@ -522,10 +643,10 @@ describe.sequential('PostgreSQL API integration', () => {
     const count = await db.playthrough.count();
     const course = CourseResponse.parse((await request('/courses/en/a2')).data);
     expect(course.lessons.map((l) => l.number)).toEqual(
-      Array.from({ length: 90 }, (_, i) => i + 1),
+      Array.from({ length: 86 }, (_, i) => i + 1),
     );
     expect(course.lessons[0]).toMatchObject({
-      slug: 'last-row',
+      slug: 'en-a2-v3-001',
       status: 'ready',
       theoryOpen: true,
       completed: false,
@@ -534,7 +655,7 @@ describe.sequential('PostgreSQL API integration', () => {
     });
     expect(course.lessons[30]?.routeLessons).toHaveLength(2);
     expect(course.lessons.filter((l) => l.status === 'planned')).toHaveLength(0);
-    expect((await request('/courses/de/B1')).data.lessons).toHaveLength(135);
+    expect((await request('/courses/de/B1')).data.lessons).toHaveLength(85);
     expect((await request('/courses/fr/a2')).status).toBe(404);
     expect((await request('/lessons/unknown/theory')).status).toBe(404);
     expect((await request('/materials')).data.lessons).toEqual([]);
@@ -573,9 +694,9 @@ describe.sequential('PostgreSQL API integration', () => {
     expect(await db.courseEnrollment.count({ where: { userId: reg.data.user.id } })).toBe(1);
     expect((await call('/my-courses')).data.courses[0]).toMatchObject({
       completedLessons: 0,
-      totalLessons: 90,
+      totalLessons: 86,
       progress: 0,
-      continueLesson: { slug: 'last-row', started: false },
+      continueLesson: { slug: 'en-a2-v3-001', started: false },
     });
     let play = (await call('/lessons/last-row/plays', 'POST', {})).data.play;
     expect((await call('/my-courses')).data.courses[0].continueLesson.started).toBe(true);
@@ -586,7 +707,7 @@ describe.sequential('PostgreSQL API integration', () => {
     await call('/plays/' + play.id + '/replay', 'POST', {});
     expect((await call('/my-courses')).data.courses[0]).toMatchObject({
       completedLessons: 1,
-      totalLessons: 90,
+      totalLessons: 86,
       progress: 1,
     });
     const { readyLessons } = await import('../../apps/api/src/course-catalog.js');
@@ -605,7 +726,7 @@ describe.sequential('PostgreSQL API integration', () => {
     await db.user.update({ where: { id: reg.data.user.id }, data: { role: 'USER' } });
     const summary = (await call('/my-courses')).data.courses;
     expect(summary).toHaveLength(1);
-    expect(summary[0]).toMatchObject({ completedLessons: 2, totalLessons: 90, progress: 2 });
+    expect(summary[0]).toMatchObject({ completedLessons: 2, totalLessons: 86, progress: 2 });
     expect((await call('/session')).data.user).toMatchObject({ language: 'en', level: 'A2' });
     // Legacy/direct lesson entry and claimed guest runs remain discoverable too.
     await db.courseEnrollment.deleteMany({ where: { userId: reg.data.user.id } });
@@ -628,7 +749,9 @@ describe.sequential('PostgreSQL API integration', () => {
     });
     const call = (path: string, method = 'GET', data?: unknown) =>
       request(path, method, data, 'langplot_session=' + token);
-    const all = [...readyLessons.values()];
+    const all = [...readyLessons.values()].filter(
+      (l) => l.course.language === 'en' && l.course.level === 'A2',
+    );
     const first = all.find((l) => l.number === 1)!;
     const second = all.find((l) => l.number === 2)!;
     const third = all.find((l) => l.number === 3)!;
@@ -700,7 +823,7 @@ describe.sequential('PostgreSQL API integration', () => {
     expect((await call('/lessons/' + third.slug + '/plays', 'POST', {})).data.play.id).toBe(
       future.id,
     );
-    const final = all.find((l) => l.number === 90)!;
+    const final = all.at(-1)!;
     expect((await call('/lessons/' + final.slug + '/plays', 'POST', {})).status).toBe(403);
     for (const role of ['ADMIN'] as const) {
       await db.user.update({ where: { id: actor.id }, data: { role } });
@@ -720,20 +843,21 @@ describe.sequential('PostgreSQL API integration', () => {
     ).toBe(true);
     await db.user.update({ where: { id: actor.id }, data: { role: 'SUBSCRIBER' } });
     expect((await call('/lessons/' + final.slug + '/plays', 'POST', {})).status).toBe(403);
-    // Same-number branches have their own sequential path; a D31 completion
-    // unlocks D32, not F32. A common chapter accepts either completed variant.
-    const completed = new Set(all.filter((l) => l.number <= 30).map((l) => l.content.manifest.id));
-    completed.add(readyLessons.get('episode-31d')!.content.manifest.id);
-    expect(lessonAvailability(readyLessons.get('episode-32d')!, completed).locked).toBe(false);
-    expect(lessonAvailability(readyLessons.get('episode-32f')!, completed).locked).toBe(true);
-    for (const l of all.filter((l) => l.number >= 32 && l.number <= 45 && l.route === 'D'))
+    // The alternate routes run from chapter 29 through 42 in the intensive edition.
+    const completed = new Set(all.filter((l) => l.number < 29).map((l) => l.content.manifest.id));
+    completed.add(readyLessons.get('en-a2-v3-029')!.content.manifest.id);
+    expect(lessonAvailability(readyLessons.get('en-a2-v3-030')!, completed).locked).toBe(false);
+    expect(lessonAvailability(readyLessons.get('en-a2-v3-030b')!, completed).locked).toBe(true);
+    for (const l of all.filter((l) => l.number >= 30 && l.number <= 42 && l.route === 'D'))
       completed.add(l.content.manifest.id);
-    expect(lessonAvailability(readyLessons.get('episode-46')!, completed).locked).toBe(false);
+    expect(lessonAvailability(readyLessons.get('en-a2-v3-043')!, completed).locked).toBe(false);
   });
   it('loads chat memory only from owned, earlier completed chapters on the pinned route', async () => {
     const { readyLessons } = await import('../../apps/api/src/course-catalog.js');
     const { storyMemory } = await import('../../apps/api/src/chat-memory.js');
-    const all = [...readyLessons.values()];
+    const all = [...readyLessons.values()].filter(
+      (l) => l.course.language === 'en' && l.course.level === 'A2',
+    );
     const actor = await db.user.create({
       data: { email: 'memory@example.test', excludedFromAnalytics: true },
     });
@@ -752,7 +876,12 @@ describe.sequential('PostgreSQL API integration', () => {
       const content = structuredClone(lesson.content);
       content.manifest.version = '77.0.' + ++sequence;
       const lines = content.scenes.filter((scene) => scene.layout === 'line');
+      // In this edition Ada can recall only her own observed dialogue.
+      lines[0]!.speakerId = 'ada';
       lines[0]!.text = marker;
+      lines[1]!.speakerId = 'ada';
+      lines[2]!.speakerId = 'owen';
+      lines[2]!.text = 'OTHER_SPEAKER';
       lines[1]!.text = 'HIDDEN_LINE';
       content.characters[0]!.knownFacts.push('PRIVATE_OTHER_CHARACTER');
       const version = await db.contentVersion.create({
@@ -774,7 +903,7 @@ describe.sequential('PostgreSQL API integration', () => {
           state: {
             ...initialState(content),
             sceneId: content.scenes.find((s) => s.terminal)!.id,
-            visited: [lines[0]!.id, content.scenes.find((s) => s.terminal)!.id],
+            visited: [lines[0]!.id, lines[2]!.id, content.scenes.find((s) => s.terminal)!.id],
           },
         },
       });
@@ -800,6 +929,7 @@ describe.sequential('PostgreSQL API integration', () => {
       'FUTURE_CHAPTER',
       'UNCHOSEN_BRANCH',
       'HIDDEN_LINE',
+      'OTHER_SPEAKER',
       'PRIVATE_OTHER_CHARACTER',
     ])
       expect(serialized).not.toContain(secret);
@@ -809,6 +939,7 @@ describe.sequential('PostgreSQL API integration', () => {
     expect(start.status).toBe(200);
     let play = start.data.play;
     const first = play.id;
+    const content = PlayablePackage.parse(lessonPackage);
     expect((await request('/courses/en/a2')).data.lessons[0]).toMatchObject({
       status: 'active',
       theoryOpen: true,
@@ -818,7 +949,7 @@ describe.sequential('PostgreSQL API integration', () => {
     async function act(choiceId: string, requestId = randomUUID()) {
       const input = { requestId, revision: play.revision, choiceId };
       const res = await request('/plays/' + play.id + '/actions', 'POST', input);
-      expect(res.status).toBe(200);
+      expect(res.status, JSON.stringify(res.data.error)).toBe(200);
       play = res.data.play;
       return input;
     }
@@ -828,40 +959,53 @@ describe.sequential('PostgreSQL API integration', () => {
       (await request(messages(), 'POST', { requestId: randomUUID(), text: 'Hello' })).status,
     ).toBe(409);
     for (const branch of ['keep', 'give']) {
-      for (let n = 0; n < 10; n++) await act('next');
-      expect(play.state.sceneId).toBe('grammar');
-      const attempt = await act('option-1');
-      expect(play.state.feedback).toContain('right now');
-      const again = await request('/plays/' + play.id + '/actions', 'POST', attempt);
-      expect(again.data.play.revision).toBe(play.revision);
-      expect(
-        await db.learningAttempt.count({
-          where: { sourceId: 'lesson:' + play.id + ':' + attempt.requestId },
-        }),
-      ).toBe(1);
-      await act('continue-exercise');
-      await act('next');
-      await act(branch);
-      expect((await request('/plays/' + play.id)).data.play.state.flags.kept).toBe(
-        branch === 'keep',
-      );
-      await act('next');
-      await act('next');
-      await act('next');
-      await act('next');
-      await act('next');
-      expect(play.state.sceneId).toBe('word-1');
-      if (branch === 'give') {
-        await db.skillState.updateMany({
-          where: { userId: (await request('/profile')).data.user.id, skillId: 'g04' },
-          data: { reviewDueAt: new Date(Date.now() - 1000) },
-        });
+      let decided = false;
+      let retried = false;
+      let reviewed = false;
+      for (let i = 0; i < 145 && play.view.layout !== 'phone'; i++) {
+        const scene = lessonScene(content, play.state.sceneId)!;
+        if (play.state.exerciseResult) {
+          await act('continue-exercise');
+          continue;
+        }
+        if (scene.id === 'u1-ticket-choice') {
+          await act('u1-' + branch);
+          expect((await request('/plays/' + play.id)).data.play.state.flags.kept).toBe(
+            branch === 'keep',
+          );
+          decided = true;
+          continue;
+        }
+        if (scene.exercise?.review) reviewed = true;
+        if (scene.exercise && !retried) {
+          const wrong = scene.choices.find((c) => c.id !== scene.exercise!.correct)!;
+          const attempt = await act(wrong.id);
+          expect(play.state.feedback).toBe(scene.exercise.feedback);
+          const again = await request('/plays/' + play.id + '/actions', 'POST', attempt);
+          expect(again.data.play.revision).toBe(play.revision);
+          expect(
+            await db.learningAttempt.count({
+              where: { sourceId: 'lesson:' + play.id + ':' + attempt.requestId },
+            }),
+          ).toBe(1);
+          retried = true;
+          continue;
+        }
+        if (
+          branch === 'give' &&
+          scene.choices.some((c) => c.target === content.lesson.gate) &&
+          !scene.exercise?.review
+        ) {
+          await db.skillState.updateMany({
+            where: { userId: (await request('/profile')).data.user.id, skillId: 'v15.01' },
+            data: { reviewDueAt: new Date(Date.now() - 1000) },
+          });
+        }
+        await act(scene.exercise?.correct ?? play.view.choices[0].id);
       }
-      for (const c of [3, 3, 3, 2, 1, 2]) await act('option-' + c);
-      if (branch === 'give') {
-        expect(play.state.sceneId).toBe('review-g04');
-        await act('option-1');
-      }
+      expect(decided).toBe(true);
+      expect(retried).toBe(true);
+      expect(reviewed).toBe(branch === 'give');
       expect(play.state.sceneId).toBe('phone');
       expect(
         (
@@ -875,24 +1019,32 @@ describe.sequential('PostgreSQL API integration', () => {
       const before = (await request(messages())).data;
       expect(before.opening).toContain(branch === 'keep' ? 'What time' : 'Did you give');
       expect(before.messages).toHaveLength(0);
+      const reply = before.phone.replies[0];
+      expect(reply.id).toBe(branch === 'keep' ? 'kept' : 'given');
       const msg = {
         requestId: randomUUID(),
-        text: branch === 'keep' ? 'At six ten.' : 'Yes, I did.',
+        text: reply.text,
+        replyId: reply.id,
+        phoneRevision: before.phone.revision,
       };
       const responses = await Promise.all([
         request(messages(), 'POST', msg),
         request(messages(), 'POST', msg),
       ]);
+      expect(responses.map((r) => r.status)).toEqual([200, 200]);
       expect(new Set(responses.map((r) => r.data.exchange.id)).size).toBe(1);
-      expect((await request(messages())).data.messages[0].reply).toBe(
-        "Thanks, Lev. I'll check the station log.",
+      const thread = (await request(messages())).data;
+      expect(thread.phone.completed).toBe(true);
+      expect(thread.messages[0].reply).toBe(
+        lessonPackage.lesson.phoneFlow.nodes[0]!.replies.find((r) => r.id === reply.id)!
+          .response[0]!.text,
       );
       await act('finish');
       expect(play.state.sceneId).toBe('end');
       expect(play.view.studySummary).toMatchObject({
         wordCount: 23,
-        grammar: [{ key: 'g04', title: 'Present Simple и Present Continuous' }],
-        topics: { vocabulary: ['Общественный транспорт и маршрут'] },
+        grammar: [{ key: 'g04-q24d963ac', title: 'Present Simple и Present Continuous' }],
+        topics: { vocabulary: ['Транспорт и билеты'] },
       });
       expect(play.view.studySummary.vocabulary).toHaveLength(23);
       expect((await request(messages())).data.messages).toHaveLength(1);
@@ -931,7 +1083,7 @@ describe.sequential('PostgreSQL API integration', () => {
         expect(ret[0].data.play.id).toBe(ret[1].data.play.id);
         play = ret[0].data.play;
         expect(play.runNumber).toBe(2);
-        expect(play.state.sceneId).toBe('arrival');
+        expect(play.state.sceneId).toBe('u1-arrival');
         expect((await request('/courses/en/a2')).data.lessons[0]).toMatchObject({
           status: 'active',
           theoryOpen: true,
@@ -946,9 +1098,9 @@ describe.sequential('PostgreSQL API integration', () => {
       (await request('/lessons/last-row/runs')).data.runs.map((r: { ticket: string }) => r.ticket),
     ).toEqual(['owen', 'lev']);
     expect((await request('/plays/' + first + '/messages')).data.messages[0].text).toBe(
-      'At six ten.',
+      'It says 6:10 PM.',
     );
-  }, 30000);
+  }, 120000);
   it('opens only the finished version owned by the reader', async () => {
     const user = await db.user.create({
       data: { email: 'reader@example.test', passwordHash: 'fixture', name: 'Читатель' },
@@ -966,6 +1118,32 @@ describe.sequential('PostgreSQL API integration', () => {
     expect((await request('/lessons/last-row/theory', 'GET', undefined, readerCookie)).status).toBe(
       200,
     );
+    const oldVersion = await db.contentVersion.create({
+      data: {
+        packageId: legacyPackage.manifest.id,
+        version: legacyPackage.manifest.version,
+        language: 'en',
+        level: 'A2',
+        data: JSON.parse(JSON.stringify(legacyPackage)),
+      },
+    });
+    const oldRun = await db.playthrough.create({
+      data: {
+        userId: user.id,
+        contentVersionId: oldVersion.id,
+        language: 'en',
+        state: { sceneId: 'end', flags: {}, journal: [], choices: [], visited: ['end'] },
+      },
+    });
+    const archivedUrl = '/lessons/last-row/theory?playId=' + oldRun.id;
+    expect((await request(archivedUrl, 'GET', undefined, readerCookie)).data).toMatchObject({
+      archived: true,
+      slug: 'last-row',
+    });
+    expect((await request(archivedUrl)).status).toBe(404);
+    expect(
+      (await request('/lessons/last-row/theory', 'GET', undefined, readerCookie)).data.slug,
+    ).toBe('en-a2-v3-001');
     const archived = structuredClone(lessonPackage);
     archived.manifest.version = '1.0.0';
     archived.lesson.notes[0]!.meaning = 'перевод из первой версии';
@@ -1008,56 +1186,9 @@ describe.sequential('PostgreSQL API integration', () => {
       ).notes[0]?.meaning,
     ).toBe(archived.lesson.notes[0]!.meaning);
   });
-  it('pins inherited story decisions and takes fresh history only when replaying', async () => {
-    const start = (await request('/lessons/letter-l/plays', 'POST', {})).data.play;
-    expect(start.state.flags).toMatchObject({ kept: false, 'known.kept': true });
-    let play = start;
-    for (let i = 0; i < 7; i++)
-      play = (
-        await request('/plays/' + play.id + '/actions', 'POST', {
-          requestId: randomUUID(),
-          revision: play.revision,
-          choiceId: 'next',
-        })
-      ).data.play;
-    expect(play.state.sceneId).toBe('ticket-given-1');
-    const before = await db.playthrough.findUniqueOrThrow({ where: { id: start.id } });
-    const first = (await request('/lessons/last-row/runs')).data.runs[0];
-    await db.playthrough.update({
-      where: { id: first.id },
-      data: {
-        state: {
-          sceneId: 'end',
-          flags: { kept: true },
-          visited: ['end'],
-          choices: [],
-          journal: [],
-        },
-      },
-    });
-    expect((await request('/plays/' + start.id)).data.play.state.flags.kept).toBe(false);
-    const c = await db.contentVersion.findUniqueOrThrow({ where: { id: before.contentVersionId } });
-    const content = JSON.parse(JSON.stringify(c.data));
-    await db.playthrough.update({
-      where: { id: start.id },
-      data: {
-        state: {
-          sceneId: 'end',
-          flags: play.state.flags,
-          visited: ['phone', 'end'],
-          choices: [],
-          journal: [],
-        },
-      },
-    });
-    const fresh = (await request('/plays/' + start.id + '/replay', 'POST', {})).data.play;
-    expect(fresh.state.flags.kept).toBe(true);
-    expect((await request('/plays/' + start.id)).data.play.state.flags.kept).toBe(false);
-    expect(content.lesson.contact).toBe('nell');
-  });
-  it('keeps routes, ending permissions and post-season reviews bound to owned attempts', async () => {
+  async function storyFixture(email: string) {
     const actor = await db.user.create({
-      data: { email: 'season@example.test', passwordHash: 'fixture', name: 'Сезон', role: 'ADMIN' },
+      data: { email, passwordHash: 'fixture', name: 'Сезон', role: 'ADMIN' },
     });
     const token = randomBytes(32).toString('hex'),
       ownedCookie = 'langplot_session=' + token;
@@ -1094,44 +1225,98 @@ describe.sequential('PostgreSQL API integration', () => {
         },
       });
     }
+    return { actor, call, seed };
+  }
+  it('pins inherited story decisions and takes fresh history only when replaying', async () => {
+    const { call, seed } = await storyFixture('inherited@example.test');
+    const first = await seed('en-a2-v3-001', { kept: false });
+    const start = (await call('/lessons/en-a2-v3-002/plays', 'POST', {})).data.play;
+    expect(start.state.flags).toMatchObject({ kept: false, 'known.kept': true });
+    const move = await call('/plays/' + start.id + '/actions', 'POST', {
+      requestId: randomUUID(),
+      revision: start.revision,
+      choiceId: start.view.choices[0].id,
+    });
+    expect(move.status).toBe(200);
+    const play = move.data.play;
+    expect(play.state.sceneId).toBe('u2-line-1');
+    const before = await db.playthrough.findUniqueOrThrow({ where: { id: start.id } });
+    await db.playthrough.update({
+      where: { id: first.id },
+      data: {
+        state: {
+          sceneId: 'end',
+          flags: { kept: true },
+          visited: ['end'],
+          choices: [],
+          journal: [],
+        },
+      },
+    });
+    expect((await call('/plays/' + start.id)).data.play.state.flags.kept).toBe(false);
+    const c = await db.contentVersion.findUniqueOrThrow({ where: { id: before.contentVersionId } });
+    const content = JSON.parse(JSON.stringify(c.data));
+    await db.playthrough.update({
+      where: { id: start.id },
+      data: {
+        state: {
+          sceneId: 'end',
+          flags: play.state.flags,
+          visited: ['phone', 'end'],
+          choices: [],
+          journal: [],
+        },
+      },
+    });
+    const fresh = (await call('/plays/' + start.id + '/replay', 'POST', {})).data.play;
+    expect(fresh.state.flags.kept).toBe(true);
+    expect((await call('/plays/' + start.id)).data.play.state.flags.kept).toBe(false);
+    expect(content.lesson.contact).toBe('jo');
+  });
+  it('keeps routes, ending permissions and post-season reviews bound to owned attempts', async () => {
+    const { actor, call, seed } = await storyFixture('season@example.test');
     try {
-      await seed('episode-21', { 'e21.a': true });
-      await seed('episode-24', { 'e24.a': true });
-      await seed('episode-30', { 'e30.a': true, 'story.route-f': false });
-      const first = (await call('/lessons/episode-31f/plays', 'POST', {})).data.play;
+      await seed('en-a2-v3-028', { 'e30.a': true, 'story.route-f': false });
+      const first = (await call('/lessons/en-a2-v3-029b/plays', 'POST', {})).data.play;
       expect(first.state.flags['story.route-f']).toBe(true);
-      expect((await call('/lessons/episode-31f/runs')).data.course.nextLesson.slug).toBe(
-        'episode-32f',
+      expect((await call('/lessons/en-a2-v3-029b/runs')).data.course.nextLesson.slug).toBe(
+        'en-a2-v3-030b',
       );
-      await seed('episode-85', { 'e85.a': true, 'ending.h': true, 'ending.f': false });
+      await seed('en-a2-v3-085', { 'e85.a': true, 'ending.h': true, 'ending.f': false });
       await db.skillState.create({
         data: {
           userId: actor.id,
           language: 'en',
-          skillId: 'g04',
+          skillId: 'v15.01',
           attempts: 1,
           successes: 0,
           reviewDueAt: new Date(Date.now() - 1000),
         },
       });
-      let play = (await call('/lessons/episode-90/plays', 'POST', {})).data.play;
+      let play = (await call('/lessons/en-a2-v3-086/plays', 'POST', {})).data.play;
       const content = PlayablePackage.parse(
-        JSON.parse(readFileSync('content/lessons/episode-90.json', 'utf8')),
+        JSON.parse(readFileSync('content/lessons/en-a2-v3-086.json', 'utf8')),
       );
-      for (let i = 0; i < 90 && play.state.sceneId !== 'end'; i++) {
+      for (let i = 0; i < 250 && play.state.sceneId !== 'end'; i++) {
         const scene = lessonScene(content, play.state.sceneId)!;
         if (scene.layout === 'phone') {
           const message = (await call('/plays/' + play.id + '/messages')).data;
-          expect(message.opening).toContain('The hall is quiet');
-          await call('/plays/' + play.id + '/messages', 'POST', {
+          expect(message.opening).toContain('keep your note');
+          const reply = message.phone.replies[0];
+          const response = await call('/plays/' + play.id + '/messages', 'POST', {
             requestId: randomUUID(),
-            text: 'I wrote the word as I heard it.',
+            text: reply.text,
+            replyId: reply.id,
+            phoneRevision: message.phone.revision,
           });
+          expect(response.data.phone.completed).toBe(true);
         }
         const result = await call('/plays/' + play.id + '/actions', 'POST', {
           requestId: randomUUID(),
           revision: play.revision,
-          choiceId: scene.exercise?.correct ?? scene.choices[0]!.id,
+          choiceId: play.state.exerciseResult
+            ? 'continue-exercise'
+            : (scene.exercise?.correct ?? play.view.choices[0].id),
         });
         expect(result.status).toBe(200);
         play = result.data.play;
@@ -1142,7 +1327,11 @@ describe.sequential('PostgreSQL API integration', () => {
       expect(review.view.postReview).toBe(true);
       const repeated = (await call('/plays/' + original + '/review', 'POST', {})).data.play;
       expect(repeated.id).toBe(review.id);
-      const reviewScene = lessonScene(content, review.state.sceneId)!;
+      const { withCourseReview } = await import('../../apps/api/src/course-review.js');
+      const reviewScene = lessonScene(
+        withCourseReview(content, review.state.flags),
+        review.state.sceneId,
+      )!;
       const result = await call('/plays/' + review.id + '/actions', 'POST', {
         requestId: randomUUID(),
         revision: review.revision,
@@ -1154,13 +1343,13 @@ describe.sequential('PostgreSQL API integration', () => {
       ).toBeUndefined();
       const replay = (await call('/plays/' + original + '/replay', 'POST', {})).data.play;
       expect(replay.id).not.toBe(review.id);
-      expect(replay.state.sceneId).toBe('arrival');
-      expect((await call('/lessons/episode-90/theory')).status).toBe(200);
+      expect(replay.state.sceneId).toBe(content.scenes[0]!.id);
+      expect((await call('/lessons/en-a2-v3-086/theory')).status).toBe(200);
       expect((await request('/plays/' + original + '/review', 'POST', {})).status).toBe(404);
     } finally {
       await db.user.delete({ where: { id: actor.id } });
     }
-  }, 45000);
+  }, 120000);
   it('marks unfinished work as interrupted after restart', async () => {
     const user = await db.user.findUniqueOrThrow({ where: { email: 'owner@example.test' } });
     const job = await db.studioJob.create({

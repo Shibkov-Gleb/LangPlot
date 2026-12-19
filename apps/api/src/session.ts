@@ -130,10 +130,12 @@ export async function startGuest(req: Request, res: Response) {
         excludedFromAnalytics: isQaRequest(req),
       },
     });
-    await tx.productVisit.updateMany({
-      where: { id: visitId, userId: null },
-      data: { userId: guest.id },
-    });
+    if (visitId) {
+      await tx.productVisit.updateMany({
+        where: { id: visitId, userId: null },
+        data: { userId: guest.id },
+      });
+    }
     return issueSession(req, res, tx, guest);
   });
   send().json(GuestSessionResponse.parse({ guest: true }));

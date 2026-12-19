@@ -24,30 +24,6 @@ test('предыстория сохраняется, журнал обновля
   const actor = (await registered.json()).user;
   const button = (name: string) => page.getByRole('button', { name, exact: true });
   const outerTab = (name: string) => page.getByRole('tab', { name, exact: true });
-  async function seed(slug: string) {
-    const c = PlayablePackage.parse(
-      JSON.parse(readFileSync('content/lessons/' + slug + '.json', 'utf8')),
-    );
-    const v = await db.contentVersion.upsert({
-      where: { packageId_version: { packageId: c.manifest.id, version: c.manifest.version } },
-      update: {},
-      create: {
-        packageId: c.manifest.id,
-        version: c.manifest.version,
-        language: 'en',
-        level: 'A2',
-        data: JSON.parse(JSON.stringify(c)),
-      },
-    });
-    return db.playthrough.create({
-      data: {
-        userId: actor.id,
-        contentVersionId: v.id,
-        language: 'en',
-        state: { ...initialState(c), sceneId: 'end', visited: ['end'] },
-      },
-    });
-  }
   try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/courses/en/a2?tab=story');
@@ -93,7 +69,7 @@ test('предыстория сохраняется, журнал обновля
     await page.screenshot({ path: info.outputPath('story-early.png'), fullPage: true });
     const first = await db.playthrough.findFirstOrThrow({ where: { userId: actor.id } });
     const state = initialState(
-      PlayablePackage.parse(JSON.parse(readFileSync('content/lessons/last-row.json', 'utf8'))),
+      PlayablePackage.parse(JSON.parse(readFileSync('content/lessons/en-a2-v3-001.json', 'utf8'))),
     );
     await db.playthrough.update({
       where: { id: first.id },
@@ -101,27 +77,30 @@ test('предыстория сохраняется, журнал обновля
         state: {
           ...state,
           sceneId: 'end',
-          visited: ['arrival', 'line-4', 'line-5', 'line-6', 'end'],
+          visited: ['u1-arrival', 'u1-line-4', 'u1-line-5', 'u1-line-6', 'end'],
         },
       },
     });
-    await seed('tea-at-the-door');
-    const third = (
-      await (
-        await context.request.post('/api/lessons/glove-on-a-saucer/plays', { data: {} })
-      ).json()
+    const second = (
+      await (await context.request.post('/api/lessons/en-a2-v3-002/plays', { data: {} })).json()
     ).play;
     await db.playthrough.update({
-      where: { id: third.id },
+      where: { id: second.id },
       data: {
         state: {
-          ...third.state,
-          sceneId: 'line-6',
-          visited: ['arrival', 'line-1', 'line-4', 'line-5', 'line-6'],
+          ...second.state,
+          sceneId: 'u3-expanded-main-18',
+          visited: [
+            'u2-arrival',
+            'u2-line-1',
+            'u3-expanded-main-7',
+            'u3-expanded-main-9',
+            'u3-expanded-main-18',
+          ],
         },
       },
     });
-    await page.goto('/play/glove-on-a-saucer');
+    await page.goto('/play/en-a2-v3-002');
     await outerTab('Сюжет').click();
     await outerTab('Персонажи').click();
     await page.locator('.story-people > nav button').filter({ hasText: 'Дот Керр' }).click();
@@ -129,7 +108,7 @@ test('предыстория сохраняется, журнал обновля
     await expect(page.locator('.story-person > header')).toContainText('Сестра Оуэна Керра');
     await page.screenshot({ path: info.outputPath('story-character.png'), fullPage: true });
     await page.goto('/courses/en/a2?tab=story');
-    await expect(page.locator('.story-current')).toContainText('Урок 3');
+    await expect(page.locator('.story-current')).toContainText('Урок 2');
     await outerTab('Персонажи').click();
     await page.locator('.story-people > nav button').filter({ hasText: 'Дот Керр' }).click();
     await expect(page.locator('.story-person')).toContainText('Дот — сестра Оуэна');
@@ -143,20 +122,20 @@ test('предыстория сохраняется, журнал обновля
           ...state,
           sceneId: 'phone',
           flags: { kept: true },
-          visited: ['arrival', 'line-4', 'line-5', 'phone'],
+          visited: ['u1-arrival', 'u1-line-4', 'u1-line-5', 'phone'],
         },
       },
     });
     await page.goto('/play/last-row');
     await page
-      .getByRole('textbox', { name: 'Сообщение Мэй' })
+      .getByRole('textbox', { name: 'Сообщение — Мэй Роу' })
       .fill('I want to ask about the voice.');
     await outerTab('Сюжет').click();
     await outerTab('Персонажи').click();
     await page.locator('.story-people > nav button').filter({ hasText: 'Дот Керр' }).click();
     await expect(page.locator('.story-person')).not.toContainText('Дот — сестра Оуэна');
     await outerTab('Урок').click();
-    await expect(page.getByRole('textbox', { name: 'Сообщение Мэй' })).toHaveValue(
+    await expect(page.getByRole('textbox', { name: 'Сообщение — Мэй Роу' })).toHaveValue(
       'I want to ask about the voice.',
     );
     expect(errors).toEqual([]);

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { PrismaClient } from '../../apps/api/node_modules/@prisma/client';
+import { playChapter } from './english-a2';
 import { createHash, randomUUID } from 'node:crypto';
 
 test('с главной можно пройти полный первый урок до регистрации и сохранить его в аккаунте', async ({
@@ -12,9 +13,6 @@ test('с главной можно пройти полный первый уро
   const email = randomUUID() + '@playwright.invalid';
   let guestId: string | undefined;
   const btn = (name: string) => page.getByRole('button', { name, exact: true });
-  const next = () => btn('Дальше').click();
-  const option = (name: string) =>
-    page.locator('.lr-options button').filter({ hasText: name }).click();
   const signUp = page.getByRole('link', { name: 'Сохранить урок и зарегистрироваться' });
   try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -42,6 +40,7 @@ test('с главной можно пройти полный первый уро
     await expect(page.locator('#vocabulary dt')).toHaveCount(23);
     await page.getByRole('button', { name: 'Вернуться к уроку' }).click();
     await btn('Войти в историю').click();
+    await expect(page.locator('.lr-speech')).toHaveText('Last stop. Is this yours?');
     const token = (await context.cookies()).find((c) => c.name === 'langplot_session')!.value;
     guestId = (
       await db.session.findUniqueOrThrow({
@@ -49,40 +48,14 @@ test('с главной можно пройти полный первый уро
       })
     ).userId;
     const run = await db.playthrough.findFirstOrThrow({ where: { userId: guestId } });
-    for (let i = 0; i < 9; i++) await next();
-    await page.locator('.lr-options button').nth(0).click();
-    await expect(page.getByRole('status')).toContainText('right now');
-    await page.reload();
-    await expect(page.getByRole('status')).toContainText('right now');
-    await page.locator('.lr-options button').nth(1).click();
-    await next();
-    await option("I'll keep my ticket.");
-    for (let i = 0; i < 5; i++) await next();
-    for (const term of ['passenger', 'timetable', 'fare', 'ticket office', 'coach', 'subway'])
-      await option(term);
-    await expect(signUp).toHaveCount(0);
-    await expect(btn('Завершить урок')).toBeDisabled();
-    await page.getByRole('textbox', { name: 'Сообщение Мэй' }).fill('My ticket says 6:10 PM.');
-    await btn('Отправить сообщение').click();
-    await expect
-      .poll(
-        () =>
-          db.chatExchange.count({
-            where: { playthroughId: run.id, status: { in: ['completed', 'failed'] } },
-          }),
-        { timeout: 40000 },
-      )
-      .toBe(1);
-    if (await db.chatExchange.findFirst({ where: { playthroughId: run.id, status: 'failed' } })) {
-      await btn('Повторить отправку').click();
-      await expect
-        .poll(
-          () => db.chatExchange.count({ where: { playthroughId: run.id, status: 'completed' } }),
-          { timeout: 40000 },
-        )
-        .toBe(1);
-    }
-    await btn('Завершить урок').click();
+    const initial = (await (await context.request.get('/api/plays/' + run.id)).json()).play;
+    await playChapter(page, 'en-a2-v3-001', {
+      initial,
+      mistake: true,
+      beforePhone: async () => {
+        await expect(signUp).toHaveCount(0);
+      },
+    });
     await expect(signUp).toBeVisible();
     await page.reload();
     await expect(signUp).toBeVisible();
@@ -99,8 +72,10 @@ test('с главной можно пройти полный первый уро
     await page.locator('input[name="termsAccepted"]').check();
     await page.locator('input[name="personalDataConsent"]').check();
     await btn('Зарегистрироваться').click();
-    await page.getByRole('dialog', { name: 'Семь дней — ваша история' })
-      .getByRole('button', { name: /Начать учиться/ }).click();
+    await page
+      .getByRole('dialog', { name: 'Семь дней — ваша история' })
+      .getByRole('button', { name: /Начать учиться/ })
+      .click();
     await expect(page).toHaveURL(/\/courses\/en\/a2$/);
     await expect(
       page.locator('.course-lessons > li').first().getByRole('link', { name: 'Теория урока' }),
@@ -118,7 +93,7 @@ test('с главной можно пройти полный первый уро
     expect(await db.learningAttempt.count({ where: { userId: saved.userId } })).toBeGreaterThan(6);
     await page.goto('/dashboard');
     await expect(page.getByRole('heading', { name: 'Мои курсы', exact: true })).toBeVisible();
-    await expect(page.locator('.my-course-progress')).toContainText('1 из 90');
+    await expect(page.locator('.my-course-progress')).toContainText('1 из 86');
   } finally {
     if (guestId)
       await db.user.deleteMany({

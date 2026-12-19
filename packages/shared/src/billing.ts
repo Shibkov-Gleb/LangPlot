@@ -125,6 +125,9 @@ export const BillingResponse = z.object({
   ),
 });
 export type Billing = z.infer<typeof BillingResponse>;
+export function canBuyPeriod(state: Billing['state']) {
+  return state === 'TRIAL' || state === 'EXPIRED' || state === 'TERMINATED';
+}
 export const BillingRequest = z.object({ requestId: z.string().uuid() }).strict();
 export const RobokassaInboxFilter = z
   .object({

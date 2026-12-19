@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { PaymentAvailability } from '@/components/payment-availability';
 import { ArrowRight, Check, ShieldCheck } from 'lucide-react';
 import { Brand } from '@/components/brand';
 import { LandingAccountLink } from '@/components/landing-account-link';
@@ -41,8 +40,8 @@ export default function PublicSubscription() {
                 {commerce.price} ₽ <span>/ {commerce.periodDays} суток после пробного периода</span>
               </div>
               <p className="billing-fine">
-                7 последовательных суток с регистрации, затем отдельная покупка 30 суток (720
-                часов). Это не календарный месяц.
+                Можно оплатить заранее. Бесплатные дни сохранятся, а 30 оплаченных суток начнутся
+                после пробного периода.
               </p>
               <ul className="billing-features">
                 {[
@@ -63,8 +62,8 @@ export default function PublicSubscription() {
                 Попробовать 7 дней <ArrowRight size={17} />
               </Link>
               <p className="billing-fine" style={{ marginTop: 18 }}>
-                После пробного срока доступ закроется до оплаты. Без отдельного подтверждения заказа
-                списаний и задолженности нет.
+                Без оплаты доступ приостановится, когда закончатся 7 бесплатных суток. Ваш прогресс
+                сохранится.
               </p>
             </section>
             <aside className="billing-manage">
@@ -73,11 +72,13 @@ export default function PublicSubscription() {
                 <h2>Решение остаётся за вами</h2>
                 <p>
                   По умолчанию вы платите один раз. Для продления каждые 30 суток выберите подписку
-                  и отдельно разрешите регулярные списания.
+                  и отдельно разрешите регулярные списания. При досрочной оплате следующее списание
+                  будет через 30 суток с первого платежа. Каждый оплаченный период добавляется к
+                  оставшемуся доступу.
                 </p>
                 <p>
-                  Продление отключается в профиле. При немедленном отказе доступ закрывается, а
-                  предоплата за оставшееся время возвращается пропорционально.
+                  Продление можно отключить в профиле. При отказе от подписки мы вернём деньги за
+                  неиспользованное время. Бесплатные дни сохранятся.
                 </p>
                 <Link href="/purchase">
                   Как оформить доступ, отменить подписку и вернуть деньги
@@ -99,7 +100,6 @@ export default function PublicSubscription() {
               </section>
             </aside>
           </div>
-          <PaymentAvailability />
           <nav className="billing-legal" aria-label="Условия подписки">
             <Link href="/">На главную</Link>
             <Link href="/purchase#service">Что входит в услугу</Link>

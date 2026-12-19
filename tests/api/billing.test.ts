@@ -156,7 +156,8 @@ it('starts exactly 168 hours at registration, needs no card, and records the onb
     },
     u.cookie,
   );
-  expect(early.status).toBe(409);
+  expect(early.status).toBe(200);
+  expect((await call('/billing', 'GET', undefined, u.cookie)).data.state).toBe('TRIAL');
   expect((await card(u)).data.autoRenew).toBe(false);
   expect((await call('/billing/welcome', 'POST', {}, u.cookie)).data.welcomeSeen).toBe(true);
   expect((await call('/billing', 'GET', undefined, u.cookie)).data.welcomeSeen).toBe(true);
@@ -176,6 +177,36 @@ it('starts exactly 168 hours at registration, needs no card, and records the onb
     ).status,
   ).toBe(400);
   expect((await call('/subscription/test', 'POST', {}, u.cookie)).status).toBe(410);
+});
+it('preserves all free days on prepayment and returns the full price if cancelled during the trial', async () => {
+  const u = await account();
+  await card(u);
+  const order = await buy(u, true);
+  const result = await call(
+    '/billing/orders/' + order.id + '/simulate',
+    'POST',
+    { outcome: 'success' },
+    u.cookie,
+  );
+  expect(result.status).toBe(200);
+  const { trialEndsAt, accessUntil, nextPaymentAt, orders } = result.data;
+  expect(orders[0].start).toBe(trialEndsAt);
+  expect(Date.parse(accessUntil) - Date.parse(trialEndsAt)).toBe(30 * BILLING_DAY);
+  expect(nextPaymentAt).toBe(accessUntil);
+  const cancel = randomUUID();
+  await service.terminateNow(u.id, cancel);
+  await service.terminateNow(u.id, cancel);
+  const after = (await call('/billing', 'GET', undefined, u.cookie)).data;
+  expect(after).toMatchObject({
+    state: 'TRIAL',
+    access: true,
+    trialEndsAt,
+    accessUntil: null,
+    autoRenew: false,
+    nextPaymentAt: null,
+  });
+  expect(after.refunds).toHaveLength(1);
+  expect(after.refunds[0].amount).toBe(49900);
 });
 it('enforces expiration server-side while profile and support remain accessible', async () => {
   const u = await expired();

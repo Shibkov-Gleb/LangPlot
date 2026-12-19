@@ -26,23 +26,6 @@
   opacity: 0.85;
   margin-right: 40px;
 }
-.billing-mode {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 15px 18px;
-  border: 1px solid #34554c;
-  background: #132620;
-  border-radius: 12px;
-  color: #bbdacf;
-  font-size: 13px;
-  line-height: 1.7;
-  margin-bottom: 24px;
-}
-.billing-mode svg {
-  flex-shrink: 0;
-  margin-top: 2px;
-}
 .billing-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
@@ -120,6 +103,27 @@
 }
 .billing-status-card .button {
   margin-top: 14px;
+}
+.billing-status-card.trial-schedule {
+  margin-bottom: 26px;
+  padding-top: 12px;
+}
+.trial-schedule h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+}
+.trial-schedule p {
+  margin: 4px 0;
+  line-height: 1.6;
+}
+.trial-schedule strong {
+  color: var(--foreground, #edf5f1);
+}
+.trial-schedule a {
+  display: inline-block;
+  margin-top: 8px;
 }
 .billing-manage {
   display: grid;
@@ -620,9 +624,6 @@
   white-space: normal;
   height: auto;
   text-align: center;
-}
-.billing-mode:has(+ .error-box) {
-  margin-bottom: 12px;
 }
 @media (max-width: 600px) {
   .billing-hero {

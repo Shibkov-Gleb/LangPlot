@@ -56,6 +56,14 @@ const Response = z.object({
   }),
   billingMail: z.boolean(),
 });
+const providerErrors = {
+  ready: null,
+  checking: null,
+  missing_email: 'Нет почты плательщика. Проверьте ResultURL и сверьте операцию в журнале.',
+  signature: 'Ошибка подписи Robokassa. Проверьте пароль №2 и алгоритм хеширования.',
+  shop: 'Проверьте идентификатор и активацию магазина Robokassa.',
+  unavailable: 'Не удалось сверить платёж. Повторим проверку через минуту.',
+};
 export default function BillingAdmin() {
   const { user } = useProfile();
   const [reconcile, setReconcile] = useState<string | null>(null),
@@ -73,6 +81,7 @@ export default function BillingAdmin() {
     } | null>(null),
     [explanation, setExplanation] = useState(''),
     [exporting, setExporting] = useState(false);
+  const providerError = data?.provider.hostedHealth && providerErrors[data.provider.hostedHealth];
   const query = new URLSearchParams({ page: String(page), ...(status ? { status } : {}) });
   async function reload() {
     try {
@@ -112,40 +121,12 @@ export default function BillingAdmin() {
         <h2 id="grant-subscription-title">Выдать подписку бесплатно</h2>
         <p>
           Выберите ученика, укажите число суток и основание выдачи. Дни добавятся к текущему
-          доступу. Подключение Robokassa для этого не требуется.
+          доступу.
         </p>
         <Link className="button primary" href="/admin/students">
           Выбрать ученика
         </Link>
       </section>
-      <div className="billing-mode">
-        {data
-          ? data.provider.subscriptionsMode === 'hosted'
-            ? data.provider.hostedHealth
-              ? {
-                  ready:
-                    'Robokassa подключена. Разовые платежи и подписки доступны после окончания бесплатного доступа. Оплаченные периоды открываются автоматически.',
-                  missing_email:
-                    'Разовые платежи доступны. Для автопродления не пришла почта плательщика. Проверьте ResultURL магазина и повторите доставку уведомления по оплаченному счёту в Robokassa.',
-                  signature:
-                    'Robokassa отклонила подпись сверки. Проверьте рабочий пароль №2 и алгоритм хеширования магазина. Новые платежи приостановлены.',
-                  shop: 'Robokassa не распознала магазин. Проверьте его идентификатор и статус активации.',
-                  unavailable:
-                    'Не удалось сверить операцию с Robokassa. Следующая проверка пройдёт автоматически в течение минуты.',
-                  checking: 'Сверяем настройки с Robokassa. Обновите статус через минуту.',
-                }[data.provider.hostedHealth]
-              : 'Приём платежей приостановлен. Проверьте реквизиты, тариф, фискализацию и служебную почту.'
-            : data.provider.mode === 'robokassa'
-              ? data.provider.configured
-                ? data.provider.testMode
-                  ? 'Robokassa: тестовый режим. Реальных списаний нет.'
-                  : 'Robokassa: реальные платежи. Тестовые заказы отмечены отдельно.'
-                : 'Robokassa: настройка не завершена. Новые оплаты недоступны.'
-              : data.provider.mode === 'stub'
-                ? 'Платёжный симулятор. Тестовые заказы не являются выручкой.'
-                : 'Приём новых платежей выключен.'
-          : 'Проверяем платёжные настройки…'}
-      </div>
       {error && (
         <p className="error-box" role="alert">
           {error}
@@ -153,6 +134,11 @@ export default function BillingAdmin() {
       )}
       {data && (
         <>
+          {providerError && (
+            <p role="alert" className="error-box">
+              {providerError}
+            </p>
+          )}
           <div className="billing-admin-metrics">
             <div>
               <strong>{data.metrics.trial}</strong>На пробном доступе

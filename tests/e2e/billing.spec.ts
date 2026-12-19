@@ -45,8 +45,8 @@ test('подписка: семь дней, необязательная карт
     await expect(welcome).toBeHidden();
     await expect(page).toHaveURL(/\/dashboard\/subscription$/);
     id = (await (await context.request.get('/api/profile')).json()).user.id;
-    await expect(page.locator('.billing-status-card')).toContainText('Сейчас для вас бесплатно');
-    await expect(page.getByRole('button', { name: /К тестовой оплате/ })).toHaveCount(0);
+    await expect(page.locator('.billing-status-card')).toContainText('Бесплатные дни сохранятся');
+    await expect(page.getByRole('button', { name: /К тестовой оплате/ })).toBeVisible();
     await button('Добавить способ оплаты').click();
     const card = page.getByRole('dialog', { name: 'Добавить способ оплаты' });
     await card.getByRole('checkbox').check();
@@ -125,7 +125,10 @@ test('подписка: семь дней, необязательная карт
   }
 });
 
-test('способ оплаты можно добавить сразу из первого окна', async ({ page, context }) => {
+test('карта из первого окна, досрочная оплата и возврат без потери пробных дней', async ({
+  page,
+  context,
+}) => {
   process.loadEnvFile('.env');
   const db = new PrismaClient(),
     email = randomUUID() + '@playwright.invalid';
@@ -142,12 +145,40 @@ test('способ оплаты можно добавить сразу из пе
     await welcome
       .getByRole('button', { name: 'Добавить способ оплаты сейчас', exact: true })
       .click();
-    await expect(
-      page.getByRole('dialog', { name: 'Добавить способ оплаты', exact: true }),
-    ).toBeVisible();
-    expect((await (await context.request.get('/api/billing')).json()).autoRenew).toBe(false);
+    const card = page.getByRole('dialog', { name: 'Добавить способ оплаты', exact: true });
+    await card.getByRole('checkbox').check();
+    await card.getByRole('button', { name: 'Добавить демо-карту' }).click();
+    await expect(card).toBeHidden();
+    const snapshot = async () => (await context.request.get('/api/billing')).json();
+    const trial = await snapshot();
+    expect(trial).toMatchObject({ state: 'TRIAL', autoRenew: false });
+    await page.getByRole('radio', { name: /С автопродлением/ }).check();
+    for (const consent of await page.locator('.billing-checkout input[type=checkbox]').all())
+      await consent.check();
+    await page.getByRole('button', { name: /К тестовой оплате/ }).click();
+    await page.getByRole('button', { name: 'Подтвердить тестовую оплату' }).click();
+    await expect(page.locator('.billing-status-card')).toContainText('Подписка оплачена заранее');
+    await page.reload();
+    await expect(page.locator('.billing-status-card')).toContainText('Подписка оплачена заранее');
+    const paid = await snapshot();
+    expect(paid.orders[0].start).toBe(trial.trialEndsAt);
+    expect(Date.parse(paid.accessUntil) - Date.parse(trial.trialEndsAt)).toBe(30 * 86400000);
+    await page.getByRole('button', { name: 'Прекратить подписку сейчас' }).click();
+    const stop = page.getByRole('dialog', { name: 'Прекратить подписку сейчас?' });
+    await expect(stop).toContainText('Пробный доступ останется');
+    await expect(stop.locator('.billing-refund-preview strong')).toContainText('499');
+    await stop.getByRole('button', { name: 'Прекратить подписку сейчас' }).click();
+    await expect(page.locator('.trial-schedule')).toBeVisible();
+    expect(await snapshot()).toMatchObject({
+      state: 'TRIAL',
+      trialEndsAt: trial.trialEndsAt,
+      refunds: [{ amount: 49900 }],
+    });
   } finally {
-    if (id) await db.user.deleteMany({ where: { id } });
+    if (id) {
+      await db.billingRefund.deleteMany({ where: { userId: id } });
+      await db.user.deleteMany({ where: { id } });
+    }
     await db.$disconnect();
   }
 });

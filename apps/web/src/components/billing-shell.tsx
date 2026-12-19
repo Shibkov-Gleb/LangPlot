@@ -51,12 +51,15 @@ export function BillingShell({ user, children }: { user: Profile; children: Reac
       window.removeEventListener('focus', visible);
     };
   }, [reload, pathname]);
-  async function welcome(card = false) {
+  async function welcome(openCheckout = false) {
     if (busy) return;
     setBusy(true);
     try {
       setBilling(await api('/billing/welcome', BillingResponse, { method: 'POST', body: '{}' }));
-      if (card) router.push('/dashboard/subscription?card=1');
+      if (openCheckout)
+        router.push(
+          billing?.mode === 'stub' ? '/dashboard/subscription?card=1' : '/dashboard/subscription',
+        );
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -93,19 +96,19 @@ export function BillingShell({ user, children }: { user: Profile; children: Reac
             </span>
           </div>
           <p>
-            Карта сейчас не нужна. По окончании семи дней списания не будет: вы сами решите,
-            оформлять ли подписку.
+            Карта сейчас не нужна. Если оплатите заранее, 30 суток добавятся после бесплатных дней.
+            Без вашего согласия списаний не будет.
           </p>
           <button className="button primary" disabled={busy} onClick={() => void welcome()}>
             Начать учиться <ArrowRight size={17} />
           </button>
-          {billing.mode === 'stub' && (
+          {billing.configured && (
             <button
               className="billing-text-button"
               disabled={busy}
               onClick={() => void welcome(true)}
             >
-              Добавить способ оплаты сейчас
+              {billing.mode === 'stub' ? 'Добавить способ оплаты сейчас' : 'Оплатить заранее'}
             </button>
           )}
           {billing.testMode && (

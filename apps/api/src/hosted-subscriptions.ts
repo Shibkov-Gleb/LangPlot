@@ -1,6 +1,6 @@
 import { createHmac, randomInt, timingSafeEqual } from 'node:crypto';
 import type { Prisma } from '@prisma/client';
-import { LEGAL_VERSION, PRICE_KOPEKS, PERIOD_HOURS, rubles } from '@langplot/shared';
+import { LEGAL_VERSION, PRICE_KOPEKS, PERIOD_HOURS, canBuyPeriod, rubles } from '@langplot/shared';
 import { config } from './config.js';
 import { ApiError } from './errors.js';
 import { hostedSetupReady, hostedPaymentUrl } from './robokassa.js';
@@ -122,7 +122,7 @@ export async function beginHostedCheckout(
 ) {
   ready();
   return locked(userId, async (tx, user, account) => {
-    if (!['EXPIRED', 'TERMINATED'].includes(accessState(account, user.role)))
+    if (!canBuyPeriod(accessState(account, user.role)))
       throw new ApiError(409, 'BILLING_NOT_DUE', 'Оплачивать новый период сейчас не требуется.');
     if (!user.email || user.demoKey)
       throw new ApiError(403, 'ACCOUNT_REQUIRED', 'Войдите в зарегистрированный аккаунт.');
@@ -158,7 +158,7 @@ export async function beginHostedCheckout(
       userId,
       input.requestId,
       'HOSTED_RECURRING',
-      `Разрешаю оплату готовой подписки Robokassa ${row.subscriptionId}: ${rubles(plan.amount)} каждые 30 суток до отмены. Отключение автопродления в кабинете LangPlot или по ссылке из письма Robokassa. Почта ${row.email}. Редакция ${LEGAL_VERSION}.`,
+      `Разрешаю оплату готовой подписки Robokassa ${row.subscriptionId}: ${rubles(plan.amount)} сейчас и каждые 30 суток с первого платежа до отмены. Оплаченные периоды добавляются после оставшегося пробного и оплаченного доступа. Отключение автопродления в кабинете LangPlot или по ссылке из письма Robokassa. Почта ${row.email}. Редакция ${LEGAL_VERSION}.`,
     );
     if (!row.consentAt) {
       await tx.billingAccount.update({

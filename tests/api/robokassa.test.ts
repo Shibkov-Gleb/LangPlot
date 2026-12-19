@@ -213,6 +213,26 @@ async function paid(auto = false) {
   return { ...u, order: o };
 }
 
+it('adds a one-time purchase after the trial exactly once', async () => {
+  const u = await account();
+  const trialEndsAt = new Date(Date.now() + 4 * 86400000);
+  await db.billingAccount.update({ where: { userId: u.id }, data: { trialEndsAt } });
+  const o = await order(u);
+  states.set(o.invoiceId, { status: 100 });
+  expect((await notify(o)).status).toBe(200);
+  expect((await notify(o)).status).toBe(200);
+  const end = new Date(trialEndsAt.getTime() + 720 * 3600000);
+  expect(await db.billingOrder.findUnique({ where: { id: o.id } })).toMatchObject({
+    periodStart: trialEndsAt,
+    periodEnd: end,
+  });
+  expect(await db.billingAccount.findUnique({ where: { userId: u.id } })).toMatchObject({
+    accessUntil: end,
+    trialEndsAt,
+    nextPaymentAt: null,
+  });
+});
+
 it('signs the encoded fiscal receipt, URLs and ordered metadata; uses separate test keys', async () => {
   const u = await account(),
     o = await order(u),

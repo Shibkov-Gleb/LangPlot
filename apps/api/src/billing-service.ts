@@ -10,6 +10,7 @@ import {
   rubles,
   unusedAmount,
   nextAccessStart,
+  canBuyPeriod,
   type CheckoutInput,
 } from '@langplot/shared';
 import type { z } from 'zod';
@@ -348,14 +349,8 @@ export async function createCheckout(userId: string, input: z.infer<typeof Check
     }
     const now = new Date(),
       state = accessState(account, user.role, now);
-    if (['TRIAL', 'LEGACY', 'STAFF', 'ACTIVE'].includes(state))
-      throw new ApiError(
-        409,
-        'BILLING_NOT_DUE',
-        state === 'TRIAL'
-          ? 'Оплата станет доступна после семи бесплатных суток.'
-          : 'Сейчас оплачивать новый период не требуется.',
-      );
+    if (!canBuyPeriod(state))
+      throw new ApiError(409, 'BILLING_NOT_DUE', 'Сейчас оплачивать новый период не требуется.');
     const plan = await currentPlan(tx);
     if (input.planId !== plan.id)
       throw new ApiError(409, 'PRICE_CHANGED', 'Условия тарифа изменились. Проверьте их ещё раз.');
@@ -416,7 +411,7 @@ export async function grant(
   at: Date,
   paymentId?: string,
 ) {
-  const start = account.accessUntil && account.accessUntil >= at ? account.accessUntil : at;
+  const start = nextAccessStart(account, at);
   const end = new Date(start.getTime() + order.hours * 3600000);
   await tx.billingOrder.update({
     where: { id: order.id },
@@ -688,7 +683,7 @@ export async function removePaidEntitlement(tx: Tx, order: BillingOrder, now = n
   await tx.billingAccount.update({
     where: { userId: order.userId },
     data: {
-      accessUntil: end,
+      accessUntil: end.getTime() === account.trialEndsAt?.getTime() ? null : end,
       terminatedAt: end > now ? null : now,
       autoRenew: false,
       nextPaymentAt: null,
@@ -787,12 +782,12 @@ export async function terminateNow(userId: string, requestId: string, now = new 
       where: { userId, revokedAt: null, endAt: { gt: now } },
       data: { revokedAt: now },
     });
+    const trialContinues = account.trialEndsAt && account.trialEndsAt > now;
     await tx.billingAccount.update({
       where: { userId },
       data: {
-        accessUntil: now,
-        terminatedAt: now,
-        trialEndsAt: account.trialEndsAt && account.trialEndsAt > now ? now : account.trialEndsAt,
+        accessUntil: trialContinues ? null : now,
+        terminatedAt: trialContinues ? null : now,
         autoRenew: false,
         nextPaymentAt: null,
         revision: { increment: 1 },
@@ -807,8 +802,9 @@ export async function terminateNow(userId: string, requestId: string, now = new 
       userId,
       event.record.id,
       'TERMINATED',
-      'Доступ прекращён ' +
-        billingDate(now) +
+      (trialContinues
+        ? 'Заказ отменён. Пробный доступ сохраняется до ' + billingDate(account.trialEndsAt!)
+        : 'Доступ прекращён ' + billingDate(now)) +
         (hostedStop
           ? ', отключение списаний автоматически отправляется в Robokassa. '
           : ', продление отключено. ') +

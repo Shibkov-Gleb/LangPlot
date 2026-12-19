@@ -3,21 +3,14 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { z } from 'zod';
-import {
-  ArrowRight,
-  Check,
-  Clock3,
-  CreditCard,
-  ShieldCheck,
-  Download,
-  MessageCircle,
-} from 'lucide-react';
+import { ArrowRight, Check, Clock3, CreditCard, Download, MessageCircle } from 'lucide-react';
 import {
   BillingResponse,
   LEGAL_VERSION,
   billingDate,
   rubles,
   unusedAmount,
+  canBuyPeriod,
 } from '@langplot/shared';
 import { useBilling } from '@/components/billing-shell';
 import { useProfile } from '@/components/workspace';
@@ -167,7 +160,7 @@ export default function SubscriptionPage() {
         {loadError && <p role="alert">{loadError}</p>}
       </section>
     );
-  const current = billing.orders.find(
+  const paidPeriods = billing.orders.filter(
     (o) =>
       o.status === 'SUCCEEDED' &&
       !o.accessCancelledAt &&
@@ -175,11 +168,19 @@ export default function SubscriptionPage() {
       o.end &&
       Date.parse(o.end) > Date.now(),
   );
-  const estimated =
-    current?.start && current.end
-      ? unusedAmount(current.amount, new Date(current.start), new Date(current.end), new Date())
-      : 0;
-  const payable = ['EXPIRED', 'TERMINATED'].includes(billing.state) && billing.configured;
+  const current = paidPeriods[0];
+  const estimated = paidPeriods.reduce(
+    (sum, o) => sum + unusedAmount(o.amount, new Date(o.start!), new Date(o.end!), new Date()),
+    0,
+  );
+  const trial = billing.state === 'TRIAL';
+  const trialUntil =
+    billing.trialEndsAt && Date.parse(billing.trialEndsAt) > Date.now()
+      ? billing.trialEndsAt
+      : null;
+  const periodStart = trial && billing.trialEndsAt ? Date.parse(billing.trialEndsAt) : Date.now();
+  const periodEnd = new Date(periodStart + billing.plan.hours * 3600000);
+  const payable = canBuyPeriod(billing.state) && billing.configured;
   const hosted = billing.mode === 'robokassa' && billing.subscriptionsMode === 'hosted';
   const canChoose =
     hosted && billing.hostedCheckoutAvailable && payable && !billing.hosted?.consentAt;
@@ -207,23 +208,6 @@ export default function SubscriptionPage() {
         </div>
         <img src="/assets/brand/parrot.svg" width="100" height="94" alt="" />
       </header>
-      <div className="billing-mode">
-        <ShieldCheck size={18} />
-        <span>
-          {billing.mode === 'disabled' || !billing.configured ? (
-            'Оплата временно недоступна. Ваш прогресс сохранён.'
-          ) : billing.testMode ? (
-            <>
-              <strong>Тестовый режим оплаты.</strong> Реальные деньги не списываются.
-            </>
-          ) : (
-            <>
-              <strong>Оплата через Robokassa.</strong> Данные карты вводятся на защищённой платёжной
-              странице.
-            </>
-          )}
-        </span>
-      </div>
       {message && (
         <p className="billing-message" role="status">
           {message}
@@ -241,8 +225,31 @@ export default function SubscriptionPage() {
             <div className="billing-price">
               {rubles(billing.plan.amount)} <span>/ 30 суток</span>
             </div>
-            <p>720 часов доступа. Цена за весь период.</p>
+            <p>
+              {billing.testMode && billing.configured
+                ? 'Тестовая оплата без списания денег.'
+                : '720 часов доступа. Цена за весь период.'}
+            </p>
           </div>
+          {trial && billing.trialEndsAt && (
+            <div className="billing-status-card trial-schedule">
+              <h3>
+                <Clock3 size={19} aria-hidden="true" /> Бесплатные дни сохранятся
+              </h3>
+              <p>
+                Пробный доступ до <strong>{billingDate(billing.trialEndsAt)}</strong>.
+              </p>
+              {payable && (
+                <p>
+                  При оплате сейчас 30 суток начнутся сразу после пробного периода. Доступ будет
+                  открыт до <strong>{billingDate(periodEnd)}</strong>.
+                </p>
+              )}
+              <Link className="billing-text-button" href="/dashboard">
+                Продолжить учиться
+              </Link>
+            </div>
+          )}
           {canChoose && (
             <fieldset className="billing-choice" disabled={busy}>
               <legend>Как вам удобнее?</legend>
@@ -265,7 +272,7 @@ export default function SubscriptionPage() {
                     <strong>{value ? 'С автопродлением' : 'Один период'}</strong>
                     <small>
                       {value
-                        ? 'Каждые 30 суток. Отключение в кабинете.'
+                        ? 'Привязать карту при оплате. Затем каждые 30 суток.'
                         : 'Один платёж без следующих списаний.'}
                     </small>
                   </span>
@@ -274,23 +281,6 @@ export default function SubscriptionPage() {
             </fieldset>
           )}
           {showSubscription && <HostedSubscription />}
-          {billing.state === 'TRIAL' && (
-            <div className="billing-status-card">
-              <Clock3 size={22} />
-              <h3>Сейчас для вас бесплатно</h3>
-              <p>
-                Пробный доступ до <strong>{billingDate(billing.trialEndsAt!)}</strong>. Оформить
-                платный период можно после этой даты.
-              </p>
-              <p>
-                Карта необязательна. Окончание пробного срока не создаёт задолженности и не
-                запускает оплату.
-              </p>
-              <Link className="button primary" href="/dashboard">
-                Продолжить учиться <ArrowRight size={16} />
-              </Link>
-            </div>
-          )}
           {billing.state === 'LEGACY' && (
             <div className="billing-status-card">
               <h3>Ваш бесплатный доступ сохранён</h3>
@@ -314,7 +304,13 @@ export default function SubscriptionPage() {
           )}
           {billing.state === 'ACTIVE' && (
             <div className="billing-status-card">
-              <h3>Подписка действует</h3>
+              <h3>{trialUntil && current ? 'Подписка оплачена заранее' : 'Подписка действует'}</h3>
+              {trialUntil && current && (
+                <p>
+                  До {billingDate(trialUntil)} действует пробный доступ. Затем начнётся оплаченный
+                  период.
+                </p>
+              )}
               <p>
                 Доступ до <strong>{billingDate(billing.accessUntil!)}</strong>.
               </p>
@@ -447,12 +443,13 @@ export default function SubscriptionPage() {
                 </p>
               )}
               <p className="billing-fine">
-                Первый период начнётся после подтверждения {billing.testMode ? 'тестового ' : ''}
-                платежа.{' '}
+                {trial
+                  ? 'Оплата сейчас, начало платного периода — ' +
+                    billingDate(billing.trialEndsAt!) +
+                    '. '
+                  : 'Первый период начнётся после подтверждения платежа. '}
                 {auto
-                  ? 'При подтверждении сейчас следующее продление — ' +
-                    billingDate(new Date(Date.now() + billing.plan.hours * 3600000)) +
-                    '.'
+                  ? 'При подтверждении сейчас следующее продление — ' + billingDate(periodEnd) + '.'
                   : 'Автопродление не включается.'}
               </p>
               <button
@@ -475,7 +472,7 @@ export default function SubscriptionPage() {
               </button>
             </form>
           )}
-          {!billing.access && !billing.configured && (
+          {canBuyPeriod(billing.state) && !billing.configured && (
             <p>
               Платёжная форма пока недоступна. Окончание доступа не создаёт задолженности.{' '}
               <Link href="/dashboard/contact">Напишите в поддержку</Link>.
@@ -556,8 +553,10 @@ export default function SubscriptionPage() {
               </button>
             )}
             <p>
-              Отключение продления сохраняет доступ до конца периода. Немедленное прекращение
-              закрывает доступ сейчас и запускает возврат за оставшееся время.
+              Отключение продления сохраняет доступ до конца периода.{' '}
+              {trialUntil
+                ? 'При отказе до начала оплаченного периода вернём всю предоплату. Бесплатные дни сохранятся.'
+                : 'Немедленное прекращение закрывает доступ сейчас и запускает возврат за оставшееся время.'}
             </p>
             {billing.state === 'ACTIVE' && (
               <button className="billing-danger" onClick={() => setDialog('terminate')}>
@@ -642,7 +641,16 @@ export default function SubscriptionPage() {
                       </small>
                     </td>
                     <td>
-                      {o.accessCancelledAt ? 'Прекращён' : o.end ? billingDate(o.end) : 'Не открыт'}
+                      {o.accessCancelledAt ? (
+                        'Прекращён'
+                      ) : o.end ? (
+                        <>
+                          {o.start && <small>С {billingDate(o.start)}</small>}До{' '}
+                          {billingDate(o.end)}
+                        </>
+                      ) : (
+                        'Не открыт'
+                      )}
                     </td>
                     <td>
                       {o.checkoutAvailable && billing.mode === 'robokassa' ? (
@@ -791,7 +799,11 @@ export default function SubscriptionPage() {
           onClose={() => setDialog(null)}
         >
           <p>
-            Доступ к курсам закроется сразу. Прогресс останется в аккаунте.
+            {trialUntil
+              ? 'Оплаченный период отменится. Пробный доступ останется до ' +
+                billingDate(trialUntil) +
+                '.'
+              : 'Доступ к курсам закроется сразу. Прогресс останется в аккаунте.'}
             {billing.hosted?.consentAt && billing.hosted.status !== 'STOPPED'
               ? ' Команда остановки списаний автоматически отправится в Robokassa. Её подтверждение появится в разделе подписки.'
               : ' Дальнейшее продление прекратится.'}
@@ -878,7 +890,7 @@ export default function SubscriptionPage() {
           <p>
             {pending?.autoRenew
               ? 'С автопродлением каждые 30 суток. Если подтвердить сейчас, следующая тестовая оплата — ' +
-                billingDate(new Date(Date.now() + billing.plan.hours * 3600000)) +
+                billingDate(periodEnd) +
                 '.'
               : 'Один период. Следующего списания не будет.'}
           </p>

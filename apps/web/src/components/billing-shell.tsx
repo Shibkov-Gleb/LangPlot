@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Clock3, ArrowRight, BookOpen } from 'lucide-react';
 import {
@@ -27,8 +27,7 @@ export function BillingShell({ user, children }: { user: Profile; children: Reac
   const [billing, setBilling] = useState<Billing | null>(null),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false);
-  const pathname = usePathname(),
-    router = useRouter();
+  const pathname = usePathname();
   const reload = useCallback(async () => {
     try {
       setBilling(await api('/billing', BillingResponse));
@@ -51,15 +50,17 @@ export function BillingShell({ user, children }: { user: Profile; children: Reac
       window.removeEventListener('focus', visible);
     };
   }, [reload, pathname]);
-  async function welcome(openCheckout = false) {
+  useEffect(() => {
+    if (billing?.state !== 'TRIAL' || !billing.trialEndsAt) return;
+    const remaining = Date.parse(billing.trialEndsAt) - Date.now();
+    const timer = setTimeout(() => void reload(), Math.max(0, remaining) + 250);
+    return () => clearTimeout(timer);
+  }, [billing?.state, billing?.trialEndsAt, reload]);
+  async function welcome() {
     if (busy) return;
     setBusy(true);
     try {
       setBilling(await api('/billing/welcome', BillingResponse, { method: 'POST', body: '{}' }));
-      if (openCheckout)
-        router.push(
-          billing?.mode === 'stub' ? '/dashboard/subscription?card=1' : '/dashboard/subscription',
-        );
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -96,24 +97,12 @@ export function BillingShell({ user, children }: { user: Profile; children: Reac
             </span>
           </div>
           <p>
-            Карта сейчас не нужна. Если оплатите заранее, 30 суток добавятся после бесплатных дней.
-            Без вашего согласия списаний не будет.
+            Карта сейчас не нужна. После семи бесплатных суток вы сможете оформить подписку.
+            Автоматического списания в конце пробного срока не будет.
           </p>
           <button className="button primary" disabled={busy} onClick={() => void welcome()}>
             Начать учиться <ArrowRight size={17} />
           </button>
-          {billing.configured && (
-            <button
-              className="billing-text-button"
-              disabled={busy}
-              onClick={() => void welcome(true)}
-            >
-              {billing.mode === 'stub' ? 'Добавить способ оплаты сейчас' : 'Оплатить заранее'}
-            </button>
-          )}
-          {billing.testMode && (
-            <small>Платежи работают в тестовом режиме. Реальных списаний нет.</small>
-          )}
           {error && (
             <p className="error-box" role="alert">
               {error}

@@ -63,6 +63,16 @@ export function accessState(account: BillingAccount, role: User['role'], now = n
   if (account.trialEndsAt && account.trialEndsAt > now) return 'TRIAL' as const;
   return 'EXPIRED' as const;
 }
+export function requireCheckoutDue(state: ReturnType<typeof accessState>) {
+  if (!canBuyPeriod(state))
+    throw new ApiError(
+      409,
+      'BILLING_NOT_DUE',
+      state === 'TRIAL'
+        ? 'Оформить подписку и привязать карту можно после семи бесплатных суток.'
+        : 'Сейчас оплачивать новый период не требуется.',
+    );
+}
 export async function hasCourseAccess(user: User, now = new Date()) {
   if (isStaff(user.role) || user.demoKey?.startsWith('guest-lesson:')) return true;
   const account = await ensure(db, user);
@@ -282,7 +292,8 @@ export async function cancelPending(tx: Tx, userId: string) {
 }
 export async function attachStubCard(userId: string, requestId: string) {
   configured();
-  await locked(userId, async (tx, _user, account) => {
+  await locked(userId, async (tx, user, account) => {
+    requireCheckoutDue(accessState(account, user.role));
     const accepted = await consent(
       tx,
       userId,
@@ -347,10 +358,8 @@ export async function createCheckout(userId: string, input: z.infer<typeof Check
         throw new ApiError(409, 'BILLING_IDEMPOTENCY_CONFLICT', 'Этот запрос уже использован.');
       return existing;
     }
-    const now = new Date(),
-      state = accessState(account, user.role, now);
-    if (!canBuyPeriod(state))
-      throw new ApiError(409, 'BILLING_NOT_DUE', 'Сейчас оплачивать новый период не требуется.');
+    const now = new Date();
+    requireCheckoutDue(accessState(account, user.role, now));
     const plan = await currentPlan(tx);
     if (input.planId !== plan.id)
       throw new ApiError(409, 'PRICE_CHANGED', 'Условия тарифа изменились. Проверьте их ещё раз.');

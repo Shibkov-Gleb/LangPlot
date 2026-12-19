@@ -1,14 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { z } from 'zod';
-import {
-  LEGAL_VERSION,
-  OkResponse,
-  BillingResponse,
-  billingDate,
-  canBuyPeriod,
-  rubles,
-} from '@langplot/shared';
+import { LEGAL_VERSION, OkResponse, BillingResponse, billingDate, rubles } from '@langplot/shared';
 import { api, body, errorText } from '@/lib/api';
 import { useBilling } from './billing-shell';
 import { Dialog } from './dialog';
@@ -167,19 +160,20 @@ export function HostedSubscription() {
                 <RefreshCw size={16} /> Проверить оплату
               </button>
               {checked && <p role="status">Подтверждения пока нет. Продолжаем проверять.</p>}
-              {billing.hostedCheckoutAvailable && canBuyPeriod(billing.state) && (
-                <details>
-                  <summary>Закрыли форму до оплаты?</summary>
-                  <button
-                    type="button"
-                    className="billing-text-button"
-                    disabled={busy}
-                    onClick={() => void checkout()}
-                  >
-                    Вернуться к оформлению в Robokassa
-                  </button>
-                </details>
-              )}
+              {billing.hostedCheckoutAvailable &&
+                ['EXPIRED', 'TERMINATED'].includes(billing.state) && (
+                  <details>
+                    <summary>Закрыли форму до оплаты?</summary>
+                    <button
+                      type="button"
+                      className="billing-text-button"
+                      disabled={busy}
+                      onClick={() => void checkout()}
+                    >
+                      Вернуться к оформлению в Robokassa
+                    </button>
+                  </details>
+                )}
             </>
           ) : subscription?.status === 'STOPPED' ? (
             <p>Отключение в Robokassa подтверждено. Новых списаний по этой подписке не будет.</p>
@@ -191,14 +185,7 @@ export function HostedSubscription() {
           ) : (
             <p>
               {subscription?.lastPaidAt && (
-                <>
-                  Последний платёж — {billingDate(subscription.lastPaidAt)}. Следующее плановое
-                  списание —{' '}
-                  {billingDate(
-                    new Date(Date.parse(subscription.lastPaidAt) + billing.plan.hours * 3600000),
-                  )}
-                  .{' '}
-                </>
+                <>Последний платёж — {billingDate(subscription.lastPaidAt)}. </>
               )}
               Robokassa продлевает подписку за {price} каждые 30 суток до отмены.
             </p>
@@ -217,8 +204,8 @@ export function HostedSubscription() {
       ) : !subscription?.emailVerified ? (
         <>
           <p>
-            Для автопродления подтвердите почту аккаунта. Затем укажите тот же адрес в Robokassa и
-            привяжите карту при первой оплате.
+            Для автопродления подтвердите почту аккаунта. В Robokassa нужно будет указать тот же
+            адрес.
           </p>
           <strong className="hosted-address">
             <Mail size={17} />
@@ -288,20 +275,14 @@ export function HostedSubscription() {
               onChange={(e) => setRenewal(e.target.checked)}
             />
             <span>
-              Разрешаю Robokassa списать {price} сейчас и затем каждые 30 суток до отмены. Отключить
-              продление можно в кабинете LangPlot или по ссылке из письма Robokassa.
+              Разрешаю Robokassa списывать {price} каждые 30 суток до отмены. Отключить продление
+              можно в кабинете LangPlot или по ссылке из письма Robokassa.
             </span>
           </label>
           <p>
             При оплате сейчас следующее списание —{' '}
-            {billingDate(new Date(Date.now() + billing.plan.hours * 3600000))}.{' '}
-            {billing.state === 'TRIAL' && (
-              <>
-                Это раньше конца оплаченного доступа. Каждая оплата добавит ещё 30 суток к вашему
-                сроку.{' '}
-              </>
-            )}
-            Форма откроется в новой вкладке.
+            {billingDate(new Date(Date.now() + billing.plan.hours * 3600000))}. Форма откроется в
+            новой вкладке.
           </p>
           <button
             type="button"

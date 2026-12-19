@@ -45,7 +45,15 @@ test('подписка: семь дней, необязательная карт
     await expect(welcome).toBeHidden();
     await expect(page).toHaveURL(/\/dashboard\/subscription$/);
     id = (await (await context.request.get('/api/profile')).json()).user.id;
-    await expect(page.locator('.billing-status-card')).toContainText('Бесплатные дни сохранятся');
+    await expect(page.locator('.billing-status-card')).toContainText('Сейчас для вас бесплатно');
+    await expect(page.getByRole('button', { name: /К тестовой оплате/ })).toHaveCount(0);
+    await expect(button('Добавить способ оплаты')).toHaveCount(0);
+    await page.screenshot({ path: info.outputPath('trial-account.png'), fullPage: true });
+    await db.billingAccount.update({
+      where: { userId: id },
+      data: { trialEndsAt: new Date(Date.now() - 1) },
+    });
+    await page.reload();
     await expect(page.getByRole('button', { name: /К тестовой оплате/ })).toBeVisible();
     await button('Добавить способ оплаты').click();
     const card = page.getByRole('dialog', { name: 'Добавить способ оплаты' });
@@ -53,12 +61,6 @@ test('подписка: семь дней, необязательная карт
     await card.getByRole('button', { name: 'Добавить демо-карту' }).click();
     await expect(card).toBeHidden();
     await expect(page.locator('.billing-manage')).toContainText('Демо-карта');
-    await page.screenshot({ path: info.outputPath('trial-account.png'), fullPage: true });
-    await db.billingAccount.update({
-      where: { userId: id },
-      data: { trialEndsAt: new Date(Date.now() - 1) },
-    });
-    await page.reload();
     await page.getByRole('radio', { name: /С автопродлением/ }).check();
     const consents = page.locator('.billing-checkout input[type=checkbox]');
     await expect(consents.nth(0)).not.toBeChecked();
@@ -125,7 +127,7 @@ test('подписка: семь дней, необязательная карт
   }
 });
 
-test('карта из первого окна, досрочная оплата и возврат без потери пробных дней', async ({
+test('старая ссылка на карту не обходит пробный срок, форма открывается после его окончания', async ({
   page,
   context,
 }) => {
@@ -135,50 +137,32 @@ test('карта из первого окна, досрочная оплата �
   let id = '';
   try {
     const signup = await context.request.post('/api/session/register', {
-      data: { ...registrationConsents, name: 'Сразу карта QA', email, password: 'Billing!42' },
+      data: { ...registrationConsents, name: 'Пробный срок QA', email, password: 'Billing!42' },
     });
     expect(signup.ok()).toBe(true);
     id = (await signup.json()).user.id;
-    await page.goto('/dashboard/subscription');
+    await page.goto('/dashboard/subscription?card=1');
     const welcome = page.getByRole('dialog', { name: 'Семь дней — ваша история' });
     await expect(welcome).toBeVisible();
-    await welcome
-      .getByRole('button', { name: 'Добавить способ оплаты сейчас', exact: true })
-      .click();
-    const card = page.getByRole('dialog', { name: 'Добавить способ оплаты', exact: true });
-    await card.getByRole('checkbox').check();
-    await card.getByRole('button', { name: 'Добавить демо-карту' }).click();
-    await expect(card).toBeHidden();
-    const snapshot = async () => (await context.request.get('/api/billing')).json();
-    const trial = await snapshot();
-    expect(trial).toMatchObject({ state: 'TRIAL', autoRenew: false });
-    await page.getByRole('radio', { name: /С автопродлением/ }).check();
-    for (const consent of await page.locator('.billing-checkout input[type=checkbox]').all())
-      await consent.check();
-    await page.getByRole('button', { name: /К тестовой оплате/ }).click();
-    await page.getByRole('button', { name: 'Подтвердить тестовую оплату' }).click();
-    await expect(page.locator('.billing-status-card')).toContainText('Подписка оплачена заранее');
-    await page.reload();
-    await expect(page.locator('.billing-status-card')).toContainText('Подписка оплачена заранее');
-    const paid = await snapshot();
-    expect(paid.orders[0].start).toBe(trial.trialEndsAt);
-    expect(Date.parse(paid.accessUntil) - Date.parse(trial.trialEndsAt)).toBe(30 * 86400000);
-    await page.getByRole('button', { name: 'Прекратить подписку сейчас' }).click();
-    const stop = page.getByRole('dialog', { name: 'Прекратить подписку сейчас?' });
-    await expect(stop).toContainText('Пробный доступ останется');
-    await expect(stop.locator('.billing-refund-preview strong')).toContainText('499');
-    await stop.getByRole('button', { name: 'Прекратить подписку сейчас' }).click();
+    await expect(welcome.getByRole('button', { name: /оплат|карт/i })).toHaveCount(0);
+    await welcome.getByRole('button', { name: /Начать учиться/ }).click();
+    await expect(welcome).toBeHidden();
     await expect(page.locator('.trial-schedule')).toBeVisible();
-    expect(await snapshot()).toMatchObject({
-      state: 'TRIAL',
-      trialEndsAt: trial.trialEndsAt,
-      refunds: [{ amount: 49900 }],
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.locator('.billing-checkout')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Добавить способ оплаты' })).toHaveCount(0);
+    await db.billingAccount.update({
+      where: { userId: id },
+      data: { trialEndsAt: new Date(Date.now() + 5000) },
     });
+    await page.reload();
+    await expect(page.locator('.trial-schedule')).toBeVisible();
+    await expect(page.getByRole('radio', { name: /С автопродлением/ })).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    expect(await db.billingCard.count({ where: { userId: id } })).toBe(0);
+    expect(await db.billingOrder.count({ where: { userId: id } })).toBe(0);
   } finally {
-    if (id) {
-      await db.billingRefund.deleteMany({ where: { userId: id } });
-      await db.user.deleteMany({ where: { id } });
-    }
+    if (id) await db.user.deleteMany({ where: { id } });
     await db.$disconnect();
   }
 });

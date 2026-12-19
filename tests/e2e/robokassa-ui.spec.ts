@@ -425,33 +425,26 @@ test('рабочая оплата: понятная цена, отдельное
   });
   expect(errors).toEqual([]);
 });
-test('в пробный период можно оплатить заранее и привязать карту через Robokassa', async ({
+test('в пробный период нет привязки карты, досрочной оплаты и формы Robokassa', async ({
   page,
 }, info) => {
   await intercept(page, { trial: true, hosted: true });
   await page.goto('/dashboard/subscription');
   const dialog = page.getByRole('dialog', { name: 'Семь дней — ваша история' });
-  await expect(dialog).toBeVisible();
   await expect(dialog).toContainText('Карта сейчас не нужна');
-  await expect(dialog.getByRole('button', { name: 'Добавить способ оплаты сейчас' })).toHaveCount(
-    0,
-  );
+  await expect(dialog.getByRole('button', { name: /оплат|карт/i })).toHaveCount(0);
   await page.screenshot({ path: info.outputPath('live-trial.png'), fullPage: true });
-  await dialog.getByRole('button', { name: 'Оплатить заранее' }).click();
+  await dialog.getByRole('button', { name: /Начать учиться/ }).click();
   await expect(dialog).toBeHidden();
-  await expect(page.getByRole('button', { name: /Перейти к оплате/ })).toBeVisible();
-  await expect(page.locator('.trial-schedule')).toContainText('Бесплатные дни сохранятся');
-  await expect(page.getByRole('radio', { name: /Один период/ })).toBeChecked();
-  await page.getByRole('radio', { name: /С автопродлением/ }).check();
-  const panel = page.getByRole('region', { name: 'Подписка через Robokassa' });
-  await panel.getByRole('button', { name: 'Получить код на почту' }).click();
-  await panel.getByLabel('Код из письма').fill('123456');
-  await panel.getByRole('button', { name: 'Подтвердить почту' }).click();
-  await expect(panel).toContainText('раньше конца оплаченного доступа');
-  await expect(panel.getByRole('button', { name: /Оформить подписку/ })).toBeDisabled();
-  await expect(page.locator('.billing-mode')).toHaveCount(0);
+  await expect(page.locator('.trial-schedule')).toContainText('Пробный доступ до');
+  await expect(page.getByRole('link', { name: 'Продолжить учиться' })).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: /Перейти к оплате|Получить код|Оформить подписку/ }),
+  ).toHaveCount(0);
+  await expect(page.getByRole('radio', { name: /С автопродлением/ })).toHaveCount(0);
+  await expect(page.locator('.billing-checkout, .billing-mode')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: info.outputPath('trial-pay.png'), fullPage: true });
+  await page.screenshot({ path: info.outputPath('trial-access.png'), fullPage: true });
 });
 
 test('напоминание видно на главной и в моих курсах, с переходом к подписке', async ({

@@ -59,7 +59,6 @@ export default function SubscriptionPage() {
   }, [returnedOrder?.status, returnedOrder?.end]);
   useEffect(() => {
     const params = new URLSearchParams(query);
-    if (params.has('card') && billing?.mode === 'stub') setDialog('card');
     if (params.get('order') && billing?.mode === 'stub') setOrder(params.get('order'));
     if (params.get('payment') === 'fail')
       setMessage(
@@ -178,8 +177,7 @@ export default function SubscriptionPage() {
     billing.trialEndsAt && Date.parse(billing.trialEndsAt) > Date.now()
       ? billing.trialEndsAt
       : null;
-  const periodStart = trial && billing.trialEndsAt ? Date.parse(billing.trialEndsAt) : Date.now();
-  const periodEnd = new Date(periodStart + billing.plan.hours * 3600000);
+  const periodEnd = new Date(Date.now() + billing.plan.hours * 3600000);
   const payable = canBuyPeriod(billing.state) && billing.configured;
   const hosted = billing.mode === 'robokassa' && billing.subscriptionsMode === 'hosted';
   const canChoose =
@@ -226,7 +224,7 @@ export default function SubscriptionPage() {
               {rubles(billing.plan.amount)} <span>/ 30 суток</span>
             </div>
             <p>
-              {billing.testMode && billing.configured
+              {billing.testMode && payable
                 ? 'Тестовая оплата без списания денег.'
                 : '720 часов доступа. Цена за весь период.'}
             </p>
@@ -234,19 +232,17 @@ export default function SubscriptionPage() {
           {trial && billing.trialEndsAt && (
             <div className="billing-status-card trial-schedule">
               <h3>
-                <Clock3 size={19} aria-hidden="true" /> Бесплатные дни сохранятся
+                <Clock3 size={19} aria-hidden="true" /> Сейчас для вас бесплатно
               </h3>
               <p>
                 Пробный доступ до <strong>{billingDate(billing.trialEndsAt)}</strong>.
               </p>
-              {payable && (
-                <p>
-                  При оплате сейчас 30 суток начнутся сразу после пробного периода. Доступ будет
-                  открыт до <strong>{billingDate(periodEnd)}</strong>.
-                </p>
-              )}
-              <Link className="billing-text-button" href="/dashboard">
-                Продолжить учиться
+              <p>
+                После этой даты здесь можно будет оплатить 30 суток или оформить подписку с
+                автопродлением. Без вашего подтверждения деньги не спишутся. Прогресс сохранится.
+              </p>
+              <Link className="button primary" href="/dashboard">
+                Продолжить учиться <ArrowRight size={16} />
               </Link>
             </div>
           )}
@@ -443,11 +439,7 @@ export default function SubscriptionPage() {
                 </p>
               )}
               <p className="billing-fine">
-                {trial
-                  ? 'Оплата сейчас, начало платного периода — ' +
-                    billingDate(billing.trialEndsAt!) +
-                    '. '
-                  : 'Первый период начнётся после подтверждения платежа. '}
+                Первый период начнётся после подтверждения платежа.{' '}
                 {auto
                   ? 'При подтверждении сейчас следующее продление — ' + billingDate(periodEnd) + '.'
                   : 'Автопродление не включается.'}
@@ -497,7 +489,7 @@ export default function SubscriptionPage() {
             </ul>
             <Link href="/purchase">Оплата, условия доступа и возврат</Link>
           </section>
-          {(billing.card || billing.mode === 'stub') && (
+          {(billing.card || (billing.mode === 'stub' && (payable || billing.state === 'ACTIVE'))) && (
             <section className="panel">
               <CreditCard size={22} />
               <h2>Способ оплаты</h2>
@@ -521,11 +513,9 @@ export default function SubscriptionPage() {
               ) : (
                 <>
                   <p>Карта не добавлена</p>
-                  <small>Можно добавить тестовый способ оплаты.</small>
-                  {billing.mode === 'stub' && (
+                  {billing.mode === 'stub' && payable && (
                     <button
                       className="button secondary"
-                      disabled={billing.mode !== 'stub'}
                       onClick={() => setDialog('card')}
                     >
                       Добавить способ оплаты
@@ -552,12 +542,16 @@ export default function SubscriptionPage() {
                 Отключить автопродление
               </button>
             )}
-            <p>
-              Отключение продления сохраняет доступ до конца периода.{' '}
-              {trialUntil
-                ? 'При отказе до начала оплаченного периода вернём всю предоплату. Бесплатные дни сохранятся.'
-                : 'Немедленное прекращение закрывает доступ сейчас и запускает возврат за оставшееся время.'}
-            </p>
+            {trial ? (
+              <p>Пробный срок закончится без списаний. Автопродление можно будет выбрать отдельно при оплате.</p>
+            ) : (
+              <p>
+                Отключение продления сохраняет доступ до конца периода.{' '}
+                {trialUntil
+                  ? 'При отказе до начала оплаченного периода вернём всю предоплату. Бесплатные дни сохранятся.'
+                  : 'Немедленное прекращение закрывает доступ сейчас и запускает возврат за оставшееся время.'}
+              </p>
+            )}
             {billing.state === 'ACTIVE' && (
               <button className="billing-danger" onClick={() => setDialog('terminate')}>
                 Прекратить подписку сейчас
@@ -740,7 +734,7 @@ export default function SubscriptionPage() {
         </a>
         <span>Все даты — по Москве (UTC+3)</span>
       </footer>
-      {dialog === 'card' && billing.mode === 'stub' && (
+      {dialog === 'card' && billing.mode === 'stub' && payable && (
         <PaymentDialog error={error} title="Добавить способ оплаты" onClose={() => setDialog(null)}>
           <p>
             Настоящая карта будет добавляться на защищённой странице Robokassa. Сейчас доступна

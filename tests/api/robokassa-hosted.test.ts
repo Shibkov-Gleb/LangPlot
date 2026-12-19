@@ -420,6 +420,27 @@ it('verifies the live signature and isolates a missing hosted email from one-tim
   expect(availability()).toMatchObject({ configured: true, hostedCheckoutAvailable: true });
   settings.ROBOKASSA_MERCHANT_LOGIN = 'qa-hosted';
 });
+it('keeps hosted checkout closed during the trial, including email verification requests', async () => {
+  enableHosted();
+  const user = await buyer();
+  await db.billingAccount.update({
+    where: { userId: user.id },
+    data: { trialEndsAt: new Date(Date.now() + 600000) },
+  });
+  const code = await call(
+    '/billing/hosted/email/code',
+    'POST',
+    { requestId: randomUUID() },
+    user.cookie,
+  );
+  const order = await call('/billing/hosted/checkout', 'POST', checkoutInput(), user.cookie);
+  for (const result of [code, order]) {
+    expect(result.status).toBe(409);
+    expect(result.data.error.code).toBe('BILLING_NOT_DUE');
+  }
+  expect(codes.has(user.email)).toBe(false);
+  expect(await db.hostedSubscription.count({ where: { userId: user.id } })).toBe(0);
+});
 it('verifies mailbox ownership once, persists wrong-code attempts and opens checkout without admin activation', async () => {
   enableHosted();
   const user = await buyer();
@@ -470,33 +491,23 @@ it('verifies mailbox ownership once, persists wrong-code attempts and opens chec
       )
     ).status,
   ).toBe(400);
-  const trialEndsAt = new Date(Date.now() + 4 * 86400000);
   await db.billingAccount.update({
     where: { userId: user.id },
-    data: { trialEndsAt },
+    data: { trialEndsAt: new Date(Date.now() + 600000) },
+  });
+  expect((await call('/billing/hosted/checkout', 'POST', input, user.cookie)).data.error.code).toBe(
+    'BILLING_NOT_DUE',
+  );
+  await db.billingAccount.update({
+    where: { userId: user.id },
+    data: { trialEndsAt: new Date(0) },
   });
   expect((await call('/billing/hosted/checkout', 'POST', input, user.cookie)).status).toBe(200);
   expect((await call('/billing/hosted/checkout', 'POST', input, user.cookie)).status).toBe(200);
   expect(
     await db.billingConsent.count({ where: { userId: user.id, kind: 'HOSTED_RECURRING' } }),
   ).toBe(1);
-  expect((await call('/billing', 'GET', undefined, user.cookie)).data.state).toBe('TRIAL');
-  for (const invoice of ['850010', '850011']) {
-    states.set(invoice, { opKey: randomUUID() });
-    expect((await classic(invoice, user.email)).status).toBe(200);
-  }
-  const orders = await db.billingOrder.findMany({
-    where: { userId: user.id },
-    orderBy: { periodStart: 'asc' },
-  });
-  expect(orders).toHaveLength(2);
-  expect(orders[0].periodStart).toEqual(trialEndsAt);
-  expect(orders[0].periodEnd).toEqual(new Date(trialEndsAt.getTime() + 30 * 86400000));
-  expect(orders[1].periodStart).toEqual(orders[0].periodEnd);
-  expect(orders[1].periodEnd).toEqual(new Date(trialEndsAt.getTime() + 60 * 86400000));
-  expect(
-    (await call('/billing/hosted/checkout', 'POST', checkoutInput(), user.cookie)).data.error.code,
-  ).toBe('BILLING_NOT_DUE');
+  expect((await call('/billing', 'GET', undefined, user.cookie)).data.access).toBe(false);
 });
 let paidUser: Awaited<ReturnType<typeof buyer>>;
 it('credits a student payment exactly once across callbacks without any admin action', async () => {

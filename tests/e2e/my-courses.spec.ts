@@ -4,6 +4,46 @@ import { test, expect } from '@playwright/test';
 import { PrismaClient } from '../../apps/api/node_modules/@prisma/client';
 import { randomUUID } from 'node:crypto';
 
+test('карточки доступных курсов показывают одно округлённое количество слов', async ({ page }) => {
+  process.loadEnvFile('.env');
+  const db = new PrismaClient();
+  const email = randomUUID() + '@playwright.invalid';
+  try {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const registration = await page.request.post('/api/session/register', {
+      data: { ...registrationConsents, name: 'Ученик', email, password: 'Ab12!x' },
+    });
+    expect(registration.ok()).toBe(true);
+    await page.request.post('/api/billing/welcome', { data: {} });
+    const catalog = await (await page.request.get('/api/catalog')).json();
+    await page.goto('/courses');
+    let checked = 0;
+    for (const world of catalog.worlds) {
+      await page
+        .getByRole('button', { name: world.language.toUpperCase() + ' ' + world.name, exact: true })
+        .click();
+      for (const level of world.levels) {
+        if (level.status !== 'available' || !level.course?.vocabulary) continue;
+        const { min, max } = level.course.vocabulary;
+        const expected = Math.round((min + max) / 2).toLocaleString('ru-RU');
+        await page
+          .getByRole('button', {
+            name: 'Подробнее: ' + world.name + ' ' + level.level,
+            exact: true,
+          })
+          .click();
+        await expect(page.locator('.catalog-preview-stats strong').nth(1)).toHaveText(expected);
+        await page.getByRole('button', { name: 'Закрыть описание курса' }).click();
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+  } finally {
+    await db.user.deleteMany({ where: { email } });
+    await db.$disconnect();
+  }
+});
+
 test('мои курсы: выбор сохраняется, повторы не сбрасывают прогресс, текущий урок продолжается', async ({
   page,
 }, info) => {

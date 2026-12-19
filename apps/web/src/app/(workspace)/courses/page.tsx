@@ -69,9 +69,8 @@ export default function CourseCatalog() {
   const pitch = coursePitch[language][level];
   const vocabulary = selected?.course?.vocabulary;
   const formatNumber = (value: number) => new Intl.NumberFormat('ru-RU').format(value);
-  const vocabularyLabel = vocabulary && (vocabulary.min === vocabulary.max
-    ? formatNumber(vocabulary.min)
-    : formatNumber(vocabulary.min) + '–' + formatNumber(vocabulary.max));
+  const vocabularyLabel =
+    vocabulary && formatNumber(Math.round((vocabulary.min + vocabulary.max) / 2));
   const enrolled = mine?.courses.some(
     (course) => course.language === language && course.level === level,
   );
@@ -257,7 +256,6 @@ export default function CourseCatalog() {
                 <div><strong>{formatNumber(selected.course?.lessonCount ?? 0)}</strong><span><BookOpen size={15} /> уроков с историей</span></div>
                 {vocabularyLabel && <div><strong>{vocabularyLabel}</strong><span>слов и выражений в программе</span></div>}
               </div>}
-              {vocabulary && vocabulary.min !== vocabulary.max && <p className="catalog-preview-route-note">Объём лексики зависит от выбранного сюжетного маршрута.</p>}
               <section><h3>Ваша история</h3><p>{pitch.story}</p></section>
               <section><h3>Что вы научитесь делать</h3><ul>{pitch.skills.map((skill) => <li key={skill}><Check size={17} /><span>{skill}</span></li>)}</ul></section>
               <section><h3>Подойдёт ли вам этот уровень?</h3><p>{levelPitch[level].audience}</p></section>

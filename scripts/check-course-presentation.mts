@@ -70,7 +70,8 @@ try {
     await expect(dialog.getByRole('heading', { level: 2 })).toHaveText(data.title);
     await expect(dialog.getByRole('heading', { name: 'Ваша история', exact: true })).toBeVisible();
     await expect(dialog.locator('li')).toHaveCount(3);
-    await expect(dialog.locator('.catalog-preview-stats')).toContainText(new Intl.NumberFormat('ru-RU').format(data.vocabulary.min));
+    const average = Math.round((data.vocabulary.min + data.vocabulary.max) / 2);
+    await expect(dialog.locator('.catalog-preview-stats strong').nth(1)).toHaveText(average.toLocaleString('ru-RU'));
     await expect(dialog.getByRole('button', { name: 'Открыть курс', exact: true })).toBeVisible();
     assert(await dialog.locator('.catalog-preview-body').evaluate((element) => element.clientHeight > 0 && getComputedStyle(element).overflowY === 'auto'));
     await screenshot('preview-' + language + '-' + level.toLowerCase());

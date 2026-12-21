@@ -526,6 +526,112 @@ describe.sequential('PostgreSQL API integration', () => {
       413,
     );
   });
+  it('attributes the first language, deduplicates steps, and saves the demo without a grade', async () => {
+    const report = '/admin/reports/acquisition';
+    const filters = {
+      source: 'vk-sample',
+      campaign: 'Языки',
+      device: 'phone',
+      medium: 'cpc',
+      creative: 'airport',
+      entry: 'demo',
+    };
+    const url = report + '?' + new URLSearchParams(filters) + '&language=es';
+    const before = (await request(url)).data.accounts;
+    const consent = analyticsCookie + '=local.' + Date.now();
+    const visit = await request('/visit', 'POST', filters, consent);
+    const token = visit.headers.getSetCookie()[0]!.split(';')[0]!;
+    const visitor = token + '; ' + consent;
+    const emit = (step: string, extras: object = {}, c = visitor) =>
+      request('/visit/step', 'POST', { step, language: 'es', ...extras }, c);
+    expect((await emit('accounts')).status).toBe(400);
+    expect((await emit('answer', { email: 'unwanted@example.test' })).status).toBe(400);
+    await emit('choose', {}, token);
+    for (const step of ['open', 'answer', 'answer', 'finish', 'form', 'submit'])
+      expect((await emit(step)).status).toBe(200);
+    await emit('open', { language: 'de' });
+    await emit('error', { reason: 'field' });
+    const demo = { language: 'es', answers: [1, 1] };
+    const email = 'sample@example.test',
+      password = randomUUID();
+    expect(
+      (
+        await request(
+          '/session/register',
+          'POST',
+          { email, password, demo: { ...demo, answers: [0, 2] } },
+          visitor,
+        )
+      ).status,
+    ).toBe(400);
+    const signed = await request('/session/register', 'POST', { email, password, demo }, visitor);
+    expect(signed.data.user).toMatchObject({
+      name: 'Исследователь',
+      language: 'es',
+      level: 'A1',
+      marketingSubscribed: false,
+    });
+    const account = signed.headers
+      .getSetCookie()
+      .find((c) => c.startsWith('langplot_session='))!
+      .split(';')[0]!;
+    expect((await request('/demo/es', 'GET', undefined, account)).data.result).toEqual(demo);
+    expect((await request('/demo/de', 'GET', undefined, account)).data.result).toBeNull();
+    expect((await request('/demo/es', 'GET', undefined, '')).status).toBe(401);
+    expect((await request(url, 'GET', undefined, account)).status).toBe(403);
+    expect((await request(report + '?device=other')).status).toBe(400);
+    expect(await db.playthrough.count({ where: { userId: signed.data.user.id } })).toBe(0);
+    const direct = await request(
+      '/session/register',
+      'POST',
+      { email: 'no-tracking@example.test', password },
+      '',
+    );
+    expect(direct.status).toBe(200);
+    const data = (await request(url)).data;
+    expect(data.accounts).toBe(before + 2);
+    expect(data.groups).toEqual([
+      {
+        ...filters,
+        language: 'es',
+        visits: 1,
+        choices: 0,
+        opens: 1,
+        answers: 1,
+        finishes: 1,
+        forms: 1,
+        attempts: 1,
+        errors: 1,
+        accounts: 1,
+        lessons: 0,
+        paid: 0,
+      },
+    ]);
+    expect(data.errors).toEqual([{ label: 'Поля формы', count: 1 }]);
+    expect((await request(url.replace('language=es', 'language=de'))).data.groups).toEqual([]);
+    const pre = (
+      await request('/admin/exports', 'POST', {
+        type: 'acquisition',
+        filters: { ...filters, language: 'es' },
+      })
+    ).data;
+    expect(pre.count).toBe(1);
+    const csv = await (
+      await fetch(base + '/admin/exports/' + pre.id, { headers: { Cookie: cookie } })
+    ).text();
+    expect(csv).toContain('Языки');
+    expect(csv.replaceAll('"', '')).toContain(
+      'vk-sample;cpc;Языки;airport;phone;es;demo;1;0;1;1;1;1;1;1;1;0;0',
+    );
+    expect(csv).not.toContain(email);
+    const second = { language: 'de', answers: [0, 1] };
+    const logged = await request('/session/login', 'POST', { email, password, demo: second }, '');
+    expect(logged.status).toBe(200);
+    expect(await db.demoResult.count({ where: { userId: signed.data.user.id } })).toBe(2);
+    await request('/visit', 'DELETE', {}, token);
+    expect((await request(url)).data).toMatchObject({ groups: [], accounts: before + 2 });
+    expect(await db.acquisitionEvent.count()).toBe(0);
+  });
   it('only creates visits with a current LangPlot opt-in, independently of VK and guest access', async () => {
     const source = 'cookie-preferences';
     const data = { source };

@@ -1,5 +1,5 @@
 // Separate from the account, payment and email consents. Bump when purposes change.
-export const analyticsCookie = 'langplot_analytics_v1';
+export const analyticsCookie = 'langplot_analytics_v2';
 export const analyticsLifetime = 90 * 86400;
 export type AnalyticsChoice = 'none' | 'local' | 'vk' | 'all';
 

@@ -3,6 +3,7 @@ import {PhoneProgress} from './phone-flow';
 import { LessonView } from './lesson-view';
 import { LEGAL_VERSION } from './legal';
 export const Language = z.enum(['en', 'de', 'es']);
+export type Language = z.infer<typeof Language>;
 export const Level = z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
 export const levels = Level.options;
 export const catalogLevels = ['A1', 'A2', 'B1'] as const;
@@ -35,9 +36,18 @@ export const roleNames: Record<Role, string> = {
 };
 export const isStaff = (role: Role) => role === 'ADMIN' || role === 'SUPERADMIN';
 export const Email = z.string().trim().toLowerCase().email().max(254);
-export const LoginInput = z.object({ email: Email, password: z.string().min(1).max(128) }).strict();
+export const demoLevels = { en: 'A2', es: 'A1', de: 'A1' } as const;
+const demoChoice = z.union([z.literal(0), z.literal(1)]);
+export const DemoResult = z
+  .object({ language: Language, answers: z.tuple([demoChoice, demoChoice]) })
+  .strict();
+export type DemoResult = z.infer<typeof DemoResult>;
+export const DemoResponse = z.object({ result: DemoResult.nullable() });
+export const LoginInput = z
+  .object({ email: Email, password: z.string().min(1).max(128), demo: DemoResult.optional() })
+  .strict();
 export const RegisterInput = LoginInput.extend({
-  name: ProfileSettings.shape.name,
+  name: ProfileSettings.shape.name.default('Исследователь'),
   password: z.string().min(6).max(128),
   termsAccepted: z.literal(true),
   personalDataConsent: z.literal(true),
@@ -46,6 +56,8 @@ export const RegisterInput = LoginInput.extend({
   advertisingConsent: z.boolean().default(false),
 }).strict();
 export const OwnerInput = RegisterInput.extend({
+  name: ProfileSettings.shape.name,
+  demo: z.never().optional(),
   token: z.string().regex(/^[a-f0-9]{64}$/),
 }).strict();
 export const Profile = ProfileSettings.merge(Selection).extend({

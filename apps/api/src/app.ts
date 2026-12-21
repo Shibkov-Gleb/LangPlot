@@ -1,11 +1,17 @@
 import express from 'express';
-import { ensureVisit, forgetVisit } from './visits.js';
+import { ensureVisit, forgetVisit, recordStep } from './visits.js';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { handleRobokassaNotification } from './robokassa-service.js';
 import { acceptHostedNotification } from './robokassa-hosted.js';
 import rateLimit from 'express-rate-limit';
-import { ProfileResponse, SessionResponse } from '@langplot/shared';
+import {
+  ProfileResponse,
+  SessionResponse,
+  DemoResponse,
+  DemoResult,
+  Language,
+} from '@langplot/shared';
 import { config, isQaRequest, localMode } from './config.js';
 import {
   requestPasswordRecovery,
@@ -26,6 +32,7 @@ import {
   requireUser,
   session,
   startGuest,
+  saveDemo,
 } from './session.js';
 
 export const app = express();
@@ -148,6 +155,7 @@ app.delete('/api/visit', async (req, res) => {
   await forgetVisit(req, res);
   res.json({ ok: true });
 });
+app.post('/api/visit/step', recordStep);
 const authLimit = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 30,
@@ -189,6 +197,19 @@ app.get('/api/session', (req, res) =>
 app.get('/api/profile', requireUser, (req, res) =>
   res.json(ProfileResponse.parse({ user: profile(req.user!) })),
 );
+app.get('/api/demo/:language', requireUser, async (req, res) => {
+  const language = Language.parse(req.params.language);
+  const result = await db.demoResult.findUnique({
+    where: { userId_language: { userId: req.user!.id, language } },
+    select: { language: true, answers: true },
+  });
+  res.json(DemoResponse.parse({ result }));
+});
+app.post('/api/demo', requireUser, async (req, res) => {
+  const result = DemoResult.parse(req.body);
+  await db.$transaction((tx) => saveDemo(tx, req.user!.id, result));
+  res.json(DemoResponse.parse({ result }));
+});
 
 export function finishRoutes() {
   app.use((_req, _res, next) => next(new ApiError(404, 'NOT_FOUND', 'Такой адрес не найден.')));

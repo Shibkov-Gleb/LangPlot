@@ -20,7 +20,7 @@ export const eligible: Prisma.UserWhereInput = {
   role: { in: ['USER', 'SUBSCRIBER'] },
   NOT: { email: { endsWith: '.invalid' } },
 };
-const learningActor: Prisma.UserWhereInput = {
+export const learningActor: Prisma.UserWhereInput = {
   OR: [
     eligible,
     {

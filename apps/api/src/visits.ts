@@ -1,8 +1,14 @@
 import { createHash, randomBytes } from 'node:crypto';
 import type { Request, Response } from 'express';
 import type { Prisma, User } from '@prisma/client';
-import { z } from 'zod';
-import { allowsVisits, analyticsChoice, analyticsCookie, analyticsLifetime } from '@langplot/shared';
+import {
+  AcquisitionInput,
+  VisitInput,
+  allowsVisits,
+  analyticsChoice,
+  analyticsCookie,
+  analyticsLifetime,
+} from '@langplot/shared';
 import { db } from './db.js';
 import { config, isQaRequest } from './config.js';
 export const variant = config.UI_VARIANT;
@@ -21,17 +27,32 @@ export async function forgetVisit(req: Request, res: Response) {
   if (id) await db.productVisit.deleteMany({ where: { id } });
   res.clearCookie(visitCookie, { path: '/api' });
 }
-const sourceSchema = z
-  .object({
-    source: z
-      .string()
-      .regex(/^[a-z0-9._-]{1,64}$/i)
-      .default('direct'),
-  })
-  .strict();
+export async function recordStep(req: Request, res: Response) {
+  const id = visitKey(req);
+  if (visitAllowed(req) && id && !isQaRequest(req) && !req.user) {
+    const data = AcquisitionInput.parse(req.body);
+    await db.$transaction(async (tx) => {
+      const visit = await tx.productVisit.findFirst({
+        where: { id, excluded: false },
+        select: { id: true },
+      });
+      if (!visit) return;
+      if (data.language)
+        await tx.productVisit.updateMany({
+          where: { id, firstLanguage: null },
+          data: { firstLanguage: data.language },
+        });
+      await tx.acquisitionEvent.createMany({
+        data: [{ visitId: id, ...data }],
+        skipDuplicates: true,
+      });
+    });
+  }
+  res.json({ ok: true });
+}
 export async function ensureVisit(req: Request, res: Response) {
   if (!visitAllowed(req)) return;
-  const { source } = sourceSchema.parse(req.body);
+  const { source, ...attribution } = VisitInput.parse(req.body);
   const prior = visitKey(req);
   if (prior && (await db.productVisit.findUnique({ where: { id: prior }, select: { id: true } })))
     return prior;
@@ -40,6 +61,7 @@ export async function ensureVisit(req: Request, res: Response) {
   await db.productVisit.create({
     data: {
       id,
+      ...attribution,
       source: source.toLowerCase(),
       variant,
       excluded: !!req.user || isQaRequest(req),

@@ -1,4 +1,30 @@
 import { z } from 'zod';
+import { Language } from './contracts';
+export const CampaignTag = z.string().regex(/^[\p{L}\p{N}_.~-]{1,96}$/u);
+export const VisitDevice = z.enum(['phone', 'tablet', 'desktop']);
+export const VisitEntry = z.enum(['home', 'demo', 'guest', 'auth', 'other']);
+export const VisitInput = z
+  .object({
+    source: z
+      .string()
+      .regex(/^[a-z0-9._-]{1,64}$/i)
+      .default('direct'),
+    medium: CampaignTag.optional(),
+    campaign: CampaignTag.optional(),
+    creative: CampaignTag.optional(),
+    device: VisitDevice.optional(),
+    entry: VisitEntry.optional(),
+  })
+  .strict();
+export const SignupError = z.enum(['field', 'terms', 'email_used', 'network', 'limit', 'server']);
+export const AcquisitionInput = z.discriminatedUnion('step', [
+  z.object({ step: z.enum(['choose', 'open', 'answer', 'finish']), language: Language }).strict(),
+  z.object({ step: z.enum(['form', 'submit']), language: Language.optional() }).strict(),
+  z
+    .object({ step: z.literal('error'), language: Language.optional(), reason: SignupError })
+    .strict(),
+]);
+export type AcquisitionInput = z.infer<typeof AcquisitionInput>;
 export const Segment = z.enum(['not-started', 'stalled', 'completed', 'registered', 'completed7']);
 export const Variant = z.enum(['original', 'first-scene']);
 export const DAY = 86400000;
@@ -18,6 +44,51 @@ export const ReportFilter = DateFilters.strict().refine(
   'Проверьте период',
 );
 export type ReportFilter = z.infer<typeof ReportFilter>;
+export const AcquisitionFilter = DateFilters.extend({
+  campaign: CampaignTag.optional(),
+  creative: CampaignTag.optional(),
+  medium: CampaignTag.optional(),
+  language: Language.optional(),
+  device: VisitDevice.optional(),
+  entry: VisitEntry.optional(),
+})
+  .strict()
+  .refine((q) => !q.from || !q.to || q.from <= q.to, 'Проверьте период');
+export type AcquisitionFilter = z.infer<typeof AcquisitionFilter>;
+export const AcquisitionReport = z.object({
+  from: z.string(),
+  to: z.string(),
+  firstTracked: z.string().nullable(),
+  accounts: z.number(),
+  sources: z.array(z.string()),
+  campaigns: z.array(z.string()),
+  creatives: z.array(z.string()),
+  rows: z.array(z.object({ step: z.string(), label: z.string(), count: z.number() })),
+  errors: z.array(z.object({ label: z.string(), count: z.number() })),
+  groups: z.array(
+    z.object({
+      source: z.string(),
+      campaign: z.string(),
+      creative: z.string(),
+      medium: z.string(),
+      language: z.string(),
+      device: z.string(),
+      entry: z.string(),
+      visits: z.number(),
+      choices: z.number(),
+      opens: z.number(),
+      answers: z.number(),
+      finishes: z.number(),
+      forms: z.number(),
+      attempts: z.number(),
+      errors: z.number(),
+      accounts: z.number(),
+      lessons: z.number(),
+      paid: z.number(),
+    }),
+  ),
+});
+export type AcquisitionReport = z.infer<typeof AcquisitionReport>;
 export const LessonReportFilter = DateFilters.extend({
   course: z.string().min(1).max(128).optional(),
 })

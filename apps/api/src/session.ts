@@ -10,6 +10,8 @@ import {
   ProfileResponse,
   GuestSessionResponse,
   LEGAL_VERSION,
+  demoLevels,
+  type DemoResult,
 } from '@langplot/shared';
 import { config, isQaRequest } from './config.js';
 import { db } from './db.js';
@@ -140,6 +142,22 @@ export async function startGuest(req: Request, res: Response) {
   });
   send().json(GuestSessionResponse.parse({ guest: true }));
 }
+// A sample is a bookmark, never a graded lesson or an unlock.
+export async function saveDemo(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  { language, answers }: DemoResult,
+) {
+  await tx.demoResult.upsert({
+    where: { userId_language: { userId, language } },
+    create: { userId, language, answers },
+    update: { answers, savedAt: new Date() },
+  });
+  await tx.courseEnrollment.createMany({
+    data: [{ userId, language, level: demoLevels[language] }],
+    skipDuplicates: true,
+  });
+}
 export async function createAccount(req: Request, res: Response, owner = false) {
   const invitation = owner ? OwnerInput.parse(req.body) : null;
   const input = invitation ?? RegisterInput.parse(req.body);
@@ -167,7 +185,9 @@ export async function createAccount(req: Request, res: Response, owner = false) 
         passwordHash,
         excludedFromAnalytics: isQaRequest(req) || input.email.endsWith('.invalid'),
         role: owner ? 'SUPERADMIN' : 'USER',
-        level: 'A2',
+        ...(input.demo
+          ? { language: input.demo.language, level: demoLevels[input.demo.language] }
+          : { level: 'A2' }),
         lastLoginAt: new Date(),
         termsAcceptedAt: new Date(),
         termsVersion: LEGAL_VERSION,
@@ -200,6 +220,7 @@ export async function createAccount(req: Request, res: Response, owner = false) 
         })),
       });
       await initializeTrial(tx, user.id, user.createdAt);
+      if (input.demo) await saveDemo(tx, user.id, input.demo);
       await attributeAccount(tx, req, user, true);
       const setCookie = await issueSession(req, res, tx, user);
       return () => setCookie().json(ProfileResponse.parse({ user: profile(user) }));
@@ -212,10 +233,10 @@ export async function createAccount(req: Request, res: Response, owner = false) 
   }
 }
 export async function login(req: Request, res: Response) {
-  const { email, password } = LoginInput.parse(req.body);
+  const { email, password, demo } = LoginInput.parse(req.body);
   const user = await db.user.findUnique({ where: { email } });
   if (!(await verifyPassword(password, user?.passwordHash))) {
-    if (user && await temporaryPasswordLogin(user.id, password, res)) return;
+    if (user && (await temporaryPasswordLogin(user.id, password, res))) return;
     throw new ApiError(401, 'INVALID_CREDENTIALS', 'Неверный адрес или пароль.');
   }
   if (!user) throw new ApiError(401, 'INVALID_CREDENTIALS', 'Неверный адрес или пароль.');
@@ -225,6 +246,7 @@ export async function login(req: Request, res: Response) {
       data: { lastLoginAt: new Date() },
     });
     if (req.guest) await mergeGuest(tx, req.guest, current.id);
+    if (demo) await saveDemo(tx, current.id, demo);
     await attributeAccount(tx, req, current, false);
     const setCookie = await issueSession(req, res, tx, current);
     return () => setCookie().json(ProfileResponse.parse({ user: profile(current) }));

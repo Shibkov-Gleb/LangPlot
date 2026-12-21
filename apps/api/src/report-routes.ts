@@ -11,6 +11,8 @@ import {
 } from '@langplot/shared';
 import { app } from './app.js';
 import { db } from './db.js';
+import { acquisition } from './acquisition.js';
+import { AcquisitionFilter } from '@langplot/shared';
 import { marketingAudience } from './marketing-preferences.js';
 
 import { ApiError } from './errors.js';
@@ -54,13 +56,59 @@ export function csv(headers: string[], rows: Cell[][]) {
   }
   return '\uFEFF' + [headers, ...rows].map((row) => row.map(quote).join(';')).join('\r\n') + '\r\n';
 }
-const kind = z.enum(['cohorts', 'lessons', 'scenes', 'students', 'contacts']);
+const kind = z.enum(['cohorts', 'lessons', 'scenes', 'students', 'contacts', 'acquisition']);
 type Kind = z.infer<typeof kind>;
 const prepared = new Map<
   string,
   { user: string; kind: Kind; id: string; file: string; count: number; until: number }
 >();
 async function exportData(tx: Tx, type: Kind, input: unknown, now: Date) {
+  if (type === 'acquisition') {
+    const r = await acquisition(tx, AcquisitionFilter.parse(input), now);
+    return {
+      period: r.from + ' — ' + r.to,
+      columns: [
+        'Источник',
+        'Канал',
+        'Кампания',
+        'Объявление',
+        'Экран',
+        'Первый язык',
+        'Вход',
+        'Визиты',
+        'Выбрали',
+        'Открыли',
+        'Ответили',
+        'Завершили демо',
+        'Открыли форму',
+        'Отправили',
+        'С ошибкой',
+        'Регистрации',
+        'Урок',
+        'Оплата',
+      ],
+      rows: r.groups.map((g) => [
+        g.source,
+        g.medium,
+        g.campaign,
+        g.creative,
+        g.device,
+        g.language,
+        g.entry,
+        g.visits,
+        g.choices,
+        g.opens,
+        g.answers,
+        g.finishes,
+        g.forms,
+        g.attempts,
+        g.errors,
+        g.accounts,
+        g.lessons,
+        g.paid,
+      ]),
+    };
+  }
   if (type === 'students' || type === 'contacts') {
     const q = CrmFilter.parse(input),
       where = await studentQuery(tx, q, now);
@@ -174,6 +222,11 @@ async function exportData(tx: Tx, type: Kind, input: unknown, now: Date) {
   };
 }
 export function reportRoutes() {
+  app.get('/api/admin/reports/acquisition', async (req, res) =>
+    res.json(
+      await snapshot((tx) => acquisition(tx, AcquisitionFilter.parse(req.query), new Date())),
+    ),
+  );
   app.get('/api/admin/reports/overview', async (req, res) =>
     res.json(
       await snapshot(

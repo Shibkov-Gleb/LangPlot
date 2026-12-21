@@ -12,6 +12,7 @@ const steps = {
   attempts: 'Отправили форму',
   errors: 'Столкнулись с ошибкой',
   accounts: 'Создали аккаунт',
+  starts: 'Начали первый урок',
   lessons: 'Завершили первый урок',
   paid: 'Впервые оплатили',
 };
@@ -69,20 +70,29 @@ export async function acquisition(tx: Tx, q: AcquisitionFilter, now: Date) {
   const firstPackages = [...allLessons.values()]
     .filter((l) => l.number === 1)
     .map((l) => l.content.manifest.id);
-  const completed = await tx.playEvent.findMany({
+  const firstVisits = new Map<string, Date>();
+  for (const visit of visits) if (visit.user) firstVisits.set(visit.user.id, visit.firstAt);
+  const actions = await tx.playEvent.findMany({
     where: {
-      terminal: true,
       fromScene: { not: null },
-      createdAt: { gte: start },
+      createdAt: { gte: start, lte: now },
       playthrough: {
-        userId: { in: visits.flatMap((v) => (v.user ? [v.user.id] : [])) },
+        userId: { in: [...firstVisits.keys()] },
         contentVersion: { packageId: { in: firstPackages } },
       },
     },
-    select: { createdAt: true, playthrough: { select: { userId: true } } },
-    orderBy: { createdAt: 'asc' },
+    select: { createdAt: true, terminal: true, playthrough: { select: { userId: true } } },
+    orderBy: { createdAt: 'desc' },
+    distinct: ['playthroughId', 'terminal'],
   });
-  const finished = new Map(completed.map((e) => [e.playthrough.userId, e.createdAt]));
+  const started = new Set<string>();
+  const finished = new Set<string>();
+  for (const action of actions) {
+    const user = action.playthrough.userId;
+    if (action.createdAt < firstVisits.get(user)!) continue;
+    started.add(user);
+    if (action.terminal) finished.add(user);
+  }
   const rows = Object.entries(steps).map(([step, label]) => ({
     step: step as keyof typeof steps,
     label,
@@ -112,12 +122,12 @@ export async function acquisition(tx: Tx, q: AcquisitionFilter, now: Date) {
       attempts: 0,
       errors: 0,
       accounts: 0,
+      starts: 0,
       lessons: 0,
       paid: 0,
     };
     grouped.set(key, group);
     const events = new Set(v.events.map((e) => e.step));
-    const lesson = v.user && finished.get(v.user.id);
     const seen = {
       visits: true,
       choices: events.has('choose'),
@@ -128,7 +138,8 @@ export async function acquisition(tx: Tx, q: AcquisitionFilter, now: Date) {
       attempts: events.has('submit'),
       errors: events.has('error'),
       accounts: !!v.user?.termsAcceptedAt,
-      lessons: !!lesson && lesson >= v.firstAt,
+      starts: !!v.user && started.has(v.user.id),
+      lessons: !!v.user && finished.has(v.user.id),
       paid: !!v.user?.payment && v.user.payment.paidAt >= v.firstAt,
     };
     for (const row of rows)

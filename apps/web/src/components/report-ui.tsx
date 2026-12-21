@@ -8,6 +8,7 @@ import { Dialog } from './dialog';
 import { api, body, errorText } from '@/lib/api';
 const tabs = [
   ['overview', 'Обзор', '/admin'],
+  ['acquisition', 'Привлечение', '/admin/acquisition'],
   ['lessons', 'Уроки', '/admin/lessons'],
   ['students', 'Ученики', '/admin/students'],
   ['campaigns', 'Рассылки', '/admin/campaigns'],

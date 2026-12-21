@@ -84,7 +84,8 @@ async function exportData(tx: Tx, type: Kind, input: unknown, now: Date) {
         'Отправили',
         'С ошибкой',
         'Регистрации',
-        'Урок',
+        'Начали урок',
+        'Завершили урок',
         'Оплата',
       ],
       rows: r.groups.map((g) => [
@@ -104,6 +105,7 @@ async function exportData(tx: Tx, type: Kind, input: unknown, now: Date) {
         g.attempts,
         g.errors,
         g.accounts,
+        g.starts,
         g.lessons,
         g.paid,
       ]),

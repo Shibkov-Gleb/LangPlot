@@ -1,0 +1,102 @@
+.traffic .report-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr));
+}
+.traffic .reset-filters {
+  display: block;
+  color: var(--mint);
+  padding: 12px 0;
+  text-align: center;
+}
+.traffic .crm-directory > header {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.traffic .report-table th {
+  min-width: 100px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.traffic .report-table th:nth-child(-n + 2) {
+  min-width: 155px;
+}
+.traffic .report-table th small {
+  color: #9cb7bf;
+}
+.traffic-steps {
+  display: grid;
+  list-style: none;
+  padding: 0 20px 20px;
+  gap: 14px;
+  font-size: 14px;
+}
+.traffic-steps li {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 2fr minmax(95px, auto) 60px;
+  gap: 16px;
+  align-items: center;
+}
+.traffic-steps meter {
+  display: block;
+  width: 100%;
+  height: 18px;
+  border: 0;
+  background: transparent;
+}
+.traffic-steps meter::-webkit-meter-bar {
+  background: #263e44;
+  border: none;
+}
+.traffic-steps meter::-webkit-meter-optimum-value {
+  background: var(--mint);
+}
+.traffic-steps meter::-moz-meter-bar {
+  background: var(--mint);
+}
+.traffic-steps li b,
+.traffic-steps li span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.traffic-steps li span:last-child {
+  color: var(--mint);
+}
+.traffic-issues {
+  border-top: 1px solid #263e44;
+  padding: 16px 20px;
+  font-size: 14px;
+}
+.traffic-issues p {
+  color: #bdd0d3;
+  margin-top: 8px;
+}
+.traffic-issues ul {
+  margin: 10px 0;
+}
+.traffic-issues summary {
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .traffic-steps li {
+    grid-template-columns: 1fr auto auto;
+    gap: 4px 12px;
+  }
+  .traffic-steps li meter {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .traffic .report-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .traffic .report-filters .field {
+    min-width: 0;
+  }
+  .traffic .report-filters input,
+  .traffic .report-filters select {
+    padding-inline: 7px;
+  }
+  .traffic-steps {
+    font-size: 13px;
+    padding: 0 14px 14px;
+  }
+}

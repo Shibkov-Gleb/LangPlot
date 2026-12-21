@@ -83,6 +83,7 @@ export const AcquisitionReport = z.object({
       attempts: z.number(),
       errors: z.number(),
       accounts: z.number(),
+      starts: z.number(),
       lessons: z.number(),
       paid: z.number(),
     }),

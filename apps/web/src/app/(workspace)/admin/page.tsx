@@ -48,6 +48,9 @@ export default function AdminPage() {
           <section className="crm-directory">
             <header>
               <h2>От первого посещения до оплаты</h2>
+              <Link className="button secondary" href={'/admin/acquisition?' + query}>
+                Реклама, демосцены и регистрации →
+              </Link>
             </header>
             <p className="report-note">
               Когорты по первому посещению · {data.from} — {data.to} · МСК. Учёт посещений с{' '}

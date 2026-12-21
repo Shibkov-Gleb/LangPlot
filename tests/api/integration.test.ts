@@ -236,6 +236,7 @@ describe.sequential('PostgreSQL API integration', () => {
         userId,
         source: 'fixture',
         variant: 'original',
+        entry: 'home',
         firstAt: old,
       })),
     });
@@ -278,6 +279,8 @@ describe.sequential('PostgreSQL API integration', () => {
     expect(metric('completed7')).toMatchObject({ count: 8, base: 40, pending: 1 });
     expect(metric('visits').count).toBe(41);
     expect(metric('d7').count).toBe(8);
+    const traffic = (await request('/admin/reports/acquisition?' + q)).data;
+    expect(traffic.groups).toMatchObject([{ visits: 40, starts: 8, lessons: 8 }]);
     expect(metric('paid30').enabled).toBe(false);
     const l = (await request('/admin/reports/lessons?' + q)).data;
     expect(l.lessons[0]).toMatchObject({ started: 8, finished: 8, replays: 0 });
@@ -603,6 +606,7 @@ describe.sequential('PostgreSQL API integration', () => {
         attempts: 1,
         errors: 1,
         accounts: 1,
+        starts: 0,
         lessons: 0,
         paid: 0,
       },
@@ -621,7 +625,7 @@ describe.sequential('PostgreSQL API integration', () => {
     ).text();
     expect(csv).toContain('Языки');
     expect(csv.replaceAll('"', '')).toContain(
-      'vk-sample;cpc;Языки;airport;phone;es;demo;1;0;1;1;1;1;1;1;1;0;0',
+      'vk-sample;cpc;Языки;airport;phone;es;demo;1;0;1;1;1;1;1;1;1;0;0;0',
     );
     expect(csv).not.toContain(email);
     const second = { language: 'de', answers: [0, 1] };

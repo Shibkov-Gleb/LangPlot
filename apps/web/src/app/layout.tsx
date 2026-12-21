@@ -15,6 +15,7 @@ import './billing.css';
 import './learner.css';
 import './commerce.css';
 import './cookies.css';
+import './first-reply.css';
 
 export const metadata: Metadata = {
   title: { default: 'LangPlot — у каждого языка своя история', template: '%s · LangPlot' },

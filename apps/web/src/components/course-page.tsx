@@ -14,13 +14,14 @@ import {
   LockKeyhole,
   RotateCcw,
 } from 'lucide-react';
-import { CourseResponse, PlayResponse, languageNames, type CourseLesson } from '@langplot/shared';
+import { CourseResponse, PlayResponse, demoLevels, languageNames, type CourseLesson } from '@langplot/shared';
 import { api, errorText } from '@/lib/api';
 import { useStudyResource } from '@/lib/use-study-resource';
 import { theoryPath } from '@/lib/course-paths';
 import { StudyTopicList } from './study-topics';
 import { StoryTabs } from './story-tabs';
 import { StoryJournal } from './story-journal';
+import { DemoRecap } from './story-sample';
 
 export function CoursePage({ language, level }: { language: string; level: string }) {
   const {
@@ -155,6 +156,7 @@ export function CoursePage({ language, level }: { language: string; level: strin
               )}
             </div>
           </header>
+          {demoLevels[course.language] === course.level && <DemoRecap language={course.language} />}
           {course.preview && <p className="course-preview" role="status">{course.preview}</p>}
           {course.archiveAvailable && <p className="course-archive-link"><Link href={coursePathForArchive(course.language,course.level)}>Архив прежних редакций курса</Link></p>}
           {course.lessons.length > 0 && (

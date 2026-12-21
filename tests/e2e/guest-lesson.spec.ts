@@ -17,9 +17,7 @@ test('с главной можно пройти полный первый уро
   try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    await page.getByRole('link', { name: 'Выбрать язык', exact: true }).click();
-    await expect(btn('Создать аккаунт')).toBeVisible();
-    const guestLink = page.getByRole('link', { name: 'Пройти первый урок без регистрации' });
+    const guestLink = page.getByRole('link', { name: 'Полный урок английского A2 без регистрации' });
     await expect(guestLink).toBeVisible();
     await page.screenshot({ path: info.outputPath('entry.png') });
     await guestLink.focus();
@@ -66,7 +64,7 @@ test('с главной можно пройти полный первый уро
     await page.screenshot({ path: info.outputPath('guest-finish.png') });
     await signUp.click();
     await expect(page.getByRole('heading', { name: 'Сохранить пройденный урок' })).toBeVisible();
-    await page.getByLabel('Имя', { exact: true }).fill('Путешественник');
+    await expect(page.locator('input[name="name"]')).toHaveCount(0);
     await page.getByLabel('Электронная почта').fill(email);
     await page.getByLabel('Пароль').fill(randomUUID());
     await page.locator('input[name="termsAccepted"]').check();

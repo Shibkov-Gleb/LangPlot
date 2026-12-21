@@ -26,7 +26,7 @@ test('подписка: семь дней, необязательная карт
     await expect(page.getByRole('heading', { name: /Семь дней бесплатно/ })).toBeVisible();
     await page.screenshot({ path: info.outputPath('public-plan.png'), fullPage: true });
     await page.getByRole('link', { name: /Попробовать 7 дней/ }).click();
-    await page.getByLabel('Имя', { exact: true }).fill('Подписка QA');
+    await expect(page.locator('input[name="name"]')).toHaveCount(0);
     await page.getByLabel('Электронная почта').fill(email);
     await page.locator('input[name="password"]').fill('Billing!42');
     for (const name of ['termsAccepted', 'personalDataConsent']) {

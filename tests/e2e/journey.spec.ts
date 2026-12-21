@@ -13,11 +13,10 @@ test('ученик выбирает курс, управляет пробным 
   page.on('pageerror', (e) => errors.push(e.message));
   try {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Ещё одна глава');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Учите языки через истории');
     await page.screenshot({ path: info.outputPath('cover.png') });
-    await page.getByRole('link', { name: 'Выбрать язык', exact: true }).click();
-    await page.getByRole('button', { name: 'Создать аккаунт' }).click();
-    await page.getByLabel('Имя', { exact: true }).fill('Ученик CRM');
+    await page.getByRole('link', { name: 'Создать аккаунт', exact: true }).click();
+    await expect(page.locator('input[name="name"]')).toHaveCount(0);
     await page.getByLabel('Электронная почта').fill(email);
     await page.getByLabel('Пароль', { exact: false }).fill(password);
     await page.locator('input[name="termsAccepted"]').check();
@@ -137,7 +136,7 @@ test('reduced motion and keyboard navigation', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'К содержимому' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeInViewport();
-  expect(await page.locator('.hero-art').evaluate((el) => getComputedStyle(el).animationName)).toBe(
-    'none',
+  expect(await page.locator('.door-art img').first().evaluate((el) => getComputedStyle(el).transitionDuration)).toBe(
+    '0s',
   );
 });

@@ -4,15 +4,27 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight, LoaderCircle } from 'lucide-react';
-import { ProfileResponse, SessionResponse, LEGAL_VERSION } from '@langplot/shared';
-import { AccountConsents, MarketingChoices } from '@/components/legal-consents';
-import { trackVisit } from '@/components/visit';
+import {
+  ProfileResponse,
+  SessionResponse,
+  LEGAL_VERSION,
+  Language,
+  languageNames,
+  demoLevels,
+  LoginResponse,
+} from '@langplot/shared';
+import { AccountConsents } from '@/components/legal-consents';
+import { step, visitReady, vkGoal } from '@/lib/acquisition';
+import { demoCourse, demoKey, demos, readDemo } from '@/lib/demos';
+import { courseCover } from '@/lib/course-presentation';
 import { Brand } from '@/components/brand';
-import { api, body, errorText } from '@/lib/api';
+import { api, body, errorText, ClientError } from '@/lib/api';
 import { studyReturnPath } from '@/lib/course-paths';
-import { LoginResponse } from '@langplot/shared';
+
 function destination() {
   const query = new URLSearchParams(window.location.search);
+  const demo = Language.safeParse(query.get('demo'));
+  if (demo.success) return demoCourse(demo.data);
   if (query.get('guest') === 'complete') return '/courses/en/a2';
   return (
     studyReturnPath(query.get('next')) ??
@@ -23,6 +35,8 @@ export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<'choose' | 'login' | 'register' | 'owner'>('choose');
   const [afterLesson, setAfterLesson] = useState(false);
+  const [language, setLanguage] = useState<Language>();
+  const [fromDemo, setFromDemo] = useState(false);
   const [invite, setInvite] = useState('');
   const [ready, setReady] = useState(false),
     [pending, setPending] = useState(false),
@@ -37,11 +51,16 @@ export default function LoginPage() {
     }
     const query = new URLSearchParams(window.location.search);
     const finished = query.get('guest') === 'complete';
+    const demo = Language.safeParse(query.get('demo')).data;
+    const target = studyReturnPath(query.get('next'));
+    const selected = target?.match(/^\/courses(?:\?language=|\/)(en|es|de)(?:\/|$)/)?.[1];
+    setLanguage(demo ?? Language.safeParse(selected ?? query.get('language')).data);
+    setFromDemo(Boolean(demo));
     setAfterLesson(finished);
     setMode(
       query.get('mode') === 'login'
         ? 'login'
-        : query.get('mode') === 'register' || finished
+        : query.get('mode') === 'register' || finished || demo
           ? 'register'
           : 'choose',
     );
@@ -59,6 +78,13 @@ export default function LoginPage() {
       live = false;
     };
   }, [router]);
+  useEffect(() => {
+    if (!ready || mode !== 'register') return;
+    const form = () => step({ step: 'form', language });
+    form();
+    window.addEventListener('langplot:consented', form);
+    return () => window.removeEventListener('langplot:consented', form);
+  }, [mode, ready, language]);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
@@ -66,65 +92,88 @@ export default function LoginPage() {
     setError('');
     setPending(true);
     try {
-      const credentials = { email: fields.get('email'), password: fields.get('password') };
+      const demo = fromDemo && language ? readDemo(language) : undefined;
+      const credentials = { demo, email: fields.get('email'), password: fields.get('password') };
       const input =
         mode === 'login'
           ? credentials
           : {
               ...credentials,
-              name: fields.get('name'),
               termsAccepted: fields.get('termsAccepted') === 'on',
               personalDataConsent: fields.get('personalDataConsent') === 'on',
               legalVersion: LEGAL_VERSION,
-              marketingDataConsent: fields.get('marketingDataConsent') === 'on',
-              advertisingConsent: fields.get('advertisingConsent') === 'on',
-              ...(mode === 'owner' ? { token: invite } : {}),
+              ...(mode === 'owner' ? { token: invite, name: fields.get('name') } : {}),
             };
-      await trackVisit();
+      if (mode === 'register') step({ step: 'submit', language });
+      await visitReady();
       const result = await api('/session/' + mode, LoginResponse, {
-        method: 'POST', body: body(input),
+        method: 'POST',
+        body: body(input),
       });
+      if (mode === 'register') vkGoal('registration');
       if ('passwordChangeRequired' in result) {
         router.replace('/reset-password');
         return;
       }
+      if (demo)
+        try {
+          sessionStorage.removeItem(demoKey(demo.language));
+        } catch {}
       const target = destination(),
         course = target.match(/^\/courses\/(en|de|es)\/(a1|a2|b1|b2|c1|c2)$/);
-      const language = course?.[1] ?? new URLSearchParams(window.location.search).get('language');
-      if (language === 'en' || language === 'de' || language === 'es')
+      if (!demo && language && !afterLesson)
         await api('/profile/selection', ProfileResponse, {
           method: 'PUT',
           body: body({
             language,
             level: course?.[2]?.toUpperCase() ?? (language === 'en' ? 'A2' : 'A1'),
           }),
-        });
+        }).catch(() => undefined);
       router.replace(mode === 'owner' ? '/admin' : target);
     } catch (e) {
+      if (mode === 'register') {
+        const reason =
+          e instanceof ClientError
+            ? e.code === 'EMAIL_IN_USE'
+              ? 'email_used'
+              : e.status === 429
+                ? 'limit'
+                : e.code === 'NETWORK_ERROR'
+                  ? 'network'
+                  : 'server'
+            : 'server';
+        step({ step: 'error', language, reason });
+      }
       setError(errorText(e));
       setPending(false);
     }
   }
   const register = mode !== 'login';
+  const illustration = language ?? 'en';
+  const alternative = language && language !== 'en' ? '/demo/' + language : '/guest/last-row';
+  const alternativeText =
+    language && language !== 'en'
+      ? 'Попробовать без регистрации'
+      : 'Пройти первый урок без регистрации';
   return (
     <main id="main" className="login-page">
       <div className="login-image">
-        <Image
-          src="/assets/last-row/arrival.webp"
-          alt="Автобус у освещённой остановки в горах Олдер-Свитч"
-          fill
-          sizes="55vw"
-        />
+        <Image src={courseCover(illustration, demoLevels[illustration])} alt="" fill sizes="55vw" />
         <div />
         <span>
-          Последняя перекличка<small>Английский · A2</small>
+          {demos[illustration].title}
+          <small>
+            {languageNames[illustration]} · {demoLevels[illustration]}
+          </small>
         </span>
       </div>
       <div className="login-panel">
-        <Brand />
-        <Link className="back-link" href="/">
-          <ArrowLeft size={16} /> На главную
-        </Link>
+        <div className="account-nav">
+          <Brand />
+          <Link className="back-link" href="/">
+            <ArrowLeft size={16} /> На главную
+          </Link>
+        </div>
         <div className="login-content account-form">
           {!ready ? (
             <p role="status">Открываем LangPlot…</p>
@@ -132,15 +181,18 @@ export default function LoginPage() {
             <>
               <h1>Как начнём?</h1>
               <p>
-                Создайте аккаунт сразу или попробуйте «Последний ряд» — первый урок английского A2.
-                В конце урока вы сможете сохранить результат в аккаунте.
+                {language && language !== 'en'
+                  ? 'Попробуйте короткую сцену из истории «' +
+                    demos[language].title +
+                    '» или создайте аккаунт, чтобы открыть курс.'
+                  : 'Создайте аккаунт или попробуйте первый урок английского A2. Результат можно будет сохранить.'}
               </p>
               <div className="entry-actions">
                 <button className="button primary full" onClick={() => setMode('register')}>
                   Создать аккаунт <ArrowRight size={18} />
                 </button>
-                <Link className="button secondary full" href="/guest/last-row">
-                  Пройти первый урок без регистрации
+                <Link className="button secondary full" href={alternative}>
+                  {alternativeText}
                 </Link>
               </div>
               <button className="auth-switch" onClick={() => setMode('login')}>
@@ -155,7 +207,9 @@ export default function LoginPage() {
                   : register
                     ? afterLesson
                       ? 'Сохранить пройденный урок'
-                      : 'Создать аккаунт'
+                      : fromDemo
+                        ? 'Продолжить историю'
+                        : 'Создать аккаунт'
                     : 'Вход в LangPlot'}
               </h1>
               <p>
@@ -163,16 +217,46 @@ export default function LoginPage() {
                   ? 'Задайте имя, адрес и пароль для управления сервисом.'
                   : afterLesson
                     ? 'Ваш выбор, переписка с Мэй и ответы на задания перейдут в аккаунт. Следующий урок откроется в курсе.'
-                    : register
-                      ? 'Ваш аккаунт сохранит выборы, пройденные главы и учебные материалы.'
-                      : 'Войдите, чтобы продолжить свою историю.'}
+                    : fromDemo && language
+                      ? '«' +
+                        demos[language].title +
+                        '» · ' +
+                        languageNames[language] +
+                        ' ' +
+                        demoLevels[language] +
+                        '. ' +
+                        (readDemo(language)
+                          ? 'Сохраним ваши ответы и откроем курс.'
+                          : 'Откроем выбранный курс.')
+                      : register
+                        ? 'Сохраняйте прогресс и открывайте новые главы.'
+                        : 'Войдите, чтобы продолжить свою историю.'}
               </p>
-              <form onSubmit={submit}>
-                {mode === 'login' && typeof window !== 'undefined' &&
+              {mode === 'register' && (
+                <p className="signup-trial">
+                  7 дней бесплатно без карты. Дальше по желанию — 499 ₽ за 30 дней.
+                </p>
+              )}
+              <form
+                onSubmit={submit}
+                onInvalid={(event) => {
+                  if (mode === 'register')
+                    step({
+                      step: 'error',
+                      language,
+                      reason:
+                        (event.target as HTMLInputElement).type === 'checkbox' ? 'terms' : 'field',
+                    });
+                }}
+              >
+                {mode === 'login' &&
+                  typeof window !== 'undefined' &&
                   new URLSearchParams(window.location.search).get('reset') === 'done' && (
-                    <p className="success-box" role="status">Пароль обновлён. Войдите с новым паролем.</p>
+                    <p className="success-box" role="status">
+                      Пароль обновлён. Войдите с новым паролем.
+                    </p>
                   )}
-                {register && (
+                {mode === 'owner' && (
                   <label className="field">
                     Имя
                     <input name="name" autoComplete="nickname" maxLength={60} required />
@@ -183,7 +267,7 @@ export default function LoginPage() {
                   <input name="email" type="email" autoComplete="email" maxLength={254} required />
                 </label>
                 <label className="field">
-                  Пароль
+                  {register ? 'Пароль · от 6 символов' : 'Пароль'}
                   <input
                     name="password"
                     type="password"
@@ -192,17 +276,13 @@ export default function LoginPage() {
                     maxLength={128}
                     required
                   />
-                  {register && <small>От 6 символов</small>}
                 </label>
                 {mode === 'login' && (
-                  <Link className="auth-forgot-link" href="/forgot-password">Забыли пароль?</Link>
+                  <Link className="auth-forgot-link" href="/forgot-password">
+                    Забыли пароль?
+                  </Link>
                 )}
-                {register && (
-                  <>
-                    <AccountConsents />
-                    {mode !== 'owner' && <MarketingChoices />}
-                  </>
-                )}
+                {register && <AccountConsents />}
                 {error && (
                   <p role="alert" className="error-box">
                     {error}
@@ -226,14 +306,15 @@ export default function LoginPage() {
                   {register ? 'Уже есть аккаунт? Войти' : 'Создать аккаунт'}
                 </button>
               )}
-              {mode !== 'owner' && !afterLesson && (
-                <Link className="guest-alternative" href="/guest/last-row">
-                  Пройти первый урок без регистрации
+              {mode !== 'owner' && !afterLesson && !fromDemo && (
+                <Link className="guest-alternative" href={alternative}>
+                  {alternativeText}
                 </Link>
               )}
             </>
           )}
         </div>
+        <div id="consent-slot" />
       </div>
     </main>
   );

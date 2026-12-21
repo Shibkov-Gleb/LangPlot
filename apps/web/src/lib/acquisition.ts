@@ -1,0 +1,122 @@
+import {
+  analyticsChoice,
+  analyticsCookie,
+  allowsVisits,
+  CampaignTag,
+  type AcquisitionInput,
+} from '@langplot/shared';
+export function readChoice() {
+  try {
+    const cookies = document.cookie.split(/;\s*/);
+    const choice = (key: string) =>
+      analyticsChoice(cookies.find((part) => part.startsWith(key + '='))?.slice(key.length + 1));
+    // Keep an explicit refusal. Older grants did not cover demo or registration events.
+    return (
+      choice(analyticsCookie) ?? (choice('langplot_analytics_v1') === 'none' ? 'none' : undefined)
+    );
+  } catch {
+    return undefined;
+  }
+}
+let pending: Promise<boolean> | undefined;
+function attribution() {
+  // A visitor can choose analytics on the second Next.js route. Read only the
+  // campaign tags of this document, and only after consent, without storing the URL.
+  const first = performance.getEntriesByType?.('navigation')[0]?.name;
+  const start = first ? new URL(first, location.href) : null;
+  const params =
+    start?.origin === location.origin && start.searchParams.has('utm_source')
+      ? start.searchParams
+      : new URLSearchParams(location.search);
+  const tag = (key: string) => CampaignTag.safeParse(params.get('utm_' + key)).data;
+  const campaign = params.get('utm_source');
+  let source = campaign && /^[a-z0-9._-]{1,64}$/i.test(campaign) ? campaign : 'direct';
+  if (source === 'direct' && document.referrer) {
+    try {
+      const ref = new URL(document.referrer);
+      if (ref.host !== location.host && /^[a-z0-9.-]{1,64}$/i.test(ref.hostname))
+        source = ref.hostname;
+    } catch {}
+  }
+  const path = location.pathname;
+  const entry =
+    path === '/'
+      ? 'home'
+      : path.startsWith('/demo/')
+        ? 'demo'
+        : path.startsWith('/guest/')
+          ? 'guest'
+          : path === '/login'
+            ? 'auth'
+            : 'other';
+  const device = innerWidth < 680 ? 'phone' : innerWidth < 1024 ? 'tablet' : 'desktop';
+  return {
+    source,
+    entry,
+    device,
+    medium: tag('medium'),
+    campaign: tag('campaign'),
+    creative: tag('content'),
+  };
+}
+async function post(path: string, data: unknown) {
+  try {
+    const response = await fetch('/api/visit' + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify(data),
+      keepalive: true,
+      signal: AbortSignal.timeout(3500),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+export function trackVisit() {
+  if (!allowsVisits(readChoice())) return;
+  if (!pending) {
+    const data = attribution();
+    const send = () => (allowsVisits(readChoice()) ? post('', data) : Promise.resolve(false));
+    const initialize = async () =>
+      navigator.locks ? await navigator.locks.request('langplot-first-visit', send) : await send();
+    const task = initialize().catch(() => false);
+    pending = task;
+    void task.then((ok) => {
+      if (!ok && pending === task) pending = undefined;
+    });
+  }
+  return pending;
+}
+export async function revokeVisit() {
+  const previous = pending;
+  pending = undefined;
+  if (previous) await previous;
+  if (!allowsVisits(readChoice()))
+    await fetch('/api/visit', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}',
+      keepalive: true,
+      signal: AbortSignal.timeout(3500),
+    }).catch(() => {});
+}
+// No analytics dependency should be able to hold up entry or authentication.
+export async function visitReady() {
+  const task = trackVisit();
+  if (task) await Promise.race([task, new Promise((resolve) => setTimeout(resolve, 400))]);
+}
+export function step(event: AcquisitionInput) {
+  const task = trackVisit();
+  if (task)
+    void task.then((ok) => {
+      if (ok && allowsVisits(readChoice())) void post('/step', event);
+    });
+  if (event.step === 'answer' || event.step === 'finish')
+    vkGoal(event.step === 'answer' ? 'demo_answer' : 'demo_complete');
+}
+export function vkGoal(goal: 'registration' | 'demo_answer' | 'demo_complete') {
+  if (['all', 'vk'].includes(readChoice() ?? ''))
+    window.dispatchEvent(new CustomEvent('langplot:goal', { detail: goal }));
+}

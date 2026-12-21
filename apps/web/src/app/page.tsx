@@ -1,8 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { StoryDoors } from '@/components/story-doors';
 import {
-  ArrowUpRight,
-  ArrowDown,
   Headphones,
   MessagesSquare,
   GitBranch,
@@ -12,7 +11,7 @@ import {
 } from 'lucide-react';
 import { Brand } from '@/components/brand';
 import { RevealController } from '@/components/reveal';
-import { LandingAccountLink } from '@/components/landing-account-link';
+import { LandingAccountLink, LandingSession } from '@/components/landing-account-link';
 import { SiteFooter } from '@/components/site-footer';
 import { LandingAccessReminder } from '@/components/access-reminder';
 import { LandingWorlds } from '@/components/landing-worlds';
@@ -24,7 +23,7 @@ const faqs = [
   ],
   [
     'Как начать учиться?',
-    'Выберите язык и уровень в каталоге. В карточке курса можно прочитать завязку и посмотреть программу. Слова и грамматика пройденных уроков появятся в материалах.',
+    'Попробуйте короткую сцену на выбранном языке. После регистрации все курсы открыты на 7 дней без привязки карты. Слова и грамматика пройденных уроков появятся в материалах.',
   ],
   [
     'Какие языки и уровни доступны?',
@@ -36,12 +35,12 @@ const faqs = [
   ],
   [
     'Можно ли попробовать без регистрации?',
-    'Да, в браузере доступен пробный урок «Последний ряд» из английского A2. В конце можно создать аккаунт, сохранить результат и продолжить обучение.',
+    'Да. На главной можно сыграть сцену на английском, испанском или немецком. Доступен и полный пробный урок «Последний ряд» на английском A2. После регистрации можно сохранить результат.',
   ],
 ];
 export default function HomePage() {
   return (
-    <>
+    <LandingSession>
       <RevealController />
       <header className="landing-nav wrap">
         <Brand />
@@ -54,46 +53,10 @@ export default function HomePage() {
         <LandingAccountLink />
       </header>
       <main id="main">
-        <section className="hero">
-          <div className="hero-art">
-            <Image
-              src="/assets/last-row/arrival.webp"
-              alt="Автобус у освещённой остановки в горах Олдер-Свитч"
-              fill
-              preload
-              sizes="100vw"
-              quality={90}
-            />
-          </div>
-          <div className="hero-shade" />
-          <div className="hero-content wrap">
-            <LandingAccessReminder />
-            <div className="eyebrow">
-              <span className="live-dot" /> НОВЫЙ СПОСОБ ПРОЖИТЬ ЯЗЫК
-            </div>
-            <h1>
-              Ещё одна глава. <br />
-              Ещё ближе <br />к <span>свободе речи.</span>
-            </h1>
-            <p>
-              Истории, из которых не хочется выходить.
-              <br className="desktop-only" /> Изучайте язык через диалоги и ваши решения.
-            </p>
-            <Link className="button primary" href="/login?next=/courses">
-              Выбрать язык <ArrowUpRight size={21} />
-            </Link>
-            <div className="hero-note">
-              <span>EN / DE / ES</span>
-              <i /> Курсы A1–B1
-            </div>
-          </div>
-          <div className="hero-caption">
-            <span className="tiny-line" /> У КАЖДОГО ЯЗЫКА СВОЯ ИСТОРИЯ
-          </div>
-          <a href="#how" className="scroll-link wrap">
-            Листайте, чтобы познакомиться <ArrowDown size={17} />
-          </a>
-        </section>
+        <div className="wrap">
+          <LandingAccessReminder />
+        </div>
+        <StoryDoors />
         <div className="promise-strip">
           <div className="wrap">
             <span>
@@ -242,6 +205,12 @@ export default function HomePage() {
               </p>
             </div>
             <LandingWorlds />
+            <div className="more-ways">
+              <Link className="button secondary" href="/guest/last-row">
+                Полный урок английского A2 без регистрации
+              </Link>
+              <Link href="/login?next=/courses">Все курсы и уровни →</Link>
+            </div>
           </div>
         </section>
         <section className="section wrap learning-section" data-reveal>
@@ -304,6 +273,6 @@ export default function HomePage() {
         </section>
       </main>
       <SiteFooter />
-    </>
+    </LandingSession>
   );
 }

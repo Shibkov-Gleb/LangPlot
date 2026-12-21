@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Clock3, ArrowRight } from 'lucide-react';
-import { BillingResponse, SessionResponse, billingDate, type Billing } from '@langplot/shared';
+import { BillingResponse, billingDate, type Billing } from '@langplot/shared';
+import { useLandingStatus } from './landing-account-link';
 import { api } from '@/lib/api';
 import { useBilling } from './billing-shell';
 
@@ -35,16 +36,16 @@ export function WorkspaceAccessReminder() {
 }
 export function LandingAccessReminder() {
   const [billing, setBilling] = useState<Billing | null>(null);
+  const status = useLandingStatus();
   useEffect(() => {
+    if (status !== 'member') return;
     const c = new AbortController();
     let busy = false;
     const check = async () => {
       if (busy || document.hidden) return;
       busy = true;
       try {
-        const session = await api('/session', SessionResponse, { signal: c.signal });
-        if (session.user) setBilling(await api('/billing', BillingResponse, { signal: c.signal }));
-        else setBilling(null);
+        setBilling(await api('/billing', BillingResponse, { signal: c.signal }));
       } catch {
       } finally {
         busy = false;
@@ -58,6 +59,6 @@ export function LandingAccessReminder() {
       clearInterval(timer);
       window.removeEventListener('focus', check);
     };
-  }, []);
-  return <AccessReminder billing={billing} />;
+  }, [status]);
+  return <AccessReminder billing={status === 'member' ? billing : null} />;
 }

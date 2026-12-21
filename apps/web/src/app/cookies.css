@@ -1,108 +1,108 @@
-.cookie-settings-link,
-.cookie-panel a {
-  color: #b8e1cf;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
+.cookie-panel,
+.cookie-options {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #bbccd2;
 }
 .cookie-panel {
-  position: fixed;
-  inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto;
-  z-index: 110;
-  width: min(410px, calc(100% - 32px));
-  max-height: calc(100dvh - 32px);
-  overflow: auto;
-  padding: 18px 20px;
-  border: 1px solid #354952;
-  border-radius: 18px;
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 10px 38px #0006;
-  font-size: 13px;
-  line-height: 1.5;
-  text-align: left;
-}
-.cookie-heading,
-.cookie-actions,
-.cookie-panel label {
   display: flex;
   align-items: center;
-  gap: 9px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  background: #102027;
+  border-block: 1px solid #293d45;
+  padding: 8px 18px;
+  position: relative;
 }
-.cookie-heading {
-  font-size: 15px;
-}
-.cookie-heading > svg {
+.cookie-panel > svg {
   color: var(--mint);
 }
-.cookie-heading button {
-  margin: -5px -5px -5px auto;
-  padding: 6px;
-  color: #b7c7cf;
-  cursor: pointer;
-}
-.cookie-heading button:hover {
-  color: var(--mint);
-}
-.cookie-panel p {
-  margin: 8px 0 0;
-  color: #b7c7cf;
+.cookie-panel p,
+.cookie-options p {
   font: inherit;
+  color: inherit;
+  margin: 0;
 }
-.cookie-panel label {
+.cookie-panel a,
+.cookie-settings-link,
+.cookie-options a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--mint);
+}
+.cookie-close {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  min-width: 36px;
+}
+.cookie-options {
+  display: grid;
+  gap: 18px;
+  font-size: 14px;
+}
+.cookie-options label {
+  display: flex;
   align-items: flex-start;
-  margin-top: 12px;
-  cursor: pointer;
+  gap: 12px;
 }
-.cookie-panel input {
-  flex: none;
-  margin-top: 2px;
-  width: 17px;
-  height: 17px;
+.cookie-options input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
   accent-color: var(--mint);
 }
 .cookie-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   flex-wrap: wrap;
-  margin-top: 15px;
 }
 .cookie-actions button {
-  flex: 1 0 auto;
-  border: 1px solid #496069;
-  border-radius: 10px;
-  padding: 9px;
-  min-height: 42px;
-  font-weight: 700;
-  cursor: pointer;
-}
-.cookie-actions button:hover {
-  border-color: var(--mint);
+  border: 1px solid #455b65;
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 5px 12px;
+  font-weight: 650;
+  color: var(--text);
 }
 .cookie-actions button:last-child {
-  background: var(--mint);
+  background: #234235;
+  border-color: #416757;
+  color: var(--mint);
+}
+.cookie-actions button:hover,
+.cookie-close:hover {
+  color: var(--mint);
   border-color: var(--mint);
-  color: var(--bg);
 }
 @media (max-width: 680px) {
-  /* Leave the first lesson CTA visible and scroll with the landing artwork. */
-  body:has(.landing-nav) .cookie-panel[data-panel='intro'] {
-    position: absolute;
-    top: 88px;
-    bottom: auto;
-  }
-}
-@media (max-width: 480px) {
   .cookie-panel {
-    right: 10px;
-    bottom: max(10px, env(safe-area-inset-bottom));
-    width: calc(100% - 20px);
-    padding: 14px;
+    padding: 10px 12px;
+    justify-content: start;
+    gap: 6px;
+  }
+  .cookie-panel > svg {
+    display: none;
+  }
+  .cookie-panel p {
+    padding-right: 36px;
+  }
+  .cookie-close {
+    position: absolute;
+    right: 4px;
+    top: 3px;
   }
   .cookie-actions {
-    gap: 6px;
-    font-size: 12px;
+    width: 100%;
+    gap: 5px;
   }
   .cookie-actions button {
-    padding-inline: 5px;
+    flex: 1;
+    padding-inline: 4px;
+    min-height: 42px;
   }
 }

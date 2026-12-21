@@ -28,9 +28,8 @@ test('ранний доступ: пробелы, мобильный бренд, 
       /испанский\.\s+На каждом/,
     );
     await expect(page.locator('.card-topline')).not.toContainText(['01', '02', '03', '04']);
-    await page.getByRole('link', { name: 'Выбрать язык', exact: true }).click();
-    await button('Создать аккаунт').click();
-    await page.getByLabel('Имя', { exact: true }).fill('Ученик');
+    await page.getByRole('link', { name: 'Создать аккаунт', exact: true }).click();
+    await expect(page.locator('input[name="name"]')).toHaveCount(0);
     await page.getByLabel('Электронная почта').fill(email);
     await expect(page.getByLabel('Пароль')).toHaveAttribute('minlength', '6');
     await page.getByLabel('Пароль').fill('Ab12!x');

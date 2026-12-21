@@ -7,6 +7,7 @@ import { CatalogResponse, Language, languageNames } from '@langplot/shared';
 import { courseCover } from '@/lib/course-presentation';
 import { useStudyResource } from '@/lib/use-study-resource';
 import { LanguageFlag } from './language-flag';
+import { step } from '@/lib/acquisition';
 
 export function LandingWorlds() {
   const { data: catalog, error, reload } = useStudyResource('/catalog', CatalogResponse);
@@ -26,7 +27,8 @@ export function LandingWorlds() {
           const levels = available.map((entry) => entry.level).join(' · ');
           return (
             <Link
-              href={'/courses?language=' + language}
+              href={'/demo/' + language}
+              onClick={() => step({ step: 'choose', language })}
               key={language}
               className={'world-card ' + (world && !levels ? 'in-development' : 'world-live')}
               data-reveal

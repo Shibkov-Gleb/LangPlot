@@ -5,7 +5,7 @@
   function consented() {
     // Same version and 90-day lifetime as packages/shared/src/analytics.ts.
     const granted = document.cookie.match(
-      /(?:^|;\s*)langplot_analytics_v1=(?:all|vk)\.(\d{13})(?:;|$)/,
+      /(?:^|;\s*)langplot_analytics_v2=(?:all|vk)\.(\d{13})(?:;|$)/,
     );
     if (!granted) return false;
     const age = Date.now() - Number(granted[1]);
@@ -69,5 +69,15 @@
   }
 
   window.addEventListener('langplot:pageview', view);
+  window.addEventListener('langplot:goal', ({ detail }) => {
+    if (
+      !consented() ||
+      !pageUrl() ||
+      !['demo_answer', 'demo_complete', 'registration'].includes(detail)
+    )
+      return;
+    view();
+    window._tmr.push({ id: '3830229', type: 'reachGoal', goal: detail });
+  });
   view();
 })();

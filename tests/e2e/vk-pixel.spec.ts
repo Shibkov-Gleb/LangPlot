@@ -30,6 +30,112 @@ async function setup(page: Page) {
   return { visits, scripts };
 }
 
+test('only the two demo milestones and a confirmed registration reach VK, without personal fields', async ({
+  page,
+}) => {
+  const { scripts } = await setup(page);
+  const payloads: Array<Record<string, unknown>> = [];
+  await page.route('**/api/visit**', (route) => {
+    payloads.push(route.request().postDataJSON());
+    return route.fulfill({ json: { ok: true } });
+  });
+  let duplicate = true;
+  await page.route('**/api/session/register', (route) => {
+    if (duplicate) {
+      duplicate = false;
+      return route.fulfill({
+        status: 409,
+        json: { error: { code: 'EMAIL_IN_USE', message: 'Адрес уже занят.' } },
+      });
+    }
+    return route.fulfill({
+      json: {
+        user: {
+          id: 'qa',
+          role: 'USER',
+          email: 'qa@playwright.invalid',
+          name: 'Тест',
+          subscribed: false,
+          sound: true,
+          subtitles: true,
+          nativeLanguage: 'ru',
+          reducedMotion: false,
+          language: 'es',
+          level: 'A1',
+        },
+      },
+    });
+  });
+  const goals = async () =>
+    (await events(page)).filter((e) => (e as { type: string }).type === 'reachGoal');
+  await page.goto(
+    '/demo/es?utm_source=vk&utm_medium=cpc&utm_campaign=test&utm_content=port&email=private',
+  );
+  await panel(page).getByText('Разрешить всё').click();
+  await expect.poll(() => scripts.length).toBe(1);
+  await page.locator('.sample-options button').first().click();
+  await page.getByRole('button', { name: 'Продолжить', exact: true }).click();
+  await page.locator('.sample-options button').last().click();
+  await page.getByRole('button', { name: 'Сохранить и продолжить' }).click();
+  await page.getByLabel('Электронная почта').fill('qa@playwright.invalid');
+  await page.getByLabel('Пароль').fill('qa-only-example');
+  await page.locator('input[name=termsAccepted]').check();
+  await page.locator('input[name=personalDataConsent]').check();
+  const submit = page.getByRole('button', { name: 'Зарегистрироваться' });
+  await submit.click();
+  await expect(page.getByText('Адрес уже занят.')).toBeVisible();
+  await expect.poll(() => payloads.some((p) => p.reason === 'email_used')).toBe(true);
+  expect(payloads[0]).toMatchObject({
+    source: 'vk',
+    medium: 'cpc',
+    campaign: 'test',
+    creative: 'port',
+    entry: 'demo',
+  });
+  expect(await goals()).toHaveLength(2);
+  await submit.click();
+  await expect.poll(goals).toEqual(
+    ['demo_answer', 'demo_complete', 'registration'].map((goal) => ({
+      type: 'reachGoal',
+      goal,
+      id: '3830229',
+    })),
+  );
+  expect(JSON.stringify([...payloads, ...(await events(page))])).not.toMatch(
+    /qa@|qa-only|private|answers/,
+  );
+});
+
+test('late opt-in keeps only campaign tags and does not backfill earlier actions', async ({
+  page,
+}) => {
+  const { scripts } = await setup(page);
+  const sent: Array<Record<string, unknown>> = [];
+  await page.route('**/api/visit**', (route) => {
+    sent.push(route.request().postDataJSON());
+    return route.fulfill({ json: { ok: true } });
+  });
+  await page.goto('/?utm_source=vk&utm_medium=cpc&utm_content=harbour&email=hidden&token=private');
+  await page.getByRole('link', { name: /Сыграть демосцену · Испанский/ }).click();
+  await expect(page.locator('.sample-options button').first()).toBeEnabled();
+  expect(sent).toHaveLength(0);
+  await panel(page).getByText('Настроить', { exact: true }).click();
+  await panel(page)
+    .getByLabel(/Аналитика LangPlot/)
+    .check();
+  await panel(page).getByText('Сохранить выбор').click();
+  await expect.poll(() => sent.some((e) => e.step === 'open')).toBe(true);
+  expect(sent[0]).toMatchObject({
+    source: 'vk',
+    medium: 'cpc',
+    creative: 'harbour',
+    entry: 'demo',
+  });
+  expect(sent.some((e) => e.step === 'choose')).toBe(false);
+  expect(JSON.stringify(sent)).not.toMatch(/hidden|private/);
+  expect(scripts).toEqual([]);
+});
+
 test('no tracking before a choice, after refusal, or for VK when only local analytics is enabled', async ({
   page,
 }, info) => {
@@ -37,7 +143,7 @@ test('no tracking before a choice, after refusal, or for VK when only local anal
   await page.goto('/');
   await expect(panel(page)).toBeVisible();
   await page
-    .getByRole('link', { name: 'Выбрать язык', exact: true })
+    .getByRole('link', { name: /Сыграть демосцену · Английский/ })
     .first()
     .click({ trial: true });
   await page.screenshot({ path: info.outputPath('cookie-choice.png') });

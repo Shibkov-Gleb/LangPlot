@@ -206,7 +206,7 @@ export async function readCourseHistory(lessons: ReadyLesson[], userId?: string)
       packageId: true,
       data: true,
       plays: {
-        where: { userId },
+        where: { userId, historyOnly:false },
         select: { id: true, state: true, createdAt: true, updatedAt: true },
         orderBy: { runNumber: 'desc' },
       },

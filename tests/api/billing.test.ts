@@ -190,8 +190,11 @@ it('starts exactly 168 hours at registration, needs no card, and records the onb
 it('enforces expiration server-side while profile and support remain accessible', async () => {
   const u = await expired();
   expect((await call('/billing', 'GET', undefined, u.cookie)).data.access).toBe(false);
-  expect((await call('/lessons/last-row/plays', 'POST', {}, u.cookie)).status).toBe(402);
-  expect((await call('/materials', 'GET', undefined, u.cookie)).status).toBe(402);
+  expect((await call('/lessons/last-row/plays', 'POST', {}, u.cookie)).status).toBe(200);
+  expect((await call('/materials', 'GET', undefined, u.cookie)).status).toBe(200);
+  const outline=await call('/courses/en/a2','GET',undefined,u.cookie);
+  expect(outline.data.lessons[3].gate).toBe('subscribe');
+  expect((await call('/lessons/'+outline.data.lessons[3].slug+'/plays','POST',{},u.cookie)).status).toBe(402);
   expect((await call('/profile', 'GET', undefined, u.cookie)).status).toBe(200);
   const guest = await call('/guest/start', 'POST', {});
   expect(guest.status).toBe(200);

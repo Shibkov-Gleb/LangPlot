@@ -169,7 +169,11 @@ const authLimit = rateLimit({
     },
   },
 });
-app.post('/api/guest/start', startGuest);
+app.post('/api/guest/start', rateLimit({
+  windowMs:60000,limit:30,skip:req=>!!req.user||!!req.guest||config.HOST==='127.0.0.1'&&localMode,
+  standardHeaders:'draft-8',legacyHeaders:false,
+  message:{error:{code:'GUEST_RATE_LIMIT',message:'Слишком много попыток. Попробуйте через минуту.'}}
+}), startGuest);
 app.post('/api/session/register', authLimit, (req, res) => createAccount(req, res));
 app.post('/api/session/owner', authLimit, (req, res) => createAccount(req, res, true));
 app.post('/api/session/login', authLimit, login);

@@ -11,7 +11,7 @@ import {
 import { app } from './app.js';
 import { db } from './db.js';
 import { requireUser } from './session.js';
-import { requireLessonPlayer } from './guest-lesson.js';
+import { courseAccess,isFreeLesson,requireStudent,requireLessonPlayer } from './guest-lesson.js';
 import { ownedPlay } from './play-service.js';
 import { getCourse, allLessons } from './course-catalog.js';
 import { ApiError } from './errors.js';
@@ -78,6 +78,7 @@ async function story(
   userId: string,
   language: string,
   level: string,
+  limited:boolean,
   selected?: Awaited<ReturnType<typeof ownedPlay>>,
 ) {
   const selectedLesson =
@@ -89,12 +90,12 @@ async function story(
   const currentAtlas = courseAtlas(language, level, course.edition);
   if (!currentAtlas)
     throw new ApiError(404, 'STORY_NOT_AVAILABLE', 'Для этого курса журнал ещё не подготовлен.');
-  const lessons = [...allLessons.values()].filter((lesson) => lesson.course === course);
+  const lessons = [...allLessons.values()].filter((lesson) => lesson.course === course && (!limited||isFreeLesson(lesson)));
   const packageIds = lessons.map((lesson) => lesson.content.manifest.id);
   if (selected && !packageIds.includes(selected.contentVersion.packageId))
     throw new ApiError(404, 'STORY_NOT_AVAILABLE', 'Для этого курса журнал ещё не подготовлен.');
   const stored = await db.playthrough.findMany({
-    where: { userId, contentVersion: { packageId: { in: packageIds } } },
+    where: { userId, OR:[{historyOnly:false},...(selected?[{id:selected.id}]:[])], contentVersion: { packageId: { in: packageIds } } },
     include: { contentVersion: true },
   });
   let runs: TimedStoryRun[] = stored.map((run) => {
@@ -139,9 +140,9 @@ async function story(
   );
 }
 export function registerStoryRoutes() {
-  app.get('/api/courses/:language/:level/story', requireUser, async (req, res) => {
+  app.get('/api/courses/:language/:level/story', requireStudent, async (req, res) => {
     const course = getCourse(String(req.params.language), String(req.params.level));
-    res.json(await story(req.user!.id, course.language, course.level));
+    res.json(await story(req.user!.id, course.language, course.level,await courseAccess(req)!=='full'));
   });
   app.get('/api/plays/:id/story', requireLessonPlayer, async (req, res) => {
     const play = await ownedPlay(String(req.params.id), req.user!.id, req.user!.role);
@@ -149,7 +150,7 @@ export function registerStoryRoutes() {
     if (!content.success)
       throw new ApiError(404, 'STORY_NOT_AVAILABLE', 'Для этого курса журнал ещё не подготовлен.');
     res.json(
-      await story(req.user!.id, content.data.manifest.language, content.data.manifest.level, play),
+      await story(req.user!.id, content.data.manifest.language, content.data.manifest.level,await courseAccess(req)!=='full', play),
     );
   });
   app.get('/api/plays/:id/prologue', requireLessonPlayer, async (req, res) => {

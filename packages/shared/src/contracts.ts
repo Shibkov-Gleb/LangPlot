@@ -194,6 +194,8 @@ export const Exchange = z.object({
 export type Exchange = z.infer<typeof Exchange>;
 export const ChatResponse = z.object({ exchange: Exchange,phone:PhoneProgress.optional() });
 export const MessagesResponse = z.object({
+  remaining:z.number().int().nullable().optional(),
+  consentRequired:z.boolean().optional(),
   messages: z.array(Exchange),
   opening: z.string().optional(),
   phone:PhoneProgress.optional(),

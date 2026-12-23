@@ -167,12 +167,11 @@ export function registerBillingRoutes() {
     res.set('Cache-Control', 'no-store').json(robokassaAvailability()),
   );
   app.use('/api', async (req, _res, next) => {
+    // Course outlines and individual chapters enforce their own entitlement.
     if (
       req.user &&
       !isStaff(req.user.role) &&
-      /^\/(?:plays|lessons|materials|learn|archive)(?:\/|$)|^\/courses\/[^/]+\/[^/]+(?:\/|$)/.test(
-        req.path,
-      ) &&
+      /^\/(?:learn|archive)(?:\/|$)|^\/plays\/[^/]+\/archive|^\/courses\/[^/]+\/[^/]+\/archive/.test(req.path) &&
       !(await hasCourseAccess(req.user))
     )
       throw new ApiError(

@@ -8,7 +8,7 @@ import {
   PlayResponse,
   RunList,
   reviewDays,
-  CourseResponse,
+  CourseResponse,freeLessonCount,
   MaterialsResponse,
   TheoryResponse,
   theoryNotes,
@@ -18,7 +18,7 @@ import {
 import { app } from './app.js';
 import { db } from './db.js';
 import { ApiError } from './errors.js';
-import { requireLessonPlayer } from './guest-lesson.js';
+import { courseAccess,isFreeLesson,requireLessonPlayer } from './guest-lesson.js';
 import { requireUser } from './session.js';
 import { ownedPlay, playDto, assertMutablePlay } from './play-service.js';
 import {
@@ -72,6 +72,7 @@ async function newRun(
   const baseFlags=await inheritedFlags(lesson,userId);
   const storyImport=reviewState?.storyImport??(!reviewState?await germanStoryImport(lesson,userId,baseFlags):undefined);
   const flags = {...baseFlags,...importFlags(storyImport)};
+  // Merged attempts retain their original history without becoming the next replay.
   let number = runNumber;
   while (true) {
     const key = { userId, contentVersionId: versionId, runNumber: number };
@@ -87,13 +88,13 @@ async function newRun(
       where: { userId_contentVersionId_runNumber: key },
       include: { contentVersion: true },
     });
-    if (Boolean(GameState.parse(saved.state).flags['review.only']) === Boolean(reviewState))
+    if (!saved.historyOnly && Boolean(GameState.parse(saved.state).flags['review.only']) === Boolean(reviewState))
       return saved;
     number++;
   }
 }
 export function registerLessonRoutes() {
-  app.post('/api/plays/:id/review', requireUser, async (req, res) => {
+  app.post('/api/plays/:id/review', requireLessonPlayer, async (req, res) => {
     const prev = await ownedPlay(String(req.params.id), req.user!.id, req.user!.role);
     assertMutablePlay(prev);
     const lesson = [...readyLessons.values()].find(
@@ -137,21 +138,30 @@ export function registerLessonRoutes() {
     const play = await newRun(prev.userId, current.id, prev.runNumber + 1, c, state);
     res.json(PlayResponse.parse({ play: playDto(play) }));
   });
-  app.get('/api/courses/:language/:level', requireUser, async (req, res) => {
+  app.get('/api/courses/:language/:level', async (req, res) => {
     const course = getCourse(String(req.params.language), String(req.params.level));
-    const lessons = [...readyLessons.values()].filter((l) => l.course === course);
-    res.json(
-      CourseResponse.parse(
-        courseDetails(
-          course,
-          await readCourseHistory(lessons, req.user!.id),
-          isStaff(req.user!.role),
-        ),
-      ),
-    );
+    const lessons = [...readyLessons.values()].filter(l=>l.course===course);
+    const access=await courseAccess(req);
+    const details=courseDetails(course,await readCourseHistory(lessons,(req.user??req.guest)?.id),!!req.user&&isStaff(req.user.role));
+    if(access!=='full'){
+      details.archiveAvailable=false;
+      for(const row of details.lessons){
+        if(!row.slug || row.number<=freeLessonCount)continue;
+        for(const target of [row,...(row.routeLessons??[])]){
+          target.gate=access==='guest'?'register':'subscribe';
+          target.locked=true;
+          target.lockReason=access==='guest'?'Нужна регистрация':'Нужна подписка';
+          target.replayFrom=null;
+          target.theoryOpen=false;
+          delete target.topics;
+        }
+      }
+    }
+    res.json(CourseResponse.parse({...details,access}));
   });
   app.get('/api/materials', requireUser, async (req, res) => {
-    const lessons = [...allLessons.values()];
+    const access=await courseAccess(req);
+    const lessons = [...allLessons.values()].filter(l=>access==='full'||isFreeLesson(l));
     const histories = await readCourseHistory(lessons, req.user!.id);
     res.json(
       MaterialsResponse.parse({
@@ -216,8 +226,12 @@ export function registerLessonRoutes() {
         'EDITION_ARCHIVED',
         'Прежние прохождения доступны в архиве. Начните новую редакцию на странице курса.',
       );
+    if(req.guest) {
+      const {language,level}=lesson.course;
+      await db.user.updateMany({where:{id:req.guest.id,demoKey:req.guest.demoKey},data:{language,level}});
+    }
     const latest = await db.playthrough.findFirst({
-      where: { userId: req.user!.id, contentVersion: { packageId: lesson.content.manifest.id } },
+      where: { userId: req.user!.id, historyOnly:false, contentVersion: { packageId: lesson.content.manifest.id } },
       orderBy: [{ createdAt: 'desc' }, { runNumber: 'desc' }],
       include: { contentVersion: true },
     });
@@ -257,7 +271,7 @@ export function registerLessonRoutes() {
     });
     const { language, level, title } = lesson.course;
     const selectedId = typeof req.query.playId === 'string' ? req.query.playId : undefined;
-    const newest = selectedId ? plays.find((p) => p.id === selectedId) : plays[0],
+    const newest = selectedId ? plays.find((p) => p.id === selectedId) : plays.find(p=>!p.historyOnly),
       flags = newest ? GameState.parse(newest.state).flags : {};
     const route = lesson.route ?? (flags['story.route-f'] ? 'F' : 'D');
     const next = [...readyLessons.values()].find(
@@ -275,7 +289,7 @@ export function registerLessonRoutes() {
               .map((l) => l.content.manifest.id),
           )
         : new Set<string>();
-    const nextOpen = next && !lessonAvailability(next, completed, isStaff(req.user!.role)).locked;
+    const nextOpen = next && (isFreeLesson(next)||await courseAccess(req)==='full') && !lessonAvailability(next, completed, isStaff(req.user!.role)).locked;
     res.json(
       RunList.parse({
         runs,
@@ -294,7 +308,7 @@ export function registerLessonRoutes() {
       }),
     );
   });
-  app.post('/api/plays/:id/replay', requireUser, async (req, res) => {
+  app.post('/api/plays/:id/replay', requireLessonPlayer, async (req, res) => {
     const prev = await ownedPlay(String(req.params.id), req.user!.id, req.user!.role);
     assertMutablePlay(prev);
     const lesson = [...readyLessons.values()].find(

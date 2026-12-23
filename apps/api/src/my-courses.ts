@@ -1,4 +1,4 @@
-import { MyCoursesResponse, type CourseLesson } from '@langplot/shared';
+import { freeLessonCount, MyCoursesResponse, type CourseLesson } from '@langplot/shared';
 import { db } from './db.js';
 import { courses, readyLessons, readCourseHistory, courseDetails } from './course-catalog.js';
 
@@ -24,7 +24,7 @@ export async function myCourses(userId: string, staff = false): Promise<MyCourse
       const rows = courseDetails(course, history, staff).lessons.filter((row) => row.slug);
       if (!rows.length) return [];
       const completedLessons = rows.filter((row) => row.completed).length;
-      const last = runs[0];
+      const last = runs.find(x=>!x.run.finished && x.lesson.number>freeLessonCount)??runs[0];
       const routeRun = runs.find((x) => x.lesson.route);
       const route = routeRun?.lesson.route ?? (last?.run.flags['story.route-f'] ? 'F' : 'D');
       const next = rows.find((row) => !row.completed && !row.locked);

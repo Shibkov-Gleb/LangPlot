@@ -1,6 +1,6 @@
 import { Prisma, type ChatExchange } from '@prisma/client';
 import {
-  ChatInput,
+  ChatInput, freeChatLimit,
   ChatResponse,
   ChatResult,
   ContentPackage,
@@ -23,7 +23,7 @@ import { db } from './db.js';
 import { config } from './config.js';
 import { ApiError } from './errors.js';
 import { ownedPlay, assertMutablePlay } from './play-service.js';
-import { requireLessonPlayer } from './guest-lesson.js';
+import { courseAccess,livePackage,requireLessonPlayer } from './guest-lesson.js';
 import { characterContext } from './chat-context.js';
 import { storyMemory } from './chat-memory.js';
 import { chatLearningProfile } from './chat-learning-profile.js';
@@ -72,7 +72,22 @@ export async function recoverChats() {
     data: { status: 'failed', errorCode: 'INTERRUPTED' },
   });
 }
+function quotaKey(packageId:string){
+  const lesson=livePackage(packageId);
+  return lesson?[lesson.course.language,lesson.course.level,lesson.number].join('/'):null;
+}
+async function remaining(tx:Prisma.TransactionClient,userId:string,key:string){
+  const used=await tx.chatExchange.count({where:{freeLesson:key,status:{in:['completed','pending']},playthrough:{userId}}});
+  return Math.max(0,freeChatLimit-used);
+}
+const external=['deepseek','yandex'].includes(config.CHAT_PROVIDER);
 export function registerChatRoutes() {
+  app.post('/api/plays/:id/chat-consent',requireLessonPlayer, async(req,res)=>{
+    await ownedPlay(String(req.params.id),req.user!.id,req.user!.role);
+    if(req.body?.granted!==true && req.body?.granted!==false)throw new ApiError(400,'INVALID_CHOICE','Укажите выбор.');
+    await db.user.update({where:{id:req.user!.id},data:{chatConsentAt:req.body.granted?new Date():null}});
+    res.json({ok:true});
+  });
   app.get('/api/plays/:id/messages', requireLessonPlayer, async (req, res) => {
     const play = await ownedPlay(String(req.params.id), req.user!.id, req.user!.role);
     const content = ContentPackage.parse(play.contentVersion.data);
@@ -86,7 +101,8 @@ export function registerChatRoutes() {
       take: 100,
     });
     const phone=content.schemaVersion!==1&&!archivedPackageIds.has(content.manifest.id)?await phoneView(play.id,content,GameState.parse(play.state)):undefined;
-    res.json(MessagesResponse.parse({ opening, messages: messages.reverse().map(exchangeDto),phone }));
+    const key=await courseAccess(req)==='full'?null:quotaKey(play.contentVersion.packageId);
+    res.json(MessagesResponse.parse({ remaining:key?await remaining(db,play.userId,key):null,consentRequired:external&&!req.user!.chatConsentAt,opening, messages: messages.reverse().map(exchangeDto),phone }));
   });
   app.post('/api/plays/:id/messages', requireLessonPlayer, async (req, res) => {
     const input = ChatInput.parse(req.body);
@@ -96,7 +112,10 @@ export function registerChatRoutes() {
     if(bound.schemaVersion!==1&&lessonPhoneMode(bound,GameState.parse(play.state))==='history')
       throw new ApiError(409,'CHAT_READ_ONLY','Это сохранённая запись. Новые сообщения в неё не отправляются.');
     const identity = { playthroughId: play.id, requestId: input.requestId };
+    const freeLesson=await courseAccess(req)==='full'?null:quotaKey(play.contentVersion.packageId);
     const claimed = await db.$transaction(async (tx) => {
+      // Serialize reservations across replays and concurrent claim of the guest account.
+      if(freeLesson)await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${play.userId} FOR UPDATE`;
       const [row] = await tx.$queryRaw<
         { state: Prisma.JsonValue; userId: string }[]
       >`SELECT state, "userId" FROM "Playthrough" WHERE id = ${play.id} FOR UPDATE`;
@@ -134,14 +153,16 @@ export function registerChatRoutes() {
         await tx.conversationMemory.upsert({where:{playthroughId_contactId:{playthroughId:play.id,contactId:phone.contactId}},create:{playthroughId:play.id,contactId:phone.contactId,state:json(stateMemory),lastExchangeId:exchange.id},update:{state:json(stateMemory),lastExchangeId:exchange.id}});
         return{exchange,state,run:false};
       }
+      if(external&&!req.user!.chatConsentAt)throw new ApiError(403,'CHAT_CONSENT','Подтвердите согласие для свободной переписки или выберите готовый ответ.');
+      if(freeLesson && !await remaining(tx,play.userId,freeLesson))throw new ApiError(429,'FREE_CHAT_LIMIT','Свободные сообщения закончились. Выберите готовый ответ.');
       if (config.CHAT_PROVIDER === 'none' || (config.CHAT_PROVIDER === 'deepseek' && !key))
         throw new ApiError(503, 'MODEL_NOT_CONFIGURED', 'Модель переписки не настроена. Можно выбрать готовый ответ.');
       const exchange = existing
         ? await tx.chatExchange.update({
             where: { id: existing.id },
-            data: { status: 'pending', errorCode: null, attempt: { increment: 1 } },
+            data: { freeLesson,status: 'pending', errorCode: null, attempt: { increment: 1 } },
           })
-        : await tx.chatExchange.create({ data: { ...identity, text: input.text,input:json(input),source:'llm' } });
+        : await tx.chatExchange.create({ data: { ...identity,freeLesson, text: input.text,input:json(input),source:'llm' } });
       return { exchange, state, run: true };
     });
     const exchange = claimed.exchange;

@@ -16,7 +16,7 @@ export async function completedPackages(userId: string, ids: string[]) {
   const rows = await db.$queryRaw<{ packageId: string }[]>(Prisma.sql`
     SELECT DISTINCT v."packageId" FROM "Playthrough" p
     JOIN "ContentVersion" v ON v.id = p."contentVersionId"
-    WHERE p."userId" = ${userId} AND v."packageId" IN (${Prisma.join(ids)})
+    WHERE p."historyOnly" = FALSE AND p."userId" = ${userId} AND v."packageId" IN (${Prisma.join(ids)})
       AND EXISTS (SELECT 1 FROM jsonb_array_elements(v.data->'scenes') scene
         WHERE scene->>'id' = p.state->>'sceneId' AND scene->>'terminal' = 'true')
   `);

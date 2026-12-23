@@ -33,6 +33,7 @@ model CrmEvent {
   @@index([userId, createdAt])
 }
 model User {
+  chatConsentAt DateTime?
   passwordRecoveries PasswordRecovery[]
   billing BillingAccount?
   billingOrders BillingOrder[]
@@ -210,6 +211,7 @@ model ContentVersion {
   @@unique([packageId, version])
 }
 model Playthrough {
+  historyOnly Boolean @default(false)
   id               String @id @default(uuid())
   userId           String
   user             User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -243,6 +245,8 @@ model PlayEvent {
   @@unique([playthroughId, requestId])
 }
 model ChatExchange {
+  freeLesson String?
+  @@index([freeLesson, status])
   id            String @id @default(uuid())
   playthroughId String
   playthrough   Playthrough @relation(fields: [playthroughId], references: [id], onDelete: Cascade)
@@ -318,6 +322,10 @@ model StudioJob {
 }
 
 model ProductVisit {
+  journey GuestStep[]
+  firstLevel String?
+  signedInAt DateTime?
+  registeredAt DateTime?
   id String @id
   variant String
   source String
@@ -335,6 +343,20 @@ model ProductVisit {
   guestDays GuestActivity[]
   @@index([firstAt,variant,source])
 }
+model GuestStep {
+  id String @id @default(uuid())
+  visitId String
+  visit ProductVisit @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  step String
+  language String?
+  level String?
+  lesson Int?
+  attempt Int?
+  reason String?
+  createdAt DateTime @default(now())
+  @@index([visitId,createdAt])
+}
+
 model AcquisitionEvent {
   visitId String
   visit ProductVisit @relation(fields:[visitId],references:[id],onDelete:Cascade)

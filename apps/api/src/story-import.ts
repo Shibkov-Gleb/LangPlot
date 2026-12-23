@@ -7,7 +7,7 @@ const decisions={A1:[17,34,109,110],A2:[105,117,122,139,140]};
 const empty=():Import=>({version:1,sources:[],facts:{}});
 async function lastFinale(userId:string,level:'A1'|'A2',language:'de'|'en'='de'){
  const ids=[...allLessons.values()].filter(l=>l.course.language===language&&l.course.level===level&&isCourseFinale(l)).map(l=>l.content.manifest.id);
- const rows=await db.playthrough.findMany({where:{userId,contentVersion:{packageId:{in:ids}}},include:{contentVersion:true},orderBy:[{updatedAt:'desc'},{createdAt:'desc'},{id:'asc'}]});
+ const rows=await db.playthrough.findMany({where:{userId,historyOnly:false,contentVersion:{packageId:{in:ids}}},include:{contentVersion:true},orderBy:[{updatedAt:'desc'},{createdAt:'desc'},{id:'asc'}]});
  for(const row of rows){const content=PlayablePackage.parse(row.contentVersion.data),state=GameState.parse(row.state);if(!state.flags['review.only']&&content.scenes.some(s=>s.terminal&&s.id===state.sceneId))return{row,content,state};}
 }
 function append(target:Import,final:NonNullable<Awaited<ReturnType<typeof lastFinale>>>,level:'A1'|'A2'){
@@ -19,11 +19,11 @@ export async function germanStoryImport(lesson:ReadyLesson,userId:string,flags:R
  if((lesson.content.schemaVersion === 7 || lesson.content.schemaVersion === 8)&&lesson.course.language==='en'&&lesson.course.level==='B1'){
   if(lesson.number>1){
    const first=[...allLessons.values()].find(l=>l.course===lesson.course&&l.number===1)!;
-   const rows=await db.playthrough.findMany({where:{userId,contentVersion:{packageId:first.content.manifest.id}},include:{contentVersion:true},orderBy:[{updatedAt:'desc'},{id:'asc'}]});
+   const rows=await db.playthrough.findMany({where:{userId,historyOnly:false,contentVersion:{packageId:first.content.manifest.id}},include:{contentVersion:true},orderBy:[{updatedAt:'desc'},{id:'asc'}]});
    for(const row of rows){const content=PlayablePackage.parse(row.contentVersion.data),state=GameState.parse(row.state);if(!state.flags['review.only']&&content.scenes.some(s=>s.terminal&&s.id===state.sceneId))return state.storyImport??empty();}
    return empty();
   }
-  const prior=await db.playthrough.findMany({where:{userId,contentVersion:{packageId:lesson.content.manifest.id}},orderBy:[{updatedAt:'desc'},{id:'asc'}],select:{state:true}});
+  const prior=await db.playthrough.findMany({where:{userId,historyOnly:false,contentVersion:{packageId:lesson.content.manifest.id}},orderBy:[{updatedAt:'desc'},{id:'asc'}],select:{state:true}});
   for(const row of prior){const state=GameState.parse(row.state);if(!state.flags['review.only']&&state.storyImport)return state.storyImport;}
   const target=empty(),final=await lastFinale(userId,'A2','en');
   if(final){const source=[...allLessons.values()].find(l=>l.content.manifest.id===final.content.manifest.id)!;target.sources.push({level:'A2',edition:source.course.edition,playId:final.row.id,contentVersion:final.content.manifest.id+'@'+final.content.manifest.version,completedAt:final.row.updatedAt.toISOString()});for(const[key,value]of Object.entries(flags))if(key.startsWith('a2.'))target.facts[key]=value;}
@@ -33,7 +33,7 @@ export async function germanStoryImport(lesson:ReadyLesson,userId:string,flags:R
  if(lesson.number>1){
   const route=lesson.route??(flags['story.route-f']?'F':'D');
   const previous=[...allLessons.values()].filter(l=>l.course===lesson.course&&l.number<lesson.number&&(!l.route||l.route===route));
-  const rows=await db.playthrough.findMany({where:{userId,contentVersion:{packageId:{in:previous.map(l=>l.content.manifest.id)}}},include:{contentVersion:true},orderBy:[{updatedAt:'desc'},{id:'asc'}]});
+  const rows=await db.playthrough.findMany({where:{userId,historyOnly:false,contentVersion:{packageId:{in:previous.map(l=>l.content.manifest.id)}}},include:{contentVersion:true},orderBy:[{updatedAt:'desc'},{id:'asc'}]});
   const candidates=rows.flatMap(row=>{const p=PlayablePackage.parse(row.contentVersion.data),state=GameState.parse(row.state),l=previous.find(l=>l.content.manifest.id===p.manifest.id)!;return !state.flags['review.only']&&p.scenes.some(s=>s.terminal&&s.id===state.sceneId)?[{state,number:l.number,route:l.route}]:[];}).sort((a,b)=>b.number-a.number);
   const closest=candidates.find(c=>!lesson.route||!c.route||c.route===lesson.route);
   return closest?.state.storyImport??empty();

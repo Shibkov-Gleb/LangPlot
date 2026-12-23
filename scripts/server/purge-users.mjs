@@ -37,6 +37,7 @@ export const userTables = [
   'StudioJob',
   'ProductVisit',
   'AcquisitionEvent',
+  'GuestStep',
   'DemoResult',
   'GuestActivity',
   'FirstPayment',

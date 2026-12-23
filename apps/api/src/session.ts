@@ -187,7 +187,7 @@ export async function createAccount(req: Request, res: Response, owner = false) 
         role: owner ? 'SUPERADMIN' : 'USER',
         ...(input.demo
           ? { language: input.demo.language, level: demoLevels[input.demo.language] }
-          : { level: 'A2' }),
+          : req.guest&&!owner?{language:req.guest.language,level:req.guest.level}:{ level: 'A2' }),
         lastLoginAt: new Date(),
         termsAcceptedAt: new Date(),
         termsVersion: LEGAL_VERSION,

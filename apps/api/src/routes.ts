@@ -29,7 +29,7 @@ import { registerSupportRoutes } from './support-routes.js';
 import { app } from './app.js';
 import { db } from './db.js';
 import { ApiError } from './errors.js';
-import { requireLessonPlayer } from './guest-lesson.js';
+import { courseAccess,requireLessonPlayer } from './guest-lesson.js';
 import { profile, requireUser } from './session.js';
 import { ownedPlay, playDto, assertMutablePlay } from './play-service.js';
 import { recordLessonAttempt, registerLessonRoutes } from './lesson-service.js';
@@ -53,7 +53,7 @@ export function registerCoreRoutes() {
   registerStoryRoutes();
   registerArchiveRoutes();
   app.get('/api/catalog', async (req, res) => {
-    const history = await readCourseHistory([...readyLessons.values()], req.user?.id);
+    const history = await readCourseHistory([...readyLessons.values()], (req.user??req.guest)?.id);
     res.json(
       CatalogResponse.parse({
         worlds: Language.options.map((language) => ({
@@ -88,8 +88,13 @@ export function registerCoreRoutes() {
       }),
     );
   });
+  app.get('/api/guest/courses',async (req,res)=>{
+    const who=req.user??req.guest;
+    const access=await courseAccess(req);
+    res.json(who ? {...await myCourses(who.id,isStaff(who.role)),access}:{courses:[],access});
+  });
   app.get('/api/my-courses', requireUser, async (req, res) => {
-    res.json(await myCourses(req.user!.id, isStaff(req.user!.role)));
+    res.json({...await myCourses(req.user!.id, isStaff(req.user!.role)),access:await courseAccess(req)});
   });
   app.post('/api/my-courses', requireUser, async (req, res) => {
     const selection = Selection.parse(req.body);
@@ -227,7 +232,7 @@ export function registerCoreRoutes() {
           }
         }
         const updated = await tx.playthrough.updateMany({
-          where: { id, userId: req.user!.id, revision: input.revision, contentVersionId: current.contentVersionId },
+          where: { id, historyOnly:false, userId: req.user!.id, revision: input.revision, contentVersionId: current.contentVersionId },
           data: { state: json(nextState), revision: { increment: 1 } },
         });
         if (updated.count !== 1)

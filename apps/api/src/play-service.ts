@@ -90,6 +90,7 @@ export function playDto(
   };
 }
 export function assertMutablePlay(play: Awaited<ReturnType<typeof ownedPlay>>) {
+  if (play.historyOnly) throw new ApiError(409,'HISTORY_ONLY','Это сохранение доступно только для просмотра. Откройте актуальную главу на странице курса.');
   if (archivedPackageIds.has(play.contentVersion.packageId))
     throw new ApiError(
       409,

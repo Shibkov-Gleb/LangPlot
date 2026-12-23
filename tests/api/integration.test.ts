@@ -710,7 +710,7 @@ describe.sequential('PostgreSQL API integration', () => {
     expect((await as(other, '/lessons/last-row/theory?playId=' + play.id)).status).not.toBe(200);
     expect((await as(other, route)).status).toBe(403);
     expect((await as(other, route + '/messages')).status).toBe(403);
-    expect((await as(guest, route + '/replay', 'POST', {})).status).toBe(401);
+    expect((await as(guest, route + '/replay', 'POST', {})).status).toBe(409);
     const next = {
       requestId: randomUUID(),
       choiceId: play.view.choices[0].id,

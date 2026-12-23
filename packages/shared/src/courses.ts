@@ -4,6 +4,9 @@ import { LessonNote } from './lesson-view';
 import type { PlayablePackage } from './content';
 import { GrammarGuide, StudyTopics } from './study-guide';
 
+export const freeLessonCount = 3;
+export const freeChatLimit = 3;
+export const accessKind = z.enum(['guest','free','full']);
 const courseIdentity = z.object({ language: Language, level: Level, title: z.string(), edition: z.string().optional(), archived: z.boolean().optional() });
 const courseLesson = z.object({
   number: z.number().int().positive(),
@@ -16,6 +19,7 @@ const courseLesson = z.object({
   completed: z.boolean(),
   locked: z.boolean(),
   lockReason: z.string().optional(),
+  gate:z.enum(['register','subscribe']).optional(),
   replayFrom: z.string().nullable(),
   topics: StudyTopics.optional(),
 });
@@ -23,9 +27,10 @@ export const CourseLesson = courseLesson.extend({
   routeLessons: z.array(courseLesson.extend({ route: z.enum(['D', 'F']) })).optional(),
 });
 export type CourseLesson = z.infer<typeof CourseLesson>;
-export const CourseResponse = courseIdentity.extend({ lessons: z.array(CourseLesson), archiveAvailable: z.boolean().optional(), preview:z.string().optional() });
+export const CourseResponse = courseIdentity.extend({ access:accessKind.optional(), lessons: z.array(CourseLesson), archiveAvailable: z.boolean().optional(), preview:z.string().optional() });
 export type CourseResponse = z.infer<typeof CourseResponse>;
 export const MyCoursesResponse = z.object({
+  access:accessKind.optional(),
   courses: z.array(
     courseIdentity.extend({
       completedLessons: z.number().int().nonnegative(),

@@ -2,7 +2,9 @@ import type { NextFunction, Request, Response } from 'express';
 import type { Prisma, User } from '@prisma/client';
 import { db } from './db.js';
 import { ApiError } from './errors.js';
-import{currentLastRow}from'./course-catalog.js';
+import { currentLastRow, readyLessons, type ReadyLesson } from './course-catalog.js';
+import { GameState, freeLessonCount, isStaff, PhoneSession } from '@langplot/shared';
+import { hasCourseAccess } from './billing-service.js';
 
 export const guestPrefix = 'guest-lesson:';
 export const guestSlug = 'last-row';
@@ -15,26 +17,58 @@ export function isLessonGuest(user: User) {
   );
 }
 
-// Only the first lesson's player and its phone use this guard. Account routes require req.user.
-export async function requireLessonPlayer(req: Request, _res: Response, next: NextFunction) {
-  if (req.user) return next();
-  const guest = req.guest;
-  if (!guest)
-    throw new ApiError(401, 'UNAUTHENTICATED', 'Откройте первый урок или войдите в аккаунт.');
-  const allowed =
-    req.params.slug !== undefined
-      ? req.params.slug === guestSlug||req.params.slug===currentLastRow().slug
-      : await db.playthrough.findFirst({
-          where: {
-            id: String(req.params.id),
-            userId: guest.id,
-            contentVersion: { packageId:{in:['langplot.en.a2.last-row',currentLastRow().content.manifest.id]} },
-          },
-          select: { id: true },
-        });
-  if (!allowed)
-    throw new ApiError(403, 'GUEST_LESSON_ONLY', 'Без регистрации доступен первый урок.');
-  req.user = guest;
+export async function courseAccess(req: Request) {
+  if (req.guest || !req.user) return 'guest' as const;
+  return isStaff(req.user.role) || (await hasCourseAccess(req.user))
+    ? ('full' as const)
+    : ('free' as const);
+}
+export function isFreeLesson(lesson?: ReadyLesson) {
+  return !!lesson && !lesson.archived && lesson.number >= 1 && lesson.number <= freeLessonCount;
+}
+export function livePackage(id: string) {
+  return [...readyLessons.values()].find((l) => l.content.manifest.id === id);
+}
+export function requireStudent(req: Request, _res: Response, next: NextFunction) {
+  if (!req.user && req.guest) req.user = req.guest;
+  if (!req.user) throw new ApiError(401, 'UNAUTHENTICATED', 'Откройте урок или войдите в аккаунт.');
+  next();
+}
+export async function requireLessonPlayer(req: Request, res: Response, next: NextFunction) {
+  const who = req.user ?? req.guest;
+  if (!who) return requireStudent(req, res, next);
+  const access = await courseAccess(req);
+  if (access !== 'full') {
+    const slug = req.params.slug ? String(req.params.slug) : null;
+    const current =
+      slug === 'last-row' ? currentLastRow() : slug ? readyLessons.get(slug) : undefined;
+    const playId = req.params.id ?? req.query.playId;
+    const play =
+      typeof playId === 'string'
+        ? await db.playthrough.findFirst({
+            where: { id: playId, userId: who.id },
+            select: { contentVersion: { select: { packageId: true } } },
+          })
+        : undefined;
+    if (
+      (slug && !isFreeLesson(current)) ||
+      (!slug && !play) ||
+      (playId !== undefined && (!play || !isFreeLesson(livePackage(play.contentVersion.packageId))))
+    ) {
+      if (access === 'guest')
+        throw new ApiError(
+          403,
+          'GUEST_LESSON_ONLY',
+          'С четвёртого урока нужен аккаунт. Войдите или зарегистрируйтесь.',
+        );
+      throw new ApiError(
+        402,
+        'SUBSCRIPTION_REQUIRED',
+        'Для продолжения нужна подписка. Ваш прогресс сохранён.',
+      );
+    }
+  }
+  req.user = who;
   next();
 }
 
@@ -47,10 +81,75 @@ export async function lockGuest(tx: Prisma.TransactionClient, guest: User) {
   await tx.session.deleteMany({ where: { userId: guest.id } });
 }
 
+// Compare milestones of a whole storyline, never timestamps, retry counts or attempts.
+async function reconcileStories(tx: Prisma.TransactionClient, guestId: string, accountId: string) {
+  const rows = await tx.playthrough.findMany({
+    where: { userId: { in: [guestId, accountId] }, historyOnly: false },
+    select: {
+      id: true,
+      userId: true,
+      state: true,
+      revision: true,
+      contentVersion: { select: { packageId: true } },
+      phones: { select: { state: true } },
+    },
+  });
+  const courses = new Map<string, Map<string, { ids: string[]; rank: number }>>();
+  for (const row of rows) {
+    const lesson = livePackage(row.contentVersion.packageId);
+    if (!lesson) continue;
+    const { language, level, edition } = lesson.course;
+    const key = [language, level, edition].join('/');
+    const byUser = courses.get(key) ?? new Map<string, { ids: string[]; rank: number }>();
+    const current = byUser.get(row.userId) ?? { ids: [], rank: 0 };
+    current.ids.push(row.id);
+    const state = GameState.parse(row.state),
+      content = lesson.content;
+    const scene = content.scenes.find((s) => s.id === state.sceneId);
+    const done = scene?.terminal;
+    const answered = row.phones.some((p) => PhoneSession.safeParse(p.state).data?.completed);
+    // A loop for feedback or review must not make an earlier branch win.
+    const seen = new Set(state.visited);
+    const exercises = content.scenes.filter(
+      (s) => seen.has(s.id) && !!s.exercise && !s.exercise.review,
+    ).length;
+    const milestone = done
+      ? 9500
+      : scene?.layout === 'phone'
+        ? answered
+          ? 9000
+          : 8500
+        : exercises
+          ? 4000 + Math.min(exercises, 100) * 10 + Number(!!state.exerciseResult)
+          : Math.min(
+              3000,
+              content.scenes.filter((s) => seen.has(s.id) && s.layout === 'line').length,
+            );
+    current.rank = Math.max(current.rank, lesson.number * 10000 + milestone);
+    byUser.set(row.userId, current);
+    courses.set(key, byUser);
+  }
+  for (const byUser of courses.values()) {
+    const guest = byUser.get(guestId),
+      account = byUser.get(accountId);
+    if (!guest || !account) continue;
+    const other = guest.rank > account.rank ? account : guest;
+    await tx.playthrough.updateMany({
+      where: { id: { in: other.ids } },
+      data: { historyOnly: true },
+    });
+  }
+}
 export async function mergeGuest(tx: Prisma.TransactionClient, guest: User, accountId: string) {
   await lockGuest(tx, guest);
   // The caller already holds a row lock on the destination account.
-  const runs = await tx.playthrough.findMany({ where: { userId: guest.id, revision: { gt: 0 } } });
+  await reconcileStories(tx, guest.id, accountId);
+  const runs = await tx.playthrough.findMany({ where: { userId: guest.id } });
+  const courses = await tx.courseEnrollment.findMany({ where: { userId: guest.id } });
+  await tx.courseEnrollment.createMany({
+    data: courses.map(({ language, level }) => ({ userId: accountId, language, level })),
+    skipDuplicates: true,
+  });
   for (const run of runs) {
     const max = await tx.playthrough.aggregate({
       where: { userId: accountId, contentVersionId: run.contentVersionId },
@@ -67,7 +166,12 @@ export async function mergeGuest(tx: Prisma.TransactionClient, guest: User, acco
   }
   await tx.learningAttempt.updateMany({ where: { userId: guest.id }, data: { userId: accountId } });
   for (const progress of await tx.courseOnboarding.findMany({ where: { userId: guest.id } })) {
-    const key = { userId: accountId, language: progress.language, level: progress.level, edition:progress.edition };
+    const key = {
+      userId: accountId,
+      language: progress.language,
+      level: progress.level,
+      edition: progress.edition,
+    };
     const existing = await tx.courseOnboarding.findUnique({
       where: { userId_language_level_edition: key },
     });
@@ -107,7 +211,7 @@ export async function mergeGuest(tx: Prisma.TransactionClient, guest: User, acco
   }
   await tx.productVisit.updateMany({
     where: { userId: guest.id },
-    data: { userId: null, excluded: true },
+    data: { userId: null, signedInAt: new Date() },
   });
   await tx.user.delete({ where: { id: guest.id } });
 }

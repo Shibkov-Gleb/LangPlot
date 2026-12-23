@@ -14,13 +14,22 @@ import {
   LockKeyhole,
   RotateCcw,
 } from 'lucide-react';
-import { CourseResponse, PlayResponse, demoLevels, languageNames, type CourseLesson } from '@langplot/shared';
+import {
+  CourseResponse,
+  PlayResponse,
+  demoLevels,
+  languageNames,
+  type CourseLesson,
+} from '@langplot/shared';
 import { api, errorText } from '@/lib/api';
 import { useStudyResource } from '@/lib/use-study-resource';
 import { theoryPath } from '@/lib/course-paths';
 import { StudyTopicList } from './study-topics';
 import { StoryTabs } from './story-tabs';
 import { StoryJournal } from './story-journal';
+import { openGuest } from '@/lib/open-guest';
+import { Dialog } from './dialog';
+import { TheoryPage } from './theory-page';
 import { DemoRecap } from './story-sample';
 
 export function CoursePage({ language, level }: { language: string; level: string }) {
@@ -32,6 +41,17 @@ export function CoursePage({ language, level }: { language: string; level: strin
     '/courses/' + encodeURIComponent(language) + '/' + encodeURIComponent(level),
     CourseResponse,
   );
+  const guest = course?.access === 'guest';
+  const base = guest ? '/guest/' : '/play/';
+  const [topic, setTopic] = useState('');
+  async function guestTopic(slug: string) {
+    try {
+      await openGuest();
+      setTopic(slug);
+    } catch (e) {
+      setReplayError(errorText(e));
+    }
+  }
   const router = useRouter();
   const [tab, setTab] = useState('lessons');
   useEffect(() => {
@@ -59,7 +79,7 @@ export function CoursePage({ language, level }: { language: string; level: strin
         method: 'POST',
         body: '{}',
       });
-      router.push('/play/' + lesson.slug);
+      router.push(base + lesson.slug);
     } catch (e) {
       setReplayError(errorText(e));
       reload();
@@ -71,7 +91,23 @@ export function CoursePage({ language, level }: { language: string; level: strin
   function actions(l: CourseLesson) {
     return l.slug ? (
       <div className="lesson-actions">
-        {l.locked ? (
+        {l.gate ? (
+          <Link
+            prefetch={false}
+            className="lesson-theory"
+            href={
+              l.gate === 'subscribe'
+                ? '/dashboard/subscription'
+                : '/login?mode=register&guest=complete&next=/courses/' +
+                  language +
+                  '/' +
+                  level.toLowerCase()
+            }
+          >
+            <LockKeyhole size={15} />
+            {l.lockReason}
+          </Link>
+        ) : l.locked ? (
           <span className="lesson-locked">
             <LockKeyhole size={15} /> {l.lockReason ?? 'После предыдущего урока'}
           </span>
@@ -85,11 +121,16 @@ export function CoursePage({ language, level }: { language: string; level: strin
             {replaying === l.slug ? 'Открываем…' : 'Пройти ещё раз'}
           </button>
         ) : (
-          <Link className="button primary" href={'/play/' + l.slug}>
+          <Link className="button primary" href={base + l.slug}>
             {l.status === 'active' ? 'Продолжить' : 'Начать урок'} <ArrowRight size={15} />
           </Link>
         )}
-        {l.theoryOpen ? (
+        {l.gate ? null : l.theoryOpen && guest ? (
+          <button className="lesson-theory" onClick={() => void guestTopic(l.slug!)}>
+            <BookOpen size={15} />
+            Теория урока
+          </button>
+        ) : l.theoryOpen ? (
           <Link className="lesson-theory" href={theoryPath(l.slug)}>
             <BookOpen size={15} /> Теория урока
           </Link>
@@ -111,8 +152,13 @@ export function CoursePage({ language, level }: { language: string; level: strin
   const finished = course?.lessons.filter((l) => l.completed).length ?? 0;
   return (
     <div className="study-page">
-      <Link className="study-back" href="/dashboard">
-        <ArrowLeft size={16} /> Мои курсы
+      {topic && (
+        <Dialog title="Теория урока" className="lr-theory-dialog" onClose={() => setTopic('')}>
+          <TheoryPage slug={topic} onBack={() => setTopic('')} />
+        </Dialog>
+      )}
+      <Link className="study-back" href={guest ? '/courses?language=' + language : '/dashboard'}>
+        <ArrowLeft size={16} /> {guest ? 'К выбору уровня' : 'Мои курсы'}
       </Link>
       {error ? (
         <div className="study-state">
@@ -126,7 +172,11 @@ export function CoursePage({ language, level }: { language: string; level: strin
       ) : (
         <>
           <header
-            style={course.lessons.length ? { backgroundImage: `url("${courseCover(course.language, course.level)}")` } : undefined}
+            style={
+              course.lessons.length
+                ? { backgroundImage: `url("${courseCover(course.language, course.level)}")` }
+                : undefined
+            }
             className={
               'course-cover ' +
               (['en', 'de', 'es'].includes(course.language) &&
@@ -156,9 +206,21 @@ export function CoursePage({ language, level }: { language: string; level: strin
               )}
             </div>
           </header>
-          {demoLevels[course.language] === course.level && <DemoRecap language={course.language} />}
-          {course.preview && <p className="course-preview" role="status">{course.preview}</p>}
-          {course.archiveAvailable && <p className="course-archive-link"><Link href={coursePathForArchive(course.language,course.level)}>Архив прежних редакций курса</Link></p>}
+          {!guest && demoLevels[course.language] === course.level && (
+            <DemoRecap language={course.language} />
+          )}
+          {course.preview && (
+            <p className="course-preview" role="status">
+              {course.preview}
+            </p>
+          )}
+          {course.access === 'full' && course.archiveAvailable && (
+            <p className="course-archive-link">
+              <Link href={coursePathForArchive(course.language, course.level)}>
+                Архив прежних редакций курса
+              </Link>
+            </p>
+          )}
           {course.lessons.length > 0 && (
             <StoryTabs
               label="Разделы курса"
@@ -171,10 +233,16 @@ export function CoursePage({ language, level }: { language: string; level: strin
             />
           )}
           {tab === 'story' && course.lessons.length > 0 ? (
-            <StoryJournal
-              endpoint={'/courses/' + course.language + '/' + course.level + '/story'}
-              language={course.language}
-            />
+            guest && !course.lessons.some((l) => l.completed || l.status === 'active') ? (
+              <p className="study-state">
+                Откройте первый урок. Здесь появятся персонажи, события и ваши решения.
+              </p>
+            ) : (
+              <StoryJournal
+                endpoint={'/courses/' + course.language + '/' + course.level + '/story'}
+                language={course.language}
+              />
+            )
           ) : course.lessons.length === 0 ? (
             <div className="study-state">
               <BookOpen size={30} />
@@ -187,10 +255,23 @@ export function CoursePage({ language, level }: { language: string; level: strin
             <>
               <div className="study-section-title">
                 <h2>Уроки курса</h2>
-                <Link href="/dashboard/materials">
-                  <BookOpen size={16} /> Мои материалы
-                </Link>
+                {guest ? (
+                  <Link href="/courses">Все курсы</Link>
+                ) : (
+                  <Link href="/dashboard/materials">
+                    <BookOpen size={16} /> Мои материалы
+                  </Link>
+                )}
               </div>
+              {guest && (
+                <p className="library-terms">
+                  Начиная урок, вы принимаете{' '}
+                  <Link target="_blank" href="/legal#terms">
+                    условия сервиса
+                  </Link>
+                  .
+                </p>
+              )}
               {replayError && (
                 <p className="error-box" role="alert">
                   {replayError}
@@ -243,7 +324,13 @@ export function CoursePage({ language, level }: { language: string; level: strin
                             ) : l.locked ? (
                               <>
                                 <LockKeyhole size={13} />{' '}
-                                {l.completed ? 'Пройден · доступ по порядку' : 'Пока закрыт'}
+                                {l.gate
+                                  ? l.completed
+                                    ? 'Пройден'
+                                    : 'Закрыт'
+                                  : l.completed
+                                    ? 'Пройден · доступ по порядку'
+                                    : 'Пока закрыт'}
                               </>
                             ) : l.status === 'finished' ? (
                               <>
@@ -270,14 +357,16 @@ export function CoursePage({ language, level }: { language: string; level: strin
                                 <div>
                                   <span>
                                     {course.edition === 'first-day-2026'
-                                      ? route.route === 'D' ? 'С Эмре · люди у депо' : 'С Леной · документы'
-                                      : course.language !== 'en'
                                       ? route.route === 'D'
-                                        ? 'Основной маршрут'
-                                        : 'Альтернативный маршрут'
-                                      : route.route === 'D'
-                                        ? 'Депо с Оуэном'
-                                        : 'Семьи с Нэлл'}
+                                        ? 'С Эмре · люди у депо'
+                                        : 'С Леной · документы'
+                                      : course.language !== 'en'
+                                        ? route.route === 'D'
+                                          ? 'Основной маршрут'
+                                          : 'Альтернативный маршрут'
+                                        : route.route === 'D'
+                                          ? 'Депо с Оуэном'
+                                          : 'Семьи с Нэлл'}
                                   </span>
                                   <h4>{route.title}</h4>
                                   <StudyTopicList topics={route.topics} />
@@ -302,4 +391,5 @@ export function CoursePage({ language, level }: { language: string; level: strin
     </div>
   );
 }
-const coursePathForArchive=(language:string,level:string)=>'/courses/'+language+'/'+level.toLowerCase()+'/archive';
+const coursePathForArchive = (language: string, level: string) =>
+  '/courses/' + language + '/' + level.toLowerCase() + '/archive';

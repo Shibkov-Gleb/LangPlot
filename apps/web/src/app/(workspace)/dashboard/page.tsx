@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, BookOpen, Check, Plus } from 'lucide-react';
-import { MyCoursesResponse, languageNames } from '@langplot/shared';
+import { freeLessonCount,MyCoursesResponse, languageNames } from '@langplot/shared';
 import { LanguageFlag } from '@/components/language-flag';
 import { api, errorText } from '@/lib/api';
 import { coursePath } from '@/lib/course-paths';
@@ -55,6 +55,7 @@ export default function Dashboard() {
         <div className="my-courses-list">
           {data.courses.map((course, index) => {
             const next = course.continueLesson;
+            const expired=data.access==='free'&&next&&next.number>freeLessonCount;
             const finished = course.completedLessons === course.totalLessons;
             const path = coursePath(course.language, course.level);
             return (
@@ -110,8 +111,8 @@ export default function Dashboard() {
                     </p>
                   )}
                   <div className="my-course-actions">
-                    <Link className="button primary" href={next ? '/play/' + next.slug : path}>
-                      {next
+                    <Link className="button primary" href={expired?'/dashboard/subscription':next ? '/play/' + next.slug : path}>
+                      {expired?'Продлить доступ':next
                         ? next.started
                           ? 'Продолжить урок'
                           : course.completedLessons

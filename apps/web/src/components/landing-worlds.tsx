@@ -27,7 +27,7 @@ export function LandingWorlds() {
           const levels = available.map((entry) => entry.level).join(' · ');
           return (
             <Link
-              href={'/demo/' + language}
+              href={'/courses?language=' + language}
               onClick={() => step({ step: 'choose', language })}
               key={language}
               className={'world-card ' + (world && !levels ? 'in-development' : 'world-live')}

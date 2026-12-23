@@ -1,277 +1,251 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Check, BookOpen, X } from 'lucide-react';
+import { useState, type MouseEvent } from 'react';
+import { api, body, errorText } from '@/lib/api';
+import { useSearchParams, useRouter } from 'next/navigation';
+import { ArrowRight, BookOpen, Check, LockKeyhole } from 'lucide-react';
 import {
+  ProfileResponse,
   CatalogResponse,
   MyCoursesResponse,
-  ProfileResponse,
   Language,
   catalogLevels,
+  freeLessonCount,
   languageNames,
-  levelDescriptions,
 } from '@langplot/shared';
 import { LanguageFlag } from '@/components/language-flag';
-import { useProfile } from '@/components/workspace';
-import { api, body, errorText } from '@/lib/api';
 import { coursePath } from '@/lib/course-paths';
-import { courseCover, coursePitch, levelPitch } from '@/lib/course-presentation';
+import { courseCover, coursePitch } from '@/lib/course-presentation';
+import { step } from '@/lib/acquisition';
+import { useStudyResource } from '@/lib/use-study-resource';
 
+const hooks = {
+  en: {
+    A1: 'В аэропорту Илью встречают табличка с его фамилией и пустая скамья.',
+    A2: 'Рейс окончен, автобус пуст. Кто ответил на перекличку с последнего ряда?',
+    B1: 'Всего несколько шагов до склада. Почему из-за этой короткой прогулки начинается расследование?',
+  },
+  es: {
+    A1: 'В Севилье Никиту ждут старый друг и тайна золотого груза.',
+    A2: 'У причала Веракруса Никита приходит в себя. Куда пропал целый час?',
+    B1: 'В Лиме Никита слышит запись разговора, которого не помнит.',
+  },
+  de: {
+    A1: 'Артём впервые в Линденфельде. Откуда незнакомые люди знают его имя?',
+    A2: 'Встреча у служебных ворот назначена на точное время. Что изменится, если опоздать?',
+    B1: 'У Эвы чужая карточка и странные вопросы о времени. Можно ли ей доверять?',
+  },
+};
+const levelLabel = { A1: 'Начинаю с нуля', A2: 'Знаю основы', B1: 'Могу поддержать разговор' };
+const order = ['en', 'es', 'de'] as const;
 export default function CourseCatalog() {
-  const { user, setUser } = useProfile();
   const router = useRouter();
-  const requested = Language.safeParse(useSearchParams().get('language'));
-  const [language, setLanguage] = useState(requested.success ? requested.data : user.language);
-  const [level, setLevel] = useState<(typeof catalogLevels)[number]>(
-    catalogLevels.find((level) => level === user.level) ?? 'A2',
-  );
-  const [catalog, setCatalog] = useState<ReturnType<typeof CatalogResponse.parse>>();
-  const [mine, setMine] = useState<MyCoursesResponse>();
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-  const [previewOpen, setPreviewOpen] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const element = dialog.current;
-    if (!previewOpen || !element) return;
-    const previousOverflow = document.body.style.overflow;
-    element.showModal();
-    const description = element.querySelector<HTMLElement>('.catalog-preview-body');
-    if (description) description.scrollTop = 0;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      if (element.open) element.close();
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [previewOpen]);
-  useEffect(() => {
-    let live = true;
-    setError('');
-    Promise.all([api('/catalog', CatalogResponse), api('/my-courses', MyCoursesResponse)])
-      .then(([catalog, mine]) => {
-        if (live) {
-          setCatalog(catalog);
-          setMine(mine);
-        }
-      })
-      .catch((error) => {
-        if (live) setError(errorText(error));
-      });
-    return () => {
-      live = false;
-    };
-  }, [attempt]);
-  const world = catalog?.worlds.find((world) => world.language === language);
-  const selected = world?.levels.find((course) => course.level === level);
-  const pitch = coursePitch[language][level];
-  const vocabulary = selected?.course?.vocabulary;
-  const formatNumber = (value: number) => new Intl.NumberFormat('ru-RU').format(value);
-  const vocabularyLabel =
-    vocabulary && formatNumber(Math.round((vocabulary.min + vocabulary.max) / 2));
-  const enrolled = mine?.courses.some(
-    (course) => course.language === language && course.level === level,
-  );
-  async function enroll() {
-    if (busy) return;
-    setBusy(true);
-    setError('');
-    try {
-      const result = await api('/my-courses', ProfileResponse, {
-        method: 'POST',
-        body: body({ language, level }),
-      });
-      setUser(result.user);
-      router.push(coursePath(language, level));
-    } catch (error) {
-      setError(errorText(error));
-      setBusy(false);
-    }
-  }
+  const [saveError, setError] = useState('');
+  const selected = Language.safeParse(useSearchParams().get('language')).data;
+  const catalog = useStudyResource('/catalog', CatalogResponse);
+  const progress = useStudyResource('/guest/courses', MyCoursesResponse);
+  const guest = progress.data?.access === 'guest';
   return (
-    <div className="course-catalog-page">
-      {!!mine?.courses.length && (
-        <Link className="study-back" href="/dashboard">
-          <ArrowLeft size={16} /> Мои курсы
+    <section className="story-library">
+      <div className="library-intro">
+        <h1>{selected ? languageNames[selected] : 'Все курсы'}</h1>
+        <p>
+          {selected ? 'Выберите свой уровень. ' : 'Начните с любого уровня. '}Первые три урока
+          каждой истории всегда бесплатны.
+        </p>
+      </div>
+      {guest && (
+        <p className="library-terms">
+          Начиная урок, вы принимаете{' '}
+          <Link target="_blank" href="/legal#terms">
+            условия сервиса
+          </Link>
+          . Продолжить можно в этом браузере.
+        </p>
+      )}
+      <nav className="library-nav" aria-label="Языки курсов">
+        <Link href="/courses" aria-current={!selected ? 'page' : undefined}>
+          Все курсы
         </Link>
+        {order.map((language) => (
+          <Link
+            key={language}
+            aria-current={language === selected ? 'page' : undefined}
+            href={'/courses?language=' + language}
+            onClick={() => step({ step: 'choose', language })}
+          >
+            <LanguageFlag language={language} /> {languageNames[language]}
+          </Link>
+        ))}
+      </nav>
+      {saveError && (
+        <p role="alert" className="error-box">
+          {saveError}
+        </p>
       )}
-      <header className="page-title">
-        <div>
-          <h1>{mine?.courses.length ? 'Все курсы' : 'С какой истории начнём?'}</h1>
-          <p>Выберите язык и уровень. Сюжет поможет сделать первый шаг.</p>
-        </div>
-      </header>
-      {error && (
-        <div className="error-box" role="alert">
-          {error} <button onClick={() => setAttempt((value) => value + 1)}>Повторить</button>
-        </div>
-      )}
-      {!catalog ? (
-        !error && <p role="status">Открываем каталог…</p>
-      ) : (
-        <>
-          <div className="catalog-worlds" role="group" aria-label="Язык курса">
-            {catalog.worlds.map((world) => {
-              const preparing = !world.levels.some((level) => level.status === 'available');
-              return (
-                <button
-                  type="button"
-                  className={
-                    'catalog-world ' +
-                    (preparing ? 'is-preparing ' : '') +
-                    (world.language === language ? 'is-selected' : '')
-                  }
-                  key={world.language}
-                  aria-pressed={world.language === language}
-                  aria-label={world.language.toUpperCase() + ' ' + world.name}
-                  disabled={busy}
-                  onClick={() => {
-                    setLanguage(world.language);
-                    setLevel(
-                      catalogLevels.find((value) =>
-                        world.levels.some(
-                          (course) => course.level === value && course.status === 'available',
-                        ),
-                      ) ?? 'A1',
-                    );
-                  }}
-                >
-                  <Image
-                    src={
-                      world.language === 'en'
-                        ? '/assets/last-row/arrival.webp'
-                        : world.language === 'de'
-                            ? '/assets/german/a1-v2/lindenfeld-street.webp'
-                          : '/assets/spanish-v2/cadiz-port.webp'
-                    }
-                    alt=""
-                    fill
-                    loading="eager"
-                    sizes="(max-width: 650px) 45vw, 40vw"
-                  />
-                  <div className="catalog-world-shade" />
-                  <div className="catalog-world-top">
-                    <span className="catalog-language">
-                      <LanguageFlag language={world.language} /> {world.language.toUpperCase()}
-                    </span>
-                    <span className="selection-circle">
-                      {world.language === language && <Check size={14} />}
-                    </span>
-                  </div>
-                  <div className="catalog-world-copy">
-                    <span className="tag">
-                      {preparing
-                        ? 'В разработке'
-                        : world.levels
-                            .filter((level) => level.status === 'available')
-                            .map((level) => level.level)
-                            .join(' · ')}
-                    </span>
-                    <h2>{world.name}</h2>
-                    <p>
-                      {world.language === 'en'
-                        ? 'Три истории Олдер-Свитча. От первых реплик до самостоятельного расследования.'
-                        : world.language === 'de'
-                          ? 'Право на завтра. Три истории от первого дня в Германии до выбора будущего.'
-                          : 'Золотой груз, тайна отражений и последняя казна. От Севильи до Лимы.'}
-                    </p>
-                    <span className="catalog-world-discover">
-                      Выбрать язык <ArrowRight size={16} />
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-          <section className="catalog-level-section" aria-labelledby="course-level-heading">
-            <div className="section-label">
-              <h2 id="course-level-heading">
-                <span>{languageNames[language]} · ваш уровень</span>
-              </h2>
-              <span>Нажмите на уровень — узнайте об истории и программе</span>
-            </div>
-            <div className="levels catalog-levels">
-              {catalogLevels.map((value) => {
-                const available =
-                  world?.levels.find((course) => course.level === value)?.status === 'available';
-                return (
-                  <button
-                    type="button"
-                    key={value}
-                    disabled={busy}
-                    aria-haspopup="dialog"
-                    aria-controls="catalog-course-preview"
-                    aria-label={'Подробнее: ' + languageNames[language] + ' ' + value}
-                    onClick={() => { setLevel(value); setPreviewOpen(true); }}
-                    className={
-                      (available ? 'level-live ' : 'in-development ') +
-                      (previewOpen && level === value ? 'selected' : '')
-                    }
-                  >
-                    <span>{value}</span>
-                    <h3>{coursePitch[language][value].headline}</h3>
-                    <p>{levelPitch[value].difficulty}</p>
-                    <small>{available ? 'Об истории и программе' : 'В разработке'} <ArrowRight size={14} /></small>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-          <dialog
-            ref={dialog}
-            id="catalog-course-preview"
-            className="catalog-preview"
-            aria-labelledby="catalog-preview-title"
-            onClose={() => setPreviewOpen(false)}
-            onCancel={(event) => { if (busy) event.preventDefault(); }}
-            onKeyDown={(event) => {
-              if (event.key !== 'Tab') return;
-              const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]'));
-              const first = items[0], last = items.at(-1);
-              if (!first || !last) { event.preventDefault(); return; }
-              if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-              else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-            }}
-            onClick={(event) => {
-              if (busy || event.target !== event.currentTarget) return;
-              const bounds = event.currentTarget.getBoundingClientRect();
-              if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.current?.close();
+      {catalog.error || progress.error ? (
+        <div className="study-state" role="alert">
+          {catalog.error || progress.error}
+          <button
+            className="button secondary"
+            onClick={() => {
+              catalog.reload();
+              progress.reload();
             }}
           >
-            <div className="catalog-preview-art">
-              <Image src={courseCover(language, level)} alt="" fill sizes="(max-width: 650px) 100vw, 900px" />
-              <div className="catalog-preview-shade" />
-              <button className="catalog-preview-close" aria-label="Закрыть описание курса" disabled={busy} onClick={() => dialog.current?.close()} autoFocus><X size={20} /></button>
-              <div className="catalog-preview-heading">
-                <span><LanguageFlag language={language} /> {languageNames[language]} · {level}</span>
-                <h2 id="catalog-preview-title">{selected?.course?.title ?? 'Эта история ещё впереди'}</h2>
-                <p>{levelDescriptions[level]} · {levelPitch[level].difficulty}</p>
-              </div>
-            </div>
-            <div className="catalog-preview-body">
-              <p className="catalog-preview-invitation">{pitch.invitation}</p>
-              {selected?.status === 'available' && <div className="catalog-preview-stats">
-                <div><strong>{formatNumber(selected.course?.lessonCount ?? 0)}</strong><span><BookOpen size={15} /> уроков с историей</span></div>
-                {vocabularyLabel && <div><strong>{vocabularyLabel}</strong><span>слов и выражений в программе</span></div>}
-              </div>}
-              <section><h3>Ваша история</h3><p>{pitch.story}</p></section>
-              <section><h3>Что вы научитесь делать</h3><ul>{pitch.skills.map((skill) => <li key={skill}><Check size={17} /><span>{skill}</span></li>)}</ul></section>
-              <section><h3>Подойдёт ли вам этот уровень?</h3><p>{levelPitch[level].audience}</p></section>
-            </div>
-            <div className="catalog-preview-footer">
-              <p>Сначала диалог и примеры.<br />Затем — ваши решения и практика.</p>
-              {selected?.status === 'available' ? enrolled ? (
-                <Link className="button primary" href={coursePath(language, level)}>Открыть курс <ArrowRight size={17} /></Link>
-              ) : (
-                <button className="button primary" onClick={() => void enroll()} disabled={busy}>{busy ? 'Открываем курс…' : 'Открыть курс'} <ArrowRight size={17} /></button>
-              ) : <span className="tag">Курс готовится</span>}
-              {error && <p className="catalog-preview-error" role="alert">{error}</p>}
-            </div>
-          </dialog>
-        </>
+            Попробовать снова
+          </button>
+        </div>
+      ) : !progress.data || !catalog.data ? (
+        <p role="status">Открываем каталог…</p>
+      ) : (
+        order
+          .filter((l) => !selected || selected === l)
+          .map((language) => {
+            const world = catalog.data!.worlds.find((w) => w.language === language);
+            if (!world) return null;
+            return (
+              <section key={language} aria-label={world.name}>
+                {!selected && (
+                  <h2>
+                    <LanguageFlag language={language} />
+                    {world.name}
+                  </h2>
+                )}
+                <div className="story-shelf">
+                  {catalogLevels.map((level) => {
+                    const entry = world.levels.find((l) => l.level === level);
+                    if (!entry?.lesson || !entry.course || entry.status !== 'available')
+                      return null;
+                    const saved = progress.data!.courses.find(
+                      (c) => c.language === language && c.level === level,
+                    );
+                    const next = saved?.continueLesson;
+                    const path = coursePath(language, level);
+                    const gate =
+                      next && next.number > freeLessonCount && progress.data!.access !== 'full';
+                    const finished = saved && !next;
+                    const play = gate
+                      ? guest
+                        ? '/login?guest=complete&next=' + path
+                        : '/dashboard/subscription'
+                      : finished
+                        ? path
+                        : (guest ? '/guest/' : '/play/') + (next?.slug ?? entry.lesson.slug);
+                    const info = coursePitch[language][level];
+                    const choose = () => step({ step: 'level', language, level });
+                    const stats = entry.course.vocabulary;
+                    async function program(event: MouseEvent<HTMLAnchorElement>) {
+                      choose();
+                      if (guest || saved || event.ctrlKey || event.metaKey || event.shiftKey)
+                        return;
+                      event.preventDefault();
+                      try {
+                        await api('/my-courses', ProfileResponse, {
+                          method: 'POST',
+                          body: body({ language, level }),
+                        });
+                        router.push(path);
+                      } catch (error) {
+                        setError(errorText(error));
+                      }
+                    }
+                    return (
+                      <article
+                        className="story-volume"
+                        data-course={language + '-' + level}
+                        key={level}
+                      >
+                        <Link
+                          href={path}
+                          onClick={program}
+                          className="volume-art"
+                          aria-label={'Все уроки · ' + entry.course.title}
+                        >
+                          <Image
+                            src={courseCover(language, level)}
+                            alt=""
+                            fill
+                            sizes="(max-width:760px) 94vw,(max-width:1120px) 45vw,410px"
+                            loading={level === 'A1' ? 'eager' : 'lazy'}
+                          />
+                          <div>
+                            <b>{level}</b>
+                            <span>{levelLabel[level]}</span>
+                          </div>
+                        </Link>
+                        <div className="volume-copy">
+                          <h3>{entry.course.title}</h3>
+                          <p>{hooks[language][level]}</p>
+                          <div className="volume-actions">
+                            <Link className="button primary" href={play} onClick={choose}>
+                              {gate ? (
+                                <LockKeyhole size={15} />
+                              ) : finished ? (
+                                <Check size={16} />
+                              ) : null}
+                              {gate
+                                ? guest
+                                  ? 'Создать аккаунт'
+                                  : 'Подписка'
+                                : finished
+                                  ? 'Повторить'
+                                  : next?.started || saved?.completedLessons
+                                    ? 'Продолжить'
+                                    : 'Начать'}
+                              {!gate && <ArrowRight size={17} />}
+                            </Link>
+                            <Link href={path} prefetch={false} onClick={program}>
+                              <BookOpen size={16} /> Все уроки
+                            </Link>
+                          </div>
+                          {saved ? (
+                            <div className="volume-progress">
+                              <span>
+                                {finished
+                                  ? 'Курс пройден'
+                                  : gate
+                                    ? 'Далее · ' + (guest ? 'нужна регистрация' : 'нужна подписка')
+                                    : 'Урок ' + next?.number + ' · ' + next?.title}
+                              </span>
+                              <progress max={saved.totalLessons} value={saved.completedLessons} />
+                            </div>
+                          ) : (
+                            <small>
+                              {entry.course.lessonCount} уроков
+                              {stats && (
+                                <>
+                                  {' '}
+                                  ·{' '}
+                                  <span className="word-total">
+                                    {Math.round((stats.min + stats.max) / 2).toLocaleString(
+                                      'ru-RU',
+                                    )}
+                                  </span>{' '}
+                                  слов
+                                </>
+                              )}
+                            </small>
+                          )}
+                          <details>
+                            <summary>Сюжет и навыки</summary>
+                            <p>{info.story}</p>
+                            <ul>
+                              {info.skills.map((t) => (
+                                <li key={t}>{t}</li>
+                              ))}
+                            </ul>
+                          </details>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })
       )}
-    </div>
+    </section>
   );
 }

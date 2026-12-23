@@ -116,8 +116,7 @@ export function BillingShell({ user, children }: { user: Profile; children: Reac
 export function BillingGate({ children }: { children: React.ReactNode }) {
   const { billing, error, reload } = useBilling();
   const pathname = usePathname();
-  const restricted =
-    /^\/play(?:\/|$)|^\/courses\/[^/]+\/[^/]+|^\/dashboard\/materials|^\/archive/.test(pathname);
+  const restricted = pathname.startsWith('/archive') || pathname.endsWith('/archive') || pathname==='/play';
   if (!restricted) return children;
   if (!billing)
     return (

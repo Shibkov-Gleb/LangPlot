@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowRight, LoaderCircle } from 'lucide-react';
 import {
   ProfileResponse,
+  MyCoursesResponse,
+  freeLessonCount,
   SessionResponse,
   LEGAL_VERSION,
   Language,
@@ -14,7 +16,7 @@ import {
   LoginResponse,
 } from '@langplot/shared';
 import { AccountConsents } from '@/components/legal-consents';
-import { step, visitReady, vkGoal } from '@/lib/acquisition';
+import { step, visitHeaders, visitReady, vkGoal } from '@/lib/acquisition';
 import { demoCourse, demoKey, demos, readDemo } from '@/lib/demos';
 import { courseCover } from '@/lib/course-presentation';
 import { Brand } from '@/components/brand';
@@ -25,7 +27,8 @@ function destination() {
   const query = new URLSearchParams(window.location.search);
   const demo = Language.safeParse(query.get('demo'));
   if (demo.success) return demoCourse(demo.data);
-  if (query.get('guest') === 'complete') return '/courses/en/a2';
+  if (query.get('guest') === 'complete')
+    return studyReturnPath(query.get('next')) ?? '/courses/en/a2';
   return (
     studyReturnPath(query.get('next')) ??
     (query.get('lesson') === 'last-row' ? '/play/last-row' : '/dashboard')
@@ -108,6 +111,7 @@ export default function LoginPage() {
       await visitReady();
       const result = await api('/session/' + mode, LoginResponse, {
         method: 'POST',
+        headers: visitHeaders(),
         body: body(input),
       });
       if (mode === 'register') vkGoal('registration');
@@ -121,6 +125,18 @@ export default function LoginPage() {
         } catch {}
       const target = destination(),
         course = target.match(/^\/courses\/(en|de|es)\/(a1|a2|b1|b2|c1|c2)$/);
+      if (afterLesson && course) {
+        const merged = await api('/guest/courses', MyCoursesResponse).catch(() => null);
+        const next = merged?.courses.find(
+          (c) => c.language === course[1] && c.level.toLowerCase() === course[2],
+        )?.continueLesson;
+        router.replace(
+          next && (merged?.access === 'full' || next.number <= freeLessonCount)
+            ? '/play/' + next.slug
+            : target,
+        );
+        return;
+      }
       if (!demo && language && !afterLesson)
         await api('/profile/selection', ProfileResponse, {
           method: 'PUT',
@@ -150,11 +166,8 @@ export default function LoginPage() {
   }
   const register = mode !== 'login';
   const illustration = language ?? 'en';
-  const alternative = language && language !== 'en' ? '/demo/' + language : '/guest/last-row';
-  const alternativeText =
-    language && language !== 'en'
-      ? 'Попробовать без регистрации'
-      : 'Пройти первый урок без регистрации';
+  const alternative = language ? '/courses?language=' + language : '/courses';
+  const alternativeText = 'Выбрать курс без регистрации';
   return (
     <main id="main" className="login-page">
       <div className="login-image">
@@ -181,11 +194,8 @@ export default function LoginPage() {
             <>
               <h1>Как начнём?</h1>
               <p>
-                {language && language !== 'en'
-                  ? 'Попробуйте короткую сцену из истории «' +
-                    demos[language].title +
-                    '» или создайте аккаунт, чтобы открыть курс.'
-                  : 'Создайте аккаунт или попробуйте первый урок английского A2. Результат можно будет сохранить.'}
+                Начните с трёх бесплатных уроков в любом курсе или создайте аккаунт и получите семь
+                дней полного доступа без карты.
               </p>
               <div className="entry-actions">
                 <button className="button primary full" onClick={() => setMode('register')}>
@@ -206,7 +216,7 @@ export default function LoginPage() {
                   ? 'Главный администратор'
                   : register
                     ? afterLesson
-                      ? 'Сохранить пройденный урок'
+                      ? 'Сохранить прогресс'
                       : fromDemo
                         ? 'Продолжить историю'
                         : 'Создать аккаунт'
@@ -216,7 +226,7 @@ export default function LoginPage() {
                 {mode === 'owner'
                   ? 'Задайте имя, адрес и пароль для управления сервисом.'
                   : afterLesson
-                    ? 'Ваш выбор, переписка с Мэй и ответы на задания перейдут в аккаунт. Следующий урок откроется в курсе.'
+                    ? 'Сохраним все начатые истории, ваши решения и ответы на задания. Если вы уже учились, продолжите с самого дальнего места в каждом курсе.'
                     : fromDemo && language
                       ? '«' +
                         demos[language].title +

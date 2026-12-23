@@ -7,9 +7,10 @@ import {
   OkResponse,
   type Exchange,
   type ChatPractice,
-  type PhoneProgress,normalizePhoneText,
+  type PhoneProgress,normalizePhoneText,freeChatLimit,
 } from '@langplot/shared';
-import { api, body, errorText } from '@/lib/api';
+import { Dialog } from '@/components/dialog';
+import { api, body, errorText,ClientError } from '@/lib/api';
 import type {LessonView} from '@langplot/shared';
 export function HistoricalPhone({history,contact,language='de'}:{language?:'en'|'de'|'es';history:NonNullable<LessonView['phoneHistory']>;contact?:LessonView['contact']}){
  return <section className="lr-phone" id="mae-phone" tabIndex={-1} aria-label="Сохранённый разговор"><div className="lr-phone-status"><span>СОХРАНЁННАЯ БЕСЕДА</span><Clock3 size={13}/></div><header><span className="lr-avatar">{(contact?.name??'А')[0]}</span><div><strong>{contact?.name??'Сохранённая беседа'}</strong><small>{history.label}</small></div></header><div className="lr-thread" role="log" aria-label="Историческая запись">{history.messages.map((message,i)=><p className={'lr-bubble '+(message.from==='player'?'outgoing':'incoming')} key={i} lang={language}>{message.text}{message.translation&&<details className="lr-message-translation"><summary>Перевод</summary><span lang="ru">{message.translation}</span></details>}<span className="lr-message-meta">{message.from==='player'?history.ownerName:contact?.name}</span></p>)}</div><p className="lr-caption">Это запись прежнего разговора. Новые сообщения не отправляются.</p></section>;
@@ -35,6 +36,24 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, support
   const name = contact?.name ?? 'Мэй';
   const [opening, setOpening] = useState('');
   const [messages, setMessages] = useState<Exchange[]>([]);
+  const [remaining,setRemaining]=useState<number|null>(null);
+  const [canWrite,setCanWrite]=useState(true);
+  const [consent,setConsent]=useState(false);
+  const [prompt,setPrompt]=useState<{previous?:Exchange}>();
+  const [useExamples,showExamples]=useState(false);
+  const readyOnly=!canWrite||remaining===0;
+  function sync(result:ReturnType<typeof MessagesResponse.parse>){
+    setRemaining(result.remaining??null);
+    setConsent(!!result.consentRequired);
+    setCanWrite(result.canWrite!==false);
+  }
+  async function agree(){
+    try{
+      await api('/plays/'+playId+'/chat-consent',OkResponse,{method:'POST',body:body({granted:true})});
+      setConsent(false);setPrompt(undefined);await send(prompt?.previous,true);
+    }catch(e){setError(errorText(e));setPrompt(undefined);showExamples(true)}
+  }
+  function decline(){setPrompt(undefined);showExamples(true)}
   const [phone,setPhone]=useState<PhoneProgress>();
   const [selectedReply,setSelectedReply]=useState<{id:string;text:string}>();
   const [text, setText] = useState('');
@@ -59,7 +78,7 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, support
       .then((r) => {
         setOpening(r.opening ?? '');
         setMessages(r.messages);
-        setPhone(r.phone);
+        setPhone(r.phone);sync(r);
       })
       .catch((e) => {
         if (!controller.signal.aborted) setError(errorText(e));
@@ -83,7 +102,7 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, support
         });
         if (controller.signal.aborted) return;
         setMessages(r.messages);
-        setPhone(r.phone);
+        setPhone(r.phone);sync(r);
         const completed = r.messages.find(
           (m) => m.requestId === pending.requestId && m.status === 'completed',
         );
@@ -133,9 +152,12 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, support
         : [...previous, message],
     );
   }
-  async function send(previous?: Exchange) {
+  async function send(previous?: Exchange,authorized=false) {
     const value = (previous?.text ?? text).trim();
     if (!value || lock.current || typing || readOnly) return;
+    const scripted=phone?.replies.some(r=>normalizePhoneText(r.text)===normalizePhoneText(value));
+    if(!scripted&&readyOnly){showExamples(true);return;}
+    if(!scripted&&consent&&!authorized){setPrompt({previous});return;}
     lock.current = true;
     setBusy(true);
     setError('');
@@ -166,11 +188,19 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, support
       });
       if (controller.signal.aborted) return;
       update(result.exchange);
+      if(result.exchange.status==='failed')showExamples(true);
+      if(result.exchange.source!=='script' && remaining!==null){
+        const r=await api('/plays/'+playId+'/messages',MessagesResponse,{signal:controller.signal}).catch(()=>null);
+        if(r)sync(r);
+      }
       setPhone(result.phone??phone);setSelectedReply(undefined);
       if (result.exchange.status === 'completed')
         setRevealing({ id: result.exchange.id, count: 0 });
     } catch (e) {
       if (!controller.signal.aborted) {
+        if(e instanceof ClientError&&e.code==='FREE_CHAT_LIMIT')setRemaining(0);
+        if(e instanceof ClientError&&e.code==='CHAT_CONSENT')setConsent(true);
+        showExamples(true);
         update({ ...message, status: 'failed', errorCode: 'NETWORK_ERROR' });
         setError(errorText(e));
       }
@@ -191,7 +221,7 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, support
       });
       request.current?.abort();
       const current = await api('/plays/' + playId + '/messages', MessagesResponse);
-      setMessages(current.messages);
+      setMessages(current.messages);sync(current);
       setPhone(current.phone);
       const completed = current.messages.find(
         (m) => m.requestId === pending.requestId && m.status === 'completed',
@@ -289,7 +319,14 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, support
       )}
       {!readOnly && (
         <>
-          {!!examples.length && <details className="lr-phone-practice lr-phone-examples" open={support?.mode==='guided'?true:undefined}><summary>Помочь с ответом</summary><p>Выберите знакомую фразу и при желании измените её. Можно написать свой ответ.</p>{examples.map((example,i)=><button type="button" key={i} onClick={()=>{setText(example.text);setSelectedReply('id'in example?{id:String(example.id),text:example.text}:undefined);input.current?.focus();}}><span lang={language}>{example.text}</span><small lang="ru">{example.translation}</small></button>)}</details>}
+          {prompt&&<Dialog title="Ответить своими словами" onClose={decline}>
+            <p>Для свободного ответа сервис передаст текст и контекст беседы в ИИ. Не указывайте личные данные. Урок можно закончить с готовыми репликами.</p>
+            <p><a className="lr-log-link" target="_blank" rel="noopener noreferrer" href="/legal/consent-chat.html">Согласие на обработку сообщений</a></p>
+            <button type="button" className="lr-primary" onClick={()=>void agree()}>Соглашаюсь и отправляю</button>
+            <button type="button" className="lr-subtle" onClick={decline}>Выбрать готовый ответ</button>
+          </Dialog>}
+          {(remaining!==null||!canWrite)&&<div className="lr-quota" role="status">{!canWrite?'Доступны готовые ответы':remaining===0?'Лимит исчерпан. Выберите готовый ответ':'Своими словами осталось '+remaining+' из '+freeChatLimit+' · Готовые ответы без ограничений'}</div>}
+          {!!examples.length && <details className="lr-phone-practice lr-phone-examples" open={readyOnly||useExamples||!!error||support?.mode==='guided'?true:undefined}><summary>Помочь с ответом</summary><p>{readyOnly?'Выберите реплику и нажмите «Отправить».':'Выберите знакомую фразу или напишите свой ответ.'}</p>{examples.map((example,i)=><button type="button" key={i} onClick={()=>{setText(example.text);setSelectedReply('id'in example?{id:String(example.id),text:example.text}:undefined);input.current?.focus();}}><span lang={language}>{example.text}</span><small lang="ru">{example.translation}</small></button>)}</details>}
           {practice && (
             <details className="lr-phone-practice">
               <summary>
@@ -329,7 +366,7 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, support
               aria-label={contact ? 'Сообщение — ' + name : 'Сообщение Мэй'}
               lang={language}
               placeholder={
-                language === 'es'
+                readyOnly?'Выберите готовую реплику':language === 'es'
                   ? 'Ответить по-испански…'
                   : language === 'de'
                     ? 'Ответить по-немецки…'
@@ -344,9 +381,9 @@ export function MaePhone({ playId, readOnly, onReady, contact, practice, support
                   void send();
                 }
               }}
-              disabled={!opening}
+              readOnly={readyOnly} aria-readonly={readyOnly} disabled={!opening}
             />
-            <button aria-label="Отправить сообщение" disabled={typing || !text.trim() || !opening}>
+            <button aria-label="Отправить сообщение" disabled={typing || !text.trim() || !opening||(readyOnly&&!phone?.replies.some(r=>normalizePhoneText(r.text)===normalizePhoneText(text)))}>
               {busy ? <LoaderCircle size={16} className="spin" /> : <Send size={17} />}
             </button>
           </form>

@@ -42,6 +42,7 @@ const nav = [
 export function Workspace({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<Profile | null>(null);
   const [error, setError] = useState('');
+  const [publicPage, setPublicPage] = useState(false);
   const [logoutPending, setLogoutPending] = useState(false);
   const pathname = usePathname();
   const lessonPlayer = /^\/play\/[a-z][a-z0-9-]*$/.test(pathname);
@@ -61,6 +62,14 @@ export function Workspace({ children }: { children: React.ReactNode }) {
       const result = await api('/session', SessionResponse);
       if (!result.user) {
         setUser(null);
+        if (/^\/courses(?:\/(?:en|de|es)\/(?:a1|a2|b1))?$/i.test(pathname)) {
+          setPublicPage(true);
+          return;
+        }
+        if (/^\/play\/[a-z][a-z0-9-]*$/.test(pathname)) {
+          router.replace(pathname.replace('/play/', '/guest/'));
+          return;
+        }
         const target =
           studyReturnPath(pathname + window.location.search) ?? studyReturnPath(pathname);
         router.replace(
@@ -93,6 +102,23 @@ export function Workspace({ children }: { children: React.ReactNode }) {
       setLogoutPending(false);
     }
   }
+  if (!user && publicPage && /^\/courses(?:\/(?:en|de|es)\/(?:a1|a2|b1))?$/i.test(pathname))
+    return (
+      <div className="public-library">
+        <header className="wrap library-head">
+          <Brand />
+          <Link
+            className="nav-login"
+            href={'/login?mode=login&next=' + encodeURIComponent(pathname)}
+          >
+            Войти <ArrowUpRight size={17} />
+          </Link>
+        </header>
+        <main id="main" className="wrap dashboard-content">
+          {children}
+        </main>
+      </div>
+    );
   if (!user)
     return (
       <main id="main" className="standalone-state">
@@ -118,112 +144,117 @@ export function Workspace({ children }: { children: React.ReactNode }) {
   return (
     <Context.Provider value={{ user, setUser }}>
       <BillingShell user={user}>
-      <div
-        className={`workspace ${gamePlayer ? 'workspace-game' : ''} ${lessonPlayer ? 'workspace-lesson' : ''}`}
-      >
-        <aside className="sidebar">
-          <Brand />
-          <div className="sidebar-caption">ВАШЕ ПРОСТРАНСТВО</div>
-          <nav aria-label="Личный кабинет">
-            {nav.map(({ href, text, icon: Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                aria-label={text}
-                title={text}
-                className={activeNav === href ? 'active' : ''}
-                aria-current={
-                  activeNav === href ? (pathname === href ? 'page' : 'location') : undefined
-                }
-              >
-                <Icon size={19} />
-                <span>{text}</span>
-                {activeNav === href && <i />}
-              </Link>
-            ))}
-          </nav>
-          <div className="sidebar-bottom">
-            {isStaff(user.role) && (
-              <Link href="/admin/billing" className="studio-link">
-                <CreditCard size={18} /> Подписки и операции
-              </Link>
-            )}
-            {isStaff(user.role) && (
-              <Link href="/admin" className="studio-link" title="Администрирование">
-                <UsersRound size={18} /> Администрирование <ArrowUpRight size={14} />
-              </Link>
-            )}
-          </div>
-        </aside>
-        <div className="workspace-main">
-          <header className="workspace-header">
-            <div className="workspace-mobile-brand">
-              <Brand />
-            </div>
-            <span className="breadcrumb">
-              {pathname.startsWith('/admin')
-                ? 'Администрирование'
-                : pathname === '/studio'
-                  ? 'Студия контента'
-                  : gamePlayer
-                    ? 'Игровое пространство'
-                    : 'Личный кабинет'}{' '}
-              <span>
-                /{' '}
-                {pathname === '/courses'
-                  ? 'Все курсы'
-                  : pathname.startsWith('/admin/support')
-                    ? 'Обращения'
-                    : (nav.find((x) => x.href === activeNav)?.text ?? 'LangPlot')}
-              </span>
-            </span>
-            <div className="workspace-account">
+        <div
+          className={`workspace ${gamePlayer ? 'workspace-game' : ''} ${lessonPlayer ? 'workspace-lesson' : ''}`}
+        >
+          <aside className="sidebar">
+            <Brand />
+            <div className="sidebar-caption">ВАШЕ ПРОСТРАНСТВО</div>
+            <nav aria-label="Личный кабинет">
+              {nav.map(({ href, text, icon: Icon }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-label={text}
+                  title={text}
+                  className={activeNav === href ? 'active' : ''}
+                  aria-current={
+                    activeNav === href ? (pathname === href ? 'page' : 'location') : undefined
+                  }
+                >
+                  <Icon size={19} />
+                  <span>{text}</span>
+                  {activeNav === href && <i />}
+                </Link>
+              ))}
+            </nav>
+            <div className="sidebar-bottom">
               {isStaff(user.role) && (
-                <Link className="mobile-studio-link" href="/admin" aria-label="Администрирование">
-                  <UsersRound size={17} />
+                <Link href="/admin/billing" className="studio-link">
+                  <CreditCard size={18} /> Подписки и операции
                 </Link>
               )}
-              <Link
-                href="/dashboard/settings"
-                className="workspace-profile-link"
-                aria-label="Открыть профиль"
-                title="Профиль и настройки"
-              >
-                <span className="avatar">{user.name[0]?.toUpperCase()}</span>
-                <span className="account-copy">
-                  <span className="account-name">{user.name}</span>
-                  <span className="account-role">
-                    {isStaff(user.role) ? roleNames[user.role] : <BillingBadge />}
-                  </span>
-                </span>
-                <ChevronRight size={16} />
-              </Link>
-              <button aria-label="Выйти" title="Выйти" onClick={logout} disabled={logoutPending}>
-                <LogOut size={17} />
-              </button>
-            </div>
-          </header>
-          {error && (
-            <p className="error-box workspace-error" role="alert">
-              {error}
-            </p>
-          )}
-          <main id="main" className={gamePlayer ? 'player-main' : 'dashboard-content'}>
-            {(pathname.startsWith('/admin') || pathname.startsWith('/studio')) &&
-            !isStaff(user.role) ? (
-              <section className="study-state">
-                <h1>Доступ ограничен</h1>
-                <p>Раздел доступен администраторам.</p>
-                <Link className="button secondary" href="/dashboard">
-                  Мои курсы
+              {isStaff(user.role) && (
+                <Link href="/admin" className="studio-link" title="Администрирование">
+                  <UsersRound size={18} /> Администрирование <ArrowUpRight size={14} />
                 </Link>
-              </section>
-            ) : (
-              <BillingGate>{(pathname==='/dashboard'||pathname==='/courses')&&<WorkspaceAccessReminder/>}{children}</BillingGate>
+              )}
+            </div>
+          </aside>
+          <div className="workspace-main">
+            <header className="workspace-header">
+              <div className="workspace-mobile-brand">
+                <Brand />
+              </div>
+              <span className="breadcrumb">
+                {pathname.startsWith('/admin')
+                  ? 'Администрирование'
+                  : pathname === '/studio'
+                    ? 'Студия контента'
+                    : gamePlayer
+                      ? 'Игровое пространство'
+                      : 'Личный кабинет'}{' '}
+                <span>
+                  /{' '}
+                  {pathname === '/courses'
+                    ? 'Все курсы'
+                    : pathname.startsWith('/admin/support')
+                      ? 'Обращения'
+                      : (nav.find((x) => x.href === activeNav)?.text ?? 'LangPlot')}
+                </span>
+              </span>
+              <div className="workspace-account">
+                {isStaff(user.role) && (
+                  <Link className="mobile-studio-link" href="/admin" aria-label="Администрирование">
+                    <UsersRound size={17} />
+                  </Link>
+                )}
+                <Link
+                  href="/dashboard/settings"
+                  className="workspace-profile-link"
+                  aria-label="Открыть профиль"
+                  title="Профиль и настройки"
+                >
+                  <span className="avatar">{user.name[0]?.toUpperCase()}</span>
+                  <span className="account-copy">
+                    <span className="account-name">{user.name}</span>
+                    <span className="account-role">
+                      {isStaff(user.role) ? roleNames[user.role] : <BillingBadge />}
+                    </span>
+                  </span>
+                  <ChevronRight size={16} />
+                </Link>
+                <button aria-label="Выйти" title="Выйти" onClick={logout} disabled={logoutPending}>
+                  <LogOut size={17} />
+                </button>
+              </div>
+            </header>
+            {error && (
+              <p className="error-box workspace-error" role="alert">
+                {error}
+              </p>
             )}
-          </main>
+            <main id="main" className={gamePlayer ? 'player-main' : 'dashboard-content'}>
+              {(pathname.startsWith('/admin') || pathname.startsWith('/studio')) &&
+              !isStaff(user.role) ? (
+                <section className="study-state">
+                  <h1>Доступ ограничен</h1>
+                  <p>Раздел доступен администраторам.</p>
+                  <Link className="button secondary" href="/dashboard">
+                    Мои курсы
+                  </Link>
+                </section>
+              ) : (
+                <BillingGate>
+                  {(pathname === '/dashboard' || pathname === '/courses') && (
+                    <WorkspaceAccessReminder />
+                  )}
+                  {children}
+                </BillingGate>
+              )}
+            </main>
+          </div>
         </div>
-      </div>
       </BillingShell>
     </Context.Provider>
   );

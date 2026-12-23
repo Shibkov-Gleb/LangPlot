@@ -38,6 +38,7 @@ import { StoryPrologue } from '@/components/story-prologue';
 import { StoryTabs } from '@/components/story-tabs';
 import { useProfile } from '@/components/workspace';
 import { api, body, ClientError, errorText } from '@/lib/api';
+import {freeLessonCount} from '@langplot/shared';
 import { coursePath, theoryPath } from '@/lib/course-paths';
 import { MaePhone,HistoricalPhone } from './phone';
 import { RichLine, NoteCard, PaperTicket, LessonRecap } from './reading';
@@ -73,10 +74,10 @@ export function LessonPlayer({ slug }: { slug: string }) {
   }
   return <Player slug={slug} sound={user.sound} toggleSound={toggleSound} />;
 }
-export function GuestLessonPlayer() {
+export function GuestLessonPlayer({slug}:{slug:string}) {
   const [sound, setSound] = useState(true);
   return (
-    <Player slug="last-row" guest sound={sound} toggleSound={() => setSound((value) => !value)} />
+    <Player slug={slug} guest sound={sound} toggleSound={() => setSound((value) => !value)} />
   );
 }
 function Player({
@@ -96,6 +97,7 @@ function Player({
     [course, setCourse] = useState<ReturnType<typeof RunList.parse>['course']>(),
     [error, setError] = useState(''),
     [busy, setBusy] = useState(false);
+  const [gate,setGate]=useState('');
   const [panel, setPanel] = useState<'journal' | 'ticket' | 'theory' | null>(null),
     [note, setNote] = useState<LessonNote | null>(null),
     [phoneReady, setPhoneReady] = useState(false);
@@ -153,6 +155,7 @@ function Player({
   );
   const openLatest = useCallback(async () => {
     const request = ++loadRequest.current;
+    setGate('');
     setError('');
     try {
       const res = await api('/lessons/' + encodeURIComponent(slug) + '/plays', PlayResponse, {
@@ -175,6 +178,7 @@ function Player({
         const saved = await api('/lessons/'+encodeURIComponent(slug)+'/runs',RunList);
         if (saved.runs[0]) { window.location.replace('/archive/plays/'+saved.runs[0].id); return; }
       }
+      if(request===loadRequest.current&&e instanceof ClientError)setGate(e.code);
       if (request === loadRequest.current) setError(errorText(e));
     }
   }, [refreshRuns, slug]);
@@ -251,6 +255,7 @@ function Player({
         if (result.play.view?.layout === 'end') await refreshRuns();
       } catch (e) {
         setError(errorText(e));
+        if(e instanceof ClientError)setGate(e.code);
         if (e instanceof ClientError && e.code === 'REVISION_CONFLICT') {
           retry.current = null;
           try {
@@ -378,7 +383,9 @@ function Player({
   const phaseLabel = (id: string, label: string) =>
     classic ? label : (chapterPhaseNames[id] ?? label);
   const contactName = view?.contact?.name ?? 'Мэй';
-  const back = guest ? '/' : course ? coursePath(course.language, course.level) : '/dashboard';
+  const back = course ? coursePath(course.language,course.level):guest?'/courses':'/dashboard';
+  const saveLink='/login?guest=complete&next='+back;
+  const gateAction=gate==='SUBSCRIPTION_REQUIRED'?<Link className="lr-primary" href="/dashboard/subscription">Оформить подписку</Link>:gate==='GUEST_LESSON_ONLY'?<Link className="lr-primary" href={'/login?mode=register&next=/play/'+encodeURIComponent(slug)}>Создать аккаунт</Link>:null;
   const theoryOpen = !guest;
   const showJournal = () => {
     setPanel('journal');
@@ -392,10 +399,10 @@ function Player({
           <span className="lr-divider" />
           <Link
             href={back}
-            aria-label={guest ? 'На главную' : course ? 'К урокам курса' : 'Мои курсы'}
+            aria-label={course?'К урокам курса':guest?'Курсы':'Мои курсы'}
           >
             <ArrowLeft size={15} />
-            <span>{guest ? 'На главную' : course ? 'К курсу' : 'Мои курсы'}</span>
+            <span>{course?'К курсу':guest?'Курсы':'Мои курсы'}</span>
           </Link>
         </div>
         <div className="lr-bar-right">
@@ -446,7 +453,7 @@ function Player({
         {!view || !play ? (
           <div className="lr-loading">
             {error || 'Открываем урок…'}
-            {error && <button onClick={() => void openLatest()}>Попробовать снова</button>}
+            {gateAction??(error && <button onClick={() => void openLatest()}>Попробовать снова</button>)}
           </div>
         ) : prologue?.required ? (
           <StoryPrologue
@@ -606,15 +613,13 @@ function Player({
                     )}
                     {guest ? (
                       <div className="lr-guest-finish">
-                        <p>
-                          Создайте аккаунт, чтобы сохранить этот рейс и перейти ко второму уроку.
-                        </p>
-                        <Link className="lr-primary" href="/login?guest=complete">
-                          Сохранить урок и зарегистрироваться <ArrowRight size={16} />
-                        </Link>
-                        <Link className="lr-subtle" href="/login?guest=complete&mode=login">
-                          Уже есть аккаунт? Войти
-                        </Link>
+                        {course&&course.number<freeLessonCount?<><Link className="lr-primary" href={course.nextLesson?'/guest/'+course.nextLesson.slug:back}>Продолжить историю <ArrowRight size={16}/></Link>
+                        <Link className="lr-subtle" href={saveLink}>Создать аккаунт и сохранить прогресс</Link></>:<>
+                          <p>Чтобы перейти к четвёртому уроку, сохраните прогресс в аккаунте. Первые 7 дней полного доступа бесплатны, карта не нужна.</p>
+                          <Link className="lr-primary" href={saveLink}>Зарегистрироваться и продолжить <ArrowRight size={16}/></Link>
+                          <Link className="lr-subtle" href={saveLink+'&mode=login'}>Уже есть аккаунт? Войти</Link>
+                        </>}
+                        <Link className="lr-subtle" href="/courses">Все курсы</Link>
                       </div>
                     ) : (
                       <>
@@ -623,6 +628,7 @@ function Player({
                             Следующий урок <ArrowRight size={16} />
                           </Link>
                         )}
+                        {course?.number===freeLessonCount&&!course.nextLesson&&<Link className="lr-subtle" href={back}>К следующей главе</Link>}
                         {course?.finale && (
                           <button
                             className="lr-subtle"
@@ -883,7 +889,7 @@ function Player({
               )}
               {error && (
                 <div className="lr-error lr-stage-error" role="alert">
-                  {error} <button onClick={() => void openLatest()}>Обновить</button>
+                  {error} {gateAction??<button onClick={() => void openLatest()}>Обновить</button>}
                 </div>
               )}
             </section>
@@ -967,6 +973,7 @@ function Player({
                 <ChevronRight size={15} />
               </button>
             )}
+            {guest&&<button className="lr-log-link" onClick={()=>setPanel('theory')}><BookOpen size={16}/> Теория урока</button>}
             {theoryOpen && (
               <Link className="lr-log-link" href={theoryPath(slug)+(play?'?playId='+encodeURIComponent(play.id):'')}>
                 <BookOpen size={16} /> Теория урока <ChevronRight size={15} />

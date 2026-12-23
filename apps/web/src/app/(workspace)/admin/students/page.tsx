@@ -169,10 +169,10 @@ export default function StudentsPage() {
           >
             <option value="">Все ученики и сотрудники</option>
             <option value="not-started">Зарегистрировался, но не начал</option>
-            <option value="stalled">Английский A2 · не завершил первый урок за 48 часов</option>
-            <option value="completed">Английский A2 · завершил первый урок</option>
+            <option value="stalled">Любой курс · не завершил первый урок за 48 часов</option>
+            <option value="completed">Любой курс · завершил первый урок</option>
             <option value="registered">Регистрации из воронки</option>
-            <option value="completed7">Английский A2 · завершил первый урок за 7 дней</option>
+            <option value="completed7">Любой курс · завершил первый урок за 7 дней</option>
           </select>
           <label className="crm-search">
             <Search size={17} />

@@ -49,7 +49,7 @@ export default function AdminPage() {
             <header>
               <h2>От первого посещения до оплаты</h2>
               <Link className="button secondary" href={'/admin/acquisition?' + query}>
-                Реклама, демосцены и регистрации →
+                Источники, гости и регистрации →
               </Link>
             </header>
             <p className="report-note">
@@ -58,7 +58,7 @@ export default function AdminPage() {
                 timeZone: 'Europe/Moscow',
               })}
               . За более ранние даты данных о посещениях нет.
-              Показатели первого урока учитывают все редакции английского A2.
+              Показатели первого урока учитывают все курсы и редакции.
               Возвраты к учёбе на D1 и D7 учитывают занятия на любом курсе.
             </p>
             <div className="crm-table-scroll">

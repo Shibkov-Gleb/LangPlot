@@ -4,6 +4,7 @@ import { useSearchParams } from 'next/navigation';
 import { AcquisitionReport, languageNames } from '@langplot/shared';
 import { ReportHeader, ReportFilters, ExportButton } from '@/components/report-ui';
 import { useStudyResource } from '@/lib/use-study-resource';
+import { GuestInsights, LinkBuilder } from './guest-insights';
 import './acquisition.css';
 
 const screens: Record<string, string> = {
@@ -20,41 +21,20 @@ const entries: Record<string, string> = {
 };
 const pct = (value: number, total: number) =>
   total ? ((100 * value) / total).toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + '%' : '—';
-const attributes = [
-  ['campaign', 'Кампания', 'utm_campaign'],
-  ['creative', 'Объявление', 'utm_content'],
-  ['medium', 'Канал', 'utm_medium'],
-] as const;
 function Filters({ data }: { data?: AcquisitionReport }) {
   const search = useSearchParams();
   return (
     <ReportFilters sources={data?.sources}>
-      {attributes.map(([name, label, placeholder]) => {
-        const list =
-          name === 'campaign' ? data?.campaigns : name === 'creative' ? data?.creatives : undefined;
-        return (
-          <label className="field" key={name}>
-            {label}
-            <input
-              name={name}
-              defaultValue={search.get(name) ?? ''}
-              placeholder={placeholder}
-              maxLength={96}
-              list={list ? name + '-values' : undefined}
-            />
-            {list && (
-              <datalist id={name + '-values'}>
-                {list.map((tag) => (
-                  <option key={tag} value={tag} />
-                ))}
-              </datalist>
-            )}
-          </label>
-        );
-      })}
       {(
         [
+          ['campaign', 'Кампания', Object.fromEntries((data?.campaigns ?? []).map((t) => [t, t]))],
+          [
+            'creative',
+            'Объявление',
+            Object.fromEntries((data?.creatives ?? []).map((t) => [t, t])),
+          ],
           ['language', 'Первый язык', languageNames],
+          ['level', 'Первый уровень', { A1: 'A1', A2: 'A2', B1: 'B1' }],
           ['device', 'Экран', screens],
           ['entry', 'Точка входа', entries],
         ] as const
@@ -81,9 +61,29 @@ function Funnel({ data }: { data: AcquisitionReport }) {
   const count = (key: string) => data.rows.find((r) => r.step === key)?.count ?? 0;
   const visits = count('visits'),
     signed = count('accounts');
+  const sum = (key: 'registered7' | 'mature' | 'paid30' | 'mature30') =>
+    data.groups.reduce((n, g) => n + g[key], 0);
+  const mature = sum('mature'),
+    registered = sum('registered7');
+  const params = useSearchParams();
+  const filtered = Array.from(params.keys()).some((k) => !['from', 'to', 'page'].includes(k));
   return (
     <>
       <div className="report-highlights">
+        <article className="primary-conversion">
+          <h2>Конверсия в регистрацию за 7 дней</h2>
+          <strong>{pct(registered, mature)}</strong>
+          <p>
+            {mature
+              ? registered + ' из ' + mature + ' посетителей с полными семью днями.'
+              : 'Пока нет данных за полные семь дней.'}{' '}
+            {visits > mature ? 'Пока не прошли 7 дней у ' + (visits - mature) + ' чел.' : ''}
+          </p>
+          <p>
+            Период задаёт дату первого визита по Москве. Учитываем создание аккаунта в первые 168
+            часов, в том числе за пределами выбранных дат.
+          </p>
+        </article>
         <article>
           <h2>Все новые аккаунты</h2>
           <strong>{data.accounts}</strong>
@@ -93,13 +93,22 @@ function Funnel({ data }: { data: AcquisitionReport }) {
           </p>
         </article>
         <article>
-          <h2>Регистрации среди посетителей</h2>
+          <h2>Все регистрации среди посетителей</h2>
           <strong>{pct(signed, visits)}</strong>
           <p>
             {visits
               ? signed + ' из ' + visits + ' посетителей в выборке.'
               : 'В выборке пока нет посещений.'}{' '}
             Учитывается согласие на аналитику LangPlot и дата первого визита.
+          </p>
+        </article>
+        <article>
+          <h2>Первая оплата за 30 дней</h2>
+          <strong>{pct(sum('paid30'), sum('mature30'))}</strong>
+          <p>
+            {sum('mature30')
+              ? sum('paid30') + ' из ' + sum('mature30') + ' посетителей с полными 30 днями.'
+              : 'Пока нет посетителей с полным окном наблюдения.'}
           </p>
         </article>
       </div>
@@ -109,9 +118,10 @@ function Funnel({ data }: { data: AcquisitionReport }) {
         </header>
         <p className="report-note">
           Доли считаются от всех посетителей в выборке. Повторные действия одного браузера
-          учитываются один раз. При прямом переходе в сцену выбор языка пропускается.
-          Начало урока фиксирует первый принятый ответ или выбор в первом уроке любого курса.
-          Учитываются действия с первого визита до текущего момента.
+          учитываются один раз. При прямом переходе в сцену выбор языка пропускается. Начало урока
+          фиксирует первый принятый ответ или выбор в первом уроке любого курса. Регистрация
+          возможна на любом этапе. Клик по рекламе в VK и визит с согласием на аналитику LangPlot
+          учитываются раздельно.
         </p>
         {visits ? (
           <ol className="traffic-steps">
@@ -131,12 +141,15 @@ function Funnel({ data }: { data: AcquisitionReport }) {
         ) : (
           <p className="report-note">
             {data.firstTracked
-              ? 'Первый учтённый визит в новом отчёте — ' +
+              ? (filtered
+                  ? 'По выбранным фильтрам визитов нет. Сбросьте фильтры. '
+                  : 'За этот период нет учтённых визитов. ') +
+                'Первый учтённый визит — ' +
                 new Date(data.firstTracked).toLocaleDateString('ru-RU', {
                   timeZone: 'Europe/Moscow',
                 }) +
                 '. Измените период или фильтры.'
-              : 'Новые этапы начнут заполняться после первых визитов с согласием. Старые визиты в этом отчёте не учитываются.'}
+              : 'Новые этапы начнут заполняться после первых визитов с согласием. События до согласия не учитываются.'}
           </p>
         )}
         <details className="traffic-issues" open={count('errors') > 0}>
@@ -170,6 +183,7 @@ export default function AcquisitionPage() {
   return (
     <div className="crm traffic">
       <ReportHeader active="acquisition" />
+      <LinkBuilder />
       <Filters data={data} />
       {error ? (
         <p role="alert">
@@ -180,6 +194,7 @@ export default function AcquisitionPage() {
       ) : (
         <>
           <Funnel data={data} />
+          <GuestInsights data={data} />
           <section className="crm-directory">
             <header>
               <h2>Источники и объявления</h2>
@@ -205,8 +220,9 @@ export default function AcquisitionPage() {
                         'Экран и вход',
                         'Язык',
                         'Визиты',
-                        'Ответили',
-                        'Завершили демо',
+                        'Создали аккаунт за 7 дней',
+                        'Открыли урок',
+                        'Ответили в уроке',
                         'Отправили форму',
                         'Создали аккаунт',
                         'Начали урок',
@@ -221,7 +237,7 @@ export default function AcquisitionPage() {
                     {data.groups.map((g, i) => (
                       <tr key={i}>
                         <th>
-                          {g.source}
+                          {g.source === 'direct' ? 'Источник неизвестен' : g.source}
                           <small>{g.medium || '—'}</small>
                         </th>
                         <th>
@@ -232,11 +248,20 @@ export default function AcquisitionPage() {
                           {screens[g.device] || '—'}
                           <small>{entries[g.entry] || '—'}</small>
                         </th>
-                        <td>{g.language.toUpperCase() || '—'}</td>
+                        <td>
+                          {g.language.toUpperCase() || '—'} {g.level}
+                        </td>
                         {[
                           g.visits,
-                          g.answers,
-                          g.finishes,
+                          g.mature
+                            ? g.registered7 +
+                              ' из ' +
+                              g.mature +
+                              ' · ' +
+                              pct(g.registered7, g.mature)
+                            : '—',
+                          g.lessonOpens,
+                          g.responses,
                           g.attempts,
                           g.accounts,
                           g.starts,

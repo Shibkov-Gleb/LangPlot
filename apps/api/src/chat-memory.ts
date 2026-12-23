@@ -23,7 +23,7 @@ export async function storyMemory(
   if (!previous.length) return [];
   const runs = await db.playthrough.findMany({
     where: {
-      userId,
+      userId,historyOnly:false,
       updatedAt: { lte: startedAt },
       contentVersion: { packageId: { in: previous.map((l) => l.content.manifest.id) } },
     },

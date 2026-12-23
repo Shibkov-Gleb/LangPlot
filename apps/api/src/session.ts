@@ -25,7 +25,7 @@ declare global {
   }
 }
 import { guestPrefix, isLessonGuest, lockGuest, mergeGuest } from './guest-lesson.js';
-import { attributeAccount, ensureVisit } from './visits.js';
+import { attributeAccount, ensureVisit,initializePendingVisit } from './visits.js';
 import { marketingFlags } from './marketing-preferences.js';
 import { initializeTrial } from './billing-service.js';
 import { passwordDigest, verifyPassword } from './password-crypto.js';
@@ -121,7 +121,7 @@ export async function startGuest(req: Request, res: Response) {
     res.json(GuestSessionResponse.parse({ guest: !!req.guest }));
     return;
   }
-  const visitId = await ensureVisit(req, res);
+  const visitId = (await initializePendingVisit(req,res)) ?? await ensureVisit(req,res).catch(()=>undefined);
   const send = await db.$transaction(async (tx) => {
     const guest = await tx.user.create({
       data: {
@@ -134,7 +134,7 @@ export async function startGuest(req: Request, res: Response) {
     });
     if (visitId) {
       await tx.productVisit.updateMany({
-        where: { id: visitId, userId: null },
+        where: { id: visitId, userId: null,signedInAt:null,registeredAt:null,excluded:false },
         data: { userId: guest.id },
       });
     }
@@ -161,6 +161,7 @@ export async function saveDemo(
 export async function createAccount(req: Request, res: Response, owner = false) {
   const invitation = owner ? OwnerInput.parse(req.body) : null;
   const input = invitation ?? RegisterInput.parse(req.body);
+  await initializePendingVisit(req,res);
   const passwordHash = await passwordDigest(input.password);
   try {
     const send = await db.$transaction(async (tx) => {
@@ -240,6 +241,7 @@ export async function login(req: Request, res: Response) {
     throw new ApiError(401, 'INVALID_CREDENTIALS', 'Неверный адрес или пароль.');
   }
   if (!user) throw new ApiError(401, 'INVALID_CREDENTIALS', 'Неверный адрес или пароль.');
+  await initializePendingVisit(req,res);
   const send = await db.$transaction(async (tx) => {
     const current = await tx.user.update({
       where: { id: user.id },

@@ -89,19 +89,19 @@ async function reconcileStories(tx: Prisma.TransactionClient, guestId: string, a
       id: true,
       userId: true,
       state: true,
-      revision: true,
       contentVersion: { select: { packageId: true } },
       phones: { select: { state: true } },
     },
   });
-  const courses = new Map<string, Map<string, { ids: string[]; rank: number }>>();
+  type Progress = { ids: string[]; rank: number; path: string[] };
+  const courses = new Map<string, Map<string, Progress>>();
   for (const row of rows) {
     const lesson = livePackage(row.contentVersion.packageId);
     if (!lesson) continue;
     const { language, level, edition } = lesson.course;
     const key = [language, level, edition].join('/');
-    const byUser = courses.get(key) ?? new Map<string, { ids: string[]; rank: number }>();
-    const current = byUser.get(row.userId) ?? { ids: [], rank: 0 };
+    const byUser = courses.get(key) ?? new Map<string, Progress>();
+    const current = byUser.get(row.userId) ?? { ids: [], rank: 0, path: [] };
     current.ids.push(row.id);
     const state = GameState.parse(row.state),
       content = lesson.content;
@@ -113,7 +113,7 @@ async function reconcileStories(tx: Prisma.TransactionClient, guestId: string, a
     const exercises = content.scenes.filter(
       (s) => seen.has(s.id) && !!s.exercise && !s.exercise.review,
     ).length;
-    const milestone = done
+    const milestone: number = done
       ? 9500
       : scene?.layout === 'phone'
         ? answered
@@ -123,9 +123,17 @@ async function reconcileStories(tx: Prisma.TransactionClient, guestId: string, a
           ? 4000 + Math.min(exercises, 100) * 10 + Number(!!state.exerciseResult)
           : Math.min(
               3000,
-              content.scenes.filter((s) => seen.has(s.id) && s.layout === 'line').length,
+              content.scenes.filter(
+                (s) => seen.has(s.id) && (s.layout === 'line' || s.layout === 'reading'),
+              ).length,
             );
-    current.rank = Math.max(current.rank, lesson.number * 10000 + milestone);
+    const rank = lesson.number * 10000 + milestone;
+    if (rank > current.rank) {
+      current.rank = rank;
+      current.path = state.visited.filter((id) =>
+        content.scenes.some((s) => s.id === id && !s.exercise && s.layout === 'line'),
+      );
+    }
     byUser.set(row.userId, current);
     courses.set(key, byUser);
   }
@@ -133,7 +141,12 @@ async function reconcileStories(tx: Prisma.TransactionClient, guestId: string, a
     const guest = byUser.get(guestId),
       account = byUser.get(accountId);
     if (!guest || !account) continue;
-    const other = guest.rank > account.rank ? account : guest;
+    // Do not rank divergent story branches by how verbose their dialogue is.
+    const sameChapter = Math.floor(guest.rank / 10000) === Math.floor(account.rank / 10000);
+    const divergent =
+      sameChapter && guest.path.some((id, i) => i < account.path.length && id !== account.path[i]);
+    const bothInDialogue = guest.rank % 10000 < 4000 && account.rank % 10000 < 4000;
+    const other = guest.rank > account.rank && !(divergent && bothInDialogue) ? account : guest;
     await tx.playthrough.updateMany({
       where: { id: { in: other.ids } },
       data: { historyOnly: true },

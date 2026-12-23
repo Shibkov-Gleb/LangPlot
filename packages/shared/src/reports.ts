@@ -18,6 +18,9 @@ export const VisitInput = z
   .strict();
 export const SignupError = z.enum(['field', 'terms', 'email_used', 'network', 'limit', 'server']);
 export const AcquisitionInput = z.discriminatedUnion('step', [
+  z
+    .object({ step: z.literal('level'), language: Language, level: z.enum(['A1', 'A2', 'B1']) })
+    .strict(),
   z.object({ step: z.enum(['choose', 'open', 'answer', 'finish']), language: Language }).strict(),
   z.object({ step: z.enum(['form', 'submit']), language: Language.optional() }).strict(),
   z
@@ -49,6 +52,8 @@ export const AcquisitionFilter = DateFilters.extend({
   creative: CampaignTag.optional(),
   medium: CampaignTag.optional(),
   language: Language.optional(),
+  level: z.enum(['A1', 'A2', 'B1']).optional(),
+  page: z.coerce.number().int().min(1).max(100000).optional(),
   device: VisitDevice.optional(),
   entry: VisitEntry.optional(),
 })
@@ -60,6 +65,39 @@ export const AcquisitionReport = z.object({
   to: z.string(),
   firstTracked: z.string().nullable(),
   accounts: z.number(),
+  totalGuests: z.number(),
+  detailSince: z.string().nullable(),
+  guests: z.array(
+    z.object({
+      code: z.string(),
+      firstAt: z.string(),
+      source: z.string(),
+      registeredAt: z.string().nullable(),
+      signedInAt: z.string().nullable(),
+      steps: z.array(
+        z.object({
+          step: z.string(),
+          language: z.string().nullable(),
+          level: z.string().nullable(),
+          lesson: z.number().nullable(),
+          attempt: z.number().nullable(),
+          reason: z.string().nullable(),
+          at: z.string(),
+        }),
+      ),
+    }),
+  ),
+  study: z.array(
+    z.object({
+      language: Language,
+      level: z.string(),
+      title: z.string(),
+      opened: z.number(),
+      started: z.number(),
+      answered: z.number(),
+      completed: z.array(z.number()),
+    }),
+  ),
   sources: z.array(z.string()),
   campaigns: z.array(z.string()),
   creatives: z.array(z.string()),
@@ -74,6 +112,17 @@ export const AcquisitionReport = z.object({
       language: z.string(),
       device: z.string(),
       entry: z.string(),
+      level: z.string(),
+      mature: z.number(),
+      registered7: z.number(),
+      mature30: z.number(),
+      paid30: z.number(),
+      levels: z.number(),
+      lessonOpens: z.number(),
+      responses: z.number(),
+      phones: z.number(),
+      second: z.number(),
+      third: z.number(),
       visits: z.number(),
       choices: z.number(),
       opens: z.number(),

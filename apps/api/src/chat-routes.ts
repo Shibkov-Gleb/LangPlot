@@ -80,6 +80,7 @@ async function remaining(tx:Prisma.TransactionClient,userId:string,key:string){
   const used=await tx.chatExchange.count({where:{freeLesson:key,status:{in:['completed','pending']},playthrough:{userId}}});
   return Math.max(0,freeChatLimit-used);
 }
+const modelAvailable=config.CHAT_PROVIDER!=='none'&&(config.CHAT_PROVIDER!=='deepseek'||!!key);
 const external=['deepseek','yandex'].includes(config.CHAT_PROVIDER);
 export function registerChatRoutes() {
   app.post('/api/plays/:id/chat-consent',requireLessonPlayer, async(req,res)=>{
@@ -101,8 +102,8 @@ export function registerChatRoutes() {
       take: 100,
     });
     const phone=content.schemaVersion!==1&&!archivedPackageIds.has(content.manifest.id)?await phoneView(play.id,content,GameState.parse(play.state)):undefined;
-    const key=await courseAccess(req)==='full'?null:quotaKey(play.contentVersion.packageId);
-    res.json(MessagesResponse.parse({ remaining:key?await remaining(db,play.userId,key):null,consentRequired:external&&!req.user!.chatConsentAt,opening, messages: messages.reverse().map(exchangeDto),phone }));
+    const budgetKey=await courseAccess(req)==='full'?null:quotaKey(play.contentVersion.packageId);
+    res.json(MessagesResponse.parse({ remaining:budgetKey?await remaining(db,play.userId,budgetKey):null,canWrite:modelAvailable,consentRequired:external&&!req.user!.chatConsentAt,opening, messages: messages.reverse().map(exchangeDto),phone }));
   });
   app.post('/api/plays/:id/messages', requireLessonPlayer, async (req, res) => {
     const input = ChatInput.parse(req.body);
@@ -118,7 +119,7 @@ export function registerChatRoutes() {
       if(freeLesson)await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${play.userId} FOR UPDATE`;
       const [row] = await tx.$queryRaw<
         { state: Prisma.JsonValue; userId: string }[]
-      >`SELECT state, "userId" FROM "Playthrough" WHERE id = ${play.id} FOR UPDATE`;
+      >`SELECT state, "userId" FROM "Playthrough" WHERE id = ${play.id} AND "historyOnly" = FALSE FOR UPDATE`;
       if (!row || row.userId !== req.user!.id)
         throw new ApiError(404, 'PLAY_NOT_FOUND', 'Прохождение не найдено.');
       const state = GameState.parse(row.state);

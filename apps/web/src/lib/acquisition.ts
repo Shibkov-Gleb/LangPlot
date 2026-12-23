@@ -19,6 +19,10 @@ export function readChoice() {
   }
 }
 let pending: Promise<boolean> | undefined;
+let arrival: Record<string, string> = {};
+export function visitHeaders() {
+  return allowsVisits(readChoice()) ? arrival : {};
+}
 function attribution() {
   // A visitor can choose analytics on the second Next.js route. Read only the
   // campaign tags of this document, and only after consent, without storing the URL.
@@ -38,7 +42,7 @@ function attribution() {
         source = ref.hostname;
     } catch {}
   }
-  const path = location.pathname;
+  const path = start?.origin === location.origin ? start.pathname : location.pathname;
   const entry =
     path === '/'
       ? 'home'
@@ -63,7 +67,7 @@ async function post(path: string, data: unknown) {
   try {
     const response = await fetch('/api/visit' + path, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...visitHeaders() },
       credentials: 'same-origin',
       body: JSON.stringify(data),
       keepalive: true,
@@ -78,19 +82,30 @@ export function trackVisit() {
   if (!allowsVisits(readChoice())) return;
   if (!pending) {
     const data = attribution();
+    if (!arrival['X-LangPlot-Nonce'])
+      arrival = {
+        'X-LangPlot-Nonce': Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) =>
+          n.toString(16).padStart(2, '0'),
+        ).join(''),
+        'X-LangPlot-Arrival': encodeURIComponent(JSON.stringify(data)),
+      };
     const send = () => (allowsVisits(readChoice()) ? post('', data) : Promise.resolve(false));
     const initialize = async () =>
       navigator.locks ? await navigator.locks.request('langplot-first-visit', send) : await send();
     const task = initialize().catch(() => false);
     pending = task;
     void task.then((ok) => {
-      if (!ok && pending === task) pending = undefined;
+      if (pending === task) {
+        if (ok) arrival = {};
+        else pending = undefined;
+      }
     });
   }
   return pending;
 }
 export async function revokeVisit() {
   const previous = pending;
+  arrival = {};
   pending = undefined;
   if (previous) await previous;
   if (!allowsVisits(readChoice()))
@@ -103,15 +118,15 @@ export async function revokeVisit() {
     }).catch(() => {});
 }
 // No analytics dependency should be able to hold up entry or authentication.
-export async function visitReady() {
-  const task = trackVisit();
-  if (task) await Promise.race([task, new Promise((resolve) => setTimeout(resolve, 400))]);
+export function visitReady() {
+  void trackVisit();
 }
 export function step(event: AcquisitionInput) {
   const task = trackVisit();
   if (task)
-    void task.then((ok) => {
-      if (ok && allowsVisits(readChoice())) void post('/step', event);
+    void task.then(async (ok) => {
+      if (!ok && allowsVisits(readChoice())) ok = (await trackVisit()) ?? false;
+      if (ok && allowsVisits(readChoice())) await post('/step', event);
     });
   if (event.step === 'answer' || event.step === 'finish')
     vkGoal(event.step === 'answer' ? 'demo_answer' : 'demo_complete');

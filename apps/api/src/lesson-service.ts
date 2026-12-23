@@ -18,6 +18,7 @@ import {
 import { app } from './app.js';
 import { db } from './db.js';
 import { ApiError } from './errors.js';
+import {markLesson} from './visits.js';
 import { courseAccess,isFreeLesson,requireLessonPlayer } from './guest-lesson.js';
 import { requireUser } from './session.js';
 import { ownedPlay, playDto, assertMutablePlay } from './play-service.js';
@@ -226,9 +227,11 @@ export function registerLessonRoutes() {
         'EDITION_ARCHIVED',
         'Прежние прохождения доступны в архиве. Начните новую редакцию на странице курса.',
       );
+    const {language,level}=lesson.course;
     if(req.guest) {
-      const {language,level}=lesson.course;
       await db.user.updateMany({where:{id:req.guest.id,demoKey:req.guest.demoKey},data:{language,level}});
+    }else if(req.user!.language!==language||req.user!.level!==level){
+      await db.user.update({where:{id:req.user!.id},data:{language,level}});
     }
     const latest = await db.playthrough.findFirst({
       where: { userId: req.user!.id, historyOnly:false, contentVersion: { packageId: lesson.content.manifest.id } },
@@ -236,11 +239,13 @@ export function registerLessonRoutes() {
       include: { contentVersion: true },
     });
     if (latest) {
+      await markLesson(req,lesson,latest,'lesson');
       res.json(PlayResponse.parse({ play: playDto(latest) }));
       return;
     }
     const v = await version(lesson.content);
     const play = await newRun(req.user!.id, v.id, 1, PlayablePackage.parse(v.data));
+    await markLesson(req,lesson,play,'lesson');
     res.json(PlayResponse.parse({ play: playDto(play) }));
   });
   app.get('/api/lessons/:slug/runs', requireLessonPlayer, async (req, res) => {
@@ -250,7 +255,7 @@ export function registerLessonRoutes() {
     await assertLessonAccess(lesson, req.user!.id, req.user!.role);
     const plays = await db.playthrough.findMany({
       where: { userId: req.user!.id, contentVersion: { packageId: lesson.content.manifest.id } },
-      orderBy: [{ createdAt: 'desc' }],
+      orderBy: [{historyOnly:'asc'},{ createdAt: 'desc' }],
       include: { contentVersion: true },
     });
     const runs = plays.map((p) => {
@@ -325,6 +330,7 @@ export function registerLessonRoutes() {
       prev.runNumber + 1,
       PlayablePackage.parse(current.data),
     );
+    await markLesson(req,lesson,play,'lesson');
     res.json(PlayResponse.parse({ play: playDto(play) }));
   });
 }

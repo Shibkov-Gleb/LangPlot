@@ -29,7 +29,8 @@ import { registerSupportRoutes } from './support-routes.js';
 import { app } from './app.js';
 import { db } from './db.js';
 import { ApiError } from './errors.js';
-import { courseAccess,requireLessonPlayer } from './guest-lesson.js';
+import {markLesson} from './visits.js';
+import { livePackage,courseAccess,requireLessonPlayer } from './guest-lesson.js';
 import { profile, requireUser } from './session.js';
 import { ownedPlay, playDto, assertMutablePlay } from './play-service.js';
 import { recordLessonAttempt, registerLessonRoutes } from './lesson-service.js';
@@ -266,6 +267,16 @@ export function registerCoreRoutes() {
         });
         return result;
       });
+      if(content.schemaVersion!==1 && req.guest){
+        const scene=lessonScene(content,state.sceneId);
+        const next=lessonScene(content,result.play.state.sceneId);
+        const milestones:string[]=[];
+        if(!current.revision)milestones.push('action');
+        if(scene?.exercise && !state.exerciseResult)milestones.push('response');
+        if(next?.layout==='phone') milestones.push('phone');
+        if(next?.terminal)milestones.push('complete');
+        await markLesson(req,livePackage(current.contentVersion.packageId),current,...milestones);
+      }
       res.json(result);
     } catch (error) {
       const retry = await db.playEvent.findUnique({

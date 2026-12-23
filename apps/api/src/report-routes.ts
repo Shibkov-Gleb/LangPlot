@@ -86,7 +86,7 @@ async function exportData(tx: Tx, type: Kind, input: unknown, now: Date) {
         'Регистрации',
         'Начали урок',
         'Завершили урок',
-        'Оплата',
+        'Оплата','Уровень','Выбрали уровень','Открыли урок','Ответили в уроке','Дошли до телефона','Завершили урок 2','Завершили урок 3','Полные 7 дней','Регистрации за 7 дней','Полные 30 дней','Оплаты за 30 дней',
       ],
       rows: r.groups.map((g) => [
         g.source,
@@ -107,7 +107,7 @@ async function exportData(tx: Tx, type: Kind, input: unknown, now: Date) {
         g.accounts,
         g.starts,
         g.lessons,
-        g.paid,
+        g.paid,g.level,g.levels,g.lessonOpens,g.responses,g.phones,g.second,g.third,g.mature,g.registered7,g.mature30,g.paid30,
       ]),
     };
   }

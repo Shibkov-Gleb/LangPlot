@@ -47,8 +47,17 @@ export function VisitTracker() {
       history.replaceState(history.state, '', location.pathname + location.search);
       settings();
     } else if (!readChoice()) setPanel((current) => current ?? 'intro');
+    const resume = () => {
+      if (allowsVisits(readChoice())) void trackVisit();
+      else if (readChoice()) void revokeVisit();
+    };
+    window.addEventListener('online', resume);
+    if (readChoice() && !allowsVisits(readChoice())) void revokeVisit();
     window.addEventListener('langplot:cookie-settings', settings);
-    return () => window.removeEventListener('langplot:cookie-settings', settings);
+    return () => {
+      window.removeEventListener('online', resume);
+      window.removeEventListener('langplot:cookie-settings', settings);
+    };
   }, []);
 
   useEffect(() => {
@@ -141,7 +150,8 @@ export function VisitTracker() {
             </p>
             <label>
               <input type="checkbox" checked={local} onChange={(e) => setLocal(e.target.checked)} />
-              Аналитика LangPlot — источник, устройство, шаги регистрации, демосцены и уроки
+              Аналитика LangPlot — источник, устройство, выбор курса, история шагов в уроках и при
+              регистрации
             </label>
             <label>
               <input type="checkbox" checked={vk} onChange={(e) => setVk(e.target.checked)} />

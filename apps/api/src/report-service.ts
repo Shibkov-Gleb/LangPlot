@@ -43,8 +43,7 @@ for (const lesson of allLessons.values()) {
   if (!editions.has(id)) editions.set(id, []);
   editions.get(id)!.push(lesson);
   byPackage.set(content.manifest.id, lesson);
-  // Keep the historical trial funnel without counting lesson 1 of another course.
-  if (course.language === 'en' && course.level === 'A2' && number === 1)
+  if (number === 1)
     trialPackages.add(content.manifest.id);
 }
 const reportCourses = [...editions].map(([id, lessons]) => {
@@ -195,19 +194,19 @@ async function cohort(tx: Tx, q: ReportFilter, span: ReturnType<typeof period>) 
     select: {
       firstAt: true,
       userId: true,
-      guestDays: true,
+      guestDays: true,journey:{where:{lesson:1,step:{in:['action','complete']}},select:{step:true,createdAt:true},orderBy:{createdAt:'asc'}},
       user: { select: { email: true, createdAt: true, subscribedAt: true, payment: true } },
     },
   });
-  const f = facts(
-    await activity(tx, {
+  const activityRows = await activity(tx, {
       playthrough: { userId: { in: visits.flatMap((v) => (v.userId ? [v.userId] : [])) } },
-    }),
-  );
+    });
+  const firstVisit=new Map(visits.map(v=>[v.userId,v.firstAt]));
+  const f=facts(activityRows.filter(e=>e.createdAt>=firstVisit.get(e.playthrough.userId)!));
   return visits.map((v): CohortPerson => {
     const p = f.get(v.userId ?? '');
-    const days = new Set([...(p?.days ?? []), ...v.guestDays.map((d) => d.day)]);
-    const starts = [p?.firstStart, ...v.guestDays.map((d) => d.firstAt)].filter(
+    const days = new Set([...v.journey.map(s=>moscowDay(s.createdAt)),...(p?.days ?? []), ...v.guestDays.map((d) => d.day)]);
+    const starts = [p?.firstStart, v.journey[0]?.createdAt, ...v.guestDays.map((d) => d.firstAt)].filter(
       (v): v is Date => !!v,
     );
     return {
@@ -218,7 +217,7 @@ async function cohort(tx: Tx, q: ReportFilter, span: ReturnType<typeof period>) 
       subscribed: v.user?.subscribedAt ?? null,
       paid: v.user?.payment?.paidAt ?? null,
       started: starts.length ? new Date(Math.min(...starts.map((d) => d.getTime()))) : null,
-      finished: p?.firstFinish ?? null,
+      finished: v.journey.find(s=>s.step==='complete')?.createdAt??p?.firstFinish ?? null,
       days,
     };
   });
@@ -273,7 +272,7 @@ export async function lessonReport(tx: Tx, q: LessonReportFilter, now: Date) {
       : {};
   const ids = await tx.user.findMany({
     where: { ...learningActor, ...attributed },
-    select: { id: true },
+    select: { id: true,visit:{select:{firstAt:true}} },
   });
   const events = await activity(
     tx,
@@ -283,6 +282,7 @@ export async function lessonReport(tx: Tx, q: LessonReportFilter, now: Date) {
     },
     lessons.map((l) => l.content.manifest.id),
   );
+  const since=new Map(ids.map(u=>[u.id,u.visit?.firstAt]));
   const chapters = new Map<
     number,
     {
@@ -314,6 +314,7 @@ export async function lessonReport(tx: Tx, q: LessonReportFilter, now: Date) {
     const l = byPackage.get(e.playthrough.contentVersion.packageId)!;
     const c = chapters.get(l.number)!;
     const u = e.playthrough.userId;
+    if((q.source||q.variant)&&since.get(u)&&e.createdAt<since.get(u)!)continue;
     const key = u + '/' + l.number;
     const inPeriod = e.createdAt >= span.start;
     if (!seen.has(e.playthroughId)) {

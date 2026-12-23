@@ -89,13 +89,24 @@ export function ReportFilters({
       </label>
       <label className="field">
         Источник
-        <input
-          name="source"
-          list="report-sources"
-          placeholder="Все источники"
-          defaultValue={params.get('source') ?? ''}
-          maxLength={64}
-        />
+        {path.endsWith('/acquisition') ? (
+          <select name="source" defaultValue={params.get('source') ?? ''}>
+            <option value="">Все источники</option>
+            {[...new Set([...sources, params.get('source')].filter(Boolean))].map((s) => (
+              <option key={s} value={s!}>
+                {s === 'direct' ? 'Источник неизвестен' : s === 'vk' ? 'VK' : s}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <input
+            name="source"
+            list="report-sources"
+            placeholder="Все источники"
+            defaultValue={params.get('source') ?? ''}
+            maxLength={64}
+          />
+        )}
       </label>
       <datalist id="report-sources">
         {sources.map((s) => (

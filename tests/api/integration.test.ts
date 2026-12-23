@@ -280,7 +280,7 @@ describe.sequential('PostgreSQL API integration', () => {
     expect(metric('visits').count).toBe(41);
     expect(metric('d7').count).toBe(8);
     const traffic = (await request('/admin/reports/acquisition?' + q)).data;
-    expect(traffic.groups).toMatchObject([{ visits: 40, starts: 8, lessons: 8 }]);
+    expect(traffic.groups).toMatchObject([{ visits: 40, starts: 8, lessons: 8, mature:40 },{visits:1,mature:0}]);
     expect(metric('paid30').enabled).toBe(false);
     const l = (await request('/admin/reports/lessons?' + q)).data;
     expect(l.lessons[0]).toMatchObject({ started: 8, finished: 8, replays: 0 });
@@ -593,7 +593,7 @@ describe.sequential('PostgreSQL API integration', () => {
     expect(direct.status).toBe(200);
     const data = (await request(url)).data;
     expect(data.accounts).toBe(before + 2);
-    expect(data.groups).toEqual([
+    expect(data.groups).toMatchObject([
       {
         ...filters,
         language: 'es',
@@ -672,7 +672,7 @@ describe.sequential('PostgreSQL API integration', () => {
     expect(revoked.status).toBe(200);
     expect(await count()).toBe(0);
   });
-  it('limits guests to their own first lesson and claims their run only after valid authentication', async () => {
+  it('limits guests to their own free lessons and claims their run only after valid authentication', async () => {
     const sessionCookie = (headers: Headers) =>
       headers
         .getSetCookie()

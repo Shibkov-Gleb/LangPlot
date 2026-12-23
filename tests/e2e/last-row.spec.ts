@@ -44,7 +44,8 @@ test('Последний ряд: обе ветки, сохранение, под
   });
   try {
     await page.goto('/play/last-row');
-    await expect(page).toHaveURL(/login\?lesson=last-row/);
+    await expect(page).toHaveURL(/\/guest\/last-row$/);
+    await expect(page.locator('.lr-bar')).toBeVisible();
     await db.session.create({
       data: {
         userId: actor.id,
@@ -80,10 +81,9 @@ test('Последний ряд: обе ветки, сохранение, под
       page.getByRole('heading', { name: 'Первый урок откроет вашу коллекцию' }),
     ).toBeVisible();
     await page.goto('/courses');
-    await page.getByRole('button', { name: 'Подробнее: Английский A2', exact: true }).click();
     await page
-      .getByRole('dialog')
-      .getByRole('button', { name: 'Открыть курс', exact: true })
+      .locator('[data-course="en-A2"] .volume-actions')
+      .getByRole('link', { name: 'Все уроки' })
       .click();
     await expect(page).toHaveURL(/\/courses\/en\/a2$/);
     await expect(page.locator('.course-lessons > li')).toHaveCount(86);

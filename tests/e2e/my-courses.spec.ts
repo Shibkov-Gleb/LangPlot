@@ -19,21 +19,14 @@ test('карточки доступных курсов показывают од
     await page.goto('/courses');
     let checked = 0;
     for (const world of catalog.worlds) {
-      await page
-        .getByRole('button', { name: world.language.toUpperCase() + ' ' + world.name, exact: true })
-        .click();
+      await page.locator('.library-nav a[href$="language=' + world.language + '"]').click();
       for (const level of world.levels) {
         if (level.status !== 'available' || !level.course?.vocabulary) continue;
         const { min, max } = level.course.vocabulary;
         const expected = Math.round((min + max) / 2).toLocaleString('ru-RU');
-        await page
-          .getByRole('button', {
-            name: 'Подробнее: ' + world.name + ' ' + level.level,
-            exact: true,
-          })
-          .click();
-        await expect(page.locator('.catalog-preview-stats strong').nth(1)).toHaveText(expected);
-        await page.getByRole('button', { name: 'Закрыть описание курса' }).click();
+        await expect(
+          page.locator('[data-course="' + world.language + '-' + level.level + '"] .word-total'),
+        ).toHaveText(expected);
         checked++;
       }
     }
@@ -62,7 +55,7 @@ test('мои курсы: выбор сохраняется, повторы не 
     await page.request.post('/api/billing/welcome', { data: {} });
     await page.goto('/dashboard');
     await expect(page).toHaveURL(/\/courses$/);
-    await expect(page.locator('.catalog-levels button')).toHaveCount(3);
+    await expect(page.locator('.story-volume')).toHaveCount(9);
     await page.screenshot({ path: info.outputPath('catalog.png'), fullPage: true });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
@@ -74,9 +67,10 @@ test('мои курсы: выбор сохраняется, повторы не 
     const lesson = JSON.parse(
       readFileSync('content/lessons/' + current.lesson.slug + '.json', 'utf8'),
     );
-    await page.getByRole('button', { name: 'Подробнее: Английский A2', exact: true }).click();
-    await expect(page.getByRole('dialog')).toBeVisible();
-    await page.getByRole('button', { name: 'Открыть курс', exact: true }).click();
+    await page
+      .locator('[data-course="en-A2"] .volume-actions')
+      .getByRole('link', { name: 'Все уроки' })
+      .click();
     await expect(page).toHaveURL(/\/courses\/en\/a2$/);
     await page.goto('/dashboard');
     await expect(page.locator('.my-course-progress')).toContainText(
@@ -84,10 +78,10 @@ test('мои курсы: выбор сохраняется, повторы не 
     );
     await page.getByRole('link', { name: 'Все курсы', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Все курсы', exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'DE Немецкий' }).click();
-    await page.getByRole('button', { name: 'Подробнее: Немецкий A1', exact: true }).click();
-    await expect(page.getByRole('dialog')).toContainText('Первый день');
-    await page.getByRole('button', { name: 'Закрыть описание курса' }).click();
+    await page.locator('.library-nav a[href$="language=de"]').click();
+    const card = page.locator('[data-course="de-A1"]');
+    await card.locator('summary').click();
+    await expect(card).toContainText('Первый день');
     await page.getByRole('link', { name: 'Мои курсы', exact: true }).last().click();
     await expect(page).toHaveURL(/\/dashboard$/);
     await page.reload();

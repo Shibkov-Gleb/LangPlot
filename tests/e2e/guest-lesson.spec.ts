@@ -13,11 +13,11 @@ test('с главной можно пройти полный первый уро
   const email = randomUUID() + '@playwright.invalid';
   let guestId: string | undefined;
   const btn = (name: string) => page.getByRole('button', { name, exact: true });
-  const signUp = page.getByRole('link', { name: 'Сохранить урок и зарегистрироваться' });
+  const signUp = page.getByRole('link', { name: 'Создать аккаунт и сохранить прогресс' });
   try {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    const guestLink = page.getByRole('link', { name: 'Полный урок английского A2 без регистрации' });
+    const guestLink = page.getByRole('link', { name: 'Сразу к английскому A2' });
     await expect(guestLink).toBeVisible();
     await page.screenshot({ path: info.outputPath('entry.png') });
     await guestLink.focus();
@@ -57,13 +57,16 @@ test('с главной можно пройти полный первый уро
     await expect(signUp).toBeVisible();
     await page.reload();
     await expect(signUp).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Следующий урок' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Продолжить историю' })).toHaveAttribute(
+      'href',
+      '/guest/en-a2-v3-002',
+    );
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
     await page.screenshot({ path: info.outputPath('guest-finish.png') });
     await signUp.click();
-    await expect(page.getByRole('heading', { name: 'Сохранить пройденный урок' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Сохранить прогресс' })).toBeVisible();
     await expect(page.locator('input[name="name"]')).toHaveCount(0);
     await page.getByLabel('Электронная почта').fill(email);
     await page.getByLabel('Пароль').fill(randomUUID());
@@ -74,13 +77,7 @@ test('с главной можно пройти полный первый уро
       .getByRole('dialog', { name: 'Семь дней — ваша история' })
       .getByRole('button', { name: /Начать учиться/ })
       .click();
-    await expect(page).toHaveURL(/\/courses\/en\/a2$/);
-    await expect(
-      page.locator('.course-lessons > li').first().getByRole('link', { name: 'Теория урока' }),
-    ).toBeVisible();
-    await expect(
-      page.locator('.course-lessons > li').nth(1).getByRole('link', { name: 'Начать урок' }),
-    ).toBeVisible();
+    await expect(page).toHaveURL(/\/play\/en-a2-v3-002$/);
     const saved = await db.playthrough.findUniqueOrThrow({
       where: { id: run.id },
       include: { user: true, exchanges: true },

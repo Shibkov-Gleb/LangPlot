@@ -85,7 +85,7 @@ test('only the two demo milestones and a confirmed registration reach VK, withou
   await submit.click();
   await expect(page.getByText('Адрес уже занят.')).toBeVisible();
   await expect.poll(() => payloads.some((p) => p.reason === 'email_used')).toBe(true);
-  expect(payloads[0]).toMatchObject({
+  expect(payloads.find((p) => p.source === 'vk')).toMatchObject({
     source: 'vk',
     medium: 'cpc',
     campaign: 'test',
@@ -116,20 +116,20 @@ test('late opt-in keeps only campaign tags and does not backfill earlier actions
     return route.fulfill({ json: { ok: true } });
   });
   await page.goto('/?utm_source=vk&utm_medium=cpc&utm_content=harbour&email=hidden&token=private');
-  await page.getByRole('link', { name: /Сыграть демосцену · Испанский/ }).click();
-  await expect(page.locator('.sample-options button').first()).toBeEnabled();
+  await page.locator('.door-es').click();
+  await expect(page).toHaveURL(/courses\?language=es$/);
   expect(sent).toHaveLength(0);
   await panel(page).getByText('Настроить', { exact: true }).click();
   await panel(page)
     .getByLabel(/Аналитика LangPlot/)
     .check();
   await panel(page).getByText('Сохранить выбор').click();
-  await expect.poll(() => sent.some((e) => e.step === 'open')).toBe(true);
+  await expect.poll(() => sent.some((e) => e.source === 'vk')).toBe(true);
   expect(sent[0]).toMatchObject({
     source: 'vk',
     medium: 'cpc',
     creative: 'harbour',
-    entry: 'demo',
+    entry: 'home',
   });
   expect(sent.some((e) => e.step === 'choose')).toBe(false);
   expect(JSON.stringify(sent)).not.toMatch(/hidden|private/);
@@ -143,7 +143,7 @@ test('no tracking before a choice, after refusal, or for VK when only local anal
   await page.goto('/');
   await expect(panel(page)).toBeVisible();
   await page
-    .getByRole('link', { name: /Сыграть демосцену · Английский/ })
+    .getByRole('link', { name: /Английский · Выбрать уровень/ })
     .first()
     .click({ trial: true });
   await page.screenshot({ path: info.outputPath('cookie-choice.png') });
@@ -209,4 +209,43 @@ test('VK alone works on current legal pages and skips privileged links', async (
   expect(await events(page)).toEqual([]);
   expect(scripts).toHaveLength(3);
   expect(visits).toEqual([]);
+});
+
+test('сбой отправки визита и отзыв согласия при потере сети восстанавливаются без повторного сбора', async ({
+  page,
+  context,
+}) => {
+  const { scripts } = await setup(page);
+  const completed = new Set<string>();
+  const calls: string[] = [];
+  await page.route('**/api/visit', async (route) => {
+    const method = route.request().method();
+    calls.push(method);
+    if (!completed.has(method)) {
+      completed.add(method);
+      return route.abort('internetdisconnected');
+    }
+    await route.fulfill({ json: { ok: true } });
+  });
+  await page.goto('/#cookie-settings');
+  await panel(page)
+    .getByLabel(/Аналитика LangPlot/)
+    .check();
+  await panel(page).getByText('Сохранить выбор').click();
+  await expect.poll(() => calls).toEqual(['POST']);
+  await context.setOffline(true);
+  await context.setOffline(false);
+  await expect.poll(() => calls).toEqual(['POST', 'POST']);
+  await page.getByRole('button', { name: 'Настройки cookie' }).click();
+  await panel(page).getByText('Отказаться').click();
+  await expect.poll(() => calls).toEqual(['POST', 'POST', 'DELETE']);
+  await page.reload();
+  await expect.poll(() => calls).toEqual(['POST', 'POST', 'DELETE', 'DELETE']);
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('langplot-forget-visit')))
+    .toBeNull();
+  await page.reload();
+  await expect(page.getByRole('link', { name: 'Войти' })).toBeVisible();
+  expect(calls).toEqual(['POST', 'POST', 'DELETE', 'DELETE']);
+  expect(scripts).toEqual([]);
 });

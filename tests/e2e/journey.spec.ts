@@ -13,7 +13,9 @@ test('ученик выбирает курс, управляет пробным 
   page.on('pageerror', (e) => errors.push(e.message));
   try {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Учите языки через истории');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+      'Учите языки через истории',
+    );
     await page.screenshot({ path: info.outputPath('cover.png') });
     await page.getByRole('link', { name: 'Создать аккаунт', exact: true }).click();
     await expect(page.locator('input[name="name"]')).toHaveCount(0);
@@ -27,21 +29,15 @@ test('ученик выбирает курс, управляет пробным 
       .getByRole('button', { name: /Начать учиться/ })
       .click();
     await expect(page).toHaveURL(/\/courses$/);
-    await expect(page.getByRole('heading', { name: 'С какой истории начнём?' })).toBeVisible();
-    await expect(page.getByRole('img', { name: 'Флаг Великобритании' })).toBeVisible();
-    await expect(page.getByRole('img', { name: 'Флаг Германии' })).toBeVisible();
-    await expect(page.locator('.levels .level-live')).toHaveCount(3);
-    await expect(page.locator('.levels .in-development')).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: 'Все курсы', level: 1 })).toBeVisible();
+    await expect(page.locator('.story-volume')).toHaveCount(9);
     await page.screenshot({ path: info.outputPath('catalog.png') });
-    await page.getByRole('button', { name: /DE Немецкий/ }).click();
-    await expect(page.locator('.levels .in-development')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: /Подробнее: Немецкий/ })).toHaveCount(3);
-    await expect(page.getByRole('link', { name: 'Открыть курс' })).toHaveCount(0);
-    await page.getByRole('button', { name: /EN Английский/ }).click();
-    await page.getByRole('button', { name: 'Подробнее: Английский A2', exact: true }).click();
+    await page.locator('.library-nav a[href$="language=de"]').click();
+    await expect(page.locator('.story-volume')).toHaveCount(3);
+    await page.locator('.library-nav a[href$="language=en"]').click();
     await page
-      .getByRole('dialog')
-      .getByRole('button', { name: 'Открыть курс', exact: true })
+      .locator('[data-course="en-A2"] .volume-actions')
+      .getByRole('link', { name: 'Все уроки' })
       .click();
     await expect(page.getByRole('heading', { name: 'Последняя перекличка' })).toBeVisible();
     await page.getByRole('link', { name: 'Мои курсы', exact: true }).last().click();
@@ -61,7 +57,7 @@ test('ученик выбирает курс, управляет пробным 
     }
     await page.getByRole('button', { name: 'Выйти', exact: true }).click();
     await page.goto('/courses/en/a2');
-    await page.getByRole('button', { name: 'Уже есть аккаунт? Войти' }).click();
+    await page.locator('.library-head a.nav-login').click();
     await page.getByLabel('Электронная почта').fill(email);
     await page.getByLabel('Пароль').fill(password);
     await page.getByRole('button', { name: 'Войти', exact: true }).click();
@@ -136,7 +132,10 @@ test('reduced motion and keyboard navigation', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'К содержимому' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeInViewport();
-  expect(await page.locator('.door-art img').first().evaluate((el) => getComputedStyle(el).transitionDuration)).toBe(
-    '0s',
-  );
+  expect(
+    await page
+      .locator('.door-art img')
+      .first()
+      .evaluate((el) => getComputedStyle(el).transitionDuration),
+  ).toBe('0s');
 });

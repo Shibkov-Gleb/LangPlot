@@ -41,10 +41,9 @@ test('ранний доступ: пробелы, мобильный бренд, 
       .getByRole('button', { name: /Начать учиться/ })
       .click();
     await expect(page).toHaveURL(/\/courses$/);
-    await page.getByRole('button', { name: 'Подробнее: Английский A2', exact: true }).click();
     await page
-      .getByRole('dialog')
-      .getByRole('button', { name: 'Открыть курс', exact: true })
+      .locator('[data-course="en-A2"] .volume-actions')
+      .getByRole('link', { name: 'Все уроки' })
       .click();
     await expect(page).toHaveURL(/\/courses\/en\/a2$/);
     await page.getByRole('link', { name: 'Мои курсы', exact: true }).last().click();

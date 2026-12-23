@@ -73,6 +73,7 @@ export async function playChapter(
     reloadChoices?: boolean;
     initial?: Play;
     beforePhone?: () => Promise<void>;
+    scriptedPhone?: () => Promise<void>;
   } = {},
 ) {
   const content = load(slug);
@@ -124,7 +125,8 @@ export async function playChapter(
     }
     if (scene.layout === 'phone') {
       await options.beforePhone?.();
-      await reply(page, content, play);
+      if (options.scriptedPhone) await options.scriptedPhone();
+      else await reply(page, content, play);
       if (options.reloadChat) {
         const log = page.getByRole('log');
         const text = await log.locator('.outgoing span').first().innerText();

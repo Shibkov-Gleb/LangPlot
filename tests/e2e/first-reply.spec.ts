@@ -26,8 +26,8 @@ test('при 360×620 все три языка доступны с клавиа�
   await page.screenshot({ path: info.outputPath('small.png') });
   await page.locator('.door-de').focus();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/demo\/de$/);
-  await expect(page.locator('.sample-options button').first()).toBeEnabled();
+  await expect(page).toHaveURL(/courses\?language=de$/);
+  await expect(page.locator('.story-volume')).toHaveCount(3);
   await noOverflow(page);
 });
 
@@ -60,7 +60,7 @@ test('три истории, перевод, местная озвучка и с
       info.project.name === 'mobile-375' ? 1 : info.project.name === 'tablet-768' ? 2 : 0;
     const order = [...langs.slice(first), ...langs.slice(0, first)];
     for (const [language, label, level, wrong] of order) {
-      await page.getByRole('link', { name: new RegExp('Сыграть демосцену · ' + label) }).click();
+      await page.goto('/demo/' + language);
       await expect(page).toHaveURL(new RegExp('/demo/' + language + '$'));
       await expect(page.locator('.sample-options button').first()).toBeEnabled();
       await noOverflow(page);
@@ -112,13 +112,24 @@ test('три истории, перевод, местная озвучка и с
       const saved = await context.request.get('/api/demo/' + language);
       expect((await saved.json()).result).toEqual({ language, answers: [wrong, wrong] });
       await page.goto('/');
-      await expect(page.getByRole('link', { name: 'Продолжить свой курс' })).toBeVisible();
+      await expect(
+        page.getByRole('link', { name: 'Продолжить свой курс', exact: true }),
+      ).toBeVisible();
       await expect(page.getByRole('link', { name: 'Создать аккаунт' })).toHaveCount(0);
     }
     await db.user.update({ where: { email }, data: { role: 'ADMIN' } });
     await page.goto('/admin/acquisition');
     await expect(page.getByRole('heading', { name: 'Все новые аккаунты' })).toBeVisible();
-    await page.locator('input[name=source]').fill('vk');
+    await expect(
+      page.getByRole('heading', { name: 'Конверсия в регистрацию за 7 дней' }),
+    ).toBeVisible();
+    await page.locator('.link-maker summary').click();
+    await page.getByPlaceholder('Испанский зимой').fill('Story one');
+    await page.getByPlaceholder('Обложка А1').fill('Test 1');
+    await expect(page.getByLabel('Ссылка на LangPlot')).toHaveValue(
+      'https://langplot.ru/?utm_source=vk&utm_medium=cpc&utm_campaign=story-one&utm_content=test-1',
+    );
+    await expect(page.locator('select[name=source]')).toBeVisible();
     await page.locator('select[name=language]').selectOption('es');
     await btn('Применить').click();
     await expect(page).toHaveURL(/language=es/);

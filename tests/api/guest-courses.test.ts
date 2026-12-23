@@ -178,6 +178,45 @@ describe.sequential('Guest courses', () => {
     for (const c of saved.courses.filter((c: any) => c.level === 'A1'))
       await member('/lessons/' + c.continueLesson.slug + '/plays', {});
     expect((await request('/guest/courses', 'GET', undefined, who)).data.courses).toHaveLength(0);
+
+    // Expiring a real trial in the middle of an ongoing session must be enforced per play.
+    const { lessons } = await member('/courses/es/a1');
+    const playAt = async (n: number) =>
+      (await member('/lessons/' + lessons[n - 1].slug + '/plays', {})).play;
+    const free = await playAt(2);
+    const replay = (await member('/plays/' + free.id + '/replay', {})).play;
+    const paid = await playAt(4);
+    const first = await member('/plays/' + paid.id + '/actions', {
+      revision: paid.revision,
+      requestId: randomUUID(),
+      choiceId: paid.view.choices[0].id,
+    });
+    const owner = { userId: user.data.user.id };
+    await db.billingAccount.update({
+      where: owner,
+      data: { trialEndsAt: new Date(Date.now() - 1000) },
+    });
+    const outsider = await guest();
+    for (const suffix of ['', '/story', '/messages']) {
+      const path = '/plays/' + paid.id + suffix;
+      expect((await request(path, 'GET', undefined, cookies(user.headers))).status).toBe(402);
+      expect(
+        (await request('/plays/' + replay.id + suffix, 'GET', undefined, outsider)).status,
+      ).toBe(403);
+    }
+    await member('/lessons/' + lessons[1].slug + '/theory');
+    await member('/plays/' + replay.id + '/story');
+    const finished = await walkthrough(cookies(user.headers), lessons[1].slug);
+    expect(finished.id).toBe(replay.id);
+    expect((await member('/courses/es/a1')).lessons[3].gate).toBe('subscribe');
+    await db.billingAccount.update({
+      where: owner,
+      data: { accessUntil: new Date(Date.now() + 86400000) },
+    });
+    const restored = await playAt(4);
+    expect(restored.id).toBe(paid.id);
+    expect(restored.state).toEqual(first.play.state);
+    expect(restored.revision).toBe(first.play.revision);
   }, 360000);
 
   it('preserves the first visit and course history across retries, consent and registration', async () => {

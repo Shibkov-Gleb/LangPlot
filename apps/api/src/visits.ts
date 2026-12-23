@@ -29,9 +29,11 @@ export async function forgetVisit(req: Request, res: Response) {
   res.clearCookie(visitCookie, { path: '/api' });
 }
 export async function recordStep(req: Request, res: Response) {
-  const id = visitKey(req);
-  if (visitAllowed(req) && id && !isQaRequest(req) && !req.user) {
-    const data = AcquisitionInput.parse(req.body);
+  // A slow first /visit must not delay (or reorder) the visitor's language and level choices.
+  if (!visitAllowed(req) || req.user || isQaRequest(req)) return res.json({ ok: true });
+  const data = AcquisitionInput.parse(req.body);
+  const id = visitKey(req) ?? (await initializePendingVisit(req, res));
+  if (id) {
     await db.$transaction(async (tx) => {
       const visit = await tx.productVisit.findFirst({
         where: { id, excluded: false, registeredAt: null, signedInAt: null },

@@ -103,19 +103,36 @@ export function trackVisit() {
   }
   return pending;
 }
+const withdrawal = 'langplot-forget-visit';
+export function retryWithdrawal() {
+  try {
+    if (localStorage.getItem(withdrawal) && !allowsVisits(readChoice())) void revokeVisit();
+  } catch {}
+}
 export async function revokeVisit() {
+  // Retry a failed withdrawal after reconnect or reload. Never send tracking requests
+  // on a first refusal, and keep only a boolean flag while the deletion is pending.
+  try {
+    localStorage.setItem(withdrawal, '1');
+  } catch {}
   const previous = pending;
   arrival = {};
   pending = undefined;
   if (previous) await previous;
-  if (!allowsVisits(readChoice()))
-    await fetch('/api/visit', {
+  if (!allowsVisits(readChoice())) {
+    const deleted = await fetch('/api/visit', {
       method: 'DELETE',
       headers: { 'Content-Type': 'application/json' },
       body: '{}',
       keepalive: true,
       signal: AbortSignal.timeout(3500),
-    }).catch(() => {});
+    }).catch(() => null);
+    if (deleted?.ok) {
+      try {
+        localStorage.removeItem(withdrawal);
+      } catch {}
+    }
+  }
 }
 // No analytics dependency should be able to hold up entry or authentication.
 export function visitReady() {
@@ -124,9 +141,9 @@ export function visitReady() {
 export function step(event: AcquisitionInput) {
   const task = trackVisit();
   if (task)
-    void task.then(async (ok) => {
-      if (!ok && allowsVisits(readChoice())) ok = (await trackVisit()) ?? false;
-      if (ok && allowsVisits(readChoice())) await post('/step', event);
+    void post('/step', event).then(async (ok) => {
+      if (!ok && allowsVisits(readChoice()) && (await trackVisit()) && allowsVisits(readChoice()))
+        await post('/step', event);
     });
   if (event.step === 'answer' || event.step === 'finish')
     vkGoal(event.step === 'answer' ? 'demo_answer' : 'demo_complete');

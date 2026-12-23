@@ -5,7 +5,7 @@ import Script from 'next/script';
 import { Cookie, X } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { Dialog } from './dialog';
-import { readChoice, trackVisit, revokeVisit } from '@/lib/acquisition';
+import { readChoice, trackVisit, retryWithdrawal, revokeVisit } from '@/lib/acquisition';
 import {
   analyticsCookie,
   analyticsLifetime,
@@ -49,10 +49,10 @@ export function VisitTracker() {
     } else if (!readChoice()) setPanel((current) => current ?? 'intro');
     const resume = () => {
       if (allowsVisits(readChoice())) void trackVisit();
-      else if (readChoice()) void revokeVisit();
+      else retryWithdrawal();
     };
     window.addEventListener('online', resume);
-    if (readChoice() && !allowsVisits(readChoice())) void revokeVisit();
+    retryWithdrawal();
     window.addEventListener('langplot:cookie-settings', settings);
     return () => {
       window.removeEventListener('online', resume);

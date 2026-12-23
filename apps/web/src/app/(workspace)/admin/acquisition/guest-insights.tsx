@@ -106,11 +106,17 @@ export function GuestInsights({ data: d }: { data: AcquisitionReport }) {
         {!d.guests.length && <p className="report-note">Для этой выборки гостевых действий нет.</p>}
         {d.guests.map((g) => {
           const last = g.steps.at(-1)!;
+          const activity =
+            [...g.steps]
+              .reverse()
+              .find((s) => s.lesson || s.step === 'level' || s.step === 'choose') ?? last;
           const finished = new Set(
             g.steps
               .filter(
                 (s) =>
-                  s.step === 'complete' && s.language === last.language && s.level === last.level,
+                  s.step === 'complete' &&
+                  s.language === activity.language &&
+                  s.level === activity.level,
               )
               .map((s) => s.lesson),
           ).size;
@@ -120,9 +126,12 @@ export function GuestInsights({ data: d }: { data: AcquisitionReport }) {
                 <ChevronRight size={17} />
                 <b>Гость {g.code}</b>
                 <span>
-                  {description(last)}
-                  {last.lesson ? ' · ' + finished + ' из 3' : ''}
-                  <small>{date(last.at)}</small>
+                  {description(activity)}
+                  {activity.lesson ? ' · ' + finished + ' из 3' : ''}
+                  {last !== activity && !g.registeredAt && !g.signedInAt && (
+                    <small>{label[last.step]}</small>
+                  )}
+                  <small>{date(g.registeredAt ?? g.signedInAt ?? last.at)}</small>
                 </span>
                 <strong>
                   {g.registeredAt
